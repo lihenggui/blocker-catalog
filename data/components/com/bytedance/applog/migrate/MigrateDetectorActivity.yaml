@@ -1,0 +1,13 @@
+recommendToBlock: false
+contributor: blocker-component-index
+lastUpdateTime: '2026-11-28T21:37:36Z'
+i18n:
+  en:
+    description: ByteDance AppLog uses this empty Activity as a component-state marker during device-identifier
+      migration. On SDK initialization, its migration detector checks the Activity enabled state against
+      stored state, may clear old device identifiers and record migration, then disables the marker.
+    disableEffect: Blocking the marker can change AppLog’s migration-state check and may prevent it from
+      clearing old device identifiers during migration.
+  zh-CN:
+    description: ByteDance AppLog 在设备标识符迁移期间使用这个空 Activity 作为组件状态标记。SDK 初始化时，迁移检测器会将该 Activity 的启用状态与已存状态进行比较，必要时清除旧设备标识符并记录迁移，之后停用此标记。
+    disableEffect: 停用此标记会改变 AppLog 的迁移状态检查，可能导致迁移时未能清除旧设备标识符。
