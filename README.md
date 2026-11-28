@@ -19,6 +19,7 @@ Published app data comes from this repository's releases, and
 | `upstream/exodus/` | Trimmed tracker snapshot, reviewed exclusions, and link candidates |
 | `evidence/prefixes.json` | Package-prefix attribution |
 | `evidence/reports/` | Component coverage reports |
+| `config/brands.yaml` | Reviewed company names and their SDK rule IDs |
 | `config/` | Repository seeds, SDK group overrides, and reviewed functional prefixes |
 | `scripts/rules/` | Build, validation, Exodus sync and linking, and tests |
 | `scripts/crawl/` | Resumable crawler, fixtures, and tests |
@@ -50,10 +51,16 @@ Store `name`, `description`, `sideEffect`, and `company` under
 `i18n.<lang>`. Use a nonempty rendered English name. Local English text
 takes precedence over text from the linked tracker. The v2 client falls back
 to English for each missing Chinese field. `safeToBlock` and `sideEffect` are
-local decisions. Company names use their original translations. Exodus supplies
-no company field. Language-neutral fields use the same values for both
+local decisions. Language-neutral fields use the same values for both
 languages. Where contributor names are combined, retain the English order
 and append Chinese-only contributors.
+
+Use the SDK owner's short brand name in `i18n.en.company` and its established
+Chinese name in `i18n.zh-CN.company`. Use the English name in both fields when
+the brand has no established Chinese name. Add the rule ID to the matching
+entry in `config/brands.yaml` and keep brand IDs and rule IDs sorted and unique.
+Omit both fields when public sources do not establish the owner. Exodus supplies
+no company field.
 
 The build merges upstream signatures before local signatures. Code keywords
 are compared with trailing dots removed and local spellings take precedence.

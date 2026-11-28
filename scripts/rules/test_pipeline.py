@@ -29,7 +29,7 @@ from rulelib import (
     render_components, render_rule, trim_trackers, write_text, yaml_text,
 )
 from sync_exodus import EXODUS_URL, fetch_trackers, sync
-from validate import check_determinism, check_v2
+from validate import check_brands, check_determinism, check_v2
 
 
 def tracker(tracker_id, name, code, network=""):
@@ -58,6 +58,7 @@ class PipelineTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.out = self.root / "out"
         write_text(self.root / "legacy/components.sha256", "")
+        write_text(self.root / "config/brands.yaml", "[]\n")
         self.quiet_out = contextlib.redirect_stdout(io.StringIO())
         self.quiet_err = contextlib.redirect_stderr(io.StringIO())
         self.quiet_out.__enter__()
@@ -571,6 +572,67 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(render_rule(rule, "zh-CN", {})["company"], "腾讯")
         self.assertEqual(render_rule(rule, "en", {})["company"], "Tencent Holdings Limited")
         self.sources(rule)
+
+    def test_brand_map_matches_explicit_companies_in_both_languages(self):
+        rule = source()
+        rule["i18n"]["en"]["company"] = "Example"
+        rule["i18n"]["zh-CN"] = {"company": "示例"}
+        brand = {"id": "example", "name": {"en": "Example", "zh-CN": "示例"}, "rules": [10]}
+        path = self.root / "config/brands.yaml"
+        self.sources(rule, source(20))
+        write_text(path, yaml_text([brand]))
+        check_brands(self.root)
+
+        for lang, texts in (("en", {"company": "Different"}), ("zh-CN", {})):
+            with self.subTest(lang=lang):
+                edited = copy.deepcopy(rule)
+                edited["i18n"][lang].update(texts)
+                if not texts:
+                    del edited["i18n"][lang]
+                self.sources(edited, source(20))
+                with self.assertRaisesRegex(RuleError, rf"i18n\.{lang}\.company"):
+                    check_brands(self.root)
+
+        self.sources(rule, source(20))
+        write_text(path, "[]\n")
+        with self.assertRaisesRegex(RuleError, "rule 10 has a company"):
+            check_brands(self.root)
+
+    def test_brand_map_rejects_unknown_duplicate_or_unsorted_ids(self):
+        rows = [source(rule_id) for rule_id in (10, 20)]
+        for rule in rows:
+            rule["i18n"]["en"]["company"] = "Example"
+            rule["i18n"]["zh-CN"] = {"company": "示例"}
+        self.sources(*rows)
+        brand = {"id": "example", "name": {"en": "Example", "zh-CN": "示例"}, "rules": [10]}
+        path = self.root / "config/brands.yaml"
+        for entries, message in (
+            ([dict(brand, rules=[30])], "unknown rule id 30"),
+            ([brand, dict(brand, id="other")], "rule 10 is already assigned"),
+            ([dict(brand, rules=[10, 10])], "rule ids must be sorted and unique"),
+            ([dict(brand, rules=[20, 10])], "rule ids must be sorted and unique"),
+            ([brand, dict(brand, rules=[20])], "brand ids must be sorted and unique"),
+            ([dict(brand, id="other"), dict(brand, rules=[20])], "brand ids must be sorted and unique"),
+            ([dict(brand, id="Bad_id")], "lowercase kebab-case"),
+            ([dict(brand, rules=[True])], "positive rule ids"),
+            ([dict(brand, icon="icon.svg")], "unexpected field icon"),
+        ):
+            with self.subTest(message=message, entries=entries):
+                write_text(path, yaml_text(entries))
+                with self.assertRaisesRegex(RuleError, message):
+                    check_brands(self.root)
+
+    def test_validate_cli_checks_brand_coverage_in_both_modes(self):
+        rule = source()
+        rule["i18n"]["zh-CN"] = {"company": "示例"}
+        self.sources(rule)
+        for flags in ([], ["--check"]):
+            with self.subTest(flags=flags):
+                command = [sys.executable, str(ROOT / "scripts/rules/validate.py"),
+                           "--root", str(self.root), *flags]
+                result = subprocess.run(command, capture_output=True, text=True, cwd=ROOT)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("rule 10 has a company", result.stderr)
 
     def test_top_level_company_is_rejected(self):
         rule = source()
