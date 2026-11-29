@@ -1,19 +1,19 @@
 # Component coverage
 
-Repositories: 535
+Repositories: 576
 
 | Capability | Repositories |
 | --- | ---: |
 | central-search | 1 |
 | google-index | 1 |
 | listing | 69 |
-| metadata | 390 |
+| metadata | 392 |
 | mirror | 48 |
-| nexus3 | 32 |
+| nexus3 | 34 |
 
-Artifacts: 33820
-Artifacts with components: 6038
-Components: 28124
+Artifacts: 33827
+Artifacts with components: 6040
+Components: 28133
 
 Components are unique (name, type) pairs per artifact, across fetched versions.
 
@@ -476,6 +476,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.audioburst | 9 | 0 | 9 | com.audioburst.media (3), androidx.startup (2), com.audioburst.audioburst_player (2), androidx.media.session (1), com.audioburst.player (1) |  |
 | com.azure.android | 9 | 0 | 9 | com.azure.android (9) |  |
 | com.bringg | 9 | 0 | 9 | driver_sdk.connection.services (2), driver_sdk.services (2), androidx.core.content (1), driver_sdk.analytics (1), driver_sdk.connection.long_process_request (1), driver_sdk.location.activityDetection (1), driver_sdk.location.geofence (1) |  |
+| com.cometchat | 9 | 0 | 9 | com.cometchat.chatuikit (5), androidx.core.content (1), com.cometchat.calls (1), com.cometchat.pro (1), com.oney.WebRTCModule (1) |  |
 | com.dataroid.android | 9 | 0 | 9 | com.commencis.appconnect (9) |  |
 | com.estmob.android | 9 | 0 | 9 | com.estmob.sdk (9) |  |
 | com.evernote | 9 | 0 | 9 | com.evernote.android (7), com.evernote.client (2) |  |
@@ -1090,6 +1091,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | androidx.camera | 3 | 0 | 3 | androidx.camera.core (2), androidx.camera.featurecombinationquery (1) |  |
 | androidx.compose.runtime | 3 | 0 | 3 | androidx.compose.runtime (2), androidx.startup (1) |  |
 | androidx.credentials.providerevents | 3 | 0 | 3 | androidx.credentials.providerevents (3) |  |
+| androidx.glance.adaptive | 3 | 0 | 3 | androidx.glance.adaptive (3) |  |
 | androidx.test | 3 | 0 | 3 | androidx.test.core (3) |  |
 | androidx.xr.projected | 3 | 0 | 3 | androidx.xr.projected (3) |  |
 | app.alan | 3 | 0 | 3 | com.alan.alansdk (3) |  |
@@ -1358,7 +1360,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | androidx.biometric | 2 | 0 | 2 | androidx.biometric (1), androidx.biometric.internal (1) |  |
 | androidx.compose.ui | 2 | 0 | 2 | androidx.activity (1), androidx.compose.ui (1) |  |
 | androidx.emoji2 | 2 | 0 | 2 | androidx.startup (2) |  |
-| androidx.glance.adaptive | 2 | 0 | 2 | androidx.glance.adaptive (2) |  |
 | androidx.health | 2 | 0 | 2 | androidx.health.platform (1), androidx.health.services (1) |  |
 | androidx.profileinstaller | 2 | 0 | 2 | androidx.profileinstaller (1), androidx.startup (1) |  |
 | androidx.wear | 2 | 0 | 2 | androidx.wear.watchface (2) |  |
@@ -1918,7 +1919,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.cloudrail | 1 | 0 | 1 | com.cloudrail.si (1) |  |
 | com.cmcim.uprtc.android | 1 | 0 | 1 | com.cmcim.uprtc (1) |  |
 | com.coilads | 1 | 0 | 1 | com.coilads.core (1) |  |
-| com.cometchat | 1 | 0 | 1 | com.cometchat.pro (1) |  |
 | com.connectedinteractive | 7 | 6 | 1 | com.connectedinteractive.connectadsdk (1) | 27 |
 | com.contentsquare.android | 9 | 8 | 1 | androidx.startup (1) | 484 |
 | com.cookpad.puree | 1 | 0 | 1 | androidx.startup (1) |  |
@@ -5115,6 +5115,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.hwangjr.proguard | 0 | 0 | 0 |  |  |
 | com.hwangjr.rxbus | 0 | 0 | 0 |  |  |
 | com.hwangjr.utils | 0 | 0 | 0 |  |  |
+| com.hyman | 0 | 0 | 0 |  |  |
 | com.hyperether | 0 | 0 | 0 |  |  |
 | com.i18next | 0 | 0 | 0 |  |  |
 | com.iamnbty | 0 | 0 | 0 |  |  |
@@ -6808,6 +6809,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.yoti.mobile.android.core | 0 | 0 | 0 |  |  |
 | com.yoti.mobile.android.keys | 0 | 0 | 0 |  |  |
 | com.yoti.mobile.mpp | 0 | 0 | 0 |  |  |
+| com.youth.banner | 0 | 0 | 0 |  |  |
 | com.youview | 0 | 0 | 0 |  |  |
 | com.youzan | 0 | 0 | 0 |  |  |
 | com.youzanyun.open.mobile | 0 | 0 | 0 |  |  |
