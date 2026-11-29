@@ -1,0 +1,14 @@
+recommendToBlock: false
+contributor: blocker-component-index
+lastUpdateTime: '2026-11-28T21:37:36Z'
+i18n:
+  en:
+    description: Sr. Pago’s WPOS payment SDK reads the last known location and starts fused or Android
+      LocationManager updates in LocationUpdateService. BaseReader and ParserRequestFactory read getLastLocation()
+      for payment requests, and PaymentService stops the service after payment.
+    disableEffect: Blocking it can omit location data from Sr. Pago payment requests and affect payment
+      flows that use those coordinates.
+  zh-CN:
+    description: Sr. Pago 的 WPOS 支付 SDK 会在 LocationUpdateService 中读取最近一次已知位置，并通过融合定位或 Android LocationManager
+      获取更新。BaseReader 和 ParserRequestFactory 会在支付请求中读取 getLastLocation()，PaymentService 则会在支付后停止此服务。
+    disableEffect: 停用后，Sr. Pago 支付请求可能缺少位置信息，并影响依赖这些坐标的支付流程。

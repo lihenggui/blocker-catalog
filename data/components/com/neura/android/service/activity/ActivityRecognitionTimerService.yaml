@@ -1,0 +1,14 @@
+recommendToBlock: false
+contributor: blocker-component-index
+lastUpdateTime: '2026-11-28T21:37:36Z'
+i18n:
+  en:
+    description: Neura Android SDK’s ActivityRecognitionTimerService accepts an ACTIVITY_DATA JSON intent,
+      reads activity metadata, and schedules ActivityRecognitionIntentService to start at the next minute
+      boundary. In the analyzed version, that destination service’s onHandleIntent() is empty.
+    disableEffect: Blocking it prevents this Neura activity-recognition timer callback from being scheduled
+      and may interrupt the SDK’s recognition processing.
+  zh-CN:
+    description: Neura Android SDK 的 ActivityRecognitionTimerService 会接收包含 ACTIVITY_DATA 的 JSON Intent，读取活动元数据，并安排
+      ActivityRecognitionIntentService 在下一分钟整启动。在分析的版本中，目标服务的 onHandleIntent() 方法为空。
+    disableEffect: 停用后，Neura 无法安排此活动识别定时回调，可能中断 SDK 的识别处理流程。

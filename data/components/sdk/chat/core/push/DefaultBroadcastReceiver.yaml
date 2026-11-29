@@ -1,0 +1,13 @@
+recommendToBlock: false
+contributor: blocker-component-index
+lastUpdateTime: '2026-11-28T21:37:36Z'
+i18n:
+  en:
+    description: Chat SDK's Firebase push receiver passes each incoming broadcast to registered BroadcastHandlers
+      while ChatSDK is valid. Its Firebase handler can open the chat database, honor muted threads, and
+      display a message notification that opens the splash or chat screen.
+    disableEffect: Blocking it can stop incoming Firebase chat pushes from reaching the SDK notification
+      and chat-navigation handlers.
+  zh-CN:
+    description: Chat SDK 的 Firebase 推送接收器会在 ChatSDK 有效时，将收到的广播依次交给已注册的 BroadcastHandler。Firebase 消息处理器可打开聊天数据库、遵守会话免打扰设置，并创建可跳转至启动页或聊天页的消息通知。
+    disableEffect: 停用后，Firebase 聊天推送可能无法到达 SDK 的通知和聊天导航处理器。
