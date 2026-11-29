@@ -19,9 +19,11 @@ Published app data comes from this repository's releases, and
 | `upstream/exodus/` | Trimmed tracker snapshot, reviewed exclusions, and link candidates |
 | `evidence/prefixes.json` | Package-prefix attribution |
 | `evidence/reports/` | Component coverage reports |
-| `config/brands.yaml` | Reviewed company names and their SDK rule IDs |
+| `config/brands.yaml` | Reviewed company names, SDK rule IDs, and brand icon sources |
+| `config/icons.yaml` | Sources and licenses for product and other non-brand icons |
 | `config/` | Repository seeds, SDK group overrides, and reviewed functional prefixes |
 | `scripts/rules/` | Build, validation, Exodus sync and linking, and tests |
+| `scripts/icons/` | SVG icon normalization and safety checks |
 | `scripts/crawl/` | Resumable crawler, fixtures, and tests |
 | `scripts/publish/` | Release publisher and tests |
 | `.github/workflows/` | Validation, publishing, weekly crawler, and weekly Exodus sync |
@@ -61,6 +63,28 @@ the brand has no established Chinese name. Add the rule ID to the matching
 entry in `config/brands.yaml` and keep brand IDs and rule IDs sorted and unique.
 Omit both fields when public sources do not establish the owner. Exodus supplies
 no company field.
+
+Set `iconUrl: icon/<file>` to use an icon from `data/icons/`. Prefer the
+product's own mark when users know an SDK by its product name. For a company
+icon, add `icon`, `iconSource`, and `iconLicense` together to its entry in
+`config/brands.yaml`. Set `icon` to the filename. List each other icon once in
+`config/icons.yaml` with `file`, `source`, and `license`. For a retained
+legacy icon with unverified origin, use `unknown` for the source and license.
+
+Prefer [Simple Icons](https://github.com/simple-icons/simple-icons), then an
+official brand or media kit or developer documentation that publishes the
+mark, then a licensed Wikimedia Commons file. Record the exact source page or
+file, including the Simple Icons version or commit, and its license or stated
+usage terms. Use a square symbol in the brand's colors. Check it at 48 px on
+`#FFFBFE` and `#1C1B1F`. When a monochrome mark falls below 3:1 contrast on
+either surface, use the official app icon or put the white symbol at about 70%
+of the side on a brand-color square with a 20% corner radius.
+
+Run `python3 scripts/icons/normalize.py SOURCE OUTPUT` to pad and clean SVGs.
+For a single-path Simple Icons mark, pass `--brand-color '#RRGGBB'` to apply its
+published hex and add a contrast tile when needed. SVG files use a square
+viewBox and fit within 32 KiB. Validation rejects scripts, event handlers,
+external references, raster content, stylesheets, and editor metadata.
 
 The build merges upstream signatures before local signatures. Code keywords
 are compared with trailing dots removed and local spellings take precedence.

@@ -30,6 +30,7 @@ from rulelib import (
 )
 from sync_exodus import EXODUS_URL, fetch_trackers, sync
 from validate import check_brands, check_determinism, check_v2
+from scripts.icons.normalize import SvgError, normalize_svg, validate_svg
 
 
 def tracker(tracker_id, name, code, network=""):
@@ -59,6 +60,7 @@ class PipelineTests(unittest.TestCase):
         self.out = self.root / "out"
         write_text(self.root / "legacy/components.sha256", "")
         write_text(self.root / "config/brands.yaml", "[]\n")
+        write_text(self.root / "config/icons.yaml", "[]\n")
         self.quiet_out = contextlib.redirect_stdout(io.StringIO())
         self.quiet_err = contextlib.redirect_stderr(io.StringIO())
         self.quiet_out.__enter__()
@@ -615,12 +617,94 @@ class PipelineTests(unittest.TestCase):
             ([dict(brand, id="other"), dict(brand, rules=[20])], "brand ids must be sorted and unique"),
             ([dict(brand, id="Bad_id")], "lowercase kebab-case"),
             ([dict(brand, rules=[True])], "positive rule ids"),
-            ([dict(brand, icon="icon.svg")], "unexpected field icon"),
+            ([dict(brand, icon="icon.svg")], "missing fields: iconLicense, iconSource"),
         ):
             with self.subTest(message=message, entries=entries):
                 write_text(path, yaml_text(entries))
                 with self.assertRaisesRegex(RuleError, message):
                     check_brands(self.root)
+
+    def test_icon_inventory_covers_brand_and_product_files_and_rule_references(self):
+        rule = source()
+        rule["i18n"]["en"]["company"] = "Example"
+        rule["i18n"]["zh-CN"] = {"company": "示例"}
+        rule["iconUrl"] = "icon/product.svg"
+        brand = {"id": "example", "name": {"en": "Example", "zh-CN": "示例"}, "rules": [10],
+                 "icon": "example.svg", "iconSource": "https://example.test/icon", "iconLicense": "CC0-1.0"}
+        product = {"file": "product.svg", "source": "unknown", "license": "unknown"}
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24Z"/></svg>'
+        brand_path = self.root / "config/brands.yaml"
+        product_path = self.root / "config/icons.yaml"
+        self.sources(rule)
+        write_text(brand_path, yaml_text([brand]))
+        write_text(product_path, yaml_text([product]))
+        with self.assertRaisesRegex(RuleError, "brand 'example' references missing icon"):
+            check_brands(self.root)
+
+        for file in ("example.svg", "product.svg"):
+            write_text(self.root / "data/icons" / file, svg)
+        check_brands(self.root)
+
+        for entries, message in (
+            ([], "icons missing source metadata: product.svg"),
+            ([product, product], "already listed by config/icons.yaml"),
+            ([product, dict(product, file="example.svg")], "already listed by brand"),
+        ):
+            with self.subTest(message=message):
+                write_text(product_path, yaml_text(entries))
+                with self.assertRaisesRegex(RuleError, message):
+                    check_brands(self.root)
+
+        write_text(product_path, yaml_text([product]))
+        self.sources(dict(rule, iconUrl="icon/missing.svg"))
+        with self.assertRaisesRegex(RuleError, "rule 10 references missing icon"):
+            check_brands(self.root)
+
+    def test_svg_checks_reject_unsafe_or_non_square_files(self):
+        def svg(content="", attrs='viewBox="0 0 24 24"'):
+            return f'<svg xmlns="http://www.w3.org/2000/svg" {attrs}>{content}</svg>'.encode()
+
+        for data, message in (
+            (svg(attrs='viewBox="0 0 24 12"'), "must be square"),
+            (svg(attrs='viewBox="0 0 24 24" width="25px"'), "exceeds the viewBox"),
+            (svg(attrs='viewBox="0 0 0 0"'), "positive dimensions"),
+            (svg("<script/>"), "script"),
+            (svg("<foreignObject/>"), "foreignObject"),
+            (svg('<path onload="run()"/>'), "onload"),
+            (svg('<use href="https://example.test/a.svg#ok"/>'), "external reference"),
+            (svg('<image href="data:image/png;base64,abc"/>'), "image"),
+            (svg('<path fill="url(https://example.test/a.svg)"/>'), "local url"),
+            (svg("<style/>"), "style"),
+            (svg('<path style="fill:red"/>'), "style"),
+            (svg("<metadata/>"), "metadata"),
+            (b'<?xml-stylesheet href="https://example.test/a.css"?>' + svg(), "processing instruction"),
+            (b'<!DOCTYPE svg [<!ENTITY test "example">]>' + svg("&test;"), "invalid SVG XML"),
+            (svg("<title>" + "x" * (32 * 1024) + "</title>"), "32 KiB"),
+        ):
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(SvgError, message):
+                    validate_svg(data)
+
+        validate_svg(svg('<defs><path id="mark"/></defs><use href="#mark" fill="url(#paint)"/>'))
+
+    def test_normalize_svg_pads_inlines_and_preserves_mark_geometry(self):
+        source_svg = b"""<svg viewBox="10 20 40 20" width="400" height="200">
+          <style>.mark { fill: #0575BA; }</style>
+          <metadata>editor data</metadata>
+          <path class="mark" d="M10 20h40v20Z"/>
+        </svg>"""
+        normal = normalize_svg(source_svg)
+        self.assertIn(b'viewBox="10 10 40 40"', normal)
+        self.assertIn(b'd="M10 20h40v20Z" fill="#0575BA"', normal)
+        self.assertEqual(normalize_svg(normal), normal)
+
+    def test_normalize_brand_color_adds_a_tile_for_low_contrast(self):
+        mark = b'<svg viewBox="0 0 24 24"><path d="M0 0h24v24Z"/></svg>'
+        normal = normalize_svg(mark, brand_color="#000000")
+        self.assertIn(b'fill="#000000" height="24" rx="4.8"', normal)
+        self.assertIn(b'translate(3.6 3.6) scale(0.7)', normal)
+        self.assertIn(b'fill="#FFFFFF"', normal)
+        self.assertNotIn(b"<rect", normalize_svg(mark, brand_color="#FF5733"))
 
     def test_validate_cli_checks_brand_coverage_in_both_modes(self):
         rule = source()

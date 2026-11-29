@@ -4,6 +4,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,11 +12,15 @@ import yaml
 
 from build import (
     build, check_metadata, check_rule_icons, different_files, file_records, prepare_outputs, read_files,
-    release_files,
+    relative_files, release_files,
 )
 from rulelib import (
     COMPONENT_TEXT_FIELDS, LANGUAGES, ROOT, TEXT_FIELDS, RuleError, UniqueKeyLoader, load_sources,
 )
+
+# The SVG tool is shared with the standalone normalizer.
+sys.path.insert(0, str(ROOT))
+from scripts.icons.normalize import SvgError, validate_svg
 
 RULE_FIELDS = {
     "id": int, "icon": str, "website": str, "keywords": list,
@@ -26,6 +31,8 @@ COMPONENT_FIELDS = {
     "contributor": str, "updatedAt": str, "i18n": dict,
 }
 MANIFEST_FIELDS = {"format": int, "sequence": int, "sourceCommit": str, "publishedAt": str, "files": list}
+BRAND_ICON_FIELDS = dict.fromkeys(("icon", "iconSource", "iconLicense"), str)
+PRODUCT_ICON_FIELDS = dict.fromkeys(("file", "source", "license"), str)
 
 
 def check_fields(obj, fields, required, label):
@@ -56,27 +63,38 @@ def check_order(values, label):
         raise RuleError(f"{label} must be sorted and unique")
 
 
-def check_brands(root):
-    path = Path(root) / "config/brands.yaml"
+def load_list(path):
     try:
-        brands = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        value = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
     except yaml.YAMLError as exc:
         raise RuleError(f"{path}: {exc}") from exc
-    if not isinstance(brands, list):
-        raise RuleError("config/brands.yaml: expected a list of brands")
+    if not isinstance(value, list):
+        raise RuleError(f"{path}: expected a list")
+    return value
 
-    rules = {rule["id"]: rule["i18n"] for _, rule in load_sources(root)}
+
+def check_brands(root):
+    root = Path(root)
+    brands = load_list(root / "config/brands.yaml")
+    sources = [rule for _, rule in load_sources(root)]
+    rules = {rule["id"]: rule["i18n"] for rule in sources}
     fields = {"id": str, "name": dict, "rules": list}
     languages = dict.fromkeys(LANGUAGES, str)
     brand_ids = []
     assigned = {}
+    icons = []
     for brand in brands:
-        check_fields(brand, fields, fields, "brand")
+        check_fields(brand, fields | BRAND_ICON_FIELDS, fields, "brand")
         brand_id = brand["id"]
         label = f"brand {brand_id!r}"
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", brand_id):
             raise RuleError(f"{label}: id must be a lowercase kebab-case slug")
         brand_ids.append(brand_id)
+
+        if BRAND_ICON_FIELDS.keys() & brand.keys():
+            check_fields({key: brand[key] for key in BRAND_ICON_FIELDS if key in brand},
+                         BRAND_ICON_FIELDS, BRAND_ICON_FIELDS, label)
+            icons.append((brand["icon"], brand["iconSource"], brand["iconLicense"], label))
 
         names = brand["name"]
         check_fields(names, languages, languages, f"{label}.name")
@@ -101,6 +119,40 @@ def check_brands(root):
     for rule_id, i18n in rules.items():
         if rule_id not in assigned and any("company" in text for text in i18n.values()):
             raise RuleError(f"rule {rule_id} has a company but is missing from config/brands.yaml")
+    check_icons(root, sources, icons)
+
+
+def check_icons(root, rules, icons):
+    products = load_list(root / "config/icons.yaml")
+    entries = list(icons)
+    for index, product in enumerate(products, start=1):
+        label = f"config/icons.yaml entry {index}"
+        check_fields(product, PRODUCT_ICON_FIELDS, PRODUCT_ICON_FIELDS, label)
+        entries.append((product["file"], product["source"], product["license"], label))
+
+    directory = root / "data/icons"
+    files = {path.as_posix() for path in relative_files(directory)}
+    listed = {}
+    for file, source, license_text, label in entries:
+        if not source.strip() or not license_text.strip():
+            raise RuleError(f"{label}: icon source and license must be nonempty")
+        if file not in files:
+            raise RuleError(f"{label} references missing icon: {file!r}")
+        if file in listed:
+            raise RuleError(f"{label}: icon {file!r} is already listed by {listed[file]}")
+        listed[file] = label
+    if unlisted := files - listed.keys():
+        raise RuleError("icons missing source metadata: " + ", ".join(sorted(unlisted)))
+
+    check_rule_icons([{"id": rule["id"], "icon": rule["iconUrl"]}
+                      for rule in rules if rule.get("iconUrl")],
+                     {f"icon/{file}" for file in files})
+    for file in sorted(files):
+        if Path(file).suffix.lower() == ".svg":
+            try:
+                validate_svg((directory / file).read_bytes())
+            except SvgError as exc:
+                raise RuleError(f"{directory / file}: {exc}") from exc
 
 
 def check_v2(directory):
