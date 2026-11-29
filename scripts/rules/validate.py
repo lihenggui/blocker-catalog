@@ -3,14 +3,19 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+import yaml
 
 from build import (
     build, check_metadata, check_rule_icons, different_files, file_records, prepare_outputs, read_files,
     release_files,
 )
-from rulelib import COMPONENT_TEXT_FIELDS, ROOT, TEXT_FIELDS, RuleError
+from rulelib import (
+    COMPONENT_TEXT_FIELDS, LANGUAGES, ROOT, TEXT_FIELDS, RuleError, UniqueKeyLoader, load_sources,
+)
 
 RULE_FIELDS = {
     "id": int, "icon": str, "website": str, "keywords": list,
@@ -49,6 +54,53 @@ def check_i18n(i18n, text_fields, required_en, label):
 def check_order(values, label):
     if values != sorted(set(values)):
         raise RuleError(f"{label} must be sorted and unique")
+
+
+def check_brands(root):
+    path = Path(root) / "config/brands.yaml"
+    try:
+        brands = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+    except yaml.YAMLError as exc:
+        raise RuleError(f"{path}: {exc}") from exc
+    if not isinstance(brands, list):
+        raise RuleError("config/brands.yaml: expected a list of brands")
+
+    rules = {rule["id"]: rule["i18n"] for _, rule in load_sources(root)}
+    fields = {"id": str, "name": dict, "rules": list}
+    languages = dict.fromkeys(LANGUAGES, str)
+    brand_ids = []
+    assigned = {}
+    for brand in brands:
+        check_fields(brand, fields, fields, "brand")
+        brand_id = brand["id"]
+        label = f"brand {brand_id!r}"
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", brand_id):
+            raise RuleError(f"{label}: id must be a lowercase kebab-case slug")
+        brand_ids.append(brand_id)
+
+        names = brand["name"]
+        check_fields(names, languages, languages, f"{label}.name")
+        if any(not name.strip() for name in names.values()):
+            raise RuleError(f"{label}: names must be nonempty")
+
+        rule_ids = brand["rules"]
+        if not rule_ids or any(type(rule_id) is not int or rule_id <= 0 for rule_id in rule_ids):
+            raise RuleError(f"{label}.rules: expected a nonempty list of positive rule ids")
+        check_order(rule_ids, f"{label} rule ids")
+        for rule_id in rule_ids:
+            if rule_id not in rules:
+                raise RuleError(f"{label}: unknown rule id {rule_id}")
+            if rule_id in assigned:
+                raise RuleError(f"{label}: rule {rule_id} is already assigned to {assigned[rule_id]!r}")
+            assigned[rule_id] = brand_id
+            for lang, name in names.items():
+                if rules[rule_id].get(lang, {}).get("company") != name:
+                    raise RuleError(f"{label}: rule {rule_id} i18n.{lang}.company must equal {name!r}")
+
+    check_order(brand_ids, "brand ids")
+    for rule_id, i18n in rules.items():
+        if rule_id not in assigned and any("company" in text for text in i18n.values()):
+            raise RuleError(f"rule {rule_id} has a company but is missing from config/brands.yaml")
 
 
 def check_v2(directory):
@@ -115,6 +167,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="compare two clean builds and verify the v2 catalog")
     args = parser.parse_args()
     try:
+        check_brands(args.root)
         if args.check:
             check_determinism(args.root)
         else:
