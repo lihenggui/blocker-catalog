@@ -73,18 +73,39 @@ legacy icon with unverified origin, use `unknown` for the source and license.
 
 Prefer [Simple Icons](https://github.com/simple-icons/simple-icons), then an
 official brand or media kit or developer documentation that publishes the
-mark, then a licensed Wikimedia Commons file. Record the exact source page or
-file, including the Simple Icons version or commit, and its license or stated
-usage terms. Use a square symbol in the brand's colors. Check it at 48 px on
-`#FFFBFE` and `#1C1B1F`. When a monochrome mark falls below 3:1 contrast on
-either surface, use the official app icon or put the white symbol at about 70%
-of the side on a brand-color square with a 20% corner radius.
+mark, then a licensed Wikimedia Commons file. Also use logos and favicons
+served by the brand's own site, including inline SVGs, or vector logos and
+launcher icons from its official SDK, sample app, or published SDK artifact.
+Android vector drawables can be converted to SVG with their geometry intact.
+For an offline brand site, use an official page or asset preserved by the
+Wayback Machine. Record the exact source page or file and its license or
+stated usage terms. Include the version or commit for repository and SDK
+assets and the timestamp for Wayback Machine captures.
+
+Use a square symbol in the brand's colors. To extract it from a lockup, use
+a separate element or group that has clear space from the lettering and
+preserve its paths. Use verified artwork and skip logo aggregators,
+wallpaper sites, icon packs, and redrawn, traced, or generated marks. Check
+the icon at 48 px on `#FFFBFE` and `#1C1B1F`. When a monochrome mark falls
+below 3:1 contrast on either surface, use the official app icon or put the
+white symbol at about 70% of the side on a brand-color square with a 20%
+corner radius. For a wordmark-only brand, prefer its official vector app
+icon. Otherwise use the official wordmark paths in white on the same tile
+if it has at most five characters and is legible at 48 px.
 
 Run `python3 scripts/icons/normalize.py SOURCE OUTPUT` to pad and clean SVGs.
-For a single-path Simple Icons mark, pass `--brand-color '#RRGGBB'` to apply its
-published hex and add a contrast tile when needed. SVG files use a square
-viewBox and fit within 32 KiB. Validation rejects scripts, event handlers,
-external references, raster content, stylesheets, and editor metadata.
+For a single-path mark, pass `--brand-color '#RRGGBB'` to apply its published
+hex and add a contrast tile when needed. Add `--contrast-tile` for a wordmark
+that requires the tile at any contrast ratio. SVG files use a square viewBox
+and fit within 32 KiB. SVG validation rejects scripts, event handlers, external
+references, raster content, stylesheets, and editor metadata.
+
+When the permitted sources offer no eligible vector, use an official PNG
+from the brand's site, press material, SDK repository, or its own app's store
+listing. Start with an image at least 256 × 256 px that is square or can be
+padded to square and uses transparency or the official app-icon background.
+Save it as a lossless 256 × 256 PNG under 64 KiB with metadata removed.
+Leave the rule without an icon if you cannot verify a suitable mark.
 
 The build merges upstream signatures before local signatures. Code keywords
 are compared with trailing dots removed and local spellings take precedence.

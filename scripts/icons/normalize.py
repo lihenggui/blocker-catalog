@@ -172,7 +172,7 @@ def format_number(value):
     return format(value, ".15g")
 
 
-def apply_brand_color(root, color, box):
+def apply_brand_color(root, color, box, *, contrast_tile):
     if not re.fullmatch(r"#[a-fA-F0-9]{6}", color):
         raise SvgError("brand color must be a six-digit hex code")
     marks = [child for child in root if child.tag not in (f"{{{SVG}}}title", f"{{{SVG}}}desc")]
@@ -180,7 +180,7 @@ def apply_brand_color(root, color, box):
         raise SvgError("--brand-color requires a single path")
     mark = marks[0]
     mark.set("fill", color.upper())
-    if min(contrast(color, surface) for surface in SURFACES) >= 3:
+    if not contrast_tile and min(contrast(color, surface) for surface in SURFACES) >= 3:
         return
 
     x, y, side, _ = box
@@ -196,7 +196,9 @@ def apply_brand_color(root, color, box):
     group.append(mark)
 
 
-def normalize_svg(data, *, brand_color=None):
+def normalize_svg(data, *, brand_color=None, contrast_tile=False):
+    if contrast_tile and brand_color is None:
+        raise SvgError("--contrast-tile requires --brand-color")
     root = parse_svg(data)
     if "viewBox" not in root.attrib:
         width, height = (pixel_length(root.get(key, "")) for key in ("width", "height"))
@@ -215,7 +217,7 @@ def normalize_svg(data, *, brand_color=None):
     box = x - (side - width) / 2, y - (side - height) / 2, side, side
     root.set("viewBox", " ".join(map(format_number, box)))
     if brand_color is not None:
-        apply_brand_color(root, brand_color, box)
+        apply_brand_color(root, brand_color, box, contrast_tile=contrast_tile)
 
     for element in root.iter():
         attributes = sorted(element.attrib.items())
@@ -235,9 +237,12 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--brand-color", help="six-digit brand hex for a single-path SVG")
+    parser.add_argument("--contrast-tile", action="store_true",
+                        help="always use a contrast tile with --brand-color")
     args = parser.parse_args()
     try:
-        args.output.write_bytes(normalize_svg(args.source.read_bytes(), brand_color=args.brand_color))
+        args.output.write_bytes(normalize_svg(args.source.read_bytes(), brand_color=args.brand_color,
+                                              contrast_tile=args.contrast_tile))
     except (OSError, SvgError) as exc:
         parser.exit(1, f"ERROR: {args.source}: {exc}\n")
 
