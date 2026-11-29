@@ -706,6 +706,19 @@ class PipelineTests(unittest.TestCase):
         self.assertIn(b'fill="#FFFFFF"', normal)
         self.assertNotIn(b"<rect", normalize_svg(mark, brand_color="#FF5733"))
 
+    def test_normalize_can_require_a_contrast_tile_for_a_wordmark(self):
+        mark = b'<svg viewBox="10 20 40 12"><path d="M10 20h40v12Z"/></svg>'
+        self.assertNotIn(b"<rect", normalize_svg(mark, brand_color="#415FFF"))
+
+        normal = normalize_svg(mark, brand_color="#415FFF", contrast_tile=True)
+
+        self.assertIn(b'viewBox="10 6 40 40"', normal)
+        self.assertIn(b'fill="#415FFF" height="40" rx="8"', normal)
+        self.assertIn(b'translate(9 7.8) scale(0.7)', normal)
+        self.assertIn(b'd="M10 20h40v12Z" fill="#FFFFFF"', normal)
+        with self.assertRaisesRegex(SvgError, "--contrast-tile requires --brand-color"):
+            normalize_svg(mark, contrast_tile=True)
+
     def test_validate_cli_checks_brand_coverage_in_both_modes(self):
         rule = source()
         rule["i18n"]["zh-CN"] = {"company": "示例"}
