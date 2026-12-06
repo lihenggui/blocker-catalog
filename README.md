@@ -214,9 +214,11 @@ or [GitLab](https://gitlab.com/mercuryli/blocker-catalog/-/releases/permalink/la
 
 The weekly and manually dispatched workflow fetches one snapshot, links
 existing rules conservatively, and imports eligible unlinked trackers. It
-validates the result and opens or updates a pull request from
-`automation/sync-exodus`. The tracker endpoint is public and needs no API
-key. The fetch step sends `EXODUS_API_TOKEN` only when that secret exists.
+opens or updates a pull request from `automation/sync-exodus` and merges it
+when the tests and `validate.py --check` pass. A pull request opened with the
+workflow token starts no other workflow, so the job runs these checks itself
+and then starts the publish workflow. The tracker endpoint is public and needs
+no API key. The fetch step sends `EXODUS_API_TOKEN` only when that secret exists.
 
 ```sh
 python3 scripts/rules/sync_exodus.py --snapshot-only --summary-file .local/exodus-fetch.md
@@ -241,7 +243,7 @@ app IDs only to eligible trackers with nonempty code signatures.
 Use `upstream/exodus/ignore.yaml` to record reviewed exclusions as
 `{id, reason}` entries. Exodus tracker 363 (Pangle) is excluded because its
 signature covers the ByteDance namespace. Keep the specific reviewed local
-Pangle keywords. Review new rules for translations and safety before merging.
+Pangle keywords. Review imported rules for translations and safety after they merge.
 Linking preserves app IDs and local text and safety decisions. If an upstream
 tracker disappears, the rule retains its local data and validation warns.
 
