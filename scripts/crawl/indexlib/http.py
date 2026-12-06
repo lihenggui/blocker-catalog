@@ -21,7 +21,8 @@ class DeadlineReached(Exception):
 
 
 class DownloadTooLarge(ValueError):
-    pass
+    def __init__(self, url, limit):
+        super().__init__(f"Response exceeds {limit} bytes: {url}")
 
 
 @dataclass
@@ -120,7 +121,7 @@ class HttpClient:
                 self.pause(retry_delay({}, attempt, self.wall()))
                 continue
             if len(response.body) > limit:
-                raise DownloadTooLarge(url)
+                raise DownloadTooLarge(url, limit)
             if host == "api.github.com":
                 resource = "search" if search else "core"
                 try:
@@ -157,7 +158,7 @@ class HttpClient:
         with stream:
             length = stream.headers.get("Content-Length")
             if length and int(length) > limit:
-                raise DownloadTooLarge(url)
+                raise DownloadTooLarge(url, limit)
             body = bytearray()
             while True:
                 self.check()
@@ -166,7 +167,7 @@ class HttpClient:
                     break
                 body.extend(chunk)
                 if len(body) > limit:
-                    raise DownloadTooLarge(url)
+                    raise DownloadTooLarge(url, limit)
             return Response(stream.code, dict(stream.headers), bytes(body))
 
 

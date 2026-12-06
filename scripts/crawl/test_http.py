@@ -79,7 +79,7 @@ class HttpTests(FixtureTest):
 
     def test_given_oversized_body_when_downloaded_then_size_limit_is_enforced(self):
         client = self.client([response(b"12345")])
-        with self.assertRaises(DownloadTooLarge):
+        with self.assertRaisesRegex(DownloadTooLarge, r"exceeds 4 bytes: https://repo\.example/a$"):
             client.get("https://repo.example/a", limit=4)
 
     def test_given_persistent_server_error_when_requested_then_retry_count_is_bounded(self):
