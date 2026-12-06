@@ -96,6 +96,23 @@ Prefix-only, multiple-tracker, and multiple-local-rule matches need human review
 - 513: Woosmap Geofencing
 - 514: ProxSee
 - 515: Appier
+- 516: Alliance SSP
+- 517: VLion Ads
+- 518: LTMB Ads
+- 519: Gameley TemplateSDK Ads
+- 520: CJ Mobile Ads
+- 521: Baihe Ads
+- 522: NetEase Cloud Music advertisement
+- 523: Coolapk advertisement
+- 524: Shuqi Novel advertisement
+- 525: Xiaohongshu advertisement
+- 526: Xianyu advertisement
+- 527: Qidian advertisement
+- 528: Dianping advertisement
+- 529: Baidu advertisement
+- 530: Meituan advertisement
+- 531: Yupao advertisement
+- 532: HeyTap Theme Store advertisement
 
 ## Ignored trackers
 
