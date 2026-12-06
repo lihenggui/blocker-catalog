@@ -15,11 +15,11 @@ jobs:
   crawl:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
           persist-credentials: true
-      - uses: actions/setup-python@v5.6.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - run: python -m pip install -r scripts/requirements.txt
@@ -35,7 +35,7 @@ jobs:
               exit "$status"
             fi
           fi
-      - uses: actions/cache@v4.2.3
+      - uses: actions/cache@v6.1.0
         with:
           path: .cache/manifests/
           key: crawl-${{ github.run_id }}
