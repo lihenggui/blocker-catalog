@@ -1,6 +1,6 @@
 # Component coverage
 
-Repositories: 576
+Repositories: 606
 
 | Capability | Repositories |
 | --- | ---: |
@@ -11,9 +11,9 @@ Repositories: 576
 | mirror | 48 |
 | nexus3 | 34 |
 
-Artifacts: 33827
+Artifacts: 33849
 Artifacts with components: 6040
-Components: 28133
+Components: 28134
 
 Components are unique (name, type) pairs per artifact, across fetched versions.
 
@@ -1387,6 +1387,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.adevinta.android | 2 | 0 | 2 | com.adevinta.android (2) |  |
 | com.adyen.threeds | 2 | 0 | 2 | com.adyen.threeds2 (2) |  |
 | com.ageet.filelogprovider | 2 | 0 | 2 | com.ageet.filelogprovider (2) |  |
+| com.ale | 2 | 0 | 2 | com.ale.infra (1), com.ale.rainbowsdk (1) |  |
 | com.alemira | 2 | 0 | 2 | com.doubletapp.examusvideolib (2) |  |
 | com.aliyun.rum | 2 | 0 | 2 | com.alibabacloud.rum (2) |  |
 | com.allihoopa.allihoopa-android | 2 | 0 | 2 | android.support.v4 (1), com.allihoopa.sdk (1) |  |
@@ -1876,7 +1877,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.ad-pole.android | 1 | 0 | 1 | com.adpole.sdk (1) |  |
 | com.adyen.issuing | 1 | 0 | 1 | com.adyen.issuing (1) |  |
 | com.aerosync | 1 | 0 | 1 | com.aerosync.bank_link_sdk (1) |  |
-| com.ale | 1 | 0 | 1 | com.ale.infra (1) |  |
 | com.alexstyl | 1 | 0 | 1 | com.alexstyl.warden (1) |  |
 | com.alibaba.android | 1 | 0 | 1 | com.android.dingtalk (1) |  |
 | com.aliyun.openservices | 1 | 0 | 1 | com.aliyun.sls (1) |  |
@@ -3939,6 +3939,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.github.CymChad | 0 | 0 | 0 |  |  |
 | com.github.DaviddeMiguel | 0 | 0 | 0 |  |  |
 | com.github.DeweyReed | 0 | 0 | 0 |  |  |
+| com.github.Fox2Code.AndroidANSI | 0 | 0 | 0 |  |  |
 | com.github.Foysalofficial | 0 | 0 | 0 |  |  |
 | com.github.HaarigerHarald | 0 | 0 | 0 |  |  |
 | com.github.Hector1990 | 0 | 0 | 0 |  |  |
@@ -6386,6 +6387,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.sumup.fiscalizationeventjournal | 0 | 0 | 0 |  |  |
 | com.sumup.fraud-detection | 0 | 0 | 0 |  |  |
 | com.sumup.identity | 0 | 0 | 0 |  |  |
+| com.sumup.invoices | 0 | 0 | 0 |  |  |
 | com.sumup.loyalty | 0 | 0 | 0 |  |  |
 | com.sumup.observability | 0 | 0 | 0 |  |  |
 | com.sumup.payments-self-service | 0 | 0 | 0 |  |  |
