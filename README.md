@@ -272,7 +272,10 @@ in `repositories.json`, and progress in `state/progress.json` under
 `--state-dir`. It stops at `--max-minutes` and resumes from the saved state.
 The workflow keeps the latest checkpoint as a single commit on `crawl-state`
 and caches extracted manifests in `.cache/manifests/`. Evidence changes open
-or update a pull request from `automation/crawl`.
+or update a pull request from `automation/crawl`. The job runs the same checks
+as the Exodus sync and merges the pull request when they pass and the crawl
+reported no failure. After a failed crawl the pull request stays open, and the
+next successful crawl updates and merges it.
 
 For a local run, use `.crawl-state/` or pass a separate state path. To
 resume the published checkpoint, check out `crawl-state` into that directory
@@ -284,4 +287,7 @@ python3 scripts/crawl/crawl.py all --max-minutes 60
 
 GitHub code search uses `CODE_SEARCH_TOKEN` when configured and falls back to
 `GITHUB_TOKEN`. Both automation workflows use the repository setting that
-allows GitHub Actions to create pull requests.
+allows GitHub Actions to create pull requests. They merge through
+`.github/actions/merge-update`, which also starts the publish workflow when
+`PUBLISH_ENABLED` is `true`, because a merge made with the workflow token
+does not trigger it. Publishing also mirrors `main` to GitLab.

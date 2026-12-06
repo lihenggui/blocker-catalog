@@ -7,6 +7,7 @@ on:
 
 concurrency: crawl
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -64,7 +65,16 @@ jobs:
           if [ -n "$(git status --porcelain -- evidence/)" ]; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
+      # The workflow token's pull request starts no other workflow, so run validate.yml's checks here.
+      - name: Check the evidence update
+        if: steps.evidence.outputs.changed == 'true'
+        run: |
+          python -m unittest discover -s scripts/rules -p 'test_*.py'
+          python -m unittest discover -s scripts/crawl -p 'test_*.py'
+          python -m unittest discover -s scripts/publish -p 'test_*.py'
+          python scripts/rules/validate.py --check
       - uses: peter-evans/create-pull-request@v8.1.1
+        id: pr
         if: steps.evidence.outputs.changed == 'true'
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -74,9 +84,17 @@ jobs:
           commit-message: |
             Update component evidence
 
-            Record the latest package-prefix and coverage results for review.
+            Record the latest package-prefix and coverage results.
           body: 'Update package-prefix attribution and component coverage from the crawler.'
           add-paths: evidence/
+      # A failed crawl leaves its pull request open; the next successful crawl updates and merges it.
+      - name: Merge the checked update
+        if: steps.crawl.outcome == 'success' && steps.pr.outputs.pull-request-number != ''
+        uses: ./.github/actions/merge-update
+        with:
+          pull-request-number: ${{ steps.pr.outputs.pull-request-number }}
+          head-sha: ${{ steps.pr.outputs.pull-request-head-sha }}
+          publish: ${{ vars.PUBLISH_ENABLED }}
       - name: Report crawler failure
         if: steps.crawl.outcome == 'failure'
         run: exit 1

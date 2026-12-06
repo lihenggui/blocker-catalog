@@ -1,0 +1,39 @@
+name: Merge a checked update
+description: >-
+  Merge a pull request opened with the workflow token at the commit the job
+  checked, then start the publish run that such a merge does not trigger.
+inputs:
+  pull-request-number:
+    description: Pull request to merge
+    required: true
+  head-sha:
+    description: Commit the job checked; the merge fails if the branch has moved
+    required: true
+  publish:
+    description: Start publish.yml after the merge when 'true'
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Merge the pull request
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ inputs.pull-request-number }}
+        HEAD_SHA: ${{ inputs.head-sha }}
+      run: |
+        # GitHub may still be computing mergeability for a pull request it has just opened.
+        for _ in 1 2 3; do
+          if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --delete-branch --match-head-commit "$HEAD_SHA"; then
+            exit 0
+          fi
+          sleep 15
+        done
+        exit 1
+    # Publishing also mirrors main to GitLab, so it runs after every merge.
+    - name: Publish
+      if: inputs.publish == 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main
