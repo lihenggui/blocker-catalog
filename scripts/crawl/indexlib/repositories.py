@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from urllib.parse import quote, urlencode, urljoin, urlsplit
 from xml.etree.ElementTree import ParseError as ET_ERROR
 from defusedxml.common import DefusedXmlException
-from .http import within_share
+from .http import DownloadTooLarge, within_share
 from .parsing import BUILTINS, metadata, xml
 from .versions import ordered
 from .storage import checkpointed, timestamp, valid_coordinate
@@ -88,18 +88,28 @@ def metadata_url(repository, coordinate):
     return repository + "/" + group.replace(".", "/") + "/" + artifact + "/maven-metadata.xml"
 
 
+def _found(client, url):
+    """Return a successful probe answer, or None. An answer too large to read cannot confirm a capability."""
+    try:
+        response = client.get(url)
+    except DownloadTooLarge as exc:
+        LOG.info("Probe ignored an oversized answer: %s", exc)
+        return None
+    return response if response.status == 200 else None
+
+
 def capabilities(url, client):
     if url != CENTRAL:
-        response = client.get(url + "/junit/junit/maven-metadata.xml")
-        if response.status == 200:
+        response = _found(client, url + "/junit/junit/maven-metadata.xml")
+        if response:
             try:
                 coordinate, versions = metadata(response.body)
                 if coordinate == "junit:junit" and versions:
                     return ["mirror"]
             except (ValueError, ET_ERROR, DefusedXmlException):
                 pass
-    response = client.get(url + "/master-index.xml")
-    if response.status == 200:
+    response = _found(client, url + "/master-index.xml")
+    if response:
         try:
             if xml(response.body).tag == "metadata":
                 return ["google-index", "metadata"]
@@ -108,30 +118,30 @@ def capabilities(url, client):
     if url == CENTRAL:
         return ["central-search", "metadata"]
     urls = endpoints(url)
-    response = client.get(urls["nexus3"])
-    if response.status == 200:
+    response = _found(client, urls["nexus3"])
+    if response:
         try:
             if isinstance(response.json().get("items"), list):
                 return ["nexus3", "metadata"]
         except (ValueError, AttributeError):
             pass
-    response = client.get(urls["nexus2"])
-    if response.status == 200:
+    response = _found(client, urls["nexus2"])
+    if response:
         try:
             if xml(response.body).tag in ("searchNGResponse", "search-results"):
                 return ["nexus2", "metadata"]
         except (ValueError, ET_ERROR, DefusedXmlException):
             pass
     for endpoint in urls["artifactory"]:
-        response = client.get(endpoint)
-        if response.status == 200:
+        response = _found(client, endpoint)
+        if response:
             try:
                 if isinstance(response.json().get("files"), list):
                     return ["artifactory", "metadata"]
             except (ValueError, AttributeError):
                 pass
-    response = client.get(url + "/")
-    if response.status == 200 and children(url, response.body):
+    response = _found(client, url + "/")
+    if response and children(url, response.body):
         return ["listing", "metadata"]
     return ["metadata"]
 
@@ -150,7 +160,8 @@ def probe(store, client, **_):
             repository["lastChecked"] = timestamp()
             pending.pop(0)
             failures.pop(url, None)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
+            # Any per-repository failure must leave the queue head, or it blocks every repository behind it.
             failures[url] = failures.get(url, 0) + 1
             pending.pop(0)
             if failures[url] >= 3:

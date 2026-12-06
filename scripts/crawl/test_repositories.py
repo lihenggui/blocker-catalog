@@ -1,7 +1,7 @@
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 from indexlib.discovery import add_repository
-from indexlib.http import DeadlineReached
+from indexlib.http import DeadlineReached, DownloadTooLarge
 from indexlib.parsing import BUILTINS
 from indexlib.repositories import _central_url, capabilities, endpoints, enumerate_artifacts, metadata_url, probe
 from indexlib.storage import Store
@@ -50,6 +50,29 @@ class RepositoryTests(FixtureTest):
         with patch("indexlib.repositories.capabilities", return_value=["metadata"]) as call:
             self.assertTrue(probe(saved, FixtureClient()))
         self.assertEqual(call.call_count, 1)
+
+    def test_given_oversized_directory_listing_when_probed_then_stage_finishes_with_metadata_capability(self):
+        url = self.repository(caps=["listing", "metadata"])
+
+        def handler(target, **kwargs):
+            if target == url + "/":
+                raise DownloadTooLarge(target, 16 * 1024 * 1024)
+            return response(status=404)
+
+        self.assertTrue(probe(self.store, FixtureClient(handler=handler)))
+        saved = Store(self.root)
+        self.assertFalse(saved.state.get("probe"))
+        self.assertEqual(next(item for item in saved.repositories if item["url"] == url)["capabilities"], ["metadata"])
+
+    def test_given_repository_raising_value_error_when_probed_then_later_repositories_are_still_probed(self):
+        first = self.repository()
+        second = self.repository("https://second.example.org/repo")
+        with patch("indexlib.repositories.capabilities", side_effect=[ValueError("fixture parse failure"), ["nexus3", "metadata"]]):
+            self.assertFalse(probe(self.store, FixtureClient()))
+        saved = Store(self.root)
+        self.assertEqual(saved.state["probe"]["queue"], [first])
+        self.assertEqual(saved.state["probe"]["failures"], {first: 1})
+        self.assertEqual(next(item for item in saved.repositories if item["url"] == second)["capabilities"], ["nexus3", "metadata"])
 
     def test_given_metadata_seeds_resolved_elsewhere_and_mirror_when_enumerated_then_only_unresolved_seeds_are_tried(self):
         url = self.repository()
