@@ -16,6 +16,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       pull-requests: write
     steps:
@@ -33,10 +34,15 @@ jobs:
           EXODUS_API_TOKEN: ${{ secrets.EXODUS_API_TOKEN }}
       - run: python scripts/rules/link_exodus.py --summary-file .local/exodus-links.md
       - run: python scripts/rules/sync_exodus.py --from-snapshot --summary-file .local/exodus-sync.md
+      # The workflow token's pull request starts no other workflow, so run validate.yml's checks here.
+      - run: python -m unittest discover -s scripts/rules -p 'test_*.py'
+      - run: python -m unittest discover -s scripts/crawl -p 'test_*.py'
+      - run: python -m unittest discover -s scripts/publish -p 'test_*.py'
       - run: python scripts/rules/validate.py --check
       - name: Compose Exodus summary
         run: cat .local/exodus-fetch.md .local/exodus-links.md .local/exodus-sync.md > .local/exodus-pr-body.md
       - uses: peter-evans/create-pull-request@v8.1.1
+        id: pr
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/sync-exodus
@@ -45,9 +51,32 @@ jobs:
           commit-message: |
             Update Exodus tracker snapshot and rules
 
-            Record upstream signature changes and candidate rule updates for review.
+            Record upstream signature changes and candidate rule updates.
           body-path: .local/exodus-pr-body.md
           add-paths: |
             upstream/exodus/trackers.json
             upstream/exodus/link_candidates.md
             data/rules/*.yaml
+      # The number is set only while the branch differs from main.
+      - name: Merge the checked update
+        id: merge
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          HEAD_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+        run: |
+          # GitHub may still be computing mergeability for a pull request it has just opened.
+          for _ in 1 2 3; do
+            if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --delete-branch --match-head-commit "$HEAD_SHA"; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
+      # A merge made with the workflow token does not start the push-triggered publish run.
+      - name: Publish the merged rules
+        if: steps.merge.outcome == 'success' && vars.PUBLISH_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main
