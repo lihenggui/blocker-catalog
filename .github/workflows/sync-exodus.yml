@@ -59,24 +59,9 @@ jobs:
             data/rules/*.yaml
       # The number is set only while the branch differs from main.
       - name: Merge the checked update
-        id: merge
         if: steps.pr.outputs.pull-request-number != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ steps.pr.outputs.pull-request-number }}
-          HEAD_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
-        run: |
-          # GitHub may still be computing mergeability for a pull request it has just opened.
-          for _ in 1 2 3; do
-            if gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --merge --delete-branch --match-head-commit "$HEAD_SHA"; then
-              exit 0
-            fi
-            sleep 15
-          done
-          exit 1
-      # A merge made with the workflow token does not start the push-triggered publish run.
-      - name: Publish the merged rules
-        if: steps.merge.outcome == 'success' && vars.PUBLISH_ENABLED == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref main
+        uses: ./.github/actions/merge-update
+        with:
+          pull-request-number: ${{ steps.pr.outputs.pull-request-number }}
+          head-sha: ${{ steps.pr.outputs.pull-request-head-sha }}
+          publish: ${{ vars.PUBLISH_ENABLED }}
