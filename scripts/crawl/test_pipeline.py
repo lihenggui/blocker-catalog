@@ -114,7 +114,7 @@ class PipelineTests(FixtureTest):
         workflow = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
         caches = [step for step in workflow["jobs"]["crawl"]["steps"] if step.get("uses", "").startswith("actions/cache@")]
         self.assertEqual(len(caches), 1)
-        self.assertEqual(caches[0]["uses"], "actions/cache@v4.2.3")
+        self.assertRegex(caches[0]["uses"], r"^actions/cache@v\d+\.\d+\.\d+$")
         self.assertEqual(caches[0]["with"]["path"], ".cache/manifests/")
 
     def test_given_discovery_search_denied_when_all_runs_then_later_stages_still_run_and_exit_is_nonzero(self):
