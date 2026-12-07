@@ -1,19 +1,19 @@
 # Component coverage
 
-Repositories: 606
+Repositories: 641
 
 | Capability | Repositories |
 | --- | ---: |
 | central-search | 1 |
-| google-index | 1 |
-| listing | 69 |
-| metadata | 392 |
-| mirror | 48 |
-| nexus3 | 34 |
+| google-index | 2 |
+| listing | 79 |
+| metadata | 465 |
+| mirror | 52 |
+| nexus3 | 38 |
 
-Artifacts: 33849
-Artifacts with components: 6040
-Components: 28134
+Artifacts: 33963
+Artifacts with components: 6099
+Components: 28404
 
 Components are unique (name, type) pairs per artifact, across fetched versions.
 
@@ -23,10 +23,10 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.sobot.chat | 501 | 0 | 501 | com.sobot.chat (390), com.sobot.online (103), com.sobot.onlinecommon (8) |  |
 | io.github.yuanrui-mdt-info | 461 | 0 | 461 | com.nekteck.common (459), com.nekteck.baselib (2) |  |
 | io.github.sirll | 294 | 2 | 292 | cn.dianyinhuoban.hm (204), cn.dianyinhuoban.szg (80), com.wareroom.versionchecklib (8) | 13 |
+| org.mozilla.geckoview | 273 | 0 | 273 | org.mozilla.gecko (273) |  |
 | cn.jiguang.sdk.ad.third | 484 | 251 | 233 | cn.haorui.sdk (19), com.byazt.ox (8), com.byazt.cio (7), com.byazt.fk (7), com.byazt.mw (7), com.byazt.qhj (7), com.byazt.rp (7), com.byazt.wq (7), com.byazt.at (6), com.byazt.c (4) | 1, 15, 16, 19, 458, 476, 479, 480, 8 |
 | io.github.mhqz | 230 | 0 | 230 | org.mozilla.gecko (230) |  |
 | io.github.safe-ending | 225 | 0 | 225 | com.nekteck.common (224), com.nekteck.baselib (1) |  |
-| org.mozilla.geckoview | 182 | 0 | 182 | org.mozilla.gecko (182) |  |
 | com.oustme | 181 | 0 | 181 | com.oustme.oustsdk (179), androidx.core.content (1), com.amazonaws.mobileconnectors (1) |  |
 | com.qiyukf.unicorn | 171 | 0 | 171 | com.qiyukf.unicorn (75), com.qiyukf.uikit (40), com.qiyukf.nimlib (37), com.qiyukf.videomodule (11), com.qiyukf.android (5), com.qiyukf.module (3) |  |
 | by.skz | 168 | 0 | 168 | com.ziggeo.androidsdk (156), androidx.core.content (12) |  |
@@ -34,7 +34,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.yodo1.suit.pay | 162 | 6 | 156 | com.qihoo.pushsdk (16), com.alipay.sdk (13), com.baidu.platformsdk (13), com.duoku.platform (11), com.lenovo.login (9), cn.gundam.sdk (8), ${applicationId}.wxapi (6), android.support.v4 (6), com.yodo1.sdk (6), com.lenovo.game (5) | 20, 345 |
 | io.github.zimu22 | 156 | 2 | 154 | cn.dianyinhuoban.szg (80), cn.dianyinhuoban.hm (74) | 13 |
 | com.myadsget | 135 | 7 | 128 | com.san.mads (15), com.san.hybrid (9), com.san.proaz (8), com.san.reserve (8), com.san.offerwall (7), androidx.core.content (6), com.san.core (6), san.d (6), com.san.common (5), san.a (5) | 119, 166, 27 |
-| cn.rongcloud.sdk | 122 | 4 | 118 | io.rong.imkit (70), com.rongcloud.im (13), io.rong.imlib (8), io.rong.callkit (7), cn.rongcloud.calllib (6), io.rong.location (6), io.rong.sight (3), io.rong.emoji (2), androidx.core.content (1), io.rong.calllib (1) | 28, 371 |
+| cn.rongcloud.sdk | 134 | 15 | 119 | io.rong.imkit (70), com.rongcloud.im (13), io.rong.imlib (8), io.rong.callkit (7), cn.rongcloud.calllib (6), io.rong.location (6), io.rong.sight (3), io.rong.calllib (2), io.rong.emoji (2), androidx.core.content (1) | 28, 34, 36, 371 |
 | io.github.ar-log | 113 | 0 | 113 | com.hiscene.presentation (50), com.hiscene.keeplive (24), com.hiscene.hileiaps (23), com.hiscene.easyphotos (8), com.hiscene.mediaengine (4), com.hiscene.publiclib (4) |  |
 | com.tookanapp.app | 107 | 0 | 107 | tookan.activities (72), tookan.metering (8), tookan.receiver (8), tookan.services (4), com.amazonaws.mobileconnectors (2), com.journeyapps.barcodescanner (2), tookan.activities.addNewTask (2), tookan.tookantrack.metering (2), tookan.utility.placeapi (2), androidx.startup (1) |  |
 | io.github.popularcloud | 104 | 0 | 104 | com.app.cy (98), androidx.core.content (2), com.bifan.txtreaderlib (2), com.jieli.component (2) |  |
@@ -47,16 +47,17 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.xinliangxiang | 93 | 0 | 93 | com.xlx.speech (92), com.google.android (1) |  |
 | io.hippochat | 93 | 0 | 93 | com.hippoagent.activities (23), com.hippo.activity (15), com.hippo.calling (9), com.hippoagent.utils (8), com.hippo.utils (7), com.hippo.service (4), com.hippoagent.fcm (4), com.hippoagent.confcall (3), com.hippoagent.hippocall (3), androidx.core.content (2) |  |
 | io.github.FailedToRead | 94 | 2 | 92 | com.lenovo.lsf (82), com.alipay.sdk (4), com.huawei.hms (4), com.lenovo.intermodal (2) | 345 |
+| cn.rongcloud.private.sdk | 95 | 8 | 87 | io.rong.imkit (52), io.rong.location (12), io.rong.imlib (11), io.rong.callkit (7), io.rong.sight (3), io.rong.emoji (1), io.rong.sticker (1) | 28, 371 |
 | com.rokid.rtc | 87 | 0 | 87 | com.rokid.android (63), com.rokid.glass (11), com.rokid.webrtc (5), androidx.core.content (3), androidx.startup (3), com.justalk.cloud (1), com.tencent.rtmp (1) |  |
 | io.github.wonderandroid | 280 | 193 | 87 | com.facebook (16), com.nearme.game (11), com.wonder.common (8), com.wonder.cn (7), com.alipay.sdk (6), com.example.ad_lib (4), com.wonder.sdk (4), androidx.core.content (3), com.chuanglan.shanyan_sdk (3), com.heytap.msp (3) | 1, 132, 16, 166, 18, 19, 219, 35, 37, 459, 462, 8, 82 |
 | com.netease.yunxin.kit.team | 85 | 0 | 85 | com.netease.yunxin (85) |  |
 | com.yodo1.plugin.uc | 317 | 232 | 85 | com.alipay.sdk (12), cn.gundam.sdk (8), com.byazt.qde (7), com.byazt.tj (7), cn.uc.paysdk (4), cn.sirius.nga (3), com.byazt.xv (3), com.byazt.zz (3), cn.uc.gamesdk (2), com.byazt.dx (2) | 1, 16, 8 |
 | ru.mail.libnotify | 80 | 0 | 80 | ru.mail.libnotify (39), ru.mail.notify (31), cxhub.api (3), core.utils (2), cxhub.ui.activities (2), cxhub.utils (2), core.ui.notifications (1) |  |
 | com.google.firebase | 82 | 3 | 79 | com.google.firebase (78), com.google.android (1) | 80 |
-| cn.rongcloud.private.sdk | 80 | 4 | 76 | io.rong.imkit (52), io.rong.imlib (8), io.rong.callkit (7), io.rong.location (6), io.rong.sight (3) | 28, 371 |
 | com.stripe | 75 | 0 | 75 | com.stripe.android (53), com.stripe.cots (15), com.whitecryption.securepin (2), com.s.p (1), com.s.r (1), com.s.t (1), com.stripe.stripeterminal (1), lf1590ac64bf1495847993c7f (1) |  |
 | com.jrmf360 | 73 | 0 | 73 | com.jrmf360.rplib (36), com.jrmf360.walletlib (20), com.jrmf360.walletpaylib (11), com.alipay.sdk (6) |  |
 | io.github.ar-tool | 72 | 0 | 72 | com.hiscene.presentation (36), com.hiscene.hileiaps (13), com.hiscene.publiclib (6), com.hiscene.easyphotos (4), com.hiscene.keeplive (4), com.hiscene.mediaengine (3), com.hiscene.permission (3), com.hiar.webcore (2), com.hiar.command (1) |  |
+| net.rongcloud.sdk | 84 | 14 | 70 | io.rong.imkit (44), io.rong.imlib (8), io.rong.callkit (7), io.rong.location (6), io.rong.sight (3), io.rong.emoji (1), io.rong.sticker (1) | 28, 34, 36, 371 |
 | com.webex.connect | 67 | 0 | 67 | com.imimobile.connect (46), com.webex.connect (10), androidx.startup (6), org.eclipse.paho (5) |  |
 | net.cibmall.sdk | 65 | 0 | 65 | com.oauth.onesdk (49), com.oauth.huaweibranch (16) |  |
 | com.tencent.timpush | 107 | 44 | 63 | com.tencent.timpush (31), com.tencent.qcloud (28), com.hihonor.push (4) | 31, 33, 34, 36 |
@@ -190,6 +191,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.google.mlkit | 22 | 0 | 22 | com.google.mlkit (22) |  |
 | com.mapbox.mapboxsdk | 27 | 5 | 22 | com.mapbox.mapboxsdk (16), com.mapbox.services (4), com.mapbox.plugins (2) | 191 |
 | com.meiqia | 22 | 0 | 22 | com.meiqia.meiqiasdk (18), com.meiqia.core (4) |  |
+| com.mercadopago.android.px | 22 | 0 | 22 | com.mercadopago.android (22) |  |
 | com.sagisu | 22 | 0 | 22 | com.sagisu.vaultLibrary (22) |  |
 | com.unvired | 22 | 0 | 22 | com.unvired.ui (17), com.unvired.chymesdk (4), activities (1) |  |
 | im.amomo.paypal | 22 | 0 | 22 | com.paypal.android (20), io.card.payment (2) |  |
@@ -197,6 +199,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | io.github.goallpay | 22 | 0 | 22 | com.alipay.sdk (12), com.iap.cashier (4), com.allpayx.sdk (3), androidx.core.content (1), com.unionpay (1), com.unionpay.uppay (1) |  |
 | io.kommunicate.sdk | 22 | 0 | 22 | io.kommunicate.ui (8), com.applozic.mobicomkit (7), io.kommunicate.devkit (7) |  |
 | tw.com.ecpay | 22 | 0 | 22 | tw.com.ecpay (22) |  |
+| com.cashfree.pg | 21 | 0 | 21 | com.cashfree.pg (21) |  |
 | com.ost | 21 | 0 | 21 | com.ost.walletsdk (15), com.ost.mobilesdk (6) |  |
 | com.umeng.umsdk | 84 | 63 | 21 | org.android.agoo (8), com.mobile.auth (3), com.huawei.hms (2), ${applicationId}.apshare (1), ${applicationId}.ddshare (1), ${applicationId}.wxapi (1), com.cmic.sso (1), com.efs.sdk (1), com.huawei.android (1), com.tencent.connect (1) | 31, 33, 34, 345, 36, 482, 6, 7 |
 | dev.jahir | 21 | 0 | 21 | dev.jahir.frames (9), dev.jahir.kuper (6), dev.jahir.blueprint (5), androidx.appcompat.app (1) |  |
@@ -375,7 +378,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.alipay.sdk | 12 | 0 | 12 | com.alipay.sdk (12) |  |
 | com.astrapay | 12 | 0 | 12 | com.astrapay.qris (3), com.astrapay.qrissdk (3), com.astrapay.apqrisscanner (2), com.astrapay.usersdk (2), androidx.core.content (1), com.astrapay.webviewtopupsdk (1) |  |
 | com.bytedance.tools.codelocator | 12 | 0 | 12 | leakcanary.internal (6), androidx.startup (2), com.bytedance.tools (2), leakcanary.internal.activity (2) |  |
-| com.cashfree.pg | 12 | 0 | 12 | com.cashfree.pg (12) |  |
 | com.cleverpush | 12 | 0 | 12 | com.cleverpush.service (6), com.cleverpush (3), com.cleverpush.banner (1), com.cleverpush.inbox (1), com.cleverpush.stories (1) |  |
 | com.complycube | 18 | 6 | 12 | com.complycube.sdk (10), net.openid.appauth (2) | 473 |
 | com.hyperwallet.android.ui | 12 | 0 | 12 | com.hyperwallet.android (12) |  |
@@ -669,6 +671,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | xyz.parkly | 7 | 0 | 7 | com.sslwireless.sslcommerzlibrary (7) |  |
 | ai.redpen | 6 | 0 | 6 | ai.redpen.capture (6) |  |
 | androidx.glance | 6 | 0 | 6 | androidx.glance.appwidget (6) |  |
+| androidx.glance.adaptive | 6 | 0 | 6 | androidx.glance.adaptive (6) |  |
 | androidx.tracing | 6 | 0 | 6 | androidx.startup (2), androidx.tracing.perfetto (2), androidx.tracing.profiler (2) |  |
 | bio.gamerplay.game | 6 | 0 | 6 | com.st.entertainment (6) |  |
 | br.com.moip | 6 | 0 | 6 | br.com.moip (3), br.com.uol (3) |  |
@@ -951,6 +954,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.mapp.sdk | 33 | 29 | 4 | androidx.media.session (2), webtrekk.android.sdk (2) | 490 |
 | com.mapxus.positioning | 4 | 0 | 4 | com.mapxus.positioning (4) |  |
 | com.mastercard.openbanking.connect | 4 | 0 | 4 | com.mastercard.openbanking (3), financial.atomic.transact (1) |  |
+| com.mercadolibre.android | 4 | 0 | 4 | com.mercadolibre.android (4) |  |
 | com.mytechia | 4 | 0 | 4 | com.mytechia.robobo (4) |  |
 | com.netease.cloudmusic.neadluckycat | 4 | 0 | 4 | com.netease.cloudmusic (4) |  |
 | com.okta.android | 4 | 0 | 4 | com.okta.oidc (4) |  |
@@ -1091,7 +1095,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | androidx.camera | 3 | 0 | 3 | androidx.camera.core (2), androidx.camera.featurecombinationquery (1) |  |
 | androidx.compose.runtime | 3 | 0 | 3 | androidx.compose.runtime (2), androidx.startup (1) |  |
 | androidx.credentials.providerevents | 3 | 0 | 3 | androidx.credentials.providerevents (3) |  |
-| androidx.glance.adaptive | 3 | 0 | 3 | androidx.glance.adaptive (3) |  |
 | androidx.test | 3 | 0 | 3 | androidx.test.core (3) |  |
 | androidx.xr.projected | 3 | 0 | 3 | androidx.xr.projected (3) |  |
 | app.alan | 3 | 0 | 3 | com.alan.alansdk (3) |  |
@@ -1353,12 +1356,14 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | uk.bandev | 3 | 0 | 3 | uk.bandev.ueh (2), androidx.startup (1) |  |
 | ai.devrev.sdk | 7 | 5 | 2 | ai.devrev.sdk (2) | 443 |
 | ai.mobid | 2 | 0 | 2 | com.mobid.android (2) |  |
+| ai.nexconn.chat | 2 | 0 | 2 | cn.rongcloud.calllib (2) |  |
 | ai.tabby | 2 | 0 | 2 | ai.tabby.android (2) |  |
 | ai.zerek | 2 | 0 | 2 | ai.zerek.sdk (2) |  |
 | android.arch.lifecycle | 2 | 0 | 2 | android.arch.lifecycle (2) |  |
 | androidx.benchmark | 2 | 0 | 2 | androidx.benchmark (2) |  |
 | androidx.biometric | 2 | 0 | 2 | androidx.biometric (1), androidx.biometric.internal (1) |  |
 | androidx.compose.ui | 2 | 0 | 2 | androidx.activity (1), androidx.compose.ui (1) |  |
+| androidx.credentials.agesignals | 2 | 0 | 2 | androidx.credentials.agesignals (2) |  |
 | androidx.emoji2 | 2 | 0 | 2 | androidx.startup (2) |  |
 | androidx.health | 2 | 0 | 2 | androidx.health.platform (1), androidx.health.services (1) |  |
 | androidx.profileinstaller | 2 | 0 | 2 | androidx.profileinstaller (1), androidx.startup (1) |  |
@@ -1376,6 +1381,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | cn.hdinson.bling | 2 | 0 | 2 | com.dinson.blingbase (2) |  |
 | cn.knero | 2 | 0 | 2 | com.knero.library (2) |  |
 | cn.port2.meetingsdk | 2 | 0 | 2 | com.agora.dimensionlibrary (2) |  |
+| cn.rongcloud.sdk.push | 14 | 12 | 2 | cn.nubia.neopush (2) | 28, 34, 36 |
 | cn.shanyaliux | 2 | 0 | 2 | world.shanya.serialport (2) |  |
 | cn.yanjingtp.utils | 2 | 0 | 2 | androidx.startup (1), cn.yanjingtp.utils (1) |  |
 | co.datadome.sdk | 2 | 0 | 2 | co.datadome.sdk (2) |  |
@@ -1392,10 +1398,12 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.aliyun.rum | 2 | 0 | 2 | com.alibabacloud.rum (2) |  |
 | com.allihoopa.allihoopa-android | 2 | 0 | 2 | android.support.v4 (1), com.allihoopa.sdk (1) |  |
 | com.amazon.alexa.aacs | 2 | 0 | 2 | com.amazon.aacstts (2) |  |
+| com.amitshekhar.android | 2 | 0 | 2 | com.amitshekhar (1), com.amitshekhar.debug (1) |  |
 | com.android.billingclient | 2 | 0 | 2 | com.android.billingclient (2) |  |
 | com.android.car.ui | 2 | 0 | 2 | com.android.car (2) |  |
 | com.appaloosa-store | 2 | 0 | 2 | appaloosa_store.com.appaloosa_android_tools (1), com.octo.appaloosasdk (1) |  |
 | com.appsamurai.storyly | 2 | 0 | 2 | com.appsamurai.storyly (2) |  |
+| com.artifex.mupdf | 2 | 0 | 2 | com.artifex.mupdf (2) |  |
 | com.avakkachen | 2 | 0 | 2 | wormholelogger.log (1), wormholelogger.service (1) |  |
 | com.bazaarvoice.bvandroidsdk | 8 | 6 | 2 | com.gimbal.internal (2) | 297 |
 | com.beatjs.android | 2 | 0 | 2 | com.facebook.react (1), com.reactnativecommunity.webview (1) |  |
@@ -1411,6 +1419,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.cleverpine | 2 | 0 | 2 | com.cleverpine.authentication (2) |  |
 | com.clostra | 2 | 0 | 2 | com.clostra.newnode (2) |  |
 | com.cloud273 | 2 | 0 | 2 | com.cloud273.localization (2) |  |
+| com.cometchat.calls.rn | 2 | 0 | 2 | com.oblador.performance (1), com.oney.WebRTCModule (1) |  |
 | com.consoliads | 38 | 36 | 2 | com.consoliads.sdk (2) | 119, 132, 166, 189, 214, 218, 219, 22, 27, 83 |
 | com.contacto | 2 | 0 | 2 | com.contacto.consumer (2) |  |
 | com.contentstack.sdk | 2 | 0 | 2 | com.contentstack.sdk (2) |  |
@@ -1510,6 +1519,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.karacca | 2 | 0 | 2 | com.karacca.beetle (2) |  |
 | com.kbeanie | 2 | 0 | 2 | android.support.v4 (1), com.kbeanie.multipicker (1) |  |
 | com.kinde | 2 | 0 | 2 | net.openid.appauth (2) |  |
+| com.king.app | 2 | 0 | 2 | com.king.app (2) |  |
 | com.klarna.ondemand | 2 | 0 | 2 | com.klarna.ondemand (2) |  |
 | com.kmpalette | 2 | 0 | 2 | androidx.startup (2) |  |
 | com.launchdarkly | 2 | 0 | 2 | com.launchdarkly.android (2) |  |
@@ -1527,6 +1537,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.mateuszkoslacz.moviper | 2 | 0 | 2 | com.mateuszkoslacz.moviper (2) |  |
 | com.mechdome | 2 | 0 | 2 | com.mechdome.aboutmechdome (2) |  |
 | com.medallia | 2 | 0 | 2 | com.medallia.digital (2) |  |
+| com.mercadopago.android.sdk | 2 | 0 | 2 | androidx.core.content (1), com.mercadopago.sdk (1) |  |
 | com.microsoft.azure | 2 | 0 | 2 | com.microsoft.windowsazure (2) |  |
 | com.microsoft.clarity | 2 | 0 | 2 | com.microsoft.clarity (2) |  |
 | com.microsoft.cognitiveservices.speech | 2 | 0 | 2 | com.microsoft.cognitiveservices (2) |  |
@@ -2102,6 +2113,8 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.masselis.rxbluetoothkotlin | 1 | 0 | 1 | com.masselis.rxbluetoothkotlin (1) |  |
 | com.maxpay.android | 1 | 0 | 1 | com.maxpay.sdk (1) |  |
 | com.memfault.bort | 1 | 0 | 1 | com.memfault.bort (1) |  |
+| com.mercadolibre.android.cris_demo_android_2 | 1 | 0 | 1 | com.mercadolibre.android (1) |  |
+| com.mercadolibre.android.device | 1 | 0 | 1 | com.mercadolibre.android (1) |  |
 | com.meshconnect | 1 | 0 | 1 | com.meshconnect.link (1) |  |
 | com.meta.androidbrowserhelper | 1 | 0 | 1 | com.meta.androidbrowserhelper (1) |  |
 | com.metroipo | 1 | 0 | 1 | com.metroipo.sdk (1) |  |
@@ -2573,6 +2586,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | pub.doric.extension | 1 | 0 | 1 | pub.doric.library (1) |  |
 | rocks.teagantotally | 1 | 0 | 1 | rocks.teagantotally.deepthought_routing (1) |  |
 | rs.arthu | 1 | 0 | 1 | rs.arthu.androidpvt (1) |  |
+| ru.ifree.dcblibrary | 1 | 0 | 1 | ru.ifree.dcblibrary (1) |  |
 | ru.mobilestingray | 1 | 0 | 1 | ru.mobilestingray.mylibrary (1) |  |
 | ru.noties | 1 | 0 | 1 | ru.noties.jlatexmath (1) |  |
 | ru.prof-itgroup | 40 | 39 | 1 | com.revmob (1) | 101, 119, 148, 161, 182, 189, 214, 217, 218, 22, 23, 24, 25, 27, 57, 65, 83 |
@@ -2955,8 +2969,9 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | cn.renyuzhuo.rjson | 0 | 0 | 0 |  |  |
 | cn.renyuzhuo.rlib | 0 | 0 | 0 |  |  |
 | cn.renyuzhuo.rlog | 0 | 0 | 0 |  |  |
+| cn.rongcloud.android.library | 0 | 0 | 0 |  |  |
+| cn.rongcloud.private.sdk.push | 10 | 10 | 0 |  | 28, 34, 36 |
 | cn.rongcloud.sdk.markwon | 0 | 0 | 0 |  |  |
-| cn.rongcloud.sdk.push | 11 | 11 | 0 |  | 28, 34, 36 |
 | cn.saliey.moduleone | 0 | 0 | 0 |  |  |
 | cn.sherlockzp.hdimageview | 0 | 0 | 0 |  |  |
 | cn.shper | 0 | 0 | 0 |  |  |
@@ -3180,7 +3195,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.amazon.sidewalk | 0 | 0 | 0 |  |  |
 | com.americanwell.android | 0 | 0 | 0 |  |  |
 | com.aminography | 0 | 0 | 0 |  |  |
-| com.amitshekhar.android | 0 | 0 | 0 |  |  |
 | com.amplifyframework.ui | 0 | 0 | 0 |  |  |
 | com.amplitude | 0 | 0 | 0 |  |  |
 | com.amstronghuang.slider | 0 | 0 | 0 |  |  |
@@ -3289,7 +3303,6 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.artemzin.rxui | 0 | 0 | 0 |  |  |
 | com.artemzin.rxui2 | 0 | 0 | 0 |  |  |
 | com.arthurivanets.arvi | 0 | 0 | 0 |  |  |
-| com.artifex.mupdf | 0 | 0 | 0 |  |  |
 | com.artit-k | 0 | 0 | 0 |  |  |
 | com.asamm | 0 | 0 | 0 |  |  |
 | com.ashampoo | 0 | 0 | 0 |  |  |
@@ -4820,6 +4833,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.github.tslamic.fancybackground | 0 | 0 | 0 |  |  |
 | com.github.tslamic.premiumer | 0 | 0 | 0 |  |  |
 | com.github.turasa | 0 | 0 | 0 |  |  |
+| com.github.tusharhow | 0 | 0 | 0 |  |  |
 | com.github.twinkle942910 | 0 | 0 | 0 |  |  |
 | com.github.tyler5673 | 0 | 0 | 0 |  |  |
 | com.github.ucweb.crashsdk | 0 | 0 | 0 |  |  |
@@ -5603,6 +5617,9 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.memtrip.sqlking | 0 | 0 | 0 |  |  |
 | com.meniga.sdk | 0 | 0 | 0 |  |  |
 | com.meowool | 0 | 0 | 0 |  |  |
+| com.mercadolibre.android.andesui | 0 | 0 | 0 |  |  |
+| com.mercadolibre.android.ccap | 0 | 0 | 0 |  |  |
+| com.mercadolibre.android.mlbusinesscomponents | 0 | 0 | 0 |  |  |
 | com.mercurialminds.sdk | 0 | 0 | 0 |  |  |
 | com.meta.horizon.platform.ovr | 0 | 0 | 0 |  |  |
 | com.meta.spatial | 0 | 0 | 0 |  |  |
@@ -6469,6 +6486,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.tencent.sonic | 0 | 0 | 0 |  |  |
 | com.tencent.svp | 0 | 0 | 0 |  |  |
 | com.tencent.tav | 0 | 0 | 0 |  |  |
+| com.tencent.tbs.tbssdk | 0 | 0 | 0 |  |  |
 | com.tencent.tdf | 0 | 0 | 0 |  |  |
 | com.tencent.tdfcore | 0 | 0 | 0 |  |  |
 | com.tencent.tinker | 56 | 56 | 0 |  | 12 |
@@ -7118,6 +7136,8 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | fi.vtt.nubomedia | 0 | 0 | 0 |  |  |
 | film.interactive.platform | 0 | 0 | 0 |  |  |
 | fm.jiecao | 0 | 0 | 0 |  |  |
+| foundation.e | 0 | 0 | 0 |  |  |
+| foundation.e.lib | 0 | 0 | 0 |  |  |
 | fr.acinq.secp256k1 | 0 | 0 | 0 |  |  |
 | fr.acinq.tor | 0 | 0 | 0 |  |  |
 | fr.avianey | 0 | 0 | 0 |  |  |
@@ -9568,6 +9588,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | org.ligboy | 0 | 0 | 0 |  |  |
 | org.lighthousegames | 0 | 0 | 0 |  |  |
 | org.lightningdevkit | 0 | 0 | 0 |  |  |
+| org.litepal.android | 0 | 0 | 0 |  |  |
 | org.litepal.guolindev | 0 | 0 | 0 |  |  |
 | org.lovebing.reactnative | 1 | 1 | 0 |  | 125 |
 | org.lsposed.hiddenapibypass | 0 | 0 | 0 |  |  |
@@ -10163,7 +10184,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.yidont.unimp | 9 | 1 | com.yidont.unimp.face.detection.FaceDetectionActivity |
 | io.github.gamepubcorp | 9 | 1 | io.github.gamepubcorp.auth.AppleLoginActivity |
 | io.requestly.rqinterceptor | 9 | 1 | io.requestly.rqinterceptor.internal.support.ChuckerFileProvider |
-| io.rong.imlib | 9 | 4 | io.rong.imlib.ConnectChangeReceiver |
+| io.rong.imlib | 9 | 5 | io.rong.imlib.ConnectChangeReceiver |
 | love.nuoyan.android | 9 | 1 | love.nuoyan.android.auth.hw.AuthActivityForHW |
 | money.spense.library | 9 | 1 | money.spense.library.LibraryOpenerActivity |
 | mx.openpay.library | 9 | 1 | mx.openpay.library.ui.charge.CreateChargeActivity |
@@ -10202,7 +10223,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | io.goeasy.client | 6 | 34 | 1.00 | 2 |
 | io.goeasy.client | 6 | 36 | 1.00 | 2 |
 | io.goeasy.client | 6 | 345 | 1.00 | 2 |
-| io.rong.location | 6 | 371 | 1.00 | 2 |
+| io.rong.location | 6 | 371 | 1.00 | 4 |
 | com.apollo.downloadlibrary | 5 | 82 | 1.00 | 3 |
 | com.byazt.gk | 5 | 1 | 1.00 | 2 |
 | com.complycube.sdk | 4 | 473 | 1.00 | 3 |
@@ -10298,13 +10319,18 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 - http://timefire-repository.googlecode.com/svn/mavenrepo
 - http://www.ibiblio.org/maven2
 - http://www.sparkjava.com/nexus/content/repositories/spark
+- https://android.aldebaran.com/sdk/maven
+- https://androidx.dev/snapshots/builds/13508953/artifacts/repository
+- https://appsafetytech.jfrog.io/artifactory/appsafety-safesdk-android
 - https://artifacts.unidata.ucar.edu/content/repositories/unidata-releases
 - https://artifacts.unidata.ucar.edu/repository/unidata-3rdparty
 - https://artifacts.unidata.ucar.edu/repository/unidata-all
 - https://artifacts.unidata.ucar.edu/repository/unidata-geotoolkit
 - https://artifacts.unidata.ucar.edu/repository/unidata-releases
+- https://artifacts.videolan.org/android/maven-mirror
 - https://csspeechstorage.blob.core.windows.net/maven
 - https://dl.bintray.com/haesleinhuepf/clij
+- https://dl.bintray.com/ppartisan/maven
 - https://dl.bintray.com/xdex/socketcluster
 - https://download.osgeo.org/webdav/geotools
 - https://download2.dynamsoft.com/maven/aar
@@ -10313,12 +10339,19 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 - https://gitlab.com/api/v4/projects/40053021/packages/maven
 - https://jipipe.hki-jena.de/nexus/repository/jipipe-releases
 - https://jipipe.hki-jena.de/nexus/repository/jipipe-snapshots
+- https://maven.aliyun.com/repositories/jcenter
+- https://maven.aliyun.com/repository/spring
 - https://maven.pkg.github.com/saalfeldlab/*
+- https://maven.proximi.io/repository/android-releases
+- https://mvn.mob.com/android
 - https://packages.jetbrains.team/maven/p/grazi/grazie-platform
+- https://pkgs.dev.azure.com/Synerise/AndroidSDK/_packaging/prod/maven/v1
 - https://raw.github.com/jug6ernaut/mvn-repo/mvn-repo
 - https://raw.githubusercontent.com/nroduit/mvn-repo/master
+- https://raw.githubusercontent.com/saki4510t/libcommon/master/repository
 - https://raw.githubusercontent.com/sendbird/SendBird-SDK-Android/master
 - https://raw.githubusercontent.com/sendbird/sendbird-syncmanager-android/master
+- https://repo.spring.io/plugins-release
 - https://repo.typesafe.com/typesafe/releases
 - https://repo.typesafe.com/typesafe/snapshots
 - https://repository.jboss.org/nexus

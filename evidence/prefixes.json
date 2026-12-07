@@ -475,7 +475,8 @@
     "components": 53,
     "groups": [
       "cn.rongcloud.private.sdk",
-      "cn.rongcloud.sdk"
+      "cn.rongcloud.sdk",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.imkit.activity.CombinePicturePagerActivity",
@@ -1578,6 +1579,22 @@
     "cooccursWith": []
   },
   {
+    "prefix": "com.mercadopago.android",
+    "components": 22,
+    "groups": [
+      "com.mercadopago.android.px"
+    ],
+    "examples": [
+      "com.mercadopago.android.px.internal.di.PxCheckoutInitProvider",
+      "com.mercadopago.android.px.internal.features.ErrorActivity",
+      "com.mercadopago.android.px.internal.features.IssuersActivity",
+      "com.mercadopago.android.px.internal.features.PaymentTypesActivity",
+      "com.mercadopago.android.px.internal.features.SecurityCodeActivity"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
     "prefix": "com.sagisu.vaultLibrary",
     "components": 22,
     "groups": [
@@ -1733,6 +1750,22 @@
       "com.carrierx.bullhorn.media.MediaPlaybackService",
       "com.carrierx.bullhorn.media.MediaSessionService",
       "com.carrierx.bullhorn.media.compat.MediaSessionService"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
+    "prefix": "com.cashfree.pg",
+    "components": 21,
+    "groups": [
+      "com.cashfree.pg"
+    ],
+    "examples": [
+      "com.cashfree.pg.CashfreeAndroidSdkContentProvider",
+      "com.cashfree.pg.api.CashfreeCoreContentProvider",
+      "com.cashfree.pg.core.api.ui.CFCoreModalActivity",
+      "com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
+      "com.cashfree.pg.core.api.ui.CFSubsCoreModalActivity"
     ],
     "coveredBy": [],
     "cooccursWith": []
@@ -3385,6 +3418,30 @@
     "cooccursWith": []
   },
   {
+    "prefix": "io.rong.push",
+    "components": 15,
+    "groups": [
+      "cn.rongcloud.private.sdk",
+      "cn.rongcloud.private.sdk.push",
+      "cn.rongcloud.sdk",
+      "cn.rongcloud.sdk.push",
+      "com.yxt.opensdk.library",
+      "com.yxt.opensdk.library_live",
+      "net.rongcloud.sdk"
+    ],
+    "examples": [
+      "io.rong.push.PushReceiver",
+      "io.rong.push.PushService",
+      "io.rong.push.core.MessageHandleService",
+      "io.rong.push.core.PushRegistrationService",
+      "io.rong.push.notification.PushMessageReceiver"
+    ],
+    "coveredBy": [
+      28
+    ],
+    "cooccursWith": []
+  },
+  {
     "prefix": "me.chatgame.mobilecg",
     "components": 15,
     "groups": [
@@ -3700,28 +3757,6 @@
       "io.getstream.chat.android.pushprovider.huawei.ChatHuaweiMessagingService"
     ],
     "coveredBy": [],
-    "cooccursWith": []
-  },
-  {
-    "prefix": "io.rong.push",
-    "components": 14,
-    "groups": [
-      "cn.rongcloud.private.sdk",
-      "cn.rongcloud.sdk",
-      "cn.rongcloud.sdk.push",
-      "com.yxt.opensdk.library",
-      "com.yxt.opensdk.library_live"
-    ],
-    "examples": [
-      "io.rong.push.PushReceiver",
-      "io.rong.push.PushService",
-      "io.rong.push.core.MessageHandleService",
-      "io.rong.push.core.PushRegistrationService",
-      "io.rong.push.notification.PushMessageReceiver"
-    ],
-    "coveredBy": [
-      28
-    ],
     "cooccursWith": []
   },
   {
@@ -4349,22 +4384,6 @@
     "coveredBy": [
       259
     ],
-    "cooccursWith": []
-  },
-  {
-    "prefix": "com.cashfree.pg",
-    "components": 12,
-    "groups": [
-      "com.cashfree.pg"
-    ],
-    "examples": [
-      "com.cashfree.pg.api.CashfreeCoreContentProvider",
-      "com.cashfree.pg.core.api.ui.CFCoreModalActivity",
-      "com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
-      "com.cashfree.pg.core.api.ui.CFSubsCoreModalActivity",
-      "com.cashfree.pg.core.api.ui.CFSubsCoreUpiPaymentActivity"
-    ],
-    "coveredBy": [],
     "cooccursWith": []
   },
   {
@@ -7069,7 +7088,8 @@
       "cn.rongcloud.private.sdk",
       "cn.rongcloud.sdk",
       "com.yxt.opensdk.library",
-      "com.yxt.opensdk.library_live"
+      "com.yxt.opensdk.library_live",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.imlib.ConnectChangeReceiver",
@@ -9411,7 +9431,8 @@
     "components": 7,
     "groups": [
       "cn.rongcloud.private.sdk",
-      "cn.rongcloud.sdk"
+      "cn.rongcloud.sdk",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.callkit.CallForegroundService",
@@ -9468,6 +9489,22 @@
       "ai.redpen.capture.sdk.screenshot.ScreenshotService",
       "ai.redpen.capture.sdk.ui.IssueActivity",
       "ai.redpen.capture.sdk.ui.OnBoardingScreen"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
+    "prefix": "androidx.glance.adaptive",
+    "components": 6,
+    "groups": [
+      "androidx.glance.adaptive"
+    ],
+    "examples": [
+      "androidx.glance.adaptive.appwidget.RequestPinCallbackReceiver",
+      "androidx.glance.adaptive.appwidget.components.list.AdaptiveListClickActivity",
+      "androidx.glance.adaptive.appwidget.components.list.AdaptiveListClickReceiver",
+      "androidx.glance.adaptive.appwidget.components.list.AdaptiveListRemoteViewsService",
+      "androidx.glance.adaptive.core.action.ActionCallbackBroadcastReceiver"
     ],
     "coveredBy": [],
     "cooccursWith": []
@@ -10090,6 +10127,8 @@
     "groups": [
       "cn.jiguang.sdk.plugin",
       "cn.qhplus.emo",
+      "cn.rongcloud.private.sdk.push",
+      "cn.rongcloud.sdk",
       "cn.rongcloud.sdk.push",
       "com.engagelab.plugin",
       "com.fancydsp",
@@ -10110,7 +10149,8 @@
       "io.github.watayouxiang.3rd",
       "io.github.watayouxiang.tio",
       "io.github.wonderandroid",
-      "io.goeasy"
+      "io.goeasy",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "com.heytap.msp.mobad.activity.AdActivity",
@@ -10327,6 +10367,24 @@
       "com.maticoo.sdk.core.imp.interstitial.InterstitialAdActivity",
       "com.maticoo.sdk.core.imp.interstitial.InterstitialMActivity",
       "com.maticoo.sdk.core.imp.splash.SplashAdActivity"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
+    "prefix": "com.mercadolibre.android",
+    "components": 6,
+    "groups": [
+      "com.mercadolibre.android",
+      "com.mercadolibre.android.cris_demo_android_2",
+      "com.mercadolibre.android.device"
+    ],
+    "examples": [
+      "com.mercadolibre.android.cardform.presentation.ui.CardFormActivity",
+      "com.mercadolibre.android.cardform.presentation.ui.CardFormWebActivity",
+      "com.mercadolibre.android.cris_demo_android_2.demo.ASimpleFeatureActivity",
+      "com.mercadolibre.android.device.sdk.DeviceSDK",
+      "com.mercadolibre.android.ui.activities.LayoutUtilsActivity"
     ],
     "coveredBy": [],
     "cooccursWith": []
@@ -11413,7 +11471,8 @@
     "components": 6,
     "groups": [
       "cn.rongcloud.private.sdk",
-      "cn.rongcloud.sdk"
+      "cn.rongcloud.sdk",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.location.AMapLocationActivity",
@@ -11427,7 +11486,7 @@
       {
         "rule": 371,
         "ratio": 1.0,
-        "artifacts": 2
+        "artifacts": 4
       }
     ]
   },
@@ -17524,20 +17583,6 @@
     "cooccursWith": []
   },
   {
-    "prefix": "androidx.glance.adaptive",
-    "components": 3,
-    "groups": [
-      "androidx.glance.adaptive"
-    ],
-    "examples": [
-      "androidx.glance.adaptive.appwidget.RequestPinCallbackReceiver",
-      "androidx.glance.adaptive.core.action.ActionCallbackBroadcastReceiver",
-      "androidx.glance.adaptive.core.ui.action.ActionCallbackBroadcastReceiver"
-    ],
-    "coveredBy": [],
-    "cooccursWith": []
-  },
-  {
     "prefix": "androidx.test.core",
     "components": 3,
     "groups": [
@@ -22509,7 +22554,8 @@
     "components": 3,
     "groups": [
       "cn.rongcloud.private.sdk",
-      "cn.rongcloud.sdk"
+      "cn.rongcloud.sdk",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.sight.player.SightListActivity",
@@ -23383,6 +23429,19 @@
     "cooccursWith": []
   },
   {
+    "prefix": "androidx.credentials.agesignals",
+    "components": 2,
+    "groups": [
+      "androidx.credentials.agesignals"
+    ],
+    "examples": [
+      "androidx.credentials.agesignals.provider.playservices.AgeSignalHiddenActivity",
+      "androidx.credentials.agesignals.provider.playservices.AgeSignalProviderMetadataHolder"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
     "prefix": "androidx.fragment.app",
     "components": 2,
     "groups": [
@@ -23762,9 +23821,23 @@
     "cooccursWith": []
   },
   {
+    "prefix": "cn.nubia.neopush",
+    "components": 2,
+    "groups": [
+      "cn.rongcloud.sdk.push"
+    ],
+    "examples": [
+      "cn.nubia.neopush.sdk.MessageHandleService",
+      "cn.nubia.neopush.sdk.PushMessageHandler"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
     "prefix": "cn.rongcloud.calllib",
     "components": 2,
     "groups": [
+      "ai.nexconn.chat",
       "cn.rongcloud.sdk"
     ],
     "examples": [
@@ -24039,7 +24112,8 @@
       "io.github.icloudthink",
       "io.github.julystars",
       "io.github.treech",
-      "io.github.yaoina"
+      "io.github.yaoina",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "com.amap.api.location.APSService",
@@ -24095,6 +24169,7 @@
     "prefix": "com.amitshekhar.debug",
     "components": 2,
     "groups": [
+      "com.amitshekhar.android",
       "com.eygraber",
       "pl.droidsonroids.androiddebugdatabase",
       "pl.droidsonroids.foqa"
@@ -24392,6 +24467,19 @@
     "examples": [
       "com.argyle.ArgyleComposeActivity",
       "com.argyle.ArgyleMainActivity"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
+    "prefix": "com.artifex.mupdf",
+    "components": 2,
+    "groups": [
+      "com.artifex.mupdf"
+    ],
+    "examples": [
+      "com.artifex.mupdf.viewer.DocumentActivity",
+      "com.artifex.mupdf.viewer.OutlineActivity"
     ],
     "coveredBy": [],
     "cooccursWith": []
@@ -26941,7 +27029,8 @@
     "prefix": "com.king.app",
     "components": 2,
     "groups": [
-      "com.github.jenly1314.AppUpdater"
+      "com.github.jenly1314.AppUpdater",
+      "com.king.app"
     ],
     "examples": [
       "com.king.app.updater.provider.AppUpdaterFileProvider",
@@ -29705,6 +29794,8 @@
       "cn.com.analysys",
       "cn.jiguang.sdk.plugin",
       "cn.qhplus.emo",
+      "cn.rongcloud.private.sdk.push",
+      "cn.rongcloud.sdk",
       "cn.rongcloud.sdk.push",
       "com.cmcim.upush.android",
       "com.engagelab.plugin",
@@ -29724,7 +29815,8 @@
       "io.github.watayouxiang.tio",
       "io.github.yupengver",
       "io.github.zsmarter-api",
-      "io.goeasy"
+      "io.goeasy",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "com.vivo.push.sdk.LinkProxyClientActivity",
@@ -33013,6 +33105,7 @@
       "com.jivosite.sdk",
       "com.kinexcs",
       "com.mappls.sdk",
+      "com.mercadopago.android.sdk",
       "com.mesibo.api",
       "com.mocklets",
       "com.mojro.partner",
@@ -34799,6 +34892,18 @@
     ],
     "examples": [
       "com.amazonaws.ivs.broadcast.BackgroundDetector"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
+    "prefix": "com.amitshekhar",
+    "components": 1,
+    "groups": [
+      "com.amitshekhar.android"
+    ],
+    "examples": [
+      "com.amitshekhar.DebugDBInitProvider"
     ],
     "coveredBy": [],
     "cooccursWith": []
@@ -43082,6 +43187,18 @@
     "cooccursWith": []
   },
   {
+    "prefix": "com.mercadopago.sdk",
+    "components": 1,
+    "groups": [
+      "com.mercadopago.android.sdk"
+    ],
+    "examples": [
+      "com.mercadopago.sdk.android.checkout.presentation.CheckoutActivity"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
     "prefix": "com.meshconnect.link",
     "components": 1,
     "groups": [
@@ -44208,6 +44325,7 @@
     "prefix": "com.oblador.performance",
     "components": 1,
     "groups": [
+      "com.cometchat.calls.rn",
       "com.facebook.react",
       "com.github.7moor-tech"
     ],
@@ -44369,7 +44487,8 @@
     "prefix": "com.oney.WebRTCModule",
     "components": 1,
     "groups": [
-      "com.cometchat"
+      "com.cometchat",
+      "com.cometchat.calls.rn"
     ],
     "examples": [
       "com.oney.WebRTCModule.MediaProjectionService"
@@ -51193,7 +51312,9 @@
     "prefix": "io.rong.emoji",
     "components": 1,
     "groups": [
-      "cn.rongcloud.sdk"
+      "cn.rongcloud.private.sdk",
+      "cn.rongcloud.sdk",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.emoji.EmojiInitProvider"
@@ -51205,7 +51326,9 @@
     "prefix": "io.rong.sticker",
     "components": 1,
     "groups": [
-      "cn.rongcloud.sdk"
+      "cn.rongcloud.private.sdk",
+      "cn.rongcloud.sdk",
+      "net.rongcloud.sdk"
     ],
     "examples": [
       "io.rong.sticker.mysticker.MyStickerActivity"
@@ -53016,6 +53139,18 @@
     ],
     "examples": [
       "ru.freeit.awesomebuttons.MainActivity"
+    ],
+    "coveredBy": [],
+    "cooccursWith": []
+  },
+  {
+    "prefix": "ru.ifree.dcblibrary",
+    "components": 1,
+    "groups": [
+      "ru.ifree.dcblibrary"
+    ],
+    "examples": [
+      "ru.ifree.dcblibrary.DCBPaymentSDK"
     ],
     "coveredBy": [],
     "cooccursWith": []
