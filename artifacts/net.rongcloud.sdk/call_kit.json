@@ -1,0 +1,157 @@
+{
+  "coordinate": "net.rongcloud.sdk:call_kit",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.22.500": {
+      "fetchedAt": "2026-12-07T01:24:10Z",
+      "sha256": "4a991048652654eab1db13ddee05c37c78908fa330fc7627ffd09d24d3b00db8",
+      "dependencies": [
+        "androidx.media:media:1.2.1",
+        "com.github.bumptech.glide:glide:4.9.0",
+        "net.rongcloud.sdk:call_lib:5.22.500",
+        "net.rongcloud.sdk:im_kit:5.22.500"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "io.rong.callkit.CallForegroundService",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.callkit.CallSelectMemberActivity",
+      "type": "activity",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": null,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.callkit.MultiAudioCallActivity",
+      "type": "activity",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "io.rong.intent.action.voip.MULTIAUDIO"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.callkit.MultiVideoCallActivity",
+      "type": "activity",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "io.rong.intent.action.voip.MULTIVIDEO"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.callkit.SingleCallActivity",
+      "type": "activity",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "io.rong.intent.action.voip.SINGLEAUDIO",
+        "io.rong.intent.action.voip.SINGLEVIDEO"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.callkit.VoIPBroadcastReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "action.push.CallInviteMessage",
+        "action.push.CallInviteMessage.CLICKED",
+        "action.push.voip.hangup.click",
+        "action.voip.notification.clear"
+      ],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.callkit.util.RTCPhoneStateReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.22.500",
+          "5.22.500"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "android.intent.action.PHONE_STATE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}

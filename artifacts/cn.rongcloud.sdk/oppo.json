@@ -1,0 +1,58 @@
+{
+  "coordinate": "cn.rongcloud.sdk:oppo",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.21.0": {
+      "fetchedAt": "2026-12-07T00:26:29Z",
+      "sha256": "ef9a66f7364eb3dcbb422a40290e38a1310ffcdc478738b44c917659c998d5e7",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0",
+        "cn.rongcloud.sdk.push:oppo_sdk:3.5.3",
+        "cn.rongcloud.sdk:rong:5.21.0",
+        "com.android.support:support-annotations:28.0.0",
+        "commons-codec:commons-codec:1.6"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "com.heytap.msp.push.service.CompatibleDataMessageCallbackService",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.21.0",
+          "5.21.0"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": "com.coloros.mcs.permission.SEND_MCS_MESSAGE",
+      "authorities": null,
+      "actions": [
+        "com.coloros.mcs.action.RECEIVE_MCS_MESSAGE"
+      ],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "com.heytap.msp.push.service.DataMessageCallbackService",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.21.0",
+          "5.21.0"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": "com.heytap.mcs.permission.SEND_PUSH_MESSAGE",
+      "authorities": null,
+      "actions": [
+        "com.heytap.mcs.action.RECEIVE_MCS_MESSAGE",
+        "com.heytap.msp.push.RECEIVE_MCS_MESSAGE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}

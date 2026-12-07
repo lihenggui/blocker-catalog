@@ -1,0 +1,51 @@
+{
+  "coordinate": "ai.nexconn.chat:call",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "26.1.0": {
+      "fetchedAt": "2026-12-07T00:14:13Z",
+      "sha256": "12ccbc3fa7ff0e6531380f559306c91a709f891747a6e17562fcb241bf1707fc",
+      "dependencies": [
+        "ai.nexconn.chat:chat:26.1.0"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "cn.rongcloud.calllib.im.GroupCallContentProvider",
+      "type": "provider",
+      "versionRanges": [
+        [
+          "26.1.0",
+          "26.1.0"
+        ]
+      ],
+      "exported": null,
+      "process": null,
+      "permission": null,
+      "authorities": "${applicationId}.rong.GroupCallContentProvider",
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "cn.rongcloud.calllib.utils.PhoneStateReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "26.1.0",
+          "26.1.0"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "android.intent.action.PHONE_STATE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}

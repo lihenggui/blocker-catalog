@@ -1,0 +1,121 @@
+{
+  "coordinate": "cn.rongcloud.sdk.push:nubia",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.6.7": {
+      "fetchedAt": "2026-12-07T00:25:46Z",
+      "sha256": "5be852674af7feb39e0720b88d1c5549c2a59384d59c05def23d781ceac2a4b7",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0",
+        "cn.rongcloud.sdk.push:rong:5.6.7"
+      ]
+    },
+    "5.6.7.201": {
+      "fetchedAt": "2026-12-07T00:25:42Z",
+      "sha256": "5be852674af7feb39e0720b88d1c5549c2a59384d59c05def23d781ceac2a4b7",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0",
+        "cn.rongcloud.sdk.push:rong:5.6.7.201"
+      ]
+    },
+    "5.6.7.300": {
+      "fetchedAt": "2026-12-07T00:25:39Z",
+      "sha256": "63076c481931753de4e0ad0a7ff02ecfa62d0596649da11101e8ab0ceb221603",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0",
+        "cn.rongcloud.sdk.push:rong:5.6.7.300"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "cn.nubia.neopush.sdk.MessageHandleService",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.6.7.300",
+          "5.6.7.300"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "cn.nubia.neopush.sdk.MessageHandleService",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.6.7",
+          "5.6.7.201"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "cn.nubia.neopush.sdk.PushMessageHandler",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.6.7",
+          "5.6.7.300"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.push.platform.nubia.NubiaPushMessageReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.6.7.300",
+          "5.6.7.300"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "cn.nubia.neopush.RECEIVE_MESSAGE"
+      ],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.push.platform.nubia.NubiaPushMessageReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.6.7",
+          "5.6.7.201"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "cn.nubia.neopush.RECEIVE_MESSAGE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}
