@@ -34,6 +34,27 @@ Published app data comes from this repository's releases, and
 
 See [the v2 format](schema/v2.md) and [the frozen snapshot](legacy/README.md).
 
+## Analyze an SDK and its components together
+
+Run one analysis per SDK module. The same answer supplies recognizable declarations, startup information, component ownership, localized descriptions and disable effects. See the [analyst contract](scripts/crawl/sdk-analysis.md) for the exact YAML format.
+
+```sh
+python3 scripts/crawl/sdk_analysis.py prepare 'dev.example:metrics@1.0=metrics.aar'
+python3 scripts/crawl/sdk_analysis.py analyze 'dev.example:metrics@1.0=metrics.aar' \
+  --context reviewed-source.txt --agent my-local-analyzer
+python3 scripts/crawl/sdk_analysis.py analyze 'dev.example:metrics@1.0=metrics.aar' --response answer.yaml
+python3 scripts/rules/validate.py --check
+```
+
+Choose either the agent or replay command. Replace `my-local-analyzer` with a trusted, read-only command that accepts the brief on stdin and emits only the YAML document on stdout. The tool never executes commands from model output. Run the command in an isolated working copy. Only supply excerpts that may be sent to your selected model. JDK tools must be on PATH. The optional `--state-dir` reads crawler context. A range download may have hashed only the manifest. Verification always reads the complete local AAR.
+
+Review the module under `data/sdks/` together with its generated evidence under `evidence/sdks/`. Reanalysis preserves older version records. Use a new variant key when the required declarations change. The importer checks the AAR namespace, exact class and method declarations and manifest entries. AARs without a usable manifest namespace, shared infrastructure and conflicting owners must be resolved before import. Reviewers still need to verify the proposed purpose, ownership, startup routes and side effects. CI checks the structural records offline. It does not reanalyze private artifacts.
+
+The compiler projects the module into two outputs.
+
+- The v2 component catalog uses the existing schema. Hand-authored component records retain their metadata. Records attributed to `blocker-component-index` may be superseded by the reviewed SDK unit in the generated output. Explicit links to existing general rules take precedence over the previous keyword fallback. The importer leaves existing component YAML untouched.
+- `out/sdk/rules.json` contains stable IDs, declared facts, known routes, entry points and typed component names. It carries no executable instructions or enable decisions. The serialized publish job places the manifest and immutable `rules/<sha256>.json` together on the `sdk-v1` branch, then mirrors that commit to GitLab. Unchanged bytes retain the sequence. Revert the source and evidence together on main to restore earlier rules under a higher sequence. Never rewind the distribution branch. A rerun repairs an interrupted mirror.
+
 ## Edit SDK rules
 
 Use one YAML file per rule in `data/rules/`. Set a positive, unique app

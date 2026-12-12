@@ -223,7 +223,7 @@ def main():
         if args.check:
             check_determinism(args.root)
         else:
-            _, frozen, rules, components, _ = prepare_outputs(args.root)
+            _, frozen, rules, components, _, _ = prepare_outputs(args.root)
             print(f"Validated {len(rules)} rules, {len(components)} v2 components, "
                   f"and {len(frozen)} frozen component files")
     except (KeyError, OSError, ValueError) as exc:

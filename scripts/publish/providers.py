@@ -170,12 +170,15 @@ class GitLab:
                                 operation=f"Resolve GitHub tag {tag}").stdout.decode().split()
         if target != sha:
             raise PublishError(f"GitHub tag {tag} points to {target}, expected {sha}")
+        self.push(f"+{main}:refs/heads/main", f"{object_id}:{ref}")
+
+    def push(self, *refs, cwd=None):
         askpass = Path(self.temp_dir) / "gitlab-askpass"
         askpass.write_text('#!/bin/sh\nprintf "%s\\n" "$GITLAB_TOKEN"\n', encoding="utf-8")
         askpass.chmod(0o700)
-        git("git", "-c", "credential.helper=", "-c", "credential.username=oauth2",
+        self.commands("git", "-c", "credential.helper=", "-c", "credential.username=oauth2",
             "-c", "http.followRedirects=false", "push", "--atomic", f"{GITLAB_PROJECT}.git",
-            f"+{main}:refs/heads/main", f"{object_id}:{ref}", operation="Push GitLab main and catalog tag",
+            *refs, cwd=cwd, operation="Push catalog refs to GitLab",
             env={"GIT_ASKPASS": str(askpass), "GITLAB_TOKEN": self.token})
 
     def publish(self, tag, sequence, sha, notes, expected):
