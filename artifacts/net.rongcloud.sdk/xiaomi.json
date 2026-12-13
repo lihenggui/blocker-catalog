@@ -1,0 +1,45 @@
+{
+  "coordinate": "net.rongcloud.sdk:xiaomi",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.22.200": {
+      "fetchedAt": "2026-12-07T01:26:51Z",
+      "sha256": "a5d315f967ff4c055314be0387dfe68662a33597950e99a67f7b4375b3b7e373",
+      "dependencies": [
+        "cn.rongcloud.sdk.push:xm_sdk:6.0.1",
+        "net.rongcloud.sdk:rong:5.22.200"
+      ]
+    },
+    "5.22.202": {
+      "fetchedAt": "2026-12-07T01:26:48Z",
+      "sha256": "a5d315f967ff4c055314be0387dfe68662a33597950e99a67f7b4375b3b7e373",
+      "dependencies": [
+        "cn.rongcloud.sdk.push:xm_sdk:6.0.1",
+        "net.rongcloud.sdk:rong:5.22.202"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "io.rong.push.platform.mi.MiMessageReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.22.200",
+          "5.22.202"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "com.xiaomi.mipush.ERROR",
+        "com.xiaomi.mipush.MESSAGE_ARRIVED",
+        "com.xiaomi.mipush.RECEIVE_MESSAGE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}

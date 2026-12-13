@@ -1,0 +1,53 @@
+{
+  "coordinate": "cn.rongcloud.sdk:vivo",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.21.0": {
+      "fetchedAt": "2026-12-07T00:26:46Z",
+      "sha256": "a754b0013733a06b3a5b0fd39170edb5a1e6af1f5a86ab4abd2199ccc8252e42",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0",
+        "cn.rongcloud.sdk.push:vivo_sdk:4.0.6.0",
+        "cn.rongcloud.sdk:rong:5.21.0"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "com.vivo.push.sdk.service.CommandClientService",
+      "type": "service",
+      "versionRanges": [
+        [
+          "5.21.0",
+          "5.21.0"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": "com.push.permission.UPSTAGESERVICE",
+      "authorities": null,
+      "actions": [],
+      "categories": [],
+      "metaData": []
+    },
+    {
+      "name": "io.rong.push.platform.vivo.VivoPushMessageReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.21.0",
+          "5.21.0"
+        ]
+      ],
+      "exported": false,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "com.vivo.pushclient.action.RECEIVE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}

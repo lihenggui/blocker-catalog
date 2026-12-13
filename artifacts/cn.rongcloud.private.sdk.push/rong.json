@@ -1,0 +1,36 @@
+{
+  "coordinate": "cn.rongcloud.private.sdk.push:rong",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.20.0.60": {
+      "fetchedAt": "2026-12-07T00:24:56Z",
+      "sha256": "878478f11a360f56d7fa3ad182a08efa565380018101d6e3941e032619c7bc17",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "io.rong.push.notification.PushMessageReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.20.0.60",
+          "5.20.0.60"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": "${applicationId}.permission.RECEIVE_PUSH_NOTIFICATION",
+      "authorities": null,
+      "actions": [
+        "io.rong.push.intent.MESSAGE_ARRIVED",
+        "io.rong.push.intent.MESSAGE_CLICKED",
+        "io.rong.push.intent.THIRD_PARTY_PUSH_STATE"
+      ],
+      "categories": [],
+      "metaData": []
+    }
+  ]
+}

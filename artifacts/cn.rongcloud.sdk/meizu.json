@@ -1,0 +1,42 @@
+{
+  "coordinate": "cn.rongcloud.sdk:meizu",
+  "repository": "https://maven.rongcloud.cn/repository/maven-releases",
+  "versions": {
+    "5.21.0": {
+      "fetchedAt": "2026-12-07T00:26:22Z",
+      "sha256": "9295636120993c85da595612c22581e78aa8e85dd2b1adaca96682e2281b54f2",
+      "dependencies": [
+        "androidx.annotation:annotation:1.2.0",
+        "cn.rongcloud.sdk.push:meizu_sdk:5.0.3",
+        "cn.rongcloud.sdk:rong:5.21.0"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "io.rong.push.platform.meizu.MeiZuReceiver",
+      "type": "receiver",
+      "versionRanges": [
+        [
+          "5.21.0",
+          "5.21.0"
+        ]
+      ],
+      "exported": true,
+      "process": null,
+      "permission": null,
+      "authorities": null,
+      "actions": [
+        "com.meizu.c2dm.intent.RECEIVE",
+        "com.meizu.c2dm.intent.REGISTRATION",
+        "com.meizu.flyme.push.intent.MESSAGE",
+        "com.meizu.flyme.push.intent.REGISTER.FEEDBACK",
+        "com.meizu.flyme.push.intent.UNREGISTER.FEEDBACK"
+      ],
+      "categories": [
+        "${applicationId}"
+      ],
+      "metaData": []
+    }
+  ]
+}
