@@ -1,19 +1,19 @@
 # Component coverage
 
-Repositories: 641
+Repositories: 677
 
 | Capability | Repositories |
 | --- | ---: |
 | central-search | 1 |
 | google-index | 2 |
-| listing | 79 |
-| metadata | 465 |
-| mirror | 52 |
-| nexus3 | 38 |
+| listing | 83 |
+| metadata | 489 |
+| mirror | 56 |
+| nexus3 | 39 |
 
-Artifacts: 33963
-Artifacts with components: 6099
-Components: 28404
+Artifacts: 33967
+Artifacts with components: 6100
+Components: 28405
 
 Components are unique (name, type) pairs per artifact, across fetched versions.
 
@@ -2248,6 +2248,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.weather.android | 1 | 0 | 1 | com.weather.airlytics (1) |  |
 | com.weclassroom.logger | 1 | 0 | 1 | com.weclassroom.logger (1) |  |
 | com.weclassroom.weiduan | 1 | 0 | 1 | com.weclassroom.weiduan (1) |  |
+| com.willowtreeapps.spruce | 1 | 0 | 1 | com.willowtreeapps.spruce (1) |  |
 | com.winterparadox | 1 | 0 | 1 | com.winterparadox.customcameralibrary (1) |  |
 | com.wireguard.android | 1 | 0 | 1 | com.wireguard.android (1) |  |
 | com.woaizhuangbi | 1 | 0 | 1 | com.mayousheng.www (1) |  |
@@ -3891,6 +3892,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.gauravbhola.ripplepulsebackground | 0 | 0 | 0 |  |  |
 | com.geetest.captcha | 0 | 0 | 0 |  |  |
 | com.geetest.sensebot | 0 | 0 | 0 |  |  |
+| com.gelitenight.waveview | 0 | 0 | 0 |  |  |
 | com.genesys.gms | 0 | 0 | 0 |  |  |
 | com.genesys.gms.android | 0 | 0 | 0 |  |  |
 | com.getbase | 0 | 0 | 0 |  |  |
@@ -6707,6 +6709,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | com.waseemsabir | 0 | 0 | 0 |  |  |
 | com.wavesplatform | 0 | 0 | 0 |  |  |
 | com.wayfair | 0 | 0 | 0 |  |  |
+| com.wdeo3601 | 0 | 0 | 0 |  |  |
 | com.wdullaer | 0 | 0 | 0 |  |  |
 | com.wealthfront | 0 | 0 | 0 |  |  |
 | com.webasyst | 0 | 0 | 0 |  |  |
@@ -9820,6 +9823,7 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 | sh.vcm.sensiblelogging | 0 | 0 | 0 |  |  |
 | si.inova | 0 | 0 | 0 |  |  |
 | si.inova.kotlinova | 0 | 0 | 0 |  |  |
+| site.gemus | 0 | 0 | 0 |  |  |
 | sk.32bit | 0 | 0 | 0 |  |  |
 | sk.teamsoft | 0 | 0 | 0 |  |  |
 | software.amazon.app.platform | 0 | 0 | 0 |  |  |
@@ -10319,41 +10323,39 @@ Components are unique (name, type) pairs per artifact, across fetched versions.
 - http://timefire-repository.googlecode.com/svn/mavenrepo
 - http://www.ibiblio.org/maven2
 - http://www.sparkjava.com/nexus/content/repositories/spark
-- https://android.aldebaran.com/sdk/maven
-- https://androidx.dev/snapshots/builds/13508953/artifacts/repository
-- https://appsafetytech.jfrog.io/artifactory/appsafety-safesdk-android
 - https://artifacts.unidata.ucar.edu/content/repositories/unidata-releases
 - https://artifacts.unidata.ucar.edu/repository/unidata-3rdparty
 - https://artifacts.unidata.ucar.edu/repository/unidata-all
 - https://artifacts.unidata.ucar.edu/repository/unidata-geotoolkit
 - https://artifacts.unidata.ucar.edu/repository/unidata-releases
-- https://artifacts.videolan.org/android/maven-mirror
 - https://csspeechstorage.blob.core.windows.net/maven
 - https://dl.bintray.com/haesleinhuepf/clij
-- https://dl.bintray.com/ppartisan/maven
 - https://dl.bintray.com/xdex/socketcluster
 - https://download.osgeo.org/webdav/geotools
 - https://download2.dynamsoft.com/maven/aar
+- https://gitee.com/YuanArcheanNovice/archean_android_lib/raw/master/maven
 - https://github.com/h4de5ing/SystemFunction/raw/master/SystemLib_repository
+- https://github.com/momo-wallet/mobile-sdk/raw/master
 - https://github.com/omadahealth/omada-nexus/raw/master/release
 - https://gitlab.com/api/v4/projects/40053021/packages/maven
 - https://jipipe.hki-jena.de/nexus/repository/jipipe-releases
 - https://jipipe.hki-jena.de/nexus/repository/jipipe-snapshots
-- https://maven.aliyun.com/repositories/jcenter
-- https://maven.aliyun.com/repository/spring
+- https://maven.goyman.com
 - https://maven.pkg.github.com/saalfeldlab/*
-- https://maven.proximi.io/repository/android-releases
-- https://mvn.mob.com/android
+- https://maven.pkg.github.com/trustwallet/wallet-core
+- https://mobile-sdk.idwise.ai/releases
+- https://mvnrepository.com/artifact/com.ibm.icu/icu4j
 - https://packages.jetbrains.team/maven/p/grazi/grazie-platform
 - https://pkgs.dev.azure.com/Synerise/AndroidSDK/_packaging/prod/maven/v1
 - https://raw.github.com/jug6ernaut/mvn-repo/mvn-repo
 - https://raw.githubusercontent.com/nroduit/mvn-repo/master
-- https://raw.githubusercontent.com/saki4510t/libcommon/master/repository
 - https://raw.githubusercontent.com/sendbird/SendBird-SDK-Android/master
 - https://raw.githubusercontent.com/sendbird/sendbird-syncmanager-android/master
+- https://raw.githubusercontent.com/wedikcz/r2-frida/master
 - https://repo.spring.io/plugins-release
 - https://repo.typesafe.com/typesafe/releases
 - https://repo.typesafe.com/typesafe/snapshots
 - https://repository.jboss.org/nexus
 - https://saalfeldlab.github.io/maven
+- https://sdk.withpersona.com/android/releases
 - https://storage.googleapis.com/devan-maven
