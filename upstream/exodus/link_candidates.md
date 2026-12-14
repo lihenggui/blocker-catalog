@@ -113,6 +113,13 @@ Prefix-only, multiple-tracker, and multiple-local-rule matches need human review
 - 530: Meituan advertisement
 - 531: Yupao advertisement
 - 532: HeyTap Theme Store advertisement
+- 533: Tencent Music Ads
+- 534: Kuying Ads
+- 535: OneAd Rewarded Ads
+- 536: Super Huichuan Ads
+- 537: ZJ ADX
+- 538: ZJ AdPro
+- 539: Suspected ad components (kwad)
 
 ## Ignored trackers
 
