@@ -1,4 +1,4 @@
-"""Compile declarative SDK inventory rules against the pinned Android libraries."""
+"""Compile SDK detection rules from reviewed library declarations."""
 
 import re
 from dataclasses import dataclass
@@ -102,7 +102,7 @@ def read_module(path, rule_ids):
 def parse_module(doc, rule_ids, path):
     mapping(doc, {"id", "name", "category", "variants"}, {"v2RuleId", "components"}, path.name)
     module = slug(doc["id"], path.name)
-    require(module == path.stem, f"{path.name}: SDK ID must equal filename")
+    require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
     require(isinstance(name, str) and name.strip() == name and 0 < len(name.encode("utf-16-le")) <= 512, f"{module}: invalid name")
     result = {"id": module, "name": name, "category": slug(doc["category"], module)}
@@ -128,7 +128,7 @@ def parse_module(doc, rule_ids, path):
 
 
 def declarations(item):
-    """Verify optional routes in the source AAR without making them required in a host app."""
+    """Collect the declarations the AAR must contain, including optional startup paths."""
     facts = set(item["allOf"])
     for entry in item.get("initialization", []):
         target = entry["entryPoint"]
@@ -148,7 +148,7 @@ def requirements(module):
 
 
 def verify_evidence(root, module):
-    """The analyst verifies AARs locally. CI checks the reviewed declaration records offline."""
+    """Check the saved declarations without downloading the original AARs."""
     path = root / "evidence/sdks" / (module["id"] + ".json")
     require(path.is_file(), f"Missing SDK evidence: {path}")
     records = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)

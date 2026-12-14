@@ -1,4 +1,4 @@
-"""Build and mirror the independent, append-only SDK distribution branch."""
+"""Publish SDK rules to GitHub and mirror the same commit to GitLab."""
 
 import hashlib
 import json
@@ -15,7 +15,7 @@ SDK_REF = "refs/heads/sdk-v1"
 
 
 def prepare(folder, payload, *, initial):
-    """Reusing older bytes for a rollback still creates a new, monotonically larger sequence."""
+    """A rollback restores an earlier payload under a new sequence number."""
     header = folder / "manifest.json"
     rules = folder / "rules"
     if header.is_symlink() or rules.is_symlink():
@@ -47,7 +47,7 @@ def prepare(folder, payload, *, initial):
 
 
 def publish_sdk(commands, folder, payload, gh_token, gitlab, source_commit, *, source=SOURCE_URL):
-    """The serialized publish job assigns the sequence. Never force-push either distribution branch."""
+    """Publish SDK rules only if the source commit is still the tip of main."""
     def git(*args, **options):
         return commands("git", *args, cwd=folder, operation="Publish SDK data", **options).stdout
 
@@ -66,7 +66,7 @@ def publish_sdk(commands, folder, payload, gh_token, gitlab, source_commit, *, s
             "commit", "-m", f"Publish SDK data from {source_commit}")
         git("-c", "http.followRedirects=false", "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
             "push", source, "HEAD:" + SDK_REF, env={"GH_TOKEN": gh_token})
-    # Also runs on unchanged inputs after a prior mirror failure.
+    # Retry an interrupted mirror even if the rules have not changed.
     gitlab.push("HEAD:" + SDK_REF, cwd=folder)
 
 

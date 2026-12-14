@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare an SDK analysis brief or verify an analyst's YAML against local Android libraries."""
+"""Prepare an SDK analysis or check a YAML definition against local AARs."""
 
 import argparse
 import shutil
@@ -55,7 +55,7 @@ def brief(root, files, state_dir=None):
         report = inspect_file(path)
         evidence = store.evidence(coordinate)
         if evidence and version in evidence["versions"]:
-            # Range reads may hash only the manifest. Always pin the local full AAR separately.
+            # The crawler may have hashed only the manifest. Keep the digest of the full AAR.
             report["repository"] = evidence["repository"]
             report["dependencies"] = evidence["versions"][version]["dependencies"]
         result[ref] = report
@@ -73,7 +73,7 @@ def brief(root, files, state_dir=None):
 
 
 def merge_history(root, module, records, rule_ids):
-    """An incremental run cannot silently discard earlier versions, reuse an ID or change a pin."""
+    """Preserve earlier variants and reject conflicting rule IDs or AAR digests."""
     source = root / "data/sdks" / (module["id"] + ".yaml")
     if not source.exists():
         return
@@ -121,7 +121,7 @@ def ingest(root, answer, files):
         module["components"] = dict(sorted(module["components"].items()))
     module["variants"] = dict(sorted(module["variants"].items()))
     changes = {source: yaml_text(module), proof: json_text(dict(sorted(records.items())))}
-    # Validate the entire SDK corpus before touching either reviewed file.
+    # Check for conflicts with other SDKs before writing either file.
     with TemporaryDirectory() as folder:
         staged = Path(folder)
         for relative, text in changes.items():
@@ -160,15 +160,15 @@ def analyze(root, files, *, agent=None, response=None, context=None, state_dir=N
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    prepare = commands.add_parser("prepare")
-    run = commands.add_parser("analyze")
+    prepare = commands.add_parser("prepare", help="Print the SDK declarations and analysis instructions")
+    run = commands.add_parser("analyze", help="Verify and save the SDK definition and AAR records")
     for command in (prepare, run):
-        command.add_argument("--state-dir", type=Path)
+        command.add_argument("--state-dir", type=Path, help="Read repository and dependency details from the crawler state directory")
         command.add_argument("artifacts", nargs="+", metavar="group:artifact@version=path.aar")
-    run.add_argument("--context", type=Path, help="Reviewed source excerpts for the chosen local command")
+    run.add_argument("--context", type=Path, help="Send reviewed source excerpts from this file to the analyzer")
     mode = run.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--agent", nargs=argparse.REMAINDER, help="Command reading the brief on stdin, YAML on stdout")
-    mode.add_argument("--response", type=Path, help="Replay an existing answer without invoking an agent")
+    mode.add_argument("--agent", nargs=argparse.REMAINDER, help="Run a trusted command that reads the brief from stdin and writes YAML to stdout")
+    mode.add_argument("--response", type=Path, help="Import a saved YAML response without running the analyzer")
     args = parser.parse_args()
     files = artifact_files(args.artifacts)
     if args.command == "prepare":

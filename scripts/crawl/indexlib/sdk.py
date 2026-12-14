@@ -1,4 +1,4 @@
-"""Read SDK API declarations from bounded AAR members, without loading any SDK class."""
+"""Read class and manifest declarations from an AAR without loading SDK code."""
 import hashlib
 import io
 import re
@@ -28,7 +28,7 @@ def _member(archive, entry, limit):
 
 
 def _classes(archive, owners):
-    """Only the code shipped to apps, excluding lint, build tools and multi-release overlays."""
+    """Read classes shipped with the app. Skip build tools, lint checks and multi-release overlays."""
     remaining = MAX_CONTENT
     jars, seen = set(), set()
     for item in archive.infolist():
@@ -59,7 +59,7 @@ def _classes(archive, owners):
 
 
 def _public_methods(files):
-    # Supply local files by generated name. No vendor-controlled paths or classpath.
+    # Pass generated local paths to javap so the archive cannot choose the classpath.
     text = subprocess.run(["javap", "-J-Xmx256m", "-public", "-s", *files], check=True,
                           capture_output=True, text=True, timeout=60).stdout
     declarations = iter(files.values())
@@ -109,7 +109,7 @@ def _manifest(raw, requested):
 
 
 def inspect_aar(raw, requested=None, component_names=()):
-    """Show core classes and potential routes in briefs. Always verify all requested owners on import."""
+    """List classes and possible startup methods, or verify the requested declarations on import."""
     if len(raw) > MAX_AAR:
         raise ValueError("Oversized AAR")
     owners = None
@@ -120,7 +120,7 @@ def inspect_aar(raw, requested=None, component_names=()):
     with ZipFile(io.BytesIO(raw)) as archive, tempfile.TemporaryDirectory() as temp:
         manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
         if len(manifests) != 1 or manifests[0].file_size > 4 * 1024 * 1024:
-            raise ValueError("Expected one bounded SDK manifest")
+            raise ValueError("Expected one AndroidManifest.xml file of at most 4 MiB")
         xml = _member(archive, manifests[0], 4 * 1024 * 1024)
         namespace = ET.fromstring(xml, forbid_dtd=True).get("package")
         facts.update(_manifest(xml, requested))
@@ -135,7 +135,7 @@ def inspect_aar(raw, requested=None, component_names=()):
         hints = 0
         for name, code in _classes(archive, owners):
             if owners is None and not re.search(rb"\x01..(?:init|preInit|start)", code, re.DOTALL):
-                # A stable SDK identity can be a class with no startup-looking method.
+                # Classes without startup methods can still identify the SDK.
                 if hints >= MAX_IDENTITY_HINTS or not namespace or not name.startswith(namespace + ".") or "$" in name:
                     continue
                 hints += 1
