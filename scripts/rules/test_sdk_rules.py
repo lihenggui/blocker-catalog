@@ -14,9 +14,10 @@ v2RuleId: 10
 variants:
   standard:
     sources: ["sample:sdk@2.0", "sample:sdk@1.0"]
-    allOf: ["method:Lsample/sdk/Api;->init(I)V", "class:sample.sdk.Api"]
-    startup: [explicit]
-    entryPoints: ["method:Lsample/sdk/Api;->init(I)V"]
+    allOf: ["class:sample.sdk.Api"]
+    initialization:
+      - route: explicit
+        entryPoint: "method:Lsample/sdk/Api;->init(I)V"
 """
 
 
@@ -37,7 +38,8 @@ class RuleCompilationTest(unittest.TestCase):
         compiled = compile_rules(self.root, {10})
         variant = json.loads(compiled.payload)["rules"][0]["variants"]["standard"]
         self.assertNotIn("sources", variant)
-        self.assertEqual(variant["entryPoints"], ["method:Lsample/sdk/Api;->init(I)V"])
+        self.assertEqual(variant["allOf"], ["class:sample.sdk.Api"])
+        self.assertEqual(variant["initialization"], [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init(I)V"}])
         self.file.write_text(RULE.replace('"sample:sdk@2.0", "sample:sdk@1.0"', '"sample:sdk@1.0", "sample:sdk@2.0"'))
         self.assertEqual(compile_rules(self.root, {10}), compiled)
         self.file.unlink()
@@ -74,17 +76,42 @@ components:
             ("standard:", "standard:\n    action: skip"),
             ("example.metrics", "example.renamed"),
             ("v2RuleId: 10", "v2RuleId: 99"),
-            ("[explicit]", "[automatic]"),
+            ("explicit", "automatic"),
+            ("explicit", "unsupported"),
+            ("explicit", "[]"),
+            ("entryPoint:", "requiresAll: [invented]\n        entryPoint:"),
+            ("entryPoint:", "wrong:"),
+            ("initialization:", "startup:"),
             ("Lsample/sdk/Api;", "LApi;"),
-            ('entryPoints: ["method:Lsample/sdk/Api;->init(I)V"]', ""),
             ("init(I)V", "init(V)V"),
             ("init(I)V", "init(I)VV"),
-            ('entryPoints: ["method:Lsample/sdk/Api;->init(I)V"]', "entryPoints: ['class:sample.sdk.Api']"),
-            ('entryPoints: ["method:Lsample/sdk/Api;->init(I)V"]', "entryPoints: ['method:Lsample/sdk/Other;->init()V']"),
+            ("method:Lsample/sdk/Api;->init(I)V", "class:sample.sdk.Api"),
             ("class:sample.sdk.Api", "prefix:sample.sdk"),
+            ('"class:sample.sdk.Api"', '"class:sample.sdk.Api", "initializer:sample.sdk.Api"'),
+            ('"class:sample.sdk.Api"', '"class:sample.sdk.Api", "component:provider:sample.sdk.Init"'),
         ]:
             self.file.write_text(RULE.replace(old, new))
             with self.subTest(text=new), self.assertRaises(RuleError):
+                read_module(self.file, {10})
+
+    def test_given_optional_automatic_routes_when_compiling_then_requires_both_class_and_manifest_per_source(self):
+        for kind in ("initializer", "component:provider"):
+            target = f"{kind}:sample.sdk.Auto"
+            source = RULE + f"      - route: automatic\n        entryPoint: '{target}'\n"
+            self.file.write_text(source)
+            for record in self.evidence.values():
+                record["declarations"] = sorted(["class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V", target])
+            self.proof.write_text(json_text(self.evidence))
+            with self.subTest(kind=kind), self.assertRaisesRegex(RuleError, "recheck"):
+                compile_rules(self.root, {10})
+            for record in self.evidence.values():
+                record["declarations"] = sorted([*record["declarations"], "class:sample.sdk.Auto"])
+            self.proof.write_text(json_text(self.evidence))
+            compiled = json.loads(compile_rules(self.root, {10}).payload)["rules"][0]["variants"]["standard"]
+            self.assertEqual(compiled["allOf"], ["class:sample.sdk.Api"])
+            self.assertEqual(len(compiled["initialization"]), 2)
+            self.file.write_text(source + f"      - route: automatic\n        entryPoint: '{target}'\n")
+            with self.assertRaisesRegex(RuleError, "duplicate"):
                 read_module(self.file, {10})
 
     def test_given_missing_or_wrong_evidence_when_compiling_then_rejects_each_release_individually(self):

@@ -69,30 +69,28 @@ def valid_signal(key):
 
 
 def variant(value, label):
-    mapping(value, {"sources", "allOf"}, {"startup", "entryPoints"}, label)
-    result = {k: strings(value[k], f"{label}.{k}") for k in ("sources", "allOf", "startup", "entryPoints") if k in value}
+    mapping(value, {"sources", "allOf"}, {"initialization"}, label)
+    result = {key: strings(value[key], f"{label}.{key}") for key in ("sources", "allOf")}
     require(all(SOURCE.fullmatch(ref) for ref in result["sources"]), f"{label}: invalid artifact reference")
-    facts = set(result["allOf"])
-    for key in facts:
-        require(valid_signal(key), f"{label}: invalid signal {key}")
-    require(any(f.startswith(("class:", "method:")) for f in facts), f"{label}: missing code declaration")
-    routes = set(result.get("startup", []))
-    require(routes <= ROUTES, f"{label}: invalid startup route")
-    for target in result.get("entryPoints", []):
-        require(routes and target in facts, f"{label}: entryPoints requires a declared target and startup route")
-        if target.startswith("method:"):
-            require(routes & {"explicit", "deferred"}, f"{label}: expected explicit or deferred route")
-        else:
-            require(target.startswith(("initializer:", "component:provider:")) and "automatic" in routes,
-                    f"{label}: unsupported target {target}")
-            owner = target.rsplit(":", 1)[1]
-            require(owner != "androidx.startup.InitializationProvider" and f"class:{owner}" in facts,
-                    f"{label}: missing dedicated startup class")
-    require(bool(routes) == bool(result.get("entryPoints")), f"{label}: supply startup routes and entry points together")
+    for fact in result["allOf"]:
+        require(fact.startswith(("class:", "method:")) and valid_signal(fact),
+                f"{label}: identity requires code declarations")
+
+    entries = value.get("initialization", [])
+    require(isinstance(entries, list) and len(entries) <= 64, f"{label}: invalid initialization list")
+    routes = {}
+    for entry in entries:
+        mapping(entry, {"route", "entryPoint"}, set(), label)
+        route, target = entry["route"], entry["entryPoint"]
+        require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
+        require(isinstance(target, str) and len(target) <= 512 and valid_signal(target),
+                f"{label}: invalid entry point")
+        kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:",)
+        require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
+        require(target not in routes, f"{label}: duplicate entry point")
+        routes[target] = route
     if routes:
-        require(("automatic" in routes) == any(t.startswith(("initializer:", "component:provider:")) for t in result["entryPoints"])
-                and bool(routes & {"explicit", "deferred"}) == any(t.startswith("method:") for t in result["entryPoints"]),
-                f"{label}: incomplete route coverage")
+        result["initialization"] = [{"route": routes[key], "entryPoint": key} for key in sorted(routes)]
     return result
 
 
@@ -129,11 +127,23 @@ def parse_module(doc, rule_ids, path):
     return result
 
 
+def declarations(item):
+    """Verify optional routes in the source AAR without making them required in a host app."""
+    facts = set(item["allOf"])
+    for entry in item.get("initialization", []):
+        target = entry["entryPoint"]
+        facts.add(target)
+        if entry["route"] == "automatic":
+            facts.add("class:" + owner_class(target))
+    return facts
+
+
 def requirements(module):
     result = {}
     for item in module["variants"].values():
+        facts = declarations(item)
         for ref in item["sources"]:
-            result.setdefault(ref, set()).update(item["allOf"])
+            result.setdefault(ref, set()).update(facts)
     return result
 
 
@@ -216,7 +226,7 @@ def compile_rules(root, rule_ids):
             classes.setdefault(name, set()).add(module["id"])
         for item in module["variants"].values():
             del item["sources"]  # Provenance stays in the reviewed sources.
-            for fact in item["allOf"]:
+            for fact in declarations(item):
                 owners.setdefault(fact, set()).add(module["id"])
                 classes.setdefault(owner_class(fact), set()).add(module["id"])
         modules.append(module)
@@ -225,12 +235,11 @@ def compile_rules(root, rule_ids):
     for rule in modules:
         for key, item in rule["variants"].items():
             label = f"{rule['id']}.{key}"
-            unique = {fact for fact in item["allOf"] if owners[fact] == {rule["id"]}}
-            require(any(f.startswith(("class:", "method:")) for f in unique),
+            require(any(owners[fact] == {rule["id"]} for fact in item["allOf"]),
                     f"{label}: no distinguishing declaration")
-            require(set(item.get("entryPoints", [])) <= unique, f"{label}: shared entry point")
-            require(all(classes[owner_class(target)] == {rule["id"]} for target in item.get("entryPoints", [])),
-                    f"{label}: shared entry point owner")
+            for entry in item.get("initialization", []):
+                require(classes[owner_class(entry["entryPoint"])] == {rule["id"]},
+                        f"{label}: shared entry point owner")
     for name in descriptions:
         require(len(classes[name]) == 1, f"Shared SDK component class: {name}")
     require(len(modules) <= 4096, "Too many SDK modules")

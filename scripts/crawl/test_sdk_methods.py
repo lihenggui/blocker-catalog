@@ -39,13 +39,18 @@ class SdkMethodTest(FixtureTest):
                     public void initialize() {}
                     private static void initPrivate() {}
                 }
+                class MetricsCore { public void record() {} }
             """)
             subprocess.run(["javac", "-proc:none", "-d", folder, str(source)], check=True)
-            cls.jar = archive({"sample/sdk/Api.class": (Path(folder) / "sample/sdk/Api.class").read_bytes()})
+            cls.jar = archive({f"sample/sdk/{name}.class": (Path(folder) / f"sample/sdk/{name}.class").read_bytes()
+                               for name in ("Api", "MetricsCore")})
         cls.aar = archive({"AndroidManifest.xml": """<manifest package="sample.sdk"
             xmlns:android="http://schemas.android.com/apk/res/android"><application>
             <service android:name=".Events"/></application></manifest>""", "classes.jar": cls.jar})
         cls.digest = hashlib.sha256(cls.aar).hexdigest()
+
+    def test_given_class_without_startup_methods_when_preparing_then_offers_independent_identity(self):
+        self.assertIn("class:sample.sdk.MetricsCore", inspect_aar(self.aar)["declarations"])
 
     def test_given_overloads_when_verified_then_only_requested_exact_declarations_are_recorded(self):
         facts = {"class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"}
@@ -54,6 +59,16 @@ class SdkMethodTest(FixtureTest):
                     "method:Lsample/sdk/Api;->initPrivate()V", "class:sample.sdk.Absent"]:
             with self.assertRaisesRegex(ValueError, "Missing AAR"):
                 inspect_aar(self.aar, {bad})
+
+    def test_given_disabled_provider_when_verifying_then_only_component_ownership_is_allowed(self):
+        xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
+            <application><provider android:name=".Api" android:enabled="false"/></application></manifest>"""
+        raw = archive({"AndroidManifest.xml": xml, "classes.jar": self.jar})
+        target = "component:provider:sample.sdk.Api"
+        report = inspect_aar(raw, {"class:sample.sdk.MetricsCore"}, {"sample.sdk.Api"})
+        self.assertEqual(report["components"], [target])
+        with self.assertRaisesRegex(ValueError, "Disabled automatic provider"):
+            inspect_aar(raw, {"class:sample.sdk.Api", target})
 
     def test_given_nested_jar_when_preparing_then_reports_initializer_and_expands_relative_provider(self):
         manifest = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
@@ -85,9 +100,10 @@ category: analytics
 v2RuleId: 1
 variants:
   default:
-    allOf: ['method:Lsample/sdk/Api;->init(I)V']
-    entryPoints: ['method:Lsample/sdk/Api;->init(I)V']
-    startup: [explicit]
+    allOf: ['class:sample.sdk.MetricsCore']
+    initialization:
+      - route: explicit
+        entryPoint: 'method:Lsample/sdk/Api;->init(I)V'
 components:
   sample.sdk.Events:
     recommendToBlock: false
@@ -112,8 +128,24 @@ components:
         with self.assertRaisesRegex(ValueError, "component declarations"):
             ingest(self.root, answer.read_text().replace(".Events:", ".Missing:"), files)
         self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
+        with self.assertRaisesRegex(ValueError, "Missing AAR"):
+            ingest(self.root, answer.read_text().replace("init(I)V", "missing()V"), files)
+        with self.assertRaisesRegex(ValueError, "new variant"):
+            ingest(self.root, answer.read_text().replace("explicit", "deferred"), {"sample:sdk@2": path})
+        self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
         ingest(self.root, answer.read_text(), {"sample:sdk@2": path})
         self.assertEqual(set(json.loads((self.root / paths[1]).read_bytes())), {"sample:sdk@1", "sample:sdk@2"})
+
+        # A later release can keep its identity but replace its startup API.
+        newer = answer.read_text().replace("default:", "modern:").replace("init(I)V", "start()V")
+        ingest(self.root, newer, {"sample:sdk@3": path})
+        variants = json.loads(compile_rules(self.root, {1}).payload)["rules"][0]["variants"]
+        self.assertEqual(variants["default"]["allOf"], variants["modern"]["allOf"])
+        records = json.loads((self.root / paths[1]).read_bytes())
+        self.assertEqual(records["sample:sdk@1"]["declarations"],
+                         ["class:sample.sdk.MetricsCore", "method:Lsample/sdk/Api;->init(I)V"])
+        self.assertEqual(records["sample:sdk@3"]["declarations"],
+                         ["class:sample.sdk.MetricsCore", "method:Lsample/sdk/Api;->start()V"])
 
     def test_given_an_incorrect_class_path_when_verifying_then_rejects_the_declaration(self):
         with ZipFile(BytesIO(self.jar)) as jar:

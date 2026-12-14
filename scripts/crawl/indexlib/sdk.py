@@ -9,10 +9,11 @@ from zipfile import ZipFile
 
 from defusedxml import ElementTree as ET
 
-from .evidence import ANDROID, parse_manifest
+from .evidence import ANDROID, parse_manifest, qualified_component_name
 
 MAX_AAR = 50 * 1024 * 1024
 MAX_CONTENT = 128 * 1024 * 1024
+MAX_IDENTITY_HINTS = 256
 CANDIDATE = re.compile(r"(?:preInit|init(?:ialize)?(?:[A-Z]\w*)?|start)$")
 
 
@@ -83,7 +84,7 @@ def _public_methods(files):
         raise ValueError("Missing class declaration")
 
 
-def _manifest(raw):
+def _manifest(raw, requested):
     root = ET.fromstring(raw, forbid_dtd=True)
     node = "{http://schemas.android.com/tools}node"
     for parent in root.iter():
@@ -91,7 +92,13 @@ def _manifest(raw):
             if child.get(node) in {"remove", "removeAll"}:
                 parent.remove(child)
     for provider in root.findall("application/provider"):
-        if (provider.get(ANDROID + "name") == "androidx.startup.InitializationProvider"
+        name = provider.get(ANDROID + "name")
+        if requested and name and provider.get(ANDROID + "enabled") == "false":
+            # Disabled providers still belong in the component inventory.
+            target = "component:provider:" + qualified_component_name(root.get("package"), name)
+            if target in requested:
+                raise ValueError(f"Disabled automatic provider: {target}")
+        if (name == "androidx.startup.InitializationProvider"
                 and provider.get(ANDROID + "enabled", "true") == "true"):
             for meta in provider.findall("meta-data"):
                 name = meta.get(ANDROID + "name")
@@ -102,7 +109,7 @@ def _manifest(raw):
 
 
 def inspect_aar(raw, requested=None, component_names=()):
-    """A brief finds likely startup methods. Verification resolves the exact requested owners instead."""
+    """Show core classes and potential routes in briefs. Always verify all requested owners on import."""
     if len(raw) > MAX_AAR:
         raise ValueError("Oversized AAR")
     owners = None
@@ -116,7 +123,7 @@ def inspect_aar(raw, requested=None, component_names=()):
             raise ValueError("Expected one bounded SDK manifest")
         xml = _member(archive, manifests[0], 4 * 1024 * 1024)
         namespace = ET.fromstring(xml, forbid_dtd=True).get("package")
-        facts.update(_manifest(xml))
+        facts.update(_manifest(xml, requested))
         batch = {}
 
         def inspect_batch():
@@ -125,9 +132,13 @@ def inspect_aar(raw, requested=None, component_names=()):
                     facts.add(f"method:L{cls.replace('.', '/')};->{method}{signature}")
             batch.clear()
 
+        hints = 0
         for name, code in _classes(archive, owners):
             if owners is None and not re.search(rb"\x01..(?:init|preInit|start)", code, re.DOTALL):
-                continue
+                # A stable SDK identity can be a class with no startup-looking method.
+                if hints >= MAX_IDENTITY_HINTS or not namespace or not name.startswith(namespace + ".") or "$" in name:
+                    continue
+                hints += 1
             facts.add("class:" + name)
             file = Path(temp) / f"{len(batch)}.class"
             file.write_bytes(code)

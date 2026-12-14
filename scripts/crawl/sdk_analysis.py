@@ -79,6 +79,7 @@ def merge_history(root, module, records, rule_ids):
         return
     prior = read_module(source, rule_ids)
     proof = root / "evidence/sdks" / (module["id"] + ".json")
+    require(proof.is_file(), f"Missing SDK evidence: {proof}")
     old = yaml.load(proof.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
     if "v2RuleId" in prior:
         require(module.setdefault("v2RuleId", prior["v2RuleId"]) == prior["v2RuleId"], "Changed general rule ID")
@@ -90,7 +91,7 @@ def merge_history(root, module, records, rule_ids):
                 updated[field] = sorted(set(record[field]) | set(updated.get(field, [])))
     for key, before in prior["variants"].items():
         current = module["variants"].setdefault(key, before)
-        for field in ("allOf", "startup", "entryPoints"):
+        for field in ("allOf", "initialization"):
             require(before.get(field) == current.get(field), f"{key}: use a new variant for changed declarations")
         current["sources"] = sorted(set(current["sources"]) | set(before["sources"]))
     if "components" in prior:
