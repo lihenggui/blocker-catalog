@@ -206,7 +206,7 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(RuleError, "component-details"):
             build(self.root, check=True)
         build(self.root)
-        self.assertEqual({p.name for p in self.out.iterdir()}, {"legacy", "v2", "release", "notes.txt"})
+        self.assertEqual({p.name for p in self.out.iterdir()}, {"legacy", "v2", "release", "sdk", "notes.txt"})
         build(self.root, check=True)
 
     def test_build_copies_frozen_files_and_rejects_mismatched_checksums_or_paths(self):

@@ -34,3 +34,9 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           LEGACY_DEPLOY_KEY: ${{ secrets.LEGACY_DEPLOY_KEY }}
         run: python -B scripts/publish/publish.py
+      - name: Publish SDK catalog
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: python -B scripts/publish/sdk_channel.py

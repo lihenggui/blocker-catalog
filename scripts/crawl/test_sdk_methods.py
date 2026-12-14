@@ -1,0 +1,159 @@
+"""Exercise the same class reader as the production index with a tiny local Android library."""
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+
+from indexlib.sdk import inspect_aar
+from sdk_analysis import analyze, artifact_files, brief, ingest
+from test_support import FixtureTest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
+from rulelib import render_v2_components
+from sdk_rules import compile_rules
+
+
+def archive(entries):
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as output:
+        for name, data in entries.items():
+            output.writestr(name, data)
+    return buffer.getvalue()
+
+
+class SdkMethodTest(FixtureTest):
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "Api.java"
+            source.write_text("""package sample.sdk;
+                public class Api {
+                    public static boolean init(String key) { return false; }
+                    public static void init(int n) {}
+                    public static boolean isInitialized() { return false; }
+                    public static void start() {}
+                    public void initialize() {}
+                    private static void initPrivate() {}
+                }
+                class MetricsCore { public void record() {} }
+            """)
+            subprocess.run(["javac", "-proc:none", "-d", folder, str(source)], check=True)
+            cls.jar = archive({f"sample/sdk/{name}.class": (Path(folder) / f"sample/sdk/{name}.class").read_bytes()
+                               for name in ("Api", "MetricsCore")})
+        cls.aar = archive({"AndroidManifest.xml": """<manifest package="sample.sdk"
+            xmlns:android="http://schemas.android.com/apk/res/android"><application>
+            <service android:name=".Events"/></application></manifest>""", "classes.jar": cls.jar})
+        cls.digest = hashlib.sha256(cls.aar).hexdigest()
+
+    def test_given_class_without_startup_methods_when_preparing_then_offers_independent_identity(self):
+        self.assertIn("class:sample.sdk.MetricsCore", inspect_aar(self.aar)["declarations"])
+
+    def test_given_overloads_when_verified_then_only_requested_exact_declarations_are_recorded(self):
+        facts = {"class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"}
+        self.assertEqual(inspect_aar(self.aar, facts), {"aarSha256": self.digest, "namespace": "sample.sdk", "declarations": sorted(facts)})
+        for bad in ["method:Lsample/sdk/Api;->init(I)Z", "method:Lsample/sdk/Api;->initialize()V",
+                    "method:Lsample/sdk/Api;->initPrivate()V", "class:sample.sdk.Absent"]:
+            with self.assertRaisesRegex(ValueError, "Missing AAR"):
+                inspect_aar(self.aar, {bad})
+
+    def test_given_disabled_provider_when_verifying_then_only_component_ownership_is_allowed(self):
+        xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
+            <application><provider android:name=".Api" android:enabled="false"/></application></manifest>"""
+        raw = archive({"AndroidManifest.xml": xml, "classes.jar": self.jar})
+        target = "component:provider:sample.sdk.Api"
+        report = inspect_aar(raw, {"class:sample.sdk.MetricsCore"}, {"sample.sdk.Api"})
+        self.assertEqual(report["components"], [target])
+        with self.assertRaisesRegex(ValueError, "Disabled automatic provider"):
+            inspect_aar(raw, {"class:sample.sdk.Api", target})
+
+    def test_given_nested_jar_when_preparing_then_reports_initializer_and_expands_relative_provider(self):
+        manifest = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
+            <application><provider android:name="androidx.startup.InitializationProvider">
+                <meta-data android:name="sample.Auto" android:value="@string/androidx_startup"/>
+                <meta-data xmlns:tools="http://schemas.android.com/tools" tools:node="remove"
+                    android:name="sample.Gone" android:value="androidx.startup"/>
+                <meta-data android:name="sample.Other" android:value="unrelated"/>
+            </provider><provider android:name=".Bridge"/></application></manifest>"""
+        raw = archive({"AndroidManifest.xml": manifest, "libs/api.jar": self.jar})
+        facts = inspect_aar(raw)["declarations"]
+        self.assertIn("component:provider:sample.sdk.Bridge", facts)
+        self.assertIn("initializer:sample.Auto", facts)
+        self.assertNotIn("initializer:sample.Other", facts)
+        self.assertNotIn("initializer:sample.Gone", facts)
+        self.assertIn("method:Lsample/sdk/Api;->init(Ljava/lang/String;)Z", facts)
+
+    def test_given_an_analyst_answer_when_recording_then_pins_full_aar_and_checks_sources(self):
+        path = self.root / "fixture.aar"
+        path.write_bytes(self.aar)
+        files = artifact_files([f"sample:sdk@1={path}"])
+        data = self.root / "data/rules"
+        data.mkdir(parents=True, exist_ok=True)
+        (data / "base.yaml").write_text('id: 1\nkeywords: [sample.sdk]\ni18n: {en: {name: Example}}\n')
+        answer = self.root / "response.yaml"
+        answer.write_text("""id: sample.metrics
+name: Example
+category: analytics
+v2RuleId: 1
+variants:
+  default:
+    allOf: ['class:sample.sdk.MetricsCore']
+    initialization:
+      - route: explicit
+        entryPoint: 'method:Lsample/sdk/Api;->init(I)V'
+components:
+  sample.sdk.Events:
+    recommendToBlock: false
+    i18n:
+      en: {description: Upload service}
+      zh-CN: {description: 上传服务}
+""")
+        self.assertIn(self.digest, brief(self.root, files))
+        agent = [sys.executable, "-c",
+                 "import sys; assert 'sample.sdk.Events' in sys.stdin.read(); print(open(sys.argv[1]).read())",
+                 str(answer)]
+        paths = analyze(self.root, files, agent=agent)
+        saved = [(self.root / p).read_bytes() for p in paths]
+        self.assertEqual(json.loads(saved[1])["sample:sdk@1"]["aarSha256"], self.digest)
+        analyze(self.root, files, response=answer)
+        self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
+        self.assertFalse((self.root / "data/components/sample/sdk/Events.yaml").exists())
+        result = compile_rules(self.root, {1})
+        self.assertEqual(json.loads(result.payload)["rules"][0]["components"], ["component:service:sample.sdk.Events"])
+        row, = render_v2_components(result.merge_components([]), [], result.links)
+        self.assertEqual((row["sdkRuleId"], row["i18n"]["zh-CN"]["description"]), (1, "上传服务"))
+        with self.assertRaisesRegex(ValueError, "component declarations"):
+            ingest(self.root, answer.read_text().replace(".Events:", ".Missing:"), files)
+        self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
+        with self.assertRaisesRegex(ValueError, "Missing AAR"):
+            ingest(self.root, answer.read_text().replace("init(I)V", "missing()V"), files)
+        with self.assertRaisesRegex(ValueError, "new variant"):
+            ingest(self.root, answer.read_text().replace("explicit", "deferred"), {"sample:sdk@2": path})
+        self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
+        ingest(self.root, answer.read_text(), {"sample:sdk@2": path})
+        self.assertEqual(set(json.loads((self.root / paths[1]).read_bytes())), {"sample:sdk@1", "sample:sdk@2"})
+
+        # A later release can keep its identity but replace its startup API.
+        newer = answer.read_text().replace("default:", "modern:").replace("init(I)V", "start()V")
+        ingest(self.root, newer, {"sample:sdk@3": path})
+        variants = json.loads(compile_rules(self.root, {1}).payload)["rules"][0]["variants"]
+        self.assertEqual(variants["default"]["allOf"], variants["modern"]["allOf"])
+        records = json.loads((self.root / paths[1]).read_bytes())
+        self.assertEqual(records["sample:sdk@1"]["declarations"],
+                         ["class:sample.sdk.MetricsCore", "method:Lsample/sdk/Api;->init(I)V"])
+        self.assertEqual(records["sample:sdk@3"]["declarations"],
+                         ["class:sample.sdk.MetricsCore", "method:Lsample/sdk/Api;->start()V"])
+
+    def test_given_an_incorrect_class_path_when_verifying_then_rejects_the_declaration(self):
+        with ZipFile(BytesIO(self.jar)) as jar:
+            fake = archive({"sample/sdk/Fake.class": jar.read("sample/sdk/Api.class")})
+        with self.assertRaisesRegex(ValueError, "JAR path"):
+            inspect_aar(archive({"AndroidManifest.xml": "<manifest/>", "classes.jar": fake}), {"class:sample.sdk.Fake"})
+
+    def test_given_duplicate_classes_when_reading_then_rejects_ambiguous_inputs(self):
+        raw = archive({"AndroidManifest.xml": "<manifest/>", "classes.jar": self.jar, "libs/again.jar": self.jar})
+        with self.assertRaisesRegex(ValueError, "Duplicate SDK class"):
+            inspect_aar(raw)

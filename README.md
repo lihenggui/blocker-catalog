@@ -6,14 +6,16 @@ evidence, and generated descriptions arrive through pull requests. The
 `main` branch holds reviewed sources and evidence. Builds generate app data
 under the gitignored `out/` directory.
 
-Published app data comes from this repository's releases, and
-`blocker-general-rules` remains the endpoint for older app versions.
+The publish workflow uploads the v2 catalog to GitHub and GitLab releases
+and writes SDK detection rules to the `sdk-v1` branch. Older versions of
+Blocker use `blocker-general-rules`.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | `data/rules/<slug>.yaml` | One SDK rule per file |
+| `data/sdks/<id>.yaml` | SDK declarations that [`sdk_analysis.py`](scripts/crawl/sdk_analysis.py) checks against AARs |
 | `data/components/<class path>.yaml` | One component description and its metadata per file |
 | `data/icons/` | App rule icons |
 | `upstream/exodus/` | Trimmed tracker snapshot, reviewed exclusions, and link candidates |
@@ -140,8 +142,9 @@ i18n:
 optional. Use only the fields shown above. Quote `lastUpdateTime` to preserve
 the ISO instant and fractional digits. Use Java identifiers for path segments,
 including `$` for nested classes. The build derives `name` from the path.
-It selects `sdkRuleId` by the longest case-insensitive literal keyword match,
-with the lowest rule ID breaking ties. With no match, it omits `sdkRuleId`.
+If the SDK specifies `v2RuleId`, the build uses it as `sdkRuleId`. Otherwise,
+it selects the longest case-insensitive literal keyword match, with the
+lowest rule ID breaking ties. With no match, it omits `sdkRuleId`.
 The v2 client falls back to English separately for each missing translation.
 Explicit empty strings remain empty. Older apps receive the snapshot in
 `legacy/`, which must remain unedited.
@@ -171,7 +174,8 @@ Check whether crash reporting also supports recovery or reports users submit.
 
 ## Build and validate
 
-Use Python 3.11 or newer. CI uses Python 3.12.
+Use Python 3.11 or newer. CI uses Python 3.12. The crawler tests require
+`javac` and `javap` on `PATH`.
 
 ```sh
 python3 -m pip install -r scripts/requirements.txt

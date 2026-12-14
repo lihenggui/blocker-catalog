@@ -1,11 +1,22 @@
 """Manifest extraction and the exact, deterministic evidence schema."""
 
 import json
+
 from defusedxml import ElementTree as ET
+
 from .versions import ordered
 
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 ATTRIBUTES = ("name", "type", "exported", "process", "permission", "authorities", "actions", "categories", "metaData")
+
+
+def qualified_component_name(package, name):
+    if package and "${" not in name:
+        if name.startswith("."):
+            return package + name
+        if "." not in name:
+            return package + "." + name
+    return name
 
 
 def parse_manifest(raw):
@@ -20,11 +31,7 @@ def parse_manifest(raw):
             name = node.get(ANDROID + "name")
             if not name:
                 continue
-            if "${" not in name:
-                if name.startswith("."):
-                    name = package + name
-                elif "." not in name and package:
-                    name = package + "." + name
+            name = qualified_component_name(package, name)
             exported = node.get(ANDROID + "exported")
             result.append({
                 "name": name,
