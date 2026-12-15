@@ -400,7 +400,6 @@ def component_path(name):
 @dataclass
 class CompiledSdks:
     payload: bytes
-    v2_payload: bytes
     legacy_payload: bytes
     components: dict
     links: dict
@@ -502,9 +501,8 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    v2 = [{k: v for k, v in rule.items() if k != "capabilities"} for rule in modules]
-    return CompiledSdks(encode([client_rule(rule) for rule in modules]), encode(v2),
-                        encode([legacy_rule(rule) for rule in v2]), descriptions, links)
+    return CompiledSdks(encode([client_rule(rule) for rule in modules]),
+                        encode([legacy_rule(rule) for rule in modules]), descriptions, links)
 
 
 def client_rule(rule):
@@ -527,6 +525,7 @@ def encode(rules):
 def legacy_rule(rule):
     """Keep the identities, owned components and startup paths that v1 understands."""
     rule = dict(rule)
+    rule.pop("capabilities", None)
     rule.pop("sharedComponents", None)
     variants = {}
     for key, variant in rule["variants"].items():

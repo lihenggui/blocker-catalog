@@ -78,7 +78,7 @@ class SdkCapabilityTests(unittest.TestCase):
         write_text(proof_path, json_text(group_releases(records)))
         return rule_path, proof_path, records
 
-    def test_capabilities_project_deduplicate_and_preserve_v1_and_v2_bytes(self):
+    def test_capabilities_project_deduplicate_and_preserve_v1_bytes(self):
         write_text(self.root / "data/components/sample/sdk/Shared.yaml", "i18n: {en: {description: Shared}}")
         def init_for(cls):
             return [entry("explicit", f"method:{call(cls, 'init(I)V')}"),
@@ -118,9 +118,9 @@ class SdkCapabilityTests(unittest.TestCase):
         self.assertEqual(read_evidence(proof), records)
 
         after = compile_rules(self.root, {10})
-        self.assertEqual((after.legacy_payload, after.v2_payload), (before.legacy_payload, before.v2_payload))
+        self.assertEqual(after.legacy_payload, before.legacy_payload)
         self.assertNotEqual(after.payload, before.payload)
-        self.assertNotIn(b"capabilities", after.legacy_payload + after.v2_payload)
+        self.assertNotIn(b"capabilities", after.legacy_payload)
         rules = {row["id"]: row for row in json.loads(after.payload)["rules"]}
         self.assertNotIn("capabilities", rules["other.metrics"])
         self.assertEqual(rules["example.metrics"]["capabilities"], [
@@ -138,8 +138,7 @@ class SdkCapabilityTests(unittest.TestCase):
         self.write_sdk(capabilities=[cap("ad-measurement", "Measure")], behaviors={"1.0": proof, "2.0": proof})
         after = compile_rules(self.root, {10})
         self.assertIsNone(CAPABILITY_FILTERS["ad-measurement"])
-        self.assertEqual((after.legacy_payload, after.v2_payload, after.payload),
-                         (before.legacy_payload, before.v2_payload, after.v2_payload))
+        self.assertEqual((after.legacy_payload, after.payload), (before.legacy_payload, before.payload))
         self.assertNotIn("capabilities", json.loads(after.payload)["rules"][0])
 
         self.write_sdk("other.metrics", "sample:other", all_of=["class:sample.sdk.Measure"],
@@ -263,7 +262,7 @@ class SdkCapabilityTests(unittest.TestCase):
                        behaviors={"1.0": extra_proof, "2.0": extra_proof})
         compiled = compile_rules(self.root, {10})
         self.assertEqual(json.loads(compiled.payload)["rules"][0]["capabilities"], [cap("ads", "other.pkg.Ad")])
-        self.assertNotIn(b"additionalPackages", compiled.payload + compiled.v2_payload + compiled.legacy_payload)
+        self.assertNotIn(b"additionalPackages", compiled.payload + compiled.legacy_payload)
 
         ad_proof = behavior({"Ad": "a" * 64}, path_entry("ad-serving", call("Ad")))
         self.write_sdk(extra_packages=["other.pkg"], capabilities=[cap("ad-serving", "Ad")],

@@ -1191,7 +1191,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("out of date", result.stderr)
         self.assertEqual(generated.read_text(), "[]\n")
 
-    def test_build_writes_all_sdk_channels_and_keeps_v1_v2_unchanged_for_capabilities(self):
+    def test_build_writes_both_sdk_channels_and_keeps_v1_unchanged_for_capabilities(self):
         self.sources(source(10, "Sample", ["sample.sdk."]))
         rule = {
             "id": "sample.sdk", "name": "Sample SDK", "category": "advertising", "v2RuleId": 10,
@@ -1212,12 +1212,13 @@ class PipelineTests(unittest.TestCase):
             write_text(self.root / "evidence/sdks/sample.sdk.json", json_text({"groups": [group]}))
             build(self.root)
             build(self.root, check=True)
-            return tuple((self.out / "sdk" / f).read_bytes() for f in ("rules-v1.json", "rules-v2.json", "rules.json"))
+            self.assertEqual({p.name for p in (self.out / "sdk").iterdir()}, {"rules-v1.json", "rules.json"})
+            return tuple((self.out / "sdk" / f).read_bytes() for f in ("rules-v1.json", "rules.json"))
 
-        v1, v2, v3 = write_and_build()
-        self.assertEqual(v2, v3)
+        v1, v2 = write_and_build()
         self.assertNotIn(b"instance:", v1)
         self.assertIn(b"instance:", v2)
+        self.assertNotIn(b"capabilities", v1 + v2)
 
         entries = (("ad-serving", "Ad", "load"), ("ad-mediation", "Ad", "med"),
                    ("ad-measurement", "Measure", "rec"), ("behavior-analytics", "Tracker", "trk"))
@@ -1227,10 +1228,10 @@ class PipelineTests(unittest.TestCase):
             "paths": [{"kind": k, "path": [f"Lsample/sdk/{c};->{fn}()V", "Ljava/net/URL;-><init>(Ljava/lang/String;)V"]}
                       for k, c, fn in entries],
         }
-        v1_after, v2_after, v3_after = write_and_build()
-        self.assertEqual((v1_after, v2_after), (v1, v2))
-        self.assertNotEqual(v3_after, v3)
-        self.assertEqual(json.loads(v3_after)["rules"][0]["capabilities"], [
+        v1_after, v2_after = write_and_build()
+        self.assertEqual(v1_after, v1)
+        self.assertNotEqual(v2_after, v2)
+        self.assertEqual(json.loads(v2_after)["rules"][0]["capabilities"], [
             {"kind": "ads", "allOf": ["class:sample.sdk.Ad"]},
             {"kind": "tracking", "allOf": ["class:sample.sdk.Tracker"]},
         ])

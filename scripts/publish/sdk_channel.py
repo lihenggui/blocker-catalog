@@ -11,13 +11,11 @@ from tempfile import TemporaryDirectory
 from assets import PublishError
 from providers import SOURCE_URL, Commands, GitLab
 
-CHANNELS = {1: "rules-v1.json", 2: "rules-v2.json", 3: "rules.json"}
+CHANNELS = {1: "rules-v1.json", 2: "rules.json"}
 
 
 def prepare(folder, payload, *, initial, version):
     """A rollback restores an earlier payload under a new sequence number."""
-    if type(version) is not int or version not in CHANNELS:
-        raise PublishError("Invalid SDK channel version")
     header = folder / "manifest.json"
     rules = folder / "rules"
     if header.is_symlink() or rules.is_symlink():
@@ -29,15 +27,11 @@ def prepare(folder, payload, *, initial, version):
     sequence = 0
     if not initial:
         previous = json.loads(header.read_bytes())
-        if not isinstance(previous, dict):
+        sequence = previous["sequence"]
+        if previous["format"] != version or type(sequence) is not int or sequence < 1:
             raise PublishError("Invalid previous SDK sequence")
-        sequence = previous.get("sequence")
-        if (type(previous.get("format")) is not int or previous["format"] != version
-                or type(sequence) is not int or sequence < 1):
-            raise PublishError("Invalid previous SDK sequence")
-        if previous.get("sha256") == digest:
-            if (type(previous.get("size")) is not int or previous["size"] != len(payload)
-                    or target.read_bytes() != payload):
+        if previous["sha256"] == digest:
+            if previous["size"] != len(payload) or target.read_bytes() != payload:
                 raise PublishError("Previous SDK release has inconsistent bytes")
             return False
     if sequence >= 2**63 - 1 or not payload:
@@ -54,9 +48,6 @@ def prepare(folder, payload, *, initial, version):
 
 def publish_sdk(commands, folder, payload, gh_token, gitlab, source_commit, *, version, source=SOURCE_URL):
     """Publish SDK rules only if the source commit is still the tip of main."""
-    if type(version) is not int or version not in CHANNELS:
-        raise PublishError("Invalid SDK channel version")
-
     def git(*args, **options):
         return commands("git", *args, cwd=folder, operation="Publish SDK data", **options).stdout
 
@@ -80,12 +71,6 @@ def publish_sdk(commands, folder, payload, gh_token, gitlab, source_commit, *, v
     gitlab.push("HEAD:" + ref, cwd=folder)
 
 
-def publish_channels(commands, root, workdir, gh_token, gitlab, source_commit, *, source=SOURCE_URL):
-    for version, filename in CHANNELS.items():
-        publish_sdk(commands, Path(workdir) / f"channel-{version}", (Path(root) / "out/sdk" / filename).read_bytes(),
-                    gh_token, gitlab, source_commit, version=version, source=source)
-
-
 def main():
     root = Path(__file__).resolve().parents[2]
     commands = Commands(root, os.environ, subprocess.run)
@@ -94,7 +79,9 @@ def main():
         raise PublishError("Unexpected SDK publication checkout")
     with TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as folder:
         mirror = GitLab(commands, os.environ["GITLAB_TOKEN"], folder, now=lambda: datetime.now(UTC))
-        publish_channels(commands, root, folder, os.environ["GH_TOKEN"], mirror, sha)
+        for version, filename in CHANNELS.items():
+            publish_sdk(commands, Path(folder) / f"channel-{version}", (root / "out/sdk" / filename).read_bytes(),
+                        os.environ["GH_TOKEN"], mirror, sha, version=version)
 
 
 if __name__ == "__main__":
