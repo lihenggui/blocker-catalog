@@ -1,0 +1,22 @@
+id: eventflit.pushnotifications
+name: Eventflit Push Notifications
+category: notifications
+components:
+  com.eventflit.pushnotifications.fcm.FCMInstanceIDService: null
+  com.eventflit.pushnotifications.fcm.FCMMessagingService: null
+  com.eventflit.pushnotifications.internal.PushNotificationsInitProvider: null
+  com.eventflit.pushnotifications.reporting.FCMMessageReceiver: null
+  com.eventflit.pushnotifications.reporting.OpenNotificationActivity: null
+  com.eventflit.pushnotifications.reporting.ReportingJobService: null
+variants:
+  standard:
+    sources:
+    - com.eventflit:pushnotifications@0.1.0
+    - com.eventflit:pushnotifications@0.1.1
+    allOf:
+    - class:com.eventflit.pushnotifications.PushNotifications
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/eventflit/pushnotifications/PushNotifications;->start(Landroid/content/Context;Ljava/lang/String;)Lcom/eventflit/pushnotifications/PushNotificationsInstance;
