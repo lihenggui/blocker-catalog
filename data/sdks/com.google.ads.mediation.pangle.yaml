@@ -1,6 +1,10 @@
 id: com.google.ads.mediation.pangle
 name: Pangle Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.pangle.PangleSdkWrapper
 variants:
   standard:
     sources:

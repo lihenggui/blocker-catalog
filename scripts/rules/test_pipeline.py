@@ -1191,6 +1191,51 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("out of date", result.stderr)
         self.assertEqual(generated.read_text(), "[]\n")
 
+    def test_build_writes_both_sdk_channels_and_keeps_v1_unchanged_for_capabilities(self):
+        self.sources(source(10, "Sample", ["sample.sdk."]))
+        rule = {
+            "id": "sample.sdk", "name": "Sample SDK", "category": "advertising", "v2RuleId": 10,
+            "variants": {"standard": {
+                "sources": {"sample:sdk": ["1.0"]}, "allOf": ["class:sample.sdk.Api"],
+                "initialization": [
+                    {"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init()V"},
+                    {"route": "deferred", "entryPoint": "instance:Lsample/sdk/Api;->start()V"},
+                ],
+            }},
+        }
+        group = {
+            "module": "sample:sdk", "namespace": "sample.sdk", "versions": {"1.0": "1" * 64},
+            "declarations": ["class:sample.sdk.Api", "instance:Lsample/sdk/Api;->start()V", "method:Lsample/sdk/Api;->init()V"],
+        }
+        def write_and_build():
+            write_text(self.root / "data/sdks/sample.sdk.yaml", yaml_text(rule))
+            write_text(self.root / "evidence/sdks/sample.sdk.json", json_text({"groups": [group]}))
+            build(self.root)
+            build(self.root, check=True)
+            self.assertEqual({p.name for p in (self.out / "sdk").iterdir()}, {"rules-v1.json", "rules.json"})
+            return tuple((self.out / "sdk" / f).read_bytes() for f in ("rules-v1.json", "rules.json"))
+
+        v1, v2 = write_and_build()
+        self.assertNotIn(b"instance:", v1)
+        self.assertIn(b"instance:", v2)
+        self.assertNotIn(b"capabilities", v1 + v2)
+
+        entries = (("ad-serving", "Ad", "load"), ("ad-mediation", "Ad", "med"),
+                   ("ad-measurement", "Measure", "rec"), ("behavior-analytics", "Tracker", "trk"))
+        rule["capabilities"] = [{"kind": k, "allOf": [f"class:sample.sdk.{c}"]} for k, c, _ in entries]
+        group["behavior"] = {
+            "classes": {f"sample.sdk.{c}": h * 64 for c, h in (("Ad", "a"), ("Measure", "b"), ("Tracker", "c"))},
+            "paths": [{"kind": k, "path": [f"Lsample/sdk/{c};->{fn}()V", "Ljava/net/URL;-><init>(Ljava/lang/String;)V"]}
+                      for k, c, fn in entries],
+        }
+        v1_after, v2_after = write_and_build()
+        self.assertEqual(v1_after, v1)
+        self.assertNotEqual(v2_after, v2)
+        self.assertEqual(json.loads(v2_after)["rules"][0]["capabilities"], [
+            {"kind": "ads", "allOf": ["class:sample.sdk.Ad"]},
+            {"kind": "tracking", "allOf": ["class:sample.sdk.Tracker"]},
+        ])
+
 
 if __name__ == "__main__":
     unittest.main()

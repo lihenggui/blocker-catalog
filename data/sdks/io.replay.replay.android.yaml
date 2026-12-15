@@ -1,6 +1,10 @@
 id: io.replay.replay.android
 name: Replay
 category: session-replay
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.replay.framework.ReplayIO
 components:
   io.replay.framework.ReplayWatchdogService: null
 variants:

@@ -1,6 +1,10 @@
 id: com.mixpanel.android.mixpanel.android.session.replay
 name: Mixpanel Session Replay
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.mixpanel.mixpanel_android_session_replay.SessionReplayInstance
 variants:
   standard:
     sources:

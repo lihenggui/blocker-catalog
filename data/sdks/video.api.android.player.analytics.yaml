@@ -1,6 +1,10 @@
 id: video.api.android.player.analytics
 name: api.video Player Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:video.api.player.analytics.ApiVideoPlayerAnalytics
 variants:
   standard:
     sources:

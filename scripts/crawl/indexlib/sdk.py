@@ -34,16 +34,23 @@ def _member(archive, entry, limit):
     return data
 
 
-def _classes(archive, owners, *, namespace=None):
+def _valid_internal_name(name: str) -> bool:
+    if not name or "\\" in name or "\x00" in name:
+        return False
+    return all(part and "." not in part and ";" not in part and "[" not in part for part in name.split("/"))
+
+
+def _classes(archive, owners, *, namespace=None, primary_only=False):
     """Read classes shipped with the app. Skip build tools, lint checks and multi-release overlays."""
     remaining = MAX_CONTENT
-    jars, seen = set(), set()
+    jars, seen, bundled_owners = set(), set(), set()
     for item in archive.infolist():
         if item.filename != "classes.jar" and not re.fullmatch(r"libs/[^/]+\.jar", item.filename):
             continue
         if item.filename in jars:
             raise ValueError("Duplicate class archive")
         jars.add(item.filename)
+        primary = item.filename == "classes.jar"
         content = _member(archive, item, remaining)
         remaining -= len(content)
         with ZipFile(io.BytesIO(content)) as jar:
@@ -53,19 +60,29 @@ def _classes(archive, owners, *, namespace=None):
                     continue
                 if path.rsplit("/", 1)[-1] in {"module-info.class", "package-info.class"}:
                     continue
-                name = path[:-6].replace("/", ".")
+                internal = path[:-6]
+                if not _valid_internal_name(internal):
+                    raise ValueError("Class name does not match its JAR path")
+                name = internal.replace("/", ".")
                 if name in seen:
                     raise ValueError(f"Duplicate SDK class: {name}")
                 seen.add(name)
                 if len(seen) > 50000:
                     raise ValueError("Too many SDK classes")
-                # Bundled dependencies cannot supply declarations from an additional package.
-                if namespace and item.filename != "classes.jar" and not name.startswith(namespace + "."):
-                    continue
+                if not primary:
+                    if primary_only:
+                        if owners is not None and name in owners:
+                            bundled_owners.add(name)
+                        continue
+                    # Bundled dependencies cannot supply declarations from an additional package.
+                    if namespace and not name.startswith(namespace + "."):
+                        continue
                 if owners is None or name in owners:
                     code = _member(jar, entry, min(remaining, 8 * 1024 * 1024))
                     remaining -= len(code)
-                    yield name, code
+                    yield internal, name, code
+    if bundled_owners:
+        raise ValueError(f"Claimed capability owner appears only in bundled libs: {sorted(bundled_owners)}")
 
 
 def _parents(header):
@@ -121,7 +138,7 @@ def _verify_implementations(archive, temp, required):
     """Require a direct implementation of each abstract startup API in this AAR."""
     hints = [(owner.replace(".", "/").encode(), name.encode(), descriptor.encode())
              for owner, name, descriptor in required]
-    candidates = ((name, code) for name, code in _classes(archive, None)
+    candidates = ((name, code) for _, name, code in _classes(archive, None)
                   if any(base in code and method in code and desc in code for base, method, desc in hints))
     for _, kind, name, descriptor, abstract, parents in _methods(candidates, temp, implementations=True):
         if kind == "instance" and not abstract:
@@ -177,7 +194,7 @@ def inspect_aar(raw, requested=None, component_names=()):
 
         def selected_classes():
             hints = 0
-            for name, code in _classes(archive, wanted, namespace=namespace):
+            for _, name, code in _classes(archive, wanted, namespace=namespace):
                 if name in component_names:
                     implemented.add(name)
                 if owners is None and not METHOD_HINT.search(code):

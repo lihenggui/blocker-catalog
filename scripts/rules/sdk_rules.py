@@ -21,8 +21,21 @@ CLASS = re.compile(rf"{NAME}(?:\.{NAME})+")
 OWNER = rf"L{NAME}(?:/{NAME})*;"
 TYPE = re.compile(rf"\[{{0,255}}(?:[BCDFIJSZ]|{OWNER})")
 METHOD = re.compile(rf"L{NAME}(?:/{NAME})+;->{NAME}\(([^()]*)\)(.+)")
+CALL = re.compile(rf"L{NAME}(?:/{NAME})+;->({NAME}|<init>|<clinit>)\(([^()]*)\)(.+)")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+PLATFORM_PREFIXES = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")
 COMPONENTS = {"activity", "service", "receiver", "provider"}
 ROUTES = {"automatic", "deferred", "explicit"}
+CAPABILITY_FILTERS = {
+    "ad-serving": "ads",
+    "ad-mediation": "ads",
+    "ad-measurement": None,
+    "behavior-analytics": "tracking",
+    "attribution": "tracking",
+    "session-replay": "tracking",
+    "device-fingerprinting": "tracking",
+    "audience-profiling": "tracking",
+}
 
 
 def require(ok, message):
@@ -49,23 +62,39 @@ def strings(items, label):
     return sorted(items)
 
 
-def valid_signal(key):
-    kind, _, value = key.partition(":")
-    if kind in ("class", "initializer"):
-        return CLASS.fullmatch(value)
-    if kind == "component":
-        component, _, name = value.partition(":")
-        return component in COMPONENTS and CLASS.fullmatch(name)
-    match = METHOD.fullmatch(value) if kind in ("method", "instance") else None
-    if not match or not (match[2] == "V" or TYPE.fullmatch(match[2])):
+def valid_descriptor(params, returns):
+    if returns != "V" and not TYPE.fullmatch(returns):
         return False
     cursor = 0
-    while cursor < len(match[1]):
-        parameter = TYPE.match(match[1], cursor)
+    while cursor < len(params):
+        parameter = TYPE.match(params, cursor)
         if not parameter:
             return False
         cursor = parameter.end()
     return True
+
+
+def valid_signal(key):
+    kind, _, value = key.partition(":")
+    if kind in ("class", "initializer"):
+        return bool(CLASS.fullmatch(value))
+    if kind == "component":
+        component, _, name = value.partition(":")
+        return bool(component in COMPONENTS and CLASS.fullmatch(name))
+    match = METHOD.fullmatch(value) if kind in ("method", "instance") else None
+    return bool(match and valid_descriptor(match[1], match[2]))
+
+
+def valid_call(descriptor, *, allow_clinit=False):
+    match = CALL.fullmatch(descriptor) if isinstance(descriptor, str) else None
+    if not match:
+        return False
+    name, params, returns = match.groups()
+    if name == "<clinit>":
+        return allow_clinit and params == "" and returns == "V"
+    if name == "<init>":
+        return returns == "V" and valid_descriptor(params, returns)
+    return valid_descriptor(params, returns)
 
 
 def group_sources(refs):
@@ -116,14 +145,88 @@ def read_module(path, rule_ids):
     return parse_module(doc, rule_ids, path)
 
 
+def capability_key(item):
+    return item["kind"], tuple(item["allOf"])
+
+
+def capabilities(items, label):
+    require(isinstance(items, list) and items, f"{label}: expected capability conditions")
+    conditions = {}
+    for item in items:
+        mapping(item, {"kind", "allOf"}, set(), label)
+        kind = item["kind"]
+        require(isinstance(kind, str) and kind in CAPABILITY_FILTERS, f"{label}: unknown capability")
+        markers = strings(item["allOf"], label)
+        require(all(m.startswith("class:") and valid_signal(m) for m in markers),
+                f"{label}: expected implementation classes")
+        key = kind, tuple(markers)
+        require(key not in conditions, f"{label}: duplicate capability")
+        conditions[key] = {"kind": kind, "allOf": markers}
+    return [conditions[key] for key in sorted(conditions)]
+
+
+def call_markers(path, label):
+    require(isinstance(path, list) and len(path) >= 2, f"{label}: expected a call path")
+    for index, method in enumerate(path):
+        require(valid_call(method, allow_clinit=index == 0), f"{label}: invalid call descriptor")
+    require(len(set(path)) == len(path), f"{label}: cyclic call path")
+    return tuple(sorted({"class:" + owner_class("method:" + caller) for caller in path[:-1]}))
+
+
+def verify_capabilities(module, records):
+    """Every known release matching a condition must have a reviewed call path."""
+    expected = {capability_key(item) for item in module.get("capabilities", [])}
+    markers = {fact[6:] for _, facts in expected for fact in facts}
+    packages = set(module.get("additionalPackages", []))
+    used = set()
+    supported = set()
+    for ref, record in records.items():
+        if not expected:
+            require("behavior" not in record, f"{ref}: orphan capability evidence")
+            continue
+        behavior = record.get("behavior")
+        mapping(behavior, {"classes", "paths"}, set(), ref)
+        classes = behavior["classes"]
+        mapping(classes, markers, set(), ref)
+        declared = {owner_class(fact) for fact in record["declarations"]} | {
+            owner_class(fact) for fact in record.get("components", [])
+        }
+        for name, digest in classes.items():
+            require(not name.startswith(PLATFORM_PREFIXES), f"{ref}: capability outside SDK namespace")
+            if digest is not None:
+                if not name.startswith(record["namespace"] + "."):
+                    package = name.rpartition(".")[0]
+                    require(package in packages, f"{ref}: capability outside SDK namespace")
+                    used.add(package)
+                require(isinstance(digest, str) and SHA256.fullmatch(digest), f"{ref}: invalid class digest")
+            else:
+                require(name not in declared, f"{ref}: contradictory class evidence")
+        matching = {key for key in expected if all(classes[m[6:]] is not None for m in key[1])}
+        paths = behavior["paths"]
+        require(isinstance(paths, list), f"{ref}: expected capability paths")
+        verified = set()
+        for item in paths:
+            mapping(item, {"kind", "path"}, set(), ref)
+            require(isinstance(item["kind"], str), f"{ref}: expected a capability kind")
+            key = item["kind"], call_markers(item["path"], ref)
+            require(key in matching and key not in verified, f"{ref}: unmatched or duplicate capability path")
+            verified.add(key)
+        require(matching == verified, f"{ref}: missing capability path for a matching implementation")
+        supported.update(verified)
+    require(supported == expected, f"{module['id']}: unsupported capability")
+    return used
+
+
 def parse_module(doc, rule_ids, path):
     mapping(doc, {"id", "name", "category", "variants"},
-            {"v2RuleId", "components", "sharedComponents", "additionalPackages"}, path.name)
+            {"v2RuleId", "components", "sharedComponents", "additionalPackages", "capabilities"}, path.name)
     module = slug(doc["id"], path.name)
     require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
     require(isinstance(name, str) and name and name.strip() == name, f"{module}: invalid name")
     result = {"id": module, "name": name, "category": slug(doc["category"], module)}
+    if "capabilities" in doc:
+        result["capabilities"] = capabilities(doc["capabilities"], module)
     if "additionalPackages" in doc:
         packages = strings(doc["additionalPackages"], f"{module}.additionalPackages")
         require(all(CLASS.fullmatch(name) for name in packages), f"{module}: invalid package name")
@@ -184,11 +287,23 @@ def group_releases(records):
     groups = {}
     for ref, record in sorted(records.items()):
         module, version = ref.split("@")
-        fields = {k: v for k, v in record.items() if k != "aarSha256"}
+        fields = {k: v for k, v in record.items() if k not in ("aarSha256", "behavior")}
         key = (module, json.dumps(fields, sort_keys=True))
-        group = groups.setdefault(key, {"module": module, **fields, "versions": {}})
+        group, behaviors = groups.setdefault(key, ({"module": module, **fields, "versions": {}}, {}))
         group["versions"][version] = record["aarSha256"]
-    return {"groups": list(groups.values())}
+        if "behavior" in record:
+            behaviors[version] = record["behavior"]
+    result = []
+    for group, behaviors in groups.values():
+        if behaviors:
+            if len(behaviors) == len(group["versions"]) and len({json.dumps(v, sort_keys=True) for v in behaviors.values()}) == 1:
+                versions = group.pop("versions")
+                group["behavior"] = next(iter(behaviors.values()))
+                group["versions"] = versions
+            else:
+                group["behaviorByVersion"] = behaviors
+        result.append(group)
+    return {"groups": result}
 
 
 def read_evidence(path):
@@ -199,16 +314,33 @@ def read_evidence(path):
     require(isinstance(groups, list) and groups, f"{path.name}: expected release groups")
     records = {}
     for group in groups:
-        mapping(group, {"module", "namespace", "declarations", "versions"}, {"components"}, path.name)
+        mapping(
+            group,
+            {"module", "namespace", "declarations", "versions"},
+            {"components", "behavior", "behaviorByVersion"},
+            path.name,
+        )
+        require(not ("behavior" in group and "behaviorByVersion" in group),
+                f"{path.name}: cannot combine behavior and behaviorByVersion")
         module, versions = group["module"], group["versions"]
         require(isinstance(module, str) and isinstance(versions, dict) and versions,
                 f"{path.name}: expected a Maven module and its versions")
-        fields = {k: v for k, v in group.items() if k not in ("module", "versions")}
+        by_version = None
+        if "behaviorByVersion" in group:
+            by_version = group["behaviorByVersion"]
+            require(isinstance(by_version, dict) and by_version and all(isinstance(k, str) for k in by_version),
+                    f"{path.name}: expected versioned behavior mapping")
+            unknown = sorted(by_version.keys() - versions.keys())
+            require(not unknown, f"{path.name}: unknown behavior version {unknown}")
+        fields = {k: v for k, v in group.items() if k not in ("module", "versions", "behaviorByVersion")}
         for version, digest in versions.items():
             ref = f"{module}@{version}"
             require(SOURCE.fullmatch(ref), f"{path.name}: invalid artifact reference {ref}")
             require(ref not in records, f"{path.name}: duplicate release {ref}")
-            records[ref] = {"aarSha256": digest, **fields}
+            record = {"aarSha256": digest, **fields}
+            if by_version is not None and version in by_version:
+                record["behavior"] = by_version[version]
+            records[ref] = record
     return records
 
 
@@ -224,11 +356,11 @@ def verify_evidence(module, records):
     mapping(records, requested.keys(), set(), module["id"] + ".json")
     for ref, facts in requested.items():
         record = records[ref]
-        mapping(record, {"aarSha256", "namespace", "declarations"}, {"components"}, ref)
+        mapping(record, {"aarSha256", "namespace", "declarations"}, {"components", "behavior"}, ref)
         namespace = record["namespace"]
         require(isinstance(namespace, str) and CLASS.fullmatch(namespace), f"{ref}: invalid AAR namespace")
         digest = record["aarSha256"]
-        require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), f"{ref}: invalid digest")
+        require(isinstance(digest, str) and SHA256.fullmatch(digest), f"{ref}: invalid digest")
         require(record["declarations"] == sorted(facts), f"{ref}: recheck declarations against the AAR")
         components = record.get("components", [])
         require(isinstance(components, list), f"{ref}: invalid components")
@@ -237,7 +369,7 @@ def verify_evidence(module, records):
                     f"{ref}: invalid component")
         for fact in facts | set(components):
             name = owner_class(fact)
-            require(not name.startswith(("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")),
+            require(not name.startswith(PLATFORM_PREFIXES),
                     f"{ref}: declaration outside SDK namespace: {name}")
             if not name.startswith(namespace + "."):
                 package = name.rpartition(".")[0]
@@ -245,6 +377,7 @@ def verify_evidence(module, records):
                         f"{ref}: declaration outside SDK namespace: {name}")
                 used.add(package)
         require(components == sorted(set(components)), f"{ref}: expected sorted distinct components")
+    used.update(verify_capabilities(module, records))
     require(used == packages, f"{module['id']}: unused additional packages: {sorted(packages - used)}")
     linked = sorted({fact for record in records.values() for fact in record.get("components", [])})
     require(sorted(owner_class(f) for f in linked) == sorted(component_names(module)),
@@ -330,6 +463,9 @@ def compile_catalog(catalog):
     links, descriptions, shared = {}, {}, {}
     for key, sdk in sorted(catalog.items()):
         module = sdk.rule
+        for item in module.get("capabilities", []):
+            for fact in item["allOf"]:
+                classes.setdefault(owner_class(fact), set()).add(module["id"])
         for fact in module.get("sharedComponents", []):
             claims = shared.setdefault(owner_class(fact), {})
             claims[module["id"]] = fact
@@ -345,6 +481,9 @@ def compile_catalog(catalog):
                 classes.setdefault(owner_class(fact), set()).add(module["id"])
         modules.append(module)
     for rule in modules:
+        for item in rule.get("capabilities", []):
+            for fact in item["allOf"]:
+                require(classes[owner_class(fact)] == {rule["id"]}, f"{rule['id']}: shared capability marker")
         for key, item in rule["variants"].items():
             label = f"{rule['id']}.{key}"
             require(any(owners[fact] == {rule["id"]} for fact in item["allOf"]),
@@ -362,7 +501,21 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    return CompiledSdks(encode(modules), encode([legacy_rule(rule) for rule in modules]), descriptions, links)
+    return CompiledSdks(encode([client_rule(rule) for rule in modules]),
+                        encode([legacy_rule(rule) for rule in modules]), descriptions, links)
+
+
+def client_rule(rule):
+    """Several reviewed behaviors can project to the same client filter."""
+    result = {k: v for k, v in rule.items() if k != "capabilities"}
+    filters = set()
+    for item in rule.get("capabilities", []):
+        group = CAPABILITY_FILTERS[item["kind"]]
+        if group:
+            filters.add((group, tuple(item["allOf"])))
+    if filters:
+        result["capabilities"] = [{"kind": kind, "allOf": list(markers)} for kind, markers in sorted(filters)]
+    return result
 
 
 def encode(rules):
@@ -372,6 +525,7 @@ def encode(rules):
 def legacy_rule(rule):
     """Keep the identities, owned components and startup paths that v1 understands."""
     rule = dict(rule)
+    rule.pop("capabilities", None)
     rule.pop("sharedComponents", None)
     variants = {}
     for key, variant in rule["variants"].items():
