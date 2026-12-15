@@ -8,3 +8,6 @@ variants:
       - 8.9.0
     allOf:
     - class:com.fillr.analytics.FillrAnalyticsService
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/fillr/analytics/metrics/FillrAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/fillr/analytics/metrics/FillrAPI;

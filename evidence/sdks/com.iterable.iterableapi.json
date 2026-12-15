@@ -4,11 +4,14 @@
       "module": "com.iterable:iterableapi",
       "namespace": "com.iterable.iterableapi",
       "declarations": [
-        "class:com.iterable.iterableapi.IterableApi"
+        "class:com.iterable.iterableapi.IterableApi",
+        "method:Lcom/iterable/iterableapi/IterableApi;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/iterable/iterableapi/IterableApi;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/iterable/iterableapi/IterableConfig;)V"
       ],
       "components": [
         "component:activity:com.iterable.iterableapi.IterableTrampolineActivity",
-        "component:receiver:com.iterable.iterableapi.IterablePushActionReceiver"
+        "component:receiver:com.iterable.iterableapi.IterablePushActionReceiver",
+        "component:service:com.iterable.iterableapi.IterableFirebaseMessagingService"
       ],
       "versions": {
         "3.10.0": "f249bc57afb4ff709992a03f50f2718d8918374d1bb1fe706d4fa14eba835f7e",

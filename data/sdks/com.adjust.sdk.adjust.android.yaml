@@ -1,6 +1,8 @@
 id: com.adjust.sdk.adjust.android
 name: Adjust
 category: analytics
+components:
+  com.adjust.sdk.SystemLifecycleContentProvider: null
 variants:
   standard:
     sources:
@@ -27,3 +29,6 @@ variants:
       - 5.8.1
     allOf:
     - class:com.adjust.sdk.Adjust
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adjust/sdk/Adjust;->initSdk(Lcom/adjust/sdk/AdjustConfig;)V

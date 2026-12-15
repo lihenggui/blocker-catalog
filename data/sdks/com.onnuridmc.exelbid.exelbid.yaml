@@ -2,11 +2,23 @@ id: com.onnuridmc.exelbid.exelbid
 name: ExelBid
 category: advertising
 variants:
-  standard:
+  api-5339d19eb0:
     sources:
-      com.onnuridmc.exelbid:exelbid:
-      - 2.0.0
       com.onnuridmc:exelbid:
       - 1.6.5
     allOf:
     - class:com.onnuridmc.exelbid.ExelBid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onnuridmc/exelbid/ExelBid;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.onnuridmc.exelbid:exelbid:
+      - 2.0.0
+    allOf:
+    - class:com.onnuridmc.exelbid.ExelBid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onnuridmc/exelbid/ExelBid;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/onnuridmc/exelbid/ExelBid;->init(Landroid/content/Context;Ljava/lang/String;)V

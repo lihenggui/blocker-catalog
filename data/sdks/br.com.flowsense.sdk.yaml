@@ -41,3 +41,12 @@ variants:
       - 5.2.0
     allOf:
     - class:com.flowsense.flowsensesdk.FlowsenseSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/app/Application;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;ZLandroid/content/Context;)V

@@ -1,7 +1,24 @@
 id: com.chartboost.chartboost.sdk
 name: Chartboost
 category: advertising
+components:
+  com.chartboost.sdk.CBImpressionActivity: null
+  com.chartboost.sdk.legacy.CBImpressionActivity: null
+  com.chartboost.sdk.view.CBImpressionActivity: null
 variants:
+  api-bbb0e03fde:
+    sources:
+      com.chartboost:chartboost-sdk:
+      - 9.0.0
+      - 9.1.0
+      - 9.1.1
+      - 9.2.0
+      - 9.2.1
+    allOf:
+    - class:com.chartboost.sdk.Chartboost
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/chartboost/sdk/Chartboost;->startWithAppId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/chartboost/sdk/callbacks/StartCallback;)V
   standard:
     sources:
       com.chartboost:chartboost-sdk:
@@ -17,10 +34,10 @@ variants:
       - 8.4.1
       - 8.4.2
       - 8.4.3
-      - 9.0.0
-      - 9.1.0
-      - 9.1.1
-      - 9.2.0
-      - 9.2.1
     allOf:
     - class:com.chartboost.sdk.Chartboost
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/chartboost/sdk/Chartboost;->startWithAppId(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/chartboost/sdk/Chartboost;->startWithAppId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

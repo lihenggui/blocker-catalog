@@ -30,3 +30,6 @@ variants:
     allOf:
     - class:com.facebook.marketing.Marketing
     - class:com.facebook.marketing.internal.RemoteConfigManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.facebook.marketing.internal.MarketingInitProvider

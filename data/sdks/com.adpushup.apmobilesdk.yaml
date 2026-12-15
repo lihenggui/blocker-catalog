@@ -8,3 +8,8 @@ variants:
       - 2.0.2
     allOf:
     - class:com.adpushup.apmobilesdk.ApMobileSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adpushup/apmobilesdk/ApMobileSdk;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/adpushup/apmobilesdk/ApMobileSdk;->init(Landroid/content/Context;Ljava/lang/String;Lcom/adpushup/apmobilesdk/interfaces/ApInitListener;)V

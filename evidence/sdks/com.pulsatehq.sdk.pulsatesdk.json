@@ -4,16 +4,30 @@
       "module": "com.pulsatehq.sdk:PulsateSdk",
       "namespace": "com.pulsatehq",
       "declarations": [
-        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager"
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
       ],
       "components": [
         "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
         "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
         "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
-        "component:service:com.pulsatehq.internal.features.fcm.PulsateAckService"
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.PulsateAckService",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
       ],
       "versions": {
         "4.7.10": "8ffcf1e9fb1587b9b0a6f162d0a7ed21ca84e5f22b608594107e44367d72204f",
@@ -24,17 +38,31 @@
       "module": "com.pulsatehq.sdk:PulsateSdk",
       "namespace": "com.pulsatehq",
       "declarations": [
-        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager"
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
       ],
       "components": [
         "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.logs.PulsateDebugLogsActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
         "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
         "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
-        "component:service:com.pulsatehq.internal.features.fcm.PulsateAckService"
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.PulsateAckService",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
       ],
       "versions": {
         "4.7.12": "84d9831797a53fe81ffb6b40a2ce4adacb2d9e30914408b3ce4c03a5c9143aab",
@@ -42,7 +70,134 @@
         "4.7.14": "54faeb523649308123356f1d73bc3341ee8d3f68afa17086378a5ac68dd91604",
         "4.7.15": "d29e819e9fe327af810348d438ec9e407cefcf31d991e8ed80c837eb14dee3ac",
         "4.7.16": "a4b26a57aaa1145fcfa4279f501ebd6bbcfce2591211e4c05194aca952e2929d",
-        "4.7.17": "56c49e88e6d34faf294c0430004e6ee4987f8f0d7b4c90456a2af42c758e8d87",
+        "4.7.17": "56c49e88e6d34faf294c0430004e6ee4987f8f0d7b4c90456a2af42c758e8d87"
+      }
+    },
+    {
+      "module": "com.pulsatehq.sdk:PulsateSdk",
+      "namespace": "com.pulsatehq",
+      "declarations": [
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
+      ],
+      "components": [
+        "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.logs.PulsateDebugLogsActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
+        "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
+        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
+      ],
+      "versions": {
+        "4.7.18": "7ed429a038fe5144ef730642e8ab95e211ed5ba1115279210015a288fb34e497",
+        "4.7.19": "e6b905cef131753c53d3966e71e55edc78b5f521fe384c0181f96c77ea6dc32a"
+      }
+    },
+    {
+      "module": "com.pulsatehq.sdk:PulsateSdk",
+      "namespace": "com.pulsatehq",
+      "declarations": [
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
+      ],
+      "components": [
+        "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateTestModeActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
+        "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
+        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
+      ],
+      "versions": {
+        "4.7.7": "d06dee77cbbea784b5c343f9aff2172e6586e60b1de8c7b7e7535e65d18ecfad"
+      }
+    },
+    {
+      "module": "com.pulsatehq.sdk:PulsateSdk",
+      "namespace": "com.pulsatehq",
+      "declarations": [
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
+      ],
+      "components": [
+        "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
+        "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
+        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
+      ],
+      "versions": {
+        "4.7.8": "9924ed52628910204b78ed09895f41e0cd4a310cf636873fdaaca04ab840f1f8"
+      }
+    },
+    {
+      "module": "com.pulsatehq.sdk:PulsateSdk",
+      "namespace": "com.pulsatehq",
+      "declarations": [
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
+      ],
+      "components": [
+        "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.logs.PulsateDebugLogsActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
+        "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
+        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.PulsateAckService",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
+      ],
+      "versions": {
         "4.8.0": "abdd75e2d068e20749d43b327464c143bfa43db510872059148b514ee88d993c"
       }
     },
@@ -50,20 +205,31 @@
       "module": "com.pulsatehq.sdk:PulsateSdk",
       "namespace": "com.pulsatehq",
       "declarations": [
-        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager"
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
       ],
       "components": [
         "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.logs.PulsateDebugLogsActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
         "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
         "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
-        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity"
+        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
       ],
       "versions": {
-        "4.7.18": "7ed429a038fe5144ef730642e8ab95e211ed5ba1115279210015a288fb34e497",
-        "4.7.19": "e6b905cef131753c53d3966e71e55edc78b5f521fe384c0181f96c77ea6dc32a",
         "4.8.1": "72e38219bbc643c8ac039ad26b159d573489c1f53a9cf6c1fc8992a6ae143e0c",
         "4.8.2": "02461f279581320396cb775853fbb96923cf319a0661bd7e83fb2d2acfa61a68",
         "4.8.3": "b960836d9107e8b311729948f33e69084237306281196ca54e2f9fbc934c8506",
@@ -74,46 +240,29 @@
       }
     },
     {
-      "module": "com.pulsatehq.sdk:PulsateSdk",
-      "namespace": "com.pulsatehq",
-      "declarations": [
-        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager"
-      ],
-      "components": [
-        "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
-        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity"
-      ],
-      "versions": {
-        "4.7.7": "d06dee77cbbea784b5c343f9aff2172e6586e60b1de8c7b7e7535e65d18ecfad"
-      }
-    },
-    {
-      "module": "com.pulsatehq.sdk:PulsateSdk",
-      "namespace": "com.pulsatehq",
-      "declarations": [
-        "class:com.pulsatehq.internal.features.feed.PulsateFeedManager"
-      ],
-      "components": [
-        "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity",
-        "component:activity:com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity",
-        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity",
-        "component:activity:com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity",
-        "component:activity:com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity",
-        "component:activity:com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity"
-      ],
-      "versions": {
-        "4.7.8": "9924ed52628910204b78ed09895f41e0cd4a310cf636873fdaaca04ab840f1f8"
-      }
-    },
-    {
       "module": "com.pulsatehq.sdk:PulsateSdkDevelopment",
       "namespace": "com.pulsatehq",
       "declarations": [
-        "class:com.pulsatehq.internal.pulsate.PulsateManager"
+        "class:com.pulsatehq.internal.PulsateProvider",
+        "class:com.pulsatehq.internal.pulsate.PulsateManager",
+        "component:provider:com.pulsatehq.internal.PulsateProvider"
       ],
       "components": [
+        "component:activity:com.pulsatehq.internal.features.debug.ui.PulsateTestModeActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity",
+        "component:activity:com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity",
+        "component:activity:com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity",
         "component:activity:com.pulsatehq.internal.features.feed.PulsateInboxActivity",
-        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationQuickReplyService"
+        "component:activity:com.pulsatehq.internal.util.PulsateCallToActionActivity",
+        "component:activity:com.pulsatehq.internal.util.PulsatePermissionRequestActivity",
+        "component:provider:com.pulsatehq.internal.PulsateProvider",
+        "component:receiver:com.pulsatehq.internal.PulsateBootReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver",
+        "component:receiver:com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationQuickReplyService",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver",
+        "component:receiver:com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver",
+        "component:service:com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService"
       ],
       "versions": {
         "4.5.1": "9db1b49a672cae180d1210b1c32cc5e0fb80358809087ac352259034b5a702a3",

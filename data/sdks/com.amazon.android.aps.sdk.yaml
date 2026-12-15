@@ -29,6 +29,8 @@ variants:
     - class:com.amazon.aps.ads.Aps
     initialization:
     - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
+    - route: explicit
       entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
   api-7d06ee47a0:
     sources:
@@ -37,5 +39,7 @@ variants:
     allOf:
     - class:com.amazon.aps.ads.Aps
     initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
     - route: explicit
       entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V

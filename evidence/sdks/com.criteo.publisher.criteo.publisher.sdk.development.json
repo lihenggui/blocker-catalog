@@ -6,6 +6,9 @@
       "declarations": [
         "class:com.criteo.publisher.Criteo"
       ],
+      "components": [
+        "component:activity:com.criteo.publisher.CriteoInterstitialActivity"
+      ],
       "versions": {
         "4.9.2-20230525.1956": "9112e15fcab36d0502abc55caa6cdca5c7a749711600773195e123b55af12c23",
         "4.9.2-20230530.1446": "1c9fcf5f34ce54c42a316df776963429e178399d6d9aaac4d44817bf76f06047",
@@ -22,9 +25,22 @@
         "5.0.2-20230823.1738": "92eaee007b074f9ca79d0b210a78446fc86294a0924f9b3e1edf8385d335996a",
         "5.0.2-20230907.0905": "f2ee1077bba9286731521e3d568749374e5119d17f914748309dc8713a4a5eb6",
         "5.0.2-20231206.1028": "db76af2c85f23783c569b95bc413d72933215c6187ba6f6bb959da36d3dec16c",
+        "5.0.3-20230914.1411": "0b6477480d8ab4a14650db43e1c5cb2e9589635cfc4f95cc82e83a26df32cfc2"
+      }
+    },
+    {
+      "module": "com.criteo.publisher:criteo-publisher-sdk-development",
+      "namespace": "com.criteo.publisher",
+      "declarations": [
+        "class:com.criteo.publisher.Criteo"
+      ],
+      "components": [
+        "component:activity:com.criteo.publisher.CriteoInterstitialActivity",
+        "component:activity:com.criteo.publisher.adview.MraidExpandedActivity"
+      ],
+      "versions": {
         "5.0.2-20231215.1511": "5a1f845a27148decd0b5f35304bcce6760ad4a4bcaf7a884d26ff96681cf2bab",
         "5.0.2-20231218.0955": "bf457e4df149620366ce4c835172657dd5e3dd57824fd82b18c9180b80c7259c",
-        "5.0.3-20230914.1411": "0b6477480d8ab4a14650db43e1c5cb2e9589635cfc4f95cc82e83a26df32cfc2",
         "7.0.0-20240823.1311": "1064fc479c4d3a229d20b3bb5cc65ab4bee3a2cfb90f30e31d0ef342ee8b64cd",
         "7.1.0-20240926.1418": "ae963b709b9f6cdebf1cfb6382e4938fbb8ebdf05690e9b3803b050b3efcf20c"
       }
@@ -34,6 +50,9 @@
       "namespace": "com.criteo.publisher",
       "declarations": [
         "class:com.criteo.publisher.Criteo"
+      ],
+      "components": [
+        "component:activity:com.criteo.publisher.CriteoInterstitialActivity"
       ],
       "versions": {
         "4.4.0": "cb4fc822a9fad90b80900ec78ff497aebe608dd233e47f60753e0eace36c0a23",
@@ -49,7 +68,20 @@
         "5.0.0": "7fb59f6682fb4a3a36172b977e2b699ffabf329ecf2f553f35693fd4d6adc4c5",
         "5.0.1": "b0b765edcac72592b329bef4c4f57a7bcddecf70aaa3b9658caedc65da15d494",
         "5.0.2": "9eb04a4917b2358723a95178be6e8d8c5276158801209ec594faa2408e51b03b",
-        "5.0.3": "0b6477480d8ab4a14650db43e1c5cb2e9589635cfc4f95cc82e83a26df32cfc2",
+        "5.0.3": "0b6477480d8ab4a14650db43e1c5cb2e9589635cfc4f95cc82e83a26df32cfc2"
+      }
+    },
+    {
+      "module": "com.criteo.publisher:criteo-publisher-sdk",
+      "namespace": "com.criteo.publisher",
+      "declarations": [
+        "class:com.criteo.publisher.Criteo"
+      ],
+      "components": [
+        "component:activity:com.criteo.publisher.CriteoInterstitialActivity",
+        "component:activity:com.criteo.publisher.adview.MraidExpandedActivity"
+      ],
+      "versions": {
         "6.0.0": "dffee173f7a9b55d35765e82ceebfec4d66c4a54d49a1393fca000e135042bf5",
         "7.0.0": "736b8646070e28487dd7560e236541c2289c40b833fa698165cfa712526fa207",
         "7.1.0": "ae963b709b9f6cdebf1cfb6382e4938fbb8ebdf05690e9b3803b050b3efcf20c"
@@ -59,7 +91,11 @@
       "module": "io.github.mobon:adapter-criteo",
       "namespace": "com.criteo.publisher",
       "declarations": [
-        "class:com.criteo.publisher.Criteo"
+        "class:com.criteo.publisher.Criteo",
+        "method:Lcom/criteo/publisher/Criteo;->init(Landroid/app/Application;Ljava/lang/String;Ljava/util/List;)Lcom/criteo/publisher/Criteo;"
+      ],
+      "components": [
+        "component:activity:com.criteo.publisher.CriteoInterstitialActivity"
       ],
       "versions": {
         "1.0.0": "1c2c9dc1c4420a7d7a362149606d1684f516c128e48edc706f633631e2217f3e",

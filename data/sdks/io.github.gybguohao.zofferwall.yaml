@@ -8,3 +8,6 @@ variants:
       - 1.0.4
     allOf:
     - class:com.mili.zofferwall.ZOfferwall
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mili/zofferwall/ZOfferwall;->initSdk(Landroid/content/Context;Lcom/mili/zofferwall/OnZOfferwallListener;)V

@@ -8,3 +8,20 @@ variants:
       - 5.1.1
     allOf:
     - class:com.trustdecision.android.shell.FMAgent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->init(Landroid/content/Context;Lcom/trustdecision/android/shell/FMAgent$Builder;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->init(Landroid/content/Context;Lcom/trustdecision/android/shell/TDOption;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->initSEWithOptions(Landroid/content/Context;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->initWithCallback(Landroid/content/Context;Ljava/lang/String;Lcom/trustdecision/android/shell/inter/FMCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->initWithCallback(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/trustdecision/android/shell/inter/FMCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->initWithDomain(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/trustdecision/android/shell/FMAgent;->initWithOptions(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V

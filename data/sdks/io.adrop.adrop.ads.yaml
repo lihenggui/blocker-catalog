@@ -34,3 +34,10 @@ variants:
       - 1.9.2-alpha.0
     allOf:
     - class:io.adrop.ads.Adrop
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/adrop/ads/Adrop;->initialize(Landroid/app/Application;Z)V
+    - route: explicit
+      entryPoint: method:Lio/adrop/ads/Adrop;->initialize(Landroid/app/Application;Z[Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/adrop/ads/Adrop;->initialize(Landroid/app/Application;Z[Ljava/lang/String;Ljava/lang/String;)V

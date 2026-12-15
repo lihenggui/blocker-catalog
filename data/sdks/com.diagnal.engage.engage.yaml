@@ -1,6 +1,13 @@
 id: com.diagnal.engage.engage
 name: Diagnal Engage
 category: customer-engagement
+components:
+  com.diagnal.engage.InstallReferrerReceiver: null
+  com.diagnal.engage.campaign.preview.CampaignPreviewCallbackActivity: null
+  com.diagnal.engage.messaging.FirebaseIDService: null
+  com.diagnal.engage.messaging.MessagingService: null
+  com.diagnal.engage.messaging.VideoCampaignActivity: null
+  com.diagnal.engage.messaging.huawei.HuaweiMessageService: null
 variants:
   standard:
     sources:
@@ -28,3 +35,8 @@ variants:
       - 1.1.6
     allOf:
     - class:com.diagnal.engage.Engage
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/diagnal/engage/Engage;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)Lcom/diagnal/engage/Engage;
+    - route: explicit
+      entryPoint: method:Lcom/diagnal/engage/Engage;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/diagnal/engage/Engage;

@@ -1,6 +1,8 @@
 id: com.naver.ads.nas.core
 name: Naver Ads
 category: ads
+components:
+  com.naver.ads.NasInitProvider: null
 variants:
   standard:
     sources:
@@ -27,3 +29,6 @@ variants:
       - 1.18.0
     allOf:
     - class:com.naver.ads.Nas
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.naver.ads.NasInitProvider

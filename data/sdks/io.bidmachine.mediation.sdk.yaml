@@ -8,3 +8,8 @@ variants:
       - 1.0.0
     allOf:
     - class:io.bidmachine.mediation.core.MediationManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bidmachine/mediation/core/MediationManager;->initialize(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lio/bidmachine/mediation/core/MediationManager;->initialize(Landroid/app/Activity;Lio/bidmachine/mediation/core/InitializeListener;)V

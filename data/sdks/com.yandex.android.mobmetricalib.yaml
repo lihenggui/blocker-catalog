@@ -1,6 +1,14 @@
 id: com.yandex.android.mobmetricalib
 name: AppMetrica (Yandex)
 category: analytics
+components:
+  com.yandex.metrica.ConfigurationJobService: null
+  com.yandex.metrica.ConfigurationService: null
+  com.yandex.metrica.ConfigurationServiceReceiver: null
+  com.yandex.metrica.MetricaEventHandler: null
+  com.yandex.metrica.MetricaService: null
+  com.yandex.metrica.PreloadInfoContentProvider: null
+  com.yandex.metrica.PreloadInfoReceiver: null
 variants:
   standard:
     sources:
@@ -27,3 +35,6 @@ variants:
       - 5.3.8
     allOf:
     - class:com.yandex.metrica.YandexMetrica
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V

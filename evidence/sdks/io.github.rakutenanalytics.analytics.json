@@ -4,7 +4,13 @@
       "module": "io.github.rakutenanalytics:analytics",
       "namespace": "com.rakuten.tech.mobile.analytics",
       "declarations": [
-        "class:com.rakuten.tech.mobile.analytics.Tracker"
+        "class:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider",
+        "class:com.rakuten.tech.mobile.analytics.Tracker",
+        "component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider"
+      ],
+      "components": [
+        "component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider",
+        "component:receiver:com.rakuten.tech.mobile.analytics.geo.receiver.LocationBroadcastReceiver"
       ],
       "versions": {
         "11.0.0": "c184a736db468aa71f6c050d5c9458979472e6819b401ad0213713700cbd4d19",
@@ -12,7 +18,23 @@
         "11.2.0": "b7f291cfb84d6781e19768d6759529fee71928460ea8942c9c0dab0208fb3bc1",
         "11.2.1": "081ff9983882b28b218cf241106d45ffbb242418a459dd4533fb80e35338e853",
         "11.3.0": "c40f98a2c2a768032a4d2994185f84bbb78a1af6b7dbb82dc13b5645c4ae9b46",
-        "11.4.0": "c979d6d1b17937b220c69d38a3200d6f5443ef1fd680d93add0967260ad715b8",
+        "11.4.0": "c979d6d1b17937b220c69d38a3200d6f5443ef1fd680d93add0967260ad715b8"
+      }
+    },
+    {
+      "module": "io.github.rakutenanalytics:analytics",
+      "namespace": "com.rakuten.tech.mobile.analytics",
+      "declarations": [
+        "class:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider",
+        "class:com.rakuten.tech.mobile.analytics.Tracker",
+        "component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider",
+        "method:Lcom/rakuten/tech/mobile/analytics/AnalyticsManager;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider",
+        "component:receiver:com.rakuten.tech.mobile.analytics.geo.receiver.LocationBroadcastReceiver"
+      ],
+      "versions": {
         "12.0.0": "2a148aadf072e2b14f8c844ab1a7ab73a8d6b5489d2fca4953b97662236c9213",
         "13.0.0": "b071b2079ab70114604e95630d597d6840600ff7dee18594442ec6f98f7dc960",
         "13.0.1": "444b3c7967662cbe8dd9efbddd8b1100a5d4662b80411900ab8f38227d6c583f",

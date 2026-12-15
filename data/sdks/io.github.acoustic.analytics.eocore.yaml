@@ -10,3 +10,6 @@ variants:
       - 2.1.16
     allOf:
     - class:com.ibm.eo.EOCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ibm/eo/EOCore;->enable(Landroid/app/Application;)Z

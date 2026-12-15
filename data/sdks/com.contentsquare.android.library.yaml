@@ -1,6 +1,15 @@
 id: com.contentsquare.android.library
 name: Contentsquare
 category: analytics
+components:
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.overlay.OverlayService: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.DebugLogProvider: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.SettingsActivity: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.tutorial.ClientModeTutorialActivity: null
+  com.contentsquare.android.analytics.internal.features.deeplink.DeepLinkActivity: null
+  com.contentsquare.android.internal.features.initialize.AutoStart: null
 variants:
   standard:
     sources:
@@ -28,3 +37,6 @@ variants:
       - 4.53.0
     allOf:
     - class:com.contentsquare.android.Contentsquare
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/contentsquare/android/Contentsquare;->start(Landroid/content/Context;)V

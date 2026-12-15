@@ -4,7 +4,14 @@
       "module": "com.clicktale.library:sdk",
       "namespace": "com.clicktale.clicktalesdk",
       "declarations": [
-        "class:com.clicktale.clicktalesdk.Clicktale"
+        "class:com.clicktale.clicktalesdk.Clicktale",
+        "method:Lcom/clicktale/clicktalesdk/Clicktale;->start(Lcom/clicktale/clicktalesdk/Region;JJ)V"
+      ],
+      "components": [
+        "component:provider:com.clicktale.clicktalesdk.detectors.life_cycle.LifecycleInitializer",
+        "component:receiver:com.clicktale.clicktalesdk.CTWifiReceiver",
+        "component:service:com.clicktale.clicktalesdk.CTJobService",
+        "component:service:com.clicktale.clicktalesdk.CTService"
       ],
       "versions": {
         "3.1.1.95": "54e2955aed9af15619fa3ef9fef2f6cf21d226a9f3380ef6819fe1f50f741e7c"

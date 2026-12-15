@@ -4,9 +4,14 @@
       "module": "com.fyber.vamp:core-sdk",
       "namespace": "com.fyber.inneractive.sdk",
       "declarations": [
-        "class:com.fyber.inneractive.sdk.external.InneractiveAdManager"
+        "class:com.fyber.inneractive.sdk.external.InneractiveAdManager",
+        "method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/fyber/inneractive/sdk/external/OnFyberMarketplaceInitializedListener;)V"
       ],
       "components": [
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore",
         "component:receiver:com.fyber.inneractive.sdk.dv.DVKit"
       ],
       "versions": {
@@ -20,10 +25,14 @@
       "namespace": "com.fyber.inneractive.sdk",
       "declarations": [
         "class:com.fyber.inneractive.sdk.external.InneractiveAdManager",
+        "method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
         "method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/fyber/inneractive/sdk/external/OnFyberMarketplaceInitializedListener;)V"
       ],
       "components": [
         "component:activity:com.fyber.inneractive.sdk.activities.FyberReportAdActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore",
         "component:activity:com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity"
       ],
       "versions": {
@@ -53,10 +62,14 @@
       "namespace": "com.fyber.inneractive.sdk",
       "declarations": [
         "class:com.fyber.inneractive.sdk.external.InneractiveAdManager",
+        "method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
         "method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/fyber/inneractive/sdk/external/OnFyberMarketplaceInitializedListener;)V"
       ],
       "components": [
-        "component:activity:com.fyber.inneractive.sdk.activities.FyberReportAdActivity"
+        "component:activity:com.fyber.inneractive.sdk.activities.FyberReportAdActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity",
+        "component:activity:com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore"
       ],
       "versions": {
         "8.5.0": "aa4cf3e6dea1b0e2bb51d1778d5f22c2a73aaa35d340cf8eb027f6ae1df9b5be"

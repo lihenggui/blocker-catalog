@@ -4,7 +4,12 @@
       "module": "com.sensorsdata.analytics.android:SensorsAnalyticsSDK-TV",
       "namespace": "com.sensorsdata.analytics.android.sdk",
       "declarations": [
-        "class:com.sensorsdata.analytics.android.sdk.SensorsDataAPI"
+        "class:com.sensorsdata.analytics.android.sdk.SAConfigOptions",
+        "class:com.sensorsdata.analytics.android.sdk.SensorsDataAPI",
+        "method:Lcom/sensorsdata/analytics/android/sdk/SensorsDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/analytics/android/sdk/SAConfigOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.sensorsdata.analytics.android.sdk.data.SensorsDataContentProvider"
       ],
       "versions": {
         "4.4.5-tv": "bb98e0bd0f5faa4a7d96f127b81bc9119870f1058a44985ca3c20bf4c63e3135",
@@ -21,7 +26,11 @@
       "module": "com.sensorsdata.analytics.android:SensorsAnalyticsSDK-pre",
       "namespace": "com.sensorsdata.analytics.android.sdk",
       "declarations": [
-        "class:com.sensorsdata.analytics.android.sdk.ISensorsDataAPI"
+        "class:com.sensorsdata.analytics.android.sdk.ISensorsDataAPI",
+        "method:Lcom/sensorsdata/analytics/android/sdk/SensorsDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/analytics/android/sdk/SAConfigOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.sensorsdata.analytics.android.sdk.data.SensorsDataContentProvider"
       ],
       "versions": {
         "4.0.3-pre": "24aba9ad431e291b0d8af235f1ebfacd7ce1bae40191038b7d74076d09dc3f4e",
@@ -42,7 +51,11 @@
       "module": "com.sensorsdata.analytics.android:common-Beta",
       "namespace": "com.sensorsdata.analytics.android.sdk",
       "declarations": [
-        "class:com.sensorsdata.analytics.android.sdk.remote.SensorsDataSDKRemoteConfig"
+        "class:com.sensorsdata.analytics.android.sdk.remote.SensorsDataSDKRemoteConfig",
+        "method:Lcom/sensorsdata/analytics/android/sdk/SensorsDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/analytics/android/sdk/SAConfigOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.sensorsdata.analytics.android.sdk.data.SensorsDataContentProvider"
       ],
       "versions": {
         "0.2.6": "88369796040bffbcafc1020f821c60735447b299f04ea3f3bf5b2f4db3f83b22"
@@ -52,7 +65,11 @@
       "module": "com.sensorsdata.analytics.android:common",
       "namespace": "com.sensorsdata.analytics.android.sdk",
       "declarations": [
-        "class:com.sensorsdata.analytics.android.sdk.remote.SensorsDataRemoteManager"
+        "class:com.sensorsdata.analytics.android.sdk.remote.SensorsDataRemoteManager",
+        "method:Lcom/sensorsdata/analytics/android/sdk/SensorsDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/analytics/android/sdk/SAConfigOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.sensorsdata.analytics.android.sdk.data.SensorsDataContentProvider"
       ],
       "versions": {
         "0.3.1": "7c07b4219a347ede7fd7bc1c441fab9a95ca146eeaa7b091b25338c825535b28",

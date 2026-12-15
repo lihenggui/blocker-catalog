@@ -8,3 +8,6 @@ variants:
       - 1.16.7
     allOf:
     - class:com.tenjin.android.TenjinSDK
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/tenjin/android/TenjinSDK;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/tenjin/android/TenjinSDK;

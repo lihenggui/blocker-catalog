@@ -10,3 +10,8 @@ variants:
       - 1.0.9
     allOf:
     - class:com.sipfront.sdk.CallAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sipfront/sdk/CallAnalytics;->init(Lcom/sipfront/sdk/SessionParams;Lcom/sipfront/sdk/json/config/SdkConfig;)Z
+    - route: explicit
+      entryPoint: method:Lcom/sipfront/sdk/CallAnalytics;->init(Ljava/lang/String;Lcom/sipfront/sdk/json/config/SdkConfig;)Z

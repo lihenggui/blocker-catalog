@@ -4,7 +4,11 @@
       "module": "ai.promoted:android-metrics-sdk",
       "namespace": "ai.promoted",
       "declarations": [
-        "class:ai.promoted.sdk.PromotedAiSdk"
+        "class:ai.promoted.sdk.PromotedAiSdk",
+        "method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lai/promoted/ClientConfig;)V",
+        "method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lai/promoted/PromotedAi;->initialize(Landroid/app/Application;Lai/promoted/ClientConfig;)V",
+        "method:Lai/promoted/PromotedAi;->initialize(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V"
       ],
       "versions": {
         "0.1.2": "78af6fa8981a930b930be50fc7c85a2516b1cf76545b8a838a6ddcc51e0e5c67",
@@ -25,7 +29,9 @@
       "module": "ai.promoted:android-metrics-sdk",
       "namespace": "ai.promoted",
       "declarations": [
-        "class:ai.promoted.sdk.PromotedAiSdk"
+        "class:ai.promoted.sdk.PromotedAiSdk",
+        "method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lai/promoted/PromotedAi;->initialize(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V"
       ],
       "components": [
         "component:activity:ai.promoted.metrics.usecases.anomaly.ModalAnomalyActivity"
@@ -34,7 +40,23 @@
         "1.1.0": "b9b0d2335f580360a574aeddc82e8d7308d3b6f3fa3ca08c1c53160f59beeef7",
         "1.1.1": "47d3cf8f42edcb55484addd4b5c9a15eaec7a1f88db27779e75061f3f9a09993",
         "1.1.2": "908d17f95af7dfa1bef932d384ce9dfad20756993bc34e4fad40c81aeeac566e",
-        "1.1.3": "63611c3cb25cb856326ed36ea7e263d83beb0629c8b43d6663d881e7d602a97d",
+        "1.1.3": "63611c3cb25cb856326ed36ea7e263d83beb0629c8b43d6663d881e7d602a97d"
+      }
+    },
+    {
+      "module": "ai.promoted:android-metrics-sdk",
+      "namespace": "ai.promoted",
+      "declarations": [
+        "class:ai.promoted.sdk.PromotedAiSdk",
+        "method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lai/promoted/ClientConfig$Builder;)V",
+        "method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lai/promoted/PromotedAi;->initialize(Landroid/app/Application;Lai/promoted/ClientConfig$Builder;)V",
+        "method:Lai/promoted/PromotedAi;->initialize(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V"
+      ],
+      "components": [
+        "component:activity:ai.promoted.metrics.usecases.anomaly.ModalAnomalyActivity"
+      ],
+      "versions": {
         "1.1.4": "a78af7458ff95bd3726b6c3b54d55ca47cf37338c1c25ed24a30a805e3587391",
         "1.1.5": "31543d7b2086b9b55fb00a793f094bbdb4234f1eb14df156c2c4c19bc294f361",
         "1.1.6": "5d3259d4e0e33f90b1ba25d8b756a315c618d26fa5a29a5aafa06d560818d838"

@@ -1,6 +1,9 @@
 id: com.emarsys.emarsys.sdk
 name: Emarsys
 category: customer-engagement
+components:
+  com.emarsys.NotificationOpenedActivity: null
+  com.emarsys.geofence.RegisterGeofencesOnBootCompletedReceiver: null
 variants:
   standard:
     sources:
@@ -27,3 +30,6 @@ variants:
       - 3.9.1
     allOf:
     - class:com.emarsys.geofence.GeofenceApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/emarsys/Emarsys;->setup(Lcom/emarsys/config/EmarsysConfig;)V

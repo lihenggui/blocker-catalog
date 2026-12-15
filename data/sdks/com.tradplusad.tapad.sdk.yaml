@@ -2,16 +2,23 @@ id: com.tradplusad.tapad.sdk
 name: TapAd
 category: advertising
 components:
+  com.tapsdk.tapad.internal.ApkNotificationReceiver: null
+  com.tapsdk.tapad.internal.TapADFileProvider: null
+  com.tapsdk.tapad.internal.download.OkDownloadProvider: null
   com.tapsdk.tapad.internal.ui.views.web.BrowserActivity: null
   com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Portrait_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Landscape_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Playable_Landscape_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Playable_Portrait_Activity: null
   com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity: null
 variants:
   standard:
     sources:
@@ -36,5 +43,10 @@ variants:
       - 4.2.4.8
       - 4.2.7.3
       - 4.2.8.0
+      com.yodo1.plugin.4399mob:4399mob-taptap-ad:
+      - 3.16.3.22
     allOf:
     - class:com.tapsdk.tapad.TapAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V

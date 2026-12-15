@@ -10,7 +10,11 @@ variants:
     - class:com.quick.qt.commonsdk.QtConfigure
     initialization:
     - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
       entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.lydaas.qtsdk:qt-px-common:
@@ -18,5 +22,11 @@ variants:
     allOf:
     - class:com.quick.qt.commonsdk.QtConfigure
     initialization:
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
     - route: explicit
       entryPoint: method:Lcom/quick/qt/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V

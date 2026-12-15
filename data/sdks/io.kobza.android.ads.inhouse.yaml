@@ -4,6 +4,7 @@ category: advertising
 components:
   io.kobza.ads.inhouse.InHouseActivity: null
   io.kobza.ads.inhouse.provider.Provider: null
+  io.kobza.ads.inhouse.receiver.InstallTrackerReceiver: null
 variants:
   standard:
     sources:
@@ -12,3 +13,6 @@ variants:
     allOf:
     - class:io.kobza.ads.inhouse.InHouseAd
     - class:io.kobza.ads.inhouse.InHouseVideoAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/kobza/ads/inhouse/InHouse;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V

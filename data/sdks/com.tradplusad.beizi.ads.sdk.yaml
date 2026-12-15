@@ -1,6 +1,13 @@
 id: com.tradplusad.beizi.ads.sdk
 name: BeiZi Ads
 category: advertising
+components:
+  com.beizi.ad.AdActivity: null
+  com.beizi.ad.DownloadService: null
+  com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity: null
+  com.beizi.ad.internal.activity.BeiZiInterstitialActivity: null
+  com.beizi.ad.internal.activity.BeiZiRewardVideoActivity: null
+  com.beizi.ad.internal.activity.DownloadAppInfoActivity: null
 variants:
   standard:
     sources:
@@ -24,3 +31,10 @@ variants:
       - 3.5.0.9
     allOf:
     - class:com.beizi.ad.BeiZi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

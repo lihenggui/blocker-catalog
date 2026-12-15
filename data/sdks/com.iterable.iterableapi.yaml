@@ -2,6 +2,7 @@ id: com.iterable.iterableapi
 name: Iterable
 category: customer-engagement
 components:
+  com.iterable.iterableapi.IterableFirebaseMessagingService: null
   com.iterable.iterableapi.IterablePushActionReceiver: null
   com.iterable.iterableapi.IterableTrampolineActivity: null
 variants:
@@ -30,3 +31,8 @@ variants:
       - 3.9.0
     allOf:
     - class:com.iterable.iterableapi.IterableApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iterable/iterableapi/IterableApi;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/iterable/iterableapi/IterableApi;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/iterable/iterableapi/IterableConfig;)V

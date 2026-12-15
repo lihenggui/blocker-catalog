@@ -4,7 +4,12 @@
       "module": "com.microsoft.clarity:clarity",
       "namespace": "com.microsoft.clarity",
       "declarations": [
-        "class:com.microsoft.clarity.Clarity"
+        "class:com.microsoft.clarity.Clarity",
+        "method:Lcom/microsoft/clarity/Clarity;->initialize(Landroid/app/Activity;Lcom/microsoft/clarity/ClarityConfig;)Ljava/lang/Boolean;",
+        "method:Lcom/microsoft/clarity/Clarity;->initialize(Landroid/content/Context;Lcom/microsoft/clarity/ClarityConfig;)Ljava/lang/Boolean;"
+      ],
+      "components": [
+        "component:service:com.microsoft.clarity.jobs.UploadSessionJob"
       ],
       "versions": {
         "3.10.0": "188bebd4d97ac220b536eb553064de458ee5e58e0fc2e9a250b520a306f8b600",

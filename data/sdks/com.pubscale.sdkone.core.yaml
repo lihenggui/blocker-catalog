@@ -2,6 +2,9 @@ id: com.pubscale.sdkone.core
 name: Pubscale SDKOne
 category: advertising
 components:
+  com.greedygame.core.reporting.crash.CrashReporterService: null
+  com.greedygame.core.reporting.crash.SupportCrashReporterService: null
+  com.greedygame.core.uii.GreedyGameActivity: null
   com.pubscale.sdkone.core.reporting.crash.CrashReporterService: null
   com.pubscale.sdkone.core.reporting.crash.SupportCrashReporterService: null
   com.pubscale.sdkone.core.uii.GreedyGameActivity: null
@@ -28,9 +31,19 @@ variants:
       - 0.04-rc3
     allOf:
     - class:com.pubscale.sdkone.core.GreedyGameAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;Lcom/pubscale/sdkone/core/interfaces/GreedyGameAdsEventsListener;)V
   api-d5f19ad3a6:
     sources:
       com.pubscale.sdkone:core:
       - 0.01-beta2
     allOf:
     - class:com.greedygame.core.GreedyGameAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;Lcom/greedygame/core/interfaces/GreedyGameAdsEventsListener;)V

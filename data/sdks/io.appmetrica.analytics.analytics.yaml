@@ -1,6 +1,9 @@
 id: io.appmetrica.analytics.analytics
 name: AppMetrica
 category: analytics
+components:
+  io.appmetrica.analytics.internal.AppMetricaService: null
+  io.appmetrica.analytics.internal.PreloadInfoContentProvider: null
 variants:
   standard:
     sources:
@@ -28,3 +31,6 @@ variants:
       - 8.6.0
     allOf:
     - class:io.appmetrica.analytics.AppMetrica
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/appmetrica/analytics/AppMetrica;->activate(Landroid/content/Context;Lio/appmetrica/analytics/AppMetricaConfig;)V

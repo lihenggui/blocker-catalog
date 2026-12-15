@@ -4,13 +4,21 @@ category: analytics
 components:
   ir.intrack.android.sdk.InTrackPushTrampolineActivity: null
 variants:
-  standard:
+  api-cf4a680ed4:
     sources:
       ir.smartech.intrack:android-sdk:
       - 1.2.5
       - 2.0.0
       - 2.1.0
       - 2.2.0
+    allOf:
+    - class:ir.intrack.android.sdk.InTrack
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/intrack/android/sdk/InTrack;->init(Lir/intrack/android/sdk/InTrackConfig;)V
+  standard:
+    sources:
+      ir.smartech.intrack:android-sdk:
       - 2.6.3
       - 2.6.4
       - 2.6.5

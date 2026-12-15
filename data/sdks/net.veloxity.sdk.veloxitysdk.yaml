@@ -1,6 +1,21 @@
 id: net.veloxity.sdk.veloxitysdk
 name: Veloxity
 category: network-monitoring
+components:
+  net.veloxity.sdk.AppUpdateReceiver: null
+  net.veloxity.sdk.BootReceiver: null
+  net.veloxity.sdk.DataUsageActivity: null
+  net.veloxity.sdk.LifeCheckReceiver: null
+  net.veloxity.sdk.ModeReceiver: null
+  net.veloxity.sdk.NotificationOpenedReceiver: null
+  net.veloxity.sdk.STReceiver: null
+  net.veloxity.sdk.VeloxityHelperService: null
+  net.veloxity.sdk.VeloxityService: null
+  net.veloxity.sdk.VlxDeviceIdProvider: null
+  net.veloxity.sdk.customdata.CustomDataBroadcast: null
+  net.veloxity.sdk.fcm.VeloxityDefaultMessagingService: null
+  net.veloxity.sdk.locationUpload.LocationUpdatesReceiver: null
+  net.veloxity.sdk.preferences.MultiprocessPreferences: null
 variants:
   standard:
     sources:
@@ -27,3 +42,8 @@ variants:
       - 7.0.3
     allOf:
     - class:net.veloxity.sdk.Veloxity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;)V
+    - route: explicit
+      entryPoint: method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;Z)V

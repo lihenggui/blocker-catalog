@@ -1,9 +1,14 @@
 id: com.facebook.android.audience.network.sdk
 name: Facebook Audience Network
 category: advertising
+components:
+  com.facebook.ads.AudienceNetworkActivity: null
+  com.facebook.ads.AudienceNetworkContentProvider: null
 variants:
   api-33a17698a0:
     sources:
+      com.appodeal.networks:facebook:
+      - 5.5.0
       com.facebook.android:audience-network-sdk:
       - 6.20.0
       - 6.21.0
@@ -11,6 +16,8 @@ variants:
     allOf:
     - class:com.facebook.ads.NativeAd
     initialization:
+    - route: automatic
+      entryPoint: component:provider:com.facebook.ads.AudienceNetworkContentProvider
     - route: explicit
       entryPoint: method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V
   api-51049764cc:

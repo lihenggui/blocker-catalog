@@ -1,6 +1,8 @@
 id: com.microsoft.clarity.clarity
 name: Microsoft Clarity
 category: analytics
+components:
+  com.microsoft.clarity.jobs.UploadSessionJob: null
 variants:
   standard:
     sources:
@@ -27,3 +29,8 @@ variants:
       - 3.9.0
     allOf:
     - class:com.microsoft.clarity.Clarity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/clarity/Clarity;->initialize(Landroid/app/Activity;Lcom/microsoft/clarity/ClarityConfig;)Ljava/lang/Boolean;
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/clarity/Clarity;->initialize(Landroid/content/Context;Lcom/microsoft/clarity/ClarityConfig;)Ljava/lang/Boolean;

@@ -4,7 +4,12 @@
       "module": "co.moengage:core",
       "namespace": "com.moengage.core",
       "declarations": [
-        "class:com.moengage.core.internal.SdkInstanceManager"
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->initialise(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
       ],
       "components": [
         "component:service:com.moengage.core.internal.data.reports.DataSyncJob"
@@ -12,7 +17,23 @@
       "versions": {
         "6.7.0": "ba55777d054efd891474129b9bed1c94a29293a8cbecf3e712a8064dc9405767",
         "6.8.3": "c7456e22f6415dd911243ba5f143542740b5429e591527757c0ba4c7c6f1e3d5",
-        "6.9.3": "6b7bb65ed00f90d8869f07ad9e9b3fbe74b614162137a7b301322c1014d7e772",
+        "6.9.3": "6b7bb65ed00f90d8869f07ad9e9b3fbe74b614162137a7b301322c1014d7e772"
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:service:com.moengage.core.internal.data.reports.DataSyncJob"
+      ],
+      "versions": {
         "7.3.0": "0e19f002914799e6038b4ce109eeb6c5dbf67f52812365dd48fb8e9aec2773ab",
         "7.5.0": "99d903e3abaa9c5a4fd09451e15618cc5a0b101c12100067a6550de92686974d"
       }
@@ -21,11 +42,52 @@
       "module": "co.moengage:core",
       "namespace": "com.moengage.core",
       "declarations": [
-        "class:com.moengage.core.internal.SdkInstanceManager"
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
       ],
       "versions": {
-        "7.5.2": "40c9d9dc4c9df7c59dd8a51ad9cf62935862078e914fc4f71a3e7b28aed84390",
-        "8.0.1": "f82bbef9d28b323331c2c39370da4604aee1c195bf5f2d74277b3e5c9a0babae",
+        "7.5.2": "40c9d9dc4c9df7c59dd8a51ad9cf62935862078e914fc4f71a3e7b28aed84390"
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
+      ],
+      "versions": {
+        "8.0.1": "f82bbef9d28b323331c2c39370da4604aee1c195bf5f2d74277b3e5c9a0babae"
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
+      ],
+      "versions": {
         "9.2.0": "adc399935131c15a81944f6f0b162506ea8f04d96be2f862812c1b08ff91e4b0"
       }
     },
@@ -33,7 +95,17 @@
       "module": "com.moengage:core",
       "namespace": "com.moengage.core",
       "declarations": [
-        "class:com.moengage.core.internal.SdkInstanceManager"
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
       ],
       "versions": {
         "10.0.0": "5db6c7970a1a337e6eb1f98e8d865ebf7f9d10a937e9991f67e3e275d9d48fcc",
@@ -41,7 +113,6 @@
         "10.2.0": "7820baa4e64c57384667e9ac54088e58f19fbfb6461960ae11c2c9fac55c35e4",
         "10.3.0": "337706d382a4a885f947a93c5a6d47548fb5078462308509af31208abd19325a",
         "10.4.0": "deebf115628e6cff0cf1f0ff4262c89ca39cf00418760900c25b88234fddf84c",
-        "7.5.2": "0a98ddd8f596a11d85b041358b038c1f70e2caa4c5e403d9a615a05573305694",
         "8.4.1": "f5a3163046ff5079b301d07a6602377216a70a4b5852a9cf9cb279a7cc77f37f",
         "8.5.0": "2ef9987e4518e57a19a6fa36fe65e3aff7c354ffaf4c4cdeae30453524927e3d",
         "8.5.1": "df7534f9d5baecc7b8f85c2be82e93d841a3a2e78e1df596f51d1024a036fc6f",
@@ -57,6 +128,21 @@
         "9.1.1": "a86d59d76c188375cd93254409b832b08073cc66e7bf90fcb4053e543feb341d",
         "9.2.0": "bf9bac8b2c938a03a6d6535b9d6779b0202522181ce794a4ddc87738604c2ca9",
         "9.2.1": "551754aa79e68d9ed3298f664b1f2f97ea02cbe76481a3861b2796d2d4280fad"
+      }
+    },
+    {
+      "module": "com.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "versions": {
+        "7.5.2": "0a98ddd8f596a11d85b041358b038c1f70e2caa4c5e403d9a615a05573305694"
       }
     }
   ]

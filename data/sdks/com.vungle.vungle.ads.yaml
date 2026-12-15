@@ -1,6 +1,9 @@
 id: com.vungle.vungle.ads
 name: Vungle
 category: advertising
+components:
+  com.vungle.ads.VungleProvider: null
+  com.vungle.ads.internal.ui.VungleActivity: null
 variants:
   standard:
     sources:
@@ -27,3 +30,6 @@ variants:
       - 7.7.9
     allOf:
     - class:com.vungle.ads.VungleAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/vungle/ads/VungleAds;->init(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/InitializationListener;)V

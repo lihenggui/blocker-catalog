@@ -1,12 +1,23 @@
 id: io.github.sunningg.core
 name: Yunxi Analytics
 category: analytics
+components:
+  cn.yunxi.analytics.android.sdk.data.SensorsDataContentProvider: null
+  cn.yunxi.analytics.android.sdk.data.YunxiDataContentProvider: null
 variants:
+  api-51c08e39c7:
+    sources:
+      io.github.sunningg:core:
+      - 0.0.2
+      - 0.0.3
+    allOf:
+    - class:cn.yunxi.analytics.android.sdk.YXEventManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/yunxi/analytics/android/sdk/YunxiDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcn/yunxi/analytics/android/sdk/YXConfigOptions;)V
   standard:
     sources:
       io.github.sunningg:core:
       - 0.0.1
-      - 0.0.2
-      - 0.0.3
     allOf:
     - class:cn.yunxi.analytics.android.sdk.YXEventManager

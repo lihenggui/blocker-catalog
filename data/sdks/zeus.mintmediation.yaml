@@ -3,6 +3,7 @@ name: Mint Mediation SDK
 category: advertising
 components:
   com.zeus.gmc.sdk.mobileads.mintmediation.core.imp.splash.MintSplashActivity: null
+  com.zeus.gmc.sdk.mobileads.mintmediation.core.init.MintInitContentProvider: null
 variants:
   standard:
     sources:
@@ -32,7 +33,13 @@ variants:
     - class:com.zeus.gmc.sdk.mobileads.mintmediation.bid.MintAuctionManager
     - class:com.zeus.gmc.sdk.mobileads.mintmediation.mediation.BannerAdApi
     initialization:
+    - route: automatic
+      entryPoint: component:provider:com.zeus.gmc.sdk.mobileads.mintmediation.core.init.MintInitContentProvider
     - route: explicit
       entryPoint: method:Lcom/zeus/gmc/sdk/mobileads/mintmediation/MintAds;->init(Landroid/app/Activity;Lcom/zeus/gmc/sdk/mobileads/mintmediation/InitOptions;Lcom/zeus/gmc/sdk/mobileads/mintmediation/InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/zeus/gmc/sdk/mobileads/mintmediation/MintAds;->init(Landroid/content/Context;Ljava/lang/String;Lcom/zeus/gmc/sdk/mobileads/mintmediation/InitCallback;[Lcom/zeus/gmc/sdk/mobileads/mintmediation/MintAds$PRELOAD_AD_TYPE;)V
+    - route: explicit
+      entryPoint: method:Lcom/zeus/gmc/sdk/mobileads/mintmediation/MintAds;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/zeus/gmc/sdk/mobileads/mintmediation/InitCallback;[Lcom/zeus/gmc/sdk/mobileads/mintmediation/MintAds$PRELOAD_AD_TYPE;)V
     - route: explicit
       entryPoint: method:Lcom/zeus/gmc/sdk/mobileads/mintmediation/MintAds;->init(Lcom/zeus/gmc/sdk/mobileads/mintmediation/InitOptions;Lcom/zeus/gmc/sdk/mobileads/mintmediation/InitCallback;)V

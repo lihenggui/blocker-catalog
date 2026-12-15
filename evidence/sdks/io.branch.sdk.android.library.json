@@ -4,7 +4,12 @@
       "module": "io.branch.sdk.android:library-nsdk",
       "namespace": "io.branch.referral",
       "declarations": [
-        "class:io.branch.referral.Branch"
+        "class:io.branch.referral.Branch",
+        "method:Lio/branch/referral/Branch;->getInstance(Landroid/content/Context;)Lio/branch/referral/Branch;",
+        "method:Lio/branch/referral/Branch;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lio/branch/referral/Branch;"
+      ],
+      "components": [
+        "component:activity:io.branch.referral.validators.NativeSdkDiagnosticsActivity"
       ],
       "versions": {
         "0.0.2": "fef4f59e41abb771f90eeb8558e88701849d299b1b02d627933020b7a7badd9f"

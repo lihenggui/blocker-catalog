@@ -6,6 +6,16 @@
       "declarations": [
         "class:com.blueshift.Blueshift"
       ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
       "versions": {
         "3.3.1": "ec7aa15e8d8f93fb47a2d2a2a5b21029d82396731d05fdf0eec37945c6ce1471"
       }
@@ -17,7 +27,15 @@
         "class:com.blueshift.Blueshift"
       ],
       "components": [
-        "component:activity:com.blueshift.inbox.BlueshiftInboxActivity"
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.inbox.BlueshiftInboxActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
       ],
       "versions": {
         "3.4.0": "a4e0e68db69efa7a5cfc7bdd95822490f45c23ee15a77750e0e59bee9edfe9c2",
@@ -39,8 +57,13 @@
         "class:com.blueshift.Blueshift"
       ],
       "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
         "component:activity:com.blueshift.inbox.BlueshiftInboxActivity",
-        "component:service:com.blueshift.core.schedule.network.BlueshiftNetworkChangeJobService"
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.core.schedule.network.BlueshiftNetworkChangeJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
       ],
       "versions": {
         "4.0.0": "4392e1aae26b5eeec911b7cb5d01cbc7aeb351c0ad496d647d6bdc94a309686d",
@@ -61,7 +84,14 @@
         "class:com.blueshift.Blueshift"
       ],
       "components": [
-        "component:activity:com.blueshift.rich_push.NotificationActivity"
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:activity:com.blueshift.rich_push.NotificationActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
       ],
       "versions": {
         "3.1.11": "7ebf288762475d72dacba47a1e8d5640b4c035349f828003717d1ff88f1e8376",
@@ -77,6 +107,15 @@
       "declarations": [
         "class:com.blueshift.Blueshift"
       ],
+      "components": [
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
       "versions": {
         "3.2.2": "2cf450f801c72f6cdb38c839943037c3c6dbad4f17071169c18dcdd93683c939",
         "3.2.3": "b55fd0b46b32cad07a2e9f00b851ae1d4716552de3b6a8ca57ea7b268fc83ca6",
@@ -85,7 +124,26 @@
         "3.2.6": "6eb9e3f81257fa6472228a106a0c23352e5c3f2cd0dcd2fd8bef72d3bbe35846",
         "3.2.7": "97920e3d6fa8fc643a7115d53f4d1be7d58f5d4713b0f986cc44ef89fa09e07a",
         "3.2.8": "d0c1f295336717c826d1be895ec884d102bd55a23faac111598197116ba22b08",
-        "3.2.8-beta.0": "08b4639b0c3de97ac07dfe15907c0cdbbb8f75f911679c315af6906291112851",
+        "3.2.8-beta.0": "08b4639b0c3de97ac07dfe15907c0cdbbb8f75f911679c315af6906291112851"
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
         "3.2.8-beta.1": "4d393b8fedf6afd8014e7d504ea43739627adf3d27bfbb269014aae3b51cd203",
         "3.3.0": "52ef5bf06a37ede6f880298fc0fbb192feea4ede9ce7192ef1249efcd65e013c",
         "3.3.0-beta.0": "e06ca9117b34077c9b60bb39f5ba01cb02c8b4ec378f1e4b668afd713c97c22b",

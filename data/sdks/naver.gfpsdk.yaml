@@ -3,6 +3,13 @@ name: NAVER GFP Ad SDK
 category: advertising
 components:
   com.naver.gfpsdk.GfpInitProvider: null
+  com.naver.gfpsdk.debugger.file.GfpAdDebuggerFileProvider: null
+  com.naver.gfpsdk.inspector.file.GfpAdInspectorFileProvider: null
+  com.naver.gfpsdk.internal.debugger.ui.adlogs.GfpAdDebuggerAdLogActivity: null
+  com.naver.gfpsdk.internal.debugger.ui.cachedads.GfpAdDebuggerCachedAdDetailActivity: null
+  com.naver.gfpsdk.internal.debugger.ui.main.GfpAdDebuggerMainActivity: null
+  com.naver.gfpsdk.internal.inspector.ui.adlogs.GfpAdInspectorAdLogActivity: null
+  com.naver.gfpsdk.internal.inspector.ui.main.GfpAdInspectorMainActivity: null
 variants:
   api-8a636fa070:
     sources:
@@ -30,6 +37,11 @@ variants:
       - 8.9.0
     allOf:
     - class:com.naver.gfpsdk.UnifiedAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V
   standard:
     sources:
       com.naver.gfpsdk:gfpsdk-core:
@@ -45,3 +57,5 @@ variants:
       entryPoint: component:provider:com.naver.gfpsdk.GfpInitProvider
     - route: explicit
       entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V

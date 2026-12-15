@@ -4,7 +4,12 @@
       "module": "com.emarsys:emarsys-sdk",
       "namespace": "com.emarsys",
       "declarations": [
-        "class:com.emarsys.geofence.GeofenceApi"
+        "class:com.emarsys.geofence.GeofenceApi",
+        "method:Lcom/emarsys/Emarsys;->setup(Lcom/emarsys/config/EmarsysConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.emarsys.NotificationOpenedActivity",
+        "component:receiver:com.emarsys.geofence.RegisterGeofencesOnBootCompletedReceiver"
       ],
       "versions": {
         "3.10.0": "b77d46c0063d7be46aa1179998982994ca59be8ba55bb3ea82967b0cc3a9a1da",

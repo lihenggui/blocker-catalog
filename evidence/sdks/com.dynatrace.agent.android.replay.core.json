@@ -6,10 +6,28 @@
       "declarations": [
         "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager"
       ],
+      "components": [
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.MessengerService",
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.UseCaseQueueJobIntentService"
+      ],
       "versions": {
         "8.315.1.1005": "285bc1dc9c882361c74821c00d6837dace5d786739ecfa4fa175c3515484ec55",
         "8.323.1.1002": "921738addd20aadeb353709c005e27dc2d6903cbf5b11abd46712982a868bba6",
-        "8.325.1.1007": "96a3552e7d8a5632399d84e5ba0ea2f090e83fd0dbed2aac4596a692d7532259",
+        "8.325.1.1007": "96a3552e7d8a5632399d84e5ba0ea2f090e83fd0dbed2aac4596a692d7532259"
+      }
+    },
+    {
+      "module": "com.dynatrace.agent:android-replay-core",
+      "namespace": "com.dynatrace.android.sessionreplay.core",
+      "declarations": [
+        "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager"
+      ],
+      "components": [
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.MessengerService",
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.SecondaryProcessService",
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.UseCaseQueueJobIntentService"
+      ],
+      "versions": {
         "8.327.1.1002": "3ba072e8ad0a2cf3628999cd82c383948023e439ea7cffae8768e0479f450965",
         "8.327.2.1004": "6e7cf68ca8d1860a603e26007ac6fdee9a23afe182aa4e82de576c5c82d15971",
         "8.327.3.1006": "6e7cf68ca8d1860a603e26007ac6fdee9a23afe182aa4e82de576c5c82d15971",

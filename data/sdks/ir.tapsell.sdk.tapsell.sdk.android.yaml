@@ -30,3 +30,8 @@ variants:
       - 4.8.1
     allOf:
     - class:ir.tapsell.sdk.Tapsell
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/tapsell/sdk/Tapsell;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lir/tapsell/sdk/Tapsell;->initializeWithStackTrace(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V

@@ -14,7 +14,12 @@
       "module": "com.mapbox.mapboxsdk:mapbox-android-telemetry",
       "namespace": "com.mapbox.android.telemetry",
       "declarations": [
-        "class:com.mapbox.android.telemetry.MapboxTelemetry"
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "components": [
+        "component:service:com.mapbox.android.telemetry.crash.CrashReporterJobIntentService"
       ],
       "versions": {
         "4.4.1": "e82b2a161df21bf8cef53d73bf8cd7fff2a029a7e8ce201ad13c0465a0aeca3b",
@@ -23,18 +28,58 @@
         "4.6.0": "8aea7110ed22d5748d65c157f37e08459d15d175c1898d2c22d2a018e006780d",
         "4.7.0": "26fabffc6f306b51c27ec7d6eef3327cb2042956c93b2e1acfa723d4a1355d1b",
         "4.7.1": "569b346d9169c631212633ecc6f83602828c3ae11c6bb31072365389789cbfd6",
-        "4.7.2": "c49f81cf632b4c42742199464a69aa0be7aba30d13c6adeabf04d626305cb7dc",
-        "4.7.3": "b9642b64d4bcaa5d3db1e84d9b6803a566d9684ecab07ff8c3772f495d33a92f",
         "4.7.4": "e6a40ce70258245a803405bee9f5eed3667ffbfa59feb69a84824e90e7629881",
+        "5.0.0": "02ad5a751cd00bed426cda78b48443845ddcb400551a2509d9b0ff498e16c498"
+      }
+    },
+    {
+      "module": "com.mapbox.mapboxsdk:mapbox-android-telemetry",
+      "namespace": "com.mapbox.android.telemetry",
+      "declarations": [
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "versions": {
+        "4.7.2": "c49f81cf632b4c42742199464a69aa0be7aba30d13c6adeabf04d626305cb7dc",
+        "4.7.3": "b9642b64d4bcaa5d3db1e84d9b6803a566d9684ecab07ff8c3772f495d33a92f"
+      }
+    },
+    {
+      "module": "com.mapbox.mapboxsdk:mapbox-android-telemetry",
+      "namespace": "com.mapbox.android.telemetry",
+      "declarations": [
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "components": [
+        "component:service:com.mapbox.android.telemetry.errors.ErrorReporterJobIntentService"
+      ],
+      "versions": {
         "4.7.5": "2386e0cacdce35789d6a26d2fd6460830db313e4e0019e6f957476c9d7d3cd8e",
-        "5.0.0": "02ad5a751cd00bed426cda78b48443845ddcb400551a2509d9b0ff498e16c498",
         "5.0.1": "db2a6993674126ea044a8a8c330010b8c90ee8b16256f6bc5fa54f2a83e15b58",
         "5.1.0": "4d066ed2caaa8965949dcadd255ff33370e2fe58bf2296724abe81a9d893d8a5",
         "6.0.0": "be2e987ed7b1026da1b87612a8e6b41559741634fd6725aa78ad61514ecb2b22",
         "6.1.0": "ca47d163027db702917eb6f2e478dd10bc20f938444575db34b669e72230cb79",
         "6.2.0": "4a11dec2b3a2d9660599ed62a35f9d2d59b85db5e2496256ed2a7045bae8c3b4",
         "6.2.1": "9f46eaa7e09a9fe4821749766ace229907891a90e74bc32f6fe8688fe89a539c",
-        "6.2.2": "b121a034bb3fd8928555ecde564e068de97b02bdf31e8ec68512b2d9d757ad2c",
+        "6.2.2": "b121a034bb3fd8928555ecde564e068de97b02bdf31e8ec68512b2d9d757ad2c"
+      }
+    },
+    {
+      "module": "com.mapbox.mapboxsdk:mapbox-android-telemetry",
+      "namespace": "com.mapbox.android.telemetry",
+      "declarations": [
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "components": [
+        "component:service:com.mapbox.android.telemetry.MapboxTelemetryService",
+        "component:service:com.mapbox.android.telemetry.errors.ErrorReporterJobIntentService"
+      ],
+      "versions": {
         "6.3.0": "2cbb4fca358d05c13ae9c6951f3b21714245037f27d726fc1160fc0c51081f28",
         "7.0.0": "fa24f189aae01e0571c51039c3d7422813dde649c9edf9ac03580ac310f2f0ab"
       }
@@ -43,14 +88,48 @@
       "module": "io.github.swatmobility:mapbox-android-telemetry",
       "namespace": "com.mapbox.android.telemetry",
       "declarations": [
-        "class:com.mapbox.android.telemetry.MapboxTelemetry"
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "components": [
+        "component:service:com.mapbox.android.telemetry.errors.ErrorReporterJobIntentService"
       ],
       "versions": {
         "6.1.0": "300ac0a5c8c9772c8fbd83a1824217efe1de2c8848dd38637c8741679e0d9a30",
         "6.1.1": "020ade5c0f9b226cf9206b5ee8e301d6102a7e1e8c8e317cd3119ecf7bbbe76a",
         "6.1.2": "ff9b02f51aed24107e7afae187fb6cfe750c848c82420996febbfa38ec300849",
-        "6.1.3": "447ea9c35364ea727ae10a45eafee575caa890418925963fae8d1d1c7ba5e55a",
-        "6.1.5": "55a724a0181dfe5e52ba22dca782669b20fee6ca823c78ffb35c5a53da875526",
+        "6.1.3": "447ea9c35364ea727ae10a45eafee575caa890418925963fae8d1d1c7ba5e55a"
+      }
+    },
+    {
+      "module": "io.github.swatmobility:mapbox-android-telemetry",
+      "namespace": "com.mapbox.android.telemetry",
+      "declarations": [
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "components": [
+        "component:service:com.mapbox.android.telemetry.MapboxTelemetryService",
+        "component:service:com.mapbox.android.telemetry.errors.ErrorReporterJobIntentService"
+      ],
+      "versions": {
+        "6.1.5": "55a724a0181dfe5e52ba22dca782669b20fee6ca823c78ffb35c5a53da875526"
+      }
+    },
+    {
+      "module": "io.github.swatmobility:mapbox-android-telemetry",
+      "namespace": "com.mapbox.android.telemetry",
+      "declarations": [
+        "class:com.mapbox.android.telemetry.MapboxTelemetry",
+        "class:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider",
+        "component:provider:com.mapbox.android.telemetry.provider.MapboxTelemetryInitProvider"
+      ],
+      "components": [
+        "component:service:com.mapbox.android.telemetry.crash.CrashReporterJobIntentService"
+      ],
+      "versions": {
         "6.1.6": "b5a609303942d3f1fe035c893d66c95a214a54a4ce36902da57a60baac9bfa1c"
       }
     }

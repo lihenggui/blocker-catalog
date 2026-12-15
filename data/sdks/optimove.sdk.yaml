@@ -3,12 +3,31 @@ name: Optimove SDK
 category: analytics
 components:
   com.optimove.sdk.optimove_sdk.OptipushNotificationOpenActivity: null
+  com.optimove.sdk.optimove_sdk.main.OptimoveInitProvider: null
   com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateReceiver: null
   com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateService: null
   com.optimove.sdk.optimove_sdk.optipush.events_dispatch_service.NotificationOpenedEventDispatchService: null
   com.optimove.sdk.optimove_sdk.optipush.messaging.NotificationInteractionReceiver: null
   com.optimove.sdk.optimove_sdk.optipush.messaging.OptipushMessagingService: null
 variants:
+  api-e3f1f61377:
+    sources:
+      com.optimove.sdk:optimove-sdk:
+      - 4.0.0
+      - 4.0.1
+      - 4.1.0
+      - 4.1.1
+      - 4.1.2
+      - 4.2.0
+    allOf:
+    - class:com.optimove.sdk.optimove_sdk.main.Optimove
+    - class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager
+    - class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/common/TenantInfo;)V
+    - route: explicit
+      entryPoint: method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/common/TenantInfo;Lcom/optimove/sdk/optimove_sdk/main/tools/opti_logger/LogLevel;)V
   standard:
     sources:
       com.optimove.sdk:optimove-sdk:
@@ -22,13 +41,14 @@ variants:
       - 3.4.0
       - 3.4.1
       - 3.4.2
-      - 4.0.0
-      - 4.0.1
-      - 4.1.0
-      - 4.1.1
-      - 4.1.2
-      - 4.2.0
     allOf:
     - class:com.optimove.sdk.optimove_sdk.main.Optimove
     - class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager
     - class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.optimove.sdk.optimove_sdk.main.OptimoveInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/TenantInfo;)V
+    - route: explicit
+      entryPoint: method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/TenantInfo;Ljava/lang/Boolean;Lcom/optimove/sdk/optimove_sdk/main/tools/opti_logger/LogLevel;)V

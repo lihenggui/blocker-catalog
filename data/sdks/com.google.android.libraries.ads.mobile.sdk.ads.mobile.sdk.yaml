@@ -1,6 +1,8 @@
 id: com.google.android.libraries.ads.mobile.sdk.ads.mobile.sdk
 name: Google Mobile Ads SDK
 category: advertising
+components:
+  com.google.android.libraries.ads.mobile.sdk.common.AdActivity: null
 variants:
   api-1561bbc7a4:
     sources:
@@ -25,6 +27,8 @@ variants:
     initialization:
     - route: explicit
       entryPoint: method:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;Lcom/google/android/libraries/ads/mobile/sdk/initialization/OnAdapterInitializationCompleteListener;)V
   api-b3b13d887f:
     sources:
       com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:
@@ -38,3 +42,6 @@ variants:
     allOf:
     - class:com.google.android.libraries.ads.mobile.sdk.MobileAds
     - class:com.google.android.libraries.ads.mobile.sdk.banner.AdView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;Lcom/google/android/libraries/ads/mobile/sdk/initialization/OnAdapterInitializationCompleteListener;)V

@@ -8,9 +8,23 @@ variants:
       - 10.4.15
     allOf:
     - class:com.tl.uic.Tealeaf
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable()V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       io.github.acoustic-analytics:tealeaf:
       - 10.3.362
     allOf:
     - class:com.tl.uic.TLFCache
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable()V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;Ljava/lang/String;)V

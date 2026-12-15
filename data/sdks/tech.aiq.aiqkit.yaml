@@ -6,7 +6,7 @@ components:
   tech.aiq.kit.ui.camera.IqKitScannerActivity: null
   tech.aiq.kit.ui.web.WebActivity: null
 variants:
-  standard:
+  api-38a66fa3d4:
     sources:
       tech.aiq:aiqkit:
       - 0.9.10
@@ -15,6 +15,14 @@ variants:
       - 0.9.7
       - 0.9.8
       - 0.9.9
+    allOf:
+    - class:tech.aiq.kit.AIQKit
+    initialization:
+    - route: explicit
+      entryPoint: method:Ltech/aiq/kit/AIQKit;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      tech.aiq:aiqkit:
       - '2.0'
       - 2.0.1
       - 2.0.2

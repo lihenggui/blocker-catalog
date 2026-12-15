@@ -4,13 +4,19 @@
       "module": "com.tradplusad:tapad-sdk",
       "namespace": "com.tapsdk.tapad",
       "declarations": [
-        "class:com.tapsdk.tapad.TapAdSdk"
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
       ],
       "components": [
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
-        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity"
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
       ],
       "versions": {
         "3.16.3.30_h2": "973e24020f44dbedea39cf912e734716ea05b60b4ef8ce2e8fe4e427e342366a"
@@ -20,14 +26,20 @@
       "module": "com.tradplusad:tapad-sdk",
       "namespace": "com.tapsdk.tapad",
       "declarations": [
-        "class:com.tapsdk.tapad.TapAdSdk"
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
       ],
       "components": [
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
-        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity"
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
       ],
       "versions": {
         "3.16.3.31": "edba4623c7f3c97ec7472876d06e168a7b487be769b0a338f13c2c5c30ca872c"
@@ -37,7 +49,8 @@
       "module": "com.tradplusad:tapad-sdk",
       "namespace": "com.tapsdk.tapad",
       "declarations": [
-        "class:com.tapsdk.tapad.TapAdSdk"
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
       ],
       "components": [
         "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
@@ -45,7 +58,12 @@
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
-        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity"
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
       ],
       "versions": {
         "3.16.3.34": "0d48a001efce17ed3c7fab4ded36af74cbc00968bab69d1d92c47b196fff25e9",
@@ -54,7 +72,29 @@
         "3.16.3.40": "4415fc5fad622b165431eba5aceb80aaa3747e5f5f46b53e79b127d22470e2b7",
         "3.16.3.41": "6c24d711f1791dffa84f9636c7773f122db9f38b12f631c8e0fbcf44856e11b7",
         "3.16.3.43": "82940a5fbddc2cbd435bfefc38c8fe0198b2912c5ccb0eaa61d14cd98aa52944",
-        "3.16.3.45": "f329868696871dd32dd0aa00b68897e07678c347fa75c59ecedff8fd38e887f7",
+        "3.16.3.45": "f329868696871dd32dd0aa00b68897e07678c347fa75c59ecedff8fd38e887f7"
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider"
+      ],
+      "versions": {
         "3.16.3.47": "7a0864252633cc1ba9f084e867e58089c21981aa29f69308377b70e3fce85a72"
       }
     },
@@ -62,7 +102,8 @@
       "module": "com.tradplusad:tapad-sdk",
       "namespace": "com.tapsdk.tapad",
       "declarations": [
-        "class:com.tapsdk.tapad.TapAdSdk"
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
       ],
       "components": [
         "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
@@ -70,19 +111,64 @@
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Landscape_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Landscape_Activity",
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Portrait_Activity",
-        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity"
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider"
       ],
       "versions": {
         "4.1.0.11": "143c4b350141507fb0b43a5cd5267dc9a3c6d78d581d6bf5f9793bc95279d6b9",
         "4.1.3.2": "0c9942ef6475f3bf722deabd8e806aae8cd974d85eb3e3540db568758835826a",
         "4.2.0.8": "75c719f76362688e587cc0ec5de45eb5d37531f49044a05b812b8c7f6befe093",
-        "4.2.1.1": "e9e61f8e965c045c17643031279dc3cdc57d14f0a87e3c1a0b35745da6b17936",
+        "4.2.1.1": "e9e61f8e965c045c17643031279dc3cdc57d14f0a87e3c1a0b35745da6b17936"
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider"
+      ],
+      "versions": {
         "4.2.3.3": "7e78b41de73edebcb31b3dc0c823d2cc40d9cc2e61fdab207b6669cedc49bb11",
         "4.2.3.5": "3f662321b6b50e0be09aa7e8536087b0deca62052811d103c6dba72c4758c52e",
         "4.2.4.3": "29bb36afc467f29d4292f95fc3a62ef9410fba06443b5f1a22154708f9610838",
         "4.2.4.8": "6af7536ebc6856957b3ab4947ad024468305ed310321a97426495cdada0f9b7b",
         "4.2.7.3": "bbba45d1443be181b4530df5575c764a83cf6afa1b6775059e62022156fef31f",
         "4.2.8.0": "699f1fbba704e727f06581576a6f5ac23dab7958bedccb4a41856669b50336e1"
+      }
+    },
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-taptap-ad",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
+      ],
+      "versions": {
+        "3.16.3.22": "636e966490a3e5346950994be292f1a7e407e839a54ee2c042dc8d982ac4dc61"
       }
     }
   ]

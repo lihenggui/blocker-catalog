@@ -4,15 +4,41 @@
       "module": "io.sugo.android:sugo-android-sdk",
       "namespace": "io.sugo.android",
       "declarations": [
-        "class:io.sugo.android.viewcrawler.Caller"
+        "class:io.sugo.android.viewcrawler.Caller",
+        "method:Lio/sugo/android/metrics/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/metrics/SGConfig;)V",
+        "method:Lio/sugo/android/metrics/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/metrics/SGConfig;Lio/sugo/android/metrics/InitSugoCallback;)V"
       ],
       "versions": {
         "3.0.10": "47fd54bd1c323eec3a30f04c125a9df3261b1d9911850e576a8b3538f17e00aa",
         "3.0.11": "b32f57ce1554b0b663689a2425f2ea0b55aafe5db475d96d9992693cf5760b73",
         "3.0.3": "cb0273aab010676380c56ff0dabafdae7cf7791a833a25170c5c983632d830bd",
         "3.0.4": "0e428c123c66fde13d41fba23c1d8d8218a522b037cca394282d0de77ff75682",
-        "3.0.5": "dfcb0fc0b642a73dd6af366d63ad8dd6010901fd7d48139b282f2fc3ce8a78e2",
-        "3.1.0": "78a21d115baffc1a5c96e989074a3df73cac7e55e1c903e576262f3974098b9f",
+        "3.0.5": "dfcb0fc0b642a73dd6af366d63ad8dd6010901fd7d48139b282f2fc3ce8a78e2"
+      }
+    },
+    {
+      "module": "io.sugo.android:sugo-android-sdk",
+      "namespace": "io.sugo.android",
+      "declarations": [
+        "class:io.sugo.android.viewcrawler.Caller",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V"
+      ],
+      "versions": {
+        "3.1.0": "78a21d115baffc1a5c96e989074a3df73cac7e55e1c903e576262f3974098b9f"
+      }
+    },
+    {
+      "module": "io.sugo.android:sugo-android-sdk",
+      "namespace": "io.sugo.android",
+      "declarations": [
+        "class:io.sugo.android.viewcrawler.Caller",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/common/config/SugoConfiguration;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/common/config/SugoConfiguration;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V"
+      ],
+      "versions": {
         "3.2.0": "14bd945dd944e0f2e29c6f147a86ce30fd31911a9a62c07df02750065bc9f748",
         "3.2.1": "ed0539087737c8340bc5107e707c8f057f4f467ae07526ec8f658cce91f01953",
         "3.2.10": "2f18ad163c8a666fe0416b096a85437eda54cea7b1bdec04eb47050defffc9e5",
@@ -25,7 +51,23 @@
         "3.2.6": "b7491182bdf844fc4769bebaa7224636e54770044cab4e61aa050e4d19f39b41",
         "3.2.7": "ff919504f255366b889cb2e849ef750bd41ea9c08d4322f368819297015b060e",
         "3.2.8": "11fe23f22a067f77f3ffb71388cdb4ca6c965ed4521bf45c3d8641a7ce5df322",
-        "3.3.3": "db920efc7c194daf7fcc8bab3c3bfcac80a2cbdedf444748acfbc2a3df71f72d",
+        "3.3.3": "db920efc7c194daf7fcc8bab3c3bfcac80a2cbdedf444748acfbc2a3df71f72d"
+      }
+    },
+    {
+      "module": "io.sugo.android:sugo-android-sdk",
+      "namespace": "io.sugo.android",
+      "declarations": [
+        "class:io.sugo.android.viewcrawler.Caller",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/common/config/SugoConfiguration;)V",
+        "method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/common/config/SugoConfiguration;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V"
+      ],
+      "components": [
+        "component:provider:io.sugo.android.initialize.lifecycle.SugoContentProvider"
+      ],
+      "versions": {
         "3.4.0": "3122d7e1f99f29efa374c560da41a829108ed55ee9fe7948b592b0044bf89483"
       }
     }

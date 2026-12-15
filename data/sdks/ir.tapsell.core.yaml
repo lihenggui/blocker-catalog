@@ -7,6 +7,18 @@ components:
   ir.tapsell.mediation.core.internal.init.InitProvider: null
   ir.tapsell.mediation.core.internal.init.Initializer: null
 variants:
+  api-1327ce2d23:
+    sources:
+      ir.tapsell:core:
+      - 1.4.0-alpha03
+      - 1.4.0-alpha04
+    allOf:
+    - class:ir.tapsell.mediation.core.CoreInitializer
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:ir.tapsell.mediation.core.internal.init.InitProvider
+    - route: explicit
+      entryPoint: method:Lir/tapsell/mediation/core/internal/init/Initializer;->initialize(Landroid/content/Context;)V
   api-2a25ed2001:
     sources:
       ir.tapsell:core:
@@ -19,8 +31,6 @@ variants:
       - 1.3.0-beta06
       - 1.4.0-alpha01
       - 1.4.0-alpha02
-      - 1.4.0-alpha03
-      - 1.4.0-alpha04
     allOf:
     - class:ir.tapsell.mediation.core.CoreInitializer
   api-9fdc6556c1:

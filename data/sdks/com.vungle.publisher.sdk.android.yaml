@@ -1,6 +1,10 @@
 id: com.vungle.publisher.sdk.android
 name: Vungle (Publisher SDK)
 category: advertising
+components:
+  com.vungle.warren.NetworkProviderReceiver: null
+  com.vungle.warren.ui.VungleActivity: null
+  com.vungle.warren.utility.VungleProvider: null
 variants:
   standard:
     sources:
@@ -20,4 +24,8 @@ variants:
     - class:com.vungle.warren.Vungle
     initialization:
     - route: explicit
+      entryPoint: method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V
+    - route: explicit
       entryPoint: method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V
+    - route: explicit
+      entryPoint: method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V

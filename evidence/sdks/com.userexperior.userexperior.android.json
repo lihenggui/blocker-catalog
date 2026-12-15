@@ -4,10 +4,33 @@
       "module": "ai.devrev.sdk:observability",
       "namespace": "com.userexperior",
       "declarations": [
-        "class:com.userexperior.UserExperior"
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEEventSession",
+        "component:service:com.userexperior.services.UEScreenshotService",
+        "component:service:com.userexperior.services.UEUploadService"
       ],
       "versions": {
-        "1.1.5": "7c5ae5fbeb06e2b254fe050a19001cf9a768ea39eaf92afba65dad244229936c",
+        "1.1.5": "7c5ae5fbeb06e2b254fe050a19001cf9a768ea39eaf92afba65dad244229936c"
+      }
+    },
+    {
+      "module": "ai.devrev.sdk:observability",
+      "namespace": "com.userexperior",
+      "declarations": [
+        "class:com.userexperior.UserExperior"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEScreenshotService"
+      ],
+      "versions": {
         "2.2.14": "3981c4a61afa74aa71cd39c2669c0073eaf13a7501b0615556290ba67cab07da",
         "2.3.0": "8e75a6d94c6aa367b66e0198cc876ea66474c5bdfc4825d4c1a8294e7dab4225",
         "2.3.1": "bc44b9f0ec133850af4e90ee5c75bf7e76d9dd71fe33e7b532e148525ecd409e",
@@ -34,7 +57,16 @@
       "module": "com.userexperior:userexperior-android",
       "namespace": "com.userexperior",
       "declarations": [
-        "class:com.userexperior.UserExperior"
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEEventSession",
+        "component:service:com.userexperior.services.UEScreenshotService",
+        "component:service:com.userexperior.services.UEUploadService"
       ],
       "versions": {
         "7.3.4": "a69a4986f264058efb7c3cb08ef0a7dd492c2d2cec87d422796b5ca2333c31e7",
@@ -53,7 +85,24 @@
         "7.4.7": "830c46ae804bc868d7efe7744bd04053b045b380149c168766e30a4eaaea5d65",
         "7.4.8": "a39c95c2c13beaaeacf026c30b6198f5c90f75ad091701dd80ab4769324511f6",
         "7.4.9": "8c9262b33bc94409490bf6f998710d40cbac3e839587524a94c50d65378c922b",
-        "7.5.0": "1e3b80591af875666b93603ec12b13a2bd77e33a6a1cdb662b57a64199b9417b",
+        "7.5.0": "1e3b80591af875666b93603ec12b13a2bd77e33a6a1cdb662b57a64199b9417b"
+      }
+    },
+    {
+      "module": "com.userexperior:userexperior-android",
+      "namespace": "com.userexperior",
+      "declarations": [
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEEventSession",
+        "component:service:com.userexperior.services.UEScreenshotService"
+      ],
+      "versions": {
         "7.5.1": "c669274aff51384eff3e86ce02e30be8e2164fe2b7de2b9b0e59422a85b469cb",
         "7.5.2": "44d38ea5afa28ca95ebfc43cba387089fe02c91bb683066276caeb808afd56d4",
         "7.5.3": "fd349a16c2085d8951b7df5a52afc8fb6d501d2c1eb766ca789b5c8447306abf"

@@ -17,6 +17,8 @@ variants:
     - class:com.tune.Tune
     initialization:
     - route: explicit
+      entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/ITune;
+    - route: explicit
       entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/ITune;
   api-eefb721a02:
     sources:
@@ -25,6 +27,10 @@ variants:
     allOf:
     - class:com.tune.Tune
     initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/Tune;
+    - route: explicit
+      entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/tune/Tune;
     - route: explicit
       entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLcom/tune/ma/configuration/TuneConfiguration;)Lcom/tune/Tune;
     - route: explicit

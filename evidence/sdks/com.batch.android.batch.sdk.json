@@ -16,10 +16,36 @@
         "component:service:com.batch.android.BatchActionService",
         "component:service:com.batch.android.BatchDisplayReceiptJobService",
         "component:service:com.batch.android.BatchPushJobService",
-        "component:service:com.batch.android.BatchPushService"
+        "component:service:com.batch.android.BatchPushService",
+        "component:service:com.batch.android.eventdispatcher.DispatcherDiscoveryService",
+        "component:service:com.batch.android.push.PushRegistrationDiscoveryService"
       ],
       "versions": {
-        "1.21.2": "e2a0c821c77039ae413c54dc46d33aae813e7c5f57a7d347f6539e28c285fd5d",
+        "1.21.2": "e2a0c821c77039ae413c54dc46d33aae813e7c5f57a7d347f6539e28c285fd5d"
+      }
+    },
+    {
+      "module": "com.batch.android:batch-sdk",
+      "namespace": "com.batch.android",
+      "declarations": [
+        "class:com.batch.android.Batch",
+        "method:Lcom/batch/android/Batch;->start(Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.batch.android.BatchActionActivity",
+        "component:activity:com.batch.android.BatchPermissionActivity",
+        "component:activity:com.batch.android.MessagingActivity",
+        "component:activity:com.batch.android.debug.BatchDebugActivity",
+        "component:receiver:com.batch.android.BatchPushMessageDismissReceiver",
+        "component:receiver:com.batch.android.BatchPushMessageReceiver",
+        "component:service:com.batch.android.BatchActionService",
+        "component:service:com.batch.android.BatchDisplayReceiptJobService",
+        "component:service:com.batch.android.BatchPushJobService",
+        "component:service:com.batch.android.BatchPushService",
+        "component:service:com.batch.android.eventdispatcher.DispatcherDiscoveryService",
+        "component:service:com.batch.android.push.PushRegistrationDiscoveryService"
+      ],
+      "versions": {
         "2.0.0": "10cfda49315d1b03185dd8147ed989fbdb3b6baebce4e4650ce8e7ef307fb4e2",
         "2.0.1": "7e4003490caf4e9187b2f6ec5b676d86a8592c94f2907e5d894e802361ae9004",
         "2.0.2": "9a7f9ce8d8104d68ad0fabe7a78df999012e6145ea76dbda8e5d0869d5c765e6",
@@ -42,7 +68,8 @@
       "module": "com.batch.android:batch-sdk",
       "namespace": "com.batch.android",
       "declarations": [
-        "class:com.batch.android.Batch"
+        "class:com.batch.android.Batch",
+        "method:Lcom/batch/android/Batch;->start(Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:com.batch.android.BatchActionActivity",
@@ -53,7 +80,9 @@
         "component:receiver:com.batch.android.BatchPushMessageReceiver",
         "component:service:com.batch.android.BatchActionService",
         "component:service:com.batch.android.BatchPushJobService",
-        "component:service:com.batch.android.BatchPushService"
+        "component:service:com.batch.android.BatchPushService",
+        "component:service:com.batch.android.eventdispatcher.DispatcherDiscoveryService",
+        "component:service:com.batch.android.push.PushRegistrationDiscoveryService"
       ],
       "versions": {
         "3.0.0": "9cc9a0e522b0268bac511237d60e2ed72a3c147970bad2f402ab09c05395eddd",

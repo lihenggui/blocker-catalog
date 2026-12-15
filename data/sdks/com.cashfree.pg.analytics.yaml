@@ -8,3 +8,6 @@ variants:
       - 1.0.19
     allOf:
     - class:com.cashfree.pg.cf_analytics.CFAnalyticsService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->initialize(Landroid/content/Context;)V

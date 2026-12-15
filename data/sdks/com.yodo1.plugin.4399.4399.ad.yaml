@@ -2,6 +2,19 @@ id: com.yodo1.plugin.4399.4399.ad
 name: 4399 Ad SDK
 category: advertising
 variants:
+  api-3634948242:
+    sources:
+      com.yodo1.plugin.4399:4399-ad:
+      - 1.7.9.2
+    allOf:
+    - class:com.mob4399.adunion.AdUnionSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/mob4399/adunion/listener/OnAuInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;ZLcom/mob4399/adunion/listener/OnAuInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/mads/initialize/SDKInitializeManager;->initSDK(Ljava/util/Map;)V
   standard:
     sources:
       com.yodo1.plugin.4399:4399:
@@ -11,8 +24,12 @@ variants:
       - 1.6.1
       - 1.7.2.0
       - 1.7.4.0
-      - 1.7.9.2
       com.yodo1.plugin.4399:4399ad:
       - 1.6.0
     allOf:
     - class:com.mob4399.adunion.AdUnionSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/mob4399/adunion/listener/OnAuInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;ZLcom/mob4399/adunion/listener/OnAuInitListener;)V

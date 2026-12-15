@@ -1,6 +1,34 @@
 {
   "groups": [
     {
+      "module": "cn.jiguang.sdk.ad.third:jgAds",
+      "namespace": "com.junion",
+      "declarations": [
+        "class:com.junion.JgAds"
+      ],
+      "components": [
+        "component:activity:com.junion.biz.activity.AdDetailActivity",
+        "component:activity:com.junion.biz.activity.AdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.AppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.DownloadListActivity",
+        "component:activity:com.junion.biz.activity.FullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.InterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.LandscapeFullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.LandscapeInterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeWebViewActivity",
+        "component:activity:com.junion.biz.activity.RewardVodActivity",
+        "component:activity:com.junion.biz.activity.WebViewActivity",
+        "component:provider:com.junion.provider.JUnionAdFileProvider",
+        "component:service:com.junion.biz.download.service.DownloadNoticeService"
+      ],
+      "versions": {
+        "2.2.9.2": "b9a6d0bf122d74a591b85823ed69665402d7ba18b0f9175b445a61d07ba8dad0"
+      }
+    },
+    {
       "module": "cn.jiguang.sdk.ad.third:jgads",
       "namespace": "com.junion",
       "declarations": [
@@ -18,7 +46,9 @@
         "component:activity:com.junion.ad.activity.LandscapeFullScreenVodActivity",
         "component:activity:com.junion.ad.activity.LandscapeInterstitialActivity",
         "component:activity:com.junion.ad.activity.RewardVodActivity",
-        "component:activity:com.junion.ad.activity.WebViewActivity"
+        "component:activity:com.junion.ad.activity.WebViewActivity",
+        "component:provider:com.junion.provider.JUnionAdFileProvider",
+        "component:service:com.junion.biz.download.service.DownloadNoticeService"
       ],
       "versions": {
         "2.2.0.2": "a38f010baf510f5a27f6115fcaabd33f59889a2ee8cd3d41269486650fd277bf",
@@ -35,9 +65,52 @@
       "declarations": [
         "class:com.junion.JgAds"
       ],
+      "components": [
+        "component:activity:com.junion.biz.activity.AdDetailActivity",
+        "component:activity:com.junion.biz.activity.AdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.AppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.DownloadListActivity",
+        "component:activity:com.junion.biz.activity.FullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.InterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeFullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.LandscapeInterstitialActivity",
+        "component:activity:com.junion.biz.activity.RewardVodActivity",
+        "component:activity:com.junion.biz.activity.WebViewActivity",
+        "component:provider:com.junion.provider.JUnionAdFileProvider",
+        "component:service:com.junion.biz.download.service.DownloadNoticeService"
+      ],
       "versions": {
         "2.2.5.1": "2f29a184fc7adbb37adbd0395c907abb8ffea9a714afa68a5d431845d5b0d420",
-        "2.2.5.2": "a956f37c8f544084c989c2b03ba094a27d1a464fccb09343e0e6ea1b98eadd47",
+        "2.2.5.2": "a956f37c8f544084c989c2b03ba094a27d1a464fccb09343e0e6ea1b98eadd47"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:jgads",
+      "namespace": "com.junion",
+      "declarations": [
+        "class:com.junion.JgAds"
+      ],
+      "components": [
+        "component:activity:com.junion.biz.activity.AdDetailActivity",
+        "component:activity:com.junion.biz.activity.AdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.AppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.DownloadListActivity",
+        "component:activity:com.junion.biz.activity.FullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.InterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.LandscapeFullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.LandscapeInterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeWebViewActivity",
+        "component:activity:com.junion.biz.activity.RewardVodActivity",
+        "component:activity:com.junion.biz.activity.WebViewActivity",
+        "component:provider:com.junion.provider.JUnionAdFileProvider",
+        "component:service:com.junion.biz.download.service.DownloadNoticeService"
+      ],
+      "versions": {
         "2.2.9.1": "48ca36f43579f288ab356d3184c9ba3fae5943fd9f343f5988728c2d3bd03dfe",
         "2.2.9.3": "8955e4a81ce602eb62cdf92d58198fe2b4eed4aa247df32d42e2dc759ec21af3"
       }
@@ -49,7 +122,23 @@
         "class:com.junion.JgAds"
       ],
       "components": [
-        "component:activity:com.junion.biz.activity.TargetViewFeedbackActivity"
+        "component:activity:com.junion.biz.activity.AdDetailActivity",
+        "component:activity:com.junion.biz.activity.AdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.AppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.DownloadListActivity",
+        "component:activity:com.junion.biz.activity.FullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.InterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAdDownloadDetailActivity",
+        "component:activity:com.junion.biz.activity.LandscapeAppPermissionsActivity",
+        "component:activity:com.junion.biz.activity.LandscapeFullScreenVodActivity",
+        "component:activity:com.junion.biz.activity.LandscapeInterstitialActivity",
+        "component:activity:com.junion.biz.activity.LandscapeWebViewActivity",
+        "component:activity:com.junion.biz.activity.RewardVodActivity",
+        "component:activity:com.junion.biz.activity.TargetViewFeedbackActivity",
+        "component:activity:com.junion.biz.activity.WebViewActivity",
+        "component:provider:com.junion.provider.JUnionAdFileProvider",
+        "component:service:com.junion.biz.download.service.DownloadNoticeService"
       ],
       "versions": {
         "3.0.1.1": "a52cfe29f061021b157e704ed5e2362081f5594c85a77f9ff62553b5454d455e",

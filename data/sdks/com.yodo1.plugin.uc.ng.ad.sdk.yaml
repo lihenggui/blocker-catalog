@@ -1,6 +1,8 @@
 id: com.yodo1.plugin.uc.ng.ad.sdk
 name: Sirius NGAd SDK
 category: advertising
+components:
+  cn.sirius.nga.provider.NGAdContentProvider: null
 variants:
   standard:
     sources:
@@ -10,3 +12,10 @@ variants:
       - 3.2.6.0
     allOf:
     - class:cn.sirius.nga.NGAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/sirius/nga/NGAdSdk;->init(Landroid/app/Activity;Lcn/sirius/nga/config/NGAdConfig;Lcn/sirius/nga/NGAdSdk$Callback;)V
+    - route: explicit
+      entryPoint: method:Lcn/sirius/nga/NGAdSdk;->init(Landroid/content/Context;Lcn/sirius/nga/config/NGAdConfig;Lcn/sirius/nga/NGAdSdk$Callback;)V
+    - route: explicit
+      entryPoint: method:Lcn/sirius/nga/NGAdSdk;->start(Lcn/sirius/nga/NGAdSdk$Callback;)V

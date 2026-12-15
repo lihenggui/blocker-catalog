@@ -2,16 +2,29 @@ id: com.pulsatehq.sdk.pulsatesdk
 name: Pulsate
 category: engagement
 components:
+  com.pulsatehq.internal.PulsateBootReceiver: null
+  com.pulsatehq.internal.PulsateProvider: null
   com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity: null
+  com.pulsatehq.internal.features.debug.ui.PulsateTestModeActivity: null
   com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity: null
+  com.pulsatehq.internal.features.debug.ui.location.beacon.PulsateDebugBeaconActivity: null
+  com.pulsatehq.internal.features.debug.ui.location.geofence.PulsateDebugGeofenceActivity: null
   com.pulsatehq.internal.features.debug.ui.logs.PulsateDebugLogsActivity: null
   com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity: null
   com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity: null
   com.pulsatehq.internal.features.fcm.PulsateAckService: null
+  com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickActivity: null
+  com.pulsatehq.internal.features.fcm.helper.PulsateNotificationClickButtonActivity: null
+  com.pulsatehq.internal.features.fcm.receiver.PulsateFirebaseMessagingService: null
+  com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationDismissReceiver: null
   com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationQuickReplyService: null
   com.pulsatehq.internal.features.feed.PulsateInboxActivity: null
   com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity: null
   com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity: null
+  com.pulsatehq.internal.features.location.geofence.PulsateGeofenceTransitionsReceiver: null
+  com.pulsatehq.internal.features.location.geofence.client.PulsateLocationReceiver: null
+  com.pulsatehq.internal.util.PulsateCallToActionActivity: null
+  com.pulsatehq.internal.util.PulsatePermissionRequestActivity: null
 variants:
   api-b1876c0e8d:
     sources:
@@ -36,6 +49,9 @@ variants:
       - 4.5.5RC9
     allOf:
     - class:com.pulsatehq.internal.pulsate.PulsateManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pulsatehq.internal.PulsateProvider
   standard:
     sources:
       com.pulsatehq.sdk:PulsateSdk:
@@ -61,3 +77,6 @@ variants:
       - 4.9.2
     allOf:
     - class:com.pulsatehq.internal.features.feed.PulsateFeedManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pulsatehq.internal.PulsateProvider

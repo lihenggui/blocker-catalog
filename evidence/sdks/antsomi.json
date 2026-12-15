@@ -9,7 +9,12 @@
         "class:com.antsomi.AntsomiSdk"
       ],
       "components": [
-        "component:receiver:com.antsomi.AntsomiPushHandler"
+        "component:provider:com.antsomi.AntsomiFileProvider",
+        "component:receiver:com.antsomi.AntsomiCancelReceiver",
+        "component:receiver:com.antsomi.AntsomiPushHandler",
+        "component:receiver:com.antsomi.AntsomiPushReceiver",
+        "component:service:com.antsomi.AntsomiPushListenerService",
+        "component:service:com.antsomi.AntsomiSdkPushService"
       ],
       "versions": {
         "1.1.58": "c07c3ede277677dd3f7f17a77d204a35e95ab2ab6a132357b14b2fe3dbe9a856",
@@ -30,7 +35,12 @@
       ],
       "components": [
         "component:activity:com.antsomi.NotificationProxyActivity",
-        "component:receiver:com.antsomi.AntsomiPushHandler"
+        "component:provider:com.antsomi.AntsomiFileProvider",
+        "component:receiver:com.antsomi.AntsomiCancelReceiver",
+        "component:receiver:com.antsomi.AntsomiPushHandler",
+        "component:receiver:com.antsomi.AntsomiPushReceiver",
+        "component:service:com.antsomi.AntsomiPushListenerService",
+        "component:service:com.antsomi.AntsomiSdkPushService"
       ],
       "versions": {
         "1.1.64": "af04f10478c2c59b2f7c2b7bd0516f693a409be36e648456a0dedc271418bfa6",
@@ -53,7 +63,12 @@
       "components": [
         "component:activity:com.antsomi.GamificationActivity",
         "component:activity:com.antsomi.NotificationProxyActivity",
-        "component:receiver:com.antsomi.AntsomiPushHandler"
+        "component:provider:com.antsomi.AntsomiFileProvider",
+        "component:receiver:com.antsomi.AntsomiCancelReceiver",
+        "component:receiver:com.antsomi.AntsomiPushHandler",
+        "component:receiver:com.antsomi.AntsomiPushReceiver",
+        "component:service:com.antsomi.AntsomiPushListenerService",
+        "component:service:com.antsomi.AntsomiSdkPushService"
       ],
       "versions": {
         "1.1.71": "04aca43018f7101f5fc8d7f362c80bd33a4c9973b0395c8ff3d05225c92fcf85",
@@ -71,7 +86,12 @@
       "components": [
         "component:activity:com.antsomi.GamificationActivity",
         "component:activity:com.antsomi.NotificationProxyActivity",
+        "component:provider:com.antsomi.AntsomiFileProvider",
+        "component:receiver:com.antsomi.AntsomiCancelReceiver",
         "component:receiver:com.antsomi.AntsomiPushHandler",
+        "component:receiver:com.antsomi.AntsomiPushReceiver",
+        "component:service:com.antsomi.AntsomiPushListenerService",
+        "component:service:com.antsomi.AntsomiSdkPushService",
         "component:service:com.antsomi.gamification.recording.GamificationRecordingService"
       ],
       "versions": {
@@ -87,6 +107,12 @@
       "namespace": "com.antsomi",
       "declarations": [
         "class:com.antsomi.AntsomiSdk"
+      ],
+      "components": [
+        "component:receiver:com.antsomi.AntsomiCancelReceiver",
+        "component:receiver:com.antsomi.AntsomiPushReceiver",
+        "component:service:com.antsomi.AntsomiPushListenerService",
+        "component:service:com.antsomi.AntsomiSdkPushService"
       ],
       "versions": {
         "1.0": "e759271e17d82738d7f508b57ef12ded75460d377195930a6ef2d6a4998f7fe0"

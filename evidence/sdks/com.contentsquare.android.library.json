@@ -4,11 +4,41 @@
       "module": "com.contentsquare.android:library",
       "namespace": "com.contentsquare.android",
       "declarations": [
-        "class:com.contentsquare.android.Contentsquare"
+        "class:com.contentsquare.android.Contentsquare",
+        "method:Lcom/contentsquare/android/Contentsquare;->start(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.SettingsActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.tutorial.ClientModeTutorialActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.deeplink.DeepLinkActivity",
+        "component:provider:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.DebugLogProvider",
+        "component:provider:com.contentsquare.android.internal.features.initialize.AutoStart",
+        "component:service:com.contentsquare.android.analytics.internal.features.clientmode.ui.overlay.OverlayService"
       ],
       "versions": {
         "4.38.1": "0943141647b3022771f16a5d01773a9d2693f22e49043aca210610c03bab3452",
-        "4.43.3": "90bacdc3d784027bf39b8800e8c25cd237ce7dc0cc931f37fc2d61d8e1f33238",
+        "4.43.3": "90bacdc3d784027bf39b8800e8c25cd237ce7dc0cc931f37fc2d61d8e1f33238"
+      }
+    },
+    {
+      "module": "com.contentsquare.android:library",
+      "namespace": "com.contentsquare.android",
+      "declarations": [
+        "class:com.contentsquare.android.Contentsquare",
+        "method:Lcom/contentsquare/android/Contentsquare;->start(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.SettingsActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.tutorial.ClientModeTutorialActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.deeplink.DeepLinkActivity",
+        "component:provider:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.DebugLogProvider",
+        "component:service:com.contentsquare.android.analytics.internal.features.clientmode.ui.overlay.OverlayService"
+      ],
+      "versions": {
         "4.43.4": "160f0d1bdb74291a1c4e2991526c6fe74df50301a05d35ef4637e17de7192bb4",
         "4.43.5": "97dead836e7ba1627ca4ca70c590c8af9f56fdcef74b3a319923bcbe0d2f4368",
         "4.43.6": "880d30bde9cce57132e22383f2b048d548a7543b3d59e24ef3689b16d74a7b1d",

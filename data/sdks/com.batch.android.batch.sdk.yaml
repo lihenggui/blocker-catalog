@@ -12,11 +12,12 @@ components:
   com.batch.android.BatchPushService: null
   com.batch.android.MessagingActivity: null
   com.batch.android.debug.BatchDebugActivity: null
+  com.batch.android.eventdispatcher.DispatcherDiscoveryService: null
+  com.batch.android.push.PushRegistrationDiscoveryService: null
 variants:
-  standard:
+  api-95a505b061:
     sources:
       com.batch.android:batch-sdk:
-      - 1.21.2
       - 2.0.0
       - 2.0.1
       - 2.0.2
@@ -36,5 +37,14 @@ variants:
       - 3.3.0
       - 3.4.0
       - 3.4.1
+    allOf:
+    - class:com.batch.android.Batch
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/batch/android/Batch;->start(Ljava/lang/String;)V
+  standard:
+    sources:
+      com.batch.android:batch-sdk:
+      - 1.21.2
     allOf:
     - class:com.batch.android.Batch

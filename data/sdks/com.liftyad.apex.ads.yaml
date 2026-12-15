@@ -13,5 +13,7 @@ variants:
     allOf:
     - class:com.apex.ad.sdk.ApexAdSdk
     initialization:
+    - route: automatic
+      entryPoint: component:provider:com.apex.ad.sdk.controller.provider.ApexAdsProvider
     - route: explicit
       entryPoint: method:Lcom/apex/ad/sdk/ApexAdSdk;->initialize(Landroid/content/Context;Lcom/apex/ad/sdk/api/AdConfig;Lcom/apex/ad/sdk/ApexAdSdk$InitListener;)V

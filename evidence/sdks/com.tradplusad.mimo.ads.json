@@ -1,10 +1,32 @@
 {
   "groups": [
     {
+      "module": "com.iusmob.adklein.ad.third:mimo",
+      "namespace": "com.miui.zeus.mimo.sdk",
+      "declarations": [
+        "class:com.miui.zeus.mimo.sdk.MimoSdk",
+        "method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity",
+        "component:activity:com.miui.zeus.mimo.sdk.view.WebViewActivity"
+      ],
+      "versions": {
+        "2.1.0": "f432f3d1b7ec1f715f8484aa2753007535d9431b14a4d09602c8fc0db60e7cd2"
+      }
+    },
+    {
       "module": "com.tradplusad:mimo-ads",
       "namespace": "com.miui.zeus.mimo.sdk",
       "declarations": [
-        "class:com.miui.zeus.mimo.sdk.MimoSdk"
+        "class:com.miui.zeus.mimo.sdk.MimoSdk",
+        "method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;)V",
+        "method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;Lcom/miui/zeus/mimo/sdk/MimoSdk$InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity",
+        "component:activity:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivityNew",
+        "component:activity:com.miui.zeus.mimo.sdk.view.WebViewActivity"
       ],
       "versions": {
         "5.2.1": "9f885e8ca67b7f5e5cf6de81d4472605eb00d440538a662b5af3f0f9c90b0d3b"

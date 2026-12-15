@@ -8,3 +8,12 @@ variants:
       - 1.27.2
     allOf:
     - class:com.rudderstack.android.sdk.core.RudderClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/rudderstack/android/sdk/core/RudderClient;
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/sdk/core/RudderConfig$Builder;)Lcom/rudderstack/android/sdk/core/RudderClient;
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/sdk/core/RudderConfig;)Lcom/rudderstack/android/sdk/core/RudderClient;
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/sdk/core/RudderConfig;Lcom/rudderstack/android/sdk/core/RudderOption;)Lcom/rudderstack/android/sdk/core/RudderClient;

@@ -1,6 +1,16 @@
 id: com.swrve.sdk.android.swrve
 name: Swrve SDK
 category: customer-engagement
+components:
+  com.swrve.sdk.SwrveEventSenderJobIntentService: null
+  com.swrve.sdk.SwrveFirebaseMessagingService: null
+  com.swrve.sdk.SwrveHmsMessageService: null
+  com.swrve.sdk.SwrveInAppMessageActivity: null
+  com.swrve.sdk.SwrvePermissionRequesterActivity: null
+  com.swrve.sdk.SwrvePushEngageReceiver: null
+  com.swrve.sdk.SwrveWakefulReceiver: null
+  com.swrve.sdk.SwrveWakefulService: null
+  com.swrve.sdk.messaging.ui.SwrveInAppMessageActivity: null
 variants:
   api-057f2f3c3c:
     sources:
@@ -94,6 +104,53 @@ variants:
       entryPoint: method:Lcom/swrve/sdk/SwrveSDKBase;->start(Landroid/app/Activity;)V
     - route: explicit
       entryPoint: method:Lcom/swrve/sdk/SwrveSDKBase;->start(Landroid/app/Activity;Ljava/lang/String;)V
+  api-d5ea8c9bcf:
+    sources:
+      com.swrve.sdk.android:swrve-amazon-beta:
+      - 10.12.0-beta1
+      - 10.12.0-beta3
+      - 10.12.0-beta6
+      - 10.15.2-beta1
+      - 11.2.0-beta1
+      - 11.2.0-beta2
+      - 11.2.0-beta3
+      - 11.4.1-beta3
+      - 11.4.1-beta5
+      - 7.5.0-beta4
+      - 7.5.0-beta5
+      - 8.0.0-beta1
+      - 8.0.0-beta2
+      - 9.0.0-beta1
+      - 9.1.0-beta1
+      - 9.1.0-beta2
+      com.swrve.sdk.android:swrve-google:
+      - 4.6.2
+      - 4.9.0
+      - 5.3.0
+      com.swrve.sdk.android:swrve-huawei:
+      - 10.16.0
+      - 11.0.0
+      - 11.1.0
+      - 11.1.1
+      - 11.1.2
+      - 11.2.0
+      - 11.3.0
+      - 11.4.0
+      - 11.4.1
+      - 11.5.0
+      - 11.6.0
+      - 11.7.0
+      - 11.8.0
+      - 11.9.0
+      - 11.9.1
+      - 12.0.0
+      - 12.1.0
+      - 12.2.0
+      - 12.2.1
+      - 12.3.0
+    allOf:
+    - class:com.swrve.sdk.SwrveBase
+    - class:com.swrve.sdk.SwrveSDK
   standard:
     sources:
       com.swrve.sdk.android:swrve:

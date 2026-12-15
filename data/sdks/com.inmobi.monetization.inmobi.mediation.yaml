@@ -1,0 +1,20 @@
+id: com.inmobi.monetization.inmobi.mediation
+name: AerServ
+category: ad-mediation
+variants:
+  standard:
+    sources:
+      com.inmobi.monetization:inmobi-mediation:
+      - 10.1.4
+    allOf:
+    - class:com.aerserv.sdk.AerServAd
+    - class:com.aerserv.sdk.AerServSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lcom/inmobi/sdk/SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;)V
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V

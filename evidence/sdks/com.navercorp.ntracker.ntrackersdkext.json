@@ -4,12 +4,35 @@
       "module": "com.navercorp.ntracker:NTrackerSDKExt",
       "namespace": "com.navercorp.ntracker.ntrackersdk",
       "declarations": [
-        "class:com.navercorp.ntracker.ntrackersdk.NTrackerExt"
+        "class:com.navercorp.ntracker.ntrackersdk.NTrackerExt",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore;->configure(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;)V",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;Ljava/util/Set;)V",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;Ljava/util/Set;Lcom/navercorp/ntracker/ntrackersdk/network/NTrackerNetworkClient;)V",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt;->configure(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;)V"
+      ],
+      "components": [
+        "component:provider:com.navercorp.ntracker.ntrackersdk.NTrackerInitProvider"
       ],
       "versions": {
         "1.0.0": "dff9b3e52268a97d4733ca748823dac959fa9f867b88bffc4ab3b42252127336",
         "1.0.1": "91d2e69cec19f996d5cc08761f1a7eca2793a4837c11592f639424c1f663321b",
-        "1.0.2": "b406164b394f02d3f3965d169660737d5dfbae36859a55efa26a9a17eaf9384e",
+        "1.0.2": "b406164b394f02d3f3965d169660737d5dfbae36859a55efa26a9a17eaf9384e"
+      }
+    },
+    {
+      "module": "com.navercorp.ntracker:NTrackerSDKExt",
+      "namespace": "com.navercorp.ntracker.ntrackersdk",
+      "declarations": [
+        "class:com.navercorp.ntracker.ntrackersdk.NTrackerExt",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt;->configure(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerExtPhase;)V"
+      ],
+      "components": [
+        "component:provider:com.navercorp.ntracker.ntrackersdk.NTrackerExtInitProvider"
+      ],
+      "versions": {
         "2.0.0": "de0cd88b56f1ecbe07e6918dfaf7d014cea83afd1c949fb238001a17492e1823"
       }
     }

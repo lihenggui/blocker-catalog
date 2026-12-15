@@ -8,3 +8,10 @@ variants:
       - 1.4.1
     allOf:
     - class:cn.thinkingdata.core.TDApp
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/thinkingdata/core/TDApp;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcn/thinkingdata/core/TDApp;->init(Landroid/content/Context;Lcn/thinkingdata/core/TDSettings;)V
+    - route: explicit
+      entryPoint: method:Lcn/thinkingdata/core/TDApp;->init(Landroid/content/Context;Ljava/util/List;)V

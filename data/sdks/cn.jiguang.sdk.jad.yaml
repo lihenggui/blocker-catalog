@@ -1,6 +1,12 @@
 id: cn.jiguang.sdk.jad
 name: Jiguang Ads
 category: advertising
+components:
+  cn.jiguang.ads.base.component.JAdActivity: null
+  cn.jiguang.ads.base.component.JAdFileProvider: null
+  cn.jiguang.ads.base.component.JAdProvider: null
+  cn.jiguang.ads.base.component.JAdReceiver: null
+  cn.jiguang.ads.base.component.JTransparentActivity: null
 variants:
   api-7f46a4582c:
     sources:
@@ -10,6 +16,9 @@ variants:
     allOf:
     - class:cn.jiguang.ads.nativ.api.JNativeAdApi
     - class:cn.jiguang.ads.notify.api.JNotifyAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/jiguang/ads/base/global/JAdGlobal;->init(Landroid/content/Context;)V
   standard:
     sources:
       cn.jiguang.sdk:jad:
@@ -26,3 +35,6 @@ variants:
       - 5.0.6
     allOf:
     - class:cn.jiguang.ads.nativ.api.JNativeAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/jiguang/ads/base/global/JAdGlobal;->init(Landroid/content/Context;)V

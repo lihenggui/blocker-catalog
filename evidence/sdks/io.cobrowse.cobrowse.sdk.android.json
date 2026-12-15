@@ -6,13 +6,18 @@
       "declarations": [
         "class:io.cobrowse.CobrowseAccessibilityService",
         "class:io.cobrowse.CobrowseIO",
+        "class:io.cobrowse.CobrowseInitProvider",
         "class:io.cobrowse.CobrowseService",
-        "class:io.cobrowse.Session"
+        "class:io.cobrowse.Session",
+        "component:provider:io.cobrowse.CobrowseInitProvider"
       ],
       "components": [
+        "component:activity:io.cobrowse.FullDeviceFrameSource$PermissionRequestActivity",
         "component:provider:io.cobrowse.CobrowseInitProvider",
+        "component:receiver:io.cobrowse.CobrowseService$Receiver",
         "component:service:io.cobrowse.CobrowseAccessibilityService",
-        "component:service:io.cobrowse.CobrowseService"
+        "component:service:io.cobrowse.CobrowseService",
+        "component:service:io.cobrowse.DeviceRegistrationLoop$CobrowseRegistrationJob"
       ],
       "versions": {
         "3.12.4": "580b4318140473bf3340b01ed3cfba626cee6c184a6ecc91c7f1b0ff53d0f26f",

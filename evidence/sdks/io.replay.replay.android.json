@@ -4,7 +4,14 @@
       "module": "io.replay:replay-android",
       "namespace": "io.replay.framework",
       "declarations": [
-        "class:io.replay.framework.ReplayActivity"
+        "class:io.replay.framework.ReplayActivity",
+        "method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;)V",
+        "method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Lio/replay/framework/Config;)V",
+        "method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lio/replay/framework/ReplayIO;->start()V"
+      ],
+      "components": [
+        "component:service:io.replay.framework.ReplayWatchdogService"
       ],
       "versions": {
         "0.9.1": "ecc0adb7394d0eacc4e442f4560edc63b473d59a3429554f84f32ea31b9ffef2",

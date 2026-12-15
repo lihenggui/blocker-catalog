@@ -1,6 +1,8 @@
 id: sensorsdata.manager
 name: Sensors Analytics Data Manager
 category: analytics
+components:
+  com.sensorsdata.manager.db.SensorsDataManagerContentProvider: null
 variants:
   standard:
     sources:
@@ -10,3 +12,6 @@ variants:
     allOf:
     - class:com.sensorsdata.manager.AnalyticsFlushData
     - class:com.sensorsdata.manager.SensorsDataManagerAPI
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sensorsdata/manager/SensorsDataManagerAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/manager/SMConfigOptions;)V

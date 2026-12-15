@@ -1,6 +1,9 @@
 id: com.tradplusad.columbus.sdk
 name: Columbus Mobile Ads SDK
 category: advertising
+components:
+  com.zeus.gmc.sdk.mobileads.columbus.ad.interstitialad.ColumbusActivity: null
+  com.zeus.gmc.sdk.mobileads.columbus.ad.videoads.player.GMCAdActivity: null
 variants:
   standard:
     sources:
@@ -8,3 +11,8 @@ variants:
       - 3.2.9.0
     allOf:
     - class:com.zeus.gmc.sdk.mobileads.columbus.ad.AdGlobalSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zeus/gmc/sdk/mobileads/columbus/ad/AdGlobalSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zeus/gmc/sdk/mobileads/columbus/ad/AdGlobalSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V

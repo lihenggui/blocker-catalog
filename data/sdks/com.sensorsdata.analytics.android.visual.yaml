@@ -1,0 +1,14 @@
+id: com.sensorsdata.analytics.android.visual
+name: Sensors Analytics Visual Tracking
+category: analytics
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:visual:
+      - 0.3.5
+      com.sensorsdata.analytics.android:visual-Beta:
+      - 0.2.6
+    allOf:
+    - class:com.sensorsdata.analytics.android.sdk.visual.NodesProcess
+    - class:com.sensorsdata.analytics.android.sdk.visual.VTrack
+    - class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot

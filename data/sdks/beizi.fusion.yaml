@@ -11,6 +11,7 @@ components:
   com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPDownloadPromptActivity: null
   com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPLandingPageActivity: null
   com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPRewardVideoActivity: null
+  com.beizi.fusion.provider.BZFileProvider: null
 variants:
   api-a485e55954:
     sources:
@@ -32,6 +33,17 @@ variants:
       - 5.2.2.4
     allOf:
     - class:com.beizi.fusion.BeiZis
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       cn.jiguang.sdk.ad.third:beizi_fusion_sdk:

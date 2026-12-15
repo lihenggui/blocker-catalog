@@ -5,10 +5,15 @@
       "namespace": "com.optimove.sdk.optimove_sdk",
       "declarations": [
         "class:com.optimove.sdk.optimove_sdk.main.Optimove",
+        "class:com.optimove.sdk.optimove_sdk.main.OptimoveInitProvider",
         "class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager",
-        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager"
+        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager",
+        "component:provider:com.optimove.sdk.optimove_sdk.main.OptimoveInitProvider",
+        "method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/TenantInfo;)V",
+        "method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/TenantInfo;Ljava/lang/Boolean;Lcom/optimove/sdk/optimove_sdk/main/tools/opti_logger/LogLevel;)V"
       ],
       "components": [
+        "component:provider:com.optimove.sdk.optimove_sdk.main.OptimoveInitProvider",
         "component:receiver:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateReceiver",
         "component:receiver:com.optimove.sdk.optimove_sdk.optipush.messaging.NotificationInteractionReceiver",
         "component:service:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateService",
@@ -34,7 +39,9 @@
       "declarations": [
         "class:com.optimove.sdk.optimove_sdk.main.Optimove",
         "class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager",
-        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager"
+        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager",
+        "method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/common/TenantInfo;)V",
+        "method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/common/TenantInfo;Lcom/optimove/sdk/optimove_sdk/main/tools/opti_logger/LogLevel;)V"
       ],
       "components": [
         "component:receiver:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateReceiver",
@@ -56,7 +63,9 @@
       "declarations": [
         "class:com.optimove.sdk.optimove_sdk.main.Optimove",
         "class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager",
-        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager"
+        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager",
+        "method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/common/TenantInfo;)V",
+        "method:Lcom/optimove/sdk/optimove_sdk/main/Optimove;->configure(Landroid/content/Context;Lcom/optimove/sdk/optimove_sdk/main/common/TenantInfo;Lcom/optimove/sdk/optimove_sdk/main/tools/opti_logger/LogLevel;)V"
       ],
       "components": [
         "component:activity:com.optimove.sdk.optimove_sdk.OptipushNotificationOpenActivity",

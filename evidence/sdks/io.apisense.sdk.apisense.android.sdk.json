@@ -6,19 +6,13 @@
       "declarations": [
         "class:io.apisense.sdk.core.script.APSLibrary"
       ],
+      "components": [
+        "component:activity:io.apisense.sdk.core.sting.form.APSFormActivity"
+      ],
       "versions": {
         "1.10.0": "d9e6e39c1644b32aab238f9751598051b5c10c333fc2ba06d7c4d34fb162997f",
         "1.10.1": "e6831f4abdd2c4f59d529b5eefacc9b14b8d469fbca573d08b980a9117fd908a",
         "1.10.2": "1ea348d2a2ab21f216581178751891fd023fd65db0f8aa5992af5165799f2def",
-        "1.11.0": "04d3a379c87be32e76152bb09a632db5b18db0309c53eab8d0870f627a04c906",
-        "1.11.1": "4830e2006c0df95aad851693ee0cae2a0ece2c19063a1a28b88835dcc786c1e9",
-        "1.11.2": "0d0f289f7f91c9d1ecff5fd24ce83c0daf610bac108977c97d0236ce75e10b23",
-        "1.11.3": "7afcc389dbdf3d7d9c859e4c2910ce8cce6acd7efa02d84776764cf9d9e82282",
-        "1.11.4": "1bd91f83a8669cef07733c1bcb3a77c84ebd6e4a531fc2860597e9dc017fb4ac",
-        "1.11.6": "7c12623d6882b8f4419fee3f133f4346c31c4f7da57435dbcc7dccea29e3cef3",
-        "1.11.7": "56e909b080cb8e37a0886e246775ad5f399a75ccba27b495837a5b0bd1db4afa",
-        "1.12.0.beta1": "c2072e12ae6f21500a78cad0c33b3ff5fc314803fe643fd9ee85a2b5f37796cc",
-        "1.12.0.beta2": "145da637ca025510eccd161d80b47e909183b0ecc1bb3f1719104d82003a8205",
         "1.9.0": "27d5ffcce410aeb71c6079f1e8bde7fce5049ccdbac5fec5293448e7c2d08651",
         "1.9.1": "755a5c0db66eef4a98a92a2fde7d55e42ad0899c62638b0d7b97e194d40222c1",
         "1.9.2": "9340a4a44a37f0b2906b6ec22734a4185685b2e195903f731a886cc6bb90a279",
@@ -28,12 +22,51 @@
     },
     {
       "module": "io.apisense.sdk:apisense-android-sdk",
+      "namespace": "io.apisense.sdk",
+      "declarations": [
+        "class:io.apisense.sdk.core.script.APSLibrary"
+      ],
+      "components": [
+        "component:activity:io.apisense.sdk.core.sting.form.APSFormActivity",
+        "component:service:io.apisense.sdk.core.script.service.ExecutionService"
+      ],
+      "versions": {
+        "1.11.0": "04d3a379c87be32e76152bb09a632db5b18db0309c53eab8d0870f627a04c906",
+        "1.11.1": "4830e2006c0df95aad851693ee0cae2a0ece2c19063a1a28b88835dcc786c1e9",
+        "1.11.2": "0d0f289f7f91c9d1ecff5fd24ce83c0daf610bac108977c97d0236ce75e10b23",
+        "1.11.3": "7afcc389dbdf3d7d9c859e4c2910ce8cce6acd7efa02d84776764cf9d9e82282",
+        "1.11.4": "1bd91f83a8669cef07733c1bcb3a77c84ebd6e4a531fc2860597e9dc017fb4ac",
+        "1.11.6": "7c12623d6882b8f4419fee3f133f4346c31c4f7da57435dbcc7dccea29e3cef3",
+        "1.11.7": "56e909b080cb8e37a0886e246775ad5f399a75ccba27b495837a5b0bd1db4afa",
+        "1.12.0.beta1": "c2072e12ae6f21500a78cad0c33b3ff5fc314803fe643fd9ee85a2b5f37796cc",
+        "1.12.0.beta2": "145da637ca025510eccd161d80b47e909183b0ecc1bb3f1719104d82003a8205"
+      }
+    },
+    {
+      "module": "io.apisense.sdk:apisense-android-sdk",
       "namespace": "com.apisense.sdk",
       "declarations": [
         "class:com.apisense.sdk.core.script.APSLibrary"
       ],
+      "components": [
+        "component:activity:com.apisense.sdk.core.sting.form.APSFormActivity",
+        "component:receiver:com.apisense.sdk.core.sting.FormSting$FormResultReceiver",
+        "component:service:com.apisense.sdk.push.RegistrationIntentService"
+      ],
       "versions": {
-        "1.8.0": "72476c8bc6e25371afa44b968c4eecffd5d1569a66830093d5fb35f2d363908b",
+        "1.8.0": "72476c8bc6e25371afa44b968c4eecffd5d1569a66830093d5fb35f2d363908b"
+      }
+    },
+    {
+      "module": "io.apisense.sdk:apisense-android-sdk",
+      "namespace": "com.apisense.sdk",
+      "declarations": [
+        "class:com.apisense.sdk.core.script.APSLibrary"
+      ],
+      "components": [
+        "component:activity:com.apisense.sdk.core.sting.form.APSFormActivity"
+      ],
+      "versions": {
         "1.8.1": "390a9af82556102f0cc81162acbdf307a72c078855b4c977f036f81be2e65901"
       }
     }
