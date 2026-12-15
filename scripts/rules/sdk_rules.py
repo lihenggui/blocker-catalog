@@ -12,10 +12,8 @@ from rulelib import (
     UniqueKeyLoader,
     check_component_source,
     component_name,
-    json_text,
 )
 
-MAX_BYTES = 4 * 1024 * 1024
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*@[A-Za-z0-9_][A-Za-z0-9_.+-]*")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*")
 NAME = r"[A-Za-z_$][A-Za-z0-9_$]*"
@@ -40,7 +38,7 @@ def mapping(value, required, optional, label):
 
 
 def slug(value, label):
-    require(isinstance(value, str) and len(value) <= 96 and SLUG.fullmatch(value), f"{label}: invalid ID")
+    require(isinstance(value, str) and SLUG.fullmatch(value), f"{label}: invalid ID")
     return value
 
 
@@ -74,19 +72,18 @@ def variant(value, label):
     mapping(value, {"sources", "allOf"}, {"initialization"}, label)
     result = {key: strings(value[key], f"{label}.{key}") for key in ("sources", "allOf")}
     require(all(SOURCE.fullmatch(ref) for ref in result["sources"]), f"{label}: invalid artifact reference")
-    require(len(result["allOf"]) <= 64, f"{label}: too many identity declarations")
     for fact in result["allOf"]:
-        require(len(fact) <= 512 and fact.startswith(("class:", "method:")) and valid_signal(fact),
+        require(fact.startswith(("class:", "method:")) and valid_signal(fact),
                 f"{label}: identity requires code declarations")
 
     entries = value.get("initialization", [])
-    require(isinstance(entries, list) and len(entries) <= 64, f"{label}: invalid initialization list")
+    require(isinstance(entries, list), f"{label}: invalid initialization list")
     routes = {}
     for entry in entries:
         mapping(entry, {"route", "entryPoint"}, set(), label)
         route, target = entry["route"], entry["entryPoint"]
         require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
-        require(isinstance(target, str) and len(target) <= 512 and valid_signal(target),
+        require(isinstance(target, str) and valid_signal(target),
                 f"{label}: invalid entry point")
         kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:",)
         require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
@@ -107,14 +104,14 @@ def parse_module(doc, rule_ids, path):
     module = slug(doc["id"], path.name)
     require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
-    require(isinstance(name, str) and name.strip() == name and 0 < len(name.encode("utf-16-le")) <= 512, f"{module}: invalid name")
+    require(isinstance(name, str) and name and name.strip() == name, f"{module}: invalid name")
     result = {"id": module, "name": name, "category": slug(doc["category"], module)}
     if "v2RuleId" in doc:
         link = doc["v2RuleId"]
         require(type(link) is int and 0 < link <= 2147483647 and link in rule_ids, f"{module}: unknown v2 link")
         result["v2RuleId"] = link
     components = doc.get("components", {})
-    require(isinstance(components, dict) and len(components) <= 1024, f"{module}: invalid components")
+    require(isinstance(components, dict), f"{module}: invalid components")
     for key, record in components.items():
         require(isinstance(key, str) and CLASS.fullmatch(key), f"{module}: invalid component name")
         require(key != "androidx.startup.InitializationProvider", f"{module}: shared startup provider")
@@ -124,7 +121,7 @@ def parse_module(doc, rule_ids, path):
     if components:
         result["components"] = dict(sorted(components.items()))
     variants = doc["variants"]
-    require(isinstance(variants, dict) and all(isinstance(k, str) for k in variants) and 0 < len(variants) <= 32, f"{module}: invalid variants")
+    require(isinstance(variants, dict) and variants and all(isinstance(k, str) for k in variants), f"{module}: invalid variants")
     result["variants"] = {
         slug(key, module): variant(variants[key], f"{module}.{key}") for key in sorted(variants)
     }
@@ -197,9 +194,9 @@ def verify_evidence(module, records):
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), f"{ref}: invalid digest")
         require(record["declarations"] == sorted(facts), f"{ref}: recheck declarations against the AAR")
         components = record.get("components", [])
-        require(isinstance(components, list) and len(components) <= 1024, f"{ref}: invalid components")
+        require(isinstance(components, list), f"{ref}: invalid components")
         for fact in components:
-            require(isinstance(fact, str) and len(fact) <= 512 and fact.startswith("component:") and valid_signal(fact),
+            require(isinstance(fact, str) and fact.startswith("component:") and valid_signal(fact),
                     f"{ref}: invalid component")
         for fact in facts | set(components):
             name = owner_class(fact)
@@ -311,6 +308,5 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    body = json_text({"rules": modules}).encode("utf-8")
-    require(len(body) <= MAX_BYTES, "SDK catalog too large")
+    body = json.dumps({"rules": modules}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return CompiledSdks(body, descriptions, links)

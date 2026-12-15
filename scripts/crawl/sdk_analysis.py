@@ -127,7 +127,7 @@ def import_context(root):
 
 
 def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None):
-    require(0 < len(answer) <= 2_000_000, "Invalid response size")
+    require(answer.strip(), "Empty SDK response")
     doc = yaml.load(answer, Loader=UniqueKeyLoader)
     require(isinstance(doc, dict), "Expected a single SDK document")
     name = slug(doc.get("id"), "module")

@@ -80,14 +80,32 @@ class RuleCompilationTest(unittest.TestCase):
 
     def test_large_catalog_keeps_every_module(self):
         catalog = {}
-        for i in range(5000):
+        for i in range(33_967):
             key = f"sample.sdk{i}"
             rule = {"id": key, "name": "Example", "category": "analytics",
                     "variants": {"main": {"allOf": [f"class:sample.sdk.Client{i}"]}}}
             catalog[key] = VerifiedSdk(rule, {}, {f"sample:sdk{i}"})
 
-        rules = json.loads(compile_catalog(catalog).payload)["rules"]
+        payload = compile_catalog(catalog).payload
+        self.assertGreater(len(payload), 4 * 1024 * 1024)
+        rules = json.loads(payload)["rules"]
         self.assertEqual([rule["id"] for rule in rules], sorted(catalog))
+
+    def test_large_rule_preserves_distinct_variants_declarations_and_components(self):
+        prefix = "sample." + "a" * 100
+        names = [f"sample.sdk.Service{i}" for i in range(1025)]
+        classes = ["class:sample.sdk." + "A" * 512] + [f"class:sample.sdk.C{i}" for i in range(64)]
+        entries = [{"route": "explicit", "entryPoint": f"method:Lsample/sdk/Api;->init{i}()V"} for i in range(65)]
+        variants = {f"v{i}": {"sources": ["sample:sdk@1"], "allOf": [f"class:sample.sdk.C{i}"]} for i in range(32)}
+        variants["current"] = {"sources": ["sample:sdk@1"], "allOf": classes, "initialization": entries}
+        source = self.file.with_name(prefix + ".yaml")
+        source.write_text(json_text({"id": prefix, "name": "A" * 257, "category": "analytics",
+                                     "components": dict.fromkeys(names), "variants": variants}))
+        rule = read_module(source, {10})
+        self.assertEqual(len(rule["components"]), len(names))
+        self.assertEqual(len(rule["variants"]), len(variants))
+        self.assertEqual(rule["variants"]["current"]["allOf"], sorted(classes))
+        self.assertEqual(len(rule["variants"]["current"]["initialization"]), len(entries))
 
     def test_given_new_module_when_rebuilt_and_removed_then_advances_once_per_payload(self):
         compiled = compile_rules(self.root, {10})
