@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "module": "com.gitee.zzhhz:HPlugin",
+      "namespace": "com.zzh.lib.plugin",
+      "declarations": [
+        "class:com.zzh.lib.plugin.PluginRuntime",
+        "class:com.zzh.lib.plugin.ctx.Host",
+        "class:com.zzh.lib.plugin.install.Installer",
+        "method:Lcom/zzh/lib/plugin/PluginRuntime;->init(Landroid/app/Application;Lcom/zzh/lib/plugin/PluginRuntimeListener;)V",
+        "method:Lcom/zzh/lib/plugin/install/Installer;->initHost(Lcom/zzh/lib/plugin/install/PluginInstallListener;)V"
+      ],
+      "components": [
+        "component:provider:com.zzh.lib.plugin.app.ContentProviderProxy",
+        "component:service:com.zzh.lib.plugin.app.ServicesProxy"
+      ],
+      "versions": {
+        "0.0.1": "92f457fb13deaeebb8b4883322d99dd8485632acf39ffe1abb6f7463c9fae0ba"
+      }
+    }
+  ]
+}

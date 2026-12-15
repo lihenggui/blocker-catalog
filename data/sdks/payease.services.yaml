@@ -1,0 +1,13 @@
+id: payease.services
+name: PayEase Services SDK
+category: payment-services
+components:
+  com.payeasenet.service.sdk.ui.activity.ServicesWebActivity: null
+variants:
+  standard:
+    sources:
+      io.github.watayouxiang.3rd:payease-services:
+      - 1.0.3
+    allOf:
+    - class:com.payeasenet.service.sdk.instance.ValueAddedServices
+    - class:com.payeasenet.service.sdk.net.api.ValueAddServiceApi

@@ -1,0 +1,46 @@
+id: unblu.coresdk
+name: Unblu Core SDK
+category: customer-support
+components:
+  com.unblu.sdk.core.internal.call.ui.UnbluPipActivity: null
+  com.unblu.sdk.core.internal.camera.CameraActivity: null
+  com.unblu.sdk.core.internal.notification.call.NotificationActionReceiver: null
+  com.unblu.sdk.core.internal.notification.call.activity.UnbluIncomingCallActivity: null
+  com.unblu.sdk.core.internal.notification.targeted.TargetedActionActivity: null
+  com.unblu.sdk.core.internal.notification.targeted.TargetedNotificationService: null
+  com.unblu.sdk.core.internal.ui.utils.ActivityResultLauncherActivity: null
+  com.unblu.sdk.core.internal.ui.utils.PermissionRequestActivity: null
+  com.unblu.sdk.core.internal.utils.FilePreviewActivity: null
+  com.unblu.sdk.core.internal.utils.InAppPreviewActivity: null
+  com.unblu.sdk.core.internal.utils.PdfPreviewActivity: null
+  com.unblu.sdk.core.internal.webview.FileUploadService: null
+  com.unblu.sdk.core.module.call.UnbluBackgroundCallService: null
+variants:
+  standard:
+    sources:
+      com.unblu.mobile-sdk-android:coresdk:
+      - 4.10.12
+      - 4.12.0
+      - 4.13.0
+      - 4.13.1
+      - 4.13.2
+      - 4.13.3
+      - 4.14.0
+      - 4.14.2
+      - 4.14.3
+      - 4.15.0
+      - 4.16.0
+      - 4.17.2
+      - 4.17.3
+      - 4.17.4
+      - 4.18.0
+      - 4.18.1
+      - 4.18.2
+      - 4.18.4
+      - 4.19.1
+      - 4.20.0
+      - 4.20.2
+    allOf:
+    - class:com.unblu.sdk.core.Unblu
+    - class:com.unblu.sdk.core.UnbluClient
+    - class:com.unblu.sdk.core.internal.UnbluCore

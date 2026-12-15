@@ -1,0 +1,26 @@
+id: com.rongcloud.im.uikit
+name: RongCloud Global IM UIKit
+category: messaging-ui
+components:
+  com.rongcloud.im.uikit.chat.ChatActivity: null
+  com.rongcloud.im.uikit.chatlist.ChatListActivity: null
+  com.rongcloud.im.uikit.internal.camera.CameraActivity: null
+  com.rongcloud.im.uikit.internal.picture.PicturePreviewActivity: null
+  com.rongcloud.im.uikit.internal.picture.PictureSelectorActivity: null
+  com.rongcloud.im.uikit.internal.picture.PictureVideoPlayActivity: null
+  com.rongcloud.im.uikit.internal.preview.FilePreviewActivity: null
+  com.rongcloud.im.uikit.internal.preview.GifPreviewActivity: null
+  com.rongcloud.im.uikit.internal.preview.ImagePreviewActivity: null
+  com.rongcloud.im.uikit.internal.preview.VideoPreviewActivity: null
+  com.rongcloud.im.uikit.internal.preview.combineV1.CombineWebViewActivity: null
+  com.rongcloud.im.uikit.internal.preview.combineV2.CombinePreviewActivity: null
+variants:
+  standard:
+    sources:
+      cn.rongcloud.sdk:global_im_uikit:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.rongcloud.im.uikit.chat.ChatActivity
+    - class:com.rongcloud.im.uikit.chat.ChatModule
+    - class:com.rongcloud.im.uikit.chat.ChatViewModel

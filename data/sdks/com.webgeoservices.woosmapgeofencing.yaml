@@ -1,0 +1,41 @@
+id: com.webgeoservices.woosmapgeofencing
+name: Woosmap Mobile SDK
+category: location-geofencing
+components:
+  com.webgeoservices.woosmapgeofencing.GeofenceBroadcastReceiver: null
+  com.webgeoservices.woosmapgeofencing.GeofenceTransitionsIntentService: null
+  com.webgeoservices.woosmapgeofencing.LocationGeofenceService: null
+  com.webgeoservices.woosmapgeofencing.LocationGeofenceService$LocationUpdateReceiver: null
+  com.webgeoservices.woosmapgeofencing.LocationUpdatesBroadcastReceiver: null
+  com.webgeoservices.woosmapgeofencing.LocationUpdatesIntentService: null
+  com.webgeoservices.woosmapgeofencing.LocationUpdatesService: null
+  com.webgeoservices.woosmapgeofencing.Woosmap$BeaconRegionBroadcastReceiver: null
+  com.webgeoservices.woosmapgeofencing.WoosmapRebootJobService: null
+variants:
+  standard:
+    sources:
+      com.webgeoservices.woosmapgeofencing:woosmap-mobile-sdk:
+      - 27072023-2
+      - 27072023-3
+      - 27072023-4
+      - 27072023-5
+      - 27072023-6
+      - 27072023-7
+      - 28022025-Beta-1
+      - 28052026-Beta-1
+      - 28052026-Beta-2
+      - 28052026-Beta-3
+      - 28102025-Beta-1
+      - 29012025-Beta1
+      - 29022024-Beta1
+      - 29072025-Beta-1
+      - 29092025-Beta-1
+      - 29102025-Beta-1
+      - 30042026-Beta-1
+      - 30042026-Beta-2
+      - 30072025-Beta-1
+      - 30072025-Beta-2
+    allOf:
+    - class:com.webgeoservices.woosmapgeofencing.PositionsManager
+    - class:com.webgeoservices.woosmapgeofencing.Woosmap
+    - class:com.webgeoservices.woosmapgeofencing.WoosmapSettings

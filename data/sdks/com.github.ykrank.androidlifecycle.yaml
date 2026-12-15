@@ -1,0 +1,16 @@
+id: com.github.ykrank.androidlifecycle
+name: Android Lifecycle
+category: lifecycle
+variants:
+  standard:
+    sources:
+      com.github.ykrank:androidlifecycle:
+      - 0.3.0
+      - 0.4.0
+    allOf:
+    - class:com.github.ykrank.androidlifecycle.lifecycle.ActivityLifeCycle
+    - class:com.github.ykrank.androidlifecycle.lifecycle.LifeCycle
+    - class:com.github.ykrank.androidlifecycle.manager.LifeCycleManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.github.ykrank.androidlifecycle.lifemap.LifecycleRuntimeTrojanProvider

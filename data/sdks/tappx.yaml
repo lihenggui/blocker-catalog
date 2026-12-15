@@ -1,0 +1,41 @@
+id: tappx
+name: Tappx
+category: mobile-advertising
+components:
+  com.tappx.sdk.android.AdActivity: null
+  com.tappx.sdk.android.InstallReferrerService: null
+  com.tappx.sdk.android.InterstitialAdActivity: null
+  com.tappx.sdk.android.PrivacyConsentActivity: null
+  com.tappx.sdk.android.RewardedVideoActivity: null
+  com.tappx.sdk.android.VideoAdActivity: null
+variants:
+  standard:
+    sources:
+      com.tappx.sdk.android:tappx-sdk:
+      - 4.1.10
+      - 4.1.11
+      - 4.1.12
+      - 4.1.13
+      - 4.1.14
+      - 4.1.15
+      - 4.1.16
+      - 4.1.17
+      - 4.1.18
+      - 4.1.19
+      - 4.1.20
+      - 4.1.21
+      - 4.1.4
+      - 4.1.5
+      - 4.1.6
+      - 4.1.7
+      - 4.1.8
+      - 4.1.9
+      - 4.2.0
+      - 4.2.1
+    allOf:
+    - class:com.tappx.sdk.android.TappxBanner
+    - class:com.tappx.sdk.android.TappxInterstitial
+    - class:com.tappx.sdk.android.TappxPrivacyManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tappx/sdk/android/Tappx;->initialize(Landroid/content/Context;Ljava/lang/String;[Lcom/tappx/sdk/android/AdFormat;)V

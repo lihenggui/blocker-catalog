@@ -1,0 +1,20 @@
+id: hplugin
+name: HPlugin
+category: plugin-framework
+components:
+  com.zzh.lib.plugin.app.ContentProviderProxy: null
+  com.zzh.lib.plugin.app.ServicesProxy: null
+variants:
+  standard:
+    sources:
+      com.gitee.zzhhz:HPlugin:
+      - 0.0.1
+    allOf:
+    - class:com.zzh.lib.plugin.PluginRuntime
+    - class:com.zzh.lib.plugin.ctx.Host
+    - class:com.zzh.lib.plugin.install.Installer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zzh/lib/plugin/PluginRuntime;->init(Landroid/app/Application;Lcom/zzh/lib/plugin/PluginRuntimeListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/zzh/lib/plugin/install/Installer;->initHost(Lcom/zzh/lib/plugin/install/PluginInstallListener;)V

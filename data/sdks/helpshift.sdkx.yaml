@@ -1,0 +1,29 @@
+id: helpshift.sdkx
+name: Helpshift SDK X
+category: customer-support
+components:
+  com.helpshift.activities.HSDebugActivity: null
+  com.helpshift.activities.HSMainActivity: null
+  com.helpshift.chat.ui.HSChatViewActivity: null
+  com.helpshift.proactive.HSProactiveNotificationActivity: null
+variants:
+  standard:
+    sources:
+      com.helpshift:helpshift-sdkx:
+      - 1.0.0-beta
+      - 10.0.0
+      - 10.0.1
+      - 10.0.2
+      - 10.1.0
+      - 10.2.0
+      - 10.2.1
+      - 10.2.2
+      - 10.3.0
+      - 10.4.0
+      - 10.5.0
+      - 10.5.1
+      - 10.6.0-beta-kotlin
+    allOf:
+    - class:com.helpshift.Helpshift
+    - class:com.helpshift.HelpshiftEvent
+    - class:com.helpshift.HelpshiftInstallException

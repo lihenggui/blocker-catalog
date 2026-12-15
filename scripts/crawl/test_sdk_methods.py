@@ -14,7 +14,7 @@ from test_support import FixtureTest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
 from rulelib import render_v2_components
-from sdk_rules import compile_rules
+from sdk_rules import compile_rules, read_evidence, read_module
 
 
 def archive(entries):
@@ -25,7 +25,7 @@ def archive(entries):
     return buffer.getvalue()
 
 
-class SdkMethodTest(FixtureTest):
+class SdkFixture(FixtureTest):
     @classmethod
     def setUpClass(cls):
         with tempfile.TemporaryDirectory() as folder:
@@ -49,6 +49,8 @@ class SdkMethodTest(FixtureTest):
             <service android:name=".Events"/></application></manifest>""", "classes.jar": cls.jar})
         cls.digest = hashlib.sha256(cls.aar).hexdigest()
 
+
+class SdkMethodTest(SdkFixture):
     def test_given_class_without_startup_methods_when_preparing_then_offers_independent_identity(self):
         self.assertIn("class:sample.sdk.MetricsCore", inspect_aar(self.aar)["declarations"])
 
@@ -86,6 +88,33 @@ class SdkMethodTest(FixtureTest):
         self.assertNotIn("initializer:sample.Gone", facts)
         self.assertIn("method:Lsample/sdk/Api;->init(Ljava/lang/String;)Z", facts)
 
+    def test_repeated_import_preserves_module_order_and_version_gaps(self):
+        self.write_rule(1, ["sample.sdk"])
+        path = self.root / "fixture.aar"
+        path.write_bytes(self.aar)
+        answer = """id: sample.metrics
+name: Example
+category: analytics
+variants:
+  current:
+    sources: {"sample:sdk": ["1.2"], "sample:sdk-ktx": ["1.0"]}
+    allOf: ["class:sample.sdk.Api"]
+  original:
+    sources: {"sample:sdk": ["1.0"]}
+    allOf: ["class:sample.sdk.MetricsCore"]
+"""
+        files = dict.fromkeys(["sample:sdk@1.0", "sample:sdk@1.2", "sample:sdk-ktx@1.0"], path)
+        source, proof = ingest(self.root, answer, files)
+        saved = (self.root / source).read_bytes()
+        ingest(self.root, answer, files)
+        self.assertEqual((self.root / source).read_bytes(), saved)
+        variants = read_module(self.root / source, {1})["variants"]
+        self.assertEqual(variants["current"]["sources"], {"sample:sdk-ktx": ["1.0"], "sample:sdk": ["1.2"]})
+        self.assertEqual(variants["original"]["sources"], {"sample:sdk": ["1.0"]})
+        self.assertEqual(read_evidence(self.root / proof).keys(), files.keys())
+        with self.assertRaisesRegex(ValueError, "exactly the AARs"):
+            ingest(self.root, answer, files | {"sample:sdk@1.1": path})
+
     def test_given_an_analyst_answer_when_recording_then_pins_full_aar_and_checks_sources(self):
         path = self.root / "fixture.aar"
         path.write_bytes(self.aar)
@@ -117,7 +146,12 @@ components:
                  str(answer)]
         paths = analyze(self.root, files, agent=agent)
         saved = [(self.root / p).read_bytes() for p in paths]
-        self.assertEqual(json.loads(saved[1])["sample:sdk@1"]["aarSha256"], self.digest)
+        legacy = answer.read_text().replace("default:", 'default:\n    sources: ["sample:sdk@1"]')
+        ingest(self.root, legacy, files)
+        self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            ingest(self.root, legacy.replace('["sample:sdk@1"]', '["sample:sdk@1", "sample:sdk@1"]'), files)
+        self.assertEqual(read_evidence(self.root / paths[1])["sample:sdk@1"]["aarSha256"], self.digest)
         analyze(self.root, files, response=answer)
         self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
         self.assertFalse((self.root / "data/components/sample/sdk/Events.yaml").exists())
@@ -134,14 +168,20 @@ components:
             ingest(self.root, answer.read_text().replace("explicit", "deferred"), {"sample:sdk@2": path})
         self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
         ingest(self.root, answer.read_text(), {"sample:sdk@2": path})
-        self.assertEqual(set(json.loads((self.root / paths[1]).read_bytes())), {"sample:sdk@1", "sample:sdk@2"})
+        group, = json.loads((self.root / paths[1]).read_bytes())["groups"]
+        self.assertEqual(group["versions"], {"1": self.digest, "2": self.digest})
 
         # A later release can keep its identity but replace its startup API.
         newer = answer.read_text().replace("default:", "modern:").replace("init(I)V", "start()V")
         ingest(self.root, newer, {"sample:sdk@3": path})
         variants = json.loads(compile_rules(self.root, {1}).payload)["rules"][0]["variants"]
         self.assertEqual(variants["default"]["allOf"], variants["modern"]["allOf"])
-        records = json.loads((self.root / paths[1]).read_bytes())
+        groups = json.loads((self.root / paths[1]).read_bytes())["groups"]
+        self.assertEqual([list(g["versions"]) for g in groups], [["1", "2"], ["3"]])
+        saved_variants = read_module(self.root / paths[0], {1})["variants"]
+        self.assertEqual(saved_variants["default"]["sources"], {"sample:sdk": ["1", "2"]})
+        self.assertEqual(saved_variants["modern"]["sources"], {"sample:sdk": ["3"]})
+        records = read_evidence(self.root / paths[1])
         self.assertEqual(records["sample:sdk@1"]["declarations"],
                          ["class:sample.sdk.MetricsCore", "method:Lsample/sdk/Api;->init(I)V"])
         self.assertEqual(records["sample:sdk@3"]["declarations"],

@@ -1,0 +1,17 @@
+id: amitshekhar.debug.encrypt
+name: Android Debug Database Encrypt
+category: database-debugging
+components:
+  com.amitshekhar.debug.encrypt.DebugDBEncryptInitProvider: null
+variants:
+  standard:
+    sources:
+      com.eygraber:android-debug-db-encrypt:
+      - 2.0.3
+      - 2.0.4
+    allOf:
+    - class:com.amitshekhar.debug.encrypt.sqlite.DebugDBEncryptFactory
+    - class:com.amitshekhar.debug.encrypt.sqlite.DebugEncryptSQLiteDB
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.amitshekhar.debug.encrypt.DebugDBEncryptInitProvider

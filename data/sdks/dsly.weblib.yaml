@@ -1,0 +1,17 @@
+id: dsly.weblib
+name: DSly Android WebLib
+category: webview
+components:
+  com.dsly.weblib.view.X5WebViewActivity: null
+variants:
+  standard:
+    sources:
+      io.github.dsly-android:weblib:
+      - 0.0.1
+    allOf:
+    - class:com.dsly.weblib.base.X5WebViewClient
+    - class:com.dsly.weblib.js.JsInterfaceHolderImpl
+    - class:com.dsly.weblib.view.X5WebView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/dsly/weblib/utils/X5WebUtils;->init(Landroid/content/Context;ZZ)V

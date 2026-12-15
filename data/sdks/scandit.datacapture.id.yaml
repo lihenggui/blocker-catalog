@@ -1,0 +1,32 @@
+id: scandit.datacapture.id
+name: Scandit Data Capture ID
+category: identity-document-capture
+variants:
+  standard:
+    sources:
+      com.scandit.datacapture:id:
+      - 7.4.0
+      - 8.2.0
+      - 8.2.0-beta.1
+      - 8.2.1
+      - 8.3.0
+      - 8.3.0-beta.1
+      - 8.3.1
+      - 8.4.0
+      - 8.4.0-beta.1
+      - 8.4.1
+      - 8.4.2
+      - 8.5.0
+      - 8.5.0-beta.1
+      - 8.5.1
+      - 8.5.2
+      - 8.5.3
+      - 8.5.4
+      - 8.6.0
+      - 8.6.0-beta.1
+      - 8.6.1
+      - 8.7.0-beta.1
+    allOf:
+    - class:com.scandit.datacapture.id.capture.IdCapture
+    - class:com.scandit.datacapture.id.capture.Passport
+    - class:com.scandit.datacapture.id.data.CapturedId

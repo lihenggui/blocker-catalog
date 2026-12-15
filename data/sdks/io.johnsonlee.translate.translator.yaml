@@ -1,0 +1,14 @@
+id: io.johnsonlee.translate.translator
+name: Johnson Lee Translator SDK
+category: translation
+variants:
+  standard:
+    sources:
+      io.johnsonlee.translate:translator:
+      - 1.0.0
+    allOf:
+    - class:io.johnsonlee.android.translate.TranslateAssistant
+    - class:io.johnsonlee.android.translate.widget.DraggableLayout
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:io.johnsonlee.android.translate.TranslateProvider

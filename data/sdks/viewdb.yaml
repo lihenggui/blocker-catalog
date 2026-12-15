@@ -1,0 +1,21 @@
+id: viewdb
+name: View DB
+category: database-viewer
+components:
+  com.db.view.page.data.DataActivity: null
+  com.db.view.page.db.DbActivity: null
+  com.db.view.page.table.TableActivity: null
+variants:
+  standard:
+    sources:
+      io.github.jiangjm424:view-db:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.3
+      - 0.0.4
+      - 0.0.5
+      - 0.0.6
+    allOf:
+    - class:com.db.view.convert.TableScanner
+    - class:com.db.view.model.Table
+    - class:com.db.view.widget.TableCellView

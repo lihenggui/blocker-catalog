@@ -1,0 +1,25 @@
+{
+  "groups": [
+    {
+      "module": "io.bitbucket.hariramkc:flychat",
+      "namespace": "com.contusflysdk",
+      "declarations": [
+        "class:com.contusflysdk.ChatSDK",
+        "class:com.contusflysdk.api.ChatManager",
+        "class:com.contusflysdk.api.ChatSdkInitProvider",
+        "class:com.contusflysdk.api.FlyCore",
+        "component:provider:com.contusflysdk.api.ChatSdkInitProvider"
+      ],
+      "components": [
+        "component:receiver:com.contusflysdk.ApplicationStateReceiver",
+        "component:service:com.contusflysdk.api.MarkReadService",
+        "component:service:com.contusflysdk.media.MediaDownloadService",
+        "component:service:com.contusflysdk.media.MediaUploadService",
+        "component:service:com.contusflysdk.service.ContactSyncService"
+      ],
+      "versions": {
+        "0.0.1": "0220a5c97fbaf989e03f8641f11a405617b6644d717d251249fde70841befa65"
+      }
+    }
+  ]
+}

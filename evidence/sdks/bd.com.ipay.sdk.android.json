@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "bd.com.ipay.sdk:sdk-android",
+      "namespace": "bd.com.ipay",
+      "declarations": [
+        "class:bd.com.ipay.sdk.IPaySDK",
+        "class:bd.com.ipay.sdk.provider.IPaySDKInitProvider",
+        "component:provider:bd.com.ipay.sdk.provider.IPaySDKInitProvider",
+        "method:Lbd/com/ipay/sdk/IPaySDK;->initialize(Landroid/content/Context;)V",
+        "method:Lbd/com/ipay/sdk/IPaySDK;->initialize(Landroid/content/Context;Lbd/com/ipay/sdk/IPaySDK$InitializeCallback;)V"
+      ],
+      "components": [
+        "component:activity:bd.com.ipay.sdk.activity.IPayCheckoutActivity",
+        "component:provider:bd.com.ipay.sdk.provider.IPaySDKInitProvider"
+      ],
+      "versions": {
+        "1.0.0": "c97b0828a778a69b103bd4f02fd974870bd3cfeb22d240a58bc6659c445e6905",
+        "1.0.1": "bca6258b14f4b8736b01a97a2194bffeebaa8db923385676d2fe28251f4c55a4"
+      }
+    },
+    {
+      "module": "bd.com.ipay.sdk:sdk-android",
+      "namespace": "bd.com.ipay",
+      "declarations": [
+        "class:bd.com.ipay.sdk.IPaySDK",
+        "class:bd.com.ipay.sdk.provider.IPaySDKInitProvider",
+        "component:provider:bd.com.ipay.sdk.provider.IPaySDKInitProvider",
+        "method:Lbd/com/ipay/sdk/IPaySDK;->initialize(Landroid/content/Context;)V",
+        "method:Lbd/com/ipay/sdk/IPaySDK;->initialize(Landroid/content/Context;Lbd/com/ipay/sdk/IPaySDK$InitializeCallback;)V"
+      ],
+      "components": [
+        "component:activity:bd.com.ipay.sdk.activity.IPayCheckoutActivity",
+        "component:activity:bd.com.ipay.sdk.activity.IPayWebCheckoutActivity",
+        "component:provider:bd.com.ipay.sdk.provider.IPaySDKInitProvider"
+      ],
+      "versions": {
+        "1.0.2": "8cf22b7e20628535eeac29a0dd7a44daef5b7590b183cd9a67429f542446adfc",
+        "1.0.3": "63a9dac90499fe74ebdd3fa127f1e5a5fb620ea0dc141e79eb0c0cb77fd90e35",
+        "1.0.4": "ad399512f7b400dd923ce4cfcf5431c0968fe06d51413b3bab3d2a545236d762",
+        "1.0.5": "ef834bd0d4008da06716bf6b5a5278c178b182a21b97554f885edc971d4cf608"
+      }
+    }
+  ]
+}

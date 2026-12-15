@@ -1,0 +1,21 @@
+id: naver.gfpsdk
+name: NAVER GFP Ad SDK
+category: advertising
+components:
+  com.naver.gfpsdk.GfpInitProvider: null
+variants:
+  standard:
+    sources:
+      com.naver.gfpsdk:gfpsdk-core:
+      - 4.3.0
+      - 4.3.0-alpha.3
+      - 4.3.0-beta.1
+    allOf:
+    - class:com.naver.gfpsdk.GfpRewardedAdManager
+    - class:com.naver.gfpsdk.GfpSdk
+    - class:com.naver.gfpsdk.GfpVideoAdManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.naver.gfpsdk.GfpInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V

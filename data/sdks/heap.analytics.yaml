@@ -1,0 +1,40 @@
+id: heap.analytics
+name: Heap Analytics Android SDK
+category: analytics
+components:
+  com.heapanalytics.android.internal.HeapContentProvider: null
+variants:
+  standard:
+    sources:
+      com.heapanalytics.android:heap-android-client:
+      - 1.10.0
+      - 1.10.1
+      - 1.10.2
+      - 1.10.3
+      - 1.10.4
+      - 1.10.5
+      - 1.10.6
+      - 1.7.1
+      - 1.7.1-rc.1
+      - 1.7.2
+      - 1.8.0
+      - 1.8.1
+      - 1.8.2
+      - 1.8.3
+      - 1.9.0
+      - 1.9.1
+      - 1.9.2
+      - 1.9.2-rc.1
+      - 1.9.3
+      - 1.9.4
+    allOf:
+    - class:com.heapanalytics.android.Heap
+    - class:com.heapanalytics.android.eventdef.HeapEVClient
+    - class:com.heapanalytics.android.internal.HeapImpl
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.heapanalytics.android.internal.HeapContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Z)V

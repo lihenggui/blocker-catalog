@@ -1,0 +1,21 @@
+id: youdao.ads
+name: Youdao Ads SDK
+category: advertising
+components:
+  com.youdao.sdk.common.YouDaoAppService: null
+  com.youdao.sdk.common.YouDaoBrowser: null
+  com.youdao.sdk.listvideo.YouDaoListVideoActivity: null
+  com.youdao.sdk.nativeads.YouDaoInterstitialActivity: null
+  com.youdao.sdk.video.YouDaoVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:youdao-ads:
+      - 4.2.16
+    allOf:
+    - class:com.youdao.sdk.common.YouDaoAd
+    - class:com.youdao.sdk.common.YoudaoSDK
+    - class:com.youdao.sdk.nativeads.NativeAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/youdao/sdk/common/YoudaoSDK;->init(Landroid/content/Context;)V

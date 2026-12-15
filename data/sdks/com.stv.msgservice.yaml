@@ -1,0 +1,26 @@
+id: com.stv.msgservice
+name: 5G MsgService SDK
+category: messaging
+components:
+  com.stv.msgservice.receiver.MmsWapPushReceiver: null
+  com.stv.msgservice.third.activity.MyLocationActivity: null
+  com.stv.msgservice.third.activity.ShowLocationActivity: null
+  com.stv.msgservice.ui.WebViewNewsActivity: null
+  com.stv.msgservice.ui.WfcWebViewActivity: null
+  com.stv.msgservice.ui.conversation.ChatbotIntroduceActivity: null
+  com.stv.msgservice.ui.conversation.ConversationActivity: null
+  com.stv.msgservice.ui.conversation.ConversationInfoActivity: null
+  com.stv.msgservice.ui.conversation.PlayVideoActivity: null
+  com.stv.msgservice.ui.conversation.message.search.SearchMessageActivity: null
+  com.stv.msgservice.ui.conversation.message.search.chatbotsearch.ChatbotSearchActivity: null
+  com.stv.msgservice.ui.multimedia.MMPreviewActivity: null
+  com.stv.msgservice.ui.multimedia.TakePhotoActivity: null
+variants:
+  standard:
+    sources:
+      io.github.wangjundev:5GMSSDK:
+      - 1.0.0
+    allOf:
+    - class:com.stv.msgservice.SantiSDK
+    - class:com.stv.msgservice.ui.audio.AudioPlayManager
+    - class:com.stv.msgservice.ui.conversation.ext.core.ConversationExtManager

@@ -1,0 +1,26 @@
+id: zerek.sdk
+name: Zerek AI SDK
+category: customer-engagement
+components:
+  ai.zerek.sdk.core.providers.APFileProvider: null
+  ai.zerek.sdk.ui.components.video.APAlarmReceiver: null
+variants:
+  legacy:
+    sources:
+      ai.zerek:sdk:
+      - 0.0.1
+    allOf:
+    - class:ai.zerek.sdk.ZerekAISDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lai/zerek/sdk/ZerekAISDK;->init(Ljava/lang/String;)V
+  standard:
+    sources:
+      ai.zerek:sdk:
+      - 0.0.2
+      - 0.0.3
+    allOf:
+    - class:ai.zerek.sdk.ZerekAiSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lai/zerek/sdk/ZerekAiSdk;->init(Ljava/lang/String;)V

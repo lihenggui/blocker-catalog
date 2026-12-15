@@ -1,0 +1,27 @@
+id: com.mobigrowing
+name: MobiGrowing Ads SDK
+category: advertising
+components:
+  com.mobigrowing.ads.browser.BrowserActivity: null
+  com.mobigrowing.ads.browser.VideoBrowserActivity: null
+  com.mobigrowing.ads.core.view.interstitial.FullscreenInterstitialActivity: null
+  com.mobigrowing.ads.core.view.interstitial.ModalInterstitialActivity: null
+  com.mobigrowing.ads.core.view.reward.RewardActivity: null
+  com.mobigrowing.ads.core.view.reward.RewardTransparentActivity: null
+  com.mobigrowing.ads.installer.ApkInstallDetectActivity: null
+variants:
+  standard:
+    sources:
+      com.mobigrowing:mobigrowing-ads-sdk:
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 1.3.0
+      - 1.3.1
+    allOf:
+    - class:com.mobigrowing.MobiSdk
+    - class:com.mobigrowing.MobiSdkConfig
+    - class:com.mobigrowing.ads.MobiAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobigrowing/MobiSdk;->init(Landroid/content/Context;Lcom/mobigrowing/MobiSdkConfig;)V

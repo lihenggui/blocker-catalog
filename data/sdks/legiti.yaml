@@ -1,0 +1,18 @@
+id: legiti
+name: Legiti
+category: fraud-detection
+variants:
+  standard:
+    sources:
+      com.legiti:legiti:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.3
+      - 1.1.1
+      - 1.2.0
+      - 1.2.1
+      - 1.2.1-beta
+    allOf:
+    - class:com.legiti.LegitiClient
+    - class:com.legiti.LegitiConfig
+    - class:com.legiti.services.LegitiService

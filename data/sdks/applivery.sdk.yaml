@@ -1,0 +1,16 @@
+id: applivery.sdk
+name: Applivery SDK
+category: app-distribution
+variants:
+  standard:
+    sources:
+      com.applivery:applvsdklib:
+      - 2.4.2
+      - 2.4.3
+      - 2.6.3
+      - 2.6.5
+      - 3.0.1
+    allOf:
+    - class:com.applivery.applvsdklib.AppliverySdk
+    - class:com.applivery.applvsdklib.domain.exceptions.AppliverySdkNotInitializedException
+    - class:com.applivery.applvsdklib.network.api.AppliveryApiService

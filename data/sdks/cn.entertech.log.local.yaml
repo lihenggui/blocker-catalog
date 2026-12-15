@@ -1,0 +1,19 @@
+id: cn.entertech.log.local
+name: EnterTech Log
+category: logging
+components:
+  cn.entertech.log.local.LogListActivity: null
+variants:
+  standard:
+    sources:
+      cn.entertech.android:log-local:
+      - 1.0.8
+      - 1.0.9
+      - 1.1.0
+      - 1.1.1
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+    allOf:
+    - class:cn.entertech.log.local.LogListActivity
+    - class:cn.entertech.log.local.StorageLogPrinter

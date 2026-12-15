@@ -1,0 +1,19 @@
+id: com.chiclaim.android.downloader
+name: Chiclaim Android Downloader
+category: downloader
+components:
+  com.chiclaim.android.downloader.DownloadService: null
+  com.chiclaim.android.downloader.SystemDownloadReceiver: null
+  com.chiclaim.android.downloader.UpgradeDialogActivity: null
+  com.chiclaim.android.downloader.UpgradePermissionDialogActivity: null
+variants:
+  standard:
+    sources:
+      io.github.chiclaim:downloader:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:com.chiclaim.android.downloader.DownloadService
+    - class:com.chiclaim.android.downloader.SystemDownloadReceiver
+    - class:com.chiclaim.android.downloader.UpgradeDialogActivity

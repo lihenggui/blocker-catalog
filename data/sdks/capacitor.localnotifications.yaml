@@ -1,0 +1,35 @@
+id: capacitor.localnotifications
+name: Capacitor Local Notifications
+category: notifications
+components:
+  com.capacitorjs.plugins.localnotifications.LocalNotificationRestoreReceiver: null
+  com.capacitorjs.plugins.localnotifications.NotificationDismissReceiver: null
+  com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher: null
+variants:
+  standard:
+    sources:
+      com.capacitorjs:local-notifications:
+      - 5.0.0
+      - 5.0.1
+      - 5.0.2
+      - 5.0.6
+      - 6.0.0
+      - 6.1.0
+      - 6.1.1
+      - 7.0.0
+      - 7.0.1
+      - 7.0.2
+      - 7.0.3
+      - 7.0.6
+      - 8.0.0
+      - 8.0.1
+      - 8.0.2
+      - 8.1.0
+      - 8.2.0
+      - 8.2.1
+      - 8.3.0
+      - 8.3.1
+    allOf:
+    - class:com.capacitorjs.plugins.localnotifications.LocalNotificationManager
+    - class:com.capacitorjs.plugins.localnotifications.LocalNotificationsPlugin
+    - class:com.capacitorjs.plugins.localnotifications.NotificationChannelManager

@@ -1,0 +1,39 @@
+id: io.hackle.android
+name: Hackle Android SDK
+category: feature-management
+components:
+  io.hackle.android.ui.explorer.activity.HackleUserExplorerActivity: null
+  io.hackle.android.ui.notification.NotificationBroadcastReceiver: null
+  io.hackle.android.ui.notification.NotificationTrampolineActivity: null
+variants:
+  standard:
+    sources:
+      io.hackle:hackle-android-sdk:
+      - 2.54.0
+      - 2.59.0
+      - 2.60.0
+      - 2.60.1
+      - 2.61.0
+      - 2.62.0
+      - 2.62.1
+      - 2.63.0
+      - 2.63.1
+      - 2.64.0
+      - 2.65.0
+      - 2.66.0
+      - 2.66.1
+      - 2.67.0
+      - 3.0.0
+      - 3.1.0
+      - 3.1.1
+      - 4.0.0
+      - 4.1.0
+      - 4.2.0
+      - 4.3.0
+    allOf:
+    - class:io.hackle.android.HackleApp
+    - class:io.hackle.android.HackleConfig
+    - class:io.hackle.android.internal.engagement.EngagementManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/hackle/android/HackleApp;->initializeApp(Landroid/content/Context;Ljava/lang/String;Lio/hackle/android/HackleConfig;)Lio/hackle/android/HackleApp;

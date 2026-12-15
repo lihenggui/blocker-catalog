@@ -1,0 +1,16 @@
+id: fedml.edge-android
+name: FedML Edge Android
+category: edge-ai
+components:
+  ai.fedml.edge.service.EdgeService: null
+  ai.fedml.edge.service.EdgeService$GrayInnerService: null
+  ai.fedml.edge.utils.preference.SharedPreferenceProvider: null
+variants:
+  standard:
+    sources:
+      ai.fedml:fedml-edge-android:
+      - 0.1.0
+      - 0.1.2
+      - 1.1.0
+    allOf:
+    - class:ai.fedml.edge.FedEdgeApi

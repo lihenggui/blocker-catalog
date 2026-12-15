@@ -1,0 +1,17 @@
+id: io.ionic.libs.ionfileviewerlib
+name: Ionic File Viewer
+category: file-viewer
+variants:
+  standard:
+    sources:
+      io.ionic.libs:ionfileviewer-android:
+      - 0.0.1
+      - 1.0.0
+      - 1.0.1
+      - 1.0.1-dev.1
+      - 1.0.1-dev.2
+      - 1.0.2
+    allOf:
+    - class:io.ionic.libs.ionfileviewerlib.IONFLVWController
+    - class:io.ionic.libs.ionfileviewerlib.helpers.IONFLVWOpenDocumentHelper
+    - class:io.ionic.libs.ionfileviewerlib.model.IONFLVWException

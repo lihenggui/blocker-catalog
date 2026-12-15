@@ -1,0 +1,15 @@
+id: com.tds.common
+name: TapTap Common
+category: sdk-infrastructure
+variants:
+  standard:
+    sources:
+      com.taptap.android:common:
+      - 3.28.3
+    allOf:
+    - class:com.tds.common.TapCommon
+    - class:com.tds.common.TapCommonImpl
+    - class:com.tds.common.bridge.IBridgeService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tds/common/TapCommon;->init(Lcom/tds/common/entities/TapConfig;)V

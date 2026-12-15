@@ -1,0 +1,72 @@
+{
+  "groups": [
+    {
+      "module": "com.optimove.sdk:optimove-sdk",
+      "namespace": "com.optimove.sdk.optimove_sdk",
+      "declarations": [
+        "class:com.optimove.sdk.optimove_sdk.main.Optimove",
+        "class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager",
+        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager"
+      ],
+      "components": [
+        "component:receiver:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateReceiver",
+        "component:receiver:com.optimove.sdk.optimove_sdk.optipush.messaging.NotificationInteractionReceiver",
+        "component:service:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateService",
+        "component:service:com.optimove.sdk.optimove_sdk.optipush.events_dispatch_service.NotificationOpenedEventDispatchService",
+        "component:service:com.optimove.sdk.optimove_sdk.optipush.messaging.OptipushMessagingService"
+      ],
+      "versions": {
+        "3.0.0": "987fbd0961cab70c1c60c455a3f996cfc2cb2594d394ad2348f8df291b3514e4",
+        "3.1.0": "88516724e7965089cc03b46574835e56d3864ec8aa66b40fc34a2fed0b85dc02",
+        "3.2.0": "1d4d76bcb55aad8d27fdbade26f78348151f4eb466ca80e8bbfd0b06023277e1",
+        "3.2.1": "7f3f880dfda826b34955d7538771c0240f02ae7a2ea64538c96563e6f4debd8a",
+        "3.2.2": "69f5d5a7e7d2a59ac3673666144c444df9f7837900382c45694bc9b93ba4a470",
+        "3.3.0": "78dbe9b5d27e4412eef2cac905aa954503075563be5d1b36103c7c1174943845",
+        "3.3.1": "ca870789b5e132c30b4bb22af20f113464bc30eb0b4863f19cb6b0aabb300d83",
+        "3.4.0": "2b2e0c5064307d5bd6b43301a4b87b7c408dfa1adaf70253e21054f701491558",
+        "3.4.1": "ef6f74feecac4d1a0379f08a3b5488ee7e936aa207d1e16b328afd5180eb5188",
+        "3.4.2": "d116a6453f3cd4764090b920caf402b32c431c0370f088552ae4431195427de1"
+      }
+    },
+    {
+      "module": "com.optimove.sdk:optimove-sdk",
+      "namespace": "com.optimove.sdk.optimove_sdk",
+      "declarations": [
+        "class:com.optimove.sdk.optimove_sdk.main.Optimove",
+        "class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager",
+        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager"
+      ],
+      "components": [
+        "component:receiver:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateReceiver",
+        "component:receiver:com.optimove.sdk.optimove_sdk.optipush.messaging.NotificationInteractionReceiver",
+        "component:service:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateService",
+        "component:service:com.optimove.sdk.optimove_sdk.optipush.events_dispatch_service.NotificationOpenedEventDispatchService"
+      ],
+      "versions": {
+        "4.0.0": "a57fb52795eec17fe3e3c0aafd1a7113570c4d24ac1926a248ec709122ac2f2f",
+        "4.0.1": "26caa9de5296bf5621604c968a94d8893122767f8f2baa42da4adaf0d12d23bf",
+        "4.1.0": "849f82c5681a3747ee702459701fafffaca1018ca68ec66743b68e1c3d12ecc8",
+        "4.1.1": "acbd844fb9a26a1421ae9d1b0f6bce93647bfdf1721ad0810f96d2324b1884d0",
+        "4.1.2": "e0bca9eb5257c5d1686f6ac5814b7f74eb1b01fb0b8120d087a7be8c6107820b"
+      }
+    },
+    {
+      "module": "com.optimove.sdk:optimove-sdk",
+      "namespace": "com.optimove.sdk.optimove_sdk",
+      "declarations": [
+        "class:com.optimove.sdk.optimove_sdk.main.Optimove",
+        "class:com.optimove.sdk.optimove_sdk.optipush.OptipushManager",
+        "class:com.optimove.sdk.optimove_sdk.realtime.RealtimeManager"
+      ],
+      "components": [
+        "component:activity:com.optimove.sdk.optimove_sdk.OptipushNotificationOpenActivity",
+        "component:receiver:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateReceiver",
+        "component:service:com.optimove.sdk.optimove_sdk.main.app_update_listener.AppUpdateService",
+        "component:service:com.optimove.sdk.optimove_sdk.optipush.events_dispatch_service.NotificationOpenedEventDispatchService"
+      ],
+      "versions": {
+        "4.2.0": "7f8a97aa05462c4b070462a83772f9c26ad79e165260e2841a86d806465c0ab9"
+      }
+    }
+  ]
+}

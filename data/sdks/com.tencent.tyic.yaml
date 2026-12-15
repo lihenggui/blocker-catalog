@@ -1,0 +1,21 @@
+id: com.tencent.tyic
+name: Tencent TYIC classroom SDK
+category: education
+components:
+  com.tencent.tyic.pages.InClassActivity: null
+variants:
+  standard:
+    sources:
+      com.tencent.edu:TYICSDK:
+      - 2.0.0.0
+      - 2.0.1.94
+      - 2.0.1.95
+      - 2.0.1.96
+      - 2.0.1.97
+    allOf:
+    - class:com.tencent.tyic.TYICManager
+    - class:com.tencent.tyic.core.trtc.LiveVideoManager
+    - class:com.tencent.tyic.widgets.ClassroomContainer
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.tencent.tyic.TYICInitProvider

@@ -1,0 +1,23 @@
+id: youth.energize
+name: Youth KanDian Energize SDK
+category: content
+components:
+  com.youth.energize.database.YouthEnergizeProvider: null
+  com.youth.energize.module.details.YouthArticleDetailsActivity: null
+  com.youth.energize.module.feed.YouthArticleFeedActivity: null
+variants:
+  standard:
+    sources:
+      io.github.Youth-KanDian:energize:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.3
+      - 0.0.4
+      - 0.0.5
+    allOf:
+    - class:com.youth.energize.YouthEnergize
+    - class:com.youth.energize.manager.YouthReportManager
+    - class:com.youth.energize.manager.YouthShareManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.youth.energize.database.YouthEnergizeProvider

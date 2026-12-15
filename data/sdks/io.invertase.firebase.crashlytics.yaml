@@ -1,0 +1,13 @@
+id: io.invertase.firebase.crashlytics
+name: React Native Firebase Crashlytics
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      com.wallee.resources:react-native-firebase_crashlytics:
+      - 1.0.0
+      - 1.0.2
+    allOf:
+    - class:io.invertase.firebase.crashlytics.JavaScriptError
+    - class:io.invertase.firebase.crashlytics.ReactNativeFirebaseCrashlyticsModule
+    - class:io.invertase.firebase.crashlytics.UnhandledPromiseRejection

@@ -1,0 +1,20 @@
+id: mparticle.inspector
+name: mParticle Inspector
+category: developer-tools
+components:
+  com.mparticle.inspector.InspectorContentProvider: null
+variants:
+  standard:
+    sources:
+      com.mparticle:android-inspector:
+      - '0.6'
+      - '0.7'
+      - '0.8'
+      - 0.8.1
+      - 5.9.7
+    allOf:
+    - class:com.mparticle.inspector.DataManager
+    - class:com.mparticle.inspector.Inspector
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.mparticle.inspector.InspectorContentProvider

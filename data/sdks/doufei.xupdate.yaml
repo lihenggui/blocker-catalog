@@ -1,0 +1,14 @@
+id: doufei.xupdate
+name: XUpdate
+category: app-update
+components:
+  com.swgk.core.xupdate.service.DownloadService: null
+  com.swgk.core.xupdate.widget.UpdateDialogActivity: null
+variants:
+  standard:
+    sources:
+      top.doufei.appupdate:app-update:
+      - 0.1.0
+    allOf:
+    - class:com.swgk.core.xupdate.UpdateManager
+    - class:com.swgk.core.xupdate.XUpdate

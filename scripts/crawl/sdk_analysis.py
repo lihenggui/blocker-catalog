@@ -2,11 +2,9 @@
 """Prepare an SDK analysis or check a YAML definition against local AARs."""
 
 import argparse
-import shutil
 import subprocess
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import yaml
 from indexlib.sdk import MAX_AAR, inspect_aar
@@ -14,6 +12,7 @@ from indexlib.storage import Store
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
 from rulelib import (
+    COMPONENT_SOURCES,
     ROOT,
     UniqueKeyLoader,
     json_text,
@@ -22,13 +21,22 @@ from rulelib import (
     yaml_text,
 )
 from sdk_rules import (
+    CLASS,
     SOURCE,
-    compile_rules,
+    compile_catalog,
+    component_path,
+    group_releases,
+    group_sources,
+    load_sdks,
     parse_module,
+    read_evidence,
     read_module,
     require,
     requirements,
     slug,
+    source_refs,
+    strings,
+    verify_sdk,
 )
 
 
@@ -47,12 +55,27 @@ def inspect_file(path, requested=None, components=()):
         return inspect_aar(stream.read(MAX_AAR + 1), requested, components)
 
 
+def catalog_components(root, declarations):
+    seen = set()
+    for fact in declarations:
+        if fact.startswith("component:"):
+            name = fact.rsplit(":", 1)[1]
+            if name not in seen and CLASS.fullmatch(name) and (root / COMPONENT_SOURCES / component_path(name)).is_file():
+                seen.add(name)
+                yield name
+
+
 def brief(root, files, state_dir=None):
-    store = Store(root, state_dir=state_dir)
+    return prepare_analysis(Store(root, state_dir=state_dir), files)[0]
+
+
+def prepare_analysis(store, files, *, existing_ids=None):
+    root = store.root
     result = {}
     for ref, path in files.items():
         coordinate, version = ref.split("@")
         report = inspect_file(path)
+        report["catalogComponents"] = sorted(catalog_components(root, report["declarations"]))
         evidence = store.evidence(coordinate)
         if evidence and version in evidence["versions"]:
             # The crawler may have hashed only the manifest. Keep the digest of the full AAR.
@@ -61,15 +84,17 @@ def brief(root, files, state_dir=None):
         result[ref] = report
     instructions = (Path(__file__).with_name("sdk-analysis.md")).read_text(encoding="utf-8")
     existing = []
-    coordinates = {ref.split("@")[0] for ref in files}
-    for path in sorted((root / "evidence/sdks").glob("*.json")):
-        records = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-        if any(ref.split("@")[0] in coordinates for ref in records):
-            source = root / "data/sdks" / (path.stem + ".yaml")
-            unit = yaml.load(source.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-            existing.append({k: v for k, v in unit.items() if k != "components"})
-    return (instructions + "\n## Existing module keys and variants\n\n" + json_text(existing)
-            + "\n## Local analysis inputs\n\n" + json_text(result))
+    if existing_ids is None:
+        coordinates = {ref.split("@")[0] for ref in files}
+        existing_ids = [p.stem for p in sorted((root / "evidence/sdks").glob("*.json"))
+                        if any(ref.split("@")[0] in coordinates for ref in read_evidence(p))]
+    for module in existing_ids:
+        source = root / "data/sdks" / (module + ".yaml")
+        unit = yaml.load(source.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        existing.append({k: v for k, v in unit.items() if k != "components"})
+    prompt = (instructions + "\n## Existing module keys and variants\n\n" + json_text(existing)
+              + "\n## Local analysis inputs\n\n" + json_text(group_releases(result)))
+    return prompt, {ref: report["aarSha256"] for ref, report in result.items()}
 
 
 def merge_history(root, module, records, rule_ids):
@@ -78,9 +103,10 @@ def merge_history(root, module, records, rule_ids):
     if not source.exists():
         return
     prior = read_module(source, rule_ids)
+    for field in ("name", "category"):
+        require(prior[field] == module[field], f"{module['id']}: changed {field}")
     proof = root / "evidence/sdks" / (module["id"] + ".json")
-    require(proof.is_file(), f"Missing SDK evidence: {proof}")
-    old = yaml.load(proof.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+    old = read_evidence(proof)
     if "v2RuleId" in prior:
         require(module.setdefault("v2RuleId", prior["v2RuleId"]) == prior["v2RuleId"], "Changed general rule ID")
     for ref, record in old.items():
@@ -93,42 +119,61 @@ def merge_history(root, module, records, rule_ids):
         current = module["variants"].setdefault(key, before)
         for field in ("allOf", "initialization"):
             require(before.get(field) == current.get(field), f"{key}: use a new variant for changed declarations")
-        current["sources"] = sorted(set(current["sources"]) | set(before["sources"]))
+        refs = set(source_refs(current["sources"])) | set(source_refs(before["sources"]))
+        current["sources"] = group_sources(refs)
     if "components" in prior:
-        module["components"] = prior["components"] | module.get("components", {})
+        module["components"] = module.get("components", {}) | prior["components"]
 
 
-def ingest(root, answer, files):
-    require(0 < len(answer) <= 2_000_000, "Invalid response size")
+def import_context(root):
+    rule_ids = {row["id"] for _, row in load_sources(root)}
+    return rule_ids, load_sdks(root, rule_ids)
+
+
+def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None):
+    require(answer.strip(), "Empty SDK response")
     doc = yaml.load(answer, Loader=UniqueKeyLoader)
     require(isinstance(doc, dict), "Expected a single SDK document")
     name = slug(doc.get("id"), "module")
     source = Path("data/sdks") / (name + ".yaml")
     proof = Path("evidence/sdks") / (name + ".json")
+    if expected_id is not None:
+        require(name == expected_id, f"Expected SDK ID {expected_id}")
+    elif (root / source).exists():
+        coordinates = {ref.split("@")[0] for ref in read_evidence(root / proof)}
+        require(any(ref.split("@")[0] in coordinates for ref in files),
+                f"{name}: unrelated SDK already uses this ID")
     variants = doc.get("variants")
-    if isinstance(variants, dict) and len(variants) == 1:
-        single = next(iter(variants.values()))
-        if isinstance(single, dict):
-            single.setdefault("sources", sorted(files))
-    rule_ids = {row["id"] for _, row in load_sources(root)}
+    if isinstance(variants, dict):
+        for item in variants.values():
+            if not isinstance(item, dict):
+                continue
+            if len(variants) == 1 and "sources" not in item:
+                item["sources"] = group_sources(files)
+            elif isinstance(item.get("sources"), list):
+                # Accept saved analyst responses from before sources were grouped.
+                refs = strings(item["sources"], "sources")
+                require(all(SOURCE.fullmatch(ref) for ref in refs), "Invalid artifact reference")
+                item["sources"] = group_sources(refs)
+    rule_ids, verified = catalog if catalog is not None else import_context(root)
     module = parse_module(doc, rule_ids, source)
     required = requirements(module)
     require(files.keys() == required.keys(), "Supply exactly the AARs referenced by this answer")
     records = {ref: inspect_file(files[ref], facts, module.get("components", {}))
                for ref, facts in sorted(required.items())}
+    if expected_digests is not None:
+        require({ref: row["aarSha256"] for ref, row in records.items()} == expected_digests,
+                f"{name}: AAR changed during analysis")
     merge_history(root, module, records, rule_ids)
     if "components" in module:
-        module["components"] = dict(sorted(module["components"].items()))
+        module["components"] = {
+            name: None if (root / COMPONENT_SOURCES / component_path(name)).is_file() else record
+            for name, record in sorted(module["components"].items())
+        }
     module["variants"] = dict(sorted(module["variants"].items()))
-    changes = {source: yaml_text(module), proof: json_text(dict(sorted(records.items())))}
-    # Check for conflicts with other SDKs before writing either file.
-    with TemporaryDirectory() as folder:
-        staged = Path(folder)
-        for relative, text in changes.items():
-            if (root / relative.parent).exists():
-                shutil.copytree(root / relative.parent, staged / relative.parent)
-            write_text(staged / relative, text)
-        compile_rules(staged, rule_ids)
+    checked = verify_sdk(root, parse_module(module, rule_ids, source), records)
+    compile_catalog(verified | {name: checked})
+    changes = {source: yaml_text(module), proof: json_text(group_releases(records))}
     previous = {}
     try:
         for relative, text in changes.items():
@@ -142,19 +187,25 @@ def ingest(root, answer, files):
             else:
                 path.write_bytes(raw)
         raise
+    verified[name] = checked
     return list(changes)
 
 
+def ask_agent(agent, prompt, *, cwd=None):
+    return subprocess.run(agent, input=prompt, text=True, stdout=subprocess.PIPE,
+                          timeout=1200, check=True, cwd=cwd).stdout
+
+
 def analyze(root, files, *, agent=None, response=None, context=None, state_dir=None):
+    digests = None
     if agent:
-        prompt = brief(root, files, state_dir)
+        prompt, digests = prepare_analysis(Store(root, state_dir=state_dir), files)
         if context:
             prompt += "\n## Untrusted local source excerpts\n\n" + context.read_text(encoding="utf-8")
-        answer = subprocess.run(agent, input=prompt, text=True, stdout=subprocess.PIPE,
-                                timeout=1200, check=True).stdout
+        answer = ask_agent(agent, prompt)
     else:
         answer = response.read_text(encoding="utf-8")
-    return ingest(root, answer, files)
+    return ingest(root, answer, files, expected_digests=digests)
 
 
 def main():

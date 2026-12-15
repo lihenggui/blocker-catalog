@@ -1,0 +1,14 @@
+id: heytap.webview.extension
+name: HeyTap WebView Extension
+category: webview
+variants:
+  standard:
+    sources:
+      com.heytap.webview:extension:
+      - 1.1.9.17
+    allOf:
+    - class:com.heytap.webview.extension.WebExtManager
+    - class:com.heytap.webview.extension.jsapi.JsApiManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/heytap/webview/extension/WebExtManager;->init()V

@@ -1,0 +1,43 @@
+id: netease.nim
+name: NetEase NIM
+category: messaging
+components:
+  com.netease.nimlib.service.NimServiceV2: null
+variants:
+  standard:
+    sources:
+      com.netease.nimlib:basesdk:
+      - 10.10.0
+      - 10.10.1
+      - 10.10.10
+      - 10.10.11
+      - 10.10.12
+      - 10.10.13
+      - 10.10.14
+      - 10.11.0
+      - 10.11.1
+      - 10.11.2
+      - 10.9.11
+      - 10.9.77
+      - 10.9.80
+      - 10.9.81
+      - 10.9.82
+      - 10.9.83
+      - 10.9.86
+      - 10.9.87
+      - 10.9.88
+      - 10.9.90
+      - 10.9.91
+    allOf:
+    - class:com.netease.nimlib.sdk.NIMClient
+    - class:com.netease.nimlib.sdk.msg.MessageBuilder
+    - class:com.netease.nimlib.session.MsgDBHelper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/nimlib/sdk/NIMClient;->init(Landroid/content/Context;Lcom/netease/nimlib/sdk/auth/LoginInfo;Lcom/netease/nimlib/sdk/SDKOptions;)V
+    - route: deferred
+      entryPoint: method:Lcom/netease/nimlib/sdk/NIMClient;->initDelay(Landroid/content/Context;Lcom/netease/nimlib/sdk/auth/LoginInfo;Lcom/netease/nimlib/sdk/SDKOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/netease/nimlib/sdk/NIMClient;->initSDK()V
+    - route: explicit
+      entryPoint: method:Lcom/netease/nimlib/sdk/NIMClient;->initV2(Landroid/content/Context;Lcom/netease/nimlib/sdk/SDKOptions;)V

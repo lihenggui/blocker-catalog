@@ -1,0 +1,33 @@
+id: com.telefonica.androidlogger
+name: Telefónica App Logger
+category: logging
+components:
+  com.telefonica.androidlogger.ui.AppLoggerActivity: null
+variants:
+  standard:
+    sources:
+      com.telefonica:androidlogger:
+      - 0.0.1
+      - 0.0.2
+      - 1.0.0
+      - 1.1.0
+      - 1.1.1
+      - 2.0.0
+      - 2.0.1
+      - 2.1.0
+      - 2.2.0
+      - 3.0.2
+      - 3.1.0
+      - 3.1.1
+      - 3.2.0
+      - 3.2.1
+      - 3.2.2
+      - 4.0.0
+      - undefined
+    allOf:
+    - class:com.telefonica.androidlogger.domain.AppLoggerBL
+    - class:com.telefonica.androidlogger.domain.LogEntry
+    - class:com.telefonica.androidlogger.io.AppFileLogger
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/telefonica/androidlogger/domain/AppLoggerKt;->initAppLogger(Landroid/content/Context;)V
