@@ -11,7 +11,11 @@
         "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V"
       ],
       "components": [
-        "component:activity:com.unity3d.ads.adplayer.FullScreenWebViewDisplay"
+        "component:activity:com.unity3d.ads.adplayer.FullScreenWebViewDisplay",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitSoftwareActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitTransparentActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity"
       ],
       "versions": {
         "4.13.2": "c312990045bc49a837d1fb1839509caf22d796fb820b762e1929156bc37fe9c7",
@@ -41,12 +45,33 @@
         "method:Lcom/unity3d/ads/UnityAds;->initialize(Lcom/unity3d/ads/InitializationConfiguration;Lcom/unity3d/ads/InitializationListener;)V"
       ],
       "components": [
-        "component:activity:com.unity3d.ads.adplayer.FullScreenWebViewDisplay"
+        "component:activity:com.unity3d.ads.adplayer.FullScreenWebViewDisplay",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitSoftwareActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitTransparentActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity"
       ],
       "versions": {
         "4.17.0": "4410aa218ee81a918c99b1b346b258140f395ae8dcf01780c352192b4d40b13b",
         "4.18.0": "77eac2d7b75f313df9338fe8cbc8b2ab58e33c6bc0893e23646f863d06ca1063",
-        "4.18.1": "1762b92a0825ff26104310dbb0f4137a176fd8170f422418c7cd0959df617a45",
+        "4.18.1": "1762b92a0825ff26104310dbb0f4137a176fd8170f422418c7cd0959df617a45"
+      }
+    },
+    {
+      "module": "com.unity3d.ads:unity-ads",
+      "namespace": "com.unity3d.ads",
+      "declarations": [
+        "class:com.unity3d.ads.gatewayclient.GatewayClient",
+        "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V",
+        "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V",
+        "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V",
+        "method:Lcom/unity3d/ads/UnityAds;->initialize(Lcom/unity3d/ads/InitializationConfiguration;Lcom/unity3d/ads/InitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.unity3d.ads.adplayer.FullScreenWebViewDisplay"
+      ],
+      "versions": {
         "4.19.0": "af81a1638a6861c83df5c5141ef88e3cec51289302a1a8e4918c74f806a66629",
         "4.20.0": "b9889ca54db2876e0919c0d0aa8b5e5053107746319bd1099d71a9e883cdc601",
         "4.20.1": "9a215aa545ecb47d73a747328d8caa605a3621e562e98d7415902bde14fae2e8"
@@ -80,6 +105,12 @@
         "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V",
         "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V",
         "method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitSoftwareActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitTransparentActivity",
+        "component:activity:com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity"
       ],
       "versions": {
         "1.0.1": "fb2e03a50c5272b4d5f9f95c5bb09918524157165883249c76c2358adbfdb4e2",

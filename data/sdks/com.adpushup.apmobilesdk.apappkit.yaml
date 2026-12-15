@@ -2,10 +2,17 @@ id: com.adpushup.apmobilesdk.apappkit
 name: AP AppKit
 category: advertising
 variants:
-  standard:
+  api-7af42d87e0:
     sources:
       com.adpushup.apmobilesdk:apappkit:
       - 2.0.2
+    allOf:
+    - class:com.adpushup.apmobilesdk.apappkit.ApAppKit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adpushup/apmobilesdk/apappkit/ApAppKit;->init(Landroid/content/Context;)V
+  standard:
+    sources:
       com.adpushup:ApAppKit:
       - 1.1.0
     allOf:

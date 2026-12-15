@@ -63,3 +63,8 @@ variants:
       - 4.3.1
     allOf:
     - class:com.hyprmx.android.sdk.activity.HyprMXBaseViewController
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/hyprmx/android/sdk/HyprMXHelper;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/hyprmx/android/sdk/HyprMXHelper;
+    - route: deferred
+      entryPoint: method:Lcom/hyprmx/android/sdk/HyprMXHelper;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lcom/hyprmx/android/sdk/HyprMXHelper;

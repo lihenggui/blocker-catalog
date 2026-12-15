@@ -2,11 +2,29 @@ id: com.dynatrace.agent.dynatrace
 name: Dynatrace
 category: analytics
 variants:
-  standard:
+  api-5191151bbd:
     sources:
-      com.dynatrace.agent:Dynatrace:
-      - 7.1.0.2114
       com.dynatrace.agent:agent-android:
       - 8.315.1.1005
     allOf:
     - class:com.dynatrace.android.agent.Dynatrace
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Activity;Lcom/dynatrace/android/agent/conf/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Application;Lcom/dynatrace/android/agent/conf/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)V
+  standard:
+    sources:
+      com.dynatrace.agent:Dynatrace:
+      - 7.1.0.2114
+    allOf:
+    - class:com.dynatrace.android.agent.Dynatrace
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)I
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;)I
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;[Ljavax/net/ssl/KeyManager;)I

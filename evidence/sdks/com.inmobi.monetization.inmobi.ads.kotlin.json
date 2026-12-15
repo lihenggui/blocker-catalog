@@ -4,7 +4,8 @@
       "module": "com.inmobi.monetization:inmobi-ads-kotlin",
       "namespace": "com.inmobi.ads",
       "declarations": [
-        "class:com.inmobi.ads.InMobiBanner"
+        "class:com.inmobi.ads.InMobiBanner",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V"
       ],
       "components": [
         "component:activity:com.inmobi.ads.rendering.InMobiAdActivity"
@@ -30,7 +31,8 @@
       "module": "com.inmobi.monetization:inmobi-ads-kotlin",
       "namespace": "com.inmobi.ads",
       "declarations": [
-        "class:com.inmobi.ads.InMobiBanner"
+        "class:com.inmobi.ads.InMobiBanner",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V"
       ],
       "components": [
         "component:activity:com.inmobi.ads.rendering.InMobiAdActivity",
@@ -39,17 +41,37 @@
       "versions": {
         "11.2.0": "37993ba7a40b74ae71590013526ea98516e12eaa26ad047d4d37cbede743f16e",
         "11.3.0": "058dbaaa2fedd4f28c46615dbe49fdd19a95829c8b201a423bf3e9bcffd06d55",
-        "11.4.0": "ba43a17b7c475e9e580bcb68f7c8d96618bb83aec5b8ac4c6ce68d64e2bda61e",
         "11.4.1": "355b3d4993cf086b497dbbfe1dc92e0a0601a445e95b6566f1b9f2cf9fe3ddfd",
         "11.5.0": "8b45d34c0d7d46bcf8a2817552fd70bae4523e5f5ac777c605efcdb9c89ea401",
         "11.5.1": "0d7731b9608ce9e36886ceb86d71227fe772dcb5563a74f0a61984c9a82df7c1"
       }
     },
     {
+      "module": "com.inmobi.monetization:inmobi-ads-kotlin",
+      "namespace": "com.inmobi.ads",
+      "declarations": [
+        "class:com.inmobi.ads.InMobiBanner",
+        "class:com.inmobi.sdk.InMobiInitProvider",
+        "component:provider:com.inmobi.sdk.InMobiInitProvider",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.inmobi.ads.rendering.InMobiAdActivity",
+        "component:activity:com.inmobi.ads.rendering.InMobiInAppBrowserActivity",
+        "component:provider:com.inmobi.sdk.InMobiInitProvider"
+      ],
+      "versions": {
+        "11.4.0": "ba43a17b7c475e9e580bcb68f7c8d96618bb83aec5b8ac4c6ce68d64e2bda61e"
+      }
+    },
+    {
       "module": "com.inmobi.monetization:inmobi-ads",
       "namespace": "com.inmobi.ads",
       "declarations": [
-        "class:com.inmobi.ads.InMobiBanner"
+        "class:com.inmobi.ads.InMobiBanner",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;)Ljava/lang/String;",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V"
       ],
       "components": [
         "component:activity:com.inmobi.ads.rendering.InMobiAdActivity"
@@ -67,12 +89,25 @@
         "10.1.1": "54bb26e322d7b6c9217b1b2f7ed8f2d46f2d29c794a6b16daeeb22e503156a97",
         "10.1.2": "fd79ea77538c1e7749fc69e691815dabd88486d50fa508c02fdd925c9ebeb0e2",
         "10.1.3": "e304c4f05e7baf21a6f4e6da75f10b7a1c183f44586cc07384a57fe76494db15",
-        "10.1.4": "93a13fde29322e39bb190d53954eca38b0caef0fa3ba381e0c61c65735410b64",
         "9.1.6": "75047170c50da7dc4a5c6d99036013208b909be7d74fe30763ce11721391aad0",
         "9.1.7": "5533225072437f78aa749baa5e15b0ece4a29bf16fb47b3c3cc6c31295f38f7b",
         "9.1.9": "af2040fa9d2743dd2f3917c1ef9212235d96a6a2ee8c64f2edbce92affaa6ebc",
         "9.2.0": "f6b91e91b7d43d12aa175ee168b401cc63fdd80ac90a4efb1e935cbd001c8cb3",
         "9.2.1": "f0d1b869184dc0f3194ff71864553a9ab56bcf5fb57f9bda8aa30ecb23f4368c"
+      }
+    },
+    {
+      "module": "com.inmobi.monetization:inmobi-ads",
+      "namespace": "com.inmobi.ads",
+      "declarations": [
+        "class:com.inmobi.ads.InMobiBanner",
+        "method:Lcom/inmobi/sdk/InMobiSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.inmobi.ads.rendering.InMobiAdActivity"
+      ],
+      "versions": {
+        "10.1.4": "93a13fde29322e39bb190d53954eca38b0caef0fa3ba381e0c61c65735410b64"
       }
     }
   ]

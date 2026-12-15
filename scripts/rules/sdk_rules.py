@@ -117,12 +117,17 @@ def read_module(path, rule_ids):
 
 
 def parse_module(doc, rule_ids, path):
-    mapping(doc, {"id", "name", "category", "variants"}, {"v2RuleId", "components", "sharedComponents"}, path.name)
+    mapping(doc, {"id", "name", "category", "variants"},
+            {"v2RuleId", "components", "sharedComponents", "additionalPackages"}, path.name)
     module = slug(doc["id"], path.name)
     require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
     require(isinstance(name, str) and name and name.strip() == name, f"{module}: invalid name")
     result = {"id": module, "name": name, "category": slug(doc["category"], module)}
+    if "additionalPackages" in doc:
+        packages = strings(doc["additionalPackages"], f"{module}.additionalPackages")
+        require(all(CLASS.fullmatch(name) for name in packages), f"{module}: invalid package name")
+        result["additionalPackages"] = packages
     if "v2RuleId" in doc:
         link = doc["v2RuleId"]
         require(type(link) is int and 0 < link <= 2147483647 and link in rule_ids, f"{module}: unknown v2 link")
@@ -210,6 +215,12 @@ def read_evidence(path):
 def verify_evidence(module, records):
     """Check the saved declarations without downloading the original AARs."""
     requested = requirements(module)
+    identities = {}
+    for item in module["variants"].values():
+        for ref in source_refs(item["sources"]):
+            identities.setdefault(ref, set()).update(item["allOf"])
+    packages = set(module.get("additionalPackages", []))
+    used = set()
     mapping(records, requested.keys(), set(), module["id"] + ".json")
     for ref, facts in requested.items():
         record = records[ref]
@@ -226,9 +237,15 @@ def verify_evidence(module, records):
                     f"{ref}: invalid component")
         for fact in facts | set(components):
             name = owner_class(fact)
-            require(name.startswith(namespace + ".") and not name.startswith(("android.", "androidx.", "java.", "kotlin.")),
+            require(not name.startswith(("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")),
                     f"{ref}: declaration outside SDK namespace: {name}")
+            if not name.startswith(namespace + "."):
+                package = name.rpartition(".")[0]
+                require(fact not in identities[ref] and package in packages,
+                        f"{ref}: declaration outside SDK namespace: {name}")
+                used.add(package)
         require(components == sorted(set(components)), f"{ref}: expected sorted distinct components")
+    require(used == packages, f"{module['id']}: unused additional packages: {sorted(packages - used)}")
     linked = sorted({fact for record in records.values() for fact in record.get("components", [])})
     require(sorted(owner_class(f) for f in linked) == sorted(component_names(module)),
             f"{module['id']}: verify the component declarations against full AARs")
@@ -273,6 +290,7 @@ class VerifiedSdk:
 def verify_sdk(root, module, records):
     linked = verify_evidence(module, records)
     rule = dict(module)
+    rule.pop("additionalPackages", None)
     metadata = rule.pop("components", {})
     shared = set(rule.pop("sharedComponents", []))
     for name in component_names(module):

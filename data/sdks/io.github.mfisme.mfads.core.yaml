@@ -1,6 +1,8 @@
 id: io.github.mfisme.mfads.core
 name: MF Ads Core
 category: advertising
+additionalPackages:
+- com.mfads
 variants:
   standard:
     sources:
@@ -8,3 +10,8 @@ variants:
       - 0.0.15
     allOf:
     - class:com.mfads.core.MFAdBaseAdspot
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mfads/MFAds;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/mfads/MFAds;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mfutils/callback/InitCallBack;)V

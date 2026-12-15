@@ -1,6 +1,14 @@
 id: com.immomo.cosmos.radar.core
 name: Cosmos Radar
 category: analytics
+additionalPackages:
+- com.cosmos.radar.memory.leak
+- com.cosmos.radar.memory.leak.view
+components:
+  com.cosmos.radar.memory.leak.LeakAnalyzerService: null
+  com.cosmos.radar.memory.leak.view.LeakDetailActivity: null
+  com.cosmos.radar.memory.leak.view.LeakListActivity: null
+  com.cosmos.radar.memory.leak.view.LeakNotificationBroadcastReceiver: null
 variants:
   standard:
     sources:

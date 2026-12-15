@@ -18,6 +18,11 @@ variants:
       - 4.5.0
     allOf:
     - class:com.webengage.sdk.android.WebEngage
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;Lcom/webengage/sdk/android/WebEngageConfig;)V
   standard:
     sources:
       com.webengage:android-sdk:
@@ -43,3 +48,8 @@ variants:
       - 5.2.0
     allOf:
     - class:com.webengage.sdk.android.WebEngageConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;Lcom/webengage/sdk/android/WebEngageConfig;)V

@@ -7,6 +7,21 @@ components:
   com.pluggableai.fanmeter.controller.services.EventForegroundService: null
   com.pluggableai.fanmeter.fotm.FotmActivity: null
 variants:
+  api-771387c4cf:
+    sources:
+      io.github.pluggableai:fanmeter:
+      - 5.0.0
+      - 5.0.0-beta.1
+      - 5.0.0-beta.2
+      - 5.0.1
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+    allOf:
+    - class:com.pluggableai.fanmeter.EntryPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pluggableai/fanmeter/EntryPoint;->initialize(Landroid/content/Context;Ljava/util/Map;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;)V
   standard:
     sources:
       io.github.pluggableai:fanmeter:
@@ -23,12 +38,8 @@ variants:
       - 4.3.0-beta.3
       - 4.3.1
       - 4.3.2
-      - 5.0.0
-      - 5.0.0-beta.1
-      - 5.0.0-beta.2
-      - 5.0.1
-      - 5.0.2
-      - 5.0.3
-      - 5.0.4
     allOf:
     - class:com.pluggableai.fanmeter.EntryPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pluggableai/fanmeter/EntryPoint;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)I

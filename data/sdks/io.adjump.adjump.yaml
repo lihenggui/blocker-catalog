@@ -7,6 +7,21 @@ components:
   io.adjump.TermAndConditionsActivity: null
   io.adjump.adjumpMainActivity: null
 variants:
+  api-b9941bc443:
+    sources:
+      io.adjump:adjump:
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 1.1.4
+      - 1.1.5
+      - 1.1.6
+      - 1.1.7
+    allOf:
+    - class:io.adjump.adjump
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/adjump/adjump;->initialize(Lio/adjump/adjump$InitialisationListener;)V
   standard:
     sources:
       io.adjump:adjump:
@@ -23,12 +38,5 @@ variants:
       - 1.0.99.4
       - 1.0.99.5
       - 1.1.0
-      - 1.1.1
-      - 1.1.2
-      - 1.1.3
-      - 1.1.4
-      - 1.1.5
-      - 1.1.6
-      - 1.1.7
     allOf:
     - class:io.adjump.adjump

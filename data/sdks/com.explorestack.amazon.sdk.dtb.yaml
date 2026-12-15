@@ -8,3 +8,6 @@ variants:
       - 8.0.0
     allOf:
     - class:com.amazon.device.ads.DTBTimeTrace
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/amazon/device/ads/AdRegistration;->getInstance(Ljava/lang/String;Landroid/content/Context;)Lcom/amazon/device/ads/AdRegistration;

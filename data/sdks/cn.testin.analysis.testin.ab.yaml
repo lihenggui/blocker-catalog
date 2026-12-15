@@ -12,3 +12,8 @@ variants:
       - 4.2.5
     allOf:
     - class:cn.testin.analysis.TestinApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/testin/analysis/TestinApi;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcn/testin/analysis/TestinApi;->init(Landroid/content/Context;Ljava/lang/String;Lcn/testin/analysis/TestinConfig;)V

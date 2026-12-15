@@ -8,3 +8,6 @@ variants:
       - 1.19.3
     allOf:
     - class:com.datadog.android.Datadog
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/Datadog;->initialize(Landroid/content/Context;Lcom/datadog/android/core/configuration/Credentials;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)V

@@ -8,3 +8,10 @@ variants:
       - 1.1.2
     allOf:
     - class:io.calq.android.CalqClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;)Lio/calq/android/CalqClient;
+    - route: deferred
+      entryPoint: method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;Ljava/lang/String;)Lio/calq/android/CalqClient;
+    - route: deferred
+      entryPoint: method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;Ljava/lang/String;Lio/calq/android/LocalConfig;)Lio/calq/android/CalqClient;

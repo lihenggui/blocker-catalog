@@ -8,3 +8,6 @@ variants:
       - 2.8.0
     allOf:
     - class:org.cleaninsights.sdk.Insights
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/cleaninsights/sdk/AutoTrackerKt;->autoTrack(Lorg/cleaninsights/sdk/CleanInsights$Companion;Landroid/content/Context;Ljava/net/URL;ILjava/util/Map;)Lorg/cleaninsights/sdk/CleanInsights;

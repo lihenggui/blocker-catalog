@@ -8,3 +8,6 @@ variants:
       - 1.1.2
     allOf:
     - class:com.newrelic.agent.android.ndk.AgentNDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/newrelic/agent/android/ndk/AgentNDK;->start()Z

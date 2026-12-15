@@ -21,13 +21,32 @@
       "module": "ir.smartech.intrack:android-sdk",
       "namespace": "ir.intrack.android.sdk",
       "declarations": [
-        "class:ir.intrack.android.sdk.InTrack"
+        "class:ir.intrack.android.sdk.InTrack",
+        "method:Lsdk/main/core/CoreProxy;->init(Lsdk/main/core/Config;)V"
+      ],
+      "components": [
+        "component:activity:sdk.main.core.PushTrampolineActivity"
       ],
       "versions": {
         "2.6.3": "63aeba24c563ab9c1e00a119d5043ecf07d07c7133d4f712e5680312e4527b09",
         "2.6.4": "62ada39daefb9356026dd1af1f373fa96dc62670fc42af3983b792b45d3a6171",
         "2.6.5": "b089cde9e638986d6ebcedcc2cda35049aa8c9cb215f7b6628d8a2181a60b7a5",
-        "2.6.6": "1c43da6b27b299d7e88392011535f37ad0904946b4902176d9a012eb9b195e07",
+        "2.6.6": "1c43da6b27b299d7e88392011535f37ad0904946b4902176d9a012eb9b195e07"
+      }
+    },
+    {
+      "module": "ir.smartech.intrack:android-sdk",
+      "namespace": "ir.intrack.android.sdk",
+      "declarations": [
+        "class:ir.intrack.android.sdk.InTrack",
+        "method:Lsdk/main/core/CoreProxy;->init(Lsdk/main/core/Config;)V"
+      ],
+      "components": [
+        "component:activity:sdk.main.core.PushTrampolineActivity",
+        "component:receiver:sdk.main.core.pushmessaging.DismissNotificationReceiver",
+        "component:service:sdk.main.core.pushmessaging.TimerNotificationService"
+      ],
+      "versions": {
         "3.0.1": "619499fd413b7fc8035742006147b9d6498fa5bfa1b00d1aece5ae9c41ab3fcb",
         "3.0.2": "05ed80ae1a30105d582d3b35fda20cd0b78e189e629033c89f9a88d1fb1e932c",
         "3.0.3": "9336ab81e3e80ccbd9fba8f0fef0a0afde318fbe0b42e5fb759df0c232ec2ac3",

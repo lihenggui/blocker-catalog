@@ -4,7 +4,10 @@
       "module": "com.dynatrace.agent:Dynatrace",
       "namespace": "com.dynatrace.android.agent",
       "declarations": [
-        "class:com.dynatrace.android.agent.Dynatrace"
+        "class:com.dynatrace.android.agent.Dynatrace",
+        "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)I",
+        "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;)I",
+        "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;[Ljavax/net/ssl/KeyManager;)I"
       ],
       "versions": {
         "7.1.0.2114": "744b1902e191981465a82ec54b8bd8a648cf1fd850144632b28e5c361f6b9e20"
@@ -14,7 +17,10 @@
       "module": "com.dynatrace.agent:agent-android",
       "namespace": "com.dynatrace.android.agent",
       "declarations": [
-        "class:com.dynatrace.android.agent.Dynatrace"
+        "class:com.dynatrace.android.agent.Dynatrace",
+        "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Activity;Lcom/dynatrace/android/agent/conf/Configuration;)V",
+        "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Application;Lcom/dynatrace/android/agent/conf/Configuration;)V",
+        "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)V"
       ],
       "versions": {
         "8.315.1.1005": "ec59ae40a3793e0f53b9f077cddaf7df470660f9c3a456a0baa56c0bcba1ee84"

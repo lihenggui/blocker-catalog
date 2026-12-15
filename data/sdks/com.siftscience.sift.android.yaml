@@ -8,3 +8,12 @@ variants:
       - 1.3.0
     allOf:
     - class:siftscience.android.Sift
+    initialization:
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Lsiftscience/android/Sift$Config;)V
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Lsiftscience/android/Sift$Config;Ljava/lang/String;)V

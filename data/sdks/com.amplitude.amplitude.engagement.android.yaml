@@ -8,3 +8,6 @@ variants:
       - 1.0.16
     allOf:
     - class:com.amplitude.android.engagement.types.TriggerConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplitude/android/engagement/plugin/AmplitudeEngagementPlugin;->setup(Lcom/amplitude/core/Amplitude;)V

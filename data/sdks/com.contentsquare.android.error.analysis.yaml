@@ -1,6 +1,8 @@
 id: com.contentsquare.android.error.analysis
 name: Contentsquare Error Analysis
 category: analytics
+additionalPackages:
+- com.contentsquare.android
 variants:
   standard:
     sources:
@@ -10,3 +12,6 @@ variants:
       - 4.24.1
     allOf:
     - class:com.contentsquare.android.error.analysis.ErrorAnalysis
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/contentsquare/android/ErrorAnalysisModule;->start(Landroid/content/Context;)V

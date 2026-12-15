@@ -8,3 +8,6 @@ variants:
       - 2.8.2
     allOf:
     - class:com.netease.mam.agent.MamAgent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/netease/mam/agent/MamAgent;->start(Landroid/content/Context;)V

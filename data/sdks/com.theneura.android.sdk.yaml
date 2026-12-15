@@ -1,6 +1,116 @@
 id: com.theneura.android.sdk
 name: Neura SDK
 category: behavioral-analytics
+additionalPackages:
+- com.neura.android.authentication
+- com.neura.android.bt
+- com.neura.android.coordinate
+- com.neura.android.database.provider
+- com.neura.android.receiver
+- com.neura.android.service
+- com.neura.android.service.activity
+- com.neura.android.service.location
+- com.neura.android.service.stepdetection
+- com.neura.core.credential.executors.is
+- com.neura.core.credential.executors.js
+- com.neura.core.data.collectors.receivers
+- com.neura.core.data.foreground
+- com.neura.dashboard.activity
+- com.neura.gms
+- com.neura.networkproxy.sync
+components:
+  com.neura.android.authentication.PushRequestJobService: null
+  com.neura.android.authentication.PushRequestReceiver: null
+  com.neura.android.bt.BluetoothStateReceiver: null
+  com.neura.android.coordinate.CoordinatorJob: null
+  com.neura.android.coordinate.CoordinatorService: null
+  com.neura.android.database.provider.NeuraContentProvider: null
+  com.neura.android.receiver.DeviceStateMonitorReceiver: null
+  com.neura.android.receiver.NeuraReceiver: null
+  com.neura.android.receiver.RunningModeBroadcastReceiver: null
+  com.neura.android.receiver.ScanRequestReceiver: null
+  com.neura.android.service.ActivityLocationWatchdogIntentService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Receives requests to check Neura’s activity and location monitoring.
+        disableEffect: Neura may miss checks requested through this service.
+      zh-CN:
+        description: 接收检查 Neura 活动与位置监测状态的请求。
+        disableEffect: Neura 可能无法通过此服务检查监测状态。
+  com.neura.android.service.ActivityLocationWatchdogJobService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles scheduled checks for Neura’s activity and location monitoring.
+        disableEffect: Scheduled monitoring checks may no longer run.
+      zh-CN:
+        description: 处理 Neura 定期检查活动与位置监测状态的任务。
+        disableEffect: 相关定期检查可能无法执行。
+  com.neura.android.service.CommandJob: null
+  com.neura.android.service.CommandService: null
+  com.neura.android.service.DataSyncJobService: null
+  com.neura.android.service.DeviceIdleService: null
+  com.neura.android.service.GeofenceIntentService: null
+  com.neura.android.service.InternetConnectivityService: null
+  com.neura.android.service.KeepAliveSyncIntentService: null
+  com.neura.android.service.NetworkDiscoverIntentService: null
+  com.neura.android.service.NetworkDiscoverJobService: null
+  com.neura.android.service.RunningModeJob: null
+  com.neura.android.service.RunningModeService: null
+  com.neura.android.service.ScanJobService: null
+  com.neura.android.service.ScanService: null
+  com.neura.android.service.StateAlertJob: null
+  com.neura.android.service.StateAlertService: null
+  com.neura.android.service.StepDetectionService: null
+  com.neura.android.service.StopCustomStepDetectorServiceWithWakeLock: null
+  com.neura.android.service.SyncJobService: null
+  com.neura.android.service.SyncRawDataService: null
+  com.neura.android.service.SyncSecondaryCollectionsIntentService: null
+  com.neura.android.service.activity.ActivityRecognitionIntentService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles activity recognition updates for Neura.
+        disableEffect: Neura may miss changes in the user’s physical activity.
+      zh-CN:
+        description: 处理 Neura 收到的用户活动识别结果。
+        disableEffect: Neura 可能无法获知用户运动状态的变化。
+  com.neura.android.service.activity.ActivityRecognitionTimerService: null
+  com.neura.android.service.location.LocationHandlerJob: null
+  com.neura.android.service.location.LocationHandlerService: null
+  com.neura.android.service.stepdetection.CustomStepDetectorServiceWithWakelock: null
+  com.neura.core.credential.executors.is.RefreshTokenIS: null
+  com.neura.core.credential.executors.is.UpgradeTokenIS: null
+  com.neura.core.credential.executors.js.RefreshTokenJS: null
+  com.neura.core.credential.executors.js.UpgradeTokenJS: null
+  com.neura.core.data.collectors.receivers.AlarmClockReceiver: null
+  com.neura.core.data.collectors.receivers.AudioHeadsetBroadcastReceiver: null
+  com.neura.core.data.collectors.receivers.BluetoothBroadcastReceiver: null
+  com.neura.core.data.collectors.receivers.GoogleARReceiver: null
+  com.neura.core.data.collectors.receivers.GoogleFenceReceiver:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Reads changes to the context conditions that Neura monitors through Google Awareness.
+        disableEffect: Neura may miss changes to these conditions.
+      zh-CN:
+        description: 接收 Google Awareness 发来的状态变化，供 Neura 判断设备是否符合设定的情境条件。
+        disableEffect: Neura 可能无法获知这些条件的变化。
+  com.neura.core.data.collectors.receivers.GoogleLocationReceiver: null
+  com.neura.core.data.collectors.receivers.GoogleLocationReceiverJob: null
+  com.neura.core.data.collectors.receivers.GoogleLocationReceiverService: null
+  com.neura.core.data.collectors.receivers.PowerBroadcastReceiver: null
+  com.neura.core.data.collectors.receivers.ScreenBroadcastReceiver: null
+  com.neura.core.data.collectors.receivers.TransAwarenessReceiver: null
+  com.neura.core.data.foreground.ForegroundService: null
+  com.neura.dashboard.activity.AppAuthenticationActivity: null
+  com.neura.dashboard.activity.AppAuthenticationLightActivity: null
+  com.neura.dashboard.activity.EventSimulationActivity: null
+  com.neura.dashboard.activity.PickersActivity: null
+  com.neura.dashboard.activity.TransparentPermissionActivity: null
+  com.neura.gms.GeofenceBroadcastReceiver: null
+  com.neura.networkproxy.sync.DelayedSync: null
 variants:
   standard:
     sources:

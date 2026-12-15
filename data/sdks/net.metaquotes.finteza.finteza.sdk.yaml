@@ -1,6 +1,8 @@
 id: net.metaquotes.finteza.finteza.sdk
 name: Finteza
 category: analytics
+additionalPackages:
+- net.metaquotes
 variants:
   standard:
     sources:
@@ -8,3 +10,6 @@ variants:
       - 1.7.9
     allOf:
     - class:net.metaquotes.finteza.banner.FintezaBannerView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/metaquotes/Finteza;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

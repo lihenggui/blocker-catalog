@@ -16,8 +16,9 @@ MAX_CONTENT = 128 * 1024 * 1024
 MAX_IDENTITY_HINTS = 256
 CANDIDATE = re.compile(
     r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|start(?:[A-Z]\w*)?|"
-    r"set[Uu]p|configure|activate|launch|bootstrap|getInstance|build|install|"
-    r"onCreate|create|register(?:Sdk|SDK|App)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
+    r"set[Uu]p|startup|configure(?:WithCallback)?|activate|launch|bootstrap|build|install|"
+    r"sharedInstance|get(?:OrCreate)?(?:Client|Instance)|onCreate|create(?:Tracker)?|"
+    r"register(?:[A-Z]\w*)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
 )
 METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
 
@@ -32,7 +33,7 @@ def _member(archive, entry, limit):
     return data
 
 
-def _classes(archive, owners):
+def _classes(archive, owners, *, namespace=None):
     """Read classes shipped with the app. Skip build tools, lint checks and multi-release overlays."""
     remaining = MAX_CONTENT
     jars, seen = set(), set()
@@ -57,6 +58,9 @@ def _classes(archive, owners):
                 seen.add(name)
                 if len(seen) > 50000:
                     raise ValueError("Too many SDK classes")
+                # Bundled dependencies cannot supply declarations from an additional package.
+                if namespace and item.filename != "classes.jar" and not name.startswith(namespace + "."):
+                    continue
                 if owners is None or name in owners:
                     code = _member(jar, entry, min(remaining, 8 * 1024 * 1024))
                     remaining -= len(code)
@@ -172,8 +176,8 @@ def inspect_aar(raw, requested=None, component_names=()):
 
         def selected_classes():
             hints = 0
-            for name, code in _classes(archive, wanted):
-                if name in component_names and namespace and name.startswith(namespace + "."):
+            for name, code in _classes(archive, wanted, namespace=namespace):
+                if name in component_names:
                     implemented.add(name)
                 if owners is None and not METHOD_HINT.search(code):
                     # Classes without startup methods can still identify the SDK.

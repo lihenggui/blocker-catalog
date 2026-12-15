@@ -1,6 +1,8 @@
 id: io.github.mobon.mobwithsdk
 name: Mobwith
 category: ads
+additionalPackages:
+- com.mobwith
 variants:
   standard:
     sources:
@@ -8,3 +10,6 @@ variants:
       - 1.0.39
     allOf:
     - class:com.mobwith.sdk.MobwithBannerView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobwith/MobwithSDK;->initSDK(Landroid/content/Context;)V

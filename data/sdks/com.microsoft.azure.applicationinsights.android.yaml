@@ -8,3 +8,6 @@ variants:
       - 1.0-beta.10
     allOf:
     - class:com.microsoft.applicationinsights.contracts.User
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/applicationinsights/library/ApplicationInsights;->start()V
