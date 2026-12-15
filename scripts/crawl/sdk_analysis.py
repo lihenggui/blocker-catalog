@@ -9,15 +9,26 @@ from pathlib import Path
 import yaml
 from indexlib.sdk import MAX_AAR, inspect_aar
 from indexlib.storage import Store
+from sdk_capabilities import (
+    BehaviorVerifier,
+    import_context,
+    ingest_capabilities,
+    inspect_implementation,
+    merge_capabilities,
+    parse_capability_proposals,
+    read_aar,
+    write_changes,
+)
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
+_RULES_DIR = str(Path(__file__).resolve().parents[1] / "rules")
+if _RULES_DIR not in sys.path:
+    sys.path.append(_RULES_DIR)
 from rulelib import (
     COMPONENT_SOURCES,
     ROOT,
+    RuleError,
     UniqueKeyLoader,
     json_text,
-    load_sources,
-    write_text,
     yaml_text,
 )
 from sdk_rules import (
@@ -28,7 +39,6 @@ from sdk_rules import (
     component_path,
     group_releases,
     group_sources,
-    load_sdks,
     owner_class,
     parse_module,
     read_evidence,
@@ -74,10 +84,35 @@ def brief(root, files, state_dir=None):
 def prepare_analysis(store, files, *, existing_ids=None):
     root = store.root
     result = {}
-    for ref, path in files.items():
+    aar_cache = {}
+    behavior_cache = {}
+    implementations = {}
+    impl_ids = {}
+    for ref in sorted(files):
+        path = files[ref]
         coordinate, version = ref.split("@")
-        report = inspect_file(path)
-        report["catalogComponents"] = sorted(catalog_components(root, report["declarations"]))
+        raw, digest = read_aar(path)
+        base = aar_cache.get(digest)
+        if base is None:
+            base = inspect_aar(raw)
+            base["catalogComponents"] = sorted(catalog_components(root, base["declarations"]))
+            aar_cache[digest] = base
+        report = dict(base)
+        cache_key = (digest, report["namespace"])
+        cached_behavior = behavior_cache.get(cache_key)
+        if cached_behavior is None:
+            facts, graph_digest, code_digest = inspect_implementation(raw, report["namespace"])
+            impl_id = impl_ids.get(graph_digest)
+            if impl_id is None:
+                impl_id = f"impl-{len(impl_ids) + 1}"
+                impl_ids[graph_digest] = impl_id
+                implementations[impl_id] = facts
+            cached_behavior = (impl_id, code_digest)
+            behavior_cache[cache_key] = cached_behavior
+        impl_id, code_digest = cached_behavior
+        report["implementation"] = impl_id
+        if code_digest is not None:
+            report["implementationSha256"] = code_digest
         evidence = store.evidence(coordinate)
         if evidence and version in evidence["versions"]:
             # The crawler may have hashed only the manifest. Keep the digest of the full AAR.
@@ -94,8 +129,10 @@ def prepare_analysis(store, files, *, existing_ids=None):
         source = root / "data/sdks" / (module + ".yaml")
         unit = yaml.load(source.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
         existing.append({k: v for k, v in unit.items() if k != "components"})
+    inputs = group_releases(result)
+    inputs["implementations"] = implementations
     prompt = (instructions + "\n## Existing module keys and variants\n\n" + json_text(existing)
-              + "\n## Local analysis inputs\n\n" + json_text(group_releases(result)))
+              + "\n## Local analysis inputs\n\n" + json_text(inputs))
     return prompt, {ref: report["aarSha256"] for ref, report in result.items()}
 
 
@@ -112,7 +149,10 @@ def merge_history(root, module, records, rule_ids):
     if "v2RuleId" in prior:
         require(module.setdefault("v2RuleId", prior["v2RuleId"]) == prior["v2RuleId"], "Changed general rule ID")
     for ref, record in old.items():
-        updated = records.setdefault(ref, record)
+        if ref not in records:
+            records[ref] = dict(record)
+            continue
+        updated = records[ref]
         require(updated["aarSha256"] == record["aarSha256"], f"Changed AAR digest for {ref}")
         for field in ("declarations", "components"):
             if field in record:
@@ -123,6 +163,8 @@ def merge_history(root, module, records, rule_ids):
             require(before.get(field) == current.get(field), f"{key}: use a new variant for changed declarations")
         refs = set(source_refs(current["sources"])) | set(source_refs(before["sources"]))
         current["sources"] = group_sources(refs)
+    if "capabilities" in prior:
+        module["capabilities"] = merge_capabilities(prior["capabilities"], module.get("capabilities", []))
     if "additionalPackages" in prior:
         module["additionalPackages"] = sorted(set(prior["additionalPackages"]).union(module.get("additionalPackages", [])))
     if "sharedComponents" in prior:
@@ -131,11 +173,6 @@ def merge_history(root, module, records, rule_ids):
         module["sharedComponents"] = sorted(shared)
     if "components" in prior:
         module["components"] = module.get("components", {}) | prior["components"]
-
-
-def import_context(root):
-    rule_ids = {row["id"] for _, row in load_sources(root)}
-    return rule_ids, load_sdks(root, rule_ids)
 
 
 def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None):
@@ -163,6 +200,11 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
                 refs = strings(item["sources"], "sources")
                 require(all(SOURCE.fullmatch(ref) for ref in refs), "Invalid artifact reference")
                 item["sources"] = group_sources(refs)
+    raw_capabilities = doc.pop("capabilities", None)
+    if raw_capabilities is not None:
+        doc["capabilities"], proposals_by_key = parse_capability_proposals(raw_capabilities, name)
+    else:
+        proposals_by_key = {}
     rule_ids, verified = catalog if catalog is not None else import_context(root)
     module = parse_module(doc, rule_ids, source)
     required = requirements(module)
@@ -172,11 +214,44 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         prior = verified[name]
         components.update(prior.components)
         components.update(map(owner_class, prior.rule.get("sharedComponents", [])))
-    records = {ref: inspect_file(files[ref], facts, components)
-               for ref, facts in sorted(required.items())}
+    prior_caps = []
+    prior_packages = []
+    old_records = {}
+    if (root / source).exists():
+        prior_module = read_module(root / source, rule_ids)
+        prior_caps = prior_module.get("capabilities", [])
+        prior_packages = prior_module.get("additionalPackages", [])
+        old_records = read_evidence(root / proof)
+    combined_caps = merge_capabilities(prior_caps, module.get("capabilities", []))
+    combined_packages = sorted(set(prior_packages) | set(module.get("additionalPackages", [])))
     if expected_digests is not None:
-        require({ref: row["aarSha256"] for ref, row in records.items()} == expected_digests,
-                f"{name}: AAR changed during analysis")
+        require(expected_digests.keys() == required.keys(), f"{name}: AAR changed during analysis")
+
+    inspect_cache = {}
+    component_key = frozenset(components)
+    records = {}
+    verifier = BehaviorVerifier(
+        name,
+        combined_caps,
+        proposals_by_key,
+        old_records,
+        additional_packages=combined_packages,
+    )
+    for ref, facts in sorted(required.items()):
+        raw, digest = read_aar(files[ref])
+        if expected_digests is not None:
+            require(digest == expected_digests[ref], f"{name}: AAR changed during analysis")
+        if ref in old_records:
+            require(digest == old_records[ref]["aarSha256"], f"Changed AAR digest for {ref}")
+        cache_key = (digest, frozenset(facts), component_key)
+        cached = inspect_cache.get(cache_key)
+        if cached is None:
+            cached = inspect_aar(raw, facts, components)
+            inspect_cache[cache_key] = cached
+        record = dict(cached)
+        verifier.verify_release(ref, record, raw, digest)
+        records[ref] = record
+    verifier.finish()
     merge_history(root, module, records, rule_ids)
     if "components" in module:
         module["components"] = {
@@ -184,22 +259,20 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
             for name, record in sorted(module["components"].items())
         }
     module["variants"] = dict(sorted(module["variants"].items()))
-    checked = verify_sdk(root, parse_module(module, rule_ids, source), records)
-    compile_catalog(verified | {name: checked})
-    changes = {source: yaml_text(module), proof: json_text(group_releases(records))}
-    previous = {}
+    normalized = parse_module(module, rule_ids, source)
+    unprovided = old_records.keys() - required.keys()
     try:
-        for relative, text in changes.items():
-            path = root / relative
-            previous[path] = path.read_bytes() if path.exists() else None
-            write_text(path, text)
-    except OSError:
-        for path, raw in previous.items():
-            if raw is None:
-                path.unlink(missing_ok=True)
-            else:
-                path.write_bytes(raw)
+        checked = verify_sdk(root, normalized, records)
+    except RuleError as exc:
+        message = str(exc)
+        if combined_caps and any(message.startswith(f"{ref}: ") for ref in unprovided):
+            raise RuleError(
+                f"{message} (unreviewed historical release; supply all AARs to re-verify capabilities)"
+            ) from exc
         raise
+    compile_catalog(verified | {name: checked})
+    changes = {source: yaml_text(normalized), proof: json_text(group_releases(records))}
+    write_changes(root, changes)
     verified[name] = checked
     return list(changes)
 

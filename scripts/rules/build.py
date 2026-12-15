@@ -91,7 +91,8 @@ def prepare_outputs(root):
     frozen = frozen_components(root)
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
-    return legacy_rules, frozen, rules, components, icons, {"rules.json": sdks.payload, "rules-v1.json": sdks.legacy_payload}
+    sdk_files = {"rules.json": sdks.payload, "rules-v2.json": sdks.v2_payload, "rules-v1.json": sdks.legacy_payload}
+    return legacy_rules, frozen, rules, components, icons, sdk_files
 
 
 def gzip_bytes(data):
