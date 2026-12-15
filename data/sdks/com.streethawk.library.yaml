@@ -2,6 +2,12 @@ id: com.streethawk.library
 name: StreetHawk
 category: marketing
 capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.streethawk.library.StreetHawk
+- kind: audience-profiling
+  allOf:
+  - class:com.streethawk.library.base.StreetHawk
 - kind: behavior-analytics
   allOf:
   - class:com.streethawk.library.AppActivityTracking

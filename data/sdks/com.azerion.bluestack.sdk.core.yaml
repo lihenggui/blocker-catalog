@@ -2,6 +2,10 @@ id: com.azerion.bluestack.sdk.core
 name: BlueStack Ads SDK
 category: advertising
 capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mngads.mediation.MNGMngPerfAdapter
+  - class:com.mngads.sdk.nativead.MNGNativeAd
 - kind: ad-serving
   allOf:
   - class:com.azerion.bluestack.RewardedVideo

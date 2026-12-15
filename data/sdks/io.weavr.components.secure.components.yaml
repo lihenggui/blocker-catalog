@@ -4,6 +4,9 @@ category: payments
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:io.weavr.components.analytics.WeavrAnalyticsTracker
+- kind: behavior-analytics
+  allOf:
   - class:io.weavr.components.internal.analytics.WeavrAnalyticsTracker
 components:
   io.weavr.components.internal.sumsub.TermsConditionsActivity: null

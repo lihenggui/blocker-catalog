@@ -27,6 +27,7 @@
       ],
       "behavior": {
         "classes": {
+          "com.relateddigital.relateddigital_android.RelatedDigital": "38b65aea984b1c5dce4e808b38c921af708dd4fd7c0f346b872edfa4e9ae57d3",
           "com.relateddigital.relateddigital_android.util.PayloadUtils": "92a5618fc821dcf4cec5698a0e4a1525a0f27b3f00c75d5bdc59505cc50338ac"
         },
         "paths": [
@@ -35,6 +36,13 @@
             "path": [
               "Lcom/relateddigital/relateddigital_android/util/PayloadUtils;->sendUtmParametersEvent(Landroid/content/Context;Lcom/relateddigital/relateddigital_android/model/Message;)V",
               "Lcom/relateddigital/relateddigital_android/RelatedDigital;->sendCampaignParameters(Landroid/content/Context;Ljava/util/HashMap;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/relateddigital/relateddigital_android/RelatedDigital;->customEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/HashMap;Landroid/app/Activity;)V",
+              "Lcom/relateddigital/relateddigital_android/network/RequestHandler;->createLoggerRequest(Landroid/content/Context;Lcom/relateddigital/relateddigital_android/model/RelatedDigitalModel;Ljava/lang/String;Ljava/util/HashMap;)V"
             ]
           }
         ]
@@ -57,9 +65,18 @@
       ],
       "behavior": {
         "classes": {
+          "com.relateddigital.relateddigital_android.RelatedDigital": "ed971a53421964b67722259af2ec4d7afc4734ee7998c0885e8901daf89f12a3",
           "com.relateddigital.relateddigital_android.util.PayloadUtils": null
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/relateddigital/relateddigital_android/RelatedDigital;->customEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/HashMap;Landroid/app/Activity;)V",
+              "Lcom/relateddigital/relateddigital_android/network/RequestHandler;->createLoggerRequest(Landroid/content/Context;Lcom/relateddigital/relateddigital_android/model/RelatedDigitalModel;Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.0.0": "a038eb246821bb5c47028729aec5e5c028ed025207fd03207d44e3d5ed2a22d9"

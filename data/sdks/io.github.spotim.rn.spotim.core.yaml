@@ -7,6 +7,10 @@ capabilities:
   - class:spotIm.core.presentation.flow.ads.AdvertisementManager
 - kind: behavior-analytics
   allOf:
+  - class:spotIm.core.analytics.AnalyticsUploadWorker
+  - class:spotIm.core.data.repository.AnalyticsRepository
+- kind: behavior-analytics
+  allOf:
   - class:spotIm.core.domain.usecase.SendEventUseCase
 variants:
   standard:

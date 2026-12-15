@@ -4,8 +4,15 @@ category: analytics
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:cloud.proxi.ProxiCloudSdkImpl
+- kind: behavior-analytics
+  allOf:
   - class:cloud.proxi.sdk.ProxiCloudSdkImpl
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.proxi.sdk.firebase.jobs.HandleFcmJob$a
 additionalPackages:
+- cloud.proxi
 - cloud.proxi.job
 - cloud.proxi.job.v23
 components:

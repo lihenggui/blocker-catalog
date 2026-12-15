@@ -17,16 +17,60 @@
         "component:activity:co.lemnisk.app.android.push.LemActivity",
         "component:service:co.lemnisk.app.android.AppDestroyCaptureService"
       ],
-      "behavior": {
-        "classes": {
-          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
-        },
-        "paths": []
-      },
       "versions": {
         "1.1.39": "b03d87a15cdfaa7777964d0e354b5ea364a1228a1a3e1a3055913e6a7877e430",
         "1.1.40": "f587d91c745ad6e3ed9c62273fd4f475f5c69b484803bdac211304462ed1936e",
         "1.1.41": "e883beac5076d2fcccdec24a57bc8156dad68ddda9ba1efa5f92bf38b7e95299"
+      },
+      "behaviorByVersion": {
+        "1.1.39": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "b99fe671a74d4106ffe79d187902558134b46d28acb1e9515a4cd189420685df",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.40": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "19dd79dc99eddd05fca3a1137790e8283842c712f505486c328856e4352a2c92",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.41": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "b42597194483e1a69ee327642a8f9cf0b1c6894b11af9e031319a0be84294d62",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -45,12 +89,6 @@
         "component:activity:co.lemnisk.app.android.inapp.Popup",
         "component:activity:co.lemnisk.app.android.push.LemActivity"
       ],
-      "behavior": {
-        "classes": {
-          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
-        },
-        "paths": []
-      },
       "versions": {
         "1.1.42": "37e2964010b5328b0b219c93af646e2019d61652233a6099ecad60fcb6b6a075",
         "1.1.43": "9312e97b9c4ae29369f62f1197eadcf5ad064fb7c04126c0936bef4cad178986",
@@ -59,6 +97,120 @@
         "1.1.48": "fd09e329657ef8cb587df4341d06d589e132e0ec7f53e5c44022164d7806e087",
         "1.1.49": "f235545d2d2c9a0c278f3c753c3b5dd4d6688921b65ac44a9433b3c388eb34e6",
         "1.1.50": "f3ebc9a06040c1abe64bd2d9e3e81cf17b222c6110ecc5ad2570dfa8dbb47fd5"
+      },
+      "behaviorByVersion": {
+        "1.1.42": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "ae64b93fdfd1529b0a8da87ecebf6d77dafbb21d002ab7f463ce82d625577183",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.43": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "a15794cc6bd771c1c8c4ba02755c5f3b071511f4dcbb9bc856115f0574f3d127",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.44": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "a15794cc6bd771c1c8c4ba02755c5f3b071511f4dcbb9bc856115f0574f3d127",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.46": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "63e220e2b882351551415bef1489241685bd11a00153dc0bbf71b88eeff0a3f3",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.48": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "a34300b7b3175a150519b483357ad8240d88e7f6f0f66fafc12421dc890ee416",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.49": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "a34300b7b3175a150519b483357ad8240d88e7f6f0f66fafc12421dc890ee416",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.50": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "e76822068c2f1b6639ac734d6c9d1065128b1b0fc44e6a9241b8d545e0008943",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -79,16 +231,60 @@
         "component:activity:co.lemnisk.app.android.inapp.Popup",
         "component:activity:co.lemnisk.app.android.push.LemActivity"
       ],
-      "behavior": {
-        "classes": {
-          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
-        },
-        "paths": []
-      },
       "versions": {
         "1.1.51": "81231f5f2849953e718cdb630c30a47fc28520a947bf0d7cd461359596ba6e5d",
         "1.1.52": "18e4f280f61205a2ed80b0950a17921cb51f2f610eff21d7aebff9d498043ddb",
         "1.1.54": "981f7666d369a04091a365e5bc9abd81ece98c5a2dcecb77d3de9405a365e650"
+      },
+      "behaviorByVersion": {
+        "1.1.51": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "0958bae25d01cc15e6a47ec1db69075ccd8060676c9724d44723706369f55824",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.52": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "bcb57ec3eab30cc77f66cfedd0ef6023df21ecb8815a312bd345d1797d8857b5",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.54": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "54d64d974039f221412b4f3bd3aa840c03a2d44a6b9ed79a90e0339be3dde5ca",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -110,18 +306,94 @@
         "component:activity:co.lemnisk.app.android.push.LemActivity",
         "component:service:co.lemnisk.app.android.push.LemIntentService"
       ],
-      "behavior": {
-        "classes": {
-          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
-        },
-        "paths": []
-      },
       "versions": {
         "1.1.55": "7632fcb1422b939025fd262749185f85897fba8a2327ef59f57c5fe1bf492395",
         "1.1.56": "35d2f0128f3173e0f72411a2bd071af7831bd0772b4afce92eeaaa4aa11a9d6e",
         "1.1.57": "28a8bbe007ac32a6cfd5cde2fe174afc55d8179aa0a61b521c9c223661bae596",
         "1.1.58": "879dc5bf40bf3ab42b3157095dc8cb2492916067b4e8fc8898df20e15f5961c4",
         "1.1.59": "fc824ca63c441b871aea3a2b512c509aa3695d55c84b17bb56a88b39f7a00cb1"
+      },
+      "behaviorByVersion": {
+        "1.1.55": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "312cac64af120f36110150ad779bca3931f5c1e4abda49371748da7893729f65",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.56": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "dd9092de543f1beb0a9a31d40575edce0d67c6fe583010ac074807c7e41bcf42",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.57": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "d1c3424568fbeb627e6df8e378498928cd6c7cc905b97b416c8ee3a6308565f4",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.58": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "a4012267ee66c14e92eb84401fb3cba7ed4da561ccf1ee88d8ecf8ed204aa615",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.59": {
+          "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "231d36d05be27f05e4b79557b52ae12e563b7b06e6195e37b1f42323008cc006",
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -155,9 +427,18 @@
       "behaviorByVersion": {
         "1.2.0": {
           "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "1d14fa7074d0cb125a95e9d960bebabf3911a8e02b2b69b90a38cd50ff6c773f",
             "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": "4c8982a69500603fe546af94c9521da114ca81963eac0fb16a3047b19c97a002"
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -169,9 +450,18 @@
         },
         "1.2.1": {
           "classes": {
+            "co.lemnisk.app.android.LemniskHelper": "e55a044f89311d02fd040e5a660f9c152346975e2146372f454684efcb53cd42",
             "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": "2c86723a6e074ecd0bf8dbcb3062769f48423e5cf5260e525d446b783756a8e1"
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/LemniskHelper;->logEvent(Ljava/util/HashMap;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->b(Lorg/json/JSONObject;)V",
+                "Lco/lemnisk/app/android/LemniskHelper;->parallelExecute(Landroid/os/AsyncTask;)V"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [

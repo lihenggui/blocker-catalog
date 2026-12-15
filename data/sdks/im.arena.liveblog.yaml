@@ -4,7 +4,13 @@ category: media
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1
+- kind: behavior-analytics
+  allOf:
   - class:im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1
+- kind: behavior-analytics
+  allOf:
+  - class:im.arena.liveblog.LiveBlogViewHolderPollCard
 components:
   im.arena.liveblog.seeall.SeeAll: null
 variants:

@@ -4,6 +4,9 @@ category: payments
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:com.yandex.pay.token.data.metrica.MetricaImpl
+- kind: behavior-analytics
+  allOf:
   - class:com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1
 components:
   com.yandex.pay.token.presentation.main.YPayTokenActivity: null

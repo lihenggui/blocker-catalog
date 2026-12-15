@@ -5,6 +5,12 @@ capabilities:
 - kind: ad-serving
   allOf:
   - class:com.adgem.android.internal.AdGemImpl
+- kind: ad-serving
+  allOf:
+  - class:com.adgem.android.internal.VideoAdActivity
+- kind: behavior-analytics
+  allOf:
+  - class:com.adgem.android.internal.RealGem
 components:
   com.adgem.android.internal.BootstrapContextProvider: null
   com.adgem.android.internal.EndCardActivity: null

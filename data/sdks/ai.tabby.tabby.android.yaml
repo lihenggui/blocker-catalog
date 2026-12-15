@@ -5,6 +5,9 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl
+- kind: behavior-analytics
+  allOf:
+  - class:ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl
 components:
   ai.tabby.android.internal.ui.SimpleWebActivity: null
   ai.tabby.android.internal.ui.TabbyCheckoutActivity: null

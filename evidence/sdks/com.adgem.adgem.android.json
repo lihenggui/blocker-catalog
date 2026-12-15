@@ -19,9 +19,26 @@
       ],
       "behavior": {
         "classes": {
-          "com.adgem.android.internal.AdGemImpl": null
+          "com.adgem.android.internal.AdGemImpl": null,
+          "com.adgem.android.internal.RealGem": "fb1c223a6ca646462de5870d4c06f001a75289a3252be40fceafd7577633d9bb",
+          "com.adgem.android.internal.VideoAdActivity": "f5f384da47d1e0a9f16c61fac8bbb05436277be984d2f62e9a7e7f7eb1cd0bef"
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adgem/android/internal/VideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+              "Landroid/widget/VideoView;->setVideoURI(Landroid/net/Uri;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+              "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.0.0": "fe803cfabec0bcd791ab637656e6b02dcf2a0a27ba941ae7a6a772596cc7e732",
@@ -44,17 +61,77 @@
         "component:activity:com.adgem.android.internal.offerwall.OfferWallActivity",
         "component:provider:com.adgem.android.internal.BootstrapContextProvider"
       ],
-      "behavior": {
-        "classes": {
-          "com.adgem.android.internal.AdGemImpl": null
-        },
-        "paths": []
-      },
       "versions": {
         "3.0.0": "65672e06e1fd7b03bc521b3daa5a3b45ccaf01351f7907e0e290ea2ecda3e456",
         "3.0.1": "3d5a64b10b15b98dbd91d828235294a032119e05d9b6a0f6c645abdeb8d4750d",
         "3.2.0": "e044f0091f15ee5cdc03436d2c928cd140f1b9c18fa4475c5f5335451e6be1b5",
         "3.3.0": "9c0ed662a2bfbbed9da1e945d792b736da459fc286a4b368304308126f4261b6"
+      },
+      "behaviorByVersion": {
+        "3.0.0": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": "689593cad2aff2b79b5a0f2ebbcfbc9ac4ec5130b3915d5c4033a3136b1bb7ed"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/adgem/android/internal/VideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+                "Landroid/widget/VideoView;->setVideoURI(Landroid/net/Uri;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": "689593cad2aff2b79b5a0f2ebbcfbc9ac4ec5130b3915d5c4033a3136b1bb7ed"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/adgem/android/internal/VideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+                "Landroid/widget/VideoView;->setVideoURI(Landroid/net/Uri;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.0": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": "689593cad2aff2b79b5a0f2ebbcfbc9ac4ec5130b3915d5c4033a3136b1bb7ed"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/adgem/android/internal/VideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+                "Landroid/widget/VideoView;->setVideoURI(Landroid/net/Uri;)V"
+              ]
+            }
+          ]
+        },
+        "3.3.0": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": "c33f03daae1aaf60002a4c9eb6ffc6b13b22fe18ea8454d1d0afff90d0a011e5"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/adgem/android/internal/VideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+                "Landroid/widget/VideoView;->setVideoURI(Landroid/net/Uri;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -68,12 +145,6 @@
         "component:activity:com.adgem.android.internal.offerwall.OfferwallActivity",
         "component:provider:com.adgem.android.internal.BootstrapContextProvider"
       ],
-      "behavior": {
-        "classes": {
-          "com.adgem.android.internal.AdGemImpl": null
-        },
-        "paths": []
-      },
       "versions": {
         "4.0.1": "2974636a89fd7b0e459c62ee1f7a7753b0017536b4b9260b552d58ee26520516",
         "4.0.2": "5277bbab9bc05bfd8caa829774cd43260840412f0efcfe94793cb98c1fdffc99",
@@ -84,6 +155,152 @@
         "4.2.0": "f675c128859af7fc31cb18fd2372ddd577edc32566dea4b110fda9efd0cdcd54",
         "4.2.2": "d5c615d27143caf49ec28af6825afaef1ceeeea3a90e76a262d6e14aa8293fcd",
         "4.2.3": "a53a476d13cb6257506ad9c32723b290523d431453899e0079fce3f1b466df34"
+      },
+      "behaviorByVersion": {
+        "4.0.1": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "09c8be884a9473db4edc3dd4060f281e7e8672a7d5b0bfdc65a9027b48ff35f3",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.0.2": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "09c8be884a9473db4edc3dd4060f281e7e8672a7d5b0bfdc65a9027b48ff35f3",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.0.3": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "09c8be884a9473db4edc3dd4060f281e7e8672a7d5b0bfdc65a9027b48ff35f3",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.1.10": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "ab155e33832ea8b834f49bce15cfbfb0046dac5318b4b1709383ab21d2d97c04",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.1.11": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "ab155e33832ea8b834f49bce15cfbfb0046dac5318b4b1709383ab21d2d97c04",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.1.9": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "09c8be884a9473db4edc3dd4060f281e7e8672a7d5b0bfdc65a9027b48ff35f3",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "22fbb327ecfb0b5af6aa815ee7b57e7a3782000c33768490ed5d29f90c04912a",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.2.2": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "326052699b4de83553d3e20ae39e33c96913d9ab072f704856868cf1520ef126",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.2.3": {
+          "classes": {
+            "com.adgem.android.internal.AdGemImpl": null,
+            "com.adgem.android.internal.RealGem": "d6fdc57c9f8fa06ccf505cd459e3600e6a80246603049f1b223b399d8fd0a18d",
+            "com.adgem.android.internal.VideoAdActivity": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adgem/android/internal/RealGem;->onSessionStart()V",
+                "Lcom/adgem/android/internal/transport/RetrofitService;->trackSession()Lretrofit2/Call;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -106,7 +323,9 @@
       "behaviorByVersion": {
         "5.0.0": {
           "classes": {
-            "com.adgem.android.internal.AdGemImpl": "82b5aab08a69ef8e74b7c12a787fc958bd135ffc2caf58d1d082cb0a65584725"
+            "com.adgem.android.internal.AdGemImpl": "82b5aab08a69ef8e74b7c12a787fc958bd135ffc2caf58d1d082cb0a65584725",
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": null
           },
           "paths": [
             {
@@ -120,7 +339,9 @@
         },
         "5.4.1": {
           "classes": {
-            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d"
+            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d",
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": null
           },
           "paths": [
             {
@@ -134,7 +355,9 @@
         },
         "5.4.2": {
           "classes": {
-            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d"
+            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d",
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": null
           },
           "paths": [
             {
@@ -148,7 +371,9 @@
         },
         "5.5.3": {
           "classes": {
-            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d"
+            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d",
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": null
           },
           "paths": [
             {
@@ -162,7 +387,9 @@
         },
         "6.0.0": {
           "classes": {
-            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d"
+            "com.adgem.android.internal.AdGemImpl": "0bc3071a753fb9a46d82985188870db5288aa4c488e3f1e85189e17c0cdd956d",
+            "com.adgem.android.internal.RealGem": null,
+            "com.adgem.android.internal.VideoAdActivity": null
           },
           "paths": [
             {

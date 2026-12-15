@@ -5,6 +5,9 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:io.karte.android.notifications.internal.MessageClickTracker
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.notifications.internal.track.ClickTracker
 components:
   io.karte.android.notifications.MessageReceiveActivity: null
   io.karte.android.notifications.MessageReceiver: null

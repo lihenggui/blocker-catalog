@@ -31,6 +31,8 @@
       "behaviorByVersion": {
         "1.22.2": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -53,6 +55,8 @@
         },
         "1.22.3": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -75,6 +79,8 @@
         },
         "1.22.4": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -97,6 +103,8 @@
         },
         "1.22.5": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -119,6 +127,8 @@
         },
         "1.22.6": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -141,6 +151,8 @@
         },
         "1.22.7": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -163,6 +175,8 @@
         },
         "1.22.8": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": null,
+            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
             "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
           },
@@ -185,94 +199,237 @@
         },
         "2.4.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
+            "spotIm.core.data.repository.AnalyticsRepository": "f8bd39200051ac6d26b0a3512f3c5ab0b73f1edc03048177d063f47d33bb6ccf",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
+            "spotIm.core.data.repository.AnalyticsRepository": "f8bd39200051ac6d26b0a3512f3c5ab0b73f1edc03048177d063f47d33bb6ccf",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.2": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
+            "spotIm.core.data.repository.AnalyticsRepository": "f8bd39200051ac6d26b0a3512f3c5ab0b73f1edc03048177d063f47d33bb6ccf",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.3": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
+            "spotIm.core.data.repository.AnalyticsRepository": "f8bd39200051ac6d26b0a3512f3c5ab0b73f1edc03048177d063f47d33bb6ccf",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.4": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "bf7699508ebec016ab105b390c29a453c529a7863059a9b24ff7d4c3d1117a24",
+            "spotIm.core.data.repository.AnalyticsRepository": "aefc9230cfd6a86ae3ded2ccba46e0342d5a475bf4d01592f867c3d2fe922127",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.5": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "bad4dba522af3afd23210ac2db444b31f22eeff5d93e0225454e6b8530d022c5",
+            "spotIm.core.data.repository.AnalyticsRepository": "5bd21eddb195bf55fc5ceee555e285752689d2b0ee088b47d7aa53162e69a67a",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.6": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "bad4dba522af3afd23210ac2db444b31f22eeff5d93e0225454e6b8530d022c5",
+            "spotIm.core.data.repository.AnalyticsRepository": "5bd21eddb195bf55fc5ceee555e285752689d2b0ee088b47d7aa53162e69a67a",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.6.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "31a78646545c1aa9073393813b9354d27875ae75b152b6a8a9ee41acc88c803b",
+            "spotIm.core.data.repository.AnalyticsRepository": "950dd96fb43248b337707d55834a1113e45528f5aaccb7d97bba059dc61f1b9b",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.1.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "2afa0242e9df6bd62c52d615896544f4fcd720ddf49932aca6f15828b7b55962",
+            "spotIm.core.data.repository.AnalyticsRepository": "d598e1aaf6e00b3ee2e6dbd46eaeb24e2594771288ca2f7cc4abaedb591bc215",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.2.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "2afa0242e9df6bd62c52d615896544f4fcd720ddf49932aca6f15828b7b55962",
+            "spotIm.core.data.repository.AnalyticsRepository": "d598e1aaf6e00b3ee2e6dbd46eaeb24e2594771288ca2f7cc4abaedb591bc215",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.2.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "2afa0242e9df6bd62c52d615896544f4fcd720ddf49932aca6f15828b7b55962",
+            "spotIm.core.data.repository.AnalyticsRepository": "d598e1aaf6e00b3ee2e6dbd46eaeb24e2594771288ca2f7cc4abaedb591bc215",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.2.2-alpha": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "2afa0242e9df6bd62c52d615896544f4fcd720ddf49932aca6f15828b7b55962",
+            "spotIm.core.data.repository.AnalyticsRepository": "d598e1aaf6e00b3ee2e6dbd46eaeb24e2594771288ca2f7cc4abaedb591bc215",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.3.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "2afa0242e9df6bd62c52d615896544f4fcd720ddf49932aca6f15828b7b55962",
+            "spotIm.core.data.repository.AnalyticsRepository": "d598e1aaf6e00b3ee2e6dbd46eaeb24e2594771288ca2f7cc4abaedb591bc215",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         }
       }
     },
@@ -307,10 +464,20 @@
       "behaviorByVersion": {
         "2.1.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "506d4048f90589c0db30b8f484d791a205fa1116c1c1f17c4e150ba2ce3e3f86",
+            "spotIm.core.data.repository.AnalyticsRepository": "1076c4d15916e04cff274627cfcdf49244e97b4a88b364450090b15f4ae66661",
             "spotIm.core.domain.usecase.SendEventUseCase": "3ffd1d4f3091c4f1745aca1144d12603a7356397033fbae24b48fc77e0b95d23",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -322,10 +489,20 @@
         },
         "2.1.2": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "506d4048f90589c0db30b8f484d791a205fa1116c1c1f17c4e150ba2ce3e3f86",
+            "spotIm.core.data.repository.AnalyticsRepository": "1076c4d15916e04cff274627cfcdf49244e97b4a88b364450090b15f4ae66661",
             "spotIm.core.domain.usecase.SendEventUseCase": "a32ef52776ca9d4eaa571ef3c3cd20bfbd9f44693987da8a4987b293b6b8db3b",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -337,10 +514,20 @@
         },
         "2.2.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "506d4048f90589c0db30b8f484d791a205fa1116c1c1f17c4e150ba2ce3e3f86",
+            "spotIm.core.data.repository.AnalyticsRepository": "1076c4d15916e04cff274627cfcdf49244e97b4a88b364450090b15f4ae66661",
             "spotIm.core.domain.usecase.SendEventUseCase": "e0d10c574d61dc99e3198f42ac7242e072dfa7fd732569310b5be752b5bed9a9",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -352,10 +539,20 @@
         },
         "2.2.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "9a8a7200b3b77b8385800ab69eefbb7a3a8e2ba8daa2e560f560bff35c730d29",
+            "spotIm.core.data.repository.AnalyticsRepository": "3b6bb1f3dcf494e7d51acedf34ac73c0e09a7564fffea1cd6d77ed8ef3cc1979",
             "spotIm.core.domain.usecase.SendEventUseCase": "788ba99d5fad24545e1471a9307d1768b58487ab6fbabd910188fdafbaf1812b",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -367,10 +564,20 @@
         },
         "2.2.2": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "9a8a7200b3b77b8385800ab69eefbb7a3a8e2ba8daa2e560f560bff35c730d29",
+            "spotIm.core.data.repository.AnalyticsRepository": "3b6bb1f3dcf494e7d51acedf34ac73c0e09a7564fffea1cd6d77ed8ef3cc1979",
             "spotIm.core.domain.usecase.SendEventUseCase": "f849057da461806c1588d993c0757afb7b1aa7a55c147d974178691d46f2096f",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -382,10 +589,20 @@
         },
         "2.2.3": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "9a8a7200b3b77b8385800ab69eefbb7a3a8e2ba8daa2e560f560bff35c730d29",
+            "spotIm.core.data.repository.AnalyticsRepository": "3b6bb1f3dcf494e7d51acedf34ac73c0e09a7564fffea1cd6d77ed8ef3cc1979",
             "spotIm.core.domain.usecase.SendEventUseCase": "6989ae68a5625d03c8731c014f2221c2e553f97cd3c63abdc99868ef1e113205",
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
           "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -397,101 +614,255 @@
         },
         "2.3.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "8fd15fc7d95c88f8fdcb9a4588d21bf2b8190351f4fd63c464581a7e82594a42",
+            "spotIm.core.data.repository.AnalyticsRepository": "ab933d7d637e92d5dd835726a6b10c51cc357e57a6ac5d81669d75ebed451aa9",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.3.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "8fd15fc7d95c88f8fdcb9a4588d21bf2b8190351f4fd63c464581a7e82594a42",
+            "spotIm.core.data.repository.AnalyticsRepository": "ab933d7d637e92d5dd835726a6b10c51cc357e57a6ac5d81669d75ebed451aa9",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.3.2": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "8fd15fc7d95c88f8fdcb9a4588d21bf2b8190351f4fd63c464581a7e82594a42",
+            "spotIm.core.data.repository.AnalyticsRepository": "ab933d7d637e92d5dd835726a6b10c51cc357e57a6ac5d81669d75ebed451aa9",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.3.3": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
+            "spotIm.core.data.repository.AnalyticsRepository": "ab933d7d637e92d5dd835726a6b10c51cc357e57a6ac5d81669d75ebed451aa9",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
+            "spotIm.core.data.repository.AnalyticsRepository": "f8bd39200051ac6d26b0a3512f3c5ab0b73f1edc03048177d063f47d33bb6ccf",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "931aa3bc993122126030f5cc0463ba432cf04bdc908577d2163a95297863ef0d",
+            "spotIm.core.data.repository.AnalyticsRepository": "c7f5f8048c6f93ac84cb7a9d5ccb687a929a3da203aea8733138c91d09bf877a",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.2": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "bf7699508ebec016ab105b390c29a453c529a7863059a9b24ff7d4c3d1117a24",
+            "spotIm.core.data.repository.AnalyticsRepository": "aefc9230cfd6a86ae3ded2ccba46e0342d5a475bf4d01592f867c3d2fe922127",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.4.3": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "bf7699508ebec016ab105b390c29a453c529a7863059a9b24ff7d4c3d1117a24",
+            "spotIm.core.data.repository.AnalyticsRepository": "aefc9230cfd6a86ae3ded2ccba46e0342d5a475bf4d01592f867c3d2fe922127",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "2.5.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "bf7699508ebec016ab105b390c29a453c529a7863059a9b24ff7d4c3d1117a24",
+            "spotIm.core.data.repository.AnalyticsRepository": "aefc9230cfd6a86ae3ded2ccba46e0342d5a475bf4d01592f867c3d2fe922127",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.0.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "a2018e2b15325915b5b213e87d80171acd1897ca44cf929a8f9eda8ce251792b",
+            "spotIm.core.data.repository.AnalyticsRepository": "eafce9cf3fa83695326a8cde0eb046df6db337aff1b2d4e249af8e424e6e8f86",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.1.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "a2018e2b15325915b5b213e87d80171acd1897ca44cf929a8f9eda8ce251792b",
+            "spotIm.core.data.repository.AnalyticsRepository": "eafce9cf3fa83695326a8cde0eb046df6db337aff1b2d4e249af8e424e6e8f86",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.2.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "a2018e2b15325915b5b213e87d80171acd1897ca44cf929a8f9eda8ce251792b",
+            "spotIm.core.data.repository.AnalyticsRepository": "eafce9cf3fa83695326a8cde0eb046df6db337aff1b2d4e249af8e424e6e8f86",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.2.1": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "a2018e2b15325915b5b213e87d80171acd1897ca44cf929a8f9eda8ce251792b",
+            "spotIm.core.data.repository.AnalyticsRepository": "eafce9cf3fa83695326a8cde0eb046df6db337aff1b2d4e249af8e424e6e8f86",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         },
         "3.3.0": {
           "classes": {
+            "spotIm.core.analytics.AnalyticsUploadWorker": "a2018e2b15325915b5b213e87d80171acd1897ca44cf929a8f9eda8ce251792b",
+            "spotIm.core.data.repository.AnalyticsRepository": "eafce9cf3fa83695326a8cde0eb046df6db337aff1b2d4e249af8e424e6e8f86",
             "spotIm.core.domain.usecase.SendEventUseCase": null,
             "spotIm.core.presentation.flow.ads.AdvertisementManager": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "LspotIm/core/analytics/AnalyticsUploadWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvents(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "LspotIm/core/data/remote/datasource/AnalyticsRemoteDataSource;->sendEventsBatch(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
         }
       }
     }

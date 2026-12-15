@@ -11,12 +11,6 @@
         "component:activity:com.paypal.pyplcheckout.ui.feature.home.activities.PYPLInitiateCheckoutActivity",
         "component:activity:com.paypal.pyplcheckout.ui.feature.threeds.ThreeDS20Activity"
       ],
-      "behavior": {
-        "classes": {
-          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null
-        },
-        "paths": []
-      },
       "versions": {
         "0.112.0": "37a68b7c0117205ce1b57d47a8becb21bb9472cfe89941c59c5989b2495f1ccf",
         "0.112.2": "4d9d28f11ba0ceee428515041946bdb94361f8dcefa2116a1dfcb56376640bb3",
@@ -28,6 +22,158 @@
         "1.3.0": "76b273bf613c2ab74bdaf7aada61c33b2ccc78ead322f0f10b03c756418863b0",
         "1.3.1": "2e860a7ead098eb6d0286a1c62735b6cd9700b00fd08aabdbf2636854902a1d4",
         "1.3.2": "37a9b7c59f78501cb6137d12f05b6e8ab477f77c518a90d7dd21d5efbe155414"
+      },
+      "behaviorByVersion": {
+        "0.112.0": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d56df30f0b3df49d02300eba26cafdb63b957c4d53b7e294f43210ee23ac4161"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "0.112.2": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d56df30f0b3df49d02300eba26cafdb63b957c4d53b7e294f43210ee23ac4161"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "0.8.14": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d56df30f0b3df49d02300eba26cafdb63b957c4d53b7e294f43210ee23ac4161"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.0.0": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d56df30f0b3df49d02300eba26cafdb63b957c4d53b7e294f43210ee23ac4161"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.0": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "c1c70cc341bbe6e0671f2baa949921281e5089576575a57dba5341a13a179cfd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.2.0": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d630507966dca85d7c56dca4c3bf30cd596e579d084f3ecb7b05c584c4fbd4e7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.2.1": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d630507966dca85d7c56dca4c3bf30cd596e579d084f3ecb7b05c584c4fbd4e7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.3.0": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d630507966dca85d7c56dca4c3bf30cd596e579d084f3ecb7b05c584c4fbd4e7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.3.1": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d630507966dca85d7c56dca4c3bf30cd596e579d084f3ecb7b05c584c4fbd4e7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.3.2": {
+          "classes": {
+            "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null,
+            "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": "d630507966dca85d7c56dca4c3bf30cd596e579d084f3ecb7b05c584c4fbd4e7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/repository/AmplitudeRepository;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/paypal/pyplcheckout/instrumentation/amplitude/api/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/instrumentation/amplitude/models/AmplitudeSession;Ljava/lang/String;Lorg/json/JSONObject;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -42,7 +188,8 @@
       ],
       "behavior": {
         "classes": {
-          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": "71ee1dde4bea7231869bbfcbc156f5ba86577fccd1958facfaa570a4e9e08e77"
+          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": "71ee1dde4bea7231869bbfcbc156f5ba86577fccd1958facfaa570a4e9e08e77",
+          "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": null
         },
         "paths": [
           {
@@ -71,7 +218,8 @@
       ],
       "behavior": {
         "classes": {
-          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": "ec83eec3d1f3b8ff0bfd34c40d65617e42f8c9cb5a4aebe07aead532a39b126c"
+          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": "ec83eec3d1f3b8ff0bfd34c40d65617e42f8c9cb5a4aebe07aead532a39b126c",
+          "com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository": null
         },
         "paths": [
           {

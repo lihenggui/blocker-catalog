@@ -11,15 +11,41 @@
         "component:activity:co.roverlabs.sdk.ui.CardListActivity",
         "component:receiver:co.roverlabs.sdk.RoverReceiver"
       ],
-      "behavior": {
-        "classes": {
-          "co.roverlabs.sdk.model.RVCustomer": null
-        },
-        "paths": []
-      },
       "versions": {
         "0.1.0": "27f71a255bf3fbf9264aeecf788eb126974ab46abd554964407a07aae2c65cbc",
         "0.1.1": "638c96239ebcf96e4bfd7316340e21ca033b94c03ad8ac631c413c24e8106c4c"
+      },
+      "behaviorByVersion": {
+        "0.1.0": {
+          "classes": {
+            "co.roverlabs.sdk.events.RoverEvent": "d78e80839939284da1279132fd578ddc17abae814a679cc974a916a1bfb4e82b",
+            "co.roverlabs.sdk.model.RVCustomer": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/roverlabs/sdk/events/RoverEvent;->send(Lco/roverlabs/sdk/listeners/RoverEventSaveListener;)V",
+                "Lco/roverlabs/sdk/networks/RoverNetworkManager;->sendEventSaveRequest(Lco/roverlabs/sdk/events/RoverEvent;Lco/roverlabs/sdk/networks/RoverNetworkEventSaveListener;)V"
+              ]
+            }
+          ]
+        },
+        "0.1.1": {
+          "classes": {
+            "co.roverlabs.sdk.events.RoverEvent": "1536d75e936dacba0f5636a7be3c8119a0e55160cdc4af306f386f9cd8379996",
+            "co.roverlabs.sdk.model.RVCustomer": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/roverlabs/sdk/events/RoverEvent;->send(Lco/roverlabs/sdk/listeners/RoverEventSaveListener;)V",
+                "Lco/roverlabs/sdk/networks/RoverNetworkManager;->sendEventSaveRequest(Lco/roverlabs/sdk/events/RoverEvent;Lco/roverlabs/sdk/networks/RoverNetworkEventSaveListener;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -37,6 +63,7 @@
       ],
       "behavior": {
         "classes": {
+          "co.roverlabs.sdk.events.RoverEvent": null,
           "co.roverlabs.sdk.model.RVCustomer": "8418869b8d2f9cda8594399c480ed143607148dc03be20eea5c2c0c98ee4a061"
         },
         "paths": [
@@ -68,6 +95,7 @@
       ],
       "behavior": {
         "classes": {
+          "co.roverlabs.sdk.events.RoverEvent": null,
           "co.roverlabs.sdk.model.RVCustomer": "8418869b8d2f9cda8594399c480ed143607148dc03be20eea5c2c0c98ee4a061"
         },
         "paths": [

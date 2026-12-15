@@ -5,6 +5,10 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.view.PaymentAuthWebViewActivity
+  - class:com.stripe.android.view.PaymentAuthWebViewActivityViewModel
 components:
   com.stripe.android.challenge.confirmation.IntentConfirmationChallengeActivity: null
   com.stripe.android.challenge.passive.PassiveChallengeActivity: null

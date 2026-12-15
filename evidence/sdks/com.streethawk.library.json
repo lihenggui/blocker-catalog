@@ -11,17 +11,77 @@
         "component:service:com.streethawk.library.gcm.SimpleGCMIntentService",
         "component:service:com.streethawk.library.location.LocationService"
       ],
-      "behavior": {
-        "classes": {
-          "com.streethawk.library.AppActivityTracking": null
-        },
-        "paths": []
-      },
       "versions": {
         "1.3.3": "42e73dff79dc3d754ff58acdfea02707f484542ee6684787f2708559c87aeeba",
         "1.3.4": "ef31170bcb509c2056b6b47289ead3f81d8af36922336e6cb9c2458a704ff6b0",
         "1.3.5": "1176baf178f7e65707125bd5f553c70638a31f5eef53f6fa64823064c1552183",
         "1.3.6": "da3d9ac7e8950e58146382c8628e6c16261e949c72ee7d4c7c658bb7548f01a7"
+      },
+      "behaviorByVersion": {
+        "1.3.3": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": null,
+            "com.streethawk.library.base.StreetHawk": "668273e8a7b6cf9aa4fa6b7d10d49134ad0b8bcb50c5538d798045d45f71b6ea"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/base/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
+        },
+        "1.3.4": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": null,
+            "com.streethawk.library.base.StreetHawk": "8c2540b3053c3af73e36c4ce61659431689625fae82e31cfd71c6584dabcb980"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/base/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
+        },
+        "1.3.5": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": null,
+            "com.streethawk.library.base.StreetHawk": "77c9bb59e70fccc06f8f71104bc8dce6bedc0aa1afd37a842cea0d6019b17087"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/base/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
+        },
+        "1.3.6": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": null,
+            "com.streethawk.library.base.StreetHawk": "0ce42281dac6322999ee8c0e58c8fbb540dc6322053194a096e79418f517b601"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/base/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -38,9 +98,19 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": null
+          "com.streethawk.library.AppActivityTracking": null,
+          "com.streethawk.library.StreetHawk": null,
+          "com.streethawk.library.base.StreetHawk": "498e02c110125e66a67e1701e93d11634f452c7d44ce4026f0f7f63ba9011f92"
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/base/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.4.0": "ccfb6e2be8e76399d71fa8ff34297008713a3b312c600efe4a49043339874c47"
@@ -60,9 +130,19 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": null
+          "com.streethawk.library.AppActivityTracking": null,
+          "com.streethawk.library.StreetHawk": null,
+          "com.streethawk.library.base.StreetHawk": "d6cbd4304a1f24ac4fae38645f1675fa8ad33dd7e5f1a906b8b598db18a47b33"
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/base/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.4.1": "9aeabfffe8aa971b61eba4f1c3e43e08b160ab496ed025122d9dda32585ce0e7"
@@ -83,9 +163,18 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": "ecf887065245b89480878c4eb5937185362a46750255b9f27f1cc42fa7e2d6c5"
+          "com.streethawk.library.AppActivityTracking": "ecf887065245b89480878c4eb5937185362a46750255b9f27f1cc42fa7e2d6c5",
+          "com.streethawk.library.StreetHawk": "699035827230535712f3d1fa8a5cf97fe062c43f96faa9420ef3bf8437c57bb7",
+          "com.streethawk.library.base.StreetHawk": null
         },
         "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          },
           {
             "kind": "behavior-analytics",
             "path": [
@@ -115,9 +204,19 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": null
+          "com.streethawk.library.AppActivityTracking": null,
+          "com.streethawk.library.StreetHawk": "0c44ce8c3da1f25051fb56078b806cf6c9ca428234fe3136314aa16b73c3b3af",
+          "com.streethawk.library.base.StreetHawk": null
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.4.3": "6917ffcb0413400cb27325b97798920f5ad845113ce88efb8f7abe0fb1006abb"
@@ -140,9 +239,19 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": null
+          "com.streethawk.library.AppActivityTracking": null,
+          "com.streethawk.library.StreetHawk": "955c4c0cd0bd21cbc22af96a08ea40e5602fb43d1119c0f5f27f846bbe286a45",
+          "com.streethawk.library.base.StreetHawk": null
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.5.0": "6a338722599d76b4654802476682cd3581e57c124e0a4438447b33ea582e9111"
@@ -166,9 +275,19 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": null
+          "com.streethawk.library.AppActivityTracking": null,
+          "com.streethawk.library.StreetHawk": "f95293daaff108c8e7b3685fce08a7308948640fce92e45faa41d2b8c644ae2b",
+          "com.streethawk.library.base.StreetHawk": null
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.5.2": "7a20966f802774de0fb1252048143666810eadc455558b22b5df78cd8ae9095b"
@@ -191,9 +310,19 @@
       ],
       "behavior": {
         "classes": {
-          "com.streethawk.library.AppActivityTracking": null
+          "com.streethawk.library.AppActivityTracking": null,
+          "com.streethawk.library.StreetHawk": "ca7224ea8a2914576961cf1028cf069fe7fb1c3456d3b9082f42e9a430ca3865",
+          "com.streethawk.library.base.StreetHawk": null
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+              "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.5.3": "40d316d6b678f205778b297c10b93a7022bbdc6124f6fdecfae012bc3a8d1701"
@@ -223,9 +352,18 @@
       "behaviorByVersion": {
         "1.6.0": {
           "classes": {
-            "com.streethawk.library.AppActivityTracking": "76b1e3d913dc8067d1e82df0e0a717bd4b1d882c66a89182dab06ae745803d21"
+            "com.streethawk.library.AppActivityTracking": "76b1e3d913dc8067d1e82df0e0a717bd4b1d882c66a89182dab06ae745803d21",
+            "com.streethawk.library.StreetHawk": "489e4c98ffc00eb2400b54a6851596ef4cc5a93b423562176406930a21ec8c3a",
+            "com.streethawk.library.base.StreetHawk": null
           },
           "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            },
             {
               "kind": "behavior-analytics",
               "path": [
@@ -237,9 +375,19 @@
         },
         "1.6.1": {
           "classes": {
-            "com.streethawk.library.AppActivityTracking": null
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": "8a193fe059837555889fd67908da35f17de118887d8defe535a7a78f0c2d3ab5",
+            "com.streethawk.library.base.StreetHawk": null
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
         }
       }
     },
@@ -261,15 +409,43 @@
         "component:service:com.streethawk.library.StreethawkBeaconService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
-      "behavior": {
-        "classes": {
-          "com.streethawk.library.AppActivityTracking": null
-        },
-        "paths": []
-      },
       "versions": {
         "1.6.2": "c47a31470b44675b95bd5951a9b409d62836ff25c57e2d68f524d223ff66d0ae",
         "1.6.3": "2428526ad61240b99395c81638a2d78b5d6959a6218704c2d7d812fb09f46936"
+      },
+      "behaviorByVersion": {
+        "1.6.2": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": "a3b6bb1e3a7c4140d4e634688bc4ec6d5b55cb14e1c0f3ea7e74abc030de20b4",
+            "com.streethawk.library.base.StreetHawk": null
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
+        },
+        "1.6.3": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null,
+            "com.streethawk.library.StreetHawk": "b8a0acd625bc04889d0699e05e9bc1fe604c225a21580e0c02317386964b34e9",
+            "com.streethawk.library.base.StreetHawk": null
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/streethawk/library/StreetHawk;->tagNumeric(Ljava/lang/String;D)Z",
+                "Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
