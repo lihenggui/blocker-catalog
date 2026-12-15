@@ -22,3 +22,6 @@ variants:
       - 1.6.5
     allOf:
     - class:org.radarbase.passive.phone.usage.PhoneUsageManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/radarbase/passive/phone/usage/PhoneUsageManager;->start(Ljava/util/Set;)V

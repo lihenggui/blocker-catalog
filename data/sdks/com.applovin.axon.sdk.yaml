@@ -9,7 +9,34 @@ components:
 sharedComponents:
 - com.applovin.sdk.AppLovinInitProvider
 variants:
-  api-85a0a3c14d:
+  api-1d18d259a4:
+    sources:
+      com.applovin:axon-sdk:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+    allOf:
+    - class:com.applovin.sdk.Axon
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/Axon;->initialize(Ljava/lang/String;Lcom/applovin/sdk/Axon$InitializationListener;)V
+    - route: deferred
+      entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance()Lcom/applovin/sdk/Axon;
+  api-a93813cfb1:
+    sources:
+      com.applovin:axon-sdk:
+      - 1.0.4
+      - 1.0.6
+      - 1.1.0
+    allOf:
+    - class:com.applovin.sdk.Axon
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/Axon;->initialize(Lcom/applovin/sdk/AxonInitializationConfiguration;Lcom/applovin/sdk/Axon$InitializationListener;)V
+    - route: deferred
+      entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance()Lcom/applovin/sdk/Axon;
+  standard:
     sources:
       com.applovin:axon-sdk:
       - 1.2.0
@@ -20,20 +47,7 @@ variants:
     allOf:
     - class:com.applovin.sdk.Axon
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/Axon;->initialize(Lcom/applovin/sdk/AxonInitializationConfiguration;Lcom/applovin/sdk/Axon$InitializationListener;)V
     - route: deferred
       entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance(Landroid/content/Context;)Lcom/applovin/sdk/Axon;
-  standard:
-    sources:
-      com.applovin:axon-sdk:
-      - 1.0.0
-      - 1.0.1
-      - 1.0.2
-      - 1.0.3
-      - 1.0.4
-      - 1.0.6
-      - 1.1.0
-    allOf:
-    - class:com.applovin.sdk.Axon
-    initialization:
-    - route: deferred
-      entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance()Lcom/applovin/sdk/Axon;

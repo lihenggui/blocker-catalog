@@ -38,6 +38,8 @@ class SdkFixture(FixtureTest):
                     public static void start() {}
                     public static void startup() {}
                     public static Api sharedInstance(String key) { return new Api(); }
+                    public static Api getDefaultInstance() { return new Api(); }
+                    public static Api instanceWithConfig(String key) { return new Api(); }
                     public static Api getOrCreateInstance() { return new Api(); }
                     public void initialize() {}
                     public void onCreate(Api config) {}
@@ -70,6 +72,8 @@ class SdkMethodTest(SdkFixture):
         facts = inspect_aar(self.aar)["declarations"]
         self.assertIn("method:Lsample/sdk/Api;->startup()V", facts)
         self.assertIn("method:Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;", facts)
+        self.assertIn("method:Lsample/sdk/Api;->getDefaultInstance()Lsample/sdk/Api;", facts)
+        self.assertIn("method:Lsample/sdk/Api;->instanceWithConfig(Ljava/lang/String;)Lsample/sdk/Api;", facts)
         self.assertIn("method:Lsample/sdk/Api;->getOrCreateInstance()Lsample/sdk/Api;", facts)
 
     def test_given_overloads_when_verified_then_only_requested_exact_declarations_are_recorded(self):

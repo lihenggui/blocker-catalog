@@ -17,7 +17,8 @@ MAX_IDENTITY_HINTS = 256
 CANDIDATE = re.compile(
     r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|start(?:[A-Z]\w*)?|"
     r"set[Uu]p|startup|configure(?:WithCallback)?|activate|launch|bootstrap|build|install|"
-    r"sharedInstance|get(?:OrCreate)?(?:Client|Instance)|onCreate|create(?:Tracker)?|"
+    r"sharedInstance|instanceWithConfig|get(?:OrCreate|Default)?(?:Client|Instance)|"
+    r"onCreate|create(?:Tracker)?|"
     r"register(?:[A-Z]\w*)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
 )
 METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
