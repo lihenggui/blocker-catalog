@@ -1,0 +1,34 @@
+id: com.sendbird.sdk.sendbird.chat
+name: Sendbird Chat
+category: chat
+variants:
+  standard:
+    sources:
+      com.sendbird.sdk:sendbird-chat:
+      - 4.29.0
+      - 4.30.0
+      - 4.31.0
+      - 4.31.1
+      - 4.32.0
+      - 4.32.1
+      - 4.32.2
+      - 4.32.3
+      - 4.32.4
+      - 4.33.0
+      - 4.33.1
+      - 4.34.0
+      - 4.34.1
+      - 4.35.0
+      - 4.36.0
+      - 4.36.1
+      - 4.36.2
+      - 4.36.3
+      - 4.36.4
+      - 4.36.5
+    allOf:
+    - class:com.sendbird.android.internal.channel.ChannelManager
+    - class:com.sendbird.android.internal.poll.PollManager
+    - class:com.sendbird.android.internal.user.UserManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sendbird/android/SendbirdChat;->init(Lcom/sendbird/android/params/InitParams;Lcom/sendbird/android/handler/InitResultHandler;)V

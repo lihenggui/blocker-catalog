@@ -1,0 +1,32 @@
+id: io.github.the.best.is.best.klocal.notification.android
+name: KLocalNotification
+category: push-notifications
+components:
+  io.tbib.klocal_notification.NotificationReceiver: null
+  io.tbib.klocal_notification.NotificationScheduleReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.the-best-is-best:klocal-notification-android:
+      - 1.0.0
+      - 1.0.0-1-rc
+      - 1.0.0-2-rc
+      - 1.0.0-3-rc
+      - 1.0.0-4-rc
+      - 1.0.0-5-rc
+      - 1.0.0-6-rc
+      - 1.0.1
+      - 1.0.2
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.3.0
+      - 1.4.0
+      - 1.4.1
+      - 1.4.2
+      - 2.0.0
+    allOf:
+    - class:io.tbib.klocal_notification.LocalNotification
+    - class:io.tbib.klocal_notification.NotificationReceiver

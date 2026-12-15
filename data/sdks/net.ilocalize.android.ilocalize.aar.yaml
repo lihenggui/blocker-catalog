@@ -1,0 +1,25 @@
+id: net.ilocalize.android.ilocalize.aar
+name: iLocalize
+category: localization
+components:
+  net.ilocalize.logic.screenshot.mp.MediaProjectionService: null
+  net.ilocalize.logic.screenshot.mp.PermissionRequestActivity: null
+  net.ilocalize.ui.activity.EvaluateActivity: null
+  net.ilocalize.ui.activity.EvaluateAllActivity: null
+  net.ilocalize.ui.activity.ImageInfoActivity: null
+  net.ilocalize.ui.activity.PreviewActivity: null
+  net.ilocalize.ui.activity.SelectScreenshotActivity: null
+  net.ilocalize.ui.floatwindow.FloatActivity: null
+variants:
+  standard:
+    sources:
+      net.ilocalize:android-ilocalize-aar:
+      - 0.0.14
+      - 1.6.0
+      - 1.6.1
+      - 1.7.0
+    allOf:
+    - class:net.ilocalize.init.iLocalizeCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/ilocalize/init/iLocalize;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZZ)V

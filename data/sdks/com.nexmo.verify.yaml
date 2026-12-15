@@ -1,0 +1,21 @@
+id: com.nexmo.verify
+name: Vonage Verify
+category: authentication
+components:
+  com.nexmo.sdk.core.gcm.VerifyGcmListenerService: null
+  com.nexmo.sdk.core.push.NexmoFirebaseMessagingService: null
+  com.nexmo.sdk.verify.ui.CheckPhoneNumberActivity: null
+  com.nexmo.sdk.verify.ui.VerifyPhoneNumberActivity: null
+variants:
+  standard:
+    sources:
+      com.nexmo:verify:
+      - 1.0.1
+      - 1.1.0
+      - 1.2.0
+      - 2.0.0
+      - 3.0.0
+      - 4.0.0
+    allOf:
+    - class:com.nexmo.sdk.verify.client.VerifyClient
+    - class:com.nexmo.sdk.verify.core.service.CommandService

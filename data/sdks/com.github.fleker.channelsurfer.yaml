@@ -1,0 +1,29 @@
+id: com.github.fleker.channelsurfer
+name: ChannelSurfer
+category: live-tv
+components:
+  com.felkertech.channelsurfer.auto.ExoPlayerAudio: null
+  com.felkertech.channelsurfer.setup.SimpleTvSetup: null
+  com.felkertech.channelsurfer.sync.DummyAccountIgnoreActivity: null
+  com.felkertech.channelsurfer.sync.DummyAccountService: null
+  com.felkertech.channelsurfer.sync.SyncService: null
+variants:
+  standard:
+    sources:
+      com.github.fleker:channelsurfer:
+      - 0.1.0
+      - 0.1.1
+      - 0.1.2
+      - 0.2.1
+      - 0.2.11
+      - 0.2.12
+      - 0.2.16
+      - 0.2.17
+      - 0.2.18
+      - 0.2.2
+      - 0.2.20
+      - 0.2.5
+      - 0.2.6
+      - 0.2.8
+    allOf:
+    - class:com.felkertech.channelsurfer.service.TvInputProvider

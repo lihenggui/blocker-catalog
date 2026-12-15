@@ -1,0 +1,13 @@
+id: io.github.treech.netposa.component.location
+name: Netposa Location
+category: location
+components:
+  com.netposa.component.location.service.AMapLocationService: null
+  com.netposa.component.location.service.GpsLocationService: null
+variants:
+  standard:
+    sources:
+      io.github.treech:netposa-component-location:
+      - 1.0.2
+    allOf:
+    - class:com.netposa.component.location.impl.LocationServiceImpl

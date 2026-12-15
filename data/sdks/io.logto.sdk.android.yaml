@@ -1,0 +1,31 @@
+id: io.logto.sdk.android
+name: Logto
+category: authentication
+components:
+  io.logto.sdk.android.auth.logto.LogtoBrowserAuthActivity: null
+  io.logto.sdk.android.auth.logto.LogtoRedirectReceiverActivity: null
+  io.logto.sdk.android.auth.logto.LogtoWebViewAuthActivity: null
+  io.logto.sdk.android.auth.social.web.WebSocialResultActivity: null
+variants:
+  standard:
+    sources:
+      io.logto.sdk:android:
+      - 0.1.0
+      - 1.0.0
+      - 1.0.0-alpha.0
+      - 1.0.0-alpha.1
+      - 1.0.0-alpha.2
+      - 1.0.0-alpha.3
+      - 1.0.0-rc.0
+      - 1.1.0
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 3.0.0
+      - 3.0.0-beta
+    allOf:
+    - class:io.logto.sdk.android.LogtoClient

@@ -1,0 +1,18 @@
+id: br.tec.tuna.tuna.ui
+name: Tuna UI
+category: payments
+components:
+  com.tunasoftware.tunaui.TunaSelectPaymentMethodActivity: null
+  com.tunasoftware.tunaui.checkout.TunaCheckoutActivity: null
+  com.tunasoftware.tunaui.delivery.TunaSelectDeliveryActivity: null
+  com.tunasoftware.tunaui.document.TunaInformDocumentActivity: null
+  com.tunasoftware.tunaui.installment.TunaSelectInstallmentActivity: null
+variants:
+  standard:
+    sources:
+      br.tec.tuna:tuna-ui:
+      - 0.0.5
+      - 0.0.6
+      - 0.0.7
+    allOf:
+    - class:com.tunasoftware.tunaui.TunaUI

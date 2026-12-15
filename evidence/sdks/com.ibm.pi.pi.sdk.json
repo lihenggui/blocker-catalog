@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.ibm.pi:pi-sdk",
+      "namespace": "com.ibm.pisdk",
+      "declarations": [
+        "class:com.ibm.pisdk.doctypes.PIBeacon"
+      ],
+      "components": [
+        "component:service:com.ibm.pisdk.PIBeaconSensorService"
+      ],
+      "versions": {
+        "1.2.0": "647a247848e6a55b2e7b17da92c082bbcf0f164701b8c928921b6873033be936"
+      }
+    },
+    {
+      "module": "com.ibm.pi:pi-sdk",
+      "namespace": "com.ibm.pisdk",
+      "declarations": [
+        "class:com.ibm.pisdk.doctypes.PIBeacon"
+      ],
+      "components": [
+        "component:receiver:com.ibm.pisdk.onBootComplete",
+        "component:service:com.ibm.pisdk.PIBeaconSensorService"
+      ],
+      "versions": {
+        "1.3.0": "d01199da831aaa412f35da86bfce473fdb9aaf49c1ea05c6f3bc910e554a53c6"
+      }
+    }
+  ]
+}

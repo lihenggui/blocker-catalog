@@ -1,0 +1,31 @@
+id: ru.mail.notify.core
+name: Mail.ru Notify Core
+category: push-notifications
+components:
+  ru.mail.notify.core.gcm.HcmMessageHandlerService: null
+variants:
+  standard:
+    sources:
+      ru.mail:notify-core:
+      - 0.1.186-huawei-direct-push-notify-support-v181-sdk-26
+      - 0.1.186-huawei-direct-push-notify-support-v182-sdk-26
+      - 0.1.186-huawei-direct-push-notify-support-v184-sdk-26
+      - 0.1.186-huawei-direct-push-notify-support-v185-sdk-26
+      - 0.1.186-huawei-direct-push-notify-support-v188-sdk-26
+      - 0.1.186-huawei-notify-support-v170-sdk-26
+      - 0.1.186-huawei-notify-support-v171-sdk-26
+      - 0.1.186-huawei-notify-support-v172-sdk-26
+      - 0.1.186-huawei-notify-support-v174-sdk-26
+      - 0.1.186-huawei-notify-support-v175-sdk-26
+      - 0.1.186-huawei-notify-support-v176-sdk-26
+      - 0.1.186-huawei-notify-support-v177-sdk-26
+      - 0.1.186-huawei-notify-support-v178-sdk-26
+      - 0.1.186-huawei-notify-support-v179-sdk-26
+      - 0.1.186-huawei-notify-support-v180-sdk-26
+      - 0.1.186-huawei-notify-support-v181-sdk-26
+      - 0.1.186-huawei-notify-support-v182-sdk-26
+      - 0.1.186-huawei-notify-support-v184-sdk-26
+      - 0.1.186-huawei-notify-support-v185-sdk-26
+      - 0.1.186-huawei-notify-support-v188-sdk-26
+    allOf:
+    - class:ru.mail.notify.core.api.ApiManager

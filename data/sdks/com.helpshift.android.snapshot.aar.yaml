@@ -1,0 +1,114 @@
+id: com.helpshift.android.snapshot.aar
+name: Helpshift
+category: customer-support
+components:
+  com.helpshift.support.HSConversation: null
+  com.helpshift.support.HSFaqs: null
+  com.helpshift.support.HSQuestion: null
+  com.helpshift.support.HSQuestionsList: null
+  com.helpshift.support.HSSection: null
+  com.helpshift.support.ScreenshotPreviewActivity: null
+  com.helpshift.support.SearchResultActivity: null
+variants:
+  api-83490015bc:
+    sources:
+      com.helpshift:android-helpshift-aar-china:
+      - 7.8.1-china
+      com.helpshift:android-helpshift-aar-java7:
+      - 7.6.3-java7
+    allOf:
+    - class:com.helpshift.faq.FaqCore
+  api-99410e2c57:
+    sources:
+      com.helpshift:android-helpshift-withCampaigns-aar-java7:
+      - 7.6.3-withCampaigns-java7
+    allOf:
+    - class:com.helpshift.CoreApi
+  api-d27b383fec:
+    sources:
+      com.helpshift:android-helpshift-aar:
+      - 7.0.1
+      - 7.1.0
+      - 7.11.0
+      - 7.11.1
+      - 7.11.2
+      - 7.2.0
+      - 7.3.0
+      - 7.4.0
+      - 7.5.0
+      - 7.6.0
+      - 7.6.2
+      - 7.6.3
+      - 7.7.0
+      - 7.7.1
+      - 7.7.2
+      - 7.8.0
+      - 7.8.1
+      - 7.9.0
+      - 7.9.1
+      - 7.9.2
+      com.helpshift:android-helpshift-en-aar:
+      - 4.5.1
+      - 4.6.0
+      - 4.7.0
+      - 4.8.0
+      - 4.8.1
+      - 4.9.0
+      - 4.9.1
+      - 6.0.0
+      - 6.1.0
+      - 6.2.0
+      - 6.3.0
+      - 6.4.0
+      - 6.4.1
+      - 6.4.2
+      - 7.0.0
+      - 7.0.1
+      - 7.1.0
+      - 7.2.0
+      - 7.3.0
+      - 7.4.0
+      com.helpshift:android-helpshift-support-aar:
+      - 4.5.0-support
+      - 4.6.0-support
+      - 4.7.0-support
+      - 4.8.0-support
+      - 4.8.1-support
+      - 4.9.0-support
+      - 4.9.1-support
+      - 6.0.0-support
+      - 6.1.0-support
+      - 6.2.0-support
+      - 6.3.0-support
+      - 6.4.0-support
+      - 6.4.1-support
+      - 6.4.2-support
+      - 7.0.0-support
+      - 7.0.1-support
+      - 7.1.0-support
+      - 7.2.0-support
+      - 7.3.0-support
+      - 7.4.0-support
+      com.helpshift:android-helpshift-withCampaigns-aar:
+      - 7.5.0-withCampaigns
+      - 7.6.0-withCampaigns
+      - 7.6.2-withCampaigns
+      - 7.6.3-withCampaigns
+      - 7.7.0-withCampaigns
+      - 7.7.1-withCampaigns
+      - 7.7.2-withCampaigns
+      - 7.8.0-withCampaigns
+      - 7.8.1-withCampaigns
+      - 7.9.0-withCampaigns
+      - 7.9.1-withCampaigns
+      - 7.9.2-withCampaigns
+    allOf:
+    - class:com.helpshift.Core
+  standard:
+    sources:
+      com.helpshift:android-snapshot-aar:
+      - 4.0.0
+      - 4.1.1
+      - 4.2.0
+    allOf:
+    - class:com.helpshift.support.HSService

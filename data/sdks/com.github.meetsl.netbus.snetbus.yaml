@@ -1,0 +1,12 @@
+id: com.github.meetsl.netbus.snetbus
+name: SNetBus
+category: event-bus
+components:
+  org.meetsl.snetbus.receiver.NetStateChangeReceiver: null
+variants:
+  standard:
+    sources:
+      com.github.meetsl.netbus:SNetBus:
+      - '1.1'
+    allOf:
+    - class:org.meetsl.snetbus.NetBus

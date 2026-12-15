@@ -1,0 +1,36 @@
+id: com.pubscale.sdkone.core
+name: Pubscale SDKOne
+category: advertising
+components:
+  com.pubscale.sdkone.core.reporting.crash.CrashReporterService: null
+  com.pubscale.sdkone.core.reporting.crash.SupportCrashReporterService: null
+  com.pubscale.sdkone.core.uii.GreedyGameActivity: null
+variants:
+  api-2063e9ca8f:
+    sources:
+      com.pubscale.sdkone:core:
+      - 0.01-beta4
+      - '0.02'
+      - '0.03'
+      - 0.03-rc1
+      - 0.03-rc10
+      - 0.03-rc11
+      - 0.03-rc12
+      - 0.03-rc2
+      - 0.03-rc3
+      - 0.03-rc4
+      - 0.03-rc5
+      - 0.03-rc6
+      - 0.03-rc8
+      - 0.03-rc9
+      - 0.04-rc1
+      - 0.04-rc2
+      - 0.04-rc3
+    allOf:
+    - class:com.pubscale.sdkone.core.GreedyGameAds
+  api-d5f19ad3a6:
+    sources:
+      com.pubscale.sdkone:core:
+      - 0.01-beta2
+    allOf:
+    - class:com.greedygame.core.GreedyGameAds

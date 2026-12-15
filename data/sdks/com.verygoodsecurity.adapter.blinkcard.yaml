@@ -1,0 +1,17 @@
+id: com.verygoodsecurity.adapter.blinkcard
+name: VGS BlinkCard Adapter
+category: payments
+components:
+  com.verygoodsecurity.api.blinkcard.ScanActivity: null
+variants:
+  standard:
+    sources:
+      com.verygoodsecurity:adapter-blinkcard:
+      - 1.0.0
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+    allOf:
+    - class:com.verygoodsecurity.api.blinkcard.VGSBlinkCardIntentBuilder

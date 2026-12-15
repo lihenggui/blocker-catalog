@@ -1,0 +1,41 @@
+id: com.amazon.android.aps.sdk
+name: Amazon Publisher Services
+category: ads
+components:
+  com.amazon.aps.ads.activity.ApsInterstitialActivity: null
+variants:
+  api-4ac1092c8c:
+    sources:
+      com.amazon.android:aps-sdk:
+      - 10.0.0
+      - 10.1.0
+      - 10.1.1
+      - 11.0.0
+      - 11.0.1
+      - 11.0.2
+      - 11.0.4
+      - 11.1.0
+      - 11.1.1
+      - 11.1.2
+      - 11.2.0
+      - 11.2.1
+      - 11.3.0
+      - 11.3.1
+      - 12.0.0
+      - 12.0.1
+      - 12.0.2
+      - 12.0.3
+    allOf:
+    - class:com.amazon.aps.ads.Aps
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
+  api-7d06ee47a0:
+    sources:
+      com.amazon.android:aps-sdk:
+      - 9.10.4
+    allOf:
+    - class:com.amazon.aps.ads.Aps
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V

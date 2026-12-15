@@ -1,0 +1,12 @@
+id: ru.surfstudio.android.push
+name: Surf Push
+category: push-notifications
+components:
+  ru.surfstudio.android.notification.ui.notification.NotificationClickEventReceiver: null
+variants:
+  standard:
+    sources:
+      ru.surfstudio.android:push:
+      - 0.5.0
+    allOf:
+    - class:ru.surfstudio.android.notification.PushHandler

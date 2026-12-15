@@ -1,0 +1,16 @@
+id: io.asgardeo.asgardeo.android.core.auth.direct
+name: Asgardeo Android Core Auth Direct
+category: authentication
+components:
+  io.asgardeo.android.core_auth_direct.core.ui.RedirectAuthenticationManagementActivity: null
+  io.asgardeo.android.core_auth_direct.core.ui.RedirectUriReceiverActivity: null
+variants:
+  standard:
+    sources:
+      io.asgardeo:asgardeo-android-core-auth-direct:
+      - 0.1.1
+      - 0.1.2
+      - 0.1.3
+      - 0.1.4
+    allOf:
+    - class:io.asgardeo.android.core_auth_direct.core.managers.token.TokenManager

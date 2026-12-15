@@ -1,0 +1,14 @@
+id: com.swrve.sdk.android.swrve.push
+name: Swrve Push
+category: push-notifications
+components:
+  com.swrve.sdk.push.SwrvePushServiceDefaultJobIntentService: null
+  com.swrve.sdk.push.SwrvePushServiceDefaultReceiver: null
+variants:
+  standard:
+    sources:
+      com.swrve.sdk.android:swrve-push:
+      - 4.9.0
+      - 5.3.0
+    allOf:
+    - class:com.swrve.sdk.push.SwrvePushDeDuper

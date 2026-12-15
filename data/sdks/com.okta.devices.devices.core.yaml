@@ -1,0 +1,17 @@
+id: com.okta.devices.devices.core
+name: Okta Devices
+category: authentication
+components:
+  com.okta.devices.service.BindingService: null
+variants:
+  standard:
+    sources:
+      com.okta.devices:devices-core:
+      - 0.0.1
+      - 0.0.15
+      - 0.0.2
+      - 0.0.8
+      - 0.0.9
+      - 1.0.41
+    allOf:
+    - class:com.okta.devices.service.BindingService

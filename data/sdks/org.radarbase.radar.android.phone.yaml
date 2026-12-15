@@ -1,0 +1,27 @@
+id: org.radarbase.radar.android.phone
+name: Radar Phone
+category: sensing
+components:
+  org.radarbase.passive.phone.PhoneBluetoothService: null
+  org.radarbase.passive.phone.PhoneContactsListService: null
+  org.radarbase.passive.phone.PhoneLocationService: null
+  org.radarbase.passive.phone.PhoneSensorService: null
+variants:
+  standard:
+    sources:
+      org.radarbase:radar-android-phone:
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.2.5
+      - 1.4.1
+      - 1.5.1
+      - 1.5.3
+      - 1.6.0
+      - 1.6.5
+    allOf:
+    - class:org.radarbase.passive.phone.PhoneSensorManager

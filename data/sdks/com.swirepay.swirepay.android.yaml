@@ -1,0 +1,36 @@
+id: com.swirepay.swirepay.android
+name: Swirepay
+category: payments
+components:
+  com.swirepay.android_sdk.checkout.ui.activity.CheckoutActivity: null
+  com.swirepay.android_sdk.checkout.ui.activity.PaymentActionActivity: null
+  com.swirepay.android_sdk.checkout.ui.activity.PaymentStatusActivity: null
+  com.swirepay.android_sdk.ui.base.BaseActivity: null
+  com.swirepay.android_sdk.ui.create_account.CreateAccountActivity: null
+  com.swirepay.android_sdk.ui.invoice.InvoiceActivity: null
+  com.swirepay.android_sdk.ui.nativepayment.NativePaymentActivity: null
+  com.swirepay.android_sdk.ui.payment_activity.PaymentActivity: null
+  com.swirepay.android_sdk.ui.payment_button.PaymentButtonActivity: null
+  com.swirepay.android_sdk.ui.payment_method.PaymentMethodActivity: null
+  com.swirepay.android_sdk.ui.subscription_button.SubscriptionButtonActivity: null
+  com.swirepay.android_sdk.ui.token.CreateTokenActivity: null
+variants:
+  standard:
+    sources:
+      com.swirepay:swirepay-android:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.11
+      - 1.0.12
+      - 1.0.13
+      - 1.0.14
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+    allOf:
+    - class:com.swirepay.android_sdk.SwirepaySdk

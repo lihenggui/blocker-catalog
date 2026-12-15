@@ -1,0 +1,33 @@
+id: com.google.firebase.firebase.auth
+name: Firebase Authentication
+category: authentication
+components:
+  com.google.firebase.auth.internal.GenericIdpActivity: null
+  com.google.firebase.auth.internal.RecaptchaActivity: null
+variants:
+  standard:
+    sources:
+      com.google.firebase:firebase-auth:
+      - 21.0.8
+      - 21.1.0
+      - 21.2.0
+      - 21.3.0
+      - 22.0.0
+      - 22.1.0
+      - 22.1.1
+      - 22.1.2
+      - 22.2.0
+      - 22.3.0
+      - 22.3.1
+      - 23.0.0
+      - 23.1.0
+      - 23.2.0
+      - 23.2.1
+      - 24.0.0
+      - 24.0.1
+      - 24.1.0
+      - 24.2.0
+      - 25.0.0
+    allOf:
+    - class:com.google.firebase.auth.ActionCodeInfo
+    - class:com.google.firebase.auth.FirebaseUser

@@ -1,0 +1,63 @@
+id: com.pulsatehq.sdk.pulsatesdk
+name: Pulsate
+category: engagement
+components:
+  com.pulsatehq.internal.features.debug.ui.PulsateDebugActivity: null
+  com.pulsatehq.internal.features.debug.ui.inapp.PulsateDebugInAppActivity: null
+  com.pulsatehq.internal.features.debug.ui.logs.PulsateDebugLogsActivity: null
+  com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugSdkSettingsActivity: null
+  com.pulsatehq.internal.features.debug.ui.settings.PulsateDebugUserSettingsActivity: null
+  com.pulsatehq.internal.features.fcm.PulsateAckService: null
+  com.pulsatehq.internal.features.fcm.receiver.PulsateNotificationQuickReplyService: null
+  com.pulsatehq.internal.features.feed.PulsateInboxActivity: null
+  com.pulsatehq.internal.features.feed.html.ui.PulsateWebFeedActivity: null
+  com.pulsatehq.internal.features.inapp.PulsateBigInAppActivity: null
+variants:
+  api-b1876c0e8d:
+    sources:
+      com.pulsatehq.sdk:PulsateSdkDevelopment:
+      - 4.5.1
+      - 4.5.1RC2
+      - 4.5.1RC3
+      - 4.5.1RC4
+      - 4.5.1RC5
+      - 4.5.1RC6
+      - 4.5.1RC8
+      - 4.5.1RC9
+      - 4.5.5RC10
+      - 4.5.5RC11
+      - 4.5.5RC2
+      - 4.5.5RC3
+      - 4.5.5RC4
+      - 4.5.5RC5
+      - 4.5.5RC6
+      - 4.5.5RC7
+      - 4.5.5RC8
+      - 4.5.5RC9
+    allOf:
+    - class:com.pulsatehq.internal.pulsate.PulsateManager
+  standard:
+    sources:
+      com.pulsatehq.sdk:PulsateSdk:
+      - 4.7.10
+      - 4.7.11
+      - 4.7.12
+      - 4.7.13
+      - 4.7.14
+      - 4.7.15
+      - 4.7.16
+      - 4.7.17
+      - 4.7.18
+      - 4.7.19
+      - 4.7.7
+      - 4.7.8
+      - 4.8.0
+      - 4.8.1
+      - 4.8.2
+      - 4.8.3
+      - 4.8.4
+      - 4.9.0
+      - 4.9.1
+      - 4.9.2
+    allOf:
+    - class:com.pulsatehq.internal.features.feed.PulsateFeedManager

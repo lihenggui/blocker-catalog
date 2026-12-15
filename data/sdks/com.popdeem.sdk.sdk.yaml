@@ -1,0 +1,43 @@
+id: com.popdeem.sdk.sdk
+name: Popdeem
+category: social
+components:
+  com.popdeem.sdk.core.gcm.GCMBroadcastReceiver: null
+  com.popdeem.sdk.core.gcm.GCMIntentService: null
+  com.popdeem.sdk.uikit.activity.PDUIClaimActivity: null
+  com.popdeem.sdk.uikit.activity.PDUIFeedImageActivity: null
+  com.popdeem.sdk.uikit.activity.PDUIHomeFlowActivity: null
+  com.popdeem.sdk.uikit.activity.PDUIInboxActivity: null
+  com.popdeem.sdk.uikit.activity.PDUIRedeemActivity: null
+  com.popdeem.sdk.uikit.activity.PDUIScanActivity: null
+  com.popdeem.sdk.uikit.activity.PDUISelectNetworkActivity: null
+  com.popdeem.sdk.uikit.activity.PDUISettingsActivity: null
+variants:
+  standard:
+    sources:
+      com.popdeem.sdk:sdk:
+      - 0.1.21
+      - 0.2.0
+      - 0.2.1
+      - 0.2.2
+      - 0.2.3
+      - 1.1.0
+      - 1.2.2
+      - 1.2.3
+      - 1.2.4
+      - 1.2.7
+      - 1.2.7.1
+      - 1.2.8
+      - 1.2.9
+      - 1.2.9.1
+      - 1.2.9.10
+      - 1.2.9.2
+      - 1.2.9.5
+      - 1.2.9.6
+      - 1.2.9.8
+      - 1.2.9.9
+    allOf:
+    - class:com.popdeem.sdk.core.PopdeemSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/popdeem/sdk/core/PopdeemSDK;->initializeSDK(Landroid/app/Application;)V

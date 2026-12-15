@@ -1,0 +1,14 @@
+id: im.zego.zpns.huawei
+name: ZPNs Huawei
+category: push-notifications
+components:
+  im.zego.zpns_android_plugin_huawei.HuaWeiMessageService: null
+variants:
+  standard:
+    sources:
+      im.zego:zpns-huawei:
+      - 0.1.2
+      - 0.2.0
+      - 2.7.0
+    allOf:
+    - class:im.zego.zpns_android_plugin_huawei.HuaWeiPushClient

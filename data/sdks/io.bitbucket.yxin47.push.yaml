@@ -1,0 +1,13 @@
+id: io.bitbucket.yxin47.push
+name: Shineway Push
+category: push-notifications
+components:
+  com.shineway.shys.lib.push.PushReceiver: null
+  com.shineway.shys.lib.push.PushService: null
+variants:
+  standard:
+    sources:
+      io.bitbucket.yxin47:push:
+      - 1.0.0
+    allOf:
+    - class:com.shineway.shys.lib.push.PushManager

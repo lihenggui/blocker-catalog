@@ -1,0 +1,31 @@
+id: com.tune.tune.marketing.console.sdk
+name: Tune
+category: marketing
+components:
+  com.tune.TuneTracker: null
+variants:
+  api-d2bcdfcb29:
+    sources:
+      com.tune:tune-marketing-console-sdk:
+      - 6.0.0
+      - 6.0.1
+      - 6.0.2
+      - 6.0.3
+      - 6.1.0
+      - 6.1.1
+    allOf:
+    - class:com.tune.Tune
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/ITune;
+  api-eefb721a02:
+    sources:
+      com.tune:tune-marketing-console-sdk:
+      - 5.3.0
+    allOf:
+    - class:com.tune.Tune
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLcom/tune/ma/configuration/TuneConfiguration;)Lcom/tune/Tune;
+    - route: explicit
+      entryPoint: method:Lcom/tune/ma/TuneManager;->init(Landroid/content/Context;Lcom/tune/ma/configuration/TuneConfiguration;)Lcom/tune/ma/TuneManager;

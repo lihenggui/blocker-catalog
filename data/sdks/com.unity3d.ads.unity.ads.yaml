@@ -1,0 +1,63 @@
+id: com.unity3d.ads.unity.ads
+name: Unity Ads SDK
+category: advertising
+components:
+  com.unity3d.ads.adplayer.AdTaskRemovalDetectionService: null
+  com.unity3d.ads.adplayer.FullScreenWebViewDisplay: null
+variants:
+  api-90901f88be:
+    sources:
+      io.github.dumarsma:unityads-sdk:
+      - 1.0.1
+      - 2.0.0
+      - 2.0.1
+      - 2.0.10
+      - 2.0.11
+      - 2.0.12
+      - 2.0.14
+      - 2.0.15
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+      - 2.0.7
+      - 2.0.8
+      - 2.0.9
+      - 2.1.0
+      - 2.1.2
+    allOf:
+    - class:com.unity3d.ads.UnityAds
+  standard:
+    sources:
+      com.unity3d.ads:unity-ads:
+      - 4.13.2
+      - 4.14.0
+      - 4.14.1
+      - 4.14.2
+      - 4.15.0
+      - 4.15.1
+      - 4.16.0
+      - 4.16.1
+      - 4.16.2
+      - 4.16.3
+      - 4.16.4
+      - 4.16.5
+      - 4.16.6
+      - 4.17.0
+      - 4.18.0
+      - 4.18.1
+      - 4.19.0
+      - 4.20.0
+      - 4.20.1
+      - 4.21.0
+    allOf:
+    - class:com.unity3d.ads.gatewayclient.GatewayClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V

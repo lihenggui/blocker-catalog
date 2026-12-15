@@ -1,0 +1,36 @@
+id: org.dpppt.dp3t.sdk.android
+name: DP3T SDK
+category: contact-tracing
+components:
+  org.dpppt.android.sdk.internal.BootCompletedBroadcastReceiver: null
+  org.dpppt.android.sdk.internal.TracingErrorsBroadcastReceiver: null
+  org.dpppt.android.sdk.internal.nearby.ExposureNotificationBroadcastReceiver: null
+variants:
+  standard:
+    sources:
+      org.dpppt:dp3t-sdk-android:
+      - 2.2.0
+      - 2.2.0-calibration
+      - 2.3.0
+      - 2.3.0-calibration
+      - 2.3.0-dev-10
+      - 2.3.0-dev-10-calibration
+      - 2.3.0-dev-11
+      - 2.3.0-dev-11-calibration
+      - 2.3.0-dev-6
+      - 2.3.0-dev-6-calibration
+      - 2.3.0-dev-7
+      - 2.3.0-dev-7-calibration
+      - 2.3.0-dev-8
+      - 2.3.0-dev-8-calibration
+      - 2.3.1
+      - 2.3.1-calibration
+      - 2.3.2
+      - 2.3.2-calibration
+      - 2.3.2-dev-13
+      - 2.3.2-dev-13-calibration
+    allOf:
+    - class:org.dpppt.android.sdk.DP3T
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/dpppt/android/sdk/DP3T;->init(Landroid/content/Context;Lorg/dpppt/android/sdk/models/ApplicationInfo;Ljava/security/PublicKey;Z)V

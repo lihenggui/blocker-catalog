@@ -1,0 +1,12 @@
+id: com.cmcim.upush.android.upush.vivo
+name: UPush Vivo
+category: push-notifications
+components:
+  com.cmcim.upush.android.sdk.vivo.receiver.PushMessageReceiverImpl: null
+variants:
+  standard:
+    sources:
+      com.cmcim.upush.android:upush-vivo:
+      - 2.0.0
+    allOf:
+    - class:com.cmcim.upush.android.sdk.vivo.PushClient

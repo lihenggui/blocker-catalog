@@ -1,0 +1,15 @@
+id: com.github.mighty.tech.mtpay
+name: MtPay
+category: payments
+components:
+  com.mighty.mtauthpay.auth.H5AuthActivity: null
+  com.mighty.mtauthpay.pay.H5PayActivity: null
+variants:
+  standard:
+    sources:
+      com.github.mighty-tech:MtPay:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+    allOf:
+    - class:com.mighty.mtauthpay.pay.PayTask

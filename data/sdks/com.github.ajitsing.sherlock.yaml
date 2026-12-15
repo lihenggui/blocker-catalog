@@ -1,0 +1,20 @@
+id: com.github.ajitsing.sherlock
+name: Sherlock
+category: crash-reporting
+components:
+  com.singhajit.sherlock.crashes.activity.CrashActivity: null
+variants:
+  standard:
+    sources:
+      com.github.ajitsing:sherlock:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+    allOf:
+    - class:com.singhajit.sherlock.core.Sherlock
+    - class:com.singhajit.sherlock.core.investigation.CrashReporter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/singhajit/sherlock/core/Sherlock;->init(Landroid/content/Context;)V

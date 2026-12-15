@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "module": "com.nexmo:verify",
+      "namespace": "com.nexmo.sdk",
+      "declarations": [
+        "class:com.nexmo.sdk.verify.client.VerifyClient",
+        "class:com.nexmo.sdk.verify.core.service.CommandService"
+      ],
+      "components": [
+        "component:activity:com.nexmo.sdk.verify.ui.CheckPhoneNumberActivity",
+        "component:activity:com.nexmo.sdk.verify.ui.VerifyPhoneNumberActivity",
+        "component:service:com.nexmo.sdk.core.gcm.VerifyGcmListenerService"
+      ],
+      "versions": {
+        "1.0.1": "d2978a55cd7e81629921a85ef3eb0ab0be1b1d7956cf9d8a2fe567405539ca06",
+        "1.1.0": "5031f5fc4fa0accc833fe29036239d498377705008bf7d0167e865faeea30892",
+        "1.2.0": "ab828d9ef47073c186db465c3eb2bf6edf6404b0b2f2edc70e2850c24b5e13ff",
+        "2.0.0": "1622401687a635e6ef403dd4a56724d85ffbbb4b560560c141c8ab073b5d5722",
+        "3.0.0": "eb9654f386423da7b94c2e9323e749ccfff2708bf08bd03b59048bf9fadcf376"
+      }
+    },
+    {
+      "module": "com.nexmo:verify",
+      "namespace": "com.nexmo.sdk",
+      "declarations": [
+        "class:com.nexmo.sdk.verify.client.VerifyClient",
+        "class:com.nexmo.sdk.verify.core.service.CommandService"
+      ],
+      "components": [
+        "component:activity:com.nexmo.sdk.verify.ui.CheckPhoneNumberActivity",
+        "component:activity:com.nexmo.sdk.verify.ui.VerifyPhoneNumberActivity",
+        "component:service:com.nexmo.sdk.core.push.NexmoFirebaseMessagingService"
+      ],
+      "versions": {
+        "4.0.0": "7cdee965178b993f00dd4b603db88d210842cec0aa75703b6cab69def5483896"
+      }
+    }
+  ]
+}

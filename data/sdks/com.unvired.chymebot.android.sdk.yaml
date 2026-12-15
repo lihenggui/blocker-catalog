@@ -1,0 +1,15 @@
+id: com.unvired.chymebot.android.sdk
+name: Chyme SDK
+category: chat
+components:
+  com.unvired.chymesdk.activities.AudioViewActivity: null
+  com.unvired.chymesdk.activities.ChatLoginActivity: null
+  com.unvired.chymesdk.activities.ChatWindowActivity: null
+  com.unvired.chymesdk.activities.ImageViewActivity: null
+variants:
+  standard:
+    sources:
+      com.unvired:chymebot-android-sdk:
+      - 1.0.10
+    allOf:
+    - class:com.unvired.chymesdk.communicationManager.SocketManager

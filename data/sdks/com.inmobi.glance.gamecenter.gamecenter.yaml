@@ -1,0 +1,14 @@
+id: com.inmobi.glance.gamecenter.gamecenter
+name: Glance Game Center
+category: games
+components:
+  com.glance.gamecentersdk.view.GameContainerActivity: null
+  com.glance.gamecentersdk.view.GamePlayActivity: null
+  com.glance.gamecentersdk.view.WebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.inmobi.glance.gamecenter:gamecenter:
+      - 0.7.1
+    allOf:
+    - class:com.glance.gamecentersdk.GameCenterSDK

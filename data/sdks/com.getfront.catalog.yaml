@@ -1,0 +1,20 @@
+id: com.getfront.catalog
+name: Front Catalog SDK
+category: finance
+components:
+  com.getfront.catalog.ui.BrokerCatalogActivity: null
+  com.getfront.catalog.ui.FrontCatalogActivity: null
+variants:
+  standard:
+    sources:
+      com.getfront:catalog:
+      - 1.0.0-beta01
+      - 1.0.0-beta02
+      - 1.0.0-beta03
+      - 1.0.0-beta04
+      - 1.0.0-rc01
+      - 1.0.0-rc02
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:com.getfront.catalog.store.FrontAccountStore

@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.flurry.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "versions": {
+        "14.0.0": "09f648956d363b97d16ebdc7c3df56bf9a12237d50deac0f04d048caf50be1f5",
+        "14.1.0": "ac358896008234fdecd0db41a4ea0a02b641367be198925fb6c2fa94fc74fe98"
+      }
+    },
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.flurry.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:activity:com.flurry.android.marketing.messaging.notification.NotificationClickedActivity",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "versions": {
+        "14.2.0": "8753e94e6821cd49d59e0f6b287f05e39c867ab1dfd7840709af9ca4214f5045",
+        "14.3.0": "c761c68b601d790846e3c6e8396580e80e903ad8c0fbef71af5d83e97e003752",
+        "14.4.0": "427e9784970d899d8e5bcbe705f152db270e83f4b562867abb12bb54dd8fa852"
+      }
+    }
+  ]
+}

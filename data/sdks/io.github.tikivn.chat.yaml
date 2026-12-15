@@ -1,0 +1,44 @@
+id: io.github.tikivn.chat
+name: Tiki Chat
+category: customer-support
+components:
+  vn.tiki.android.chat.main.ChatActivity: null
+  vn.tiki.android.chat.main.LinkCatcherActivity: null
+  vn.tiki.android.chat.main.deeplink.ChatDeepLinkHandlerActivity: null
+  vn.tiki.android.chat.main.link.LinkCatcherActivity: null
+variants:
+  api-33dffbe8b9:
+    sources:
+      io.github.tikivn:chat:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.1.0
+      - 1.1.1
+      - 1.1.3
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.2.4
+      - 1.2.5
+      - 1.3.0
+      - 1.3.1
+      - 1.4.0
+      - 1.4.1
+      - 1.4.2
+      - 1.4.3
+    allOf:
+    - class:vn.tiki.android.chat.ChatSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lvn/tiki/android/chat/ChatSDK;->init(Landroid/app/Application;Z)V
+  api-c58e17dd17:
+    sources:
+      io.github.tikivn:chat:
+      - 1.0.0
+    allOf:
+    - class:vn.tiki.android.chat.ChatSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lvn/tiki/android/chat/ChatSDK;->init(Landroid/content/Context;I)V

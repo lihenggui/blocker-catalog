@@ -1,0 +1,15 @@
+id: com.coilads.core
+name: CoilAds
+category: ads
+components:
+  com.coilads.core.regulation.RegulationsActivity: null
+variants:
+  standard:
+    sources:
+      com.coilads:core:
+      - 0.1.8
+    allOf:
+    - class:com.coilads.core.CoilAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/coilads/core/CoilAds;->init(Landroid/content/Context;Lcom/coilads/core/AdsConfig;)V

@@ -1,0 +1,14 @@
+id: com.frogermcs.dagger2metrics.dagger2metrics.runtime
+name: Dagger2Metrics
+category: dependency-injection-monitoring
+components:
+  com.frogermcs.dagger2metrics.internal.ui.AboutMetricsActivity: null
+  com.frogermcs.dagger2metrics.internal.ui.MetricsActivity: null
+variants:
+  standard:
+    sources:
+      com.frogermcs.dagger2metrics:dagger2metrics-runtime:
+      - '0.2'
+      - 0.2.1
+    allOf:
+    - class:com.frogermcs.dagger2metrics.Dagger2Metrics

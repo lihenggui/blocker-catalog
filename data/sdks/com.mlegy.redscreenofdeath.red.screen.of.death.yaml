@@ -1,0 +1,16 @@
+id: com.mlegy.redscreenofdeath.red.screen.of.death
+name: Red Screen of Death
+category: crash-reporting
+components:
+  com.melegy.redscreenofdeath.internal.RedScreenOfDeathActivity: null
+variants:
+  standard:
+    sources:
+      com.mlegy.redscreenofdeath:red-screen-of-death:
+      - 0.1.3
+    allOf:
+    - class:com.melegy.redscreenofdeath.RedScreenOfDeath
+    - class:com.melegy.redscreenofdeath.internal.RedScreenOfDeathActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/melegy/redscreenofdeath/RedScreenOfDeath;->init(Landroid/app/Application;)V

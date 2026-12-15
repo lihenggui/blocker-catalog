@@ -1,0 +1,34 @@
+id: cn.com.analysys.analysys.easytouch
+name: Analysys EasyTouch
+category: analytics
+components:
+  com.analysys.easdk.view.tag.TagSettingActivity: null
+variants:
+  standard:
+    sources:
+      cn.com.analysys:analysys-easytouch:
+      - 1.2.0.1
+      - 1.2.0.2
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.2.4
+      - '1.26'
+      - 1.29.0
+      - 1.29.1
+      - 1.29.2
+      - 1.29.3
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      - 2.2.3
+      - 2.2.4
+      - 2.2.5
+      - 2.2.5.1
+      - 2.2.6
+      - 2.2.7
+    allOf:
+    - class:com.analysys.easdk.AnalysysEaManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/easdk/AnalysysEaManager;->init(Landroid/content/Context;Lcom/analysys/easdk/AnalysysEaConfig;)V

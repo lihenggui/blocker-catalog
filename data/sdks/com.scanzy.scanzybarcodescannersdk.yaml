@@ -1,0 +1,17 @@
+id: com.scanzy.scanzybarcodescannersdk
+name: Scanzy Barcode Scanner SDK
+category: barcode-scanning
+components:
+  com.scanzy.datacapture.barcodescanner.ScanzyBSCamera1BarcodePicker: null
+variants:
+  standard:
+    sources:
+      com.scanzy:ScanzyBarcodeScannerSDK:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.4
+      - 0.0.5
+      - 0.0.6
+      - 0.0.7
+    allOf:
+    - class:com.scanzy.datacapture.barcodescanner.bridge.QRCoder

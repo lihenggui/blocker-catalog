@@ -1,0 +1,24 @@
+id: org.microg.nlp.service
+name: microG Unified Network Location
+category: location
+components:
+  org.microg.nlp.service.GeocodeService: null
+  org.microg.nlp.service.LocationService: null
+  org.microg.nlp.service.PackageChangedReceiver: null
+  org.microg.nlp.service.UnifiedLocationServiceEntryPoint: null
+variants:
+  standard:
+    sources:
+      org.microg.nlp:service:
+      - 2.0-alpha1
+      - 2.0-alpha10
+      - 2.0-alpha2
+      - 2.0-alpha3
+      - 2.0-alpha4
+      - 2.0-alpha5
+      - 2.0-alpha6
+      - 2.0-alpha7
+      - 2.0-alpha8
+      - 2.0-alpha9
+    allOf:
+    - class:org.microg.nlp.service.UnifiedLocationServiceEntryPoint

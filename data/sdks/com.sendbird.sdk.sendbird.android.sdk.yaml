@@ -1,0 +1,36 @@
+id: com.sendbird.sdk.sendbird.android.sdk
+name: Sendbird
+category: messaging
+components:
+  com.sendbird.android.SendBirdFirebaseInstanceIDService: null
+  com.sendbird.android.SendBirdFirebaseMessagingService: null
+  com.sendbird.android.SendBirdHmsMessagingService: null
+variants:
+  standard:
+    sources:
+      com.sendbird.sdk:sendbird-android-sdk:
+      - 3.1.10
+      - 3.1.11
+      - 3.1.12
+      - 3.1.13
+      - 3.1.14
+      - 3.1.15
+      - 3.1.16
+      - 3.1.17
+      - 3.1.18
+      - 3.1.19
+      - 3.1.20
+      - 3.1.21
+      - 3.1.22
+      - 3.1.23
+      - 3.1.24
+      - 3.1.25
+      - 3.1.26
+      - 3.1.27
+      - 3.1.8
+      - 3.1.9
+    allOf:
+    - class:com.sendbird.android.User
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sendbird/android/SendBird;->init(Ljava/lang/String;Landroid/content/Context;ZLcom/sendbird/android/handlers/InitResultHandler;)V

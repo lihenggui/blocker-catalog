@@ -1,0 +1,51 @@
+id: com.ti.net.oskit.online
+name: TINet Online Customer Service SDK
+category: customer-support
+components:
+  com.tinet.oskit.aty.CaptureAty: null
+  com.tinet.oskit.aty.ChatLeaveMessageAty: null
+  com.tinet.oskit.aty.ImageAty: null
+  com.tinet.oskit.aty.VideoPlayAty: null
+variants:
+  api-019ee0f22d:
+    sources:
+      com.ti-net.oskit:online:
+      - 1.3.10
+      - 1.3.11
+      - 1.3.12
+      - 1.3.5
+      - 1.3.7
+      - 1.3.9
+      - 1.4.1
+      - 1.4.2
+      - 1.4.3
+      - 1.4.4
+    allOf:
+    - class:com.tinet.oskit.tool.AudioPlayManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tinet/oskit/TOSClientKit;->init(Landroid/content/Context;Lcom/tinet/oslib/config/TOSInitOption;Lcom/tinet/oskit/listener/TImageLoader;)V
+    - route: explicit
+      entryPoint: method:Lcom/tinet/oskit/TOSClientKit;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;JLcom/tinet/oslib/common/PlatformDefine;Lcom/tinet/oskit/listener/TImageLoader;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/tinet/oskit/TOSClientKit;->initSDK(Landroid/content/Context;Lcom/tinet/oslib/config/TOSInitOption;Lcom/tinet/oskit/listener/TImageLoader;)V
+  api-498287b6f7:
+    sources:
+      com.ti-net.oskit:online:
+      - 1.2.10
+      - 1.2.12
+      - 1.2.13
+      - 1.2.14
+      - 1.2.15
+      - 1.2.5
+      - 1.2.6
+      - 1.2.7
+      - 1.2.8
+      - 1.2.9
+    allOf:
+    - class:com.tinet.oskit.tool.AudioPlayManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tinet/oskit/OnlineKitManager;->init(Landroid/content/Context;Lcom/tinet/oslib/config/OnlineInitOption;Lcom/tinet/oskit/listener/TImageLoader;)V
+    - route: explicit
+      entryPoint: method:Lcom/tinet/oskit/OnlineKitManager;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;JLcom/tinet/oslib/common/PlatformDefine;Lcom/tinet/oskit/listener/TImageLoader;Z)V

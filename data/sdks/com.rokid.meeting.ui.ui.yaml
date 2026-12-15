@@ -1,0 +1,25 @@
+id: com.rokid.meeting.ui.ui
+name: Rokid Meeting UI
+category: communication
+components:
+  com.rokid.android.mobile.meeting.IncomingCallActivity: null
+  com.rokid.android.mobile.meeting.RKReceiveCallService: null
+  com.rokid.android.mobile.meeting.config.MeetingConfigActivity: null
+  com.rokid.android.mobile.meeting.detail.CameraDetailActivity: null
+  com.rokid.android.mobile.meeting.doodle.RKDoodleShareActivity: null
+  com.rokid.android.mobile.meeting.loadmeeting.LoadMeetingActivity: null
+  com.rokid.android.mobile.meeting.onstreamroom.RKOneStreamRoomActivity: null
+  com.rokid.android.mobile.meeting.room.RKRoomActivity: null
+  com.rokid.android.mobile.meeting.videocontrol.VideoControlActivity: null
+  com.rokid.android.mobile.meeting.videopoint.VideoPointActivity: null
+variants:
+  standard:
+    sources:
+      com.rokid.meeting.ui:ui:
+      - 0.0.1
+      - 0.0.2
+      - '0.8'
+      - 0.8.1
+      - 3.0.2
+    allOf:
+    - class:com.rokid.android.mobile.meeting.RKMeeting

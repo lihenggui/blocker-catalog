@@ -1,0 +1,20 @@
+id: com.sebastianneubauer.kommute
+name: Kommute
+category: community
+components:
+  com.sebastianneubauer.kommute.ui.KommuteActivity: null
+variants:
+  standard:
+    sources:
+      com.sebastianneubauer:kommute:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.3
+      - 1.0.0
+      - 1.1.0
+      - 1.1.1
+      - 2.0.0
+      - 2.0.1
+    allOf:
+    - class:com.sebastianneubauer.kommute.Kommute
+    - class:com.sebastianneubauer.kommute.logging.KommuteInterceptor

@@ -1,0 +1,15 @@
+id: dev.moataz.firebots
+name: FireBots
+category: push-notifications
+components:
+  dev.moataz.firebots.messaging.FireBotsFirebaseMessagingService: null
+  dev.moataz.firebots.notification.FireBotsNotificationClickListenerService: null
+  dev.moataz.firebots.notification.FireBotsNotificationClickReceiver: null
+variants:
+  standard:
+    sources:
+      dev.moataz:firebots:
+      - 0.0.1
+      - 0.0.5
+    allOf:
+    - class:dev.moataz.firebots.FireBots

@@ -1,0 +1,15 @@
+id: dev.enro.enro.core.android
+name: Enro
+category: navigation
+components:
+  dev.enro.core.hosts.ActivityHostForAnyInstruction: null
+  dev.enro.core.hosts.HiltActivityHostForAnyInstruction: null
+variants:
+  standard:
+    sources:
+      dev.enro:enro-core-android:
+      - 2.9.0-kmp01
+      - 2.9.0-kmp02
+      - 2.9.0-kmp03
+    allOf:
+    - class:dev.enro.core.EnroConfig

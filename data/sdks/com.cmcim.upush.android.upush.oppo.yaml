@@ -1,0 +1,13 @@
+id: com.cmcim.upush.android.upush.oppo
+name: UPush Oppo
+category: push-notifications
+components:
+  com.cmcim.upush.android.sdk.oppo.service.OppoMessageQBeforeService: null
+  com.cmcim.upush.android.sdk.oppo.service.OppoMessageService: null
+variants:
+  standard:
+    sources:
+      com.cmcim.upush.android:upush-oppo:
+      - 2.0.0
+    allOf:
+    - class:com.cmcim.upush.android.sdk.oppo.PushClient

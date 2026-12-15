@@ -1,0 +1,22 @@
+id: com.aniways.library
+name: Aniways
+category: messaging
+components:
+  com.aniways.analytics.service.AniwaysAnalyticsService: null
+  com.aniways.billing.AniwaysCreditsStoreActivity: null
+  com.aniways.service.AlarmReceiver: null
+  com.aniways.service.AniwaysIntentService: null
+  com.aniways.settings.AniwaysSettingsActivity: null
+variants:
+  standard:
+    sources:
+      com.aniways:library:
+      - '1.0'
+      - 2.3.05
+      - 2.3.08
+      - 2.3.09
+    allOf:
+    - class:com.aniways.Aniways
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/aniways/data/AniwaysStatics;->init(Landroid/content/Context;Landroid/content/Context;Z)V

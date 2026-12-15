@@ -1,0 +1,20 @@
+id: com.automatic.android.sdk
+name: Automatic
+category: automotive
+components:
+  com.automatic.android.sdk.ServiceBroadcastReceiver: null
+variants:
+  standard:
+    sources:
+      com.automatic:android-sdk:
+      - '0.1'
+      - '0.2'
+      - 0.2.1
+      - 0.2.2
+      - '0.3'
+      - '0.4'
+    allOf:
+    - class:com.automatic.android.sdk.Automatic
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/automatic/android/sdk/Automatic;->initialize(Lcom/automatic/android/sdk/Automatic$Builder;)V

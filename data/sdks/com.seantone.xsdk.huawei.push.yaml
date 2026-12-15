@@ -1,0 +1,14 @@
+id: com.seantone.xsdk.huawei.push
+name: XSDK Huawei Push
+category: push-notifications
+components:
+  com.seantone.xsdk.huawei_push.HmsMessageReceiveActivity: null
+  com.seantone.xsdk.huawei_push.UnifiedHmsMessageService: null
+variants:
+  standard:
+    sources:
+      com.seantone.xsdk:huawei_push:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.seantone.xsdk.huawei_push.UnifiedHmsMessageService

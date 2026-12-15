@@ -1,0 +1,25 @@
+id: com.xiaomi.billingclient.billing
+name: Xiaomi Billing Client
+category: payments
+components:
+  com.xiaomi.billingclient.floating.WebActivity: null
+  com.xiaomi.billingclient.ui.ClientExtraWebActivity: null
+  com.xiaomi.billingclient.ui.ClientPaymentWebActivity: null
+  com.xiaomi.billingclient.ui.ProxyBillingActivity: null
+variants:
+  standard:
+    sources:
+      com.xiaomi.billingclient:billing:
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+      - 1.1.0
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 1.1.4
+      - 1.1.5
+    allOf:
+    - class:com.xiaomi.billingclient.api.BillingClient

@@ -1,0 +1,13 @@
+id: com.plusauth.android
+name: PlusAuth
+category: authentication
+components:
+  com.plusauth.android.auth.AuthenticationActivity: null
+  com.plusauth.android.auth.RedirectActivity: null
+variants:
+  standard:
+    sources:
+      com.plusauth:android:
+      - 0.1.10
+    allOf:
+    - class:com.plusauth.android.OIDCBuilder

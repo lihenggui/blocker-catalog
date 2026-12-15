@@ -1,0 +1,32 @@
+id: com.urbanairship.android.urbanairship.gcm
+name: Airship GCM Integration
+category: push-notifications
+components:
+  com.urbanairship.push.gcm.GcmPushReceiver: null
+  com.urbanairship.push.gcm.UAInstanceIDListenerService: null
+variants:
+  standard:
+    sources:
+      com.urbanairship.android:urbanairship-gcm:
+      - 9.2.0
+      - 9.3.0
+      - 9.3.1
+      - 9.3.2
+      - 9.4.0
+      - 9.4.1
+      - 9.4.2
+      - 9.5.0
+      - 9.5.1
+      - 9.5.2
+      - 9.5.3
+      - 9.5.4
+      - 9.5.5
+      - 9.5.6
+      - 9.6.0
+      - 9.6.1
+      - 9.7.0
+      - 9.7.1
+      - 9.7.2
+      - 9.7.3
+    allOf:
+    - class:com.urbanairship.push.gcm.GcmPushProvider

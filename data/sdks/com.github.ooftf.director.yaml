@@ -1,0 +1,21 @@
+id: com.github.ooftf.director
+name: Director
+category: debugging
+components:
+  com.ooftf.director.entrance.DebugEntranceActivity: null
+  com.ooftf.director.info.DebugInfoActivity: null
+  com.ooftf.director.trace.TraceDetailActivity: null
+  com.ooftf.director.trace.TraceListActivity: null
+variants:
+  standard:
+    sources:
+      com.github.ooftf:director:
+      - 1.2.0
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+      - 1.3.3
+      - 1.3.4
+    allOf:
+    - class:com.ooftf.director.LogKnife
+    - class:com.ooftf.director.app.Director

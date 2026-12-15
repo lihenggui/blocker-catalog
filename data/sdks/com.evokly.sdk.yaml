@@ -1,0 +1,33 @@
+id: com.evokly.sdk
+name: Evokly
+category: beacon-marketing
+components:
+  com.evokly.sdk.actions.activity.ActionActivity: null
+  com.evokly.sdk.actions.activity.NotificationActivity: null
+  com.evokly.sdk.analytics.PublishAlarmReceiver: null
+  com.evokly.sdk.analytics.PublishService: null
+  com.evokly.sdk.config.sync.SyncAlarmReceiver: null
+  com.evokly.sdk.config.sync.SyncService: null
+  com.evokly.sdk.debugscreen.DebugActivity: null
+  com.evokly.sdk.geofencing.GeofenceReceiver: null
+  com.evokly.sdk.service.ActionBootReceiver: null
+  com.evokly.sdk.service.ActionService: null
+  com.evokly.sdk.service.BeaconService: null
+  com.evokly.sdk.service.GeofenceTransitionIntentService: null
+  com.evokly.sdk.service.GeofencingService: null
+variants:
+  standard:
+    sources:
+      com.evokly:sdk:
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6.1
+      - 1.0.7
+      - 1.0.8
+      - 1.0.8.1
+      - '1.1'
+      - '1.2'
+    allOf:
+    - class:com.evokly.sdk.Evokly

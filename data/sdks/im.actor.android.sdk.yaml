@@ -1,0 +1,69 @@
+id: im.actor.android.sdk
+name: Actor SDK
+category: messaging
+components:
+  im.actor.sdk.controllers.auth.AuthActivity: null
+  im.actor.sdk.controllers.auth.PickCountryActivity: null
+  im.actor.sdk.controllers.calls.CallActivity: null
+  im.actor.sdk.controllers.compose.ComposeActivity: null
+  im.actor.sdk.controllers.compose.CreateGroupActivity: null
+  im.actor.sdk.controllers.contacts.AddContactActivity: null
+  im.actor.sdk.controllers.contacts.ContactsActivity: null
+  im.actor.sdk.controllers.contacts.InviteActivity: null
+  im.actor.sdk.controllers.conversation.ChatActivity: null
+  im.actor.sdk.controllers.fragment.help.HelpActivity: null
+  im.actor.sdk.controllers.fragment.preview.CodePreviewActivity: null
+  im.actor.sdk.controllers.fragment.preview.PictureActivity: null
+  im.actor.sdk.controllers.fragment.preview.ViewAvatarActivity: null
+  im.actor.sdk.controllers.group.AddMemberActivity: null
+  im.actor.sdk.controllers.group.GroupAdminActivity: null
+  im.actor.sdk.controllers.group.GroupEditActivity: null
+  im.actor.sdk.controllers.group.GroupInfoActivity: null
+  im.actor.sdk.controllers.group.GroupPermissionsActivity: null
+  im.actor.sdk.controllers.group.GroupTypeActivity: null
+  im.actor.sdk.controllers.group.InviteLinkActivity: null
+  im.actor.sdk.controllers.group.MembersActivity: null
+  im.actor.sdk.controllers.pickers.TakePhotoActivity: null
+  im.actor.sdk.controllers.pickers.file.FilePickerActivity: null
+  im.actor.sdk.controllers.profile.ProfileActivity: null
+  im.actor.sdk.controllers.root.RootActivity: null
+  im.actor.sdk.controllers.settings.BlockedListActivity: null
+  im.actor.sdk.controllers.settings.ChatSettingsActivity: null
+  im.actor.sdk.controllers.settings.EditAboutActivity: null
+  im.actor.sdk.controllers.settings.EditNameActivity: null
+  im.actor.sdk.controllers.settings.MyProfileActivity: null
+  im.actor.sdk.controllers.settings.NotificationsActivity: null
+  im.actor.sdk.controllers.settings.PickWallpaperActivity: null
+  im.actor.sdk.controllers.settings.SecuritySettingsActivity: null
+  im.actor.sdk.controllers.share.ShareActivity: null
+  im.actor.sdk.controllers.shortcuts.ShortcutActivity: null
+  im.actor.sdk.push.ActorPushService: null
+  im.actor.sdk.receivers.ChromeCustomTabReceiver: null
+  im.actor.sdk.receivers.SDKPushReceiver: null
+  im.actor.sdk.services.KeepAliveService: null
+variants:
+  standard:
+    sources:
+      im.actor:android-sdk:
+      - 3.0.462
+      - 3.0.463
+      - 3.0.464
+      - 3.0.468
+      - 3.0.469
+      - 3.0.470
+      - 3.0.471
+      - 3.0.472
+      - 3.0.473
+      - 3.0.474
+      - 3.0.475
+      - 3.0.476
+      - 3.0.477
+      - 3.0.478
+      - 3.0.479
+      - 3.0.480
+      - 3.0.482
+      - 4.0.400
+      - 4.0.401
+      - 4.0.435
+    allOf:
+    - class:im.actor.sdk.ActorSDK

@@ -1,0 +1,38 @@
+id: com.yandex.android.mobmetricapushlib
+name: AppMetrica Push
+category: push-notifications
+components:
+  com.yandex.metrica.push.PushService: null
+  com.yandex.metrica.push.core.notification.MetricaPushBroadcastReceiver: null
+  com.yandex.metrica.push.core.notification.MetricaPushDummyActivity: null
+  com.yandex.metrica.push.core.notification.MetricaPushNotificationStatusChangeHandler: null
+  com.yandex.metrica.push.core.notification.TtlBroadcastReceiver: null
+  com.yandex.metrica.push.firebase.MetricaInstanceIdService: null
+  com.yandex.metrica.push.service.PushJobService: null
+  com.yandex.metrica.push.service.PushService: null
+variants:
+  standard:
+    sources:
+      com.yandex.android:mobmetricapushlib:
+      - 1.1.0
+      - 1.10.0
+      - 1.11.0
+      - 1.11.1
+      - 1.12.0
+      - 1.13.0
+      - 1.14.0
+      - 1.2.0
+      - 1.3.0
+      - 1.4.0
+      - 1.4.1
+      - 1.5.0
+      - 1.5.1
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+    allOf:
+    - class:com.yandex.metrica.push.YandexMetricaPush

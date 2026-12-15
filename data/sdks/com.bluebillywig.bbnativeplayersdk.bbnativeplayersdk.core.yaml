@@ -1,0 +1,29 @@
+id: com.bluebillywig.bbnativeplayersdk.bbnativeplayersdk.core
+name: Blue Billywig Native Player
+category: media
+components:
+  com.bluebillywig.bbnativeplayersdk.ModalActivity: null
+variants:
+  api-2fe4f01e66:
+    sources:
+      com.bluebillywig.bbnativeplayersdk:core:
+      - 0.0.6
+      com.github.bluebillywig.bbnativeplayersdk:core:
+      - 0.0.1
+    allOf:
+    - class:com.bluebillywig.bbnativeplayersdk.BBNativePlayer
+  standard:
+    sources:
+      com.bluebillywig.bbnativeplayersdk:bbnativeplayersdk-core:
+      - 8.28.1
+      - 8.40.0
+      - 8.42.1
+      - 8.43.0
+      - 8.45.0
+      - 8.46.0
+      - 8.47.0
+      - 8.48.0
+      - 8.49.0
+      - 8.50.0
+    allOf:
+    - class:com.bluebillywig.bbnativeplayersdk.AdController

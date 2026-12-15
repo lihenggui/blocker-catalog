@@ -1,0 +1,17 @@
+id: com.openmobilehub.android.auth.plugin.dropbox
+name: Open Mobile Hub Dropbox Auth
+category: authentication
+components:
+  com.openmobilehub.android.auth.plugin.dropbox.DropboxLoginActivity: null
+variants:
+  standard:
+    sources:
+      com.openmobilehub.android.auth:plugin-dropbox:
+      - 2.0.0
+      - 2.0.0-beta
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+    allOf:
+    - class:com.openmobilehub.android.auth.plugin.dropbox.DropboxClient

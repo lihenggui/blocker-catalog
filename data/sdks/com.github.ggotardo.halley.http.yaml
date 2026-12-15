@@ -1,0 +1,18 @@
+id: com.github.ggotardo.halley.http
+name: Halley HTTP
+category: networking
+components:
+  com.halley.http.core.MockActivity: null
+variants:
+  api-74e4cbb517:
+    sources:
+      com.github.ggotardo:halley-http:
+      - 1.2.0
+    allOf:
+    - class:com.halley.http.core.HalleyHttp
+  api-79fe4f4e02:
+    sources:
+      com.github.ggotardo:halley-http:
+      - 1.1.0
+    allOf:
+    - class:com.halley.http.HalleyHttpClient

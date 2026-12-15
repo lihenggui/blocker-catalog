@@ -1,0 +1,16 @@
+id: com.heytap.accountsdk.omsoauth
+name: HeyTap OMS OAuth
+category: authentication
+components:
+  com.platform.oms.oauth.AuthBottomWebDialogActivity: null
+  com.platform.oms.oauth.AuthCenterDialogActivity: null
+  com.platform.oms.oauth.OAuthPageActivity: null
+  com.platform.oms.oauth.OMSOAuthPreLoadActivity: null
+  com.platform.oms.oauth.OMSOAuthPreLoadService: null
+variants:
+  standard:
+    sources:
+      com.heytap.accountsdk:OMSOAuth:
+      - 1.6.2
+    allOf:
+    - class:com.platform.oms.oauth.OMSOAuthApi

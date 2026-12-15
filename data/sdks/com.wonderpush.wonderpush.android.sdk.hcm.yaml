@@ -1,0 +1,16 @@
+id: com.wonderpush.wonderpush.android.sdk.hcm
+name: WonderPush HCM
+category: push-notifications
+components:
+  com.wonderpush.sdk.push.hcm.HuaweiMessagingService: null
+variants:
+  standard:
+    sources:
+      com.wonderpush:wonderpush-android-sdk-hcm:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+    allOf:
+    - class:com.wonderpush.sdk.push.hcm.HCMPushService
+    - class:com.wonderpush.sdk.push.hcm.HuaweiMessagingService

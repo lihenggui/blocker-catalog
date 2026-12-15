@@ -1,0 +1,44 @@
+id: com.chalkdigital.cdads
+name: Chalk Digital Ads
+category: advertising
+components:
+  com.chalkdigital.ads.CDAdVideoPlayerActivity: null
+  com.chalkdigital.common.CDAdIPGeolocationJobService: null
+  com.chalkdigital.common.CDAdTrackingJobService: null
+  com.chalkdigital.common.CDTrackingService: null
+variants:
+  api-04e29b7ca7:
+    sources:
+      com.chalkdigital:cdads:
+      - 2.1.8
+      - 2.1.9
+      - 2.2.0
+      - 2.2.1
+    allOf:
+    - class:com.chalkdigital.common.CDTrackingManager
+  api-f62c7e6d19:
+    sources:
+      com.chalkdigital:cdads:
+      - 2.1.0
+      - 2.1.2
+      - 2.1.3
+    allOf:
+    - class:com.chalkdigital.ads.CDAdView
+  api-f8fd58acfb:
+    sources:
+      com.chalkdigital:cdads:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+      - 1.1.0
+      - 1.1.1
+      - 1.1.3
+      - 1.1.4
+      - 1.1.6
+      - 1.1.7
+    allOf:
+    - class:com.chalkdigital.cdads.CDDefines

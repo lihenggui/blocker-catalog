@@ -1,0 +1,13 @@
+id: ru.surfstudio.android.permission
+name: SurfStudio Permissions
+category: permissions
+components:
+  ru.surfstudio.android.core.ui.permission.screens.default_permission_rational.DefaultPermissionRationalActivity: null
+  ru.surfstudio.android.core.ui.permission.screens.settings_rational.DefaultSettingsRationalActivity: null
+variants:
+  standard:
+    sources:
+      ru.surfstudio.android:permission:
+      - 0.5.0
+    allOf:
+    - class:ru.surfstudio.android.core.ui.permission.PermissionManager

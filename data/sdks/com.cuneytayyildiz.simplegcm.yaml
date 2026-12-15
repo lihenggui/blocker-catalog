@@ -1,0 +1,16 @@
+id: com.cuneytayyildiz.simplegcm
+name: SimpleGCM
+category: push-notifications
+components:
+  com.cuneytayyildiz.simplegcm.GcmPackageReplacedReceiver: null
+  com.cuneytayyildiz.simplegcm.GcmRegistrationService: null
+  com.cuneytayyildiz.simplegcm.NetworkStateReceiver: null
+  com.cuneytayyildiz.simplegcm.SimpleGcmListenerService: null
+  com.cuneytayyildiz.simplegcm.SimpleInstanceIDListenerService: null
+variants:
+  standard:
+    sources:
+      com.cuneytayyildiz:simplegcm:
+      - '1.0'
+    allOf:
+    - class:com.cuneytayyildiz.simplegcm.SimpleGcm

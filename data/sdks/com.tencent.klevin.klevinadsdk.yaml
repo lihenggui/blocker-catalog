@@ -1,0 +1,39 @@
+id: com.tencent.klevin.klevinadsdk
+name: Klevin Ad SDK
+category: advertising
+components:
+  com.tencent.klevin.ads.receiver.DownloadBroadcastReceiver: null
+  com.tencent.klevin.ads.view.ComplianceDialogActivity: null
+  com.tencent.klevin.ads.view.SplashAdDetailActivity: null
+variants:
+  api-ea419f08de:
+    sources:
+      com.tradplusad:klevin-ads:
+      - 2.11.0.3
+    allOf:
+    - class:com.tencent.klevin.KlevinManager
+  standard:
+    sources:
+      com.tencent.klevin:KlevinAdSDK:
+      - 2.5.1
+      - 2.5.1.2
+      - 2.6.0.6
+      - 2.6.0.8
+      - 2.6.1.7
+      - 2.6.2.3
+      - 2.6.2.7
+      - 2.7.1.3
+      - 2.7.2.10
+      - 2.7.2.7
+      - 2.7.2.9
+      - 2.9.1.3
+      - 2.9.1.5
+      com.tencent:klevin:
+      - 1.5.028
+      - 2.1.0.36
+      - 2.3.0.17
+    allOf:
+    - class:com.tencent.klevin.KlevinManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V

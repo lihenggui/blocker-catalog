@@ -1,0 +1,32 @@
+id: com.worldpay.access.access.checkout.android
+name: Worldpay Access Checkout
+category: payments
+components:
+  com.worldpay.access.checkout.api.SessionReceiver: null
+  com.worldpay.access.checkout.api.SessionRequestService: null
+  com.worldpay.access.checkout.session.api.SessionRequestService: null
+  com.worldpay.access.checkout.session.broadcast.receivers.SessionBroadcastReceiver: null
+variants:
+  standard:
+    sources:
+      com.worldpay.access:access-checkout-android:
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.3.0
+      - 2.4.0
+      - 2.5.0
+      - 2.5.1
+      - 2.5.2
+      - 2.6.0
+      - 3.0.0
+      - 4.0.0
+      - 4.1.0
+      - 4.2.0
+      - 4.2.1
+      - 5.0.0
+    allOf:
+    - class:com.worldpay.access.checkout.api.URLFactory

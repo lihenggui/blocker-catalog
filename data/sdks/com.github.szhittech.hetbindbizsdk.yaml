@@ -1,0 +1,13 @@
+id: com.github.szhittech.hetbindbizsdk
+name: Het Bind Biz SDK
+category: iot
+components:
+  com.het.bind.logic.utils.ShadowBleActivity: null
+variants:
+  standard:
+    sources:
+      com.github.szhittech:hetbindbizsdk:
+      - 1.0.2
+    allOf:
+    - class:com.het.bind.logic.HetBindSdkManager
+    - class:com.het.bind.logic.api.ApiBind

@@ -1,0 +1,15 @@
+id: com.stripe.connections
+name: Stripe Financial Connections Sheet
+category: payments
+components:
+  com.stripe.android.connections.ConnectionsSheetActivity: null
+  com.stripe.android.connections.ConnectionsSheetRedirectActivity: null
+variants:
+  standard:
+    sources:
+      com.stripe:connections:
+      - 20.0.0
+      - 20.0.1
+      - 20.1.0
+    allOf:
+    - class:com.stripe.android.connections.ConnectionsSheet

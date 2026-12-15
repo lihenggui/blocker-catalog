@@ -1,0 +1,14 @@
+id: com.schibsted.account.account.sdk.android.ui
+name: Schibsted Account UI
+category: authentication
+components:
+  com.schibsted.account.ui.login.flow.password.PasswordActivity: null
+  com.schibsted.account.ui.login.flow.passwordless.PasswordlessActivity: null
+variants:
+  standard:
+    sources:
+      com.schibsted.account:account-sdk-android-ui:
+      - 2.0.2
+      - 2.1.0
+    allOf:
+    - class:com.schibsted.account.ui.SignUpMode

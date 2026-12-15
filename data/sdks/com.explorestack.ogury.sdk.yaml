@@ -1,0 +1,36 @@
+id: com.explorestack.ogury.sdk
+name: Ogury
+category: advertising
+components:
+  io.presage.core.activity.SBActivity: null
+  io.presage.core.receiver.AlarmReceiver: null
+  io.presage.core.receiver.BluetoothReceiver: null
+  io.presage.core.receiver.BootCompletedReceiver: null
+  io.presage.core.receiver.CarrierConfigChangedReceiver: null
+  io.presage.core.receiver.EventReminderReceiver: null
+  io.presage.core.receiver.NextAlarmClockChangedReceiver: null
+  io.presage.core.receiver.PackageFullyRemovedReceiver: null
+  io.presage.core.receiver.TimeSetReceiver: null
+  io.presage.core.receiver.UserPresentReceiver: null
+  io.presage.core.service.SMJobService: null
+  io.presage.core.service.SdkJobService: null
+  io.presage.core.service.SdkService: null
+  io.presage.interstitial.InterstitialActivity: null
+  io.presage.interstitial.InterstitialAndroid8RotableActivity: null
+  io.presage.interstitial.InterstitialAndroid8TransparentActivity: null
+  io.presage.mraid.browser.Android8AndLaterShortcutActivity: null
+  io.presage.receiver.AlarmReceiver: null
+variants:
+  standard:
+    sources:
+      com.appodeal.networks:ogury:
+      - 3.0.22
+      - 3.0.36
+      com.explorestack.ogury:sdk:
+      - 4.1.3
+      - 4.3.7
+      - 4.7.0
+      - 4.7.2
+      - 4.7.6
+    allOf:
+    - class:io.presage.common.PresageSdk

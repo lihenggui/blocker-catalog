@@ -1,0 +1,16 @@
+id: io.github.playtech.ezpush.ezpushsdk
+name: EZPush (Playtech)
+category: push-notifications
+components:
+  com.playtech.ezpushsdk.gcm.RefreshIntentService: null
+  com.playtech.ezpushsdk.sdk.services.WorkerService: null
+variants:
+  standard:
+    sources:
+      io.github.playtech-ezpush:ezpushsdk:
+      - 1.0.0
+    allOf:
+    - class:com.playtech.ezpushsdk.sdk.EzPushTag
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/playtech/ezpushsdk/EzCloudServer;->initApplication(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

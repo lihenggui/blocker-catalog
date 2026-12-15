@@ -1,0 +1,59 @@
+id: cloud.proxi.sdk.cloud.proxi.sdk
+name: Proxi
+category: analytics
+components:
+  cloud.proxi.sdk.analytics.LoadLayoutJob: null
+  cloud.proxi.sdk.analytics.LoadLayoutReceiver: null
+  cloud.proxi.sdk.analytics.SendAnalyticsJob: null
+  cloud.proxi.sdk.analytics.SendAnalyticsReceiver: null
+  cloud.proxi.sdk.fcm.jobs.HandleFcmJob: null
+  cloud.proxi.sdk.firebase.jobs.HandleFcmJob: null
+  cloud.proxi.sdk.location.HmsGeofenceReceiver: null
+  cloud.proxi.sdk.location.PCGeofenceReceiver: null
+  cloud.proxi.sdk.location.PCLocationReceiver: null
+  cloud.proxi.sdk.location.jobs.HandleGeofenceJob: null
+  cloud.proxi.sdk.location.jobs.HandleLocationResult: null
+  cloud.proxi.sdk.receivers.OnAppUpdatedReceiver: null
+  cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver: null
+  cloud.proxi.sdk.services.HostApplicationInBackgroundService: null
+  cloud.proxi.sdk.services.HostApplicationInForegroundService: null
+  cloud.proxi.sdk.services.PermissionService: null
+  cloud.proxi.sdk.services.ReportEventService: null
+  cloud.proxi.sdk.services.SetAdvertisingIdentifierService: null
+  cloud.proxi.sdk.services.SetLoggingService: null
+  cloud.proxi.sdk.services.UpdateSettingsService: null
+  cloud.proxi.sdk.services.UploadAnalyticsService: null
+  cloud.proxi.sdk.wifi.WifiLocationReceiver: null
+  cloud.proxi.sdk.wifi.jobs.ScanWifiJob: null
+  cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver: null
+variants:
+  api-38c844fb36:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 2.14.1
+      - 2.14.2
+      - 3.0.0-RC1
+      - 3.0.0.20
+      - 3.0.0.21
+      - 3.0.1.21
+      - 3.0.10
+      - 3.0.11
+      - 3.0.12
+      - 3.0.13
+      - 3.0.14
+      - 3.0.15
+      - 3.0.2.21
+      - 3.0.3.21
+      - 3.0.4
+      - 3.0.5
+      - 3.0.6
+      - 3.0.7
+      - 3.0.9
+    allOf:
+    - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+  api-bdbb2b0c1c:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 2.14.3
+    allOf:
+    - class:cloud.proxi.sdk.location.GeofenceManager

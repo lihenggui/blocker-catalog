@@ -1,0 +1,14 @@
+id: cl.magnet.magnetrestclient.magnetrestclient
+name: Magnet REST Client
+category: networking
+components:
+  cl.magnet.magnetrestclient.UpgradeRequiredActivity: null
+variants:
+  standard:
+    sources:
+      cl.magnet.magnetrestclient:magnetRestClient:
+      - 1.0.0
+      - 1.0.1
+      - 1.1.0
+    allOf:
+    - class:cl.magnet.magnetrestclient.requests.GsonRequest

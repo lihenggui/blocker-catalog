@@ -1,0 +1,13 @@
+id: com.yxt.opensdk.library.http.library.networkstate
+name: YXT Network State SDK
+category: networking
+components:
+  com.yxt.sdk.networkstate.receiver.NetWorkStatueService: null
+variants:
+  standard:
+    sources:
+      com.yxt.opensdk.library_http:library_networkstate:
+      - 0.2.3
+      - 0.3.0
+    allOf:
+    - class:com.yxt.sdk.networkstate.util.CommitteeNetworkStatus

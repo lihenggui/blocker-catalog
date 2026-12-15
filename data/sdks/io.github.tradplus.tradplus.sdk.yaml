@@ -1,0 +1,18 @@
+id: io.github.tradplus.tradplus.sdk
+name: TradPlus
+category: advertising
+components:
+  com.tradplus.ads.mobileads.gdpr.TradplusGDPRAuthActivity: null
+variants:
+  api-b60fd8ea18:
+    sources:
+      com.tradplusad:tradplus-sdk:
+      - 14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.common.CacheService
+  standard:
+    sources:
+      io.github.tradplus:tradplus-sdk:
+      - 5.8.0.1.0222
+    allOf:
+    - class:com.tradplus.ads.mobileads.api.TPMessageManager

@@ -1,0 +1,23 @@
+id: com.google.android.gms.play.services.cast.tv
+name: Google Cast Receiver
+category: casting
+components:
+  com.google.android.gms.cast.tv.internal.CastTvHostService: null
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-cast-tv:
+      - 17.0.0
+      - 18.0.0
+      - 19.0.0
+      - 19.0.1
+      - 20.0.0
+      - 21.0.0
+      - 21.0.1
+      - 21.1.0
+      - 21.1.1
+    allOf:
+    - class:com.google.android.gms.cast.tv.CastReceiverContext
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/android/gms/cast/tv/CastReceiverContext;->initInstance(Landroid/content/Context;)V

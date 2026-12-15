@@ -1,0 +1,19 @@
+id: com.foursquare.foursquare.android.oauth
+name: Foursquare OAuth
+category: authentication
+components:
+  com.foursquare.android.nativeoauth.FoursquareOAuthWebviewActivity: null
+  com.foursquare.android.nativeoauth.TokenExchangeActivity: null
+variants:
+  standard:
+    sources:
+      com.foursquare:foursquare-android-nativeoauth-lib:
+      - 1.0.1
+      com.foursquare:foursquare-android-oauth:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.1.0
+      - 1.1.1
+    allOf:
+    - class:com.foursquare.android.nativeoauth.FoursquareOAuth

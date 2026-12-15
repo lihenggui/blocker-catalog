@@ -1,0 +1,19 @@
+id: com.flurry.android.marketing
+name: Flurry Marketing
+category: marketing
+components:
+  com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService: null
+  com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver: null
+  com.flurry.android.marketing.messaging.notification.NotificationClickedActivity: null
+  com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver: null
+variants:
+  standard:
+    sources:
+      com.flurry.android:marketing:
+      - 14.0.0
+      - 14.1.0
+      - 14.2.0
+      - 14.3.0
+      - 14.4.0
+    allOf:
+    - class:com.flurry.android.marketing.FlurryMarketingModule

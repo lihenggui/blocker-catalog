@@ -1,0 +1,19 @@
+id: love.nuoyan.android.qr
+name: Nuoyan Android Utils QR Scanner
+category: barcode-scanning
+components:
+  love.nuoyan.android.lib_qr.decode.ScanCodeActivity: null
+  love.nuoyan.android.qr.decode.ScanCodeActivity: null
+variants:
+  api-1a92530518:
+    sources:
+      love.nuoyan.android:qr:
+      - 0.0.2
+    allOf:
+    - class:love.nuoyan.android.qr.decode.ScanCodeActivity
+  api-54098227a7:
+    sources:
+      love.nuoyan.android:qr:
+      - 0.0.1
+    allOf:
+    - class:love.nuoyan.android.lib_qr.decode.ScanCodeActivity

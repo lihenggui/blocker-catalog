@@ -1,0 +1,18 @@
+id: com.buglife.sdk.buglife.android
+name: Buglife
+category: bug-reporting
+components:
+  com.buglife.sdk.ParametersActivity: null
+variants:
+  standard:
+    sources:
+      com.buglife.sdk:buglife-android:
+      - 1.4.3
+      - 1.5.3
+    allOf:
+    - class:com.buglife.sdk.Buglife
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/buglife/sdk/Buglife;->initWithApiKey(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/buglife/sdk/Buglife;->initWithEmail(Landroid/app/Application;Ljava/lang/String;)V

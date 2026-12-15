@@ -1,0 +1,20 @@
+id: com.authme.authme.sdk.nfc
+name: Authme NFC
+category: identity
+components:
+  com.authme.lib.nfc.presentation.NFCResultActivity: null
+variants:
+  standard:
+    sources:
+      com.authme:authme-sdk-nfc:
+      - 2.2.0
+      - 2.2.0-rc.2
+      - 2.2.0-rc.7
+      - 2.2.0-rc1
+      - 2.2.4
+      - 2.2.5
+      - 2.2.6
+      - 2.2.7
+    allOf:
+    - class:com.authme.lib.nfc.presentation.NFCResultActivity
+    - class:com.authme.lib.nfc.presentation.NFCScanActivity

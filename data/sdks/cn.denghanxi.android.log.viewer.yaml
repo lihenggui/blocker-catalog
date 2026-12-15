@@ -1,0 +1,15 @@
+id: cn.denghanxi.android.log.viewer
+name: Android Log Viewer
+category: logging
+components:
+  cn.denghanxi.android_log_viewer_lib.ui.LogViewerActivity: null
+  cn.denghanxi.android_log_viewer_lib.ui.detail.LogViewerDetailActivity: null
+variants:
+  standard:
+    sources:
+      cn.denghanxi:android-log-viewer:
+      - 0.0.1
+      - 0.0.2
+    allOf:
+    - class:cn.denghanxi.android_log_viewer_lib.ui.LogViewerActivity
+    - class:cn.denghanxi.android_log_viewer_lib.ui.detail.LogViewerDetailActivity

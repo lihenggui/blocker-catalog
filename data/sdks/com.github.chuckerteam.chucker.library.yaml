@@ -1,0 +1,92 @@
+id: com.github.chuckerteam.chucker.library
+name: Chucker
+category: network-inspector
+components:
+  com.chuckerteam.chucker.api.internal.support.ClearTransactionsService: null
+  com.chuckerteam.chucker.api.internal.ui.MainActivity: null
+  com.chuckerteam.chucker.api.internal.ui.error.ErrorActivity: null
+  com.chuckerteam.chucker.api.internal.ui.transaction.TransactionActivity: null
+  com.chuckerteam.chucker.internal.ui.error.ErrorActivity: null
+  com.chuckerteam.chucker.internal.ui.ws.WsTransactionActivity: null
+  com.readystatesoftware.chuck.internal.ui.error.ErrorActivity: null
+  com.readystatesoftware.chuck.internal.ui.transaction.TransactionActivity: null
+variants:
+  api-0749c771bd:
+    sources:
+      com.github.chuckerteam.chucker:library:
+      - 3.2.0
+      - 3.3.0
+      - 3.4.0
+      - 3.5.0
+      - 3.5.2
+      - 4.0.0
+      - 4.1.0
+      - 4.2.0
+      - 4.3.0
+      - 4.3.1
+    allOf:
+    - class:com.chuckerteam.chucker.api.ChuckerInterceptor
+    - class:com.chuckerteam.chucker.internal.data.entity.HttpTransaction
+  api-1bdc04711d:
+    sources:
+      com.github.ChuckerTeam.Chucker:library:
+      - 3.0.0
+      - 3.0.0-alpha1
+      - 3.0.0-alpha2
+      - 3.0.0-beta1
+    allOf:
+    - class:com.chuckerteam.chucker.api.ChuckerInterceptor
+    - class:com.chuckerteam.chucker.api.internal.data.room.ChuckerDatabase
+  api-28dc2321f0:
+    sources:
+      com.github.ChuckerTeam.Chucker:library:
+      - 2.0.3
+      - 2.0.4
+    allOf:
+    - class:com.readystatesoftware.chuck.api.ChuckCollector
+  api-3e28a3d6c9:
+    sources:
+      io.github.esabook.chucker:library:
+      - 4.0.2
+    allOf:
+    - class:com.chuckerteam.chucker.api.Chucker
+    - class:com.chuckerteam.chucker.internal.support.ClearDatabaseService
+  api-64eb938868:
+    sources:
+      io.github.appspirimentlabs:kashproxy-chucker:
+      - 1.0.1
+      io.github.guosuweidev:library:
+      - 3.5.3
+    allOf:
+    - class:com.chuckerteam.chucker.api.ChuckerInterceptor
+    - class:com.chuckerteam.chucker.internal.support.ClearDatabaseService
+  api-d14897e905:
+    sources:
+      com.github.ChuckerTeam.Chucker:library:
+      - 3.1.0
+      - 3.1.1
+      - 3.2.0
+      - 3.3.0
+      - 3.4.0
+      - 3.5.0
+      - 3.5.1
+      - 3.5.2
+      - 4.0.0
+      - 4.1.0
+      - 4.2.0
+      - 4.3.0
+      - 4.3.1
+      - 4.4.0
+    allOf:
+    - class:com.chuckerteam.chucker.api.ChuckerInterceptor
+    - class:com.chuckerteam.chucker.internal.ui.transaction.TransactionActivity
+  standard:
+    sources:
+      com.simla.android.chucker:library:
+      - '1.0'
+      - 1.0.1
+      - 1.0.5
+      - 1.0.6
+    allOf:
+    - class:com.chuckerteam.chucker.api.BodyDecoder
+    - class:com.chuckerteam.chucker.internal.support.ClearDatabaseService

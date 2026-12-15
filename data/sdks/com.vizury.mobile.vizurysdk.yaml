@@ -1,0 +1,20 @@
+id: com.vizury.mobile.vizurysdk
+name: Vizury SDK
+category: marketing
+components:
+  com.vizury.mobile.AlertDialogue: null
+  com.vizury.mobile.InApp.MessageBuilder: null
+  com.vizury.mobile.Push.VizActivity: null
+  com.vizury.mobile.Push.VizHmsMessagingService: null
+  com.vizury.mobile.VizJobService: null
+variants:
+  standard:
+    sources:
+      com.vizury.mobile:VizurySDK:
+      - 6.2.8-beta-1.0
+      - 6.2.8-beta-3.0
+      - 6.3.1-huawei-test-1
+      - 6.3.2-huawei-beta-1.0
+      - 6.3.2-huawei-test
+    allOf:
+    - class:com.vizury.mobile.VizuryHelper

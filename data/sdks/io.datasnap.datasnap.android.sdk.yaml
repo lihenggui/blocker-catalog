@@ -1,0 +1,16 @@
+id: io.datasnap.datasnap.android.sdk
+name: DataSnap
+category: analytics
+components:
+  com.datasnap.android.services.GimbalService: null
+variants:
+  standard:
+    sources:
+      io.datasnap:datasnap-android-sdk:
+      - 2.0.0
+      - 2.0.1
+    allOf:
+    - class:com.datasnap.android.DataSnap
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datasnap/android/DataSnap;->initialize(Landroid/content/Context;Lcom/datasnap/android/Config;)V
