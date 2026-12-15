@@ -8,3 +8,6 @@ variants:
       - 0.1.6
     allOf:
     - class:com.empyr.tracker.EmpyrTracker
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/empyr/tracker/EmpyrTracker;->getInstance(Lcom/empyr/api/EmpyrClient;Landroid/content/Context;)Lcom/empyr/tracker/EmpyrTracker;
