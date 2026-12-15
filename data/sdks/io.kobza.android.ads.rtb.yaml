@@ -1,6 +1,12 @@
 id: io.kobza.android.ads.rtb
 name: Kobza RTB Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.kobza.ads.mediation.adbanner.ProviderRtb
+additionalPackages:
+- io.kobza.ads.mediation.adbanner
 components:
   io.kobza.ads.rtb.AdActivity: null
 variants:

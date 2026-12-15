@@ -1,6 +1,10 @@
 id: com.heytap.nearx.cloudconfig
 name: NearX Cloud Config
 category: configuration
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.heytap.nearx.cloudconfig.datasource.DataSourceManager
 variants:
   standard:
     sources:

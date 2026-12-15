@@ -1,6 +1,16 @@
 id: io.github.gamedevturbo.facebook.adapter
 name: Facebook Ads Adapter
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.facebook.EyuBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.facebook.EyuInterRewardAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.facebook.EyuInterstitialAdAdapter
 variants:
   standard:
     sources:

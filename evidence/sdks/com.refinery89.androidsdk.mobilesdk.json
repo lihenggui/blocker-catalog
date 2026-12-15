@@ -8,6 +8,28 @@
         "instance:Lcom/refinery89/androidSdk/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Z)V",
         "instance:Lcom/refinery89/androidSdk/R89SDK;->initializeWithConfigBuilder(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/refinery89/androidSdk/config/ConfigBuilder;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.refinery89.androidSdk.adFormats.inApp.R89InAppBannerVideoOutStream": "54480da30d633ca03768f4ecb0936c478da3726cf98ec8c1b7c1f18df0af620d",
+          "com.refinery89.androidSdk.adFormats.inApp.R89InAppVideoInterstitial": "c6d0a75fe3bd19ec6fb18782467801f64d51302646313ac4a9d24889b1678353"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/refinery89/androidSdk/adFormats/inApp/R89InAppBannerVideoOutStream;->configureAd$r89SDK_release(Lcom/refinery89/androidSdk/networking/model/unit_config/AdUnitConfigScheme;)V",
+              "Lorg/prebid/mobile/api/rendering/BannerView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/refinery89/androidSdk/adFormats/inApp/R89InAppVideoInterstitial;->configureAd$r89SDK_release(Lcom/refinery89/androidSdk/networking/model/unit_config/AdUnitConfigScheme;)V",
+              "Lorg/prebid/mobile/api/rendering/InterstitialAdUnit;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.0-alpha": "b5b1a89477e41170ad9b22725506a5ab252699c51d0e7c82c4cb7a98f0c3e4d5"
       }

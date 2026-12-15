@@ -1,6 +1,13 @@
 id: com.refinery89.androidsdk.sharedcore.android
 name: Refinery89 Shared Core
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl
 components:
   com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity: null
   com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider: null

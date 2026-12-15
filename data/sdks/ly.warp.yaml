@@ -1,6 +1,10 @@
 id: ly.warp
 name: Warply Android SDK
 category: loyalty
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ly.warp.sdk.views.adapters.mix.CampaignsMixTracker
 components:
   ly.warp.sdk.activities.ActiveCouponsActivity: null
   ly.warp.sdk.activities.ActiveUnifiedCouponsActivity: null

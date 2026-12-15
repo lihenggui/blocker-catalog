@@ -1,6 +1,10 @@
 id: io.github.agoraio.usecase.tools.statistic
 name: Agora Scene Statistic
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.agora.scene.statistic.AgoraSceneStatistic
 variants:
   standard:
     sources:

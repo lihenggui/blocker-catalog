@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.my.target.mediation.facebook.FBNativeAdAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.my.target.mediation.facebook.FBInterstitialAdAdapter": "e50ef3cb4c2513f00ce82a4ce8c2160d07840b08819c832fd95f8fb4c7fda3e5",
+          "com.my.target.mediation.facebook.FBNativeAdAdapter": "0ab99fd9e8d955970ee2ac54a5d207e421434599cab61795cd5b70620e8d8afa"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/facebook/FBInterstitialAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/mediation/MediationInterstitialAdAdapter$MediationInterstitialAdListener;Landroid/content/Context;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/facebook/FBNativeAdAdapter;->load(Lcom/my/target/mediation/MediationNativeAdConfig;Lcom/my/target/mediation/MediationNativeAdAdapter$MediationNativeAdListener;Landroid/content/Context;)V",
+              "Lcom/facebook/ads/NativeAd;->loadAd(Lcom/facebook/ads/NativeAdBase$NativeLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "6.6.0.1": "1568c1991dc5f1ed8a1a1e6fedf4bb64f484b4b6997437cd07f66ddb6cc7c0c0"
       }

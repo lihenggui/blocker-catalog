@@ -1,6 +1,10 @@
 id: com.amplitude.session.replay.android
 name: Amplitude Session Replay
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.amplitude.android.sessionreplay.SessionReplay
 variants:
   standard:
     sources:

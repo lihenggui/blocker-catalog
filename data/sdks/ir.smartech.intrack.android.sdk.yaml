@@ -1,6 +1,10 @@
 id: ir.smartech.intrack.android.sdk
 name: Netcore Smartech InTrack SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ir.intrack.android.sdk.EventQueue
 additionalPackages:
 - sdk.main.core
 - sdk.main.core.pushmessaging

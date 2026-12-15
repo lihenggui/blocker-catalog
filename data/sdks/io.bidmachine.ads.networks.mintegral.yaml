@@ -1,6 +1,10 @@
 id: io.bidmachine.ads.networks.mintegral
 name: BidMachine Mintegral Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.mintegral.MintegralBannerAd
 variants:
   standard:
     sources:

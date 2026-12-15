@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.aps
 name: Amazon Publisher Services Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.aps.APSBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.aps.APSInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.aps.APSRewardedAdapter
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.swrve.sdk.android.swrve
 name: Swrve SDK
 category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swrve.sdk.SwrveEventsManagerImp
 components:
   com.swrve.sdk.SwrveEventSenderJobIntentService: null
   com.swrve.sdk.SwrveFirebaseMessagingService: null

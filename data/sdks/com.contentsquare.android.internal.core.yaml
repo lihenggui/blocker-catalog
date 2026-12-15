@@ -1,6 +1,12 @@
 id: com.contentsquare.android.internal.core
 name: Contentsquare Core
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.contentsquare.proto.sessionreplay.v1.EventPayloadKt$Dsl
+additionalPackages:
+- com.contentsquare.proto.sessionreplay.v1
 variants:
   standard:
     sources:

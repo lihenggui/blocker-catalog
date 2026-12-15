@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.yodo1.mas.mediation.bigo.Yodo1MasBigoAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.bigo.Yodo1MasBigoBannerAdapter": "2ad91bd6cde41bef615469b114efd758750a87b0210776043b86e982d14f4b2c",
+          "com.yodo1.mas.mediation.bigo.Yodo1MasBigoInterstitialAdapter": "58095e3f8fa5e37dec7715671ceea60b3cd900883e3446982b066ff8d4f87b11",
+          "com.yodo1.mas.mediation.bigo.Yodo1MasBigoRewardAdapter": "216739079011c90971cabe530a8416c54b6ed07b290dec7297128e8a1eed2665"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/bigo/Yodo1MasBigoBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+              "Lsg/bigo/ads/api/BannerAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/bigo/Yodo1MasBigoInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lsg/bigo/ads/api/InterstitialAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/bigo/Yodo1MasBigoRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+              "Lsg/bigo/ads/api/RewardVideoAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.15.0": "c0515a0a708b09f16b4c4ee60da0589054bc6c820e1e4e9ea393df40e4df38e4"
       }

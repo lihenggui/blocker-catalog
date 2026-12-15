@@ -15,6 +15,13 @@
       "components": [
         "component:provider:com.naver.gfpsdk.GfpInitProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": null,
+          "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": null
+        },
+        "paths": []
+      },
       "versions": {
         "4.3.0": "7b1b5cd50e97f5c8d9079586d56ff214e40836519884debae90e4217dc0d4814",
         "4.3.0-alpha.3": "a7311e753eb7a17cb731b4d90f53aa8cb3335025dfcd70195bcdfb142294f493",
@@ -45,6 +52,228 @@
         "8.13.0": "6d561f56abac65afa2b800962c30c7e7bb858c3d395c2a584ddf3db8f91c56a5",
         "8.8.4": "e20c4b71524e8dcb13a13e052d39bc710c2a3c7cb7464ef19f32a39dadd13acf",
         "8.9.0": "6f8d9158cab675c2c111132830cb71b0289d31e86a8866fadcdab1487b31d4f0"
+      },
+      "behaviorByVersion": {
+        "8.10.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "236d4fa405dbd3ec36a9db3b0883d30b3011dd22df9d01a5cc984ad4abfa0a1d",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "311e3b86846a2e8c381e425416d2c0903e51e6f6f82ddb84b14e6678f6640c9a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.10.1": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "236d4fa405dbd3ec36a9db3b0883d30b3011dd22df9d01a5cc984ad4abfa0a1d",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "311e3b86846a2e8c381e425416d2c0903e51e6f6f82ddb84b14e6678f6640c9a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.10.2": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "fe982736e6d7ee2e6f5143fe1cf12fb40dd01323ac50a06e982915029d20dccd",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "122f502757703c7b87271276f6258c45bbf06d8817dd778143df2526789480ee"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.10.3": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "fe982736e6d7ee2e6f5143fe1cf12fb40dd01323ac50a06e982915029d20dccd",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "122f502757703c7b87271276f6258c45bbf06d8817dd778143df2526789480ee"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.11.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "9a395a171d1524ff17229aa13b118a6f6aaee33595c4d3bfb95befbc8747034e",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "9375281fc6da49a084fe3c565ae903c9178cdc85ae4596c3e7cf298bece0335d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.11.1": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "f1cb27e12c6baadce56787efd6fecb6eb3c4d87ac8f752bb5e2dc8a7dad74205",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "810fd18ad6099f5c45a82801ab8ba2b714528adc86870b7b75a0aeb48812e9a0"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.12.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "39bd8461b31cb904402ac6b219b67ae8f9ee9a9a1b4b0935f352a833547f8b30",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "0303430fe0bfe2c14a31c37531cf99c101042e442ee7d0f2f4f6087c29c38e98"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.13.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "88e84fa4d006b50725aaede3944e475bc5a6185d66636bc1e247da15bf3b67d3",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "8880ce9ec60000f50434e4fe07d5a3eb226671892936e04791b0d723be56b971"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.8.4": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "0aca671ade750997b15222cc6b26018607c75625fde1e99856bee126e902e374",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "8b1c5313b114251607418dc14b995ade3bddae24258750d657d5ce28ef7e7b22"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.9.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "d01f0a278bf0a9ba5e69f7281af762ae09192f3ed9e5c0d0e5233913b7d9eaba",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "031a3897adc630d59b5958735877aa47ae63260c63afeb88d5c68af815d9e3d1"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -72,6 +301,228 @@
         "8.18.0": "510d316f17ab547a902d63eda331b8925892c07e2e6fbd93b501e510b69df483",
         "8.18.1": "9071703575c9020da9a1c812bd2f852c477e8fe12a316b45ab6d12cb0ea73aab",
         "8.19.0": "746c23040420ed1951e2024591e76e109d1820c3f1e48641b878cd80865f352d"
+      },
+      "behaviorByVersion": {
+        "8.14.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "c38258244d119882dca66c545feab9a1c7fe427c9dc43cbfbd2b77f207915977",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "57bbe2a9b1a7c8fa449741bcf327c4b924cf35e1297ba4f815652df86e2f4053"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.15.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "fd22e63938bf83dca262b2dc04ba054dd10c525bcadecbd170bd9a988e47032b",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "d7f5708a9cef29253496a9c35b6752cad32661eb48d42e16affad9499c9faf8d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.15.1": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "fd22e63938bf83dca262b2dc04ba054dd10c525bcadecbd170bd9a988e47032b",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "d7f5708a9cef29253496a9c35b6752cad32661eb48d42e16affad9499c9faf8d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.16.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "70712b0ec86a3b9fe50c872a432a701f204226d3381e4de3dee075961b618f41",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "9421dc2947271d254b30dbf52614f83d80c99184e448070c582bbd2ede87fca7"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.17.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "7f09818654a5e8387a5bd5668fae1a2a6c6828753b261f35dad3d3868043d9f5",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "03327d32cc0b23094bfe43e119dafe64ab856cbb35e1c6f00665b9d066dfad69"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.17.1": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "f91cb5668948afe5515b971adba30f9b755fd7c4ce4cdb8b9f29facd5e0557a7",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "1a96d936a463ba18f9ad10d5f42e0590bba4ce5520d45eb516529fe4622110d9"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.17.2": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "f91cb5668948afe5515b971adba30f9b755fd7c4ce4cdb8b9f29facd5e0557a7",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "1a96d936a463ba18f9ad10d5f42e0590bba4ce5520d45eb516529fe4622110d9"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.18.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "98fd11ab26f965767da5b9e0bbbc0e100ed15e8fee2b00946a3bcc6aab3ab93b",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "8ad1d487291cf8df8a19abd75d41e473cc79d765430e5c42dabc8ef2bca5b0d1"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.18.1": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "98fd11ab26f965767da5b9e0bbbc0e100ed15e8fee2b00946a3bcc6aab3ab93b",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "8ad1d487291cf8df8a19abd75d41e473cc79d765430e5c42dabc8ef2bca5b0d1"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        },
+        "8.19.0": {
+          "classes": {
+            "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "b8bcfdbf6cebe4b6b0032a8f3e729d745ccb854b0b201aeee712415c54479969",
+            "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "777fa0c0015bd2d83699ed8175d3511372d9c15201669aa714b5222df1efe5b4"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+                "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -82,6 +533,28 @@
         "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V",
         "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.naver.gfpsdk.mediation.GfpBannerAdAdapter": "2d5eaf51762aa938f63b5e1b532e528213149e3cf34d4245395bbc81a682f0ec",
+          "com.naver.gfpsdk.mediation.GfpRewardedAdAdapter": "59678f328442742059897e470daaa909aa1a104e237c65006d1404a566f62630"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/naver/gfpsdk/mediation/GfpBannerAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/w;Lcom/naver/gfpsdk/mediation/BannerAdapterListener;)V",
+              "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/naver/gfpsdk/mediation/GfpRewardedAdAdapter;->requestAd(Lcom/naver/gfpsdk/internal/f2;Lcom/naver/gfpsdk/mediation/RewardedAdapterListener;)V",
+              "Lcom/naver/gfpsdk/mediation/GfpAdAdapter;->internalRequestAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "8.4.2": "d255c5437db50bb7717c28cf60886baa2643729c720aa26ec887895f9b6e5769"
       }

@@ -1,7 +1,12 @@
 id: com.amazonaws.aws.android.sdk.pinpoint
 name: Amazon Pinpoint
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amazonaws.mobileconnectors.pinpoint.analytics.AnalyticsClient
 additionalPackages:
+- com.amazonaws.mobileconnectors.pinpoint.analytics
 - com.amazonaws.mobileconnectors.pinpoint.targeting.notification
 components:
   com.amazonaws.mobileconnectors.pinpoint.targeting.notification.PinpointNotificationActivity: null

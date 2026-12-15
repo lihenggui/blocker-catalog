@@ -1,6 +1,10 @@
 id: net.4youandme.foryouandme
 name: ForYouAndMe
 category: health-research
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.foryouandme.data.datasource.analytics.AnalyticsFirebaseDataSource
 components:
   com.foryouandme.core.activity.FYAMActivity: null
   com.foryouandme.core.push.PushService: null

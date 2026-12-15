@@ -1,6 +1,10 @@
 id: com.adobe.marketing.mobile.campaignclassic
 name: Adobe Campaign Classic
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager
 components:
   com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushBroadcastReceiver: null
   com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushTrackerActivity: null

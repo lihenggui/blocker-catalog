@@ -1,6 +1,10 @@
 id: com.metalitix.analytics.logger
 name: Metalitix Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.metalitix.analytics.logger.api.implementation.MetalitixLoggerImpl
 variants:
   standard:
     sources:

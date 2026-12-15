@@ -1,6 +1,16 @@
 id: com.ironsource.adapters.admobadapter
 name: IronSource AdMob Adapter
 category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.admob.banner.AdMobBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.admob.interstitial.AdMobInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.admob.nativead.AdMobNativeAdAdapter
 variants:
   standard:
     sources:

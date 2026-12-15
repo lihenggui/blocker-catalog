@@ -15,6 +15,20 @@
         "component:service:com.greedygame.core.reporting.crash.CrashReporterService",
         "component:service:com.greedygame.core.reporting.crash.SupportCrashReporterService"
       ],
+      "behavior": {
+        "classes": {
+          "com.greedygame.core.network.model.responses.Ad": "7b987f2551f6cebb056a464a3f50496eeaf840741b81abd9ea9eaa9b5b5c05b4"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/greedygame/core/network/model/responses/Ad;->fireGGImpressionSignal(Lcom/greedygame/core/ad/models/AdUnitMeasurements;)V",
+              "Lcom/pubscale/sdkone/core/ct;->submit()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.01-beta2": "b5eea6def1b74a67952f87a60b2f9a25f4a4232ac707d6aff9219902a6c5d409"
       }
@@ -34,6 +48,12 @@
         "component:service:com.pubscale.sdkone.core.reporting.crash.CrashReporterService",
         "component:service:com.pubscale.sdkone.core.reporting.crash.SupportCrashReporterService"
       ],
+      "behavior": {
+        "classes": {
+          "com.greedygame.core.network.model.responses.Ad": null
+        },
+        "paths": []
+      },
       "versions": {
         "0.01-beta4": "42ffed82934b9af8801b54e53a69e9e4ea78495fe4ddf9d4878a972c406223d5",
         "0.02": "acf287c1d47aea3ec901e1df8ea072f9f7a08c04be8b1cceadfcf4233aa5c41e",

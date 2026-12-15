@@ -1,6 +1,16 @@
 id: cn.jiguang.sdk.ad.adapter.tianmu
 name: Tianmu Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.tianmu.BannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.tianmu.InterstitialAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.tianmu.NativeAdLoader
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: com.consoliads.consoliads.mediation
 name: ConsoliAds Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.consoliads.mediation.consoliads.CABanner
+- kind: ad-serving
+  allOf:
+  - class:com.consoliads.mediation.consoliads.CAIconAd
+- kind: ad-serving
+  allOf:
+  - class:com.consoliads.mediation.consoliads.CANative
 variants:
   standard:
     sources:

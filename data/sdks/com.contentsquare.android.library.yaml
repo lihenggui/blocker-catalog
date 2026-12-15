@@ -1,6 +1,10 @@
 id: com.contentsquare.android.library
 name: Contentsquare
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.contentsquare.android.api.csq.PaWebViewEventProcessor
 components:
   com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity: null
   com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity: null

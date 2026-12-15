@@ -1,6 +1,10 @@
 id: com.datadoghq.dd.sdk.android.compose
 name: Datadog Compose Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.android.compose.internal.InternalInteractionTrackingKt
 variants:
   standard:
     sources:

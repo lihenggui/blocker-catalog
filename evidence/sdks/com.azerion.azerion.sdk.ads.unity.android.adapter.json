@@ -8,6 +8,36 @@
         "class:com.azerion.sdk.ads.unity.interstitial.UnityInterstitialAd",
         "class:com.azerion.sdk.ads.unity.rewarded.RewardedAdFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.azerion.sdk.ads.unity.banner.UnityBannerAd": "b65f8aa97464153cdb470b249072879a0103f2d8bfe0a5e9643f1791d4479e78",
+          "com.azerion.sdk.ads.unity.interstitial.UnityInterstitialAd": "e1025104a0ce81cc257bfe694c7eedff37211549390c433faebac019470669a0",
+          "com.azerion.sdk.ads.unity.rewarded.UnityRewardedVideoAd": "aa4c25c0bf4365ea7e07b7ac26d04ea6262e378416b44648ea8aa702793af9c1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/unity/banner/UnityBannerAd;->lambda$loadAd$1()V",
+              "Lcom/azerion/sdk/ads/core/banner/BannerAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/unity/interstitial/UnityInterstitialAd;->lambda$load$1()V",
+              "Lcom/azerion/sdk/ads/core/interstitial/InterstitialAd;->load(Landroid/content/Context;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/unity/rewarded/UnityRewardedVideoAd;->lambda$load$1()V",
+              "Lcom/azerion/sdk/ads/core/rewarded/RewardedVideoAd;->load(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "f0de97667600dea984d4af1886b7cb405f80c0849069051d058c83dddae9dfb7"
       }

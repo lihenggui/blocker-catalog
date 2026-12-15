@@ -1,6 +1,10 @@
 id: com.mapbox.mapboxsdk.mapbox.android.telemetry
 name: Mapbox Telemetry
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mapbox.android.telemetry.MapboxTelemetry
 components:
   com.mapbox.android.telemetry.MapboxTelemetryService: null
   com.mapbox.android.telemetry.crash.CrashReporterJobIntentService: null

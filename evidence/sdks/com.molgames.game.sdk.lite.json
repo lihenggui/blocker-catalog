@@ -9,6 +9,20 @@
       "components": [
         "component:receiver:com.molgames.InstallReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "com.molgames.components.GameConfigManager": "1aef0dde41af6f2c7fa9ce1fcb08501895d0057dbca7da0590145d5bcf743505"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/molgames/components/GameConfigManager;->initGoogleAnalytics(Ljava/lang/String;)V",
+              "Lcom/google/android/gms/analytics/Tracker;->send(Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "Lite.2.4.2.1": "5baa17e90a42793fae6f8658c7e852a865fd01b0a44dd5385499f7154ff53a5a"
       }

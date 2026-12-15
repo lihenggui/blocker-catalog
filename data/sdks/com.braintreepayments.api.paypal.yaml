@@ -1,6 +1,10 @@
 id: com.braintreepayments.api.paypal
 name: Braintree PayPal
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braintreepayments.api.paypal.PayPalLauncher
 variants:
   standard:
     sources:

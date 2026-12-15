@@ -7,6 +7,20 @@
         "class:com.tencent.qcloud.track.QCloudTrackService",
         "instance:Lcom/tencent/qcloud/track/QCloudTrackService;->init(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.tencent.qcloud.track.service.BeaconTrackService": "f9f487e7f4a6088e2f8933346637954a85b321e66cbb5b663d4ab690d1de5a80"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tencent/qcloud/track/service/BeaconTrackService;->report(Ljava/lang/String;Ljava/util/Map;)V",
+              "Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.4": "ad1c4374d7946a9b674ded94bc807260edcadbfab6ad2b72d1b1bfe021392e8e"
       }

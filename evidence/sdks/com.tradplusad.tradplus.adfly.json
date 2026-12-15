@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.adfly.AdFlyInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.adfly.AdFlyBanner": "5a407bd5dc4eaa968c65777629587de2536fa74828d95fcb20628284d9256949",
+          "com.tradplus.ads.adfly.AdFlyInterstitial": "e25bb916e2cdfd4baed257a9129b457a8a23351f4c8ecd225d2ea59b706f047c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/adfly/AdFlyBanner;->requestAd(Landroid/content/Context;)V",
+              "Lcom/adfly/sdk/ads/AdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/adfly/AdFlyInterstitial;->requestAd()V",
+              "Lcom/adfly/sdk/interstitial/InterstitialAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "52.14.0.0.1": "dc0fa26e66978c15a26c061e4c5dc0109348943fabbd02d5554ccc076d766084"
       }

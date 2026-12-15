@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.my.target.mediation.applovin.AppLovinRewardedAdAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.my.target.mediation.applovin.AppLovinInterstitialAdAdapter": "7bb84f1b7fc16d19684e5e01ef3413866727368429d0882672788e5d678c8ea9",
+          "com.my.target.mediation.applovin.AppLovinStandardAdAdapter": "314b4be5961c6fa4996f611e4f3a592ffde19c295506344e558f824aecabab37"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/applovin/AppLovinInterstitialAdAdapter;->load(Ljava/lang/String;)V",
+              "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForAdToken(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/applovin/AppLovinStandardAdAdapter;->load()V",
+              "Lcom/applovin/adview/AppLovinAdView;->loadNextAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "11.2.2.0": "739a1a26073d7b26d4cc9229f72a88433ab22097d8095d0b917417e54a41e4c4"
       }

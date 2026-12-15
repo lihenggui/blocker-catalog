@@ -1,6 +1,10 @@
 id: com.affise.module.subscription
 name: Affise Subscriptions
 category: subscriptions
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.affise.attribution.module.subscription.store.billing.TransactionManager$handleSuccess$1
 variants:
   standard:
     sources:

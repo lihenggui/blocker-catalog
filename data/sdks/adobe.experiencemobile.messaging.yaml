@@ -1,6 +1,10 @@
 id: adobe.experiencemobile.messaging
 name: Adobe Experience Platform Messaging
 category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.messaging.ContentCardSchemaData
 components:
   com.adobe.marketing.mobile.messaging.MessagingPushTrackerActivity: null
   com.adobe.marketing.mobile.messaging.NotificationInteractionReceiver: null

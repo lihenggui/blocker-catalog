@@ -1,6 +1,16 @@
 id: io.github.bjmob.bjmob.fb
 name: BJMob Facebook Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.fb.FBBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.fb.FBInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.fb.FBRewardVideoAdapter
 variants:
   standard:
     sources:

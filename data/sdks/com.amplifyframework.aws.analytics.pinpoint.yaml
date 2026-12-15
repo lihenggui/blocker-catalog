@@ -1,6 +1,10 @@
 id: com.amplifyframework.aws.analytics.pinpoint
 name: Amplify Analytics Pinpoint
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplifyframework.analytics.pinpoint.AWSPinpointAnalyticsPluginBehavior
 variants:
   standard:
     sources:

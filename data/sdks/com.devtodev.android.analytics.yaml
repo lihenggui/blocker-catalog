@@ -1,6 +1,10 @@
 id: com.devtodev.android.analytics
 name: devtodev Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.devtodev.analytics.internal.services.ReportService
 components:
   com.devtodev.analytics.internal.lifecycle.service.SessionService: null
 variants:

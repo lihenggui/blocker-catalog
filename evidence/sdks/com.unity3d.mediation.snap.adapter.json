@@ -7,6 +7,36 @@
         "class:com.unity3d.mediation.snapadapter.SnapModuleInitializer",
         "initializer:com.unity3d.mediation.snapadapter.SnapModuleInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.snapadapter.InterstitialAdapter$createAd$1": "de40b2ff0e0260f494b219b07cd6f091fdc9c0f929cdc4dee2207aec4ff855e7",
+          "com.unity3d.mediation.snapadapter.RewardedAdapter$createAd$1": "1ccbaf2cf6b283795482930372dbb34732aec35d3aff3344f184373491d27f48",
+          "com.unity3d.mediation.snapadapter.snap.SnapInterstitialAd": "11579dd40ee278fe9b638d847aedc25d589705b798196fbf05f9d83e7f78ebbb"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/snapadapter/InterstitialAdapter$createAd$1;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+              "Lcom/unity3d/mediation/snapadapter/snap/ISnapInterstitialAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/snapadapter/RewardedAdapter$createAd$1;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V",
+              "Lcom/unity3d/mediation/snapadapter/snap/ISnapRewardedAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/snapadapter/snap/SnapInterstitialAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+              "Lcom/snap/adkit/external/AudienceNetworkAdsApi;->loadInterstitial(Lcom/snap/adkit/external/LoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.5.0": "51acd9953d4e32a45a3f6cf672f1bf1ebc8c955f2fedd6f391a2da3d6456b060"
       }

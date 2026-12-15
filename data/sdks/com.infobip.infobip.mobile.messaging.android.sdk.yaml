@@ -1,6 +1,10 @@
 id: com.infobip.infobip.mobile.messaging.android.sdk
 name: Infobip Mobile Messaging SDK
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer
 components:
   org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService: null
   org.infobip.mobile.messaging.cloud.hms.MobileMessagingHmsService: null

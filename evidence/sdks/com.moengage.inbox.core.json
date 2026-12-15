@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.moengage.inbox.core.MoEInboxHelper"
       ],
+      "behavior": {
+        "classes": {
+          "com.moengage.inbox.core.internal.InboxProcessor": "3be7bc4a6e499431c83fd3f05b8b450575a95906c2bc814b4136dccdb915d69d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/inbox/core/internal/InboxProcessor;->trackMessageClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inbox/core/model/InboxMessage;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.2.1": "79fe4a676a4197db53b5df0573a58e7f4028249fb3d9413238bd720a93267863"
       }

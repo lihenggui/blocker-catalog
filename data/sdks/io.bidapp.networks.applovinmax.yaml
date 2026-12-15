@@ -1,6 +1,13 @@
 id: io.bidapp.networks.applovinmax
 name: Bidapp AppLovin MAX
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.applovinmax.BIDApplovinMaxBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.applovinmax.BIDApplovinMaxInterstitial
 variants:
   standard:
     sources:

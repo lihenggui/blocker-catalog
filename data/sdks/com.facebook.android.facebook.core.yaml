@@ -1,6 +1,12 @@
 id: com.facebook.android.facebook.core
 name: Facebook Core SDK
 category: social
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.facebook.appevents.AppEventCollection
+additionalPackages:
+- com.facebook.appevents
 variants:
   standard:
     sources:

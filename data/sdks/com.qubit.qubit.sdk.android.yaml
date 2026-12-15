@@ -1,6 +1,10 @@
 id: com.qubit.qubit.sdk.android
 name: Qubit SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.qubit.android.sdk.internal.eventtracker.connector.EventsRestAPIConnectorImpl
 variants:
   standard:
     sources:

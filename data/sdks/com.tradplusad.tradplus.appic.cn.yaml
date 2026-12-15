@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.appic.cn
 name: TradPlus Appic CN Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.appic.cn.AppicNative
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.appic.cn.AppicSplash
 variants:
   standard:
     sources:

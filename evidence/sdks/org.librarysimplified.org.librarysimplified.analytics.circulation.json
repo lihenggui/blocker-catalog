@@ -7,6 +7,20 @@
         "class:org.nypl.simplified.analytics.circulation.CirculationAnalyticsSystem",
         "instance:Lorg/nypl/simplified/analytics/circulation/CirculationAnalyticsSystems;->create(Lorg/nypl/simplified/analytics/api/AnalyticsConfiguration;)Lorg/nypl/simplified/analytics/api/AnalyticsSystem;"
       ],
+      "behavior": {
+        "classes": {
+          "org.nypl.simplified.analytics.circulation.CirculationAnalyticsSystem": "773de7a95d8b793b6cdc660a98a735ebcee94d53fcca02492d453ff925d58960"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lorg/nypl/simplified/analytics/circulation/CirculationAnalyticsSystem;->consumeEvent(Lorg/nypl/simplified/analytics/api/AnalyticsEvent;)V",
+              "Lorg/nypl/simplified/analytics/circulation/CirculationAnalyticsSystem;->postURI(Ljava/net/URI;Lorg/nypl/simplified/accounts/api/AccountAuthenticationCredentials;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "7.0.2": "5b0821b6a21794cf3201be7f3a8f2475294c581a8283594d94f6dcd37af4b81b"
       }

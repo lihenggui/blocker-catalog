@@ -1,6 +1,10 @@
 id: com.webengage.we.notification.inbox
 name: WebEngage Notification Inbox
 category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.notification.inbox.data.models.WEInboxMessage
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: community.likeminds.likeminds.feed.core
 name: LikeMinds Feed
 category: social
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.likeminds.feed.android.core.utils.analytics.LMFeedAnalytics
 components:
   com.likeminds.feed.android.core.activityfeed.view.LMFeedActivityFeedActivity: null
   com.likeminds.feed.android.core.likes.view.LMFeedLikesActivity: null

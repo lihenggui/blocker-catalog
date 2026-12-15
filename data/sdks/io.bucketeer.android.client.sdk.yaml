@@ -1,6 +1,10 @@
 id: io.bucketeer.android.client.sdk
 name: Bucketeer Android Client
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.bucketeer.sdk.android.internal.event.EventInteractor
 components:
   io.bucketeer.sdk.android.internal.scheduler.EvaluationBackgroundTask: null
   io.bucketeer.sdk.android.internal.scheduler.EventBackgroundTask: null

@@ -1,6 +1,10 @@
 id: org.prebid.prebid.mobile.sdk.rendering
 name: Prebid Mobile SDK Rendering
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:org.prebid.mobile.rendering.bidding.display.InterstitialView
 components:
   org.prebid.mobile.rendering.views.browser.AdBrowserActivity: null
 variants:

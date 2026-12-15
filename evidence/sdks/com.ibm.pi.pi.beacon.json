@@ -14,6 +14,36 @@
       "versions": {
         "1.0.0": "7a40611b593d5e05833d779d28ad1a449df95c9dbfa88c49ac3eab73ddf185e7",
         "1.0.1": "bb5aac6b58c50e8c10b0525cf1cb7256b2d2eb9df1ae3e41d94f72b849657cf0"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.ibm.pi.beacon.PIBeaconSensorService": "9a65b6d5ff024247a82a53c95fc4f0e24739a9045a4f7420510d250373d18e84"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/ibm/pi/beacon/PIBeaconSensorService;->sendBeaconNotification(Ljava/util/Collection;)V",
+                "Lcom/ibm/pi/core/PIAPIAdapter;->sendBeaconNotificationMessage(Lcom/ibm/json/java/JSONObject;Lcom/ibm/pi/core/PIAPICompletionHandler;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "com.ibm.pi.beacon.PIBeaconSensorService": "aa30be10edfcb8369149492c9510cee9d7664855cd96ab4bcfa5965eb2941c08"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/ibm/pi/beacon/PIBeaconSensorService;->sendBeaconNotification(Ljava/util/Collection;)V",
+                "Lcom/ibm/pi/core/PIAPIAdapter;->sendBeaconNotificationMessage(Lcom/ibm/json/java/JSONObject;Lcom/ibm/pi/core/PIAPICompletionHandler;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.inmobi
 name: InMobi Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.inmobi.InMobiBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.inmobi.InMobiInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.inmobi.InMobiRewardedAdapter
 variants:
   standard:
     sources:

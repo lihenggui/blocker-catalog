@@ -1,6 +1,10 @@
 id: com.zftlive.android.library.feature.android.tencent
 name: Tencent Bugly and MTA Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.zftlive.android.library.tencent.mta.MTAStatService
 variants:
   standard:
     sources:

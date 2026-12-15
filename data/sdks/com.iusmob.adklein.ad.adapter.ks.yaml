@@ -1,6 +1,13 @@
 id: com.iusmob.adklein.ad.adapter.ks
 name: Kuaishou Ads Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.ks.adapter.feed.KsAggrNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.ks.adapter.reward.KsAggrRewardVideo
 variants:
   standard:
     sources:

@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.ironsource.adapters.aps.APSAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.aps.banner.APSBannerAdapter": "201bd7cf9fb4a56bd846d364694401558e76e01ff620a4a96a1c3684da76ce4d",
+          "com.ironsource.adapters.aps.interstitial.APSInterstitialAdapter": "bbf392963df91e0f1ad83cecb3f76c73d145b86357f295f50c1e09a38dd48326",
+          "com.ironsource.adapters.aps.rewardedvideo.APSRewardedVideoAdapter": "fb20cc20897fb9f3619d37ef83f38b2c620697a678501488ddd74b18901eb7a3"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/aps/banner/APSBannerAdapter;->loadBannerForBidding$lambda$2(Lcom/ironsource/adapters/aps/banner/APSBannerAdListener;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/ironsource/mediationsdk/ISBannerSize;Lcom/ironsource/adapters/aps/banner/APSBannerAdapter;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+              "Lcom/amazon/aps/ads/ApsAdController;->fetchBannerAd(Ljava/lang/String;II)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/aps/interstitial/APSInterstitialAdapter;->loadInterstitialForBidding$lambda$1(Lcom/ironsource/adapters/aps/interstitial/APSInterstitialAdListener;Lcom/ironsource/adapters/aps/interstitial/APSInterstitialAdapter;Lkotlin/jvm/internal/Ref$ObjectRef;)V",
+              "Lcom/amazon/aps/ads/ApsAdController;->fetchInterstitialAd(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/aps/rewardedvideo/APSRewardedVideoAdapter;->loadRewardedVideoForBidding$lambda$1(Lcom/ironsource/adapters/aps/rewardedvideo/APSRewardedVideoAdListener;Lcom/ironsource/adapters/aps/rewardedvideo/APSRewardedVideoAdapter;Lkotlin/jvm/internal/Ref$ObjectRef;)V",
+              "Lcom/amazon/aps/ads/ApsAdController;->fetchRewardedAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.3.17": "b7ec2d3f5810a798dd40e31be05cd50760a3e1dd90b8355765b0e06aa4c9e5e0"
       }

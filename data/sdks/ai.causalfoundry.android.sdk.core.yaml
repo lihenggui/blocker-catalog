@@ -1,6 +1,10 @@
 id: ai.causalfoundry.android.sdk.core
 name: Causal Foundry SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.causalfoundry.android.sdk.core.workers.EventUploadWorker
 components:
   ai.causalfoundry.android.sdk.core.nudge.activities.CFNotificationActivity: null
   ai.causalfoundry.android.sdk.core.nudge.receivers.NotificationOnCancelBroadcastReceiver: null

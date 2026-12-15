@@ -1,6 +1,10 @@
 id: com.dynatrace.agent.android.replay.androidx
 name: Dynatrace Session Replay AndroidX
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.internal.api.recyclerview.callback.RecyclerViewCallback$scrollInterceptor$1
 variants:
   standard:
     sources:

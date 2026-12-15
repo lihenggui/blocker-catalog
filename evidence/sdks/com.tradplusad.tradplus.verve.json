@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.verve.VerveInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.verve.VerveBanner": "b67067bec5b3d45fc838a5bb1295120f2e018e8543a978d7ebd9d6aa4e31a89d",
+          "com.tradplus.ads.verve.VerveInterstitial": "a10fb1613b4cb80729696bf2f5d642cd4c74617a2390e30207d4fa9b39a3bbc5"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/verve/VerveBanner;->requestAd(Landroid/content/Context;)V",
+              "Lnet/pubnative/lite/sdk/views/HyBidAdView;->load(Ljava/lang/String;Lnet/pubnative/lite/sdk/views/HyBidAdView$Listener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/verve/VerveInterstitial;->requestAd()V",
+              "Lnet/pubnative/lite/sdk/interstitial/HyBidInterstitialAd;->load()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "53.14.0.0.1": "5c01a8509e5f5227bc4d4ce0d55858fd4ef26f6fdecad6e90738ea47961be166"
       }

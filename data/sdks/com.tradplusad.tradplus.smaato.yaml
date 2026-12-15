@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.smaato
 name: TradPlus Smaato Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.smaato.SmaatoBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.smaato.SmaatoInterstitial
 variants:
   standard:
     sources:

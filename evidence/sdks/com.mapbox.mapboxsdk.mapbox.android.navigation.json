@@ -6,6 +6,12 @@
       "declarations": [
         "class:com.mapbox.services.android.navigation.v5.route.RouteFetcher"
       ],
+      "behavior": {
+        "classes": {
+          "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null
+        },
+        "paths": []
+      },
       "versions": {
         "0.32.0": "3dde4ccb263b0d8803a848cd9ed678b137ed4358ff29d5973117dc022eb533c6",
         "0.33.0": "be8cd4408ff62371b0b9d4e2865c497ffe2dfcf35a981a981426867fcc76b507",
@@ -37,6 +43,20 @@
       "components": [
         "component:service:com.mapbox.services.android.navigation.v5.internal.navigation.NavigationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": "f9285d2e0a0b0efde0f6dff3b3f1f6a2bd3b74197e93d6d0c4721d9f69833a52"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mapbox/services/android/navigation/v5/internal/navigation/NavigationTelemetry;->recordFeedbackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+              "Lcom/mapbox/services/android/navigation/v5/internal/navigation/NavigationTelemetry;->queueFeedbackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/mapbox/services/android/navigation/v5/internal/navigation/metrics/FeedbackEvent;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.43.0-alpha.1": "2743b47c9ea55224799bc5242d361b3d2b0e67238619b4731d35277eddbfa80e"
       }
@@ -47,6 +67,12 @@
       "declarations": [
         "class:com.mapbox.services.android.navigation.v5.navigation.NavigationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null
+        },
+        "paths": []
+      },
       "versions": {
         "0.0.1-alpha.02": "5db654461739db3494e38dc5e1556052442a9c87fcfb7e6988fb004ca6e6c552",
         "0.0.1-alpha.03": "02272b15ee3ea6921d8e45bd8a8d3cb0cc843d73a6220b5fde832768e17df8ee",

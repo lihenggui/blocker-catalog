@@ -1,6 +1,15 @@
 id: com.moloco.sdk.adapters.admob
 name: Moloco AdMob Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.moloco.AdmobBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.moloco.FullscreenAdHelperKt
+additionalPackages:
+- com.google.ads.mediation.moloco
 variants:
   standard:
     sources:

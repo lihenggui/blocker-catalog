@@ -1,6 +1,10 @@
 id: com.paypal.checkout.android.sdk
 name: PayPal Checkout
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi
 components:
   com.paypal.pyplcheckout.home.view.activities.PYPLHomeActivity: null
   com.paypal.pyplcheckout.home.view.activities.PYPLInitiateCheckoutActivity: null

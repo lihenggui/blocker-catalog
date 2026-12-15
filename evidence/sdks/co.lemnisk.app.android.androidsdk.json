@@ -17,6 +17,12 @@
         "component:activity:co.lemnisk.app.android.push.LemActivity",
         "component:service:co.lemnisk.app.android.AppDestroyCaptureService"
       ],
+      "behavior": {
+        "classes": {
+          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.39": "b03d87a15cdfaa7777964d0e354b5ea364a1228a1a3e1a3055913e6a7877e430",
         "1.1.40": "f587d91c745ad6e3ed9c62273fd4f475f5c69b484803bdac211304462ed1936e",
@@ -39,6 +45,12 @@
         "component:activity:co.lemnisk.app.android.inapp.Popup",
         "component:activity:co.lemnisk.app.android.push.LemActivity"
       ],
+      "behavior": {
+        "classes": {
+          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.42": "37e2964010b5328b0b219c93af646e2019d61652233a6099ecad60fcb6b6a075",
         "1.1.43": "9312e97b9c4ae29369f62f1197eadcf5ad064fb7c04126c0936bef4cad178986",
@@ -67,6 +79,12 @@
         "component:activity:co.lemnisk.app.android.inapp.Popup",
         "component:activity:co.lemnisk.app.android.push.LemActivity"
       ],
+      "behavior": {
+        "classes": {
+          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.51": "81231f5f2849953e718cdb630c30a47fc28520a947bf0d7cd461359596ba6e5d",
         "1.1.52": "18e4f280f61205a2ed80b0950a17921cb51f2f610eff21d7aebff9d498043ddb",
@@ -92,6 +110,12 @@
         "component:activity:co.lemnisk.app.android.push.LemActivity",
         "component:service:co.lemnisk.app.android.push.LemIntentService"
       ],
+      "behavior": {
+        "classes": {
+          "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.55": "7632fcb1422b939025fd262749185f85897fba8a2327ef59f57c5fe1bf492395",
         "1.1.56": "35d2f0128f3173e0f72411a2bd071af7831bd0772b4afce92eeaaa4aa11a9d6e",
@@ -127,6 +151,36 @@
       "versions": {
         "1.2.0": "c62a69e0f04837f4e68d8cf3eea48a5b3fcb781eebd7a01c09e1cb53531e0594",
         "1.2.1": "5c1bd7415071b21aad59a5924fee3bf8898901feb10bd72727ba85cace0eae9b"
+      },
+      "behaviorByVersion": {
+        "1.2.0": {
+          "classes": {
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": "4c8982a69500603fe546af94c9521da114ca81963eac0fb16a3047b19c97a002"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/inapp/engine/events/InAppEventReporter;->emit(Lco/lemnisk/app/android/inapp/engine/events/InAppEventType;Lco/lemnisk/app/android/inapp/engine/model/InAppCampaign;Ljava/util/Map;)V",
+                "Lco/lemnisk/app/android/engagement/EngagementEventQueue;->enqueue(Ljava/lang/String;Lorg/json/JSONObject;Landroid/os/Bundle;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.1": {
+          "classes": {
+            "co.lemnisk.app.android.inapp.engine.events.InAppEventReporter": "2c86723a6e074ecd0bf8dbcb3062769f48423e5cf5260e525d446b783756a8e1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lco/lemnisk/app/android/inapp/engine/events/InAppEventReporter;->emit(Lco/lemnisk/app/android/inapp/engine/events/InAppEventType;Lco/lemnisk/app/android/inapp/engine/model/InAppCampaign;Ljava/util/Map;)V",
+                "Lco/lemnisk/app/android/engagement/EngagementEventQueue;->enqueue(Ljava/lang/String;Lorg/json/JSONObject;Landroid/os/Bundle;Z)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

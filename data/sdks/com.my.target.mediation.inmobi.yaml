@@ -1,6 +1,16 @@
 id: com.my.target.mediation.inmobi
 name: MyTarget InMobi Mediation
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.inmobi.InMobiInterstitialAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.inmobi.InMobiRewardedAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.inmobi.InMobiStandardAdAdapter
 variants:
   standard:
     sources:

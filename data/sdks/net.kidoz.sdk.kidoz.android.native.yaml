@@ -1,6 +1,13 @@
 id: net.kidoz.sdk.kidoz.android.native
 name: Kidoz
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager
+- kind: ad-serving
+  allOf:
+  - class:com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager
 components:
   com.kidoz.sdk.api.ui_views.interstitial.KidozAdActivity: null
 variants:

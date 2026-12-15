@@ -1,6 +1,10 @@
 id: ly.count.android.sdk
 name: Countly
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:ly.count.android.sdk.ModuleAttribution
 components:
   ly.count.android.sdk.CountlyInitProvider: null
   ly.count.android.sdk.TransparentActivity: null

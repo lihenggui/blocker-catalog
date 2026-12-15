@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.appnext
 name: TradPlus AppNext Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.appnext.AppNextBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.appnext.AppNextInterstitial
 variants:
   standard:
     sources:

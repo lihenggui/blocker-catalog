@@ -1,6 +1,13 @@
 id: com.yodo1.mas.mediation.adcolony
 name: AdColony
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.adcolony.Yodo1MasAdColonyAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.adcolony.Yodo1MasAdColonyBannerAdapter
 variants:
   standard:
     sources:

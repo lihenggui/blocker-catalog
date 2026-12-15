@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.facebook
 name: TradPlus Facebook Audience Network Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.facebook.FacebookBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.facebook.FacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.facebook.FacebookInterstitialVideo
 variants:
   standard:
     sources:

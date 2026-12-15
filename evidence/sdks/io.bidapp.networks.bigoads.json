@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidapp.networks.bigoads.BIDBigoAdsSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.bigoads.BIDBigoAdsBanner$Companion": "f420fb09e2ee28eb5b0856da4006dda7053791695dac31272d90a6acb5a432c2",
+          "io.bidapp.networks.bigoads.BIDBigoAdsInterstitial$Companion": "eedc47cf2c62dbfcc4428658d9946c486a4d5dc2ba942f6a0d5f43aa1ed97ba6",
+          "io.bidapp.networks.bigoads.BIDBigoAdsRewarded$Companion": "a527a475ad99b76ed1c54de055c59140be2b13acf7b31bfb27153e366b4baa8a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/bigoads/BIDBigoAdsBanner$Companion;->bid(Landroid/content/Context;Lio/bidapp/sdk/bid/BidappBidRequester;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V",
+              "Lsg/bigo/ads/ad/banner/BigoAdView;->loadAd(Lsg/bigo/ads/api/BannerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/bigoads/BIDBigoAdsInterstitial$Companion;->bid(Landroid/content/Context;Lio/bidapp/sdk/bid/BidappBidRequester;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V",
+              "Lsg/bigo/ads/api/InterstitialAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/bigoads/BIDBigoAdsRewarded$Companion;->bid(Landroid/content/Context;Lio/bidapp/sdk/bid/BidappBidRequester;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V",
+              "Lsg/bigo/ads/api/RewardVideoAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.3.0": "c455a0823d6c3c52d4b3606e0d804e3ef10dca55e159b31bd68d2a7830f4bb98"
       }

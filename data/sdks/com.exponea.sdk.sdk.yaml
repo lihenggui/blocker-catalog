@@ -1,6 +1,10 @@
 id: com.exponea.sdk.sdk
 name: Exponea
 category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.exponea.sdk.manager.EventManagerImpl
 components:
   com.exponea.sdk.receiver.AppUpdateReceiver: null
   com.exponea.sdk.services.ExponeaContextProvider: null

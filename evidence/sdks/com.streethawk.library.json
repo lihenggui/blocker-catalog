@@ -11,6 +11,12 @@
         "component:service:com.streethawk.library.gcm.SimpleGCMIntentService",
         "component:service:com.streethawk.library.location.LocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.3.3": "42e73dff79dc3d754ff58acdfea02707f484542ee6684787f2708559c87aeeba",
         "1.3.4": "ef31170bcb509c2056b6b47289ead3f81d8af36922336e6cb9c2458a704ff6b0",
@@ -30,6 +36,12 @@
         "component:service:com.streethawk.library.location.LocationService",
         "component:service:com.streethawk.library.location.StreethawkiBeaconService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.4.0": "ccfb6e2be8e76399d71fa8ff34297008713a3b312c600efe4a49043339874c47"
       }
@@ -46,6 +58,12 @@
         "component:service:com.streethawk.library.gcm.SimpleGCMIntentService",
         "component:service:com.streethawk.library.location.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.4.1": "9aeabfffe8aa971b61eba4f1c3e43e08b160ab496ed025122d9dda32585ce0e7"
       }
@@ -63,6 +81,20 @@
         "component:service:com.streethawk.library.SimpleGCMIntentService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": "ecf887065245b89480878c4eb5937185362a46750255b9f27f1cc42fa7e2d6c5"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/streethawk/library/AppActivityTracking;->notifyNewActivity(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/streethawk/library/StreethawkLogManager;->addLogsForSending(Landroid/os/Bundle;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.4.2": "3a730217a9e72056cb1e83e69dbcdbf21b69111779aa9bdaa205e930ec3accde"
       }
@@ -81,6 +113,12 @@
         "component:service:com.streethawk.library.StreethawkBeaconService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.4.3": "6917ffcb0413400cb27325b97798920f5ad845113ce88efb8f7abe0fb1006abb"
       }
@@ -100,6 +138,12 @@
         "component:service:com.streethawk.library.StreethawkBeaconService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.5.0": "6a338722599d76b4654802476682cd3581e57c124e0a4438447b33ea582e9111"
       }
@@ -120,6 +164,12 @@
         "component:service:com.streethawk.library.StreethawkBeaconService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.5.2": "7a20966f802774de0fb1252048143666810eadc455558b22b5df78cd8ae9095b"
       }
@@ -139,6 +189,12 @@
         "component:service:com.streethawk.library.StreethawkBeaconService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.5.3": "40d316d6b678f205778b297c10b93a7022bbdc6124f6fdecfae012bc3a8d1701"
       }
@@ -163,6 +219,28 @@
       "versions": {
         "1.6.0": "6b4c1848049cf398c80999b0b1a64b8f64402da2569bcd6862bc007b9fc84a63",
         "1.6.1": "f274d4727ac79d2e86c2814fd22d84cfab4900e05e06183c622425b3b250dd33"
+      },
+      "behaviorByVersion": {
+        "1.6.0": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": "76b1e3d913dc8067d1e82df0e0a717bd4b1d882c66a89182dab06ae745803d21"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/streethawk/library/AppActivityTracking;->notifyNewActivity(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/streethawk/library/StreethawkLogManager;->addLogsForSending(Landroid/os/Bundle;)Z"
+              ]
+            }
+          ]
+        },
+        "1.6.1": {
+          "classes": {
+            "com.streethawk.library.AppActivityTracking": null
+          },
+          "paths": []
+        }
       }
     },
     {
@@ -183,6 +261,12 @@
         "component:service:com.streethawk.library.StreethawkBeaconService",
         "component:service:com.streethawk.library.StreethawkLocationService"
       ],
+      "behavior": {
+        "classes": {
+          "com.streethawk.library.AppActivityTracking": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.6.2": "c47a31470b44675b95bd5951a9b409d62836ff25c57e2d68f524d223ff66d0ae",
         "1.6.3": "2428526ad61240b99395c81638a2d78b5d6959a6218704c2d7d812fb09f46936"

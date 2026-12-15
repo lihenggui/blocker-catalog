@@ -1,6 +1,10 @@
 id: com.streethawk.beacon
 name: StreetHawk Beacon
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.streethawk.library.beacon.BeaconDB
 components:
   com.streethawk.library.beacon.BeaconServiceKK: null
   com.streethawk.library.beacon.BeaconServiceL: null

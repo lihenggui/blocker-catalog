@@ -1,6 +1,16 @@
 id: com.yodo1.mas.mediation.bigo
 name: Yodo1 MAS Bigo Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.bigo.Yodo1MasBigoBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.bigo.Yodo1MasBigoInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.bigo.Yodo1MasBigoRewardAdapter
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: cn.jiguang.sdk.ad.adapter.gdt
 name: Jiguang GDT Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.BannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.InterstitialAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.NativeAdLoader
 components:
   cn.jiguang.jgssp.adapter.gdt.activity.InterstitialActivity: null
   cn.jiguang.jgssp.adapter.gdt.widget.DownloadApkConfirmDialogActivity: null

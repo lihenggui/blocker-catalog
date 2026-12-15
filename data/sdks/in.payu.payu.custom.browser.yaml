@@ -1,6 +1,10 @@
 id: in.payu.payu.custom.browser
 name: PayU Custom Browser
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.payu.custombrowser.Bank
 variants:
   standard:
     sources:

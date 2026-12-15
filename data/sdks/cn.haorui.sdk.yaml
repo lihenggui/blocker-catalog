@@ -1,6 +1,16 @@
 id: cn.haorui.sdk
 name: Adsail (Haorui)
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:cn.haorui.sdk.platform.hr.fullscreenvideo.HRFullScreenVideoHRAdWrapper
+- kind: ad-serving
+  allOf:
+  - class:cn.haorui.sdk.platform.hr.interstitial.HRHRAdNativeWrapper
+- kind: ad-serving
+  allOf:
+  - class:cn.haorui.sdk.platform.hr.paster.HRPasterHRAdWrapper
 components:
   cn.haorui.sdk.activity.HRAlertDialogActivity: null
   cn.haorui.sdk.activity.HRDetailActivity: null

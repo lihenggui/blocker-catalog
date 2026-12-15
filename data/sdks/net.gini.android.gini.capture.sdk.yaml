@@ -1,6 +1,10 @@
 id: net.gini.android.gini.capture.sdk
 name: Gini Capture
 category: document-capture
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker
 components:
   net.gini.android.capture.camera.CameraActivity: null
 variants:

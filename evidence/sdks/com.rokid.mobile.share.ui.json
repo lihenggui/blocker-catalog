@@ -10,6 +10,20 @@
         "component:activity:com.rokid.mobile.share.ui.ShareEntryActivity",
         "component:provider:com.rokid.mobile.share.ui.provider.RokidShareProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.rokid.mobile.share.ui.event.EventReport": "a008b9a65eef07fdbf24c8662b3c5799b371fd64c4b986b3172dc4c75fa6379b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rokid/mobile/share/ui/event/EventReport;->reportClickShareVideo(Ljava/lang/String;)V",
+              "Lcom/rokid/mobile/track/api/TrackEventService;->trackEvent(Lcom/rokid/mobile/track/api/Event;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.5.0": "6d944fc1b1863978864d9e204f521a5c81a599b74a888a8dd57bae8855b90af9",
         "0.5.1": "6d944fc1b1863978864d9e204f521a5c81a599b74a888a8dd57bae8855b90af9",

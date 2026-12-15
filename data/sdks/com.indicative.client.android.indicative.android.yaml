@@ -1,6 +1,10 @@
 id: com.indicative.client.android.indicative.android
 name: Indicative
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.indicative.client.android.Indicative$SendEventsTimerThread
 variants:
   standard:
     sources:

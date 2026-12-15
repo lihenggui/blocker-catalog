@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.yso.YsoInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.yso.YsoBanner": "799353f1651ec632f1b827a46486f2f433e4ad34ae2c7de91bc6404c4805ef98",
+          "com.tradplus.ads.yso.YsoInterstitial": "44d3428dd0dd02b2941b3d42230aec5a076de32f9c490ec4f591120854704436"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/yso/YsoBanner;->requestAd(Landroid/content/Context;)V",
+              "Lcom/ysocorp/ysonetwork/YsoNetwork;->bannerLoad(Ljava/lang/String;Ljava/lang/String;Lcom/ysocorp/ysonetwork/YNManager$ActionLoad;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/yso/YsoInterstitial;->requestAd()V",
+              "Lcom/ysocorp/ysonetwork/YsoNetwork;->interstitialLoad(Ljava/lang/String;Ljava/lang/String;Lcom/ysocorp/ysonetwork/YNManager$ActionLoad;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "77.14.0.0.1": "9caa40fa8c289c3d1b2b12e2d564ac252ab2cba7d444107abd57d5227414aafa"
       }

@@ -1,6 +1,10 @@
 id: com.optimizely.ab.android.sdk
 name: Optimizely Experimentation Android SDK
 category: experimentation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimizely.ab.android.sdk.OptimizelyClient
 variants:
   standard:
     sources:

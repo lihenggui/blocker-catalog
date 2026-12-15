@@ -1,6 +1,10 @@
 id: com.posthog.posthog.android
 name: PostHog Android
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.posthog.android.replay.PostHogReplayIntegration$addView$1$2$listener$2
 variants:
   standard:
     sources:

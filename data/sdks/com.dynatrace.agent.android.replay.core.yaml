@@ -1,6 +1,10 @@
 id: com.dynatrace.agent.android.replay.core
 name: Dynatrace Session Replay
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.sessionreplay.core.manager.listeners.ReplayOnTouchEventListener
 components:
   com.dynatrace.android.sessionreplay.core.executor.services.MessengerService: null
   com.dynatrace.android.sessionreplay.core.executor.services.SecondaryProcessService: null

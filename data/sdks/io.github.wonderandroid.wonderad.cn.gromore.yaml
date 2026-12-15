@@ -1,6 +1,15 @@
 id: io.github.wonderandroid.wonderad.cn.gromore
 name: WonderAd CN Gromore
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.wonder.cn.ad.gromore.manager.GMSplashManager
+- kind: ad-mediation
+  allOf:
+  - class:com.wonder.gromore.custom.ks.KsCustomerBanner
+additionalPackages:
+- com.wonder.gromore.custom.ks
 variants:
   standard:
     sources:

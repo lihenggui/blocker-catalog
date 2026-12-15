@@ -1,6 +1,10 @@
 id: com.yandex.pay.widget.badge
 name: Yandex Pay Badges
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.widgets.badge.internal.metrica.BadgesMetricaAggregator$EventsAggregator
 variants:
   standard:
     sources:

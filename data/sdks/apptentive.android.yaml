@@ -1,6 +1,10 @@
 id: apptentive.android
 name: Apptentive Android SDK
 category: customer-feedback
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.apptentive.android.sdk.module.metric.MetricModule
 components:
   com.apptentive.android.sdk.ApptentiveViewActivity: null
   com.apptentive.android.sdk.module.engagement.notification.ApptentiveNotificationInteractionBroadcastReceiver: null

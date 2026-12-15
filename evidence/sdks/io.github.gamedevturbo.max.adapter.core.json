@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.eyu.opensdk.ad.mediation.max.EyuBannerAdAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.eyu.opensdk.ad.mediation.max.EyuBannerAdAdapter": "fa027b35d75fd2414e92e764bfc40d60cdbdf36512dec6ce18215bee9f840fd0",
+          "com.eyu.opensdk.ad.mediation.max.EyuInterstitialAdAdapter": "38259dda47a99fde53397513bc6c45661fc18f8f7b0a9130563ad68ea6dbe4ca"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/max/EyuBannerAdAdapter;->loadAdInternal()V",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/max/EyuInterstitialAdAdapter;->loadAdInternal()V",
+              "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "11.3.3.63": "5e6b0a65e33235f06da6bfa4e0cf90bf2f94cd7cbb1e3bd95db73d5d13d8df5a",
         "11.3.3.65": "5e6b0a65e33235f06da6bfa4e0cf90bf2f94cd7cbb1e3bd95db73d5d13d8df5a"

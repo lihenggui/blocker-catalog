@@ -8,6 +8,20 @@
         "instance:Lcom/dynatrace/android/sessionreplay/tracking/TrackingInjection$Companion;->init(Lcom/dynatrace/android/sessionreplay/tracking/TrackingConfigurationHolder;)V",
         "instance:Lcom/dynatrace/android/sessionreplay/tracking/TrackingManager;->init(Landroid/app/Application;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.dynatrace.android.sessionreplay.tracking.TrackingApiImpl": "2241226b868716788f7cef39e51be76d46dcc29db411ca89e9c744f8734df446"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/dynatrace/android/sessionreplay/tracking/TrackingApiImpl;->trackWindowEvent(Landroid/view/MotionEvent;)V",
+              "Lcom/dynatrace/android/sessionreplay/tracking/trackers/WindowActionTracker;->trackTouch$trackinglayer_release(Lcom/dynatrace/android/sessionreplay/tracking/model/UIMotionEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "8.315.1.1005": "58b135e53502d13e6778e24bfaa8ed2b739ffb245d2f457a9ce51539364b86e7"
       }

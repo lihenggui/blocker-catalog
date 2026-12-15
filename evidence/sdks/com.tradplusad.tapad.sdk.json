@@ -21,6 +21,14 @@
         "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity$FinishActivityRecevier",
         "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity$FinishActivityRecevier"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.16.3.30_h2": "973e24020f44dbedea39cf912e734716ea05b60b4ef8ce2e8fe4e427e342366a"
       }
@@ -47,6 +55,14 @@
         "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity$FinishActivityRecevier",
         "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity$FinishActivityRecevier"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.16.3.31": "edba4623c7f3c97ec7472876d06e168a7b487be769b0a338f13c2c5c30ca872c"
       }
@@ -72,6 +88,14 @@
         "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
         "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.16.3.34": "0d48a001efce17ed3c7fab4ded36af74cbc00968bab69d1d92c47b196fff25e9",
         "3.16.3.35": "bd9ab9891f67d2c377659a270f71bf87a05673b664892319a938f9835328622a",
@@ -102,6 +126,36 @@
         "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
         "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": "133fd82f454fdba731de50fc06a102a9bec05b9ee36155f7e51f778fcbc6de5c",
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": "663b872d16beba405bebdcf7274f1eda60d990eaaf431560751f7d6ee8f0c106",
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": "1c15cea68bd0f7ab3000b08d2d37b237fd336acec021efe448f260437b07d482"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tapsdk/tapad/adapter/TapTapADNBannerLoadRunnable;->loadAd(Landroid/content/Context;Lcom/tapsdk/tapad/group/DirichletAdRequest;Lcom/tapsdk/tapad/group/IAdIpc$IAdLoadListener;)V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadBannerAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$BannerAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tapsdk/tapad/adapter/TapTapADNInterstitialAdLoadRunnable;->loadAd(Landroid/content/Context;Lcom/tapsdk/tapad/group/DirichletAdRequest;Lcom/tapsdk/tapad/group/IAdIpc$IAdLoadListener;)V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadInterstitialAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$InterstitialAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tapsdk/tapad/adapter/TapTapADNSplashAdLoadRunnable;->loadAd(Landroid/content/Context;Lcom/tapsdk/tapad/group/DirichletAdRequest;Lcom/tapsdk/tapad/group/IAdIpc$IAdLoadListener;)V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadSplashAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$SplashAdListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.16.3.47": "7a0864252633cc1ba9f084e867e58089c21981aa29f69308377b70e3fce85a72"
       }
@@ -126,6 +180,14 @@
         "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
         "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null
+        },
+        "paths": []
+      },
       "versions": {
         "4.1.0.11": "143c4b350141507fb0b43a5cd5267dc9a3c6d78d581d6bf5f9793bc95279d6b9",
         "4.1.3.2": "0c9942ef6475f3bf722deabd8e806aae8cd974d85eb3e3540db568758835826a",
@@ -152,6 +214,14 @@
         "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
         "component:provider:com.tapsdk.tapad.internal.TapADFileProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null
+        },
+        "paths": []
+      },
       "versions": {
         "4.2.3.3": "7e78b41de73edebcb31b3dc0c823d2cc40d9cc2e61fdab207b6669cedc49bb11",
         "4.2.3.5": "3f662321b6b50e0be09aa7e8536087b0deca62052811d103c6dba72c4758c52e",
@@ -178,6 +248,14 @@
         "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
         "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.16.3.22": "636e966490a3e5346950994be292f1a7e407e839a54ee2c042dc8d982ac4dc61"
       }

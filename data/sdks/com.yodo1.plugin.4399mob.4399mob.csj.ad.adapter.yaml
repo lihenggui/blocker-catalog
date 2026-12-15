@@ -1,6 +1,16 @@
 id: com.yodo1.plugin.4399mob.4399mob.csj.ad.adapter
 name: ByteDance Ads Mediation Adapter (4399mob)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.toutiao.TouTiaoBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.toutiao.TouTiaoRewardVideoAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.toutiao.TouTiaoSplashAdAdapter
 variants:
   standard:
     sources:

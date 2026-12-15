@@ -1,6 +1,13 @@
 id: io.bidapp.networks.digitalturbine
 name: Digital Turbine
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.digitalturbine.BIDDigitalTurbineBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.digitalturbine.BIDDigitalTurbineFullscreen
 variants:
   standard:
     sources:

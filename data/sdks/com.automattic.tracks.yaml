@@ -1,6 +1,10 @@
 id: com.automattic.tracks
 name: Automattic Tracks
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.automattic.android.tracks.TracksClient
 variants:
   standard:
     sources:

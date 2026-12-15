@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.pangle
 name: TradPlus Pangle Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.fpangolin.TouTiaoBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.fpangolin.ToutiaoRewardVideoAdapter
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.paypal.android.core.payments
 name: PayPal Core Payments
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.paypal.android.corepayments.TrackingEventsAPI
 variants:
   standard:
     sources:

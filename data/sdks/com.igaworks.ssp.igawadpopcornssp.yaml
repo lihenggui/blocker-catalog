@@ -1,6 +1,16 @@
 id: com.igaworks.ssp.igawadpopcornssp
 name: AdPopcorn SSP
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.igaworks.ssp.common.adapter.AppLovinMaxDynamicBidAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.igaworks.ssp.common.adapter.MintegralAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.igaworks.ssp.common.adapter.PangleAdapter
 components:
   com.igaworks.ssp.debug.AdInspectorActivity: null
   com.igaworks.ssp.part.BuildInfoActivity: null

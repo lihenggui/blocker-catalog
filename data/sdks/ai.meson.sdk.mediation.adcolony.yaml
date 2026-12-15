@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.adcolony
 name: AdColony Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.adcolony.AdColonyBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.adcolony.AdColonyInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.adcolony.AdColonyRewardedAdapter
 variants:
   standard:
     sources:

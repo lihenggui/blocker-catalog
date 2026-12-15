@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.braintreepayments.api.paypal.PayPalClient"
       ],
+      "behavior": {
+        "classes": {
+          "com.braintreepayments.api.paypal.PayPalLauncher": "d7c35b6dc667f0fd414fd4a4c31dbee6f1193be91a8deb1831b5fbb40e523fae"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/braintreepayments/api/paypal/PayPalLauncher;->sendAnalyticsEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V",
+              "Lcom/braintreepayments/api/core/AnalyticsClient;->sendEvent$default(Lcom/braintreepayments/api/core/AnalyticsClient;Ljava/lang/String;Lcom/braintreepayments/api/core/AnalyticsEventParams;ZILjava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.13.0": "4f7dbf7aef2ea22c44e566f8b8f7ccdaecf743ed796676e202205e3c04239585"
       }

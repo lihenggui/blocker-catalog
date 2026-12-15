@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.redbricklane.zapr.mediation.dfp.BannerAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.redbricklane.zapr.mediation.dfp.BannerAdapter": "3169477d0369c28dfd8d3e5b4e74759569a812d6734259498c5f903c55c190bd",
+          "com.redbricklane.zapr.mediation.dfp.InterstitialAdAdapter": "78ab3e720800c5cb1e82c9e7aecbb7ea1c5ba9e810d720ce0b6d84f5a9456c92"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/redbricklane/zapr/mediation/dfp/BannerAdapter;->requestBannerAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/customevent/CustomEventBannerListener;Ljava/lang/String;Lcom/google/android/gms/ads/AdSize;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Landroid/os/Bundle;)V",
+              "Lcom/redbricklane/zapr/bannersdk/ZaprBannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/redbricklane/zapr/mediation/dfp/InterstitialAdAdapter;->requestInterstitialAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/customevent/CustomEventInterstitialListener;Ljava/lang/String;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Landroid/os/Bundle;)V",
+              "Lcom/redbricklane/zapr/bannersdk/ZaprInterstitialAd;->loadInterstitialAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "8.1.0": "e2c8f5184b3253db4a67aff5c2b64028d8b1ebedf2b4fc548ba4bd84c4e1f244"
       }

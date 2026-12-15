@@ -1,6 +1,16 @@
 id: io.bidapp.networks.smaato
 name: Smaato
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.smaato.BIDSmaatoBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.smaato.BIDSmaatoInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.smaato.BIDSmaatoRewarded
 variants:
   standard:
     sources:

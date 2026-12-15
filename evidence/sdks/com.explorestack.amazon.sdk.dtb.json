@@ -7,6 +7,20 @@
         "class:com.amazon.device.ads.DTBTimeTrace",
         "method:Lcom/amazon/device/ads/AdRegistration;->getInstance(Ljava/lang/String;Landroid/content/Context;)Lcom/amazon/device/ads/AdRegistration;"
       ],
+      "behavior": {
+        "classes": {
+          "com.amazon.device.ads.DTBAdView$WebBridge": "57e277f5b60396ff9f527856b3f5a7acfe6850ec33e8652969a215f7d6842bce"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/amazon/device/ads/DTBAdView$WebBridge;->handleMraidCommand(Lorg/json/JSONObject;)V",
+              "Lcom/amazon/device/ads/MraidCommand;->execute(Lorg/json/JSONObject;Lcom/amazon/device/ads/DTBAdMRAIDController;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "8.0.0": "ca53c37414523eaf0d55edc5bfdeac3bea782baa9e654a7c5a9a88078933af4f"
       }

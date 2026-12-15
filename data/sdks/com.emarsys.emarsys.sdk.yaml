@@ -1,6 +1,10 @@
 id: com.emarsys.emarsys.sdk
 name: Emarsys
 category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.emarsys.Emarsys
 components:
   com.emarsys.NotificationOpenedActivity: null
   com.emarsys.geofence.RegisterGeofencesOnBootCompletedReceiver: null

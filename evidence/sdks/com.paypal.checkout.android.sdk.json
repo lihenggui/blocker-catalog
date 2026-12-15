@@ -11,6 +11,12 @@
         "component:activity:com.paypal.pyplcheckout.ui.feature.home.activities.PYPLInitiateCheckoutActivity",
         "component:activity:com.paypal.pyplcheckout.ui.feature.threeds.ThreeDS20Activity"
       ],
+      "behavior": {
+        "classes": {
+          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": null
+        },
+        "paths": []
+      },
       "versions": {
         "0.112.0": "37a68b7c0117205ce1b57d47a8becb21bb9472cfe89941c59c5989b2495f1ccf",
         "0.112.2": "4d9d28f11ba0ceee428515041946bdb94361f8dcefa2116a1dfcb56376640bb3",
@@ -34,6 +40,20 @@
         "component:activity:com.paypal.pyplcheckout.home.view.activities.PYPLHomeActivity",
         "component:activity:com.paypal.pyplcheckout.home.view.activities.PYPLInitiateCheckoutActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": "71ee1dde4bea7231869bbfcbc156f5ba86577fccd1958facfaa570a4e9e08e77"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/paypal/pyplcheckout/common/instrumentation/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/common/instrumentation/amplitude/models/AmplitudeEvent;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lokhttp3/Call;->enqueue(Lokhttp3/Callback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.7.3": "40f7c67d2ac92de2765a2cd93b68c9b577bab65979e7771a5fbc13a2612176de"
       }
@@ -49,6 +69,20 @@
         "component:activity:com.paypal.pyplcheckout.home.view.activities.PYPLInitiateCheckoutActivity",
         "component:activity:com.paypal.pyplcheckout.threeds.ThreeDS20Activity"
       ],
+      "behavior": {
+        "classes": {
+          "com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi": "ec83eec3d1f3b8ff0bfd34c40d65617e42f8c9cb5a4aebe07aead532a39b126c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/paypal/pyplcheckout/common/instrumentation/AmplitudeApi;->logEvent(Lcom/paypal/pyplcheckout/common/instrumentation/amplitude/models/AmplitudeEvent;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lokhttp3/Call;->enqueue(Lokhttp3/Callback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.8.0": "b0acdd167734d9f8594ad41703379076769639f0f2ddc70b69c9b8d2d93d380e",
         "0.8.1": "d27cdd2c8eda17233d0cb3b1e584183198ca40e365cfe6b5dfdb1ef31892ce14",

@@ -1,6 +1,13 @@
 id: com.yodo1.plugin.4399mob.4399mob.bd.ad.adapter
 name: Baidu Ads Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.baidu.BdNIAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.baidu.BdNSAdapter
 variants:
   standard:
     sources:

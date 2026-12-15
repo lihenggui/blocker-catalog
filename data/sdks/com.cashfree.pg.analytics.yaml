@@ -1,6 +1,10 @@
 id: com.cashfree.pg.analytics
 name: Cashfree Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cashfree.pg.cf_analytics.CFAnalyticsService
 variants:
   standard:
     sources:

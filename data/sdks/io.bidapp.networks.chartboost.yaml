@@ -1,6 +1,16 @@
 id: io.bidapp.networks.chartboost
 name: Chartboost (Bidapp)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.chartboost.BIDChartboostBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.chartboost.BIDChartboostInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.chartboost.BIDChartboostRewarded
 variants:
   standard:
     sources:

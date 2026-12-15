@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.yodo1.mas.mediation.huawei.Yodo1MasHuaweiAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.huawei.Yodo1MasHuaweiInterstitialAdapter": "d6b8332078ab561bba015c40584079505d78b426a688fcae9780eb5c32b7d7a2",
+          "com.yodo1.mas.mediation.huawei.Yodo1MasHuaweiRewardAdapter": "b916fe0c3747bbb9980f7b1bc19e86055dca07381e2d50a11fcd44e57a3da422"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/huawei/Yodo1MasHuaweiInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/huawei/hms/ads/InterstitialAd;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/huawei/Yodo1MasHuaweiRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+              "Lcom/huawei/hms/ads/reward/RewardAd;->loadAd(Lcom/huawei/hms/ads/AdParam;Lcom/huawei/hms/ads/reward/RewardAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.15.0": "af46357836e70c0a83e95d24f85c81d2f53f2a5e38b7bc0f52eefd7b9503ec24"
       }

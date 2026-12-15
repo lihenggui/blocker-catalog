@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.amazon
 name: TradPlus Amazon Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.amazon.AmazonBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.amazon.AmazonInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.amazon.AmazonInterstitialVideo
 variants:
   standard:
     sources:

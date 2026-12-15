@@ -1,6 +1,18 @@
 id: com.tradplusad.tradplus.adx
 name: TradPlus AdX
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adx.AdxBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adx.AdxInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adx.AdxRewardAdapter
+additionalPackages:
+- com.tradplus.ads.adx
 components:
   com.tradplus.adx.sdk.ui.InnerActivity: null
   com.tradplus.adx.sdk.ui.InnerWebViewActivity: null

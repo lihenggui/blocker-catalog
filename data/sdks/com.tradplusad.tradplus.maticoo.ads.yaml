@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.maticoo.ads
 name: TradPlus Maticoo Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.maticoo.MaticooBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.maticoo.MaticooInterstitialVideo
 variants:
   standard:
     sources:

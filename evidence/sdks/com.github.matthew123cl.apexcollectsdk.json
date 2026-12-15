@@ -8,6 +8,20 @@
         "instance:Lcom/chinapex/android/datacollect/ApexAnalytics;->init(Lcom/chinapex/android/datacollect/model/bean/AnalyticsSettings;)V",
         "instance:Lcom/chinapex/android/datacollect/ApexCollectSdk;->initSdk(Landroid/content/Context;Lcom/chinapex/android/core/api/mode/Config;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.chinapex.android.datacollect.ApexAnalytics": "d86cd1c93bc413ac156e2ef54beccdb47121f0d46788c13a868a23999de6bacb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/chinapex/android/datacollect/ApexAnalytics;->track(Lcom/chinapex/android/datacollect/model/bean/TrackEvent;)V",
+              "Lcom/chinapex/android/datacollect/executor/TaskControllerCollectSDK;->submit(Ljava/lang/Runnable;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0.1": "420857aeede13d6e1ce594cc54c7d332d7aa3e091be9b4b0ef5c0cee068fcf27"
       }
@@ -19,6 +33,20 @@
         "class:com.chinapex.android.datacollect.ApexAnalytics",
         "instance:Lcom/chinapex/android/datacollect/ApexAnalytics;->init(Lcom/chinapex/android/datacollect/model/bean/AnalyticsSettings;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.chinapex.android.datacollect.ApexAnalytics": "e6a2edb9de182acd8e158308e6709aa41fbb936d470ea91185094462b457f518"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/chinapex/android/datacollect/ApexAnalytics;->track(Lcom/chinapex/android/datacollect/model/bean/TrackEvent;)V",
+              "Lcom/chinapex/android/datacollect/executor/TaskController;->submit(Ljava/lang/Runnable;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.3": "7f485adc06478901a2b51ddd0208949858504addc01e814cba4bff523760d266"
       }

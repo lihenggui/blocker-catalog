@@ -1,6 +1,10 @@
 id: com.vungle.publisher.sdk.android
 name: Vungle (Publisher SDK)
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.vungle.warren.AdLoader
 components:
   com.vungle.warren.NetworkProviderReceiver: null
   com.vungle.warren.ui.VungleActivity: null

@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.kwai.KwaiInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.kwai.KwaiInterstitial": "b36b8fb102b037e3aa61de302261193aefdc0e42b625edf216c231971164da08",
+          "com.tradplus.ads.kwai.KwaiInterstitialVideo": "98a8a6d7b37fce41f87c637af0d4ad0d1156957c7efd998695c6b55b9acedb3b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/kwai/KwaiInterstitial;->request()V",
+              "Lcom/kwai/network/sdk/loader/common/interf/IKwaiAdLoader;->loadAd(Lcom/kwai/network/sdk/loader/common/KwaiAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/kwai/KwaiInterstitialVideo;->request()V",
+              "Lcom/kwai/network/sdk/loader/common/interf/IKwaiAdLoader;->loadAd(Lcom/kwai/network/sdk/loader/common/KwaiAdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "75.14.0.0.1": "14f68399de9ebee544e6822978fda858478531ca13fed1129030b51818a244f0"
       }

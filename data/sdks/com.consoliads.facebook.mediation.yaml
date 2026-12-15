@@ -1,6 +1,16 @@
 id: com.consoliads.facebook.mediation
 name: ConsoliAds Facebook Mediation
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.facebook.CAFacebookBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.facebook.CAFacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.facebook.CAFacebookRewardedVideo
 variants:
   standard:
     sources:

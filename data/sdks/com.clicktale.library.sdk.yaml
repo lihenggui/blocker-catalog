@@ -1,6 +1,10 @@
 id: com.clicktale.library.sdk
 name: Clicktale
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.clicktale.clicktalesdk.Clicktale
 components:
   com.clicktale.clicktalesdk.CTJobService: null
   com.clicktale.clicktalesdk.CTService: null

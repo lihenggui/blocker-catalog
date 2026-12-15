@@ -1,6 +1,10 @@
 id: com.sensorsdata.analytics.android.push
 name: Sensors Analytics Push
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.push.core.PushProcess
 variants:
   standard:
     sources:

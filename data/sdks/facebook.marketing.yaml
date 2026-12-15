@@ -1,6 +1,10 @@
 id: facebook.marketing
 name: Facebook Marketing SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.facebook.marketing.internal.ButtonIndexingEventListener
 components:
   com.facebook.marketing.internal.MarketingInitProvider: null
 variants:

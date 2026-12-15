@@ -1,6 +1,10 @@
 id: org.bidon.gam.adapter
 name: Bidon Google Ad Manager Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.gam.impl.GamBannerImpl
 variants:
   standard:
     sources:

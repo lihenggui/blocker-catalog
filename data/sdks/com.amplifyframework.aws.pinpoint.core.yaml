@@ -1,6 +1,10 @@
 id: com.amplifyframework.aws.pinpoint.core
 name: AWS Pinpoint Core
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplifyframework.pinpoint.core.SessionClient
 variants:
   standard:
     sources:

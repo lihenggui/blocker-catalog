@@ -1,6 +1,10 @@
 id: com.sensorsdata.analytics.android.exposure
 name: Sensors Analytics Exposure
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.exposure.SAExposureProtocolImpl
 variants:
   standard:
     sources:

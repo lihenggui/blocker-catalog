@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidapp.networks.admob.BIDAdmobSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.admob.BIDAdmobBanner": "7632120d531cfacf1bd89318a5d7d0f9836f34bcd7a4088eccd345bada4093e2",
+          "io.bidapp.networks.admob.BIDAdmobInterstitial": "0e86090025a16a9345d0c6f28d353ef110838180f18aa442e00da63fd5d5666b",
+          "io.bidapp.networks.admob.BIDAdmobRewarded": "d669a3b58d98775684abec99004800bf1eb8296ad2f469a395e8fdd5edc6bacc"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/admob/BIDAdmobBanner;->load(Ljava/lang/Object;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/admob/BIDAdmobInterstitial;->load(Ljava/lang/Object;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/admob/BIDAdmobRewarded;->load(Ljava/lang/Object;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.3.5": "f710c3b622b42bd836793ebe40f7d85341532afb0bc4fc26e0f3f825d0344e13"
       }

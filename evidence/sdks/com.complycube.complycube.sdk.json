@@ -6,6 +6,12 @@
       "declarations": [
         "class:com.complycube.sdk.ComplyCubeSdk"
       ],
+      "behavior": {
+        "classes": {
+          "com.complycube.sdk.presentation.common.BaseSdkViewModel": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.4.11": "c437288eed8f5de8e025bc4773001fa486208408cc539c3da7f0ff01200ba8f2",
         "1.4.23": "dc73473422e96bb30cea7f8d423ce48d60190e33d4faadc8fa50d6c0e59da477",
@@ -39,6 +45,28 @@
       "versions": {
         "1.1.5": "11a42a7f9fa867ca1eb5ebf58720b4eb56b463b7e890d60f03f0270f58f6e3ac",
         "1.1.5-debug": "f00eb46a8e0a336a9df264e54ed87eac817e0a151f0fcc77f5fa07a21d5002fb"
+      },
+      "behaviorByVersion": {
+        "1.1.5": {
+          "classes": {
+            "com.complycube.sdk.presentation.common.BaseSdkViewModel": null
+          },
+          "paths": []
+        },
+        "1.1.5-debug": {
+          "classes": {
+            "com.complycube.sdk.presentation.common.BaseSdkViewModel": "c49156396bbd830830a268c20fb175aaef9572cff90641c717d277d609d7eb40"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/complycube/sdk/presentation/common/BaseSdkViewModel;->trackEvent(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
+                "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

@@ -1,6 +1,13 @@
 id: io.github.rakutentech.miniapp.admob.latest
 name: Rakuten Mini App AdMob
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer$loadInterstitialAd$1
+- kind: ad-serving
+  allOf:
+  - class:com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer$loadRewardedAd$1
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: io.github.maticooads.maticoo.adapter.ironsource
 name: Maticoo ironSource Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.maticoo.MaticooCustomBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.maticoo.MaticooCustomInterstitial
 variants:
   standard:
     sources:

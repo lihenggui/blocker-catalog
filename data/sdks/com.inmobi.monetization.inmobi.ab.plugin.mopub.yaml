@@ -1,6 +1,13 @@
 id: com.inmobi.monetization.inmobi.ab.plugin.mopub
 name: InMobi MoPub Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.inmobi.plugin.mopub.IMABCustomEventBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.inmobi.plugin.mopub.IMABCustomEventInterstitial
 variants:
   standard:
     sources:

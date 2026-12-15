@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.sigmob
 name: Sigmob Reward Video
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.sigmob.SigmobFullScreenVideo
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.sigmob.SigmobRewardVideo
 variants:
   standard:
     sources:

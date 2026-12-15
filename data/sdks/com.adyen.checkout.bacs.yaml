@@ -1,6 +1,10 @@
 id: com.adyen.checkout.bacs
 name: Adyen Bacs Direct Debit
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.bacs.internal.ui.DefaultBacsDirectDebitDelegate$getTrackedSubmitFlow$1
 variants:
   standard:
     sources:

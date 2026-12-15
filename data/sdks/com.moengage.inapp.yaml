@@ -1,6 +1,10 @@
 id: com.moengage.inapp
 name: MoEngage In-App Helper
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.inapp.internal.StatsTrackerKt
 components:
   com.moengage.inapp.internal.activity.MoEInAppActivity: null
 variants:

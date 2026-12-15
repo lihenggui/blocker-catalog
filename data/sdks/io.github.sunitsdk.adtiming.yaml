@@ -1,6 +1,13 @@
 id: io.github.sunitsdk.adtiming
 name: AdTiming
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.sunit.mediation.loader.AdTimingInterstitialAdLoader$AdTimingInterstitialWrapper
+- kind: ad-mediation
+  allOf:
+  - class:com.sunit.mediation.loader.AdTimingRewardAdLoader$AdTimingRewardWrapper
 variants:
   standard:
     sources:

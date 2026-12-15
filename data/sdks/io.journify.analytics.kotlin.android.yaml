@@ -1,6 +1,10 @@
 id: io.journify.analytics.kotlin.android
 name: Journify Analytics Android
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.journify.analytics.kotlin.android.utilities.DeepLinkUtils
 variants:
   standard:
     sources:

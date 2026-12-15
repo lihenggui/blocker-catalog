@@ -1,6 +1,10 @@
 id: com.truelayer.payments.core
 name: TrueLayer Payments
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.truelayer.payments.core.network.mandates.api.MandatesApiImpl
 variants:
   standard:
     sources:

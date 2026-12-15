@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.ironsource.adapters.custom.maticoo.MaticooCustomAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.maticoo.MaticooCustomBanner": "3c0c8f41cf1eeb0b152c720b91ac868fbd539d5aa6d1e0069c7e9464c86aacd4",
+          "com.ironsource.adapters.custom.maticoo.MaticooCustomInterstitial": "e1ff27d9935c6baabe34bffac89354d8b28bd566696a1c9abe573c41e63b7611"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/maticoo/MaticooCustomBanner;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/app/Activity;Lcom/ironsource/mediationsdk/ISBannerSize;Lcom/ironsource/mediationsdk/adunit/adapter/listener/BannerAdListener;)V",
+              "Lcom/maticoo/sdk/ad/banner/BannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/maticoo/MaticooCustomInterstitial;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/app/Activity;Lcom/ironsource/mediationsdk/adunit/adapter/listener/InterstitialAdListener;)V",
+              "Lcom/maticoo/sdk/ad/interstitial/InterstitialAd;->loadAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.2": "7655b6634652adb5ffb95fd148cadb7b2ba14b6025bded22978f158453344916"
       }

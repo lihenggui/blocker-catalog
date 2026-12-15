@@ -1,6 +1,10 @@
 id: com.amplitude.experiment.android.client
 name: Amplitude Experiment
 category: experimentation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplitude.experiment.ConnectorExposureTrackingProvider
 variants:
   standard:
     sources:

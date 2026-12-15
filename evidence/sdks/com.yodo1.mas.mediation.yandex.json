@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.yodo1.mas.mediation.yandex.Yodo1MasYandexAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.yandex.Yodo1MasYandexBannerAdapter": "cf388341e980035b02b6b77f72f165e79285d1b565b74b6edc40703b72e171bf",
+          "com.yodo1.mas.mediation.yandex.Yodo1MasYandexInterstitialAdapter": "a59abda585b418ac59b842a056017d3f75e211cbbce63bcf37680a71854b5096",
+          "com.yodo1.mas.mediation.yandex.Yodo1MasYandexRewardAdapter": "d37da27264e1534bf701d2cce493ac96ef98ad6b96458b763b2dbd74aa30d711"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/yandex/Yodo1MasYandexBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+              "Lcom/yandex/mobile/ads/banner/BannerAdView;->loadAd(Lcom/yandex/mobile/ads/common/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/yandex/Yodo1MasYandexInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/yandex/mobile/ads/interstitial/InterstitialAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/yandex/Yodo1MasYandexRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+              "Lcom/yandex/mobile/ads/rewarded/RewardedAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.15.0": "cddc18733397428577bc1da221c32b51514a803d6fa370c0f3744be658e57955"
       }

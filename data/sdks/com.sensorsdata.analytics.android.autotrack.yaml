@@ -1,6 +1,10 @@
 id: com.sensorsdata.analytics.android.autotrack
 name: Sensors Analytics AutoTrack
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.autotrack.aop.SensorsDataAutoTrackHelper
 variants:
   standard:
     sources:

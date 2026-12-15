@@ -6,6 +6,36 @@
       "declarations": [
         "class:ai.meson.mediation.adapters.inmobi.InMobiSDKAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.inmobi.InMobiBannerAdapter": "a3c983d8a1b2b1a4ac7fd8573c3f20d6cec370607140f473b2d5165e869ada56",
+          "ai.meson.mediation.adapters.inmobi.InMobiInterstitialAdapter": "b8941c2414cf6cf38a8caf856151bc909d720b4484985813b9ed13a21f583174",
+          "ai.meson.mediation.adapters.inmobi.InMobiRewardedAdapter": "7fe156ae492dc576e59c876a92d220b6f9ff58939df8501f5528c07b4bdf2cbf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/inmobi/InMobiBannerAdapter;->load(Lai/meson/sdk/adapters/AdapterAdConfiguration;Lai/meson/sdk/adapters/MesonBannerAdapterListener;)V",
+              "Lcom/inmobi/ads/InMobiBanner;->load([B)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/inmobi/InMobiInterstitialAdapter;->load(Lai/meson/sdk/adapters/AdapterAdConfiguration;Lai/meson/sdk/adapters/MesonInterstitialAdapterListener;)V",
+              "Lcom/inmobi/ads/InMobiInterstitial;->load([B)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/inmobi/InMobiRewardedAdapter;->load(Lai/meson/sdk/adapters/AdapterAdConfiguration;Lai/meson/sdk/adapters/MesonRewardedAdapterListener;)V",
+              "Lcom/inmobi/ads/InMobiInterstitial;->load([B)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "10.6.7.0-beta1": "b4ffcd1016da7961be9b05bc2471d926fe4ed58a820ed876a27ccebb38fdea0f"
       }

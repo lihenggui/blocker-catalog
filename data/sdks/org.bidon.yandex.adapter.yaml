@@ -1,6 +1,10 @@
 id: org.bidon.yandex.adapter
 name: Bidon Yandex Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.yandex.impl.YandexLoaderImpl
 variants:
   standard:
     sources:

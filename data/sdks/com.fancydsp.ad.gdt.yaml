@@ -1,6 +1,16 @@
 id: com.fancydsp.ad.gdt
 name: GDT Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.gdt.loader.GdtBannerExpressAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.gdt.loader.GdtInteractionAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.gdt.loader.GdtRewardVideoADLoader
 components:
   com.ptg.gdt.component.PtgGdtIncentiveActivity: null
 variants:

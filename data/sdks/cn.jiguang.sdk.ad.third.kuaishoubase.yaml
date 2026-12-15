@@ -1,8 +1,13 @@
 id: cn.jiguang.sdk.ad.third.kuaishoubase
 name: Kuaishou Ad SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.kwad.components.ad.interstitial.a
 additionalPackages:
 - com.kwad.auth.login
+- com.kwad.components.ad.interstitial
 components:
   com.kwad.auth.login.KwadRouteHandlerActivity: null
   com.kwad.sdk.api.proxy.VideoWallpaperService: null

@@ -1,6 +1,10 @@
 id: com.mercadolibre.android.cardform
 name: Mercado Pago Card Form
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadolibre.android.cardform.tracks.CardFormTracker
 variants:
   standard:
     sources:

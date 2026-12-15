@@ -1,6 +1,13 @@
 id: com.chartboost.chartboost.sdk
 name: Chartboost
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.chartboost.sdk.ChartboostBanner
+- kind: ad-serving
+  allOf:
+  - class:com.chartboost.sdk.ads.Interstitial
 components:
   com.chartboost.sdk.CBImpressionActivity: null
   com.chartboost.sdk.legacy.CBImpressionActivity: null

@@ -1,6 +1,10 @@
 id: io.display.sdk
 name: Display.io Ads SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.display.sdk.ads.supers.NativeAd
 components:
   io.display.sdk.DioActivity: null
   io.display.sdk.DioTranslucentActivity: null

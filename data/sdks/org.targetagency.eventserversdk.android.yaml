@@ -1,6 +1,10 @@
 id: org.targetagency.eventserversdk.android
 name: EventServer SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:org.targetagency.es.handlers.PushToServerEventHandler
 variants:
   standard:
     sources:

@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.yodo1.mas.mediation.pangle.Yodo1MasPangleAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.pangle.Yodo1MasPangleBannerAdapter": "b1078b53a268d0d77af7edb264ff6c7ab7dc204546bb79a537a1e1f873cf8ff5",
+          "com.yodo1.mas.mediation.pangle.Yodo1MasPangleInterstitialAdapter": "e87c87d1379a7960cd3fd67be0dac7b72c31089ea2fd8c39cf6a3d7e2a3bfd6f",
+          "com.yodo1.mas.mediation.pangle.Yodo1MasPangleRewardAdapter": "6c4e2519119b252fced5b7e99d3b136286304dfdf5fb92274302531295287c36"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/pangle/Yodo1MasPangleBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerRequest;Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/pangle/Yodo1MasPangleInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialRequest;Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/pangle/Yodo1MasPangleRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedRequest;Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.15.0": "4b5b4d9b1d47254919317259daa6ab6fd906ec2da036cb11eafada415b87c4f1"
       }

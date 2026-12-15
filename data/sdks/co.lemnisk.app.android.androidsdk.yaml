@@ -1,6 +1,10 @@
 id: co.lemnisk.app.android.androidsdk
 name: Lemnisk
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:co.lemnisk.app.android.inapp.engine.events.InAppEventReporter
 components:
   co.lemnisk.app.android.AppDestroyCaptureService: null
   co.lemnisk.app.android.LemniskInitProvider: null

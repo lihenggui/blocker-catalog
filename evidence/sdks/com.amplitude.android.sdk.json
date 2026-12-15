@@ -8,6 +8,20 @@
         "method:Lcom/amplitude/api/Amplitude;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
         "method:Lcom/amplitude/api/Amplitude;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.amplitude.api.AmplitudeClient": "a07d00938b669985b1ad0dfeae50f23b939e3e55940f0e7c65db9df513e280e9"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amplitude/api/AmplitudeClient;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;Lorg/json/JSONObject;Lorg/json/JSONObject;Lorg/json/JSONObject;Lorg/json/JSONObject;JZLcom/amplitude/api/MiddlewareExtra;)J",
+              "Lcom/amplitude/api/AmplitudeClient;->saveEvent(Ljava/lang/String;Lorg/json/JSONObject;Lcom/amplitude/api/MiddlewareExtra;)J"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.35.1": "57fff8cc36a476e95ec91a031529d9178dccc47cb8fbc75053bec2b2fa48c922"
       }

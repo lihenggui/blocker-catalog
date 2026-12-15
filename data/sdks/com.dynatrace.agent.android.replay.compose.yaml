@@ -1,6 +1,10 @@
 id: com.dynatrace.agent.android.replay.compose
 name: Dynatrace Session Replay Compose
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.internal.api.compose.handler.DisplayEventHandler$onNavControllerNavigate$1$1
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: io.github.corca.ai.adcio.placement
 name: Adcio Placement
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:ai.corca.adcio_placement.network.remote.PlacementRemote
 variants:
   standard:
     sources:

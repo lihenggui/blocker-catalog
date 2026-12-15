@@ -1,6 +1,10 @@
 id: com.appsflyer.adrevenue
 name: AppsFlyer AdRevenue
 category: attribution
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.appsflyer.adrevenue.adnetworks.mopub.AppsFlyerMoPubWrapper
 variants:
   standard:
     sources:

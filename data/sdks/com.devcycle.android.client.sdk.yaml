@@ -1,6 +1,10 @@
 id: com.devcycle.android.client.sdk
 name: DevCycle
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.devcycle.sdk.android.api.DevCycleClient
 variants:
   standard:
     sources:

@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.bjmob.supplier.gg.GGUtils"
       ],
+      "behavior": {
+        "classes": {
+          "com.bjmob.supplier.gg.GGBannerAdapter": "fee2354662d95deaa7e3a9847b92c66142b69453161410ea945e8150c8302f49",
+          "com.bjmob.supplier.gg.GGRewardVideoAdapter": "a02196d823fd88fd0d5e8f33299a07bcdcdc1e21afb8b6281e11c494ed7f29fc"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/gg/GGBannerAdapter;->loadGGAds()V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/gg/GGRewardVideoAdapter;->doLoadAD()V",
+              "Lcom/bjmob/supplier/gg/GGRewardVideoAdapter;->loadRewardedAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.12": "67dbcb78122c50d06f454b4ac01f42c7bc65976c87529e7983849484ca491aa1"
       }

@@ -6,6 +6,28 @@
       "declarations": [
         "class:io.bidapp.networks.inmobi.BIDInMobiSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.inmobi.BIDInMobiBanner": "cef2e904dc50d5cc0f9df3609417c4e0afaa57b4bca8b70a277e8a3469d3bc7f",
+          "io.bidapp.networks.inmobi.BIDInMobiFullscreen": "ac378822e419ff7395ca1bdf8855dcb5598ccc4b50e8ebc5b4f30bb685b3beb6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/inmobi/BIDInMobiBanner;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/inmobi/ads/InMobiBanner;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/inmobi/BIDInMobiFullscreen;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/inmobi/ads/InMobiInterstitial;->load()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.5": "19e92340ef29f8432708d0f53fe6a624e708241000bd502a1db83dd85d9e3fee"
       }

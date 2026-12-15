@@ -1,6 +1,10 @@
 id: co.notix.android.sdk
 name: Notix Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:co.notix.lsi.LockScreenInterstitialWorker
 components:
   co.notix.appopen.AppOpenActivity: null
   co.notix.interstitial.InterstitialActivity: null

@@ -1,6 +1,13 @@
 id: io.github.tempo.platform.tempo.android.ironsource.adapter
 name: Tempo IronSource Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.tempo.TempoCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.tempo.TempoCustomRewardedVideo
 variants:
   standard:
     sources:

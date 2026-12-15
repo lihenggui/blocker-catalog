@@ -1,6 +1,15 @@
 id: co.adcel.android.adcel.ads.rtb
 name: Adcel RTB
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:co.adcel.ads.mediation.adbanner.ProviderAdCel
+- kind: ad-mediation
+  allOf:
+  - class:co.adcel.ads.mediation.adbanner.ProviderRtb
+additionalPackages:
+- co.adcel.ads.mediation.adbanner
 components:
   co.adcel.ads.rtb.AdActivity: null
 variants:

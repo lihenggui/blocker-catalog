@@ -1,6 +1,10 @@
 id: com.adyen.checkout.base.v3
 name: Adyen Checkout Components
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.base.component.BasePaymentComponent
 components:
   com.adyen.checkout.base.analytics.AnalyticsDispatcher: null
 variants:

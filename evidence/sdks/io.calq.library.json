@@ -9,6 +9,20 @@
         "method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;Ljava/lang/String;)Lio/calq/android/CalqClient;",
         "method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;Ljava/lang/String;Lio/calq/android/LocalConfig;)Lio/calq/android/CalqClient;"
       ],
+      "behavior": {
+        "classes": {
+          "io.calq.android.CalqClient": "bb750a671a0dc18b3976dcd8315cd494b4aa45b8c7a705a9521b98e04165fa1b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/calq/android/CalqClient;->trackSale(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/math/BigDecimal;)V",
+              "Lio/calq/android/CalqClient;->track(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.2": "2201f6d5187112eb2406b26b46a43ad66dce4ba33be12ca440b55b52f2442e46"
       }

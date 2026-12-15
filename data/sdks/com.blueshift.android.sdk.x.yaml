@@ -1,6 +1,10 @@
 id: com.blueshift.android.sdk.x
 name: Blueshift
 category: marketing-automation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.blueshift.batch.BulkEventManager
 components:
   com.blueshift.BlueshiftPermissionsActivity: null
   com.blueshift.batch.AlarmReceiver: null

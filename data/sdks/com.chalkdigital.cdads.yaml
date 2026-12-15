@@ -1,9 +1,14 @@
 id: com.chalkdigital.cdads
 name: Chalk Digital Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.chalkdigital.nativeads.CDAdAdAdapter
 additionalPackages:
 - com.chalkdigital.common
 - com.chalkdigital.interstitial.ads
+- com.chalkdigital.nativeads
 components:
   com.chalkdigital.ads.CDAdVideoPlayerActivity: null
   com.chalkdigital.cdads.CDBootReceiver: null

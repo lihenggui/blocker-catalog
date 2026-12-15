@@ -1,6 +1,16 @@
 id: io.github.bayescom.admore
 name: AdMore SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bayescom.admore.interstitial.AdMoreInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.bayescom.admore.nativ.AdMoreNativeExpress
+- kind: ad-mediation
+  allOf:
+  - class:com.bayescom.admore.reward.AdMoreReward
 variants:
   standard:
     sources:

@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.wonder.cn.ad.sdk.WonderAdSdk"
       ],
+      "behavior": {
+        "classes": {
+          "com.wonder.cn.ad.gromore.manager.GMSplashManager": "74359b18cb6e0cd4e8621c8473e26743fbfb735e4cd3efc3bca349e132565873",
+          "com.wonder.gromore.custom.ks.KsCustomerBanner": "36eeb211ea82aa0c3b03743d4f4a385482f46a3924950349b70870dc35639c17"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/wonder/cn/ad/gromore/manager/GMSplashManager;->loadAd()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/wonder/gromore/custom/ks/KsCustomerBanner;->loadNativeAd(Landroid/content/Context;Lcom/kwad/sdk/api/KsScene;Lcom/bytedance/sdk/openadsdk/mediation/custom/MediationCustomServiceConfig;)V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadNativeAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$NativeAdListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2-beta1": "91178f1bfa1b0c2ce5f5d5a1fc7c1886db1714f0ecda011a48ae541509eab433"
       }

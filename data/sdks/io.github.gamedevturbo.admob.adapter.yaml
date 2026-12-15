@@ -1,6 +1,13 @@
 id: io.github.gamedevturbo.admob.adapter
 name: Eyu AdMob Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.admob.EyuBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.admob.EyuNativeAdAdapter
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: com.yodo1.mas.mediation.csj
 name: Yodo1 MAS CSJ Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter
 variants:
   standard:
     sources:

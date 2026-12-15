@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.beizi
 name: TradPlus Beizi Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.beizi.BeiziInterstitialVideo
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.beizi.BeiziNative
 variants:
   standard:
     sources:

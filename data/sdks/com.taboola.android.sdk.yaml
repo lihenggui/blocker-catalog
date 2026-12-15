@@ -1,6 +1,13 @@
 id: com.taboola.android.sdk
 name: Taboola Android SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.taboola.android.mediation.DfpCustomEventBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.taboola.android.mediation.MoPubCustomEventBanner
 variants:
   standard:
     sources:

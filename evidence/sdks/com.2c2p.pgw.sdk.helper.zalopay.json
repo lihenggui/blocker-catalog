@@ -6,6 +6,20 @@
       "declarations": [
         "class:vn.zalopay.sdk.ZaloPaySDK"
       ],
+      "behavior": {
+        "classes": {
+          "vn.zalopay.sdk.ConfirmAutoDebitHelper": "030fa09096688045e363d95a2eb3f3e45caaffdd52d6b4fda2350de25712c19c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lvn/zalopay/sdk/ConfirmAutoDebitHelper;->trackingBeforeExecuteBusiness(Lvn/zalopay/sdk/analytic/data/TrackingBindingData;)V",
+              "Lvn/zalopay/sdk/analytic/Analytics;->trackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.1.0": "5bf7afcabc36da97e5eb1c446a47c6fb2b9657d77bd3813b892012e018d8ca37"
       }

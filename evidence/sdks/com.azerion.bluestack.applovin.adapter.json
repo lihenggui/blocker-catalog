@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.azerion.bluestack.ApplovinAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.azerion.bluestack.Banner": "60534cbc4a1f7c5bd9f8431dd870a514d7e8a6521b3f695a670b2e222a958312",
+          "com.azerion.bluestack.Interstitial": "c2af35daf0376f850f83402bcf262b81cc1aa93964ba5982833946b84ff64425",
+          "com.azerion.bluestack.NativeAd": "bd9f228ee57f991293455ca1ddbdab2b2b5f4b58c7e3881b8656ad1fe645ea13"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/Banner;->load(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Lcom/applovin/mediation/MaxAdFormat;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V",
+              "Lcom/mngads/MNGAdsFactory;->loadBanner(Lcom/mngads/util/MNGFrame;Lcom/mngads/util/MNGPreference;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/Interstitial;->load(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxInterstitialAdapterListener;)V",
+              "Lcom/mngads/MNGAdsFactory;->loadInterstitial(Lcom/mngads/util/MNGPreference;Z)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/NativeAd;->loadNativeAd(Lcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/listeners/MaxNativeAdAdapterListener;)V",
+              "Lcom/mngads/MNGAdsFactory;->loadNative(Lcom/mngads/util/MNGPreference;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.4.2.0": "a9e9f4b66548a5b07d361590d37631dcd2926ef1df0f0307ebd3da50b0c153fe"
       }

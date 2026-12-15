@@ -7,6 +7,20 @@
         "class:com.orhanobut.tracklytics.Tracklytics",
         "method:Lcom/orhanobut/tracklytics/Tracklytics;->init(Lcom/orhanobut/tracklytics/EventSubscriber;)Lcom/orhanobut/tracklytics/Tracklytics;"
       ],
+      "behavior": {
+        "classes": {
+          "com.orhanobut.tracklytics.TracklyticsAspect": "0a487f7d4330c115dfc3c93677990e13dca19d08e5954188002f6ecaa3f6b3cb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/orhanobut/tracklytics/TracklyticsAspect;->weaveJoinPointTrackEvent(Lorg/aspectj/lang/ProceedingJoinPoint;)Ljava/lang/Object;",
+              "Lcom/orhanobut/tracklytics/TracklyticsAspect;->pushEvent(Lcom/orhanobut/tracklytics/TrackEvent;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.0": "69af32d5b0773656366e644791e9b11ad957b19bb7226612c355386c379e8bc7"
       }

@@ -1,6 +1,16 @@
 id: pub.adfly.adfly.sdk
 name: AdFly SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.sdk.interactive.LandingPageAd
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.sdk.interactive.PopupBannerAd
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.sdk.interstitial.InterstitialAd
 components:
   com.adfly.sdk.core.activity.WebViewActivity: null
   com.adfly.sdk.interactive.PopupBannerActivity: null

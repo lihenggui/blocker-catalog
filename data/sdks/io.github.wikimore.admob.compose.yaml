@@ -1,6 +1,10 @@
 id: io.github.wikimore.admob.compose
 name: AdMob Compose
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.github.wikimore.admobcompose.InterstitialAdState
 variants:
   standard:
     sources:

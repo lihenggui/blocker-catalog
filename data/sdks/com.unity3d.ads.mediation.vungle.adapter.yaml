@@ -1,6 +1,16 @@
 id: com.unity3d.ads.mediation.vungle.adapter
 name: ironSource Vungle Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.vungle.banner.VungleBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.vungle.interstitial.VungleInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.vungle.rewardedvideo.VungleRewardedVideoAdapter
 variants:
   standard:
     sources:

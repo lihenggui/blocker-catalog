@@ -1,6 +1,13 @@
 id: com.circlemedia.ads.android
 name: CircleMedia Ads
 category: ads
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.ccmedia.ads.CircleMediaAds
+- kind: ad-serving
+  allOf:
+  - class:com.ccmedia.ads.media.CircleMediaVideo
 variants:
   standard:
     sources:

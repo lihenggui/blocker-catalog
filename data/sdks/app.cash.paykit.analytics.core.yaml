@@ -1,6 +1,10 @@
 id: app.cash.paykit.analytics.core
 name: PayKit Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:app.cash.paykit.analytics.PayKitAnalytics$ScheduleDeliverableTask
 variants:
   standard:
     sources:

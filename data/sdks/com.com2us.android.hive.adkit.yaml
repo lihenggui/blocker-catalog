@@ -1,6 +1,16 @@
 id: com.com2us.android.hive.adkit
 name: HIVE AdKit
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.com2us.hive.adkit.AdaptiveBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.com2us.hive.adkit.Interstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.com2us.hive.adkit.RewardVideo
 variants:
   standard:
     sources:

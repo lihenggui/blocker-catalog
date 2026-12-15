@@ -1,6 +1,13 @@
 id: io.bidapp.networks.unity
 name: Unity Ads (Bidapp)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.unity.BIDUnityBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.unity.BIDUnityFullscreen
 variants:
   standard:
     sources:

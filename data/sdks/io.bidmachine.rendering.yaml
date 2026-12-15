@@ -1,6 +1,10 @@
 id: io.bidmachine.rendering
 name: BidMachine Rendering
 category: ad-rendering
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.rendering.ad.fullscreen.FullScreenAd
 additionalPackages:
 - io.bidmachine.iab.mraid
 - io.bidmachine.iab.vast.activity

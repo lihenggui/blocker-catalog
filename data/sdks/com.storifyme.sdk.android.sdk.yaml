@@ -1,6 +1,10 @@
 id: com.storifyme.sdk.android.sdk
 name: StorifyMe SDK
 category: content
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.storify.android_sdk.repository.StoriesRepository
 components:
   com.storify.android_sdk.ui.slider.StorifyMeHandlerActivity: null
   com.storify.android_sdk.ui.slider.StoryViewerActivity: null

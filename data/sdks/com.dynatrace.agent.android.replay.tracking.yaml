@@ -1,6 +1,10 @@
 id: com.dynatrace.agent.android.replay.tracking
 name: Dynatrace Session Replay Tracking
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.sessionreplay.tracking.TrackingApiImpl
 variants:
   standard:
     sources:

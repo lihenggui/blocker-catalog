@@ -1,6 +1,10 @@
 id: com.affise.attribution
 name: Affise Attribution
 category: attribution
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.affise.attribution.events.EventsRepositoryImpl
 variants:
   standard:
     sources:

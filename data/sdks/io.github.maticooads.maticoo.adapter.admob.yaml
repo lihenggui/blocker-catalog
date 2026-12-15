@@ -1,6 +1,13 @@
 id: io.github.maticooads.maticoo.adapter.admob
 name: Maticoo AdMob Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.maticoo.sdk.mediation.admob.BannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.maticoo.sdk.mediation.admob.InterstitialAdLoader
 variants:
   standard:
     sources:

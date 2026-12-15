@@ -1,6 +1,10 @@
 id: com.optimizely.ab.android.sdk.event.handler
 name: Optimizely Event Handler
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimizely.ab.android.event_handler.EventDispatcher
 components:
   com.optimizely.ab.android.event_handler.EventRescheduler: null
 variants:

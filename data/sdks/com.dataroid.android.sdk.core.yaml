@@ -1,6 +1,10 @@
 id: com.dataroid.android.sdk.core
 name: AppConnect
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.commencis.appconnect.sdk.AppConnectInternal
 components:
   com.commencis.appconnect.sdk.boot.BootCompleteReceiver: null
   com.commencis.appconnect.sdk.iamessaging.InAppMessageActivity: null

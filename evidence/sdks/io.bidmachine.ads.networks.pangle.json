@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidmachine.ads.networks.pangle.PangleConfig"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.ads.networks.pangle.PangleBannerAd": "3ca851dff08d5f7e30dab1ae2adfd0314b71e60cab8a14442b573409fa80cb14",
+          "io.bidmachine.ads.networks.pangle.PangleInterstitialAd": "a9036ed0fb18a484f53f626ea35d6053458522e4019421a825437250305519b7",
+          "io.bidmachine.ads.networks.pangle.PangleRewardedAd": "f06b12fb844c071617ec737bf0ff8541d54ca1173f8f2107b64e20e6a89c0e8d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/pangle/PangleBannerAd;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedBannerAdCallback;Lio/bidmachine/unified/UnifiedBannerAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerRequest;Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/pangle/PangleInterstitialAd;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialRequest;Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/pangle/PangleRewardedAd;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedRequest;Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.5.0.13": "4c9daac2ed0d3e0d61b8e531e67a424535e1efff2503631c52b34161b6b15564"
       }

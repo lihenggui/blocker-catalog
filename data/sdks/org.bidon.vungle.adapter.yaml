@@ -1,6 +1,10 @@
 id: org.bidon.vungle.adapter
 name: Bidon Vungle Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.vungle.impl.VungleBannerImpl
 variants:
   standard:
     sources:

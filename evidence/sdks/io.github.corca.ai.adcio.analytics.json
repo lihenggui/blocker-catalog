@@ -6,6 +6,12 @@
       "declarations": [
         "class:ai.corca.adcio_analytics.feature.AdcioAnalytics"
       ],
+      "behavior": {
+        "classes": {
+          "ai.corca.adcio_analytics.feature.AdClickEvent": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.4.5": "7e842edc4badfe8b21941d0a70780608021da545b8a6ff4138c3dcf3e6c171ac"
       }
@@ -16,6 +22,20 @@
       "declarations": [
         "class:ai.corca.adcio_analytics.feature.AdcioAnalytics"
       ],
+      "behavior": {
+        "classes": {
+          "ai.corca.adcio_analytics.feature.AdClickEvent": "3093b8a3ea235b300c6a34ef6d2e3e6b39420dc18c0085aa37f45ffe5ce97153"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lai/corca/adcio_analytics/feature/AdClickEvent;->processEvent()V",
+              "Lai/corca/adcio_analytics/network/repository/AnalyticsRepository;->sendClickData(Lai/corca/adcio_analytics/entity/AdcioLogOption;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.0": "1c8767a219d779c033f36232826e361a1dbbabac3cb619950ae0d92293cf3827"
       }

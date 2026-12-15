@@ -1,6 +1,16 @@
 id: com.adpushup.apmobilesdk
 name: AP Mobile SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.apmobilesdk.ads.ApBanner
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.apmobilesdk.ads.ApNative
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.apmobilesdk.ads.ApStory
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: org.bidon.meta.adapter
 name: Bidon Meta Audience Network Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.meta.impl.MetaBannerImpl
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: io.github.sunningg.core
 name: Yunxi Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.yunxi.analytics.android.sdk.AbstractYunxiDataAPI
 components:
   cn.yunxi.analytics.android.sdk.data.SensorsDataContentProvider: null
   cn.yunxi.analytics.android.sdk.data.YunxiDataContentProvider: null

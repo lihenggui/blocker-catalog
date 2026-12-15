@@ -1,6 +1,10 @@
 id: com.parsely.parsely
 name: Parse.ly
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.parsely.parselyandroid.ParselyTrackerInternal
 variants:
   standard:
     sources:

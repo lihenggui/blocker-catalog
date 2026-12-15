@@ -14,6 +14,20 @@
         "component:activity:com.customerglu.sdk.notification.MiddleDialog",
         "component:activity:com.customerglu.sdk.notification.NotificationWeb"
       ],
+      "behavior": {
+        "classes": {
+          "com.customerglu.sdk.CustomerGlu": "db5b77771090fcaf56f606171aaf807831b821574954f9e80a2cd8e59fb55f79"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Ljava/lang/String;Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.1": "23cbab73c6876300aee9cdde3c8ca5133bd372de2a9975d6f4b52c9c389beed0"
       }
@@ -39,6 +53,92 @@
         "3.0.0": "248b2e43b0846d912dfa34ccde3704bd07a7393a031a7155ab727182a29cfade",
         "3.0.1": "548fd7cc8f03b4378f9f16d21cb64bab41f147484bbf75337ba0237a467c929a",
         "3.0.2": "87e5d6cd14b8aed4bd6936eb4329a02860d4934b68039b15bbe4c2b7b7737fc5"
+      },
+      "behaviorByVersion": {
+        "2.5.6": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "3c68634ac22c042d2e91866d64db78cfcf154397213c1edd1055c1ad8989aacc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Ljava/lang/String;Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "2.5.7": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "aa4e5b2ddf3513dcfb65fc385235328252fe63673b0b1234c06c4ee6b566264c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Ljava/lang/String;Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "2.5.8": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "b29dda77a5c6593d820aa18d39e3f5103416ae82fcf03a7b0c065076faacf04f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Ljava/lang/String;Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.0": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "7fee29a7b240193db57fecd3688d9f798350ceda6ed6a62ac5a6b2454a99f2df"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.1": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "2f4af23fad0d82c50ada71fb3ce0595537013a8f17375ebc62f70057f0135b5d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.2": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "32de6b0191e800b0e818953253208409ff06d62468466797c7e8a75347466b47"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -66,6 +166,134 @@
         "3.0.9": "670ad7de97479ed7337881b94fb5c6ba954b80f9a8c324e3676664986cf8ddd7",
         "3.0.9-beta-1.0": "975a5225cb96a37b708c6418c33c2953e4ea10842fc6a1918f6df8d2c7df8373",
         "3.1.0": "0a07df8ab584d5f0961f1ecc26794c86e97e189b26f6c0ba7355a4cf97b3d2a2"
+      },
+      "behaviorByVersion": {
+        "3.0.3": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "7edc7cb0f855ab7c7635995be5f042e3a13b5bb9f706df00a9da8385635f102a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.4": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "7edc7cb0f855ab7c7635995be5f042e3a13b5bb9f706df00a9da8385635f102a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.5": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "77d812875eaf5f06d7b5305266e86b62ed11f36ab73ce9cfb940a5fd095c4195"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.6": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "49dd7e22dfc226f2044c0b39366378e27765e14eb6f057bce92a4b7dbea8ce99"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.7": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "a0b5da6c491f0b2d11b91d8e6dbeaa9ec5b1c5b01664e09e56060e9687edaeeb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.8": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "33a2da7929116d57f963aebce37b71434369ffd8cdced29a92fb94ed6dd23763"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.9": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "4beb51aabd41a3c2b5280156740c37905ca3258107ab14398d711873e29d2e90"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.0.9-beta-1.0": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "5c7ede222db99e4e73e10efbaf9f3048571c195f82155d81ad38e858dcea2e5e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.1.0": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "3b570be839fb836fb5767ad1817d025da9c9a5bc1e81d85835c46f31080c5b09"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -90,6 +318,78 @@
         "4.1.0": "6794bb85fa59a5cb2bbbf3a1ebbfb42171df53683733c9984330ca24b8548bf4",
         "4.1.1": "6794bb85fa59a5cb2bbbf3a1ebbfb42171df53683733c9984330ca24b8548bf4",
         "4.1.2": "6794bb85fa59a5cb2bbbf3a1ebbfb42171df53683733c9984330ca24b8548bf4"
+      },
+      "behaviorByVersion": {
+        "3.1.1": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "f64f9a4f5fa0969ade0d29e3b0065a3b3dd0526b9b56390fd1551fdd63846f15"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "3.1.2": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "3da8d1ebb3b1b13a81b44df12820b066af584c3060a489482fc948e638112048"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.1.0": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "e53279a7a59dee3ff51aaf5e2f54dcd8f7b9ee44282f6ea9f285d3514af1a6ec"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.1.1": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "e53279a7a59dee3ff51aaf5e2f54dcd8f7b9ee44282f6ea9f285d3514af1a6ec"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        },
+        "4.1.2": {
+          "classes": {
+            "com.customerglu.sdk.CustomerGlu": "e53279a7a59dee3ff51aaf5e2f54dcd8f7b9ee44282f6ea9f285d3514af1a6ec"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

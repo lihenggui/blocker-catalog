@@ -1,6 +1,19 @@
 id: cn.jiguang.sdk.ad.adapter.toutiao
 name: Jiguang Toutiao Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.toutiao.InterstitialAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.toutiao.NativeAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.toutiao.RewardVodAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.toutiao.SplashAdLoader
 variants:
   standard:
     sources:

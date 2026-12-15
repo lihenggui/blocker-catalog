@@ -1,6 +1,16 @@
 id: com.yodo1.mas.mediation.pangle
 name: Yodo1 MAS Pangle Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.pangle.Yodo1MasPangleBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.pangle.Yodo1MasPangleInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.pangle.Yodo1MasPangleRewardAdapter
 variants:
   standard:
     sources:

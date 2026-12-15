@@ -1,6 +1,10 @@
 id: com.amplifyframework.aws.push.notifications.pinpoint
 name: AWS Amplify Push Notifications Pinpoint
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplifyframework.pushnotifications.pinpoint.AWSPinpointPushNotificationsPlugin
 components:
   com.amplifyframework.pushnotifications.pinpoint.AWSPinpointPushNotificationsActivity: null
 variants:

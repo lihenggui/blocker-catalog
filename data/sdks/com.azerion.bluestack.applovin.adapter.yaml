@@ -1,6 +1,16 @@
 id: com.azerion.bluestack.applovin.adapter
 name: Azerion AppLovin Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.bluestack.Banner
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.bluestack.Interstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.bluestack.NativeAd
 variants:
   standard:
     sources:

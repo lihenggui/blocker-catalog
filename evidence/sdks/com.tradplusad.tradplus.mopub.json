@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.mopub.MopubInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.mopub.MoPubTwitterBanner": "cabd5efd533a5cbc01b4d5f6c57f26752416edb6f05e85d6a3885de0b5276448",
+          "com.tradplus.ads.mopub.MoPubTwitterInterstitialVideo": "eb6d6c338c74abcba7f07edccf8accdd71b6dd1d8b395a99e6d672d8ef724f61"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mopub/MoPubTwitterBanner;->startLoad(Landroid/content/Context;Ljava/util/Map;Ljava/lang/String;)V",
+              "Lcom/mopub/mobileads/MoPubView;->loadAd(Lcom/mopub/mobileads/MoPubView$MoPubAdSize;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mopub/MoPubTwitterInterstitialVideo;->startLoad(Lcom/tradplus/ads/base/adapter/TPLoadAdapterListener;)V",
+              "Lcom/mopub/mobileads/MoPubRewardedVideos;->loadRewardedVideo(Ljava/lang/String;Lcom/mopub/mobileads/MoPubRewardedVideoManager$RequestParameters;[Lcom/mopub/common/MediationSettings;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.7.0.30": "7d9cfcd384540de6ca9f33262d003a03063e10fa75ac9d0b7fe94eb494203a12",
         "3.7.0.40": "7d9cfcd384540de6ca9f33262d003a03063e10fa75ac9d0b7fe94eb494203a12",

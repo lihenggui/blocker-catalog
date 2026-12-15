@@ -1,6 +1,10 @@
 id: io.github.vfhhu.privateadlocus
 name: AdLocus
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.hyxen.privateadlocus.repository.remote.AdLocusAPI
 components:
   com.hyxen.privateadlocus.AdActivity: null
   com.hyxen.privateadlocus.VideoAdActivity: null

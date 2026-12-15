@@ -1,6 +1,13 @@
 id: com.appmojo.appmojo.sdk
 name: AppMojo
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appmojo.sdk.AMBannerController
+- kind: ad-mediation
+  allOf:
+  - class:com.appmojo.sdk.AMInterstitialController
 variants:
   standard:
     sources:

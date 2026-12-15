@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.bigo
 name: TradPlus Bigo Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.bigo.BigoBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.bigo.BigoNative
 variants:
   standard:
     sources:

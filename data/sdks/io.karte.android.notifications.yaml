@@ -1,6 +1,10 @@
 id: io.karte.android.notifications
 name: KARTE Notifications
 category: notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.notifications.internal.MessageClickTracker
 components:
   io.karte.android.notifications.MessageReceiveActivity: null
   io.karte.android.notifications.MessageReceiver: null

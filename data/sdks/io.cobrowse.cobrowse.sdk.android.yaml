@@ -1,6 +1,10 @@
 id: io.cobrowse.cobrowse.sdk.android
 name: Cobrowse
 category: session-replay
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:io.cobrowse.WebViewTrackerManager
 components:
   io.cobrowse.CobrowseAccessibilityService: null
   io.cobrowse.CobrowseInitProvider: null

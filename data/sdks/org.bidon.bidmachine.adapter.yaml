@@ -1,6 +1,10 @@
 id: org.bidon.bidmachine.adapter
 name: Bidon BidMachine Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.bidmachine.impl.BMBannerAdImpl
 variants:
   standard:
     sources:

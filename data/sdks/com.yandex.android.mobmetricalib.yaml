@@ -1,6 +1,10 @@
 id: com.yandex.android.mobmetricalib
 name: AppMetrica (Yandex)
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.metrica.ecommerce.ECommerceEvent
 components:
   com.yandex.metrica.ConfigurationJobService: null
   com.yandex.metrica.ConfigurationService: null

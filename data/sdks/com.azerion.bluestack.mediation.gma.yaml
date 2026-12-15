@@ -1,6 +1,13 @@
 id: com.azerion.bluestack.mediation.gma
 name: BlueStack Google AdMob Mediation
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.bluestack.mediation.google.AdManagerMediationNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.bluestack.mediation.google.GoogleMediationNativeAd
 variants:
   standard:
     sources:

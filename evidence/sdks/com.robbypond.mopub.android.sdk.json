@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.mopub.mobileads.MoPubView"
       ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.CustomEventBannerAdapter": "ddec0c8b6df1a611c8f2a2e730ad976c2fd468988da978d52b2d2c5300df9498",
+          "com.mopub.mobileads.CustomEventInterstitialAdapter": "288444fc2d1fbb60a3a0b589811ff08b81e365ddbb0c3769aa915014e697c711"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/CustomEventBannerAdapter;->loadAd()V",
+              "Lcom/mopub/mobileads/CustomEventBanner;->loadBanner(Landroid/content/Context;Lcom/mopub/mobileads/CustomEventBanner$CustomEventBannerListener;Ljava/util/Map;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/CustomEventInterstitialAdapter;->loadInterstitial()V",
+              "Lcom/mopub/mobileads/CustomEventInterstitial;->loadInterstitial(Landroid/content/Context;Lcom/mopub/mobileads/CustomEventInterstitial$CustomEventInterstitialListener;Ljava/util/Map;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.9.0": "ca8ff74b35ace14cedb0bbff9c7be5e336532818feec0eee938564d3e9b9591c"
       }

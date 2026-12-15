@@ -1,6 +1,10 @@
 id: com.ibm.pi.pi.beacon
 name: IBM Presence Insights Beacon SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ibm.pi.beacon.PIBeaconSensorService
 components:
   com.ibm.pi.beacon.PIBeaconSensorService: null
   com.ibm.pi.beacon.onBootComplete: null

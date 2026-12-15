@@ -1,6 +1,10 @@
 id: com.liveshopper.sdk
 name: LiveShopper SDK
 category: mobile-insights
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.liveshopper.sdk.LiveShopperSDK$TrackingImpl
 components:
   com.liveshopper.sdk.internal.app.LSInitProvider: null
   com.liveshopper.sdk.internal.app.LSJobScheduler: null

@@ -1,6 +1,10 @@
 id: com.unflow.shared.android
 name: Unflow
 category: in-app-content
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.unflow.multiplatformsdk.event.usecase.FlushAnalyticsUseCase$invoke$1
 variants:
   standard:
     sources:

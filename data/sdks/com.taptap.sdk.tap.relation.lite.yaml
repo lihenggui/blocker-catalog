@@ -1,6 +1,10 @@
 id: com.taptap.sdk.tap.relation.lite
 name: TapTap Relation Lite
 category: social
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.relation.lite.internal.track.InviteMessageSendSuccessEvent
 components:
   com.taptap.sdk.relation.lite.internal.RelationDialogActivity: null
   com.taptap.sdk.relation.lite.internal.ui.portrait.PortraitMessengerActivity: null

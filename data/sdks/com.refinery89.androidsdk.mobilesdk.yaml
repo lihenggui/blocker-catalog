@@ -1,6 +1,13 @@
 id: com.refinery89.androidsdk.mobilesdk
 name: Refinery89 Android SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.androidSdk.adFormats.inApp.R89InAppBannerVideoOutStream
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.androidSdk.adFormats.inApp.R89InAppVideoInterstitial
 variants:
   standard:
     sources:

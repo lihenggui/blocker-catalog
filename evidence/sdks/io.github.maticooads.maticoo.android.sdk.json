@@ -17,6 +17,36 @@
         "component:activity:com.maticoo.sdk.core.imp.video.VideoAdActivity2",
         "component:provider:com.maticoo.sdk.core.MaticooProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.maticoo.sdk.ad.banner.BannerAd": "1d57155bce96a306a1f445123fa6b5d02ee0b2418495f7cd7645e7f39181e63a",
+          "com.maticoo.sdk.ad.interstitial.InterstitialAd": "b5b45792a15ef29d18f6259b77b6ff48419874492661db40d32cf5145f8f9f02",
+          "com.maticoo.sdk.ad.nativead.AdLoader": "cbd159818b7a8f61cf4b236c1732acc7180ddb779435b326eb0661a1fb93d8be"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/maticoo/sdk/ad/banner/BannerAd;->loadAd(Ljava/lang/String;)V",
+              "Lcom/maticoo/sdk/core/imp/banner/BannerImp;->loadAds(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/maticoo/sdk/ad/interstitial/InterstitialAd;->loadAd(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/maticoo/sdk/core/MaticooAdNetworkManager;->loadAd(ILjava/lang/String;Ljava/lang/String;Z)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/maticoo/sdk/ad/nativead/AdLoader;->loadAd()V",
+              "Lcom/maticoo/sdk/core/imp/nativead/NativeAdManagerImpl;->loadAds(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.8.5.1": "b02fc4baf7aeaf2effdf057e4d0abb7f28f177b32b65882eb6f38a039ea4be94"
       }

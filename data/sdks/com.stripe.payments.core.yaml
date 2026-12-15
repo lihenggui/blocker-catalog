@@ -1,6 +1,10 @@
 id: com.stripe.payments.core
 name: Stripe Android Payments
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1
 components:
   com.stripe.android.challenge.confirmation.IntentConfirmationChallengeActivity: null
   com.stripe.android.challenge.passive.PassiveChallengeActivity: null

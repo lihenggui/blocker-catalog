@@ -1,6 +1,10 @@
 id: com.ortto.androidsdk
 name: Ortto
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ortto.messaging.Ortto
 components:
   com.ortto.messaging.FirebaseMessageReceiver: null
   com.ortto.messaging.IntentPushReceiver: null

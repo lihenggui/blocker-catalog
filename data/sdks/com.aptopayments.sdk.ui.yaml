@@ -1,6 +1,10 @@
 id: com.aptopayments.sdk.ui
 name: Apto Payments UI
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.aptopayments.sdk.features.analytics.AnalyticsManager
 components:
   com.aptopayments.sdk.features.card.CardActivity: null
 variants:

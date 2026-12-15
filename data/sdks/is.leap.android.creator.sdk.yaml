@@ -1,6 +1,10 @@
 id: is.leap.android.creator.sdk
 name: Leap Creator
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:is.leap.android.creator.managers.BeaconManager
 components:
   is.leap.android.creator.LeapCreatorProvider: null
   is.leap.android.creator.receiver.BroadcastActionReceiver: null

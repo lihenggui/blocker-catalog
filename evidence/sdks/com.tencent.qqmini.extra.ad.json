@@ -23,6 +23,28 @@
         "component:activity:com.tencent.qqmini.ad.SDKCustomADActivity4",
         "component:activity:com.tencent.qqmini.ad.SDKCustomADActivity5"
       ],
+      "behavior": {
+        "classes": {
+          "com.tencent.qqmini.ad.proxyimpl.AdProxyDefault$BannerAdView": "b25dcfe89fe01ada145e39a31e52ce4cd59e83c261571258ed2c175e5397838c",
+          "com.tencent.qqmini.ad.proxyimpl.AdProxyDefault$RewardVideoView": "e48bcd5db743c6bdc1527abdc5dc4e1987076da2af593b8de18ceca69216e825"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tencent/qqmini/ad/proxyimpl/AdProxyDefault$BannerAdView;->loadAD()V",
+              "Lcom/qq/e/tg/banner2/UnifiedBannerView;->loadAD()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tencent/qqmini/ad/proxyimpl/AdProxyDefault$RewardVideoView;->loadAD(Landroid/content/Context;)V",
+              "Lcom/qq/e/tg/rewardAD/TangramRewardAD;->loadAD()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.71.3.5_automotive": "97db3d300dd38f39072cd1ee41bb6925e8d2528938e4d931c09d5fd50391699c",
         "1.71.4": "d274d54a68d98ecba65fbe515acc666f96c11201da19623df1e6b61af751367d",

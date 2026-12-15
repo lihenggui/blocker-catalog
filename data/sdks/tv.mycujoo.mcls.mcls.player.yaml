@@ -1,6 +1,10 @@
 id: tv.mycujoo.mcls.mcls.player
 name: MCLS Player
 category: media
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:tv.mycujoo.mclsplayer.player.mediator.VideoPlayerMediatorImpl
 variants:
   standard:
     sources:

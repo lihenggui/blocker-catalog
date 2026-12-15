@@ -1,6 +1,10 @@
 id: cn.jiguang.sdk.ad.adapter.ksadbase
 name: Jiguang Kuaishou Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.ksad.RewardVodAdLoader
 components:
   cn.jiguang.jgssp.adapter.ksad.activity.InterstitialActivity: null
   cn.jiguang.jgssp.adapter.ksad.autoclose.KsInterstitialActivity: null

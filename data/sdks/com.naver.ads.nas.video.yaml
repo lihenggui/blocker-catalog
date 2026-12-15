@@ -1,6 +1,12 @@
 id: com.naver.ads.nas.video
 name: Naver Video Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.naver.ads.internal.video.g0
+additionalPackages:
+- com.naver.ads.internal.video
 variants:
   standard:
     sources:

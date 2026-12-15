@@ -1,6 +1,16 @@
 id: com.fancydsp.ad.vivo
 name: Vivo Ads (FancyDSP)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.vv.loader.VvBannerExpressLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.vv.loader.VvRewardVideoAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.vv.loader.VvSplashADLoader
 variants:
   standard:
     sources:

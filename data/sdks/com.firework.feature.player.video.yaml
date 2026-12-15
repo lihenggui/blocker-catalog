@@ -1,6 +1,10 @@
 id: com.firework.feature.player.video
 name: Firework Video Player
 category: video
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.player.pager.videoplayer.internal.VideoPlayerViewModel
 variants:
   standard:
     sources:

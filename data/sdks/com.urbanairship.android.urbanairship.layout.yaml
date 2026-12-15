@@ -1,6 +1,10 @@
 id: com.urbanairship.android.urbanairship.layout
 name: Airship Android Layout
 category: in-app-messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.urbanairship.android.layout.analytics.LayoutEventRecorder
 variants:
   standard:
     sources:

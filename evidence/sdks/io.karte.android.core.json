@@ -14,6 +14,20 @@
         "method:Lio/karte/android/KarteApp;->setup(Landroid/content/Context;Ljava/lang/String;)V",
         "method:Lio/karte/android/KarteApp;->setup(Landroid/content/Context;Ljava/lang/String;Lio/karte/android/core/config/Config;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.karte.android.tracking.Tracker": "b704107ac57a1f9ff6398f1f92730dd453d5c7b4455f45658ba4be4e3e6003fa"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/karte/android/tracking/Tracker;->track(Ljava/lang/String;Lorg/json/JSONObject;Lio/karte/android/tracking/TrackCompletion;)V",
+              "Lio/karte/android/tracking/TrackingService;->track(Ljava/lang/String;Lorg/json/JSONObject;Lio/karte/android/tracking/TrackCompletion;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.30.0": "1b7c2b1f1abec9ca1e492b427d43a436235b3c878cea5b772bf176f6e8d95313"
       }

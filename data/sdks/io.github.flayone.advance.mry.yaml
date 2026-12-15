@@ -1,6 +1,13 @@
 id: io.github.flayone.advance.mry
 name: Advance Mercury Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.mry.MercuryBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.mry.MercuryInterstitialAdapter
 variants:
   standard:
     sources:

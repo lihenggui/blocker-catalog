@@ -1,6 +1,10 @@
 id: io.branch.sdk.android.adobebranchextension
 name: Branch Adobe Extension
 category: deep-linking
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.branch.adobe.extension.AdobeBranchExtension
 variants:
   standard:
     sources:

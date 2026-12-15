@@ -8,6 +8,20 @@
         "method:Lcom/piano/analytics/PianoAnalytics;->getInstance(Landroid/content/Context;)Lcom/piano/analytics/PianoAnalytics;",
         "method:Lcom/piano/analytics/PianoAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/piano/analytics/PianoAnalytics;"
       ],
+      "behavior": {
+        "classes": {
+          "com.piano.analytics.avinsights.Media": "fa62eca09868492627d341867e77f582f60da8fe698a85fb53796d2b84ad1ce2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/piano/analytics/avinsights/Media;->track(Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/piano/analytics/avinsights/Media;->sendEvents([Lcom/piano/analytics/Event;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.0": "05a0fe1a59ee4a81213b743c35775c571d57fc07baee89cdccaaf63ee89b7fb7"
       }

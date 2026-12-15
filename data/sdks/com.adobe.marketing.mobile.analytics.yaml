@@ -1,6 +1,10 @@
 id: com.adobe.marketing.mobile.analytics
 name: Adobe Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase
 variants:
   standard:
     sources:

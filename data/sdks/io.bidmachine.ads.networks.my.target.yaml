@@ -1,6 +1,16 @@
 id: io.bidmachine.ads.networks.my.target
 name: BidMachine MyTarget Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.my_target.MyTargetBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.my_target.MyTargetInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.my_target.MyTargetRewarded
 variants:
   standard:
     sources:

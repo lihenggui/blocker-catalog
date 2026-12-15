@@ -1,6 +1,13 @@
 id: io.bidapp.networks.liftoff
 name: Liftoff Monetize
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.liftoff.BIDLiftoffBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.liftoff.BIDLiftoffFullscreen
 variants:
   standard:
     sources:

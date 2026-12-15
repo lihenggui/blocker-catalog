@@ -1,6 +1,16 @@
 id: com.azerion.azerion.sdk.ads.mediation.admob
 name: Azerion AdMob Mediation
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationInterstitialAd
 variants:
   standard:
     sources:

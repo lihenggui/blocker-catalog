@@ -1,6 +1,10 @@
 id: io.github.sberid.sberidsdk
 name: SberID SDK
 category: authentication
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:sberid.sdk.auth.analytics.SberIDAnalyticsPlugin
 components:
   sberid.sdk.auth.view.activity.WebViewActivity: null
 variants:

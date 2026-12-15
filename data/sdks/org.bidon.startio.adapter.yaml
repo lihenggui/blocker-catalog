@@ -1,6 +1,13 @@
 id: org.bidon.startio.adapter
 name: Bidon Start.io Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.startio.impl.StartIoInterstitialImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.startio.impl.StartIoRewardedImpl
 variants:
   standard:
     sources:

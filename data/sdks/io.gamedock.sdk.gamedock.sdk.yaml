@@ -1,6 +1,13 @@
 id: io.gamedock.sdk.gamedock.sdk
 name: GameDock SDK
 category: gaming
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.gamedock.sdk.ads.admob.AdMobManager
+- kind: behavior-analytics
+  allOf:
+  - class:io.gamedock.sdk.events.EventManager
 components:
   io.gamedock.sdk.ads.internal.GamedockAdsAdActivity: null
   io.gamedock.sdk.pushnotifications.NotificationDismissedReceiver: null

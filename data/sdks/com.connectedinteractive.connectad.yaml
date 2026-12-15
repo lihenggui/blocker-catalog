@@ -1,6 +1,13 @@
 id: com.connectedinteractive.connectad
 name: ConnectAd
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.connectedinteractive.connectadsdk.ConnectAdInterstitial
+- kind: ad-serving
+  allOf:
+  - class:com.connectedinteractive.connectadsdk.ConnectAdInterstitial
 components:
   com.connectedinteractive.connectadsdk.activity.ConnectAdWebViewActivity: null
 variants:

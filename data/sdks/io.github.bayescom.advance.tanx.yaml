@@ -1,6 +1,16 @@
 id: io.github.bayescom.advance.tanx
 name: Advance Tanx Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.tanx.TanxNativeExpressAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.tanx.TanxRewardAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.tanx.TanxSplashAdapter
 variants:
   standard:
     sources:

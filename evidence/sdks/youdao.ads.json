@@ -17,6 +17,20 @@
         "component:provider:com.youdao.sdk.extra.common.AdDownloadProvider",
         "component:service:com.youdao.sdk.common.YouDaoAppService"
       ],
+      "behavior": {
+        "classes": {
+          "com.youdao.sdk.nativeads.YouDaoAdAdapter": "7cf982770f17bbc0e5b056d98133d089143974032a6ae5e141db6a07b18d5ddd"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/youdao/sdk/nativeads/YouDaoAdAdapter;->loadAds(Ljava/lang/String;Lcom/youdao/sdk/nativeads/RequestParameters;)V",
+              "Lcom/youdao/sdk/nativeads/YouDaoStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/youdao/sdk/nativeads/RequestParameters;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.2.16": "a882cb73be0d0c1df5966ac14a7e2e599743b0530afaeb113d208b224013238d"
       }

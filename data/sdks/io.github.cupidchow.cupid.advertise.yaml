@@ -1,6 +1,16 @@
 id: io.github.cupidchow.cupid.advertise
 name: Cupid Advertise
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.android.cupid.module.advertise.AdBannerView
+- kind: ad-mediation
+  allOf:
+  - class:com.android.cupid.module.advertise.InterstitialAdManager
+- kind: ad-mediation
+  allOf:
+  - class:com.android.cupid.module.advertise.NativeFullScreenAdView
 components:
   com.android.cupid.module.advertise.AdTestActivity: null
 variants:

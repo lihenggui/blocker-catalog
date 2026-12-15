@@ -1,6 +1,10 @@
 id: com.moengage.inbox.core
 name: MoEngage Inbox Core
 category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.inbox.core.internal.InboxProcessor
 variants:
   standard:
     sources:

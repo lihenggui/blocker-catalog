@@ -1,6 +1,16 @@
 id: io.bidapp.networks.facebook
 name: Facebook Audience Network (Bidapp)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.facebook.BIDFacebookBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.facebook.BIDFacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.facebook.BIDFacebookRewarded
 variants:
   standard:
     sources:

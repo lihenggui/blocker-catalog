@@ -10,6 +10,12 @@
       "components": [
         "component:provider:ir.metrix.internal.MetrixInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "68ee4f38e5e13b7e8ec8519766bfe130aa560b0b761a49416b730000fd835ffc",
         "1.0.1": "f47fc3d9c362e1712178d5637d12889f5c3a267169530ba5d3fc9464032809f4",
@@ -26,6 +32,12 @@
       "components": [
         "component:provider:ir.metrix.internal.MetrixInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "f6dbe321085960fd041c7199e902314e7d9b15fe5b5217ea8ebd57b94ace48be",
         "1.0.1": "4103104f45023cdbfbca6d5d236da5d1806d63654844555bf4c7e0701aab5de9",
@@ -42,6 +54,12 @@
       "components": [
         "component:provider:ir.metrix.internal.MetrixInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "a2515039ae01f6c6411d12bb895df119eaa100a4f2a7bb25c2c80a136b98752d",
         "1.0.1": "91035ee2513a366256c6212f5e3c9b2a941b49ed8d53b094e4fe2b2bf20062f7",
@@ -58,6 +76,12 @@
       "components": [
         "component:provider:ir.metrix.internal.MetrixInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "bc3d01a9af8c4a6f667a00725f9178de5259a70278b477fda5359dbeebc3f832",
         "1.0.1": "3cee61ff9d321aa61502f2153bf150acae06db7d0e22191335b42affc9145cb5",
@@ -74,6 +98,12 @@
       "components": [
         "component:provider:ir.metrix.internal.MetrixInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "065a202f7eaa338340c5113f1766f020bf9e5b4fa83810676a87aa8c92afa3fa",
         "1.0.1": "7f0388e642da86591f4d1661ca03e1fd252cb9c62b36fc29dd945d177d00ce4a",
@@ -90,6 +120,12 @@
       "components": [
         "component:provider:ir.metrix.internal.MetrixInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "01667101c59588bcbb7832b3dbacac910677d51fd6e0e8cced17bcb50ce5a556",
         "1.0.1": "e87f119e4608b1c12dc31d4dbf827cb6fc7139b8edfca893457ff0b0c4b60bd7",
@@ -102,6 +138,12 @@
       "declarations": [
         "class:ir.metrix.Metrix"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.2.0-beta3": "80492816f6663d6edca9ea2543a25aba3d76d5637dc5f1cc0aa8606bcc40762c"
       }
@@ -116,6 +158,12 @@
       "components": [
         "component:provider:ir.metrix.internal.init.Initializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": null
+        },
+        "paths": []
+      },
       "versions": {
         "2.2.12": "1909126682312cfffc18b30006f415553776ca42f622f400fe71bdee33db003b",
         "2.2.13": "06eb0005ba6404c8a2a6da4915bc9bb8ddec8b0451d886dca0f3da45aee5170a",
@@ -145,6 +193,20 @@
       "declarations": [
         "class:ir.metrix.MetrixApi"
       ],
+      "behavior": {
+        "classes": {
+          "ir.metrix.messaging.PostOffice": "df5acd87d77537345eebc5ac823cc4031423aaa4128d4735a74475ef2e7bb9bf"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lir/metrix/messaging/PostOffice;->sendEvent(Lir/metrix/messaging/Event;Z)V",
+              "Lir/metrix/messaging/EventStore;->storeEvent(Lir/metrix/messaging/Event;Z)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.6.0": "5aee5f926b1349f76923168b7b716b3390ef27a9b3f47c425dfa885f30be6c54"
       }

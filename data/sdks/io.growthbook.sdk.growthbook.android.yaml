@@ -1,6 +1,10 @@
 id: io.growthbook.sdk.growthbook.android
 name: GrowthBook
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sdk.growthbook.plugin.GBEventDispatch
 variants:
   standard:
     sources:

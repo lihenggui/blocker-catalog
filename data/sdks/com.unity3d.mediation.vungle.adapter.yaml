@@ -1,6 +1,16 @@
 id: com.unity3d.mediation.vungle.adapter
 name: Unity Mediation Vungle Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.vungleadapter.BannerAdapter$createBannerAd$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.vungleadapter.InterstitialAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.vungleadapter.RewardedAdapter$1
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.adcolony
 name: AdColony (TradPlus Adapter)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adcolony.AdcolonyInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adcolony.AdcolonyInterstitialVideo
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.rokid.mobile.screenrecord.screenrecord
 name: Rokid Screen Record
 category: media
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rokid.ar.screenrecord.event.EventReport
 components:
   com.rokid.ar.screenrecord.ScreenRecordActivity: null
 variants:

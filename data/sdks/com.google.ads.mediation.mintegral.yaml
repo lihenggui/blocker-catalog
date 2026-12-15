@@ -1,6 +1,16 @@
 id: com.google.ads.mediation.mintegral
 name: Mintegral Google Mobile Ads Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mintegral.rtb.MintegralRtbBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mintegral.rtb.MintegralRtbInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mintegral.rtb.MintegralRtbRewardedAd
 variants:
   standard:
     sources:

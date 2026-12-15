@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.klevin
 name: Klevin
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.klevin.KlevinInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.klevin.KlevinInterstitialVideo
 variants:
   standard:
     sources:

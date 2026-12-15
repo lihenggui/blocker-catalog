@@ -1,6 +1,10 @@
 id: com.azerion.azerion.sdk.ads.core
 name: Azerion Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.adapter.AzerionMediationBannerAd
 components:
   com.azerion.sdk.ads.core.ui.AzerionAdsActivity: null
   com.azerion.sdk.ads.fullscreenad.AzerionAdsActivity: null

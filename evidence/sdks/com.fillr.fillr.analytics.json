@@ -7,6 +7,20 @@
         "class:com.fillr.analytics.FillrAnalyticsService",
         "method:Lcom/fillr/analytics/metrics/FillrAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/fillr/analytics/metrics/FillrAPI;"
       ],
+      "behavior": {
+        "classes": {
+          "com.fillr.analytics.FillrAnalyticsService": "96e401896265145df929a8f67584b766548619a3c9e014f7a0ab28d65bf252d0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/fillr/analytics/FillrAnalyticsService;->sendEvent(Landroid/content/Context;Lcom/fillr/analytics/AnalyticsEvent;)V",
+              "Lcom/fillr/analytics/metrics/FillrAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "8.9.0": "bb7c90f5ae6d5d5c6fcc03fdec73e0be32330bdd62c22d09bb31cfb6bb7c37d2"
       }

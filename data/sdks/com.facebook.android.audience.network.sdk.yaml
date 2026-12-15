@@ -1,6 +1,19 @@
 id: com.facebook.android.audience.network.sdk
 name: Facebook Audience Network
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.NativeAdBase
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.NativeAdsManager
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.RewardedInterstitialAd
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.RewardedVideoAd
 components:
   com.facebook.ads.AudienceNetworkActivity: null
   com.facebook.ads.AudienceNetworkContentProvider: null

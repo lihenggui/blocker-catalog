@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.bjmob.supplier.fb.FBBannerAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.bjmob.supplier.fb.FBBannerAdapter": "149cfc89a085d9f9665dd204b8ae5eaf8d0880527467cc3136538056f6633739",
+          "com.bjmob.supplier.fb.FBInterstitialAdapter": "1d4603a5207269cee255bc3e7ccb240958360fcc82c9d4bac7d91c37ad9b1450",
+          "com.bjmob.supplier.fb.FBRewardVideoAdapter": "c9e91757d1810b2ef7fe7050614d1ad952dd4a5f46bc70dc977e858bc471d94d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/fb/FBBannerAdapter;->doLoadAD()V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/fb/FBInterstitialAdapter;->doLoadAD()V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/fb/FBRewardVideoAdapter;->doLoadAD()V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.4": "4e9b0ba633adc7c277079b97a4392d8e22d5e2e36b9cd243333b838910bd899b",
         "0.0.5": "9ace3af5e197bdb535177c072ca1e5f2b2108d08c4073fea7e3614740e4ab618"

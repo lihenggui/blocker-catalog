@@ -22,6 +22,74 @@
         "4.2.0": "bcf155810801d4233d5264d2f5e90761f997dc94bc35ec3315d7467840f93048",
         "4.2.1": "78cbb903002123466bb75cdd8aea9ce19b2a48a40dd2a0fdf814ea75fdf151ad",
         "4.2.2": "c5e6503c10e99bb378792032a495c10ad1c316a942084fbf50a166c6d25e0564"
+      },
+      "behaviorByVersion": {
+        "4.2.0": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": "d9ecf8eab2b5f257a49c1eff39f232c8d531fdccbff14110cbf75419e2a47c29",
+            "io.gamedock.sdk.events.EventManager": "2f5fe9977a6a800e8cdf93c2c870cb6eed27e1842a16b444ab9a200db6107989"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lio/gamedock/sdk/ads/admob/AdMobManager;->requestAdMobRewardVideo(Landroid/content/Context;)V",
+                "Lio/gamedock/sdk/ads/admob/AdMobRewardedVideo;->request(Landroid/content/Context;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.1": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": "e9343f25e11c97fe8c6049e8dc6af622ac39f8238424376e31a675d5e8422c7b",
+            "io.gamedock.sdk.events.EventManager": "6f8b116b33e4917b90e721b2285fd7ee6f505ce03b69c027601eb1154df60a48"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lio/gamedock/sdk/ads/admob/AdMobManager;->requestAdMobRewardVideo(Landroid/content/Context;)V",
+                "Lio/gamedock/sdk/ads/admob/AdMobRewardedVideo;->request(Landroid/content/Context;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.2": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": "57b3a7a8f0ca9d3a2bb0afae21715e98e852b2ddc3da74e846d4d082eaabc5bf",
+            "io.gamedock.sdk.events.EventManager": "0b039541dfcebb591b788148a5688d2f8db5e57902d23c09c50e49f98d9ef45f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lio/gamedock/sdk/ads/admob/AdMobManager;->requestAdMobRewardVideo(Landroid/content/Context;)V",
+                "Lio/gamedock/sdk/ads/admob/AdMobRewardedVideo;->request(Landroid/content/Context;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -41,6 +109,21 @@
         "component:receiver:io.gamedock.sdk.pushnotifications.NotificationDismissedReceiver",
         "component:receiver:io.gamedock.sdk.utils.device.InstallReferrerReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "io.gamedock.sdk.ads.admob.AdMobManager": null,
+          "io.gamedock.sdk.events.EventManager": "9f56fc868f268a50085c8c1a93a3c89d8bbc96a46bb80bdb4caef690ac07feb1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.0.0": "7f280533ac0d1b86a834b08d9f2f4bd475ef84531c898d79aa946ff9ad0e8994",
         "5.1.0": "7f280533ac0d1b86a834b08d9f2f4bd475ef84531c898d79aa946ff9ad0e8994",
@@ -78,6 +161,173 @@
         "5.3.1": "8c30bb559ecc8ba5a671200cec340a2267bb49f89ec4496b3c2437fe218242f8",
         "5.3.2": "5378080cdbbba82e1fecd55d143531e4370d0a5cdeab06af5ba9e2c276a4797e",
         "5.3.3": "1564ca11751557793e3cc7d8c2fc0a89bb2b7be28ddaaf3777d5b2aa295e612c"
+      },
+      "behaviorByVersion": {
+        "5.1.2": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "40a1c0c9427e4ba4659fd6984bb6344ade31346eb5676386fe39ab817a483bb1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.1.3": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "e6f1d2d717a3aa66a292a2bc61a227f05b584c59b08aa85d1e03d347fb922f55"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.0": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "83069551ab179dd73c977886fbc52a8c761ac9fe2d7bbb1fe217620faa08251f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "69c7e04a93c6c8be62d597537696c5dde3611ee2005890d7841c144d453646c7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.2": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "f586a49b9fa028786f5bad76d049abf20bbafc72913ffd4a02d340e9a08ba4ea"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.3": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "836085416acd79f3a3c0986f89167e8a79384482842aef45c5db382083808e80"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.4": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "5c241d011256b0767c74b85cfdcc4fb8343f8a0d38e8ac4f8de31ef1566e57d4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.3.0": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "786615d3d57a2a375dffdb7a7c74b999353ff429c5f91c18dde80facd8d3775a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.3.1": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "2de6169ec243ed1ea6a292274ccf5af44804598684583b7844f8dde16d093ab2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.3.2": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "179dc59fad4aa2faa41c5719550ff25073131acc62321c810b899613aeecb860"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.3.3": {
+          "classes": {
+            "io.gamedock.sdk.ads.admob.AdMobManager": null,
+            "io.gamedock.sdk.events.EventManager": "5c241d011256b0767c74b85cfdcc4fb8343f8a0d38e8ac4f8de31ef1566e57d4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/gamedock/sdk/events/EventManager;->trackFirebaseEvent(Lio/gamedock/sdk/events/Event;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

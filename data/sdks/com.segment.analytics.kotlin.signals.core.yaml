@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.signals.core
 name: Segment Signals
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.signals.broadcasters.SegmentBroadcaster
 variants:
   standard:
     sources:

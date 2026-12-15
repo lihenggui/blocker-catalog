@@ -1,6 +1,19 @@
 id: appodeal.bidmachine
 name: BidMachine
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.banner.a
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.interstitial.a
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.native_ad.a
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.rewarded_video.a
 components:
   com.appodeal.ads.adapters.bidmachine.ApdBidMachineContentProvider: null
 variants:

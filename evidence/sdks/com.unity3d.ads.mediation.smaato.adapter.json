@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.ironsource.adapters.smaato.SmaatoAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.smaato.banner.SmaatoBannerAdapter": "ca827966d9282db82caf380c95f9ed6d53e5d2b0d8bf3b37e73554e058572fec",
+          "com.ironsource.adapters.smaato.interstitial.SmaatoInterstitialAdapter": "c1805ed997171efd63f78f6bdb662801e132fd054234c17f7890c8d62c624202",
+          "com.ironsource.adapters.smaato.rewardedvideo.SmaatoRewardedVideoAdapter": "2940ddf17c6778da3484e732e2be2585e56598c5553c0d106d7f9a4104df8822"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/smaato/banner/SmaatoBannerAdapter;->loadBannerForBidding$lambda$2(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;Lcom/ironsource/adapters/smaato/banner/SmaatoBannerAdapter;Lcom/smaato/sdk/core/ad/AdRequestParams;Ljava/lang/String;Lcom/smaato/sdk/banner/ad/BannerAdSize;)V",
+              "Lcom/smaato/sdk/banner/widget/BannerView;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/banner/ad/BannerAdSize;Lcom/smaato/sdk/core/ad/AdRequestParams;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/smaato/interstitial/SmaatoInterstitialAdapter;->loadInterstitialForBidding$lambda$1(Lcom/smaato/sdk/core/ad/AdRequestParams;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;Lcom/ironsource/adapters/smaato/interstitial/SmaatoInterstitialAdapter;Ljava/lang/String;Lcom/ironsource/adapters/smaato/interstitial/SmaatoInterstitialAdListener;)V",
+              "Lcom/smaato/sdk/interstitial/Interstitial;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/interstitial/EventListener;Lcom/smaato/sdk/core/ad/AdRequestParams;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/smaato/rewardedvideo/SmaatoRewardedVideoAdapter;->loadRewardedVideoForBidding$lambda$1(Lcom/smaato/sdk/core/ad/AdRequestParams;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;Lcom/ironsource/adapters/smaato/rewardedvideo/SmaatoRewardedVideoAdapter;Ljava/lang/String;Lcom/ironsource/adapters/smaato/rewardedvideo/SmaatoRewardedVideoAdListener;)V",
+              "Lcom/smaato/sdk/rewarded/RewardedInterstitial;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/rewarded/EventListener;Lcom/smaato/sdk/core/ad/AdRequestParams;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.3.14": "fbbf5d97c27fca6aa3b3d3209493f0e63566f4fb43d9af70bdd6c0e4d2421547"
       }

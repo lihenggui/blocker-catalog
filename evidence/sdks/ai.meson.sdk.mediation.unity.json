@@ -6,6 +6,28 @@
       "declarations": [
         "class:ai.meson.mediation.adapters.unity.UnitySDKAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.unity.UnityBannerAdapter": "7425d36424acf65b82c290ec0b78b21988d72f96d6261068f052bcda4284dcdb",
+          "ai.meson.mediation.adapters.unity.UnityInterstitialAdapter": "19481b59cc308c62b695d929ee8d6f8b9c192f935e1590cb0d43749f724e220c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/unity/UnityBannerAdapter;->load(Lai/meson/sdk/adapters/AdapterAdConfiguration;Lai/meson/sdk/adapters/MesonBannerAdapterListener;)V",
+              "Lcom/unity3d/services/banners/BannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/unity/UnityInterstitialAdapter;->load(Lai/meson/sdk/adapters/AdapterAdConfiguration;Lai/meson/sdk/adapters/MesonInterstitialAdapterListener;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.9.2.0-beta1": "13bbbd30d51b843e1ada2b546380075eb5ab4b582f5315ab291a6e5ca2c3d8c1"
       }

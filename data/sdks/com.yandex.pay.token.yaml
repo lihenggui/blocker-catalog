@@ -1,6 +1,10 @@
 id: com.yandex.pay.token
 name: Yandex Pay Token SDK
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1
 components:
   com.yandex.pay.token.presentation.main.YPayTokenActivity: null
 variants:

@@ -1,6 +1,10 @@
 id: com.firework.feature.player.livestream
 name: Firework Livestream Player
 category: video
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.player.pager.livestreamplayer.internal.replay.ReplayViewModel
 variants:
   standard:
     sources:

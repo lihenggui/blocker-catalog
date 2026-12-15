@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.oppo
 name: TradPlus Oppo Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.oppo.OppoInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.oppo.OppoInterstitialVideo
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.oppo.OppoSplash
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: co.adcel.ads.inhouse
 name: AdCel In-House Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:co.adcel.ads.interstitialads.ProviderInHouse
+- kind: ad-serving
+  allOf:
+  - class:co.adcel.ads.mediation.interstitialads.ProviderInHouse
+additionalPackages:
+- co.adcel.ads.interstitialads
+- co.adcel.ads.mediation.interstitialads
 components:
   co.adcel.ads.inhouse.InHouseActivity: null
   co.adcel.ads.inhouse.provider.AdCelProvider: null

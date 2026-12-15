@@ -7,6 +7,20 @@
         "class:com.hina.analytics.abtest.HinaABTest",
         "method:Lcom/hina/analytics/abtest/HinaABTest;->init(Landroid/content/Context;Lcom/hina/analytics/abtest/HinaABTestConfig;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.hina.analytics.abtest.core.HinaABTestTrackHelper": "bc259b03f2b8ba61805de4b61e14caf2ea01f5b6f9e8624fa97038acaaebd57f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/hina/analytics/abtest/core/HinaABTestTrackHelper;->trackABTestTrigger(Lcom/hina/analytics/abtest/entity/Experiment;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/hina/analytics/HinaCloudSDK;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "586717316565cc5f570a3bdcdda36b8a2cd20cdee2948bd4592c7af5bc90ea5d"
       }

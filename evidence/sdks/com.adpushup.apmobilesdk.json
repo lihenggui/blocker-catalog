@@ -8,6 +8,36 @@
         "method:Lcom/adpushup/apmobilesdk/ApMobileSdk;->init(Landroid/content/Context;Ljava/lang/String;)V",
         "method:Lcom/adpushup/apmobilesdk/ApMobileSdk;->init(Landroid/content/Context;Ljava/lang/String;Lcom/adpushup/apmobilesdk/interfaces/ApInitListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.adpushup.apmobilesdk.ads.ApBanner": "bea42acb03f9cb54a3ad94bcba36de1eb4cd7599186843cd3d016745a5979b2f",
+          "com.adpushup.apmobilesdk.ads.ApNative": "33b79f1640bbc2bb1f2ca344927184fafb5feca2e7a32536099e0d5a2b4ed84f",
+          "com.adpushup.apmobilesdk.ads.ApStory": "3746b78cc250b19e741bbc0e767cdc69ce6cc9cd333de9954bce8114c39bd95e"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adpushup/apmobilesdk/ads/ApBanner;->loadAd(Landroid/content/Context;Lcom/google/android/gms/ads/AdSize;Lcom/adpushup/apmobilesdk/interfaces/ApBannerListener;)V",
+              "Lcom/adpushup/apmobilesdk/ads/ApBanner;->loadAd(Landroid/content/Context;Lcom/adpushup/apmobilesdk/interfaces/ApBannerListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adpushup/apmobilesdk/ads/ApNative;->initializeAd(Landroid/content/Context;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adpushup/apmobilesdk/ads/ApStory;->loadGamAd(Landroid/content/Context;Ljava/lang/String;Lcom/adpushup/apmobilesdk/interfaces/ApStoryListener;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.2": "e898c05ba1902543ec576be1fbbdc2f645dd3e99294d7147c0982612493bbc19"
       }

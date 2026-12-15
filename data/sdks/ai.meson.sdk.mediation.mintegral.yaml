@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.mintegral
 name: Mintegral Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.mintegral.MintegralBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.mintegral.MintegralInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.mintegral.MintegralRewardedAdapter
 variants:
   standard:
     sources:

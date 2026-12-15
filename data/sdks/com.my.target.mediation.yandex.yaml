@@ -1,6 +1,16 @@
 id: com.my.target.mediation.yandex
 name: MyTarget Yandex Mediation
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.yandex.YandexInterstitialAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.yandex.YandexNativeAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.yandex.YandexRewardedAdAdapter
 variants:
   standard:
     sources:

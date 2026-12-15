@@ -1,6 +1,16 @@
 id: io.bidmachine.ads.networks.gam.dynamic
 name: BidMachine Google Ad Manager Dynamic Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam_dynamic.GAMBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam_dynamic.GAMInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam_dynamic.GAMRewardedAd
 variants:
   standard:
     sources:

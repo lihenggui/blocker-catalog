@@ -1,6 +1,10 @@
 id: com.fancydsp.ad.ifly
 name: iFly Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.ifly.provider.IFlyProvider
 components:
   com.ptg.ifly.activity.IFlyRewardAdActivity: null
 variants:

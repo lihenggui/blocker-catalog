@@ -1,6 +1,13 @@
 id: com.yoc.visx.sdk.mediation.adapter.goolgeads
 name: VISX Google Ads Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yoc.visx.sdk.adapter.googleads.VISXBannerGAD
+- kind: ad-mediation
+  allOf:
+  - class:com.yoc.visx.sdk.adapter.googleads.VISXInterstitialGAD
 variants:
   standard:
     sources:

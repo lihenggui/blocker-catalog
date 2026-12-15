@@ -1,6 +1,13 @@
 id: com.yodo1.mas.mediation.oppo
 name: Yodo1 MAS Oppo Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.oppo.Yodo1MasOppoInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.oppo.Yodo1MasOppoRewardAdapter
 variants:
   standard:
     sources:

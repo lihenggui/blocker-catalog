@@ -1,6 +1,10 @@
 id: com.ferhatozcelik.firebase
 name: Firebase Cloud Messaging Integration for Android
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ferhatozcelik.firebase.analytics.Analytics
 components:
   com.ferhatozcelik.firebase.fcm.FirebaseMessagingService: null
 variants:

@@ -10,6 +10,12 @@
         "component:activity:io.karte.android.notifications.MessageReceiveActivity",
         "component:receiver:io.karte.android.notifications.MessageReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "io.karte.android.notifications.internal.MessageClickTracker": null
+        },
+        "paths": []
+      },
       "versions": {
         "2.10.0": "df00710cc250ac53a583fba9f75f2e66a91e6ac1f9ee080684458f8be85aa766",
         "2.11.0": "0f49ffcc7da5776dd2a4137a5c0e4a822ff6b9ebfec86fcac3103a662249f824",
@@ -43,6 +49,74 @@
         "2.7.0": "769dd2753a2f563ec6f23cd97270f6b0f1b779df3fbb8017da541613a7a9cf5e",
         "2.7.1": "19e816eab2b4474c05fcacff4f485ebbc492770ea3e3d1cdfe6da3aa7b3766f1",
         "2.7.2": "6c0aaad163dbf4d4008436fd28cac1405fa5e29b9938fec162a83759d69fd307"
+      },
+      "behaviorByVersion": {
+        "2.3.0": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": "b9d6026d7cfbf74fb9222236c029d51616dc4d909adcc49617e2063beb3234e4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/karte/android/notifications/internal/MessageClickTracker;->trackTargetPushClick(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lio/karte/android/tracking/Tracker;->track(Lio/karte/android/tracking/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.4.0": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": "93ebf27e5bc61cc501dc715dc307911e8d79509e18ab27523c8f9c4cbd10c838"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/karte/android/notifications/internal/MessageClickTracker;->trackTargetPushClick(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lio/karte/android/tracking/Tracker;->track(Lio/karte/android/tracking/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.5.0": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": "93ebf27e5bc61cc501dc715dc307911e8d79509e18ab27523c8f9c4cbd10c838"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/karte/android/notifications/internal/MessageClickTracker;->trackTargetPushClick(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lio/karte/android/tracking/Tracker;->track(Lio/karte/android/tracking/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.0": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": null
+          },
+          "paths": []
+        },
+        "2.7.0": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": null
+          },
+          "paths": []
+        },
+        "2.7.1": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": null
+          },
+          "paths": []
+        },
+        "2.7.2": {
+          "classes": {
+            "io.karte.android.notifications.internal.MessageClickTracker": null
+          },
+          "paths": []
+        }
       }
     }
   ]

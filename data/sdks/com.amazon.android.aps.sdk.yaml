@@ -1,6 +1,10 @@
 id: com.amazon.android.aps.sdk
 name: Amazon Publisher Services
 category: ads
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion
 additionalPackages:
 - com.amazon.device.ads
 components:

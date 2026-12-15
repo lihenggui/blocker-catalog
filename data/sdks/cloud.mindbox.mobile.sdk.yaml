@@ -1,6 +1,10 @@
 id: cloud.mindbox.mobile.sdk
 name: Mindbox
 category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.mindbox.mobile_sdk.managers.WorkerDelegate
 components:
   cloud.mindbox.mobile_sdk.inapp.presentation.actions.PushActivationActivity: null
 variants:

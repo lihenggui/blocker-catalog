@@ -1,6 +1,10 @@
 id: io.github.kl3jvi.insightoid
 name: Insightoid
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kl3jvi.insightoid_api.analytics.EventTracker
 variants:
   standard:
     sources:

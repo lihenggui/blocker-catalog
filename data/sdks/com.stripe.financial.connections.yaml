@@ -1,6 +1,10 @@
 id: com.stripe.financial.connections
 name: Stripe Financial Connections
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.financialconnections.analytics.DefaultFinancialConnectionsAnalyticsEventSender
 components:
   com.stripe.android.financialconnections.FinancialConnectionsSheetActivity: null
   com.stripe.android.financialconnections.FinancialConnectionsSheetRedirectActivity: null

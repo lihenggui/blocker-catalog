@@ -1,6 +1,10 @@
 id: com.braintreepayments.api.braintree
 name: Braintree
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braintreepayments.api.BraintreeFragment
 components:
   com.braintreepayments.api.ThreeDSecureActivity: null
   com.braintreepayments.api.internal.AnalyticsIntentService: null

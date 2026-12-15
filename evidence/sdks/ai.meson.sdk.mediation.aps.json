@@ -6,6 +6,36 @@
       "declarations": [
         "class:ai.meson.mediation.adapters.aps.APSSDKAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.aps.APSBannerAdapter": "6981047cdb49ea35c2d80341466ebda60cabb2bc975f69b34d23390bf865ab39",
+          "ai.meson.mediation.adapters.aps.APSInterstitialAdapter": "fae298abd044f8d79e8669238868566c92441105e80fc9c5d9448160ec25b94b",
+          "ai.meson.mediation.adapters.aps.APSRewardedAdapter": "be99d36443b9cb501cc6a2a8d90ee7a96e33e3b047f1aeadc644da197b4b2000"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/aps/APSBannerAdapter;->createInstanceAndLoad(Lai/meson/sdk/adapters/AdapterAdConfiguration;)V",
+              "Lcom/amazon/device/ads/DTBAdView;->fetchAd(Landroid/os/Bundle;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/aps/APSInterstitialAdapter;->createInstanceAndLoad(Lai/meson/sdk/adapters/AdapterAdConfiguration;)V",
+              "Lcom/amazon/device/ads/DTBAdInterstitial;->fetchAd(Landroid/os/Bundle;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/aps/APSRewardedAdapter;->createInstanceAndLoad(Lai/meson/sdk/adapters/AdapterAdConfiguration;)V",
+              "Lcom/amazon/device/ads/DTBAdInterstitial;->fetchAd(Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "9.8.8.0-beta1": "d4cb1a2801345d0c9772704ac0a571a66edce90891138452a05e690411c7d8c2"
       }

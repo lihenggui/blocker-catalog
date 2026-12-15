@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.fyber
 name: TradPlus Fyber Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.fyber.FyberBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.fyber.FyberInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.fyber.FyberInterstitialVideo
 variants:
   standard:
     sources:

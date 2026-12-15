@@ -1,6 +1,16 @@
 id: com.unity3d.mediation.unityads.adapter
 name: Unity Mediation Unity Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.unityadsadapter.UnityAdsBannerAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.unityadsadapter.UnityAdsInterstitialAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.unityadsadapter.UnityAdsRewardedAdapter$1
 variants:
   standard:
     sources:

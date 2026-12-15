@@ -1,6 +1,10 @@
 id: com.qcloud.cos.qcloud.track
 name: QCloud Track
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tencent.qcloud.track.service.BeaconTrackService
 variants:
   standard:
     sources:

@@ -1,6 +1,19 @@
 id: com.appodeal.ads.sdk.networks.facebook
 name: Meta Audience Network Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.native_ad.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.rewarded_video.a
 variants:
   standard:
     sources:

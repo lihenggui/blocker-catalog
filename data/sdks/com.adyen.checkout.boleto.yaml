@@ -1,6 +1,10 @@
 id: com.adyen.checkout.boleto
 name: Adyen Boleto
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.boleto.internal.ui.DefaultBoletoDelegate$getTrackedSubmitFlow$1
 variants:
   standard:
     sources:

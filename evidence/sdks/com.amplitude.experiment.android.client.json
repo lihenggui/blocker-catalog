@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.amplitude.experiment.ExperimentClient"
       ],
+      "behavior": {
+        "classes": {
+          "com.amplitude.experiment.ConnectorExposureTrackingProvider": "7ff2e44ba30b2c1ad42932fc33f9bd243eec480b7aa4198dd650a68d41bfaacc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amplitude/experiment/ConnectorExposureTrackingProvider;->track(Lcom/amplitude/experiment/Exposure;)V",
+              "Lcom/amplitude/analytics/connector/EventBridge;->logEvent(Lcom/amplitude/analytics/connector/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.13.1": "37a718636ea392ab7ba8fcae16acc866d990e310044244bc85038d48b195399f"
       }

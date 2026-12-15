@@ -11,6 +11,36 @@
       "versions": {
         "1.0.0": "d8884c93f1f625321662e7c44478fbd7e8ad8a73bbe11a67df07d4d92eac4e52",
         "1.0.1": "546d15810073e7f935c658b4d67cf77ce0b0e9c2bba59973d75783fb8d99afbc"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.wgt.ads.core.AdsSdk": "cd7a9db792a0e578742f3bee116767eafa84c87bc886beea0f1023937a628b0c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/wgt/ads/core/AdsSdk;->loadSplashAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V",
+                "Lcom/wgt/ads/core/loader/AdsSplashLoader;->loadAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "com.wgt.ads.core.AdsSdk": "fedd8d2533cc0296a24a03c56f994d6c66feeaa5c2ae4e04c94b7131b53a94d2"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/wgt/ads/core/AdsSdk;->loadSplashAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V",
+                "Lcom/wgt/ads/core/loader/AdsSplashLoader;->loadAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -23,6 +53,12 @@
       "components": [
         "component:activity:org.wgt.ads.core.manager.AdsActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.wgt.ads.core.AdsSdk": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.0": "7ccbab1952a63bcdd2c7dcff82b363e51872f84636236fe1a5b69a79620dad94",
         "1.1.1": "e6b3482cd49eb7da37b68de6c990f48f6e319407e9b2a65bd374a122dd8aee2d",

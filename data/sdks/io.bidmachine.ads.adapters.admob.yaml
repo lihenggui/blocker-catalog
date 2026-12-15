@@ -1,6 +1,10 @@
 id: io.bidmachine.ads.adapters.admob
 name: BidMachine AdMob Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.bidmachine.BidMachineAdapter
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: com.yodo1.plugin.4399.4399.ad
 name: 4399 Ad SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mob4399.adunion.mads.banner.BannerBiddingAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.mob4399.adunion.mads.banner.BannerStrategy
+- kind: ad-mediation
+  allOf:
+  - class:com.mob4399.adunion.mads.banner.BannerWaterFallAdLoader
 variants:
   api-3634948242:
     sources:

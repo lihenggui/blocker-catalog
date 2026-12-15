@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.adfly
 name: TradPlus AdFly Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adfly.AdFlyBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adfly.AdFlyInterstitial
 variants:
   standard:
     sources:

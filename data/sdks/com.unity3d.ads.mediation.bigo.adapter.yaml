@@ -1,6 +1,16 @@
 id: com.unity3d.ads.mediation.bigo.adapter
 name: IronSource Bigo Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.bigo.banner.BigoBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.bigo.interstitial.BigoInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.bigo.rewardedvideo.BigoRewardedVideoAdapter
 variants:
   standard:
     sources:

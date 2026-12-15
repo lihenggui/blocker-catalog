@@ -1,6 +1,13 @@
 id: io.github.tempo.platform.tempo.android.sdk.adapter
 name: Tempo Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tempoplatform.ads_adapter.TempoInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.tempoplatform.ads_adapter.TempoRewardedAd
 variants:
   standard:
     sources:

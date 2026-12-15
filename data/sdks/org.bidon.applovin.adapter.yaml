@@ -1,6 +1,10 @@
 id: org.bidon.applovin.adapter
 name: Bidon AppLovin Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.applovin.impl.ApplovinInterstitialImpl
 variants:
   standard:
     sources:

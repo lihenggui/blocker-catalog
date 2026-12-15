@@ -1,6 +1,16 @@
 id: com.fancydsp.ad.ks
 name: KuaiShou Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.ks.loader.KsInteractionExpressLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.ks.loader.KsRewardVideoAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.ks.provider.KsProvider
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.mjdy.ad.sdk
 name: MJ Ad SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mobjump.mjadsdk.adapters.GDTAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.mobjump.mjadsdk.adapters.MBAdapter
 components:
   com.mobjump.mjadsdk.AdActivity: null
   com.mobjump.mjadsdk.FMAdActivity: null

@@ -1,6 +1,13 @@
 id: com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer
 name: Moloco Ad Renderer
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.vast.render.PreparedVastResourceKt
+- kind: ad-serving
+  allOf:
+  - class:xenoss.sdkdevkit.android.adrenderer.internal.vast.render.PreparedVastResourceKt
 components:
   xenoss.sdkdevkit.android.adrenderer.internal.mraid.MraidActivity: null
   xenoss.sdkdevkit.android.adrenderer.internal.staticrenderer.StaticAdActivity: null

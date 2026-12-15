@@ -6,6 +6,36 @@
       "declarations": [
         "class:ai.meson.mediation.adapters.fan.FANSDKAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.fan.FANBannerAdapter": "872cac720fb01ec9b5aba1e1af9e34f23770230a648484bb71113540c13776f3",
+          "ai.meson.mediation.adapters.fan.FANInterstitialAdapter": "d80451fa18d6328eb7ddeac8ac87cf780a822b4a21e3fa00d32a1407cd29bfd8",
+          "ai.meson.mediation.adapters.fan.FANRewardedAdapter": "2502a3281a7a66f5d53268d1a0081662fee7b6b6cf50c351ad3d409d4438aef6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/fan/FANBannerAdapter;->loadBanner(Lai/meson/sdk/adapters/AdapterAdConfiguration;Ljava/lang/String;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/fan/FANInterstitialAdapter;->loadInterstitial(Ljava/lang/String;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/fan/FANRewardedAdapter;->loadRewardedAd(Ljava/lang/String;)V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "6.16.0.0-beta1": "d81b29576fac0c095154cfbc47d11666dbb3d109158a257a2cf5b4834bd0a328"
       }

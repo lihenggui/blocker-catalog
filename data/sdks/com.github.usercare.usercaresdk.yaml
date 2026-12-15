@@ -1,6 +1,10 @@
 id: com.github.usercare.usercaresdk
 name: UserCare
 category: customer-support
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.usercare.events.EventsTracker
 components:
   com.usercare.activities.LandingPageActivity: null
   com.usercare.activities.VipLoungeActivity: null

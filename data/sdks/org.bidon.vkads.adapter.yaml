@@ -1,6 +1,10 @@
 id: org.bidon.vkads.adapter
 name: Bidon VK Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.vkads.impl.VkAdsBannerImpl
 variants:
   standard:
     sources:

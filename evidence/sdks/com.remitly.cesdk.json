@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.remitly.cesdk.RemitlyCE"
       ],
+      "behavior": {
+        "classes": {
+          "com.remitly.cesdk.CEEventLogger": "e4f62919dfe24db7f570bed8519215f340b75d055a1662383de90987ed94a58c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/remitly/cesdk/CEEventLogger;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/remitly/cesdk/CEEventLogger$Batcher;->queueEvent(Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.13": "59a767dee054f46559e8b89dac5993b068cf9bf443712253a63f38ffd9617c79"
       }

@@ -1,6 +1,10 @@
 id: com.ometria.android.sdk
 name: Ometria Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.android.ometriasdk.core.Ometria
 components:
   com.android.ometriasdk.notification.NotificationInteractionActivity: null
   com.android.ometriasdk.notification.OmetriaMessagingReceiver: null

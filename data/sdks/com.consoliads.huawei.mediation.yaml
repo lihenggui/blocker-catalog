@@ -1,6 +1,16 @@
 id: com.consoliads.huawei.mediation
 name: Huawei Ads Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.huawei.CAHuaweiBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.huawei.CAHuaweiInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.huawei.CAHuaweiRewarded
 variants:
   standard:
     sources:

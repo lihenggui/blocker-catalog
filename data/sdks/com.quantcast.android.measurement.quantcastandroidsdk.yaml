@@ -1,6 +1,10 @@
 id: com.quantcast.android.measurement.quantcastandroidsdk
 name: Quantcast Measure
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.quantcast.measurement.service.QCDataManager
 components:
   com.quantcast.measurement.service.AboutQuantcastScreen: null
   com.quantcast.measurement.service.QCReferrerReceiver: null

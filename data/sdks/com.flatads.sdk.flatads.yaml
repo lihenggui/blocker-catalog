@@ -1,6 +1,10 @@
 id: com.flatads.sdk.flatads
 name: FlatAds
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.flatads.sdk.ui.view.BannerAdView
 components:
   com.flatads.sdk.core.domain.ad.common.InternalWebActivity: null
   com.flatads.sdk.ui.activity.DownloadManagerActivity: null

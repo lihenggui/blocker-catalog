@@ -1,6 +1,13 @@
 id: com.redbricklane.zapr.dfp.zapr.dfp.adapter
 name: Zapr DFP Adapter
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.redbricklane.zapr.mediation.dfp.BannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.redbricklane.zapr.mediation.dfp.InterstitialAdAdapter
 variants:
   standard:
     sources:

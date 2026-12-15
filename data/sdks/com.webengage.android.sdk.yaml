@@ -1,6 +1,10 @@
 id: com.webengage.android.sdk
 name: WebEngage
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.sdk.android.bridge.WebEngageMobileBridge
 components:
   com.webengage.sdk.android.EventLogService: null
   com.webengage.sdk.android.ExecutorService: null

@@ -9,6 +9,20 @@
       "components": [
         "component:service:com.inmobi.analyticssdk.analytics.internal.eventsync.schedule.ScheduleRetryJob"
       ],
+      "behavior": {
+        "classes": {
+          "com.inmobi.analyticssdk.analytics.internal.eventsync.network.EventSyncRequestManager": "8fbcd1776de76485728c02b0660cc5aed37e0f3f9f95c79768fa76e693845e7e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/inmobi/analyticssdk/analytics/internal/eventsync/network/EventSyncRequestManager;->sendEvents(Ljava/util/List;Lcom/inmobi/analyticssdk/analytics/internal/eventsync/network/EventSyncRequestManager$SendEventsListener;)V",
+              "Lcom/inmobi/analyticssdk/analytics/internal/eventsync/network/EventSyncAPI;->sendEvent(Lcom/inmobi/analyticssdk/analytics/internal/eventsync/EventSyncEvent;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.6.5.6": "dbbeae7367a73348690e5e5cbbacd9e5958b2a0b3224e329f152aa97e17e5679",
         "1.6.5.8": "bdc35853568450b6317dcd52c662ba06499f52f393d57d3919b037ed99af28bd",

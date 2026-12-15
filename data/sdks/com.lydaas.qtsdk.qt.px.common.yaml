@@ -1,6 +1,12 @@
 id: com.lydaas.qtsdk.qt.px.common
 name: QuickTracking Common SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.quick.qt.analytics.autotrack.ClickTracker
+additionalPackages:
+- com.quick.qt.analytics.autotrack
 variants:
   api-d6a720f419:
     sources:

@@ -7,6 +7,20 @@
         "class:com.xsolla.android.analytics.XAnalytics",
         "instance:Lcom/xsolla/android/analytics/XAnalytics$Companion;->init(Ljava/io/InputStream;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.xsolla.android.analytics.XAnalytics$Companion": "1f09f62e5d2c82bcbc6b92a00f6f1793bf4ed23ed73849f883cd511c8e47a171"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/xsolla/android/analytics/XAnalytics$Companion;->publish(Lcom/xsolla/android/analytics/Message;)V",
+              "Lcom/google/cloud/pubsub/v1/Publisher;->publish(Lcom/google/pubsub/v1/PubsubMessage;)Lcom/google/api/core/ApiFuture;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.1": "911857afa3613d86c80c4f2008ef43c36848b01763205625678bc86269262d54"
       }

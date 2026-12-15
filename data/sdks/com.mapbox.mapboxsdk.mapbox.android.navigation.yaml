@@ -1,6 +1,10 @@
 id: com.mapbox.mapboxsdk.mapbox.android.navigation
 name: Mapbox Navigation SDK v5
 category: navigation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry
 components:
   com.mapbox.services.android.navigation.v5.internal.navigation.NavigationService: null
 variants:

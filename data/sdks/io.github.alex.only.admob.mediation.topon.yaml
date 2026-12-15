@@ -1,6 +1,13 @@
 id: io.github.alex.only.admob.mediation.topon
 name: TopOn AdMob Mediation
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.topon.TopOnBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.topon.TopOnNativeAdapter
 variants:
   standard:
     sources:

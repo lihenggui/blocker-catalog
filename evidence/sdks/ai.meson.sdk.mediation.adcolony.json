@@ -6,6 +6,36 @@
       "declarations": [
         "class:ai.meson.mediation.adapters.adcolony.AdColonySDKAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.adcolony.AdColonyBannerAdapter": "bb4e12e99c2e935122f02fae83692712e408f250424d8820dd268f0941d4c578",
+          "ai.meson.mediation.adapters.adcolony.AdColonyInterstitialAdapter": "3d7ef5e20c8b6df5b46ff7d19b65258f41f17e53c3b60bd8f4e4341858f7f141",
+          "ai.meson.mediation.adapters.adcolony.AdColonyRewardedAdapter": "96a03dab57a142adf3afde6a42a72c87005cb10c05ae5535828461dd9da393fb"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/adcolony/AdColonyBannerAdapter;->createInstanceAndLoad(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyAdOptions;)V",
+              "Lcom/adcolony/sdk/AdColony;->requestAdView(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyAdViewListener;Lcom/adcolony/sdk/AdColonyAdSize;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/adcolony/AdColonyInterstitialAdapter;->createInstanceAndLoad(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyAdOptions;)V",
+              "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/adcolony/AdColonyRewardedAdapter;->createInstanceAndLoad(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyAdOptions;)V",
+              "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.8.0.0-beta7": "c21748d30b7b00bbc95442a6a634b2238d53c9ff1751acf3a2180e6d3c058dbb"
       }

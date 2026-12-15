@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.vungle
 name: Vungle Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.vungle.VungleBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.vungle.VungleInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.vungle.VungleRewardedAdapter
 variants:
   standard:
     sources:

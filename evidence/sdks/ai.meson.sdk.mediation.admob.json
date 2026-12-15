@@ -6,6 +6,36 @@
       "declarations": [
         "class:ai.meson.mediation.adapters.admob.AdmobSDKAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.admob.AdmobBannerAdapter": "8ade4aa66dfea39b5a478f2bd4932c4070a1ca1d7a27f23fdaafd42a1b03f895",
+          "ai.meson.mediation.adapters.admob.AdmobNativeAdapter": "96075a5dc6e2e389893ae3ba7a1a603506ad7eca2f0b96a1a99eab639e2dc23e",
+          "ai.meson.mediation.adapters.admob.AdmobRewardedAdapter": "e4258acf6253ca6e7f3a12ccba17be744d54aa79d8fcfe1cdd498df440870155"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/admob/AdmobBannerAdapter;->createInstanceAndLoad(Lai/meson/sdk/adapters/AdapterAdConfiguration;Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/admob/AdmobNativeAdapter;->createAndLoadNativeAd(Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/admob/AdmobRewardedAdapter;->createRewardedAd(Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "22.6.0.0-beta1": "a0746c77c961bb45525182caca57cf9e67a821194ebecd1e8a12d71eecc3e7d3"
       }

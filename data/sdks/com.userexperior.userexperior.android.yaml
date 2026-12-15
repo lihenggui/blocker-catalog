@@ -1,6 +1,10 @@
 id: com.userexperior.userexperior.android
 name: UserExperior
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel
 components:
   com.userexperior.provider.UEContentProvider: null
   com.userexperior.services.UEEventSession: null

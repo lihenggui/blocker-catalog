@@ -1,6 +1,10 @@
 id: com.cashfree.pg.core
 name: Cashfree PG Core
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cashfree.pg.core.api.utils.AnalyticsUtil
 components:
   com.cashfree.pg.core.api.ui.CFCoreModalActivity: null
   com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity: null

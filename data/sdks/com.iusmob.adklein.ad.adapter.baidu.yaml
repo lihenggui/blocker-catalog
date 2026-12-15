@@ -1,6 +1,13 @@
 id: com.iusmob.adklein.ad.adapter.baidu
 name: AdKlein Baidu Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.baidu.adapter.feed.BdAggrNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.baidu.adapter.interstitial.BdAggrInterstitial
 variants:
   standard:
     sources:

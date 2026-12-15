@@ -1,6 +1,12 @@
 id: io.github.failedtoread.intermodal.release
 name: Lenovo Intermodal Payments SDK
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.lenovo.lps.reaper.sdk.AnalyticsTracker
+additionalPackages:
+- com.lenovo.lps.reaper.sdk
 variants:
   standard:
     sources:

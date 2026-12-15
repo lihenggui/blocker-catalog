@@ -1,6 +1,12 @@
 id: com.adobe.marketing.mobile.media
 name: Adobe Experience Platform Media
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.MediaTrackerEventGenerator
+additionalPackages:
+- com.adobe.marketing.mobile
 variants:
   standard:
     sources:

@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer"
       ],
+      "behavior": {
+        "classes": {
+          "com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer$loadInterstitialAd$1": "601b5aa522bf65dcca978345659a9a82300d91d0595256f8dcabd48414212441",
+          "com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer$loadRewardedAd$1": "e8b6d94ac5d1db5ce71088a0874170a961a5e515e821207599d9abbb7f936759"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/rakuten/tech/mobile/miniapp/ads/AdMobDisplayer$loadInterstitialAd$1;->invoke(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/rakuten/tech/mobile/miniapp/ads/AdMobDisplayer$loadRewardedAd$1;->invoke(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.7.2": "de23cd4ce0a1d12471b67aaef4a5e1e649211ef5bbc8881e61e17db9eb5abbf2"
       }

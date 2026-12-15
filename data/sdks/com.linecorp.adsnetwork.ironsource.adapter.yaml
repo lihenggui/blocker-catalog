@@ -1,6 +1,10 @@
 id: com.linecorp.adsnetwork.ironsource.adapter
 name: LINE Ads Network IronSource Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.lineadsnetwork.LineAdsNetworkCustomInterstitial
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: netease.luckycat
 name: LuckyCat Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.netease.cloudmusic.neadluckycat.custom.NELuckyCatCustomAd
+- kind: ad-serving
+  allOf:
+  - class:com.netease.cloudmusic.neadluckycat.reward.NELuckyCatRewardAd
 components:
   com.netease.cloudmusic.neadluckycat.provider.LuckyCatFileProvider: null
   com.netease.cloudmusic.neadluckycat.ui.LuckyCatAdRewardVideoLandScapeActivity: null

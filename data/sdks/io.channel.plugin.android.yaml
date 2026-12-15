@@ -1,6 +1,10 @@
 id: io.channel.plugin.android
 name: Channel Android Plugin
 category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.zoyi.channel.plugin.android.action.EventAction
 variants:
   standard:
     sources:
