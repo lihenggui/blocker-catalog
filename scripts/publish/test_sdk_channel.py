@@ -57,6 +57,16 @@ class ChannelTests(unittest.TestCase):
                 self.assertEqual(git(repo, "show", f"{SDK_REF}:rules/{digest}.json"), payload)
             self.assertEqual(git(self.primary, "rev-parse", SDK_REF), git(self.mirror.repo, "rev-parse", SDK_REF))
 
+    def test_large_payload_keeps_exact_size_digest_and_immutable_bytes(self):
+        payload = b'{"rules":[' + b" " * (4 * 1024 * 1024) + b']}'
+        self.assertTrue(prepare(self.root, payload, initial=True))
+        header = json.loads((self.root / "manifest.json").read_bytes())
+        self.assertEqual(header["size"], len(payload))
+        self.assertEqual(header["sha256"], hashlib.sha256(payload).hexdigest())
+        self.assertFalse(prepare(self.root, payload, initial=False))
+        with self.assertRaises(PublishError):
+            prepare(self.root, b"", initial=False)
+
     def test_given_a_link_to_the_expected_bytes_when_republishing_then_refuses_the_link(self):
         prepare(self.root, b"original", initial=True)
         target = next((self.root / "rules").iterdir())

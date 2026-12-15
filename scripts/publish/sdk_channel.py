@@ -34,7 +34,7 @@ def prepare(folder, payload, *, initial):
             if previous["size"] != len(payload) or target.read_bytes() != payload:
                 raise PublishError("Previous SDK release has inconsistent bytes")
             return False
-    if sequence >= 2**63 - 1 or not 0 < len(payload) <= 4 * 1024 * 1024:
+    if sequence >= 2**63 - 1 or not payload:
         raise PublishError("Invalid SDK publication size or sequence")
     rules.mkdir(exist_ok=True)
     if target.exists() and target.read_bytes() != payload:
