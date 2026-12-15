@@ -4,10 +4,11 @@ category: advertising
 variants:
   adcel-in-house:
     sources:
-    - co.adcel.android:adcel-ads-inhouse@2.0.0
-    - co.adcel.android:adcel-ads-inhouse@2.0.3
-    - co.adcel.android:adcel-ads-inhouse@2.0.4
-    - co.adcel.android:adcel-ads-inhouse@2.0.5
+      co.adcel.android:adcel-ads-inhouse:
+      - 2.0.0
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
     allOf:
     - class:co.adcel.ads.inhouse.AdCelInHouse
     - class:co.adcel.ads.inhouse.InHouseAd
@@ -16,7 +17,8 @@ variants:
       entryPoint: method:Lco/adcel/ads/inhouse/AdCelInHouse;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
   in-house:
     sources:
-    - co.adcel.android:ads-inhouse@2.1.5
+      co.adcel.android:ads-inhouse:
+      - 2.1.5
     allOf:
     - class:co.adcel.ads.inhouse.InHouse
     - class:co.adcel.ads.inhouse.InHouseAd

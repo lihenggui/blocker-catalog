@@ -7,8 +7,9 @@ components:
 variants:
   standard:
     sources:
-    - com.liveshopper.sdk:sdk@0.0.1
-    - com.liveshopper.sdk:sdk@0.0.2
+      com.liveshopper.sdk:sdk:
+      - 0.0.1
+      - 0.0.2
     allOf:
     - class:com.liveshopper.sdk.LiveShopperSDK
     - class:com.liveshopper.sdk.internal.services.TrackingService

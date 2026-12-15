@@ -10,8 +10,10 @@ from sdk_rules import (
     compile_catalog,
     compile_rules,
     group_releases,
+    group_sources,
     read_evidence,
     read_module,
+    source_refs,
 )
 
 RULE = """id: example.metrics
@@ -20,7 +22,7 @@ category: analytics
 v2RuleId: 10
 variants:
   standard:
-    sources: ["sample:sdk@2.0", "sample:sdk@1.0"]
+    sources: {"sample:sdk": ["2.0", "1.0"]}
     allOf: ["class:sample.sdk.Api"]
     initialization:
       - route: explicit
@@ -43,6 +45,28 @@ class RuleCompilationTest(unittest.TestCase):
 
     def evidence_text(self):
         return json_text(group_releases(self.evidence))
+
+    def test_sources_keep_version_gaps_and_distinguish_modules_with_the_same_version(self):
+        refs = ["sample:sdk@1.2", "other:sdk@1.0", "sample:sdk@1.0"]
+        groups = group_sources(refs)
+        self.assertEqual(groups, {"other:sdk": ["1.0"], "sample:sdk": ["1.0", "1.2"]})
+        self.assertEqual(list(source_refs(groups)), sorted(refs))
+        self.file.write_text(RULE.replace('{"sample:sdk": ["2.0", "1.0"]}', json.dumps(groups)))
+        self.evidence["other:sdk@1.0"] = self.evidence.pop("sample:sdk@2.0")
+        self.evidence["sample:sdk@1.2"] = self.evidence["sample:sdk@1.0"]
+        self.proof.write_text(self.evidence_text())
+        self.assertEqual(read_module(self.file, {10})["variants"]["standard"]["sources"], groups)
+        self.assertNotIn(b"sources", compile_rules(self.root, {10}).payload)
+
+    def test_invalid_sources_cannot_hide_missing_or_duplicate_versions(self):
+        for sources in [
+            '{}', '["sample:sdk@1.0"]', '{"sample:sdk": []}', '{"sample:sdk": "1.0"}',
+            '{"sample:sdk": [1.0]}', '{"sample:sdk": ["1.0", "1.0"]}', '{"sample": ["1.0"]}',
+            '{"sample:sdk@1": ["2"]}', '{"sample:sdk": ["1@2"]}', '{"sample:sdk": ["1"], "sample:sdk": ["2"]}',
+        ]:
+            self.file.write_text(RULE.replace('{"sample:sdk": ["2.0", "1.0"]}', sources))
+            with self.subTest(sources=sources), self.assertRaises(RuleError):
+                read_module(self.file, {10})
 
     def test_shared_declarations_preserve_every_digest_and_ignore_input_order(self):
         self.assertEqual(read_evidence(self.proof), self.evidence)
@@ -96,8 +120,9 @@ class RuleCompilationTest(unittest.TestCase):
         names = [f"sample.sdk.Service{i}" for i in range(1025)]
         classes = ["class:sample.sdk." + "A" * 512] + [f"class:sample.sdk.C{i}" for i in range(64)]
         entries = [{"route": "explicit", "entryPoint": f"method:Lsample/sdk/Api;->init{i}()V"} for i in range(65)]
-        variants = {f"v{i}": {"sources": ["sample:sdk@1"], "allOf": [f"class:sample.sdk.C{i}"]} for i in range(32)}
-        variants["current"] = {"sources": ["sample:sdk@1"], "allOf": classes, "initialization": entries}
+        sources = {"sample:sdk": ["1"]}
+        variants = {f"v{i}": {"sources": sources, "allOf": [f"class:sample.sdk.C{i}"]} for i in range(32)}
+        variants["current"] = {"sources": sources, "allOf": classes, "initialization": entries}
         source = self.file.with_name(prefix + ".yaml")
         source.write_text(json_text({"id": prefix, "name": "A" * 257, "category": "analytics",
                                      "components": dict.fromkeys(names), "variants": variants}))
@@ -113,7 +138,7 @@ class RuleCompilationTest(unittest.TestCase):
         self.assertNotIn("sources", variant)
         self.assertEqual(variant["allOf"], ["class:sample.sdk.Api"])
         self.assertEqual(variant["initialization"], [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init(I)V"}])
-        self.file.write_text(RULE.replace('"sample:sdk@2.0", "sample:sdk@1.0"', '"sample:sdk@1.0", "sample:sdk@2.0"'))
+        self.file.write_text(RULE.replace('"2.0", "1.0"', '"1.0", "2.0"'))
         self.assertEqual(compile_rules(self.root, {10}), compiled)
         self.file.unlink()
         self.proof.unlink()

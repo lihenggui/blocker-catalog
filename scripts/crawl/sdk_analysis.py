@@ -26,6 +26,7 @@ from sdk_rules import (
     compile_catalog,
     component_path,
     group_releases,
+    group_sources,
     load_sdks,
     parse_module,
     read_evidence,
@@ -33,6 +34,8 @@ from sdk_rules import (
     require,
     requirements,
     slug,
+    source_refs,
+    strings,
     verify_sdk,
 )
 
@@ -116,7 +119,8 @@ def merge_history(root, module, records, rule_ids):
         current = module["variants"].setdefault(key, before)
         for field in ("allOf", "initialization"):
             require(before.get(field) == current.get(field), f"{key}: use a new variant for changed declarations")
-        current["sources"] = sorted(set(current["sources"]) | set(before["sources"]))
+        refs = set(source_refs(current["sources"])) | set(source_refs(before["sources"]))
+        current["sources"] = group_sources(refs)
     if "components" in prior:
         module["components"] = module.get("components", {}) | prior["components"]
 
@@ -140,10 +144,17 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         require(any(ref.split("@")[0] in coordinates for ref in files),
                 f"{name}: unrelated SDK already uses this ID")
     variants = doc.get("variants")
-    if isinstance(variants, dict) and len(variants) == 1:
-        single = next(iter(variants.values()))
-        if isinstance(single, dict):
-            single.setdefault("sources", sorted(files))
+    if isinstance(variants, dict):
+        for item in variants.values():
+            if not isinstance(item, dict):
+                continue
+            if len(variants) == 1 and "sources" not in item:
+                item["sources"] = group_sources(files)
+            elif isinstance(item.get("sources"), list):
+                # Accept saved analyst responses from before sources were grouped.
+                refs = strings(item["sources"], "sources")
+                require(all(SOURCE.fullmatch(ref) for ref in refs), "Invalid artifact reference")
+                item["sources"] = group_sources(refs)
     rule_ids, verified = catalog if catalog is not None else import_context(root)
     module = parse_module(doc, rule_ids, source)
     required = requirements(module)

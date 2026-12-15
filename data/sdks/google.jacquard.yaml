@@ -6,9 +6,10 @@ components:
 variants:
   standard:
     sources:
-    - com.google.jacquard:jacquard-sdk@0.1.0
-    - com.google.jacquard:jacquard-sdk@0.2.0
-    - com.google.jacquard:jacquard-sdk@1.0.0
+      com.google.jacquard:jacquard-sdk:
+      - 0.1.0
+      - 0.2.0
+      - 1.0.0
     allOf:
     - class:com.google.android.jacquard.sdk.BleGattCallback
     - class:com.google.android.jacquard.sdk.JacquardManager

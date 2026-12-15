@@ -68,10 +68,27 @@ def valid_signal(key):
     return True
 
 
+def group_sources(refs):
+    sources = {}
+    for module, version in sorted(ref.split("@") for ref in refs):
+        sources.setdefault(module, []).append(version)
+    return sources
+
+
+def source_refs(sources):
+    for module, versions in sources.items():
+        for version in versions:
+            yield f"{module}@{version}"
+
+
 def variant(value, label):
     mapping(value, {"sources", "allOf"}, {"initialization"}, label)
-    result = {key: strings(value[key], f"{label}.{key}") for key in ("sources", "allOf")}
-    require(all(SOURCE.fullmatch(ref) for ref in result["sources"]), f"{label}: invalid artifact reference")
+    sources = value["sources"]
+    require(isinstance(sources, dict) and sources and all(isinstance(k, str) for k in sources),
+            f"{label}: expected Maven modules and their versions")
+    groups = {key: strings(sources[key], f"{label}.sources.{key}") for key in sorted(sources)}
+    require(all(SOURCE.fullmatch(ref) for ref in source_refs(groups)), f"{label}: invalid artifact reference")
+    result = {"sources": groups, "allOf": strings(value["allOf"], f"{label}.allOf")}
     for fact in result["allOf"]:
         require(fact.startswith(("class:", "method:")) and valid_signal(fact),
                 f"{label}: identity requires code declarations")
@@ -143,7 +160,7 @@ def requirements(module):
     result = {}
     for item in module["variants"].values():
         facts = declarations(item)
-        for ref in item["sources"]:
+        for ref in source_refs(item["sources"]):
             result.setdefault(ref, set()).update(facts)
     return result
 

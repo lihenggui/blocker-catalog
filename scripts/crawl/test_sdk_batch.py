@@ -101,7 +101,7 @@ class SdkBatchTest(SdkFixture):
         self.assertEqual(self.component.read_bytes(), before)
         module = yaml.safe_load(self.source.read_text())
         self.assertEqual(module["components"], {"sample.sdk.Events": None})
-        self.assertEqual(len(module["variants"]["default"]["sources"]), 3)
+        self.assertEqual(module["variants"]["default"]["sources"], {"sample:metrics": ["1", "2", "3"]})
 
     def test_matching_declarations_with_different_dependencies_stay_separate_in_the_brief(self):
         self.record(versions=("1", "2"))

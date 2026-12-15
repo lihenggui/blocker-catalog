@@ -28,7 +28,8 @@ components:
 
 - Keep the existing module ID, name and category. Use a lowercase ID for new modules. Include `v2RuleId` only if a general rule already covers this module.
 - The inputs group releases of a Maven module with matching declarations and metadata. Each `versions` entry maps a version to the SHA-256 of its AAR. Matching declarations alone do not establish identical startup behavior.
-- List only the AARs supplied for this run. The importer keeps earlier versions. Reuse the variant key when declarations and startup paths match. Otherwise use a new key. For multiple variants, combine `module` and each version as `group:artifact@version` in `sources`. A single variant inherits all inputs.
+- Reuse a variant key when declarations and startup paths match. Otherwise use a new key. A single variant inherits all supplied AARs.
+- For multiple variants, group the exact versions supplied for each variant by Maven coordinate, as in `sources: {"group:artifact": ["1.0", "1.2"]}`. Quote version strings. The importer keeps earlier versions.
 - In `allOf`, use stable declarations that distinguish this SDK. Use `class:` for a fully qualified class name or `method:` for the exact JVM descriptor of a public static method. Exclude optional APIs, manifest entries, dependencies, strings and call sites.
 - Include `initialization` only for paths you can trace in the supplied code. A method name alone is insufficient. List each `entryPoint` once per variant and specify its `route`. Use `automatic` for a dedicated `component:provider:<class>` or an AndroidX Startup `initializer:<class>`. Use `explicit` or `deferred` for a public static `method:`.
 - In `components`, use fully qualified class names. Exclude shared components, transitive dependencies and components of uncertain ownership. Omit `components` if none qualify.
