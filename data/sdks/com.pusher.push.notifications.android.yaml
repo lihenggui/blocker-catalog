@@ -1,0 +1,35 @@
+id: com.pusher.push.notifications.android
+name: Pusher Beams
+category: push-notifications
+components:
+  com.pusher.pushnotifications.fcm.EmptyMessagingService: null
+  com.pusher.pushnotifications.internal.PushNotificationsInitProvider: null
+  com.pusher.pushnotifications.reporting.FCMMessageReceiver: null
+  com.pusher.pushnotifications.reporting.OpenNotificationActivity: null
+  com.pusher.pushnotifications.reporting.ReportingJobService: null
+variants:
+  standard:
+    sources:
+      com.pusher:push-notifications-android:
+      - 1.10.0
+      - 1.4.1
+      - 1.4.2
+      - 1.4.3
+      - 1.4.4
+      - 1.4.5
+      - 1.4.6
+      - 1.5.0
+      - 1.5.1
+      - 1.6.0
+      - 1.6.1
+      - 1.6.2
+      - 1.7-alpha
+      - 1.7.0
+      - 1.7.0-alpha.1
+      - 1.8.0
+      - 1.8.0-alpha
+      - 1.9.0
+      - 1.9.1
+      - 1.9.2
+    allOf:
+    - class:com.pusher.pushnotifications.PushNotifications

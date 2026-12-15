@@ -1,0 +1,22 @@
+id: dk.nodes.utils.okhttp
+name: Nodes OkHttp Utils
+category: networking
+components:
+  dk.nodes.okhttputils.error.HttpErrorActivity: null
+  dk.nodes.okhttputils.error.HttpErrorInitProvider: null
+variants:
+  standard:
+    sources:
+      dk.nodes.utils:okhttp:
+      - '0.10'
+      - '0.11'
+      - 0.12.1
+      - 0.12.2
+      - '0.3'
+      - '0.4'
+      - '0.5'
+      - '0.6'
+      - '0.8'
+      - '0.9'
+    allOf:
+    - class:dk.nodes.okhttputils.NodesInterceptor

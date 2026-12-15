@@ -1,0 +1,14 @@
+id: cn.testin.analysis.testin.ab
+name: Testin A/B Testing SDK
+category: analytics
+components:
+  cn.testin.analysis.TesterActivity: null
+  cn.testin.analysis.db.TestinABContentProvider: null
+variants:
+  standard:
+    sources:
+      cn.testin.analysis:testin-ab:
+      - 4.2.4
+      - 4.2.5
+    allOf:
+    - class:cn.testin.analysis.TestinApi

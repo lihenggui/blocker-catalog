@@ -1,0 +1,32 @@
+id: io.requestly.requestly.android.okhttp
+name: Requestly
+category: network-inspector
+components:
+  io.requestly.android.okhttp.internal.support.ClearDatabaseJobIntentServiceReceiver: null
+  io.requestly.android.okhttp.internal.support.ClearDatabaseService: null
+  io.requestly.android.okhttp.internal.support.RQFileProvider: null
+  io.requestly.android.okhttp.internal.ui.MainActivity: null
+  io.requestly.android.okhttp.internal.ui.transaction.TransactionActivity: null
+variants:
+  standard:
+    sources:
+      io.requestly:requestly-android-okhttp:
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.0
+      - 2.4.0
+      - 2.4.1
+      - 2.4.10
+      - 2.4.2
+      - 2.4.3
+      - 2.4.4
+      - 2.4.5
+      - 2.4.6
+      - 2.4.7
+      - 2.4.8
+      - 2.4.9
+    allOf:
+    - class:io.requestly.android.okhttp.api.RQInterceptor
+    - class:io.requestly.android.okhttp.internal.support.RQFileProvider

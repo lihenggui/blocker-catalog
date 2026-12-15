@@ -1,0 +1,35 @@
+id: com.flatads.sdk.flatads
+name: FlatAds
+category: advertising
+components:
+  com.flatads.sdk.core.domain.ad.common.InternalWebActivity: null
+  com.flatads.sdk.ui.activity.DownloadManagerActivity: null
+  com.flatads.sdk.ui.activity.InteractiveWebActivity: null
+  com.flatads.sdk.ui.activity.InterstitialAdActivity: null
+  com.flatads.sdk.ui.activity.InterstitialLanActivity: null
+  com.flatads.sdk.ui.activity.OpenScreenActivity: null
+  com.flatads.sdk.ui.activity.RewardedActivity: null
+  com.flatads.sdk.ui.activity.RewardedLanActivity: null
+  com.flatads.sdk.util.FlatFileProvider: null
+variants:
+  standard:
+    sources:
+      com.flatads.sdk:flatads:
+      - 1.4.15
+      - 1.4.15-GP
+      - 1.4.16-GP
+      - 1.4.17.3
+      - 1.4.17.3-GP
+      - 1.4.18.0
+      - 1.4.18.0-GP
+      - 1.4.18.2
+      - 1.4.18.2-Flat
+      - 1.4.18.2-Flat-GP
+      - 1.4.18.2-GP
+      - 1.4.4
+      - 1.5.0.3
+      - 1.5.0.3-GP
+      - 1.5.2.0-Flat
+      - 1.5.2.0-Flat-L
+    allOf:
+    - class:com.flatads.sdk.FlatAdSDK

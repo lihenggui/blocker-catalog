@@ -1,0 +1,20 @@
+id: dev.hitools.common.androidx
+name: HiTools Common
+category: utilities
+components:
+  dev.hitools.common.app.provider.CommonFileProvider: null
+  dev.hitools.common.app.provider.InitProvider: null
+  dev.hitools.common.modules.image.cutter.PhotoCutterActivity: null
+  dev.hitools.common.modules.image.select.ImageSelectorActivity: null
+  dev.hitools.common.utils.permission.RequestPermissionActivity: null
+variants:
+  standard:
+    sources:
+      dev.hitools.common:androidx:
+      - 1.0.0
+    allOf:
+    - class:dev.hitools.common.manager.AppStatusManager
+    - class:dev.hitools.common.manager.CacheManager
+    - class:dev.hitools.common.manager.DialogManager
+    - class:dev.hitools.common.manager.LogManager
+    - class:dev.hitools.common.utils.ble.BLEManager

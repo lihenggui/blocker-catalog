@@ -1,0 +1,17 @@
+id: com.liftyad.apex.ads
+name: Apex Ads
+category: advertising
+components:
+  com.apex.ad.sdk.api.AdActivity: null
+  com.apex.ad.sdk.controller.provider.ApexAdsProvider: null
+  com.apex.ad.sdk.core.mraid.MraidVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.liftyad:apex-ads:
+      - 1.0.0.1
+    allOf:
+    - class:com.apex.ad.sdk.ApexAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/apex/ad/sdk/ApexAdSdk;->initialize(Landroid/content/Context;Lcom/apex/ad/sdk/api/AdConfig;Lcom/apex/ad/sdk/ApexAdSdk$InitListener;)V

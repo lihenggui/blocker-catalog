@@ -1,0 +1,24 @@
+id: com.netease.nimlib.coexist.basesdk
+name: NIM SDK
+category: messaging
+components:
+  com.netease.nimlib.coexist.ipc.NIMContentProvider: null
+  com.netease.nimlib.coexist.ipc.NIMContentProviderV2: null
+  com.netease.nimlib.coexist.ipc.cp.provider.PreferenceContentProvider: null
+  com.netease.nimlib.coexist.job.NIMJobService: null
+  com.netease.nimlib.coexist.push.net.HeartbeatService: null
+  com.netease.nimlib.coexist.service.NimReceiver: null
+  com.netease.nimlib.coexist.service.NimService: null
+  com.netease.nimlib.coexist.service.NimServiceV2: null
+  com.netease.nimlib.coexist.service.ResponseReceiver: null
+  com.netease.nimlib.coexist.service.ResponseService: null
+variants:
+  standard:
+    sources:
+      com.netease.nimlib.coexist:basesdk:
+      - 10.9.60
+      - 10.9.62
+      - 8.6.117
+      - 8.6.118
+    allOf:
+    - class:com.netease.nimlib.coexist.sdk.NIMClient

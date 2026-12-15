@@ -1,0 +1,14 @@
+id: io.kobza.android.ads.inhouse
+name: Kobza In-House Ads
+category: advertising
+components:
+  io.kobza.ads.inhouse.InHouseActivity: null
+  io.kobza.ads.inhouse.provider.Provider: null
+variants:
+  standard:
+    sources:
+      io.kobza.android:ads-inhouse:
+      - 2.1.5
+    allOf:
+    - class:io.kobza.ads.inhouse.InHouseAd
+    - class:io.kobza.ads.inhouse.InHouseVideoAd

@@ -1,0 +1,14 @@
+id: io.setapp.setapp
+name: Setapp Settings
+category: utilities
+variants:
+  standard:
+    sources:
+      io.setapp:setapp:
+      - 1.0.0
+      - 1.0.1
+      - 1.1.0
+      - 1.1.1
+    allOf:
+    - class:io.setapp.android.settings.client.SettingsClient
+    - class:io.setapp.android.settings.client.internal.SettingsClientInitializer

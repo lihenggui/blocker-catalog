@@ -1,0 +1,16 @@
+id: com.adobe.creativesdk.image
+name: Adobe Creative SDK Image Editor
+category: image-editing
+components:
+  com.aviary.android.feather.sdk.FeatherActivity: null
+  com.aviary.android.feather.sdk.internal.cds.AviaryCdsAssetsDownloaderService: null
+  com.aviary.android.feather.sdk.internal.cds.AviaryCdsReceiver: null
+  com.aviary.android.feather.sdk.internal.cds.AviaryCdsService: null
+variants:
+  standard:
+    sources:
+      com.adobe.creativesdk:image:
+      - 4.0.0
+    allOf:
+    - class:com.aviary.android.feather.sdk.internal.cds.AviaryCdsService
+    - class:com.aviary.android.feather.sdk.panels.AbstractPanelLoaderService

@@ -1,0 +1,22 @@
+id: com.pingidentity.signals.android.sdk
+name: PingOne Signals
+category: fraud-detection
+components:
+  com.pingidentity.signalssdk.sdk.PingOneContentProvider: null
+  com.pingidentity.signalssdk.sdk.PingOneSignalsContentProvider: null
+variants:
+  standard:
+    sources:
+      com.pingidentity.signals:android-sdk:
+      - 5.0.0
+      - 5.0.1
+      - 5.0.2
+      - 5.1.0
+      - 5.1.1
+      - 5.1.2
+      - 5.1.6
+      - 5.2.0
+      - 5.3.0
+      - 5.4.0
+    allOf:
+    - class:com.pingidentity.signalssdk.sdk.PingOneSignals

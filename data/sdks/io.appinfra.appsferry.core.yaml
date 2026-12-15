@@ -1,0 +1,14 @@
+id: io.appinfra.appsferry.core
+name: AppsFerry Core
+category: utilities
+components:
+  com.appsferry.core.lifecycle.AppStartup: null
+variants:
+  standard:
+    sources:
+      io.appinfra:appsferry-core:
+      - 0.0.1-beta01
+    allOf:
+    - class:com.appsferry.core.CoreParams
+    - class:com.appsferry.core.env.Env
+    - class:com.appsferry.core.storage.AfStorage

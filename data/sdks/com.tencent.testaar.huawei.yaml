@@ -1,0 +1,27 @@
+id: com.tencent.testaar.huawei
+name: Tencent Push Service Huawei
+category: push-notifications
+components:
+  com.tencent.timpush.huawei.HUAWEIHmsMessageService: null
+  com.tencent.timpush.huawei.TIMHuaWeiService: null
+variants:
+  api-7918bbe08d:
+    sources:
+      com.tencent.testaar:huawei:
+      - 1.1.0
+    allOf:
+    - class:com.tencent.timpush.huawei.TIMHuaWeiService
+  api-c7e927834b:
+    sources:
+      com.tencent.testaar:huawei:
+      - 1.0.1
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.1.1
+      - 1.1.2
+      - 1.2.0
+      - 1.2.1
+    allOf:
+    - class:com.tencent.timpush.huawei.TIMPushErrorBean

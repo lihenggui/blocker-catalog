@@ -1,0 +1,20 @@
+id: com.adpdigital.push.chabok.lib
+name: Chabok (AdpDigital)
+category: push-notifications
+components:
+  com.adpdigital.push.AdpBroadcastReceiver: null
+  com.adpdigital.push.ChabokContentProvider: null
+  com.adpdigital.push.ChabokFirebaseMessaging: null
+  com.adpdigital.push.ChabokReferrerReceiver: null
+  com.adpdigital.push.PushService: null
+  com.adpdigital.push.service.ChabokNotificationOpenedReceiver: null
+variants:
+  standard:
+    sources:
+      com.adpdigital.push:chabok-lib:
+      - 3.7.0
+      - 3.7.1
+      - 3.7.2
+      - 3.7.3
+    allOf:
+    - class:com.adpdigital.push.AdpPushClient
