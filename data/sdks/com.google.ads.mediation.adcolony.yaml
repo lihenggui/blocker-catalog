@@ -1,6 +1,12 @@
 id: com.google.ads.mediation.adcolony
 name: AdColony AdMob Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.adcolony.AdColonyInterstitialRenderer
+additionalPackages:
+- com.google.ads.mediation.adcolony
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.quantcast
 name: Segment Quantcast Destination
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.quantcast.QuantcastDestination
 variants:
   standard:
     sources:

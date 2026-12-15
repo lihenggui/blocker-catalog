@@ -1,11 +1,16 @@
 id: com.applovin.applovin.sdk
 name: AppLovin
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.applovin.mediation.ads.MaxInterstitialAd
 additionalPackages:
 - com.applovin.adview
 - com.applovin.creative
 - com.applovin.impl.adview.activity
 - com.applovin.mediation
+- com.applovin.mediation.ads
 - com.applovin.mediation.hybridAds
 components:
   com.applovin.adview.AppLovinFullscreenActivity: null

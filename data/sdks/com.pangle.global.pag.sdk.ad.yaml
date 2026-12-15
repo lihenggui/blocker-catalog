@@ -1,6 +1,10 @@
 id: com.pangle.global.pag.sdk.ad
 name: Pangle Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.bytedance.sdk.openadsdk.api.interstitial.PAGInterstitialAd
 components:
   com.bytedance.sdk.openadsdk.activity.TTFullWebActivity: null
   com.bytedance.sdk.openadsdk.activity.TTRewardWebActivity: null

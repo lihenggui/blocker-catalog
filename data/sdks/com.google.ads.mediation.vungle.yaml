@@ -1,6 +1,12 @@
 id: com.google.ads.mediation.vungle
 name: Vungle Mediation
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.vungle.renderers.VungleInterstitialAd$render$1
+additionalPackages:
+- com.google.ads.mediation.vungle.renderers
 variants:
   standard:
     sources:

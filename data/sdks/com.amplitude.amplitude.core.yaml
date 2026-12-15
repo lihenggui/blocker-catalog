@@ -1,6 +1,10 @@
 id: com.amplitude.amplitude.core
 name: Amplitude Kotlin Core
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplitude.core.AnalyticsConnectorImpl
 variants:
   standard:
     sources:
