@@ -1,0 +1,36 @@
+id: screeb.survey
+name: Screeb Survey
+category: surveys
+components:
+  app.screeb.sdk.ScreebFilePickerActivity: null
+  app.screeb.sdk.ScreebInitProvider: null
+  app.screeb.sdk.ScreebPermissionActivity: null
+variants:
+  standard:
+    sources:
+    - app.screeb.sdk:survey@2.1.14
+    - app.screeb.sdk:survey@2.2.10
+    - app.screeb.sdk:survey@2.2.9
+    - app.screeb.sdk:survey@3.0.0
+    - app.screeb.sdk:survey@3.1.0
+    - app.screeb.sdk:survey@3.1.1
+    - app.screeb.sdk:survey@3.1.2
+    - app.screeb.sdk:survey@3.2.0
+    - app.screeb.sdk:survey@3.2.1
+    - app.screeb.sdk:survey@4.0.0
+    - app.screeb.sdk:survey@4.0.1
+    - app.screeb.sdk:survey@4.0.2
+    - app.screeb.sdk:survey@4.0.3
+    - app.screeb.sdk:survey@4.0.4
+    - app.screeb.sdk:survey@4.1.0
+    - app.screeb.sdk:survey@4.2.0
+    - app.screeb.sdk:survey@4.2.1
+    - app.screeb.sdk:survey@4.3.0
+    - app.screeb.sdk:survey@4.3.1
+    - app.screeb.sdk:survey@4.4.0
+    - app.screeb.sdk:survey@4.4.1
+    allOf:
+    - class:app.screeb.sdk.Screeb
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:app.screeb.sdk.ScreebInitProvider
