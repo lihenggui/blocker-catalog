@@ -8,3 +8,6 @@ variants:
       - 1.0.4
     allOf:
     - class:com.tencent.qcloud.track.QCloudTrackService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/qcloud/track/QCloudTrackService;->init(Landroid/content/Context;)V

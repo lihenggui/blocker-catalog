@@ -8,3 +8,6 @@ variants:
       - 3.19.1
     allOf:
     - class:com.posthog.android.PostHogAndroid
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/posthog/android/PostHogAndroid$Companion;->setup(Landroid/content/Context;Lcom/posthog/android/PostHogAndroidConfig;)V

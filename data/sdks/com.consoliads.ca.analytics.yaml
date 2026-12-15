@@ -8,3 +8,6 @@ variants:
       - v12.1.0-mediation-v13.2.1
     allOf:
     - class:com.consoliads.ca_analytics.CAAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/ca_analytics/CAAnalytics;->init(Landroid/content/Context;Ljava/lang/String;I)V

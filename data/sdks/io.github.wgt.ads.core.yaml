@@ -16,6 +16,9 @@ variants:
       - 1.1.6
     allOf:
     - class:org.wgt.ads.core.AdsSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/wgt/ads/core/AdsSdk;->initialize(Lorg/wgt/ads/core/AdsSdkSettings;Lorg/wgt/ads/core/listener/OnInitializationListener;)V
   api-2bc8c2fd4f:
     sources:
       io.github.wgt-ads:core:
@@ -24,5 +27,7 @@ variants:
     allOf:
     - class:com.wgt.ads.core.AdsSdk
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wgt/ads/core/AdsSdk;->initialize(Lcom/wgt/ads/core/ad/listener/OnSdkInitializationListener;)V
     - route: explicit
       entryPoint: method:Lcom/wgt/ads/core/AdsSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSdkInitializationListener;)V

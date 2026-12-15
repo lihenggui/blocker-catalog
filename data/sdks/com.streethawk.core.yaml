@@ -11,6 +11,9 @@ variants:
       - 1.8.5
     allOf:
     - class:com.streethawk.library.core.StreetHawkCoreService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/core/StreetHawk;->init(Landroid/app/Application;)V
   standard:
     sources:
       com.streethawk:core:
@@ -36,3 +39,6 @@ variants:
       - 1.8.9.3-SNAPSHOT-PHONEGAP
     allOf:
     - class:com.streethawk.library.core.StreetHawk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/core/StreetHawk;->init(Landroid/app/Application;)V

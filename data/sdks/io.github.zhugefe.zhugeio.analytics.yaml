@@ -4,6 +4,31 @@ category: analytics
 components:
   com.zhuge.analysis.stat.ZhugeVisualActivity: null
 variants:
+  api-dabd77d989:
+    sources:
+      io.github.zhugefe:zhugeio-analytics:
+      - 4.0.0
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.1.0
+      - 4.1.1
+    allOf:
+    - class:com.zhuge.analysis.stat.ZhugeSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/zhuge/analysis/stat/ZhugeSDK;->initWithParam(Landroid/content/Context;Lcom/zhuge/analysis/stat/ZhugeParam;)V
+  api-db9bafdbbd:
+    sources:
+      io.github.zhugefe:zhugeio-analytics:
+      - 3.7.2
+    allOf:
+    - class:com.zhuge.analysis.stat.ZhugeSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/zhuge/analysis/stat/ZhugeSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/zhuge/analysis/stat/ZhugeSDK;->initWithParam(Landroid/content/Context;Lcom/zhuge/analysis/stat/ZhugeParam;)V
   standard:
     sources:
       io.github.zhugefe:zhugeio-analytics:
@@ -17,14 +42,14 @@ variants:
       - 3.5.9_imei
       - 3.7.0
       - 3.7.1
-      - 3.7.2
-      - 4.0.0
-      - 4.0.1
-      - 4.0.2
-      - 4.0.3
-      - 4.1.0
-      - 4.1.1
       io.github.zhugefe:zhugeio-analytics-ad:
       - 3.5.9_imei
     allOf:
     - class:com.zhuge.analysis.stat.ZhugeSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/zhuge/analysis/stat/ZhugeSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/zhuge/analysis/listeners/ZhugeInAppDataListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/zhuge/analysis/stat/ZhugeSDK;->initWithDeepShareAndParam(Landroid/app/Activity;Lcom/zhuge/analysis/stat/ZhugeParam;)V
+    - route: explicit
+      entryPoint: instance:Lcom/zhuge/analysis/stat/ZhugeSDK;->initWithParam(Landroid/content/Context;Lcom/zhuge/analysis/stat/ZhugeParam;)V

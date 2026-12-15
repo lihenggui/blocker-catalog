@@ -31,6 +31,8 @@ variants:
     - class:com.moengage.core.internal.SdkInstanceManager
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialise(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->initialise(Lcom/moengage/core/MoEngage;)V
     - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
@@ -50,6 +52,8 @@ variants:
     allOf:
     - class:com.moengage.core.internal.SdkInstanceManager
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
     - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
     - route: explicit
@@ -88,6 +92,8 @@ variants:
     allOf:
     - class:com.moengage.core.internal.SdkInstanceManager
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
     - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
     - route: explicit

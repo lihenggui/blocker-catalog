@@ -8,3 +8,6 @@ variants:
       - 0.0.1
     allOf:
     - class:com.mixpanel.mixpanel_android_session_replay.SessionReplayManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mixpanel/mixpanel_android_session_replay/SessionReplayManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;LSessionReplayConfig;)Lcom/mixpanel/mixpanel_android_session_replay/SessionReplayInstance;

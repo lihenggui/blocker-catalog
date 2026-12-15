@@ -14,7 +14,11 @@ from .evidence import ANDROID, parse_manifest, qualified_component_name
 MAX_AAR = 50 * 1024 * 1024
 MAX_CONTENT = 128 * 1024 * 1024
 MAX_IDENTITY_HINTS = 256
-CANDIDATE = re.compile(r"(?:preInit|init(?:ialize)?(?:[A-Z]\w*)?|start)$")
+CANDIDATE = re.compile(
+    r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|start(?:[A-Z]\w*)?|"
+    r"set[Uu]p|configure|activate|launch|bootstrap|getInstance|build)"
+)
+METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
 
 
 def _member(archive, entry, limit):
@@ -58,7 +62,14 @@ def _classes(archive, owners):
                     yield name, code
 
 
-def _public_methods(files):
+def _parents(header):
+    # Erase generic arguments before comparing the direct superclass and interfaces.
+    while re.search(r"<[^<>]*>", header):
+        header = re.sub(r"<[^<>]*>", "", header)
+    return set(re.split(r"[, ]+", header)) - {"extends", "implements", "{", ""}
+
+
+def _public_methods(files, *, implementations=False):
     # Pass generated local paths to javap so the archive cannot choose the classpath.
     text = subprocess.run(["javap", "-J-Xmx256m", "-public", "-s", *files], check=True,
                           capture_output=True, text=True, timeout=60).stdout
@@ -71,17 +82,47 @@ def _public_methods(files):
             match = re.search(r"\b(?:class|interface) ([\w.$]+)", line)
             if not match or match[1] != next(declarations, None):
                 raise ValueError("Class name does not match its JAR path")
-            owner = match[1] if line.startswith("public ") else None
-        elif owner and line.startswith("  public static "):
+            owner = match[1] if implementations or line.startswith("public ") else None
+            parents = _parents(line[match.end():]) if implementations else set()
+        elif owner and line.startswith("  public "):
             match = re.search(r" ([A-Za-z_$][A-Za-z0-9_$]*)\(", line)
             method = match[1] if match else None
+            kind = "method" if line.startswith("  public static ") else "instance"
+            abstract = line.startswith("  public abstract ")
         elif line.strip().startswith("descriptor:"):
             if owner and method:
-                yield owner, method, line.split()[-1]
+                yield owner, kind, method, line.split()[-1], abstract, parents
             method = None
 
     if next(declarations, None) is not None:
         raise ValueError("Missing class declaration")
+
+
+def _methods(classes, temp, *, implementations=False):
+    batch = {}
+    for name, code in classes:
+        file = Path(temp) / f"{len(batch)}.class"
+        file.write_bytes(code)
+        batch[file] = name
+        if len(batch) == 128:
+            yield from _public_methods(batch, implementations=implementations)
+            batch.clear()
+    if batch:
+        yield from _public_methods(batch, implementations=implementations)
+
+
+def _verify_implementations(archive, temp, required):
+    """Require a direct implementation of each abstract startup API in this AAR."""
+    hints = [(owner.replace(".", "/").encode(), name.encode(), descriptor.encode())
+             for owner, name, descriptor in required]
+    candidates = ((name, code) for name, code in _classes(archive, None)
+                  if any(base in code and method in code and desc in code for base, method, desc in hints))
+    for _, kind, name, descriptor, abstract, parents in _methods(candidates, temp, implementations=True):
+        if kind == "instance" and not abstract:
+            for parent in parents:
+                required.discard((parent, name, descriptor))
+    if required:
+        raise ValueError(f"Missing AAR implementation for abstract method: {sorted(required)}")
 
 
 def _manifest(raw, requested):
@@ -115,7 +156,8 @@ def inspect_aar(raw, requested=None, component_names=()):
     owners = None
     if requested is not None:
         owners = {key[6:] for key in requested if key.startswith("class:")}
-        owners.update(key[8:].split(";->")[0].replace("/", ".") for key in requested if key.startswith("method:"))
+        owners.update(key.partition(":L")[2].split(";->")[0].replace("/", ".")
+                      for key in requested if key.startswith(("method:", "instance:")))
     facts = set()
     with ZipFile(io.BytesIO(raw)) as archive, tempfile.TemporaryDirectory() as temp:
         manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
@@ -124,30 +166,32 @@ def inspect_aar(raw, requested=None, component_names=()):
         xml = _member(archive, manifests[0], 4 * 1024 * 1024)
         namespace = ET.fromstring(xml, forbid_dtd=True).get("package")
         facts.update(_manifest(xml, requested))
-        batch = {}
+        implemented = set()
+        wanted = None if owners is None else owners.union(component_names)
 
-        def inspect_batch():
-            for cls, method, signature in _public_methods(batch):
-                if owners is not None or CANDIDATE.fullmatch(method):
-                    facts.add(f"method:L{cls.replace('.', '/')};->{method}{signature}")
-            batch.clear()
+        def selected_classes():
+            hints = 0
+            for name, code in _classes(archive, wanted):
+                if name in component_names and namespace and name.startswith(namespace + "."):
+                    implemented.add(name)
+                if owners is None and not METHOD_HINT.search(code):
+                    # Classes without startup methods can still identify the SDK.
+                    if hints >= MAX_IDENTITY_HINTS or not namespace or not name.startswith(namespace + ".") or "$" in name:
+                        continue
+                    hints += 1
+                facts.add("class:" + name)
+                yield name, code
 
-        hints = 0
-        for name, code in _classes(archive, owners):
-            if owners is None and not re.search(rb"\x01..(?:init|preInit|start)", code, re.DOTALL):
-                # Classes without startup methods can still identify the SDK.
-                if hints >= MAX_IDENTITY_HINTS or not namespace or not name.startswith(namespace + ".") or "$" in name:
-                    continue
-                hints += 1
-            facts.add("class:" + name)
-            file = Path(temp) / f"{len(batch)}.class"
-            file.write_bytes(code)
-            batch[file] = name
-            if len(batch) == 128:
-                inspect_batch()
-        if batch:
-            inspect_batch()
-    components = sorted(fact for fact in facts if fact.startswith("component:") and fact.rsplit(":", 1)[1] in component_names)
+        contracts = set()
+        for cls, kind, method, signature, abstract, _ in _methods(selected_classes(), temp):
+            signal = f"{kind}:L{cls.replace('.', '/')};->{method}{signature}"
+            if requested is not None or CANDIDATE.fullmatch(method):
+                facts.add(signal)
+            if abstract and requested and signal in requested:
+                contracts.add((cls, method, signature))
+        if contracts:
+            _verify_implementations(archive, temp, contracts)
+    components = sorted(fact for fact in facts if fact.startswith("component:") and fact.rsplit(":", 1)[1] in implemented)
     if requested is not None:
         missing = requested - facts
         if missing:

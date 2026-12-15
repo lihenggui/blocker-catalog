@@ -8,3 +8,8 @@ variants:
       - 1.0.2.0
     allOf:
     - class:wigzo.android.sdk.Wigzo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lwigzo/android/sdk/Wigzo;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lwigzo/android/sdk/Wigzo;
+    - route: explicit
+      entryPoint: instance:Lwigzo/android/sdk/Wigzo;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lwigzo/android/sdk/DeviceId$Type;)Lwigzo/android/sdk/Wigzo;

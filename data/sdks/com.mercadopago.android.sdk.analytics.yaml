@@ -8,3 +8,6 @@ variants:
       - 1.0.4
     allOf:
     - class:com.mercadopago.sdk.android.analytics.domain.interactor.MPAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mercadopago/sdk/android/analytics/domain/interactor/MPAnalytics$Companion;->initialize(Landroid/content/Context;Lkotlinx/coroutines/flow/Flow;)V

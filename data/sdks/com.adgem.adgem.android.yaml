@@ -9,6 +9,19 @@ components:
   com.adgem.android.internal.offerwall.OfferWallActivity: null
   com.adgem.android.internal.offerwall.OfferwallActivity: null
 variants:
+  api-95b8d3fb8e:
+    sources:
+      com.adgem:adgem-android:
+      - 5.0.0
+      - 5.4.1
+      - 5.4.2
+      - 5.5.3
+      - 6.0.0
+    allOf:
+    - class:com.adgem.android.AdGem
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adgem/android/AdGem;->initialize(Landroid/content/Context;Lcom/adgem/android/AdGemConfig;)V
   standard:
     sources:
       com.adgem:adgem-android:
@@ -27,10 +40,5 @@ variants:
       - 4.2.0
       - 4.2.2
       - 4.2.3
-      - 5.0.0
-      - 5.4.1
-      - 5.4.2
-      - 5.5.3
-      - 6.0.0
     allOf:
     - class:com.adgem.android.AdGem

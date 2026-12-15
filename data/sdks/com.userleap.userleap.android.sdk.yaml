@@ -8,3 +8,8 @@ variants:
       - 2.18.1
     allOf:
     - class:com.userleap.Sprig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/userleap/Sprig;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/userleap/Sprig;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Landroidx/fragment/app/FragmentActivity;)V

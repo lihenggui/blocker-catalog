@@ -7,8 +7,8 @@ evidence, and generated descriptions arrive through pull requests. The
 under the gitignored `out/` directory.
 
 The publish workflow uploads the v2 catalog to GitHub and GitLab releases
-and writes SDK detection rules to the `sdk-v1` branch. Older versions of
-Blocker use `blocker-general-rules`.
+and publishes SDK detection rules on `sdk-v2`. For older clients, `sdk-v1` omits instance
+methods and shared components. Earlier versions use `blocker-general-rules`.
 
 ## Repository layout
 

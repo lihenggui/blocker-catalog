@@ -46,6 +46,13 @@ variants:
       cloud.proxi.sdk:cloud.proxi.sdk:
       - 2.14.1
       - 2.14.2
+      - 3.0.4
+      - 3.0.5
+    allOf:
+    - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+  api-54c3203405:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
       - 3.0.0-RC1
       - 3.0.0.20
       - 3.0.0.21
@@ -58,13 +65,14 @@ variants:
       - 3.0.15
       - 3.0.2.21
       - 3.0.3.21
-      - 3.0.4
-      - 3.0.5
       - 3.0.6
       - 3.0.7
       - 3.0.9
     allOf:
     - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V
   api-bdbb2b0c1c:
     sources:
       cloud.proxi.sdk:cloud.proxi.sdk:

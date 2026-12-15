@@ -10,6 +10,22 @@ variants:
     - class:com.uid2.UID2Client
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;Lcom/uid2/network/NetworkSession;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;Lcom/uid2/network/NetworkSession;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;Lcom/uid2/network/NetworkSession;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;Lcom/uid2/network/NetworkSession;Z)V
+    - route: explicit
       entryPoint: method:Lcom/uid2/UID2Manager;->init(Landroid/content/Context;)V
     - route: explicit
       entryPoint: method:Lcom/uid2/UID2Manager;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;)V

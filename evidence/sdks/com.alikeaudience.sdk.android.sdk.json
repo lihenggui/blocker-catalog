@@ -4,7 +4,8 @@
       "module": "com.alikeaudience.sdk:android-sdk",
       "namespace": "com.alikeaudience.sdk",
       "declarations": [
-        "class:com.alikeaudience.sdk.AlikeAudienceLib"
+        "class:com.alikeaudience.sdk.AlikeAudienceLib",
+        "instance:Lcom/alikeaudience/sdk/AlikeAudienceLib;->startTracking(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
         "component:receiver:com.alikeaudience.sdk.InstallReferrerReceiver",
@@ -19,7 +20,6 @@
         "1.12": "f1959d21803f5a3324e9d48bc386262f1f2f869295996898f9fe9b56dded30e6",
         "1.13": "1e4ab5b5de7e5a946e7d29f89ae84c42c3c2b75bcd00d302ce656990100609e5",
         "1.14": "7a5f4ee72dc9077c38de244d4d1f5d5625f467c2c295976d5cd6901d49ac3078",
-        "1.15": "85f69c89002468b0d98d9c762fac9e2447b0859c438af3e1867d5c647653c237",
         "1.2": "41383f37f4d8186a5fb253b0e0636257516d21b83ef5e5d6c6ddda23347d100f",
         "1.3": "bc16d3427db7e0da36f71e36f4680d8bf8e3d793634716ce100fd03363c8260e",
         "1.4": "633087f8acf4b9e1fd6d196a129dea8c69adc9fae80524a13ed46390cb6532a8",
@@ -34,7 +34,25 @@
       "module": "com.alikeaudience.sdk:android-sdk",
       "namespace": "com.alikeaudience.sdk",
       "declarations": [
-        "class:com.alikeaudience.sdk.AlikeAudienceLib"
+        "class:com.alikeaudience.sdk.AlikeAudienceLib",
+        "instance:Lcom/alikeaudience/sdk/AlikeAudienceLib;->startTracking(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/alikeaudience/sdk/AlikeAudienceLib;->startTracking(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:receiver:com.alikeaudience.sdk.InstallReferrerReceiver",
+        "component:service:com.alikeaudience.sdk.datacollection.DataCollectionService"
+      ],
+      "versions": {
+        "1.15": "85f69c89002468b0d98d9c762fac9e2447b0859c438af3e1867d5c647653c237"
+      }
+    },
+    {
+      "module": "com.alikeaudience.sdk:android-sdk",
+      "namespace": "com.alikeaudience.sdk",
+      "declarations": [
+        "class:com.alikeaudience.sdk.AlikeAudienceLib",
+        "instance:Lcom/alikeaudience/sdk/AlikeAudienceLib;->startTracking(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/alikeaudience/sdk/AlikeAudienceLib;->startTracking(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "components": [
         "component:receiver:com.alikeaudience.sdk.ConnectivityBroadcastReceiver",
@@ -50,7 +68,8 @@
       "module": "com.alikeaudience.sdk:android-sdk",
       "namespace": "com.alikeaudience.sdk",
       "declarations": [
-        "class:com.alikeaudience.sdk.AlikeAudienceLib"
+        "class:com.alikeaudience.sdk.AlikeAudienceLib",
+        "instance:Lcom/alikeaudience/sdk/AlikeAudienceLib;->startTracking(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
         "component:receiver:com.alikeaudience.sdk.datacollection.ips.DataCollectReceiver",

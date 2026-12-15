@@ -32,3 +32,6 @@ variants:
       - 26.1.6
     allOf:
     - class:ly.count.android.sdk.CountlyConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lly/count/android/sdk/Countly;->init(Lly/count/android/sdk/CountlyConfig;)Lly/count/android/sdk/Countly;

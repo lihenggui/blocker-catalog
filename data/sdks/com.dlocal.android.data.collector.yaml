@@ -10,4 +10,6 @@ variants:
     - class:com.dlocal.datacollector.DLCollector
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/dlocal/datacollector/DLCollector$Companion;->setUp(Landroid/content/Context;Lcom/dlocal/datacollector/api/DLSettings;)V
+    - route: explicit
       entryPoint: method:Lcom/dlocal/datacollector/DLCollector;->setUp(Landroid/content/Context;Lcom/dlocal/datacollector/api/DLSettings;)V

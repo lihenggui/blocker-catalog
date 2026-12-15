@@ -10,4 +10,6 @@ variants:
     - class:com.cashfree.pg.cf_analytics.CFAnalyticsService
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->startCapturing(Ljava/lang/String;)V
+    - route: explicit
       entryPoint: method:Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->initialize(Landroid/content/Context;)V

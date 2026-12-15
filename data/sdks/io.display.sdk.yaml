@@ -6,12 +6,25 @@ components:
   io.display.sdk.DioTranslucentActivity: null
   io.display.sdk.device.PermissionsHandler: null
 variants:
+  api-64f0f0033a:
+    sources:
+      io.display:sdk:
+      - 1.6.5
+      - 1.6.6
+    allOf:
+    - class:io.display.sdk.ads.Interstitial
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/display/sdk/Controller;->init(Landroid/content/Context;Ljava/lang/String;)V
   standard:
     sources:
       io.display:sdk:
       - 1.0.0
-      - 1.6.5
-      - 1.6.6
       - 2.0.0
     allOf:
     - class:io.display.sdk.ads.Interstitial
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/display/sdk/Controller;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/display/sdk/Controller;->init(Landroid/content/Context;Ljava/lang/String;Lio/display/sdk/listeners/SdkInitListener;)V

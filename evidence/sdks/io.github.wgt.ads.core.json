@@ -5,6 +5,7 @@
       "namespace": "com.wgt.ads.core",
       "declarations": [
         "class:com.wgt.ads.core.AdsSdk",
+        "instance:Lcom/wgt/ads/core/AdsSdk;->initialize(Lcom/wgt/ads/core/ad/listener/OnSdkInitializationListener;)V",
         "method:Lcom/wgt/ads/core/AdsSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSdkInitializationListener;)V"
       ],
       "versions": {
@@ -16,7 +17,8 @@
       "module": "io.github.wgt-ads:core",
       "namespace": "org.wgt.ads.core",
       "declarations": [
-        "class:org.wgt.ads.core.AdsSdk"
+        "class:org.wgt.ads.core.AdsSdk",
+        "instance:Lorg/wgt/ads/core/AdsSdk;->initialize(Lorg/wgt/ads/core/AdsSdkSettings;Lorg/wgt/ads/core/listener/OnInitializationListener;)V"
       ],
       "components": [
         "component:activity:org.wgt.ads.core.manager.AdsActivity"

@@ -21,3 +21,12 @@ variants:
       - 7.9.2
     allOf:
     - class:com.heytap.msp.mobad.api.MobAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heytap/msp/mobad/api/InitParams;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heytap/msp/mobad/api/InitParams;Lcom/heytap/msp/mobad/api/listener/IInitListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heytap/msp/mobad/api/listener/IInitListener;)V

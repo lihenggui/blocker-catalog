@@ -10,9 +10,19 @@ components:
   com.chalkdigital.cdads.CDLocationManagerService: null
   com.chalkdigital.cdads.CDPermissionActivity: null
   com.chalkdigital.cdads.CDTrackingService: null
+  com.chalkdigital.common.CDAdBootReceiver: null
+  com.chalkdigital.common.CDAdBrowser: null
+  com.chalkdigital.common.CDAdConnectivityChangeReceiver: null
   com.chalkdigital.common.CDAdIPGeolocationJobService: null
+  com.chalkdigital.common.CDAdIPGeolocationService: null
+  com.chalkdigital.common.CDAdLocationManagerJobService: null
+  com.chalkdigital.common.CDAdLocationManagerService: null
+  com.chalkdigital.common.CDAdPermissionActivity: null
   com.chalkdigital.common.CDAdTrackingJobService: null
   com.chalkdigital.common.CDTrackingService: null
+  com.chalkdigital.interstitial.ads.CDAdActivity: null
+  com.chalkdigital.interstitial.ads.MraidActivity: null
+  com.chalkdigital.interstitial.ads.SparkActivity: null
 variants:
   api-04e29b7ca7:
     sources:
@@ -25,6 +35,8 @@ variants:
     - class:com.chalkdigital.common.CDTrackingManager
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/ads/CDAds;->start()V
+    - route: explicit
       entryPoint: method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;
   api-44b792c2a4:
     sources:
@@ -36,6 +48,8 @@ variants:
     - class:com.chalkdigital.cdads.CDDefines
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/cdads/CDAds;->start()V
+    - route: explicit
       entryPoint: method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Activity;)Lcom/chalkdigital/cdads/CDAds;
   api-d17035566d:
     sources:
@@ -45,6 +59,8 @@ variants:
     allOf:
     - class:com.chalkdigital.cdads.CDDefines
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/cdads/CDAds;->start()V
     - route: explicit
       entryPoint: method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/cdads/CDAds;
   api-f62c7e6d19:
@@ -69,5 +85,7 @@ variants:
     allOf:
     - class:com.chalkdigital.cdads.CDDefines
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/cdads/CDAds;->start()V
     - route: explicit
       entryPoint: method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/content/Context;)Lcom/chalkdigital/cdads/CDAds;

@@ -29,3 +29,8 @@ variants:
       - 2.6.3
     allOf:
     - class:com.devtodev.analytics.internal.core.Core
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V

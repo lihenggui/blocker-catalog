@@ -20,6 +20,17 @@ components:
   com.tianmu.biz.download.service.DownloadNoticeService: null
   com.tianmu.provider.AdFileProvider: null
 variants:
+  api-fed548c784:
+    sources:
+      cn.jiguang.sdk.ad.third:tianmu:
+      - 3.1.5.4
+    allOf:
+    - class:com.tianmu.TianmuSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tianmu/TianmuSDK;->init(Landroid/content/Context;Lcom/tianmu/config/TianmuInitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tianmu/TianmuSDK;->init(Landroid/content/Context;Lcom/tianmu/config/TianmuInitConfig;Lcom/tianmu/listener/InitListener;)V
   standard:
     sources:
       cn.jiguang.sdk.ad.third:tianmu:
@@ -43,6 +54,10 @@ variants:
       - 3.1.1.4
       - 3.1.1.5
       - 3.1.1.6
-      - 3.1.5.4
     allOf:
     - class:com.tianmu.TianmuSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tianmu/TianmuSDK;->init(Landroid/content/Context;Lcom/tianmu/config/TianmuInitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tianmu/TianmuSDK;->init(Landroid/content/Context;Lcom/tianmu/config/TianmuInitConfig;Lcom/tianmu/listener/TianmuInitListener;)V

@@ -32,3 +32,10 @@ variants:
       - 1.2.6
     allOf:
     - class:com.quantcast.measurement.service.QuantcastClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->activityStart(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->activityStart(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->activityStart(Landroid/content/Context;[Ljava/lang/String;)V

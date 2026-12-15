@@ -65,3 +65,8 @@ variants:
       - 2.4.2
     allOf:
     - class:com.userexperior.UserExperior
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Lcom/userexperior/networkmodels/eventcaptured/RevUserData;)V
+    - route: explicit
+      entryPoint: method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/userexperior/networkmodels/eventcaptured/RevUserData;)V

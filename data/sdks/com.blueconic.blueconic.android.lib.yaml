@@ -8,3 +8,6 @@ variants:
       - 6.0.4
     allOf:
     - class:com.blueconic.BlueConicClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/blueconic/BlueConicClient;->initialize(Lcom/blueconic/impl/configuration/BlueConicConfiguration;Lcom/blueconic/Callback;)V

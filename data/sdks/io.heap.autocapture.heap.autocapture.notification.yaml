@@ -8,3 +8,10 @@ variants:
       - 0.8.3
     allOf:
     - class:io.heap.autocapture.notification.NotificationAutocaptureSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register()V
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register(Z)V
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register(ZZ)V

@@ -8,3 +8,6 @@ variants:
       - 1.1.5
     allOf:
     - class:io.adgrid.adgridsdk.AdGridSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/adgrid/adgridsdk/AdGridSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Lorg/prebid/mobile/rendering/listeners/SdkInitializationListener;Ljava/lang/String;Ljava/util/List;)V

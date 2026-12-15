@@ -4,7 +4,9 @@
       "module": "com.devtodev:android-analytics",
       "namespace": "com.devtodev.analytics",
       "declarations": [
-        "class:com.devtodev.analytics.internal.core.Core"
+        "class:com.devtodev.analytics.internal.core.Core",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V"
       ],
       "components": [
         "component:service:com.devtodev.analytics.internal.lifecycle.service.SessionService"

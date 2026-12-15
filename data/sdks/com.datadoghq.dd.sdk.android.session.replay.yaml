@@ -8,3 +8,6 @@ variants:
       - 2.23.0
     allOf:
     - class:com.datadog.android.sessionreplay.SessionReplay
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/datadog/android/sessionreplay/SessionReplay;->startRecording(Lcom/datadog/android/api/SdkCore;)V

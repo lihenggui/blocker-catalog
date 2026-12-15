@@ -4,6 +4,9 @@ category: advertising
 components:
   com.facebook.ads.AudienceNetworkActivity: null
   com.facebook.ads.AudienceNetworkContentProvider: null
+  com.facebook.ads.internal.ipc.AdsMessengerService: null
+  com.facebook.ads.internal.ipc.AdsProcessPriorityService: null
+  com.facebook.ads.internal.ipc.RemoteANActivity: null
 variants:
   api-33a17698a0:
     sources:
@@ -18,6 +21,8 @@ variants:
     initialization:
     - route: automatic
       entryPoint: component:provider:com.facebook.ads.AudienceNetworkContentProvider
+    - route: explicit
+      entryPoint: instance:Lcom/facebook/ads/AudienceNetworkAds$InitSettingsBuilder;->initialize()V
     - route: explicit
       entryPoint: method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V
   api-51049764cc:

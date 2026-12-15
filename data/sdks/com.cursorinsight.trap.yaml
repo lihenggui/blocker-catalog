@@ -4,13 +4,21 @@ category: analytics
 components:
   com.cursorinsight.trap.util.TrapPermissionActivity: null
 variants:
-  standard:
+  api-502169d499:
     sources:
       com.cursorinsight:trap:
       - '1.0'
       - 1.0.3
       - 1.0.4
       - 1.0.5
+    allOf:
+    - class:com.cursorinsight.trap.TrapManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)Lcom/cursorinsight/trap/TrapManager;
+  standard:
+    sources:
+      com.cursorinsight:trap:
       - 1.1.0
       - 1.1.1
       - 1.1.2

@@ -14,7 +14,23 @@
       ],
       "versions": {
         "1.6.0": "8c59e54dee9db04adc75cf7a7796a24fa57295fbb70dc229f09240be0cdf3516",
-        "1.7.0": "aabb1dc06471c2ec32240e52098ece3dd9892b64b47edecf0cf9eb83412c5378",
+        "1.7.0": "aabb1dc06471c2ec32240e52098ece3dd9892b64b47edecf0cf9eb83412c5378"
+      }
+    },
+    {
+      "module": "io.github.youmi-obg:offerswall",
+      "namespace": "net.youmi.overseas.android",
+      "declarations": [
+        "class:net.youmi.overseas.android.YoumiOffersWallSdk",
+        "instance:Lnet/youmi/overseas/android/YoumiOffersWallSdk;->init(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:net.youmi.overseas.android.base.YoumiWebActivity",
+        "component:activity:net.youmi.overseas.android.ui.activity.YoumiOffersWallActivity",
+        "component:activity:net.youmi.overseas.android.ui.activity.YoumiTaskDetailActivity",
+        "component:receiver:net.youmi.overseas.android.background.receiver.PackageReceiver"
+      ],
+      "versions": {
         "1.8.0": "5b2486d58b2b65f916e4777e5cfd1583588b3a7812d54261b480da28ae03b4f1",
         "1.9.0": "10c10668a7f85f25f2c658dfeb37ce96d380075b729bf24f142016b5632b2f84",
         "2.0.0": "6e921d7e0afa8d895134fc76a4eb4c5e8a4d85f7a9094473a0180d09965b5cb3",
@@ -25,7 +41,8 @@
       "module": "io.github.youmi-obg:offerswall",
       "namespace": "net.youmi.overseas.android",
       "declarations": [
-        "class:net.youmi.overseas.android.YoumiOffersWallSdk"
+        "class:net.youmi.overseas.android.YoumiOffersWallSdk",
+        "instance:Lnet/youmi/overseas/android/YoumiOffersWallSdk;->init(Landroid/app/Application;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:net.youmi.overseas.android.base.YoumiWebActivity",

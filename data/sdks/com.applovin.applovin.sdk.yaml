@@ -3,6 +3,8 @@ name: AppLovin
 category: advertising
 components:
   com.applovin.sdk.AppLovinWebViewActivity: null
+sharedComponents:
+- com.applovin.sdk.AppLovinInitProvider
 variants:
   api-08e331fa6f:
     sources:
@@ -20,7 +22,22 @@ variants:
       - 13.6.4
     allOf:
     - class:com.applovin.sdk.AppLovinSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V
   api-b5fcc24c27:
+    sources:
+      com.appodeal.networks:applovin:
+      - 9.9.1
+      - 9.9.2
+    allOf:
+    - class:com.applovin.sdk.AppLovinSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V
+  api-e970d3ce72:
     sources:
       com.applovin:applovin-sdk:
       - 12.4.2
@@ -31,12 +48,11 @@ variants:
       - 13.0.0
       - 13.0.1
       - 13.1.0
-      com.appodeal.networks:applovin:
-      - 9.9.1
-      - 9.9.2
     allOf:
     - class:com.applovin.sdk.AppLovinSdk
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V
     - route: explicit
       entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V
     - route: explicit

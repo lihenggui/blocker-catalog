@@ -15,6 +15,10 @@ variants:
     - class:ai.promoted.sdk.PromotedAiSdk
     initialization:
     - route: explicit
+      entryPoint: instance:Lai/promoted/SdkBuilder;->configure(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lai/promoted/SdkBuilder;->initialize(Landroid/app/Application;)V
+    - route: explicit
       entryPoint: method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V
     - route: explicit
       entryPoint: method:Lai/promoted/PromotedAi;->initialize(Landroid/app/Application;Lkotlin/jvm/functions/Function1;)V
@@ -27,6 +31,10 @@ variants:
     allOf:
     - class:ai.promoted.sdk.PromotedAiSdk
     initialization:
+    - route: explicit
+      entryPoint: instance:Lai/promoted/SdkBuilder;->configure(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lai/promoted/SdkBuilder;->initialize(Landroid/app/Application;)V
     - route: explicit
       entryPoint: method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lai/promoted/ClientConfig$Builder;)V
     - route: explicit
@@ -53,6 +61,10 @@ variants:
     allOf:
     - class:ai.promoted.sdk.PromotedAiSdk
     initialization:
+    - route: explicit
+      entryPoint: instance:Lai/promoted/SdkBuilder;->configure(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lai/promoted/SdkBuilder;->initialize(Landroid/app/Application;)V
     - route: explicit
       entryPoint: method:Lai/promoted/PromotedAi;->configure(Landroid/app/Application;Lai/promoted/ClientConfig;)V
     - route: explicit

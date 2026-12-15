@@ -5,12 +5,20 @@ components:
   com.market.ctv.presentation.AdActivity: null
   com.mobfox.sdk.presentation.AdActivity: null
 variants:
+  api-461de8b16d:
+    sources:
+      com.market:ctv-sdk:
+      - 0.9.6
+    allOf:
+    - class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/market/ctv/CtvSdk$Companion;->init(Lcom/market/ctv/Configuration;)V
   api-6aa742ce5c:
     sources:
       com.market:ctv-sdk:
       - 0.9.4
       - 0.9.5
-      - 0.9.6
     allOf:
     - class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl
   api-cd6ed86fb7:
@@ -23,3 +31,6 @@ variants:
       - 0.9.3
     allOf:
     - class:com.mobfox.sdk.MobFoxSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mobfox/sdk/MobFoxSdk$Companion;->init(Lcom/mobfox/sdk/Configuration;)V

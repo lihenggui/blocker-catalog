@@ -8,3 +8,12 @@ variants:
       - 1.0.9
     allOf:
     - class:com.appcarry.sdk.AppcarryCore
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->init(Ljava/lang/String;Lcom/appcarry/sdk/interfaces/AppCarryConversionListener;Landroid/content/Context;)Lcom/appcarry/sdk/Appcarry;
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;Ljava/lang/String;Lcom/appcarry/sdk/interfaces/AppcarryRequestListener;)V

@@ -8,3 +8,6 @@ variants:
       - 1.1.8
     allOf:
     - class:com.kuaihuo.data.count.KuaihuoCountManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kuaihuo/data/count/KuaihuoCountManager;->initCount(Landroid/app/Application;Z)V

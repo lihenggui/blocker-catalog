@@ -12,6 +12,8 @@ variants:
     - class:com.appylar.android.sdk.Appylar
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/appylar/android/sdk/Appylar$Companion;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;ZLjava/lang/String;)V
+    - route: explicit
       entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;ZLjava/lang/String;)V
   api-dfe53afc67:
     sources:
@@ -21,6 +23,10 @@ variants:
     allOf:
     - class:com.appylar.android.sdk.Appylar
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appylar/android/sdk/Appylar$Companion;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/appylar/android/sdk/Appylar$Companion;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;ZLjava/lang/String;)V
     - route: explicit
       entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;Z)V
     - route: explicit
@@ -34,5 +40,7 @@ variants:
     allOf:
     - class:com.appylar.android.sdk.Appylar
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appylar/android/sdk/Appylar$Companion;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;Z)V
     - route: explicit
       entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;Z)V

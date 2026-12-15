@@ -37,13 +37,21 @@ class SdkFixture(FixtureTest):
                     public static boolean isInitialized() { return false; }
                     public static void start() {}
                     public void initialize() {}
+                    public interface Client { void start(); }
+                    public abstract static class Base { public abstract void configure(); }
+                    public static class Impl extends Base implements Client {
+                        public void start() {}
+                        public void configure() {}
+                    }
+                    private void initHidden() {}
                     private static void initPrivate() {}
                 }
+                class Events {}
                 class MetricsCore { public void record() {} }
             """)
             subprocess.run(["javac", "-proc:none", "-d", folder, str(source)], check=True)
             cls.jar = archive({f"sample/sdk/{name}.class": (Path(folder) / f"sample/sdk/{name}.class").read_bytes()
-                               for name in ("Api", "MetricsCore")})
+                               for name in ("Api", "Api$Client", "Api$Base", "Api$Impl", "MetricsCore", "Events")})
         cls.aar = archive({"AndroidManifest.xml": """<manifest package="sample.sdk"
             xmlns:android="http://schemas.android.com/apk/res/android"><application>
             <service android:name=".Events"/></application></manifest>""", "classes.jar": cls.jar})
@@ -61,6 +69,43 @@ class SdkMethodTest(SdkFixture):
                     "method:Lsample/sdk/Api;->initPrivate()V", "class:sample.sdk.Absent"]:
             with self.assertRaisesRegex(ValueError, "Missing AAR"):
                 inspect_aar(self.aar, {bad})
+
+    def test_public_instance_methods_keep_their_dispatch_kind(self):
+        expected = {"instance:Lsample/sdk/Api;->initialize()V", "instance:Lsample/sdk/Api$Client;->start()V",
+                    "instance:Lsample/sdk/Api$Base;->configure()V"}
+        self.assertTrue(expected.issubset(inspect_aar(self.aar)["declarations"]))
+        self.assertEqual(inspect_aar(self.aar, expected)["declarations"], sorted(expected))
+        for target in ("instance:Lsample/sdk/Api;->init(I)V", "instance:Lsample/sdk/Api;->initHidden()V",
+                       "method:Lsample/sdk/Api$Client;->start()V", "instance:Lsample/sdk/Api;->initialize(I)V"):
+            with self.assertRaisesRegex(ValueError, "Missing AAR"):
+                inspect_aar(self.aar, {target})
+
+    def test_abstract_startup_needs_a_concrete_override_in_the_same_aar(self):
+        with ZipFile(BytesIO(self.jar)) as jar:
+            classes = archive({name: jar.read(name) for name in jar.namelist() if "Impl" not in name})
+        with ZipFile(BytesIO(self.aar)) as aar:
+            raw = archive({"AndroidManifest.xml": aar.read("AndroidManifest.xml"), "classes.jar": classes})
+        for target in ("instance:Lsample/sdk/Api$Client;->start()V", "instance:Lsample/sdk/Api$Base;->configure()V"):
+            self.assertIn(target, inspect_aar(raw)["declarations"])
+            with self.assertRaisesRegex(ValueError, "Missing AAR implementation"):
+                inspect_aar(raw, {target})
+
+    def test_component_ownership_requires_a_shipped_class_in_the_same_release(self):
+        xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
+            <application><service android:name=".Events"/><service android:name=".Missing"/></application></manifest>"""
+        raw = archive({"AndroidManifest.xml": xml, "classes.jar": self.jar})
+        report = inspect_aar(raw, {"class:sample.sdk.Api"}, {"sample.sdk.Events", "sample.sdk.Missing", "sample.sdk.Api"})
+        self.assertEqual(report["components"], ["component:service:sample.sdk.Events"])
+        self.assertEqual(report["declarations"], ["class:sample.sdk.Api"])
+
+    def test_component_class_must_match_its_jar_path(self):
+        with ZipFile(BytesIO(self.jar)) as jar:
+            body = jar.read("sample/sdk/Api.class")
+        fake = archive({"sample/sdk/Api.class": body, "sample/sdk/Events.class": body})
+        with ZipFile(BytesIO(self.aar)) as aar:
+            raw = archive({"AndroidManifest.xml": aar.read("AndroidManifest.xml"), "classes.jar": fake})
+        with self.assertRaisesRegex(ValueError, "JAR path"):
+            inspect_aar(raw, {"class:sample.sdk.Api"}, {"sample.sdk.Events"})
 
     def test_given_disabled_provider_when_verifying_then_only_component_ownership_is_allowed(self):
         xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
@@ -167,7 +212,7 @@ components:
         with self.assertRaisesRegex(ValueError, "new variant"):
             ingest(self.root, answer.read_text().replace("explicit", "deferred"), {"sample:sdk@2": path})
         self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
-        ingest(self.root, answer.read_text(), {"sample:sdk@2": path})
+        ingest(self.root, answer.read_text().split("components:")[0], {"sample:sdk@2": path})
         group, = json.loads((self.root / paths[1]).read_bytes())["groups"]
         self.assertEqual(group["versions"], {"1": self.digest, "2": self.digest})
 

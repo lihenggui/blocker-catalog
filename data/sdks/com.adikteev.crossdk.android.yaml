@@ -8,3 +8,6 @@ variants:
       - 2.3.0
     allOf:
     - class:com.adikteev.crossdk.CrossDKConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adikteev/crossdk/CrossDKConfig$Builder;->setup(Landroid/content/Context;Lcom/adikteev/crossdk/network/OnInitCrossDKListener;)V

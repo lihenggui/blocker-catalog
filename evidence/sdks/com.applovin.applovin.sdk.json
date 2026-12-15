@@ -5,11 +5,13 @@
       "namespace": "com.applovin.sdk",
       "declarations": [
         "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V",
         "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V",
         "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
       ],
       "components": [
-        "component:activity:com.applovin.sdk.AppLovinWebViewActivity"
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider"
       ],
       "versions": {
         "12.4.2": "edea091216d93143ef2e949bd67ac64e96e5379fdc98af71e6ca51ff014ea96f",
@@ -26,10 +28,12 @@
       "module": "com.applovin:applovin-sdk",
       "namespace": "com.applovin.sdk",
       "declarations": [
-        "class:com.applovin.sdk.AppLovinSdk"
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
       ],
       "components": [
-        "component:activity:com.applovin.sdk.AppLovinWebViewActivity"
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider"
       ],
       "versions": {
         "13.2.0": "1846d9261dc893faccda8c5089863de3f460fd69afc58128c2464efad898ca98",

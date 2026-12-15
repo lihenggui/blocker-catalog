@@ -39,3 +39,6 @@ variants:
       - SNAPSHOT-1.0.1
     allOf:
     - class:com.nhnace.adlib.AdlibConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/nhnace/adlib/AdlibManagerCore;->onCreate(Landroid/content/Context;)V

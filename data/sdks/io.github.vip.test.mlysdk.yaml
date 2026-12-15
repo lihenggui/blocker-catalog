@@ -11,3 +11,8 @@ variants:
     allOf:
     - class:com.mlytics.mlysdk.kernel.DriverManager
     - class:com.mlytics.mlysdk.peer.PeerClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mlytics/mlysdk/kernel/DriverManager;->activate()V
+    - route: explicit
+      entryPoint: instance:Lcom/mlytics/mlysdk/kernel/DriverManager;->initialize(Lcom/mlytics/mlysdk/driver/MLYDriverOptions;)V
