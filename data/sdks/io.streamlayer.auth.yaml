@@ -1,0 +1,12 @@
+id: io.streamlayer.auth
+name: StreamLayer Auth
+category: authentication
+variants:
+  standard:
+    sources:
+    - io.streamlayer:auth@2.15.4-beta.1
+    - io.streamlayer:auth@2.15.4-beta.8
+    allOf:
+    - class:io.streamlayer.auth.StreamLayerAuth
+    - class:io.streamlayer.auth.common.repository.auth.AuthRepoImpl
+    - class:io.streamlayer.auth.ui.StreamLayerAuthActivity

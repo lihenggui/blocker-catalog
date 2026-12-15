@@ -1,0 +1,33 @@
+id: com.amazonaws.ivs.broadcast
+name: Amazon IVS Broadcast
+category: video-broadcasting
+components:
+  com.amazonaws.ivs.broadcast.BackgroundDetector: null
+variants:
+  standard:
+    sources:
+    - com.amazonaws:ivs-broadcast@1.32.1
+    - com.amazonaws:ivs-broadcast@1.43.0
+    - com.amazonaws:ivs-broadcast@1.43.1
+    - com.amazonaws:ivs-broadcast@1.43.2
+    - com.amazonaws:ivs-broadcast@1.44.0
+    - com.amazonaws:ivs-broadcast@1.44.0-rc.1
+    - com.amazonaws:ivs-broadcast@1.44.0-rc.2
+    - com.amazonaws:ivs-broadcast@1.45.0
+    - com.amazonaws:ivs-broadcast@1.45.0-rc.1
+    - com.amazonaws:ivs-broadcast@1.45.0-rc.2
+    - com.amazonaws:ivs-broadcast@1.46.0
+    - com.amazonaws:ivs-broadcast@1.46.0-rc.1
+    - com.amazonaws:ivs-broadcast@1.46.0-rc.2
+    - com.amazonaws:ivs-broadcast@1.47.0
+    - com.amazonaws:ivs-broadcast@1.47.0-rc.1
+    - com.amazonaws:ivs-broadcast@1.47.0-rc.2
+    - com.amazonaws:ivs-broadcast@1.47.1
+    - com.amazonaws:ivs-broadcast@1.48.0
+    - com.amazonaws:ivs-broadcast@1.48.0-rc.1
+    - com.amazonaws:ivs-broadcast@1.48.0-rc.2
+    - com.amazonaws:ivs-broadcast@1.49.0-rc.1
+    allOf:
+    - class:com.amazonaws.ivs.broadcast.BroadcastSession
+    - class:com.amazonaws.ivs.broadcast.CameraSource
+    - class:com.amazonaws.ivs.broadcast.Mixer

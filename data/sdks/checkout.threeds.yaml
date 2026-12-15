@@ -1,0 +1,34 @@
+id: checkout.threeds
+name: Checkout 3-D Secure SDK
+category: payment-authentication
+components:
+  com.checkout.threeds.sec.PackageUpdateBroadcastReceiver: null
+  com.checkout.threeds.ui.Checkout3DSActivity: null
+variants:
+  standard:
+    sources:
+    - com.checkout:checkout-sdk-3ds-android@3.2.6
+    - com.checkout:checkout-sdk-3ds-android@3.2.7
+    - com.checkout:checkout-sdk-3ds-android@3.2.8
+    - com.checkout:checkout-sdk-3ds-android@3.2.9
+    - com.checkout:checkout-sdk-3ds-android@3.3.0
+    - com.checkout:checkout-sdk-3ds-android@3.3.3
+    - com.checkout:checkout-sdk-3ds-android@3.3.4
+    - com.checkout:checkout-sdk-3ds-android@3.3.5
+    - com.checkout:checkout-sdk-3ds-android@3.3.6
+    - com.checkout:checkout-sdk-3ds-android@3.4.0
+    - com.checkout:checkout-sdk-3ds-android@3.4.1
+    - com.checkout:checkout-sdk-3ds-android@3.4.2
+    - com.checkout:checkout-sdk-3ds-android@3.4.3
+    - com.checkout:checkout-sdk-3ds-android@3.4.4
+    - com.checkout:checkout-sdk-3ds-android@3.5.0
+    - com.checkout:checkout-sdk-3ds-android@3.5.1
+    - com.checkout:checkout-sdk-3ds-android@3.5.2
+    - com.checkout:checkout-sdk-3ds-android@3.5.3
+    - com.checkout:checkout-sdk-3ds-android@3.5.4
+    - com.checkout:checkout-sdk-3ds-android@3.6.0
+    - com.checkout:checkout-sdk-3ds-android@3.6.1
+    allOf:
+    - class:com.checkout.threeds.AuthenticationCallback
+    - class:com.checkout.threeds.Checkout3DSService
+    - class:com.checkout.threeds.standalone.Standalone3DSService

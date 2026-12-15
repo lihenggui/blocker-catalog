@@ -1,0 +1,37 @@
+id: conviva.analytics
+name: Conviva Core SDK
+category: analytics
+variants:
+  standard:
+    sources:
+    - com.conviva.sdk:conviva-core-sdk@4.0.33
+    - com.conviva.sdk:conviva-core-sdk@4.0.34
+    - com.conviva.sdk:conviva-core-sdk@4.0.35
+    - com.conviva.sdk:conviva-core-sdk@4.0.36
+    - com.conviva.sdk:conviva-core-sdk@4.0.37
+    - com.conviva.sdk:conviva-core-sdk@4.0.38
+    - com.conviva.sdk:conviva-core-sdk@4.0.39
+    - com.conviva.sdk:conviva-core-sdk@4.0.40
+    - com.conviva.sdk:conviva-core-sdk@4.0.41
+    - com.conviva.sdk:conviva-core-sdk@4.0.42
+    - com.conviva.sdk:conviva-core-sdk@4.0.43
+    - com.conviva.sdk:conviva-core-sdk@4.0.44
+    - com.conviva.sdk:conviva-core-sdk@4.0.45
+    - com.conviva.sdk:conviva-core-sdk@4.0.46
+    - com.conviva.sdk:conviva-core-sdk@4.0.47
+    - com.conviva.sdk:conviva-core-sdk@4.0.48
+    - com.conviva.sdk:conviva-core-sdk@4.0.49
+    - com.conviva.sdk:conviva-core-sdk@4.0.50
+    - com.conviva.sdk:conviva-core-sdk@4.0.51
+    - com.conviva.sdk:conviva-core-sdk@4.1.0
+    allOf:
+    - class:com.conviva.sdk.Client
+    - class:com.conviva.sdk.ConvivaAnalytics
+    - class:com.conviva.sdk.ConvivaPlayerMonitor
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/conviva/sdk/ConvivaAnalytics;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/conviva/sdk/ConvivaAnalytics;->init(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lcom/conviva/sdk/ConvivaAnalytics;->init(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/conviva/api/system/SystemInterface;)V

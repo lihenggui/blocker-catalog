@@ -1,0 +1,25 @@
+id: oriente.core
+name: Oriente Core
+category: navigation
+variants:
+  standard:
+    sources:
+    - com.oriente.android:oriente-core@1.0.0
+    - com.oriente.android:oriente-core@1.0.1
+    - com.oriente.android:oriente-core@1.0.2
+    - com.oriente.android:oriente-core@1.0.3
+    - com.oriente.android:oriente-core@1.0.4
+    - com.oriente.android:oriente-core@1.0.5
+    - com.oriente.android:oriente-core@1.0.6
+    - com.oriente.android:oriente-core@1.0.7
+    - com.oriente.android:oriente-core@1.0.9
+    - com.oriente.android:oriente-core@2.2.0
+    - com.oriente.android:oriente-core@2.2.1
+    - com.oriente.android:oriente-core@3.0.0
+    allOf:
+    - class:com.oriente.core.page.PageManager
+    - class:com.oriente.core.page.PageTarget
+    - class:com.oriente.core.router.Router
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.oriente.core.provider.CoreInitProvider

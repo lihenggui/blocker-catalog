@@ -1,0 +1,40 @@
+id: mesibo.core
+name: Mesibo Core API
+category: messaging
+components:
+  com.mesibo.api.GenericReceiver: null
+  com.mesibo.api.MesiboBackgroundJobService: null
+  com.mesibo.api.MesiboPermissionsActivity: null
+  com.mesibo.api.MesiboService: null
+variants:
+  standard:
+    sources:
+    - com.mesibo.api:mesibo@2.7.10
+    - com.mesibo.api:mesibo@2.7.11
+    - com.mesibo.api:mesibo@2.7.12
+    - com.mesibo.api:mesibo@2.7.13
+    - com.mesibo.api:mesibo@2.7.14
+    - com.mesibo.api:mesibo@2.7.15
+    - com.mesibo.api:mesibo@2.7.16
+    - com.mesibo.api:mesibo@2.7.18
+    - com.mesibo.api:mesibo@2.7.19
+    - com.mesibo.api:mesibo@2.7.20
+    - com.mesibo.api:mesibo@2.7.21
+    - com.mesibo.api:mesibo@2.7.23
+    - com.mesibo.api:mesibo@2.7.6
+    - com.mesibo.api:mesibo@2.7.7
+    - com.mesibo.api:mesibo@2.7.8
+    - com.mesibo.api:mesibo@2.7.9
+    - com.mesibo.api:mesibo@2.8.0
+    - com.mesibo.api:mesibo@2.8.1
+    - com.mesibo.api:mesibo@2.8.2
+    - com.mesibo.api:mesibo@2.9.0
+    allOf:
+    - class:com.mesibo.api.Mesibo
+    - class:com.mesibo.api.MesiboCore
+    - class:com.mesibo.api.MesiboMessage
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mesibo/api/Mesibo;->initEx(Landroid/content/Context;)Z
+    - route: explicit
+      entryPoint: method:Lcom/mesibo/api/Mesibo;->start()I

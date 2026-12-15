@@ -1,0 +1,24 @@
+id: bnc.component.library
+name: BNC GIMAC Flutter component library
+category: flutter-library
+components:
+  com.bnc.gimac.android.bnccomponentlibrary.CallingPageFullNativeTransActivity: null
+  com.bnc.gimac.android.bnccomponentlibrary.CallingPageNativeTransActivity: null
+  com.bnc.gimac.android.bnccomponentlibrary.FlutterBaseActivity: null
+  com.bnc.gimac.android.bnccomponentlibrary.FlutterBaseStatusBarTransActivity: null
+  com.bnc.gimac.android.bnccomponentlibrary.FlutterBoostNativeActivity: null
+  com.bnc.gimac.android.bnccomponentlibrary.FlutterBoostNativeTransActivity: null
+  com.bnc.gimac.android.bnccomponentlibrary.service.FloatMeetingFullWindowServices: null
+  com.bnc.gimac.android.bnccomponentlibrary.service.FloatMeetingWindowServices: null
+variants:
+  standard:
+    sources:
+    - io.github.xy10483:bncComponentLib@1.0
+    - io.github.xy10483:bncComponentLib@1.1.0
+    - io.github.xy10483:bncComponentLib@1.1.1
+    - io.github.xy10483:bncComponentLib@1.1.2
+    - io.github.xy10483:bncComponentLib@1.1.3
+    allOf:
+    - class:com.bnc.gimac.android.bnccomponentlibrary.FlutterBoostNativeActivity
+    - class:com.bnc.gimac.android.bnccomponentlibrary.boost.MyFlutterBoostDelegate
+    - class:com.bnc.gimac.android.bnccomponentlibrary.manager.FlutterHelper

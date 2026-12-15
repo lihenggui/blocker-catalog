@@ -1,0 +1,21 @@
+id: httpmonitor
+name: HTTP Monitor
+category: network-monitoring
+components:
+  jm.droid.lib.httpmonitor.ui.HttpDetailActivity: null
+  jm.droid.lib.httpmonitor.ui.HttpMonitorActivity: null
+variants:
+  standard:
+    sources:
+    - io.github.jiangjm424:httpmonitor@0.0.2
+    - io.github.jiangjm424:httpmonitor@0.0.3
+    - io.github.jiangjm424:httpmonitor@0.0.4
+    - io.github.jiangjm424:httpmonitor@0.0.5
+    - io.github.jiangjm424:httpmonitor@2.0.0
+    allOf:
+    - class:jm.droid.lib.httpmonitor.core.HttpDataTool
+    - class:jm.droid.lib.httpmonitor.core.HttpMonitorInterceptor
+    - class:jm.droid.lib.httpmonitor.ui.HttpMonitorActivity
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:jm.droid.lib.httpmonitor.core.HttpMonitorProvider

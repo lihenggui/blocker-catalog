@@ -1,0 +1,23 @@
+id: io.dolby.sdk
+name: Dolby.io Communications SDK
+category: communications
+components:
+  com.voxeet.sdk.services.screenshare.ScreenCapturerService: null
+variants:
+  standard:
+    sources:
+    - io.dolby:sdk@3.10.0
+    - io.dolby:sdk@3.10.1
+    - io.dolby:sdk@3.11.0
+    - io.dolby:sdk@3.8.1
+    - io.dolby:sdk@3.8.2
+    - io.dolby:sdk@3.8.3
+    - io.dolby:sdk@3.8.3-beta.1
+    - io.dolby:sdk@3.8.4
+    - io.dolby:sdk@3.8.5
+    - io.dolby:sdk@3.9.0
+    - io.dolby:sdk@3.9.0-beta.1
+    allOf:
+    - class:com.voxeet.sdk.media.MediaSDK
+    - class:com.voxeet.sdk.services.ConferenceService
+    - class:com.voxeet.sdk.services.SessionService

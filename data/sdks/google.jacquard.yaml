@@ -1,0 +1,18 @@
+id: google.jacquard
+name: Google Jacquard SDK
+category: bluetooth-wearable
+components:
+  com.google.android.jacquard.sdk.SdkInitProvider: null
+variants:
+  standard:
+    sources:
+    - com.google.jacquard:jacquard-sdk@0.1.0
+    - com.google.jacquard:jacquard-sdk@0.2.0
+    - com.google.jacquard:jacquard-sdk@1.0.0
+    allOf:
+    - class:com.google.android.jacquard.sdk.BleGattCallback
+    - class:com.google.android.jacquard.sdk.JacquardManager
+    - class:com.google.android.jacquard.sdk.JacquardManagerImpl
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.google.android.jacquard.sdk.SdkInitProvider

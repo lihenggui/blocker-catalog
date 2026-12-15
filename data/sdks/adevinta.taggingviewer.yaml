@@ -1,0 +1,21 @@
+id: adevinta.taggingviewer
+name: Adevinta Tagging Viewer
+category: debugging
+components:
+  com.adevinta.android.taggingviewer.DetailedTaggingActivity: null
+variants:
+  standard:
+    sources:
+    - com.adevinta.android:tagging-viewer@0.0.1
+    - com.adevinta.android:tagging-viewer@0.0.2
+    - com.adevinta.android:tagging-viewer@0.0.3
+    - com.adevinta.android:tagging-viewer@0.0.4
+    - com.adevinta.android:tagging-viewer@0.0.5
+    - com.adevinta.android:tagging-viewer@0.0.6
+    allOf:
+    - class:com.adevinta.android.taggingviewer.TaggingViewer
+    - class:com.adevinta.android.taggingviewer.internal.TaggingConfig
+    - class:com.adevinta.android.taggingviewer.internal.TrackingDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.adevinta.android.taggingviewer.internal.TaggingViewerInitProvider

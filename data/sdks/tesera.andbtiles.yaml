@@ -1,0 +1,19 @@
+id: tesera.andbtiles
+name: Tesera Andbtiles
+category: offline-maps
+components:
+  com.tesera.andbtiles.services.DownloadService: null
+  com.tesera.andbtiles.services.HarvesterService: null
+variants:
+  standard:
+    sources:
+    - com.tesera.andbtiles:library@1.0.1
+    - com.tesera.andbtiles:library@1.0.2
+    - com.tesera.andbtiles:library@1.0.3
+    - com.tesera.andbtiles:library@1.0.4
+    - com.tesera.andbtiles:library@1.0.5
+    - com.tesera.andbtiles:library@1.0.6
+    allOf:
+    - class:com.tesera.andbtiles.databases.MBTilesDatabase
+    - class:com.tesera.andbtiles.pojos.TileJson
+    - class:com.tesera.andbtiles.services.HarvesterService

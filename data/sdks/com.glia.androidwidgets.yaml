@@ -1,0 +1,48 @@
+id: com.glia.androidwidgets
+name: Glia Android Widgets SDK
+category: customer-support
+components:
+  com.glia.widgets.callvisualizer.EndScreenSharingActivity: null
+  com.glia.widgets.core.chathead.ChatHeadService: null
+  com.glia.widgets.core.notification.NotificationActionReceiver: null
+  com.glia.widgets.core.notification.NotificationRemovalService: null
+  com.glia.widgets.core.screensharing.MediaProjectionService: null
+  com.glia.widgets.entrywidget.EntryWidgetActivity: null
+  com.glia.widgets.filepreview.ui.FilePreviewActivity: null
+  com.glia.widgets.filepreview.ui.ImagePreviewActivity: null
+  com.glia.widgets.helper.DialogHolderActivity: null
+  com.glia.widgets.internal.notification.device.CallForegroundService: null
+  com.glia.widgets.messagecenter.MessageCenterActivity: null
+  com.glia.widgets.push.notifications.PushClickHandlerActivity: null
+  com.glia.widgets.survey.SurveyActivity: null
+  com.glia.widgets.webbrowser.WebBrowserActivity: null
+variants:
+  standard:
+    sources:
+    - com.glia:android-widgets@2.8.2
+    - com.glia:android-widgets@2.8.3
+    - com.glia:android-widgets@3.0.0
+    - com.glia:android-widgets@3.0.1
+    - com.glia:android-widgets@3.1.0
+    - com.glia:android-widgets@3.1.1
+    - com.glia:android-widgets@3.1.2
+    - com.glia:android-widgets@3.2.0
+    - com.glia:android-widgets@3.2.2
+    - com.glia:android-widgets@3.3.0
+    - com.glia:android-widgets@3.3.1
+    - com.glia:android-widgets@3.3.2
+    - com.glia:android-widgets@3.3.3
+    - com.glia:android-widgets@3.4.0
+    - com.glia:android-widgets@3.5.0
+    - com.glia:android-widgets@3.5.1
+    - com.glia:android-widgets@3.5.2
+    - com.glia:android-widgets@3.5.3
+    - com.glia:android-widgets@3.5.4
+    - com.glia:android-widgets@3.5.5
+    allOf:
+    - class:com.glia.widgets.GliaWidgets
+    - class:com.glia.widgets.chat.ChatManager
+    - class:com.glia.widgets.di.GliaCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/glia/widgets/GliaWidgets;->init(Lcom/glia/widgets/GliaWidgetsConfig;)V

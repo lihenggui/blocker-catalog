@@ -1,0 +1,26 @@
+id: com.voxeet.uxkit
+name: Dolby.io UX Kit
+category: communications
+components:
+  com.voxeet.uxkit.manifests.UXKitManifestComponent: null
+variants:
+  standard:
+    sources:
+    - io.dolby:uxkit@3.7.3
+    - io.dolby:uxkit@3.7.4
+    - io.dolby:uxkit@3.7.5
+    - io.dolby:uxkit@3.7.6
+    - io.dolby:uxkit@3.8.0
+    - io.dolby:uxkit@3.8.1
+    - io.dolby:uxkit@3.8.2
+    - io.dolby:uxkit@3.8.3
+    - io.dolby:uxkit@3.8.4
+    - io.dolby:uxkit@3.8.5
+    - io.dolby:uxkit@3.9.0
+    allOf:
+    - class:com.voxeet.uxkit.controllers.VoxeetToolkit
+    - class:com.voxeet.uxkit.implementation.VoxeetConferenceView
+    - class:com.voxeet.uxkit.implementation.VoxeetParticipantView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/voxeet/uxkit/controllers/VoxeetToolkit;->initialize(Landroid/app/Application;Lorg/greenrobot/eventbus/EventBus;)Lcom/voxeet/uxkit/controllers/VoxeetToolkit;

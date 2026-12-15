@@ -1,0 +1,35 @@
+id: pushwoosh.huawei
+name: Pushwoosh Huawei Push Integration
+category: push-notifications
+components:
+  com.pushwoosh.huawei.PushwooshHmsMessagingService: null
+variants:
+  standard:
+    sources:
+    - com.pushwoosh:pushwoosh-huawei@6.10.0
+    - com.pushwoosh:pushwoosh-huawei@6.10.1
+    - com.pushwoosh:pushwoosh-huawei@6.10.2
+    - com.pushwoosh:pushwoosh-huawei@6.11.0
+    - com.pushwoosh:pushwoosh-huawei@6.11.1
+    - com.pushwoosh:pushwoosh-huawei@6.12.0
+    - com.pushwoosh:pushwoosh-huawei@6.13.0
+    - com.pushwoosh:pushwoosh-huawei@6.14.0
+    - com.pushwoosh:pushwoosh-huawei@6.15.0
+    - com.pushwoosh:pushwoosh-huawei@6.15.1
+    - com.pushwoosh:pushwoosh-huawei@6.16.0
+    - com.pushwoosh:pushwoosh-huawei@6.17.0
+    - com.pushwoosh:pushwoosh-huawei@6.17.1
+    - com.pushwoosh:pushwoosh-huawei@6.7.26
+    - com.pushwoosh:pushwoosh-huawei@6.9.0
+    - com.pushwoosh:pushwoosh-huawei@6.9.1
+    - com.pushwoosh:pushwoosh-huawei@6.9.2
+    - com.pushwoosh:pushwoosh-huawei@6.9.3
+    - com.pushwoosh:pushwoosh-huawei@6.9.4
+    - com.pushwoosh:pushwoosh-huawei@6.9.5
+    - com.pushwoosh:pushwoosh-huawei@6.9.6
+    allOf:
+    - class:com.pushwoosh.huawei.PushwooshHmsHelper
+    - class:com.pushwoosh.huawei.internal.registrar.HuaweiPushRegistrar
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pushwoosh.huawei.HuaweiInitProvider

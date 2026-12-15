@@ -1,0 +1,34 @@
+id: itachi1706.appupdater
+name: Itachi1706 AppUpdater
+category: app-updater
+components:
+  com.itachi1706.appupdater.DebugInfoActivity: null
+  com.itachi1706.appupdater.NewUpdateActivity: null
+  com.itachi1706.appupdater.ViewLogsActivity: null
+variants:
+  standard:
+    sources:
+    - com.itachi1706.appupdater:appupdater@2.2.3
+    - com.itachi1706.appupdater:appupdater@2.2.4
+    - com.itachi1706.appupdater:appupdater@2.3.0
+    - com.itachi1706.appupdater:appupdater@2.4.0
+    - com.itachi1706.appupdater:appupdater@2.4.1
+    - com.itachi1706.appupdater:appupdater@2.4.2
+    - com.itachi1706.appupdater:appupdater@2.4.3
+    - com.itachi1706.appupdater:appupdater@2.5.0
+    - com.itachi1706.appupdater:appupdater@2.5.1
+    - com.itachi1706.appupdater:appupdater@3.0.0
+    - com.itachi1706.appupdater:appupdater@3.0.1
+    - com.itachi1706.appupdater:appupdater@3.0.2
+    - com.itachi1706.appupdater:appupdater@3.0.3
+    - com.itachi1706.appupdater:appupdater@3.0.4
+    - com.itachi1706.appupdater:appupdater@4.0.0
+    - com.itachi1706.appupdater:appupdater@4.0.1
+    - com.itachi1706.appupdater:appupdater@4.1.0
+    - com.itachi1706.appupdater:appupdater@4.1.1
+    - com.itachi1706.appupdater:appupdater@4.2.0
+    - com.itachi1706.appupdater:appupdater@4.2.1
+    allOf:
+    - class:com.itachi1706.appupdater.internal.AppUpdateChecker
+    - class:com.itachi1706.appupdater.object.AppUpdateObject
+    - class:com.itachi1706.appupdater.utils.UpdaterHelper

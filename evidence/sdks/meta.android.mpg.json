@@ -1,0 +1,27 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.plugin.233:233-pay",
+      "namespace": "com.meta.android.mpg",
+      "declarations": [
+        "class:com.meta.android.mpg.common.MetaApi",
+        "class:com.meta.android.mpg.initialize.InitCallback",
+        "method:Lcom/meta/android/mpg/common/MetaApi;->initMetaSdk(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/meta/android/mpg/initialize/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.meta.android.mpg.assistant.feature.record.permission.ScreenCapturePermissionActivity",
+        "component:activity:com.meta.android.mpg.authorize.entry.MetaSdkEntryActivity",
+        "component:activity:com.meta.android.mpg.initialize.internal.feature.agreement.UserAgreementActivity",
+        "component:activity:com.meta.android.mpg.initialize.internal.feature.maintenance.SystemMaintenanceActivity",
+        "component:activity:com.meta.android.mpg.initialize.internal.feature.update.UpdateDialogActivity",
+        "component:activity:com.meta.android.mpg.web.MpgWebActivity",
+        "component:service:com.meta.android.mpg.assistant.feature.record.ScreenRecorderService"
+      ],
+      "versions": {
+        "3.2.11": "0fc7b7dceea9c0a5cda561d3acab6a029ef3c16b9d5352cb9c66b58070302feb",
+        "3.2.16": "f5c481db06324333de54d0423cfb22daaff3173e6926cd7ca067601e82a50897",
+        "3.2.18": "2cb61d3c26b992dc53283d908f3bffe4bee5322c1fc28e88a9adb24c234deb85"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+id: com.facebook.accountkit
+name: Facebook Account Kit
+category: authentication
+components:
+  com.facebook.accountkit.ui.AccountKitActivity: null
+  com.facebook.accountkit.ui.AccountKitEmailRedirectActivity: null
+variants:
+  standard:
+    sources:
+    - com.facebook.android:account-kit-sdk@4.22.1
+    - com.facebook.android:account-kit-sdk@4.23.0
+    - com.facebook.android:account-kit-sdk@4.24.0
+    - com.facebook.android:account-kit-sdk@4.25.0
+    - com.facebook.android:account-kit-sdk@4.26.0
+    - com.facebook.android:account-kit-sdk@4.27.0
+    - com.facebook.android:account-kit-sdk@4.28.0
+    - com.facebook.android:account-kit-sdk@4.29.0
+    - com.facebook.android:account-kit-sdk@4.30.0
+    - com.facebook.android:account-kit-sdk@4.31.0
+    - com.facebook.android:account-kit-sdk@4.32.0
+    - com.facebook.android:account-kit-sdk@4.33.0
+    - com.facebook.android:account-kit-sdk@4.34.0
+    - com.facebook.android:account-kit-sdk@4.35.0
+    - com.facebook.android:account-kit-sdk@4.36.0
+    - com.facebook.android:account-kit-sdk@4.37.0
+    - com.facebook.android:account-kit-sdk@4.39.0
+    - com.facebook.android:account-kit-sdk@5.0.0
+    - com.facebook.android:account-kit-sdk@5.2.0
+    - com.facebook.android:account-kit-sdk@5.4.0
+    allOf:
+    - class:com.facebook.accountkit.AccountKit
+    - class:com.facebook.accountkit.LoginModel
+    - class:com.facebook.accountkit.ui.LoginFlowManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.facebook.accountkit.internal.AccountKitInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/facebook/accountkit/AccountKit;->initialize(Landroid/content/Context;)V

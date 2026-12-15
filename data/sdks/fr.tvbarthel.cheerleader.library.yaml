@@ -1,0 +1,18 @@
+id: fr.tvbarthel.cheerleader.library
+name: Cheerleader SoundCloud library
+category: audio-playback
+components:
+  fr.tvbarthel.cheerleader.library.media.MediaSessionReceiver: null
+  fr.tvbarthel.cheerleader.library.player.PlaybackService: null
+  fr.tvbarthel.cheerleader.library.player.PlayerReceiver: null
+variants:
+  standard:
+    sources:
+    - fr.tvbarthel.cheerleader:library@0.1.1
+    - fr.tvbarthel.cheerleader:library@1.0.0
+    - fr.tvbarthel.cheerleader:library@1.0.1
+    - fr.tvbarthel.cheerleader:library@1.0.2
+    allOf:
+    - class:fr.tvbarthel.cheerleader.library.client.CheerleaderClient
+    - class:fr.tvbarthel.cheerleader.library.offline.Offliner
+    - class:fr.tvbarthel.cheerleader.library.player.CheerleaderPlayer

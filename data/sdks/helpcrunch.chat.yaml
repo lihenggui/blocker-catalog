@@ -1,0 +1,48 @@
+id: helpcrunch.chat
+name: HelpCrunch Chat SDK
+category: customer-support
+components:
+  com.helpcrunch.library.core.HcMessageReplyReceiver: null
+  com.helpcrunch.library.core.HcMessageSenderService: null
+  com.helpcrunch.library.ui.screens.knowledge_base.article.HcKbArticleActivity: null
+  com.helpcrunch.library.ui.screens.main.HelpCrunchMainActivity: null
+  com.helpcrunch.library.ui.screens.previewer_image.HCImagePreviewerActivity: null
+  com.helpcrunch.library.ui.screens.previewer_video.HCVideoPreviewerActivity: null
+  com.helpcrunch.library.ui.screens.previewer_web_content.HCWebContentPreviewerActivity: null
+  com.helpcrunch.library.utils.audio.HcAudioPlaybackService: null
+variants:
+  standard:
+    sources:
+    - com.helpcrunch:chat-sdk@3.3.2
+    - com.helpcrunch:chat-sdk@3.3.3
+    - com.helpcrunch:chat-sdk@3.3.4
+    - com.helpcrunch:chat-sdk@3.3.5
+    - com.helpcrunch:chat-sdk@3.3.6
+    - com.helpcrunch:chat-sdk@3.3.7
+    - com.helpcrunch:chat-sdk@3.3.8
+    - com.helpcrunch:chat-sdk@3.3.9
+    - com.helpcrunch:chat-sdk@3.4.0
+    - com.helpcrunch:chat-sdk@3.4.1
+    - com.helpcrunch:chat-sdk@3.4.2
+    - com.helpcrunch:chat-sdk@3.4.3
+    - com.helpcrunch:chat-sdk@3.4.4
+    - com.helpcrunch:chat-sdk@3.4.5
+    - com.helpcrunch:chat-sdk@3.4.6
+    - com.helpcrunch:chat-sdk@3.4.7
+    - com.helpcrunch:chat-sdk@3.4.8
+    - com.helpcrunch:chat-sdk@3.4.9
+    - com.helpcrunch:chat-sdk@3.5.0
+    - com.helpcrunch:chat-sdk@3.5.1
+    allOf:
+    - class:com.helpcrunch.library.core.HelpCrunch
+    - class:com.helpcrunch.library.core.models.user.HCUser
+    - class:com.helpcrunch.library.core.options.HCOptions
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpcrunch/library/core/HelpCrunch;->initialize(Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/helpcrunch/library/core/HelpCrunch;->initialize(Ljava/lang/String;ILjava/lang/String;Lcom/helpcrunch/library/core/models/user/HCUser;)V
+    - route: explicit
+      entryPoint: method:Lcom/helpcrunch/library/core/HelpCrunch;->initialize(Ljava/lang/String;ILjava/lang/String;Lcom/helpcrunch/library/core/models/user/HCUser;Lcom/helpcrunch/library/core/options/HCOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/helpcrunch/library/core/HelpCrunch;->initialize(Ljava/lang/String;ILjava/lang/String;Lcom/helpcrunch/library/core/models/user/HCUser;Lcom/helpcrunch/library/core/options/HCOptions;Lcom/helpcrunch/library/core/Callback;)V

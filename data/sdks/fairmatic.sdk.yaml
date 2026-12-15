@@ -1,0 +1,27 @@
+id: fairmatic.sdk
+name: Fairmatic SDK
+category: driving
+components:
+  com.fairmatic.sdk.ZendriveBroadcastReceiverImpl: null
+  com.fairmatic.sdk.zendrive.ZendriveBroadcastReceiverImpl: null
+variants:
+  standard:
+    sources:
+    - com.fairmatic:sdk@1.0.1
+    - com.fairmatic:sdk@1.0.2
+    - com.fairmatic:sdk@1.0.3
+    - com.fairmatic:sdk@1.0.4
+    - com.fairmatic:sdk@1.0.5
+    - com.fairmatic:sdk@2.0.0
+    - com.fairmatic:sdk@2.1.0
+    - com.fairmatic:sdk@3.0.0
+    - com.fairmatic:sdk@3.0.1
+    - com.fairmatic:sdk@3.0.2
+    - com.fairmatic:sdk@3.0.3
+    - com.fairmatic:sdk@3.1.0
+    - com.fairmatic:sdk@3.1.1
+    - com.fairmatic:sdk@3.1.2
+    allOf:
+    - class:com.fairmatic.sdk.Fairmatic
+    - class:com.fairmatic.sdk.classes.FairmaticConfiguration
+    - class:com.fairmatic.sdk.classes.FairmaticOperationCallback

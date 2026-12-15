@@ -1,0 +1,18 @@
+id: fib.payment
+name: FIB Payments SDK
+category: payments
+components:
+  com.lawrencespring.payment.application.PaymentSDKContentProvider: null
+variants:
+  standard:
+    sources:
+    - iq.fib.payments:fib_payment_sdk@1.0.0
+    - iq.fib.payments:fib_payment_sdk@1.1.0
+    - iq.fib.payments:fib_payment_sdk@1.1.1
+    allOf:
+    - class:com.lawrencespring.payment.adapter.exposer.payWithFIB.PayWithFIB
+    - class:com.lawrencespring.payment.framework.exposer.payWithFIB.PaymentListener
+    - class:com.lawrencespring.payment.framework.exposer.payWithFIB.PaymentStatus
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.lawrencespring.payment.application.PaymentSDKContentProvider

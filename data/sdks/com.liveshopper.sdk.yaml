@@ -1,0 +1,14 @@
+id: com.liveshopper.sdk
+name: LiveShopper SDK
+category: mobile-insights
+components:
+  com.liveshopper.sdk.internal.app.LSInitProvider: null
+  com.liveshopper.sdk.internal.app.LSJobScheduler: null
+variants:
+  standard:
+    sources:
+    - com.liveshopper.sdk:sdk@0.0.1
+    - com.liveshopper.sdk:sdk@0.0.2
+    allOf:
+    - class:com.liveshopper.sdk.LiveShopperSDK
+    - class:com.liveshopper.sdk.internal.services.TrackingService

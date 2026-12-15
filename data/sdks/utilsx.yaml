@@ -1,0 +1,35 @@
+id: utilsx
+name: AndroidUtilCode
+category: android-utility-library
+components:
+  com.helper.utils.MessengerUtils$ServerService: null
+  com.helper.utils.PermissionUtils$PermissionActivity: null
+variants:
+  standard:
+    sources:
+    - com.github.luning-l:UtilsX@0.0.12
+    - com.github.luning-l:UtilsX@0.0.13
+    - com.github.luning-l:UtilsX@0.0.14
+    - com.github.luning-l:UtilsX@0.0.15
+    - com.github.luning-l:UtilsX@0.0.16
+    - com.github.luning-l:UtilsX@0.0.17
+    - com.github.luning-l:UtilsX@0.0.18
+    - com.github.luning-l:UtilsX@0.0.19
+    - com.github.luning-l:UtilsX@0.0.20
+    - com.github.luning-l:UtilsX@0.0.21
+    - com.github.luning-l:UtilsX@0.0.22
+    - com.github.luning-l:UtilsX@0.0.23
+    - com.github.luning-l:UtilsX@0.0.24
+    - com.github.luning-l:UtilsX@0.0.25
+    - com.github.luning-l:UtilsX@0.0.26
+    - com.github.luning-l:UtilsX@0.0.27
+    - com.github.luning-l:UtilsX@0.0.28
+    - com.github.luning-l:UtilsX@0.0.29
+    - com.github.luning-l:UtilsX@0.0.30
+    allOf:
+    - class:com.helper.utils.FileUtils
+    - class:com.helper.utils.Utils
+    - class:com.helper.utils.UtilsBridge
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.helper.utils.UtilsFileProvider

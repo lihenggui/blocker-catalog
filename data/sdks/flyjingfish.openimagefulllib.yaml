@@ -1,0 +1,31 @@
+id: flyjingfish.openimagefulllib
+name: FlyJingFish OpenImage Full Library
+category: image-viewer
+variants:
+  standard:
+    sources:
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.3
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.4
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.5
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.6
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.7
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.8
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.2.9
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.2
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.3
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.4
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.5
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.6
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.7
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.8
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.3.9
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.4.0
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.4.1
+    - io.github.FlyJingFish.OpenImage:OpenImageFullLib@2.4.2
+    allOf:
+    - class:com.flyjingfish.openimagefulllib.GSYVideoPlayerManager
+    - class:com.flyjingfish.openimagefulllib.OpenImageGSYVideoHelper
+    - class:com.flyjingfish.openimagefulllib.VideoFragmentCreateImpl
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.flyjingfish.openimagefulllib.OpenImageFullInitProvider

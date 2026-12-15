@@ -1,0 +1,11 @@
+id: hypers.hcmagent
+name: Hypers Consent Manager
+category: consent-management
+variants:
+  standard:
+    sources:
+    - com.hypers.analytics:hcm-agent@1.0.0
+    allOf:
+    - class:com.hypers.analytics.hcmagent.HCMAgent
+    - class:com.hypers.analytics.hcmagent.HCMBuildCallback
+    - class:com.hypers.analytics.hcmagent.HCMConfigOptions

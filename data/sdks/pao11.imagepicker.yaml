@@ -1,0 +1,19 @@
+id: pao11.imagepicker
+name: Pao11 ImagePicker
+category: image-picker
+components:
+  com.pao11.imagepicker.ui.ImageBaseActivity: null
+  com.pao11.imagepicker.ui.ImageCropActivity: null
+  com.pao11.imagepicker.ui.ImageGridActivity: null
+  com.pao11.imagepicker.ui.ImagePreviewActivity: null
+  com.pao11.imagepicker.ui.ImagePreviewDelActivity: null
+  com.pao11.imagepicker.ui.VideoGridActivity: null
+variants:
+  standard:
+    sources:
+    - io.github.pao11:image-picker@3.0.0
+    - io.github.pao11:image-picker@3.1.0
+    allOf:
+    - class:com.pao11.imagepicker.ImagePicker
+    - class:com.pao11.imagepicker.bean.ImageItem
+    - class:com.pao11.imagepicker.ui.ImageGridActivity

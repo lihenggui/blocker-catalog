@@ -1,0 +1,25 @@
+id: zeoflow.memo
+name: ZeoFlow Memo
+category: key-value-storage
+variants:
+  standard:
+    sources:
+    - com.zeoflow:memo@1.0.0
+    - com.zeoflow:memo@1.1.0
+    - com.zeoflow:memo@1.1.1
+    - com.zeoflow:memo@1.1.2
+    - com.zeoflow:memo@1.1.3
+    - com.zeoflow:memo@1.1.4
+    - com.zeoflow:memo@1.1.5
+    - com.zeoflow:memo@1.1.6
+    - com.zeoflow:memo@1.1.7
+    - com.zeoflow:memo@1.2.0
+    allOf:
+    - class:com.zeoflow.memo.Memo
+    - class:com.zeoflow.memo.MemoBuilder
+    - class:com.zeoflow.memo.SharedPreferencesStorage
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.zeoflow.memo.InitProvider
+    - route: explicit
+      entryPoint: method:Lcom/zeoflow/memo/Memo;->init(Landroid/content/Context;)Lcom/zeoflow/memo/MemoBuilder;

@@ -1,0 +1,33 @@
+id: scandit.datacapture.text
+name: Scandit Data Capture Text
+category: text-recognition
+variants:
+  standard:
+    sources:
+    - com.scandit.datacapture:text@6.26.0
+    - com.scandit.datacapture:text@6.26.0-beta.1
+    - com.scandit.datacapture:text@6.26.0-beta.2
+    - com.scandit.datacapture:text@6.27.0
+    - com.scandit.datacapture:text@6.27.1
+    - com.scandit.datacapture:text@6.27.2
+    - com.scandit.datacapture:text@6.28.0
+    - com.scandit.datacapture:text@6.28.0-beta.1
+    - com.scandit.datacapture:text@6.28.0-beta.2
+    - com.scandit.datacapture:text@6.28.1
+    - com.scandit.datacapture:text@6.28.10
+    - com.scandit.datacapture:text@6.28.11
+    - com.scandit.datacapture:text@6.28.2
+    - com.scandit.datacapture:text@6.28.3
+    - com.scandit.datacapture:text@6.28.4
+    - com.scandit.datacapture:text@6.28.5
+    - com.scandit.datacapture:text@6.28.6
+    - com.scandit.datacapture:text@6.28.7
+    - com.scandit.datacapture:text@6.28.8
+    - com.scandit.datacapture:text@6.28.9
+    allOf:
+    - class:com.scandit.datacapture.text.capture.TextCapture
+    - class:com.scandit.datacapture.text.capture.TextCaptureSettings
+    - class:com.scandit.datacapture.text.data.CapturedText
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.scandit.datacapture.text.internal.sdk.init.TextLibraryLoaderContentProvider

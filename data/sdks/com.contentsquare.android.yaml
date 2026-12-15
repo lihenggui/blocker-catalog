@@ -1,0 +1,21 @@
+id: com.contentsquare.android
+name: Contentsquare Android SDK
+category: analytics
+components:
+  com.contentsquare.android.internal.clientmode.activationdialog.ActivationActivity: null
+  com.contentsquare.android.internal.clientmode.deactivationdialog.DeactivationActivity: null
+  com.contentsquare.android.internal.clientmode.fab.ClientModeLauncherActivity: null
+  com.contentsquare.android.internal.clientmode.fab.ClientModeService: null
+  com.contentsquare.android.internal.clientmode.tutorial.ClientModeTutorialActivity: null
+variants:
+  standard:
+    sources:
+    - com.contentsquare.android.v1:library@2.0.1
+    - com.contentsquare.android.v1:library@2.1.3
+    allOf:
+    - class:com.contentsquare.android.ContentSquare
+    - class:com.contentsquare.android.api.CsWebViewManager
+    - class:com.contentsquare.android.api.Currencies
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.contentsquare.android.AutoStart

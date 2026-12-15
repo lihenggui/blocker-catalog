@@ -1,0 +1,38 @@
+id: com.toast.android.gamebase
+name: NHN Cloud Gamebase
+category: game-services
+components:
+  com.toast.android.gamebase.auth.activity.MemberWebViewLoginActivity: null
+  com.toast.android.gamebase.webview.WebViewActivity: null
+variants:
+  standard:
+    sources:
+    - com.toast.android.gamebase:gamebase-sdk@2.70.0
+    - com.toast.android.gamebase:gamebase-sdk@2.70.1
+    - com.toast.android.gamebase:gamebase-sdk@2.71.0
+    - com.toast.android.gamebase:gamebase-sdk@2.71.1
+    - com.toast.android.gamebase:gamebase-sdk@2.71.2
+    - com.toast.android.gamebase:gamebase-sdk@2.72.0
+    - com.toast.android.gamebase:gamebase-sdk@2.73.0
+    - com.toast.android.gamebase:gamebase-sdk@2.73.1
+    - com.toast.android.gamebase:gamebase-sdk@2.75.0
+    - com.toast.android.gamebase:gamebase-sdk@2.75.1
+    - com.toast.android.gamebase:gamebase-sdk@2.76.0
+    - com.toast.android.gamebase:gamebase-sdk@2.77.0
+    - com.toast.android.gamebase:gamebase-sdk@2.78.0
+    - com.toast.android.gamebase:gamebase-sdk@2.79.0
+    - com.toast.android.gamebase:gamebase-sdk@2.80.0
+    - com.toast.android.gamebase:gamebase-sdk@2.80.1
+    - com.toast.android.gamebase:gamebase-sdk@2.80.2
+    - com.toast.android.gamebase:gamebase-sdk@2.81.0
+    - com.toast.android.gamebase:gamebase-sdk@2.82.0
+    - com.toast.android.gamebase:gamebase-sdk@2.83.0
+    allOf:
+    - class:com.toast.android.gamebase.GamebaseAuth
+    - class:com.toast.android.gamebase.GamebaseConfiguration
+    - class:com.toast.android.gamebase.GamebaseCore
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.toast.android.gamebase.GamebaseInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/toast/android/gamebase/Gamebase;->initialize(Landroid/app/Activity;Lcom/toast/android/gamebase/GamebaseConfiguration;Lcom/toast/android/gamebase/GamebaseDataCallback;)V

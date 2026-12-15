@@ -1,0 +1,35 @@
+id: compdfkit.tools
+name: ComPDFKit Tools
+category: pdf-tools
+components:
+  com.compdfkit.tools.annotation.pdfproperties.pdfsignature.CAddSignatureActivity: null
+  com.compdfkit.tools.annotation.pdfproperties.pdfstamp.CAddCustomStampActivity: null
+  com.compdfkit.tools.common.pdf.CPDFDocumentActivity: null
+variants:
+  standard:
+    sources:
+    - com.compdf:compdfkit-tools@2.4.0
+    - com.compdf:compdfkit-tools@2.4.7
+    - com.compdf:compdfkit-tools@2.5.0
+    - com.compdf:compdfkit-tools@2.5.1
+    - com.compdf:compdfkit-tools@2.5.1.1
+    - com.compdf:compdfkit-tools@2.5.2
+    - com.compdf:compdfkit-tools@2.5.3
+    - com.compdf:compdfkit-tools@2.5.3.1
+    - com.compdf:compdfkit-tools@2.6.0
+    - com.compdf:compdfkit-tools@2.6.1
+    - com.compdf:compdfkit-tools@2.6.10
+    - com.compdf:compdfkit-tools@2.6.2
+    - com.compdf:compdfkit-tools@2.6.4
+    - com.compdf:compdfkit-tools@2.6.5
+    - com.compdf:compdfkit-tools@2.6.6
+    - com.compdf:compdfkit-tools@2.6.7
+    - com.compdf:compdfkit-tools@2.6.8
+    - com.compdf:compdfkit-tools@2.6.9
+    - com.compdf:compdfkit-tools@3.0.0
+    - com.compdf:compdfkit-tools@3.0.1
+    - com.compdf:compdfkit-tools@3.0.2
+    allOf:
+    - class:com.compdfkit.tools.common.contextmenu.CPDFContextMenuHelper
+    - class:com.compdfkit.tools.common.pdf.CPDFDocumentActivity
+    - class:com.compdfkit.tools.common.utils.annotation.CPDFAnnotationManager

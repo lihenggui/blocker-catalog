@@ -1,0 +1,32 @@
+id: sobot.crm
+name: Sobot CRM SDK
+category: customer-management
+components:
+  com.sobot.crm.activity.SobotCRMActivity: null
+  com.sobot.crm.activity.SobotCreateCustomerActivity: null
+  com.sobot.crm.activity.SobotCustomerInfoActivity: null
+  com.sobot.crm.activity.SobotKickedActivity: null
+  com.sobot.crm.activity.SobotMergeCustomerActivity: null
+  com.sobot.crm.activity.SobotMergePreviewActivity: null
+  com.sobot.crm.activity.SobotTimeZoneActivity: null
+variants:
+  standard:
+    sources:
+    - com.sobot.crm:sobotcrm@1.0.0
+    - com.sobot.crm:sobotcrm@1.1.0
+    - com.sobot.crm:sobotcrm@1.2.0
+    - com.sobot.crm:sobotcrm@1.4.0
+    - com.sobot.crm:sobotcrm@1.5.0
+    - com.sobot.crm:sobotcrm@1.5.1
+    - com.sobot.crm:sobotcrm@2.0.0
+    - com.sobot.crm:sobotcrm@2.1.0
+    - com.sobot.crm:sobotcrm@2.1.1
+    - com.sobot.crm:sobotcrm@2.1.2
+    - com.sobot.crm:sobotcrm@2.1.3
+    allOf:
+    - class:com.sobot.crm.SobotCRMApi
+    - class:com.sobot.crm.activity.SobotCRMActivity
+    - class:com.sobot.crm.base.SobotCRMBaseActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sobot/crm/SobotCRMApi;->initWithHost(Landroid/app/Application;Ljava/lang/String;)V

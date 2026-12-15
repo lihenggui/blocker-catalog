@@ -1,0 +1,23 @@
+id: meta.android.mpg
+name: 233 MPG SDK
+category: game-sdk
+components:
+  com.meta.android.mpg.assistant.feature.record.ScreenRecorderService: null
+  com.meta.android.mpg.assistant.feature.record.permission.ScreenCapturePermissionActivity: null
+  com.meta.android.mpg.authorize.entry.MetaSdkEntryActivity: null
+  com.meta.android.mpg.initialize.internal.feature.agreement.UserAgreementActivity: null
+  com.meta.android.mpg.initialize.internal.feature.maintenance.SystemMaintenanceActivity: null
+  com.meta.android.mpg.initialize.internal.feature.update.UpdateDialogActivity: null
+  com.meta.android.mpg.web.MpgWebActivity: null
+variants:
+  standard:
+    sources:
+    - com.yodo1.plugin.233:233-pay@3.2.11
+    - com.yodo1.plugin.233:233-pay@3.2.16
+    - com.yodo1.plugin.233:233-pay@3.2.18
+    allOf:
+    - class:com.meta.android.mpg.common.MetaApi
+    - class:com.meta.android.mpg.initialize.InitCallback
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/meta/android/mpg/common/MetaApi;->initMetaSdk(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/meta/android/mpg/initialize/InitCallback;)V

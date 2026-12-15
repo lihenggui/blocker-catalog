@@ -1,0 +1,15 @@
+id: yibasan.lizhifm.permission
+name: Lizhi LzPermission
+category: permissions
+components:
+  com.yibasan.lizhifm.permission.bridge.BridgeActivity: null
+  com.yibasan.lizhifm.permission.bridge.DialogActivity: null
+variants:
+  standard:
+    sources:
+    - com.lizhifm.sdk.lzpermission:lzpermission-lib@1.8.0
+    - com.lizhifm.sdk.lzpermission:lzpermission-lib@1.8.13.1
+    allOf:
+    - class:com.yibasan.lizhifm.permission.LzPermission
+    - class:com.yibasan.lizhifm.permission.Permission
+    - class:com.yibasan.lizhifm.permission.bridge.RequestManager

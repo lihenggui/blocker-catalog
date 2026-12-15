@@ -1,0 +1,19 @@
+id: immomo.litebuild
+name: Immomo LiteBuild
+category: hotfix-framework
+variants:
+  standard:
+    sources:
+    - com.immomo.litebuild:build-lib@0.1.40
+    - com.immomo.litebuild:build-lib@0.1.5
+    - com.immomo.litebuild:build-lib@0.1.51
+    - com.immomo.litebuild:build-lib@0.1.56
+    allOf:
+    - class:com.immomo.litebuildlib.HotFixEngineWrapper
+    - class:com.immomo.litebuildlib.LiteBuild
+    - class:com.immomo.litebuildlib.LiteBuildResLoader
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.immomo.litebuildlib.LiteBuildProvider
+    - route: explicit
+      entryPoint: method:Lcom/immomo/litebuildlib/LiteBuild;->init(Landroid/content/Context;)V

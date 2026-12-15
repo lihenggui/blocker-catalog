@@ -1,0 +1,13 @@
+id: tesla.fastframework
+name: FastFramework
+category: android-framework
+components:
+  com.tesla.framework.common.util.network.NetworkReceiver: null
+variants:
+  standard:
+    sources:
+    - io.github.jerryliuinfo:FastFramework-library@1.0.0
+    allOf:
+    - class:com.tesla.framework.component.eventbus.FastBus
+    - class:com.tesla.framework.component.handler.FHandler
+    - class:com.tesla.framework.ui.activity.BaseActivity

@@ -1,0 +1,38 @@
+id: xtool
+name: XTool
+category: crash-and-network-reporting
+components:
+  com.linwei.tool.ui.ChooseModuleActivity: null
+  com.linwei.tool.ui.crash.CrashReporterActivity: null
+  com.linwei.tool.ui.crash.LogMessageActivity: null
+  com.linwei.tool.ui.network.AppLogDetailsActivity: null
+  com.linwei.tool.ui.network.HttpLogDetailsActivity: null
+  com.linwei.tool.ui.network.NetworkReporterActivity: null
+variants:
+  standard:
+    sources:
+    - io.github.weishuaidev:xtool@1.0.0
+    - io.github.weishuaidev:xtool@1.0.1
+    - io.github.weishuaidev:xtool@1.0.2
+    - io.github.weishuaidev:xtool@1.0.3
+    - io.github.weishuaidev:xtool@1.0.4
+    - io.github.weishuaidev:xtool@1.0.5
+    - io.github.weishuaidev:xtool@1.0.6
+    - io.github.weishuaidev:xtool@1.1.0
+    - io.github.weishuaidev:xtool@1.2.0
+    - io.github.weishuaidev:xtool@1.3.0
+    - io.github.weishuaidev:xtool@1.4.0
+    - io.github.weishuaidev:xtool@1.5.0
+    allOf:
+    - class:com.linwei.tool.XToolReporter
+    - class:com.linwei.tool.utils.CrashReporterExceptionHandler
+    - class:com.linwei.tool.utils.LoggingInterceptor
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.linwei.tool.XToolReporterInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/linwei/tool/XToolReporter;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/linwei/tool/XToolReporter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/linwei/tool/XToolReporter;->initBubbles(Landroid/app/Application;)V

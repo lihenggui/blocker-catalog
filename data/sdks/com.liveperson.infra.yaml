@@ -1,0 +1,32 @@
+id: com.liveperson.infra
+name: LivePerson Messaging SDK Infrastructure
+category: messaging-infrastructure
+components:
+  com.liveperson.infra.utils.LPInitProvider: null
+variants:
+  standard:
+    sources:
+    - com.liveperson.android:infra@5.22.0
+    - com.liveperson.android:infra@5.22.0-beta01
+    - com.liveperson.android:infra@5.23.0
+    - com.liveperson.android:infra@5.23.0-beta01
+    - com.liveperson.android:infra@5.23.1
+    - com.liveperson.android:infra@5.24.0
+    - com.liveperson.android:infra@5.24.1
+    - com.liveperson.android:infra@5.24.1-beta.1
+    - com.liveperson.android:infra@5.24.1-beta.2
+    - com.liveperson.android:infra@5.25.0
+    - com.liveperson.android:infra@5.25.1
+    - com.liveperson.android:infra@5.25.1-beta.1
+    - com.liveperson.android:infra@5.25.1-beta.2
+    - com.liveperson.android:infra@5.26.0
+    - com.liveperson.android:infra@5.26.0-beta.1
+    - com.liveperson.android:infra@5.26.1
+    - com.liveperson.android:infra@5.27.0
+    - com.liveperson.android:infra@5.27.1
+    - com.liveperson.android:infra@5.27.2
+    - com.liveperson.android:infra@5.28.0
+    allOf:
+    - class:com.liveperson.infra.ForegroundService
+    - class:com.liveperson.infra.Infra
+    - class:com.liveperson.infra.otel.LPTelemetryManager

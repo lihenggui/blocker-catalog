@@ -1,0 +1,35 @@
+id: fyber.fairbid
+name: Fyber FairBid
+category: advertising-mediation
+components:
+  com.fyber.fairbid.sdk.testsuite.views.TestSuiteActivity: null
+variants:
+  standard:
+    sources:
+    - com.fyber:fairbid-sdk@3.57.0
+    - com.fyber:fairbid-sdk@3.57.1
+    - com.fyber:fairbid-sdk@3.58.0
+    - com.fyber:fairbid-sdk@3.58.1
+    - com.fyber:fairbid-sdk@3.58.2
+    - com.fyber:fairbid-sdk@3.59.0
+    - com.fyber:fairbid-sdk@3.60.0
+    - com.fyber:fairbid-sdk@3.61.0
+    - com.fyber:fairbid-sdk@3.62.0
+    - com.fyber:fairbid-sdk@3.63.0
+    - com.fyber:fairbid-sdk@3.63.1
+    - com.fyber:fairbid-sdk@3.63.2
+    - com.fyber:fairbid-sdk@3.64.0
+    - com.fyber:fairbid-sdk@3.65.0
+    - com.fyber:fairbid-sdk@3.65.1
+    - com.fyber:fairbid-sdk@3.66.0
+    - com.fyber:fairbid-sdk@3.66.1
+    - com.fyber:fairbid-sdk@3.66.2
+    - com.fyber:fairbid-sdk@3.67.0
+    - com.fyber:fairbid-sdk@3.68.0
+    allOf:
+    - class:com.fyber.fairbid.sdk.mediation.FairBidListenerHandler
+    - class:com.fyber.fairbid.sdk.placements.PlacementsHandler
+    - class:com.fyber.fairbid.sdk.session.UserSessionManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/fyber/fairbid/sdk/extensions/unity3d/UnityHelper;->start(Ljava/lang/String;ILjava/lang/String;)V
