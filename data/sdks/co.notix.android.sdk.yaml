@@ -4,6 +4,9 @@ category: advertising
 capabilities:
 - kind: ad-serving
   allOf:
+  - class:co.notix.interstitial.NotixInterstitial$Companion
+- kind: ad-serving
+  allOf:
   - class:co.notix.lsi.LockScreenInterstitialWorker
 components:
   co.notix.appopen.AppOpenActivity: null

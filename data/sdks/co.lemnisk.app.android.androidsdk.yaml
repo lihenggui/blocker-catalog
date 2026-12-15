@@ -4,6 +4,9 @@ category: analytics
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:co.lemnisk.app.android.LemniskHelper
+- kind: behavior-analytics
+  allOf:
   - class:co.lemnisk.app.android.inapp.engine.events.InAppEventReporter
 components:
   co.lemnisk.app.android.AppDestroyCaptureService: null

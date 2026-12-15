@@ -18,14 +18,24 @@
         "2.0.0": {
           "classes": {
             "co.adcel.ads.mediation.adbanner.ProviderAdCel": null,
-            "co.adcel.ads.mediation.adbanner.ProviderRtb": null
+            "co.adcel.ads.mediation.adbanner.ProviderRtb": null,
+            "co.adcel.ads.rtb.RTBAd": "ce19a2d02825dbc6581227abab85c7e9e97d624ebb5b1ab7ef499ca20b7fa0fd"
           },
-          "paths": []
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lco/adcel/ads/rtb/RTBAd;->load()V",
+                "Lco/adcel/ads/rtb/RTBAd;->load(Ljava/lang/String;)V"
+              ]
+            }
+          ]
         },
         "2.0.4": {
           "classes": {
             "co.adcel.ads.mediation.adbanner.ProviderAdCel": "61d0c9288896789ed26ac1f8abbbd88dc98b315292813127901996a46760a3fc",
-            "co.adcel.ads.mediation.adbanner.ProviderRtb": null
+            "co.adcel.ads.mediation.adbanner.ProviderRtb": null,
+            "co.adcel.ads.rtb.RTBAd": "ce19a2d02825dbc6581227abab85c7e9e97d624ebb5b1ab7ef499ca20b7fa0fd"
           },
           "paths": [
             {
@@ -34,13 +44,21 @@
                 "Lco/adcel/ads/mediation/adbanner/ProviderAdCel;->loadNextAd()V",
                 "Lco/adcel/ads/rtb/BannerAdView;->load(Ljava/lang/String;)V"
               ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lco/adcel/ads/rtb/RTBAd;->load()V",
+                "Lco/adcel/ads/rtb/RTBAd;->load(Ljava/lang/String;)V"
+              ]
             }
           ]
         },
         "2.0.5": {
           "classes": {
             "co.adcel.ads.mediation.adbanner.ProviderAdCel": "61d0c9288896789ed26ac1f8abbbd88dc98b315292813127901996a46760a3fc",
-            "co.adcel.ads.mediation.adbanner.ProviderRtb": null
+            "co.adcel.ads.mediation.adbanner.ProviderRtb": null,
+            "co.adcel.ads.rtb.RTBAd": "ce19a2d02825dbc6581227abab85c7e9e97d624ebb5b1ab7ef499ca20b7fa0fd"
           },
           "paths": [
             {
@@ -48,6 +66,13 @@
               "path": [
                 "Lco/adcel/ads/mediation/adbanner/ProviderAdCel;->loadNextAd()V",
                 "Lco/adcel/ads/rtb/BannerAdView;->load(Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lco/adcel/ads/rtb/RTBAd;->load()V",
+                "Lco/adcel/ads/rtb/RTBAd;->load(Ljava/lang/String;)V"
               ]
             }
           ]
@@ -66,7 +91,8 @@
       "behavior": {
         "classes": {
           "co.adcel.ads.mediation.adbanner.ProviderAdCel": null,
-          "co.adcel.ads.mediation.adbanner.ProviderRtb": "540bfcb3fa4c633c5ed61e152cf561d721a5fbd33229ffe5068dde79cd71416f"
+          "co.adcel.ads.mediation.adbanner.ProviderRtb": "540bfcb3fa4c633c5ed61e152cf561d721a5fbd33229ffe5068dde79cd71416f",
+          "co.adcel.ads.rtb.RTBAd": "5380f20c0e3858d33be51e5bdb331baf0c003205ff2f75111702d30b97b5d062"
         },
         "paths": [
           {
@@ -74,6 +100,13 @@
             "path": [
               "Lco/adcel/ads/mediation/adbanner/ProviderRtb;->loadGAMAd(Ljava/util/Map;)V",
               "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lco/adcel/ads/rtb/RTBAd;->load()V",
+              "Lco/adcel/ads/rtb/RTBAd;->load(Ljava/lang/String;)V"
             ]
           }
         ]

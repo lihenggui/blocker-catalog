@@ -19,13 +19,15 @@
       "behaviorByVersion": {
         "1.2.5": {
           "classes": {
-            "ir.intrack.android.sdk.EventQueue": null
+            "ir.intrack.android.sdk.EventQueue": null,
+            "sdk.main.core.EventQueue": null
           },
           "paths": []
         },
         "2.0.0": {
           "classes": {
-            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980"
+            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980",
+            "sdk.main.core.EventQueue": null
           },
           "paths": [
             {
@@ -39,7 +41,8 @@
         },
         "2.1.0": {
           "classes": {
-            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980"
+            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980",
+            "sdk.main.core.EventQueue": null
           },
           "paths": [
             {
@@ -53,7 +56,8 @@
         },
         "2.2.0": {
           "classes": {
-            "ir.intrack.android.sdk.EventQueue": "2ff0674d0e429cea13f270da82957c616374ea628da3d8d630f46f708ef2bee0"
+            "ir.intrack.android.sdk.EventQueue": "2ff0674d0e429cea13f270da82957c616374ea628da3d8d630f46f708ef2bee0",
+            "sdk.main.core.EventQueue": null
           },
           "paths": [
             {
@@ -79,9 +83,18 @@
       ],
       "behavior": {
         "classes": {
-          "ir.intrack.android.sdk.EventQueue": null
+          "ir.intrack.android.sdk.EventQueue": null,
+          "sdk.main.core.EventQueue": "dcd48db3960f86ba05db9efb7ae064fd704822c74a150bffb70c590e2ea54af9"
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsdk/main/core/EventQueue;->recordEvent(Lsdk/main/core/Event;)V",
+              "Lsdk/main/core/SharedPref;->addEvent(Lsdk/main/core/Event;)V"
+            ]
+          }
+        ]
       },
       "versions": {
         "2.6.3": "63aeba24c563ab9c1e00a119d5043ecf07d07c7133d4f712e5680312e4527b09",
@@ -104,9 +117,18 @@
       ],
       "behavior": {
         "classes": {
-          "ir.intrack.android.sdk.EventQueue": null
+          "ir.intrack.android.sdk.EventQueue": null,
+          "sdk.main.core.EventQueue": "e5b6e1fa2fa2aa8ced6580ad00aae27cdc6c6a1e1fc6510d9a7fa22386ab78a6"
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsdk/main/core/EventQueue;->recordEvent(Lsdk/main/core/Event;)V",
+              "Lsdk/main/core/SharedPref;->addEvent(Lsdk/main/core/Event;)V"
+            ]
+          }
+        ]
       },
       "versions": {
         "3.0.1": "619499fd413b7fc8035742006147b9d6498fa5bfa1b00d1aece5ae9c41ab3fcb",

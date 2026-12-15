@@ -4,6 +4,9 @@ category: feature-management
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:io.hackle.android.ui.inappmessage.event.InAppMessageEventTracker
+- kind: behavior-analytics
+  allOf:
   - class:io.hackle.android.ui.inappmessage.event.track.InAppMessageEventTracker
 components:
   io.hackle.android.ui.explorer.activity.HackleUserExplorerActivity: null

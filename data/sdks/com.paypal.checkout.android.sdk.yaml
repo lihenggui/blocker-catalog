@@ -5,6 +5,9 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi
+- kind: behavior-analytics
+  allOf:
+  - class:com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository
 components:
   com.paypal.pyplcheckout.home.view.activities.PYPLHomeActivity: null
   com.paypal.pyplcheckout.home.view.activities.PYPLInitiateCheckoutActivity: null

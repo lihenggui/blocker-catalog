@@ -4,6 +4,9 @@ category: loyalty
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:ly.warp.sdk.utils.managers.WarplyAnalyticsManager
+- kind: behavior-analytics
+  allOf:
   - class:ly.warp.sdk.views.adapters.mix.CampaignsMixTracker
 components:
   ly.warp.sdk.activities.ActiveCouponsActivity: null

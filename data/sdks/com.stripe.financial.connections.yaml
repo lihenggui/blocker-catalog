@@ -5,6 +5,9 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.stripe.android.financialconnections.analytics.DefaultFinancialConnectionsAnalyticsEventSender
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.financialconnections.features.accountpicker.AccountPickerViewModel
 components:
   com.stripe.android.financialconnections.FinancialConnectionsSheetActivity: null
   com.stripe.android.financialconnections.FinancialConnectionsSheetRedirectActivity: null

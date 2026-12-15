@@ -2,6 +2,9 @@ id: com.userexperior.userexperior.android
 name: UserExperior
 category: analytics
 capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.userexperior.UserExperior
 - kind: session-replay
   allOf:
   - class:com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel

@@ -4,6 +4,9 @@ category: analytics
 capabilities:
 - kind: behavior-analytics
   allOf:
+  - class:ir.metrix.messaging.EventsPosterTask
+- kind: behavior-analytics
+  allOf:
   - class:ir.metrix.messaging.PostOffice
 components:
   ir.metrix.internal.MetrixInitializer: null

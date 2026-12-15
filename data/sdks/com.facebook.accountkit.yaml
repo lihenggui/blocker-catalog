@@ -5,6 +5,9 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents
+- kind: behavior-analytics
+  allOf:
+  - class:com.facebook.accountkit.ui.ConfirmationCodeContentController
 components:
   com.facebook.accountkit.ui.AccountKitActivity: null
   com.facebook.accountkit.ui.AccountKitEmailRedirectActivity: null

@@ -16,12 +16,6 @@
         "component:activity:com.mngads.sdk.perf.view.MNGInAppWebView",
         "component:service:com.mngads.service.MNGAnalyticsService"
       ],
-      "behavior": {
-        "classes": {
-          "com.azerion.bluestack.RewardedVideo": null
-        },
-        "paths": []
-      },
       "versions": {
         "5.1.4": "d5db2598847388865d8fcd5fd292226fe604a89ae0d2489b9bacbab17789cc36",
         "5.4.0": "2bd324455ff6fce2ffc72b0d0ed5539d7bcafe491b3f6ea10dac7962a7c277df",
@@ -30,6 +24,127 @@
         "5.4.3": "417fc774307d3ea6e6aa24d155591445be9f0bf87cb5cf05c7ed1f3768531e16",
         "5.4.4": "1d54aaef452829bafc4e7ded4b8be11eada32ddc860cfb48e766a18a987a8f32",
         "5.4.5": "4bdc2694c95a462231453dea39e457cd72ddfa3cc1e0ca10e511ca1984d927dc"
+      },
+      "behaviorByVersion": {
+        "5.1.4": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "12602eb3344ce8e6c593c21204b550f1a65be7fc07aa5508fd682f4466376d7b",
+            "com.mngads.sdk.nativead.MNGNativeAd": "8a3fb4945813ffeef68ec342b9cbcb6815699a598053ce0d182e734a20095902"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        },
+        "5.4.0": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "5a6b0b5c7d02aedf9427e8b5b4ff4b9e935603bce9629fbd271cf5d5d4ee6a84",
+            "com.mngads.sdk.nativead.MNGNativeAd": "f3eea53fa13127a489cf555005b8d08f48856032a44220bb1b3ae332631096bb"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        },
+        "5.4.1": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "0f953b762dce018caa5bddadb08102f564b658711fe1a49799460fb15d518d87",
+            "com.mngads.sdk.nativead.MNGNativeAd": "2860a842b010ecf75da4ff8dd9e7560c7b677d2791d3988fcc240fa7a4c92001"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        },
+        "5.4.2": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "49308212c01a209350c0561ca50bf1fc032bb5d3a8b449b5a67927de05be8e5b",
+            "com.mngads.sdk.nativead.MNGNativeAd": "0927d09b59c6a002270ea2b94eb072a52cd07c23aacf7f8d5a6e7e1541a16b42"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        },
+        "5.4.3": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "49308212c01a209350c0561ca50bf1fc032bb5d3a8b449b5a67927de05be8e5b",
+            "com.mngads.sdk.nativead.MNGNativeAd": "0927d09b59c6a002270ea2b94eb072a52cd07c23aacf7f8d5a6e7e1541a16b42"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        },
+        "5.4.4": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "49308212c01a209350c0561ca50bf1fc032bb5d3a8b449b5a67927de05be8e5b",
+            "com.mngads.sdk.nativead.MNGNativeAd": "0927d09b59c6a002270ea2b94eb072a52cd07c23aacf7f8d5a6e7e1541a16b42"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        },
+        "5.4.5": {
+          "classes": {
+            "com.azerion.bluestack.RewardedVideo": null,
+            "com.mngads.mediation.MNGMngPerfAdapter": "e9f333e9319e39297131aa0daf1eb26f486e8e1b36231c7074cc2093848c6cbc",
+            "com.mngads.sdk.nativead.MNGNativeAd": "5e1955f49aff4c8097933044c42eaceae3be7253885459c8636599cda8209866"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mngads/mediation/MNGMngPerfAdapter;->createNative(Lcom/mngads/util/MNGPreference;Z)Z",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->loadAd()V",
+                "Lcom/mngads/sdk/nativead/MNGNativeAd;->fetchAd()V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -68,7 +183,9 @@
       "behaviorByVersion": {
         "6.0.0": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "07348ab42ffbd93064294903b0ece415cac8f6efdcdd9cfffe5c08c2e4694105"
+            "com.azerion.bluestack.RewardedVideo": "07348ab42ffbd93064294903b0ece415cac8f6efdcdd9cfffe5c08c2e4694105",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -82,7 +199,9 @@
         },
         "6.0.1": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "a652ae54421f61d7b66be40fe4f68fca7cd2fae16a65ca7f68623e936bf66cd7"
+            "com.azerion.bluestack.RewardedVideo": "a652ae54421f61d7b66be40fe4f68fca7cd2fae16a65ca7f68623e936bf66cd7",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -96,7 +215,9 @@
         },
         "6.0.2": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "a652ae54421f61d7b66be40fe4f68fca7cd2fae16a65ca7f68623e936bf66cd7"
+            "com.azerion.bluestack.RewardedVideo": "a652ae54421f61d7b66be40fe4f68fca7cd2fae16a65ca7f68623e936bf66cd7",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -110,7 +231,9 @@
         },
         "6.0.3": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "a81d13969616c1e3e90a5c39804983b72de8f570b36ac514491ec99ed5bb0c00"
+            "com.azerion.bluestack.RewardedVideo": "a81d13969616c1e3e90a5c39804983b72de8f570b36ac514491ec99ed5bb0c00",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -124,7 +247,9 @@
         },
         "6.0.4": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "a81d13969616c1e3e90a5c39804983b72de8f570b36ac514491ec99ed5bb0c00"
+            "com.azerion.bluestack.RewardedVideo": "a81d13969616c1e3e90a5c39804983b72de8f570b36ac514491ec99ed5bb0c00",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -138,7 +263,9 @@
         },
         "6.0.5": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "277d044c2dce39e83ccfe36df5e92dc578c60fb75ca33fbd72dc3dffdc8a72e0"
+            "com.azerion.bluestack.RewardedVideo": "277d044c2dce39e83ccfe36df5e92dc578c60fb75ca33fbd72dc3dffdc8a72e0",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -152,7 +279,9 @@
         },
         "6.0.6": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "dabbfcd9c38c59e9862aa3dd040de3c8066ca0df2a6f62ddb0a8b805448eef40"
+            "com.azerion.bluestack.RewardedVideo": "dabbfcd9c38c59e9862aa3dd040de3c8066ca0df2a6f62ddb0a8b805448eef40",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -166,7 +295,9 @@
         },
         "6.0.7": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "936b28c77a2f126e1ea74b631b7f9265a895aeb65aac674ea8dcddc373cf6446"
+            "com.azerion.bluestack.RewardedVideo": "936b28c77a2f126e1ea74b631b7f9265a895aeb65aac674ea8dcddc373cf6446",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -180,7 +311,9 @@
         },
         "6.0.8": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "936b28c77a2f126e1ea74b631b7f9265a895aeb65aac674ea8dcddc373cf6446"
+            "com.azerion.bluestack.RewardedVideo": "936b28c77a2f126e1ea74b631b7f9265a895aeb65aac674ea8dcddc373cf6446",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -194,7 +327,9 @@
         },
         "6.0.9": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "259444bea86912a255779b91a0df420f9a6b5d3914b3914b8448cf4085af204a"
+            "com.azerion.bluestack.RewardedVideo": "259444bea86912a255779b91a0df420f9a6b5d3914b3914b8448cf4085af204a",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -208,7 +343,9 @@
         },
         "6.1.0": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "9f84e4d7cabbf68452e68e9d7ad092efe31b30cf37384fbd17a24f10bb367ba4"
+            "com.azerion.bluestack.RewardedVideo": "9f84e4d7cabbf68452e68e9d7ad092efe31b30cf37384fbd17a24f10bb367ba4",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -222,7 +359,9 @@
         },
         "6.1.1": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "9f84e4d7cabbf68452e68e9d7ad092efe31b30cf37384fbd17a24f10bb367ba4"
+            "com.azerion.bluestack.RewardedVideo": "9f84e4d7cabbf68452e68e9d7ad092efe31b30cf37384fbd17a24f10bb367ba4",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -236,7 +375,9 @@
         },
         "6.1.2": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "9f84e4d7cabbf68452e68e9d7ad092efe31b30cf37384fbd17a24f10bb367ba4"
+            "com.azerion.bluestack.RewardedVideo": "9f84e4d7cabbf68452e68e9d7ad092efe31b30cf37384fbd17a24f10bb367ba4",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
@@ -250,7 +391,9 @@
         },
         "6.1.3": {
           "classes": {
-            "com.azerion.bluestack.RewardedVideo": "5f1c4faf3720fef4471a7461de6187bb441423effa6ad64f7c0a92bd98112429"
+            "com.azerion.bluestack.RewardedVideo": "5f1c4faf3720fef4471a7461de6187bb441423effa6ad64f7c0a92bd98112429",
+            "com.mngads.mediation.MNGMngPerfAdapter": null,
+            "com.mngads.sdk.nativead.MNGNativeAd": null
           },
           "paths": [
             {
