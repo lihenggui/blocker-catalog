@@ -7,11 +7,15 @@
         "class:com.facebook.ads.AudienceNetworkContentProvider",
         "class:com.facebook.ads.NativeAd",
         "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "instance:Lcom/facebook/ads/AudienceNetworkAds$InitSettingsBuilder;->initialize()V",
         "method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V"
       ],
       "components": [
         "component:activity:com.facebook.ads.AudienceNetworkActivity",
-        "component:provider:com.facebook.ads.AudienceNetworkContentProvider"
+        "component:activity:com.facebook.ads.internal.ipc.RemoteANActivity",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "component:service:com.facebook.ads.internal.ipc.AdsMessengerService",
+        "component:service:com.facebook.ads.internal.ipc.AdsProcessPriorityService"
       ],
       "versions": {
         "5.5.0": "e09105a9fc76853f4a1ddb41848d3d47231f15612fcba31b675f7b97ed94b2d2"
@@ -39,6 +43,7 @@
         "class:com.facebook.ads.AudienceNetworkContentProvider",
         "class:com.facebook.ads.NativeAd",
         "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "instance:Lcom/facebook/ads/AudienceNetworkAds$InitSettingsBuilder;->initialize()V",
         "method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V"
       ],
       "components": [

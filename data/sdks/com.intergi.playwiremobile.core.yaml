@@ -4,7 +4,7 @@ category: advertising
 components:
   com.intergi.playwiremobile.rendering.PMFullScreenAdActivity: null
 variants:
-  standard:
+  api-c0a86d279f:
     sources:
       com.intergi.playwiremobile:core:
       - 1.0.0
@@ -13,6 +13,14 @@ variants:
       - 1.3.0
       - 3.0.0
       - 3.1.0
+    allOf:
+    - class:com.intergi.playwiremobile.PlaywireMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/intergi/playwiremobile/PlaywireMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/intergi/playwiremobile/PMAdsConfiguration;Lkotlin/jvm/functions/Function0;)V
+  standard:
+    sources:
+      com.intergi.playwiremobile:core:
       - 4.0.0
       - 5.1.0
       - 5.1.1
@@ -23,3 +31,6 @@ variants:
       - 6.1.2
     allOf:
     - class:com.intergi.playwiremobile.PlaywireMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/intergi/playwiremobile/PlaywireMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/intergi/playwiremobile/PMAdsConfiguration;Lkotlin/jvm/functions/Function1;)V

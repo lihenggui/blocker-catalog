@@ -56,7 +56,7 @@ def valid_signal(key):
     if kind == "component":
         component, _, name = value.partition(":")
         return component in COMPONENTS and CLASS.fullmatch(name)
-    match = METHOD.fullmatch(value) if kind == "method" else None
+    match = METHOD.fullmatch(value) if kind in ("method", "instance") else None
     if not match or not (match[2] == "V" or TYPE.fullmatch(match[2])):
         return False
     cursor = 0
@@ -102,7 +102,7 @@ def variant(value, label):
         require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
         require(isinstance(target, str) and valid_signal(target),
                 f"{label}: invalid entry point")
-        kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:",)
+        kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:", "instance:")
         require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
         require(target not in routes, f"{label}: duplicate entry point")
         routes[target] = route
@@ -117,7 +117,7 @@ def read_module(path, rule_ids):
 
 
 def parse_module(doc, rule_ids, path):
-    mapping(doc, {"id", "name", "category", "variants"}, {"v2RuleId", "components"}, path.name)
+    mapping(doc, {"id", "name", "category", "variants"}, {"v2RuleId", "components", "sharedComponents"}, path.name)
     module = slug(doc["id"], path.name)
     require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
@@ -129,10 +129,15 @@ def parse_module(doc, rule_ids, path):
         result["v2RuleId"] = link
     components = doc.get("components", {})
     require(isinstance(components, dict), f"{module}: invalid components")
-    for key, record in components.items():
+    if "sharedComponents" in doc:
+        shared = strings(doc["sharedComponents"], f"{module}.sharedComponents")
+        require(components.keys().isdisjoint(shared), f"{module}: conflicting component ownership")
+        result["sharedComponents"] = shared
+    for key in component_names(doc):
         require(isinstance(key, str) and CLASS.fullmatch(key), f"{module}: invalid component name")
         require(key != "androidx.startup.InitializationProvider", f"{module}: shared startup provider")
         component_path(key)
+        record = components.get(key)
         if record is not None:
             check_component_source(record, key)
     if components:
@@ -143,6 +148,10 @@ def parse_module(doc, rule_ids, path):
         slug(key, module): variant(variants[key], f"{module}.{key}") for key in sorted(variants)
     }
     return result
+
+
+def component_names(module):
+    return set(module.get("components", {})).union(module.get("sharedComponents", []))
 
 
 def declarations(item):
@@ -221,14 +230,14 @@ def verify_evidence(module, records):
                     f"{ref}: declaration outside SDK namespace: {name}")
         require(components == sorted(set(components)), f"{ref}: expected sorted distinct components")
     linked = sorted({fact for record in records.values() for fact in record.get("components", [])})
-    require(sorted(owner_class(f) for f in linked) == sorted(module.get("components", {})),
+    require(sorted(owner_class(f) for f in linked) == sorted(component_names(module)),
             f"{module['id']}: verify the component declarations against full AARs")
     return linked
 
 
 def owner_class(fact):
-    if fact.startswith("method:"):
-        return fact[8:].split(";->", 1)[0].replace("/", ".")
+    if fact.startswith(("method:", "instance:")):
+        return fact.partition(":L")[2].split(";->", 1)[0].replace("/", ".")
     return fact.rsplit(":", 1)[1]
 
 
@@ -241,6 +250,7 @@ def component_path(name):
 @dataclass
 class CompiledSdks:
     payload: bytes
+    legacy_payload: bytes
     components: dict
     links: dict
 
@@ -264,12 +274,15 @@ def verify_sdk(root, module, records):
     linked = verify_evidence(module, records)
     rule = dict(module)
     metadata = rule.pop("components", {})
-    for name, record in metadata.items():
-        if record is None:
+    shared = set(rule.pop("sharedComponents", []))
+    for name in component_names(module):
+        if metadata.get(name) is None:
             require((root / COMPONENT_SOURCES / component_path(name)).is_file(),
                     f"{name}: missing component description")
-    if linked:
-        rule["components"] = linked
+    if metadata:
+        rule["components"] = [fact for fact in linked if owner_class(fact) in metadata]
+    if shared:
+        rule["sharedComponents"] = [fact for fact in linked if owner_class(fact) in shared]
     rule["variants"] = {
         key: {k: v for k, v in variant.items() if k != "sources"}
         for key, variant in module["variants"].items()
@@ -296,9 +309,12 @@ def compile_catalog(catalog):
     """Check ownership across modules before publishing or accepting a new analysis."""
     modules = []
     owners, classes = {}, {}
-    links, descriptions = {}, {}
+    links, descriptions, shared = {}, {}, {}
     for key, sdk in sorted(catalog.items()):
         module = sdk.rule
+        for fact in module.get("sharedComponents", []):
+            claims = shared.setdefault(owner_class(fact), {})
+            claims[module["id"]] = fact
         for name, record in sdk.components.items():
             require(name not in descriptions, f"Multiple SDK owners for {name}")
             descriptions[name] = record
@@ -318,6 +334,9 @@ def compile_catalog(catalog):
             for entry in item.get("initialization", []):
                 require(classes[owner_class(entry["entryPoint"])] == {rule["id"]},
                         f"{label}: shared entry point owner")
+    for name, claims in shared.items():
+        require(len(claims) >= 2 and len(set(claims.values())) == 1, f"Unconfirmed shared component: {name}")
+        require(name not in classes, f"Shared component used as an exclusive declaration: {name}")
     for name in descriptions:
         require(len(classes[name]) == 1, f"Shared SDK component class: {name}")
     claimed = set()
@@ -325,5 +344,22 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    body = json.dumps({"rules": modules}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    return CompiledSdks(body, descriptions, links)
+    return CompiledSdks(encode(modules), encode([legacy_rule(rule) for rule in modules]), descriptions, links)
+
+
+def encode(rules):
+    return json.dumps({"rules": rules}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def legacy_rule(rule):
+    """Keep the identities, owned components and startup paths that v1 understands."""
+    rule = dict(rule)
+    rule.pop("sharedComponents", None)
+    variants = {}
+    for key, variant in rule["variants"].items():
+        entries = [entry for entry in variant.get("initialization", [])
+                   if not entry["entryPoint"].startswith("instance:")]
+        variants[key] = {"allOf": variant["allOf"]}
+        if entries:
+            variants[key]["initialization"] = entries
+    return {**rule, "variants": variants}

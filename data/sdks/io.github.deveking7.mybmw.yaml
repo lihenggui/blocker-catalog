@@ -10,3 +10,8 @@ variants:
       - 0.1.1-alpha02
     allOf:
     - class:com.miaozhen.sitesdk.api.MzSiteSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init()V
+    - route: explicit
+      entryPoint: instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init(Ljava/lang/String;)V

@@ -4,7 +4,10 @@
       "module": "io.heap.autocapture:heap-autocapture-compose",
       "namespace": "io.heap.autocapture.compose",
       "declarations": [
-        "class:io.heap.autocapture.compose.ComposeAutocaptureSDK"
+        "class:io.heap.autocapture.compose.ComposeAutocaptureSDK",
+        "class:io.heap.autocapture.compose.HeapComposeAutocaptureContentProvider",
+        "component:provider:io.heap.autocapture.compose.HeapComposeAutocaptureContentProvider",
+        "method:Lio/heap/autocapture/compose/ComposeAutocaptureSDK;->register()V"
       ],
       "components": [
         "component:provider:io.heap.autocapture.compose.HeapComposeAutocaptureContentProvider"
@@ -24,14 +27,14 @@
       "module": "io.heap.autocapture:heap-autocapture-compose",
       "namespace": "io.heap.autocapture.compose",
       "declarations": [
-        "class:io.heap.autocapture.compose.ComposeAutocaptureSDK"
+        "class:io.heap.autocapture.compose.ComposeAutocaptureSDK",
+        "method:Lio/heap/autocapture/compose/ComposeAutocaptureSDK;->register(Z)V"
       ],
       "versions": {
         "0.8.10": "f9d7755d55060af17ec24bd985d59ab90ab9281f1a8f42488030a558410814ab",
         "0.8.11": "61b8b878d283480a0e8803cdfc3981ed5d19c2a235bce0208a160aa14a5b27b8",
         "0.8.12": "4af0ab55953ca4cfecf85e9522284cf2852479139d39c849696bd5362ef6a1ca",
         "0.8.13": "d554b55742c550be7059325cf2d32d19a565f54ad84e9cd227c2c748279a0c49",
-        "0.8.9": "e5ddf12da0c658364a170ce7a5eb7da031a634a73645d6382fcf0ecd05dfe2e7",
         "0.9.0": "cf5c5d5ff7471a97a1f24c512d06a5e4a6fcb5b87899bfa951d0396c561cdd4d",
         "0.9.1": "d25f1daa60a03c526e864ca0dc9aad4d5cedea1d3e783f8068b98f6a4905de9d",
         "0.9.2": "521cdcd74bfb9c3dcb1f6a260807ddf88a7ed58a082a23f3033c0bdb90ad2a1c",
@@ -39,6 +42,17 @@
         "0.9.4": "cb36526f0d923fe453d963c6defd160f6720dfa2b207f0d4f73f0659b8f0b0bb",
         "0.9.5": "747d851e7e081338878cac143f44f7b5a04f3856ec6645e330f5b078216c0b53",
         "0.9.6": "563c08022e0f94ece44b15d7c421977ec8ab3b73981e63c3afe3b125231611b4"
+      }
+    },
+    {
+      "module": "io.heap.autocapture:heap-autocapture-compose",
+      "namespace": "io.heap.autocapture.compose",
+      "declarations": [
+        "class:io.heap.autocapture.compose.ComposeAutocaptureSDK",
+        "method:Lio/heap/autocapture/compose/ComposeAutocaptureSDK;->register()V"
+      ],
+      "versions": {
+        "0.8.9": "e5ddf12da0c658364a170ce7a5eb7da031a634a73645d6382fcf0ecd05dfe2e7"
       }
     }
   ]

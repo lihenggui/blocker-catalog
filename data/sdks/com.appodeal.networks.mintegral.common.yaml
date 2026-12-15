@@ -16,3 +16,12 @@ variants:
       - 10.2.0
     allOf:
     - class:com.mintegral.msdk.MIntegralSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->init(Ljava/util/Map;Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->init(Ljava/util/Map;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->initAsync(Ljava/util/Map;Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->initAsync(Ljava/util/Map;Landroid/content/Context;)V

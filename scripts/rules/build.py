@@ -13,11 +13,16 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from sdk_rules import compile_rules
 from rulelib import (
-    ROOT, RuleError, json_text, load_component_sources, prepared,
-    render_v2_components, render_v2_rule,
+    ROOT,
+    RuleError,
+    json_text,
+    load_component_sources,
+    prepared,
+    render_v2_components,
+    render_v2_rule,
 )
+from sdk_rules import compile_rules
 
 DEFAULT_PUBLISHED_AT = "1970-01-01T00:00:00Z"
 OUTPUT_GROUPS = ("legacy", "v2", "release", "sdk")
@@ -86,7 +91,7 @@ def prepare_outputs(root):
     frozen = frozen_components(root)
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
-    return legacy_rules, frozen, rules, components, icons, sdks.payload
+    return legacy_rules, frozen, rules, components, icons, {"rules.json": sdks.payload, "rules-v1.json": sdks.legacy_payload}
 
 
 def gzip_bytes(data):
@@ -177,7 +182,7 @@ def build(root=ROOT, check=False, *, output_dir=None, sequence=0, source_commit=
         raise RuleError("sourceCommit must be a string")
     root = Path(root)
     output_dir = root / "out" if output_dir is None else Path(output_dir)
-    legacy_rules, frozen, rules, components, icons, sdk_payload = prepare_outputs(root)
+    legacy_rules, frozen, rules, components, icons, sdk_files = prepare_outputs(root)
     legacy = {f"rules/{lang}/general.json": json_text(data).encode("utf-8")
               for lang, data in legacy_rules.items()}
     v2 = catalog_files(rules, components, icons, sequence, source_commit, published_at)
@@ -185,7 +190,7 @@ def build(root=ROOT, check=False, *, output_dir=None, sequence=0, source_commit=
         print(v2["catalog.json"].decode("utf-8"), end="")
         return legacy_rules
     outputs = {f"{group}/{path}": data for group, files in (
-        ("legacy", legacy | frozen | icons), ("v2", v2), ("release", release_files(v2)), ("sdk", {"rules.json": sdk_payload})
+        ("legacy", legacy | frozen | icons), ("v2", v2), ("release", release_files(v2)), ("sdk", sdk_files)
     ) for path, data in files.items()}
     update_outputs(output_dir, outputs, check)
     print(f"{'Checked' if check else 'Built'} {len(rules)} rules, {len(components)} v2 components, "

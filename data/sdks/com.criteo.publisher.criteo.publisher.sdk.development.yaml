@@ -14,6 +14,8 @@ variants:
     - class:com.criteo.publisher.Criteo
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/criteo/publisher/Criteo$Builder;->init()Lcom/criteo/publisher/Criteo;
+    - route: explicit
       entryPoint: method:Lcom/criteo/publisher/Criteo;->init(Landroid/app/Application;Ljava/lang/String;Ljava/util/List;)Lcom/criteo/publisher/Criteo;
   standard:
     sources:
@@ -58,3 +60,6 @@ variants:
       - 7.1.0-20240926.1418
     allOf:
     - class:com.criteo.publisher.Criteo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/criteo/publisher/Criteo$Builder;->init()Lcom/criteo/publisher/Criteo;

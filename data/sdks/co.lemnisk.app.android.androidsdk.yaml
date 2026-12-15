@@ -21,16 +21,21 @@ variants:
       - 1.1.48
       - 1.1.49
       - 1.1.50
-      - 1.1.51
-      - 1.1.52
-      - 1.1.54
-      - 1.1.55
-      - 1.1.56
-      - 1.1.57
-      - 1.1.58
-      - 1.1.59
     allOf:
     - class:co.lemnisk.app.android.LemniskHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init()V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
   api-6782412154:
     sources:
       co.lemnisk.app.android:AndroidSDK:
@@ -41,3 +46,53 @@ variants:
     initialization:
     - route: automatic
       entryPoint: component:provider:co.lemnisk.app.android.LemniskInitProvider
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init()V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Lorg/json/JSONObject;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+  api-715f40410a:
+    sources:
+      co.lemnisk.app.android:AndroidSDK:
+      - 1.1.51
+      - 1.1.52
+      - 1.1.54
+      - 1.1.55
+      - 1.1.56
+      - 1.1.57
+      - 1.1.58
+      - 1.1.59
+    allOf:
+    - class:co.lemnisk.app.android.LemniskHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init()V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: instance:Lco/lemnisk/app/android/LemniskHelper;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)V

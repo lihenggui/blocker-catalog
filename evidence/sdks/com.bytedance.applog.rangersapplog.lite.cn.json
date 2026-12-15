@@ -5,12 +5,15 @@
       "namespace": "com.bytedance.applog",
       "declarations": [
         "class:com.bytedance.applog.AppLog",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
         "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
         "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
         "method:Lcom/bytedance/applog/AppLog;->start()V"
       ],
       "components": [
-        "component:activity:com.bytedance.applog.migrate.MigrateDetectorActivity"
+        "component:activity:com.bytedance.applog.migrate.MigrateDetectorActivity",
+        "component:receiver:com.bytedance.applog.collector.Collector"
       ],
       "versions": {
         "6.10.0": "c3e47f92f43ce63845015beb41b38dfe1ba68ffd6bb0b4204c55a167679ea6bb",
@@ -25,12 +28,15 @@
       "namespace": "com.bytedance.applog",
       "declarations": [
         "class:com.bytedance.applog.AppLog",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
         "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
         "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
         "method:Lcom/bytedance/applog/AppLog;->start()V"
       ],
       "components": [
-        "component:activity:com.bytedance.applog.migrate.MigrateDetectorActivity"
+        "component:activity:com.bytedance.applog.migrate.MigrateDetectorActivity",
+        "component:receiver:com.bytedance.applog.collector.Collector"
       ],
       "versions": {
         "6.10.0": "7fa9c1055fb51dd36d95bad47ef6555a8d010603f9ddf1241ec1796a389621cd",

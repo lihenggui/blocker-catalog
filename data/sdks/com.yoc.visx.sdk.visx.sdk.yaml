@@ -21,6 +21,22 @@ variants:
     initialization:
     - route: explicit
       entryPoint: method:Lcom/yoc/visx/sdk/VisxSDK;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+  api-ffc781f17e:
+    sources:
+      com.yoc.visx.sdk:visx-sdk:
+      - 3.1.0
+      - 3.1.1
+      - 3.2.0
+      - 4.0.0
+      - 4.1.0
+      - 4.1.1
+      - 4.1.2
+      - 4.1.3
+    allOf:
+    - class:com.yoc.visx.sdk.VisxAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yoc/visx/sdk/VisxSDK;->initialize(Landroid/content/Context;Ljava/lang/String;)V
   standard:
     sources:
       com.yoc.visx.sdk:visx-sdk:
@@ -32,13 +48,5 @@ variants:
       - 1.6.1
       - 1.6.2
       - 1.7.0
-      - 3.1.0
-      - 3.1.1
-      - 3.2.0
-      - 4.0.0
-      - 4.1.0
-      - 4.1.1
-      - 4.1.2
-      - 4.1.3
     allOf:
     - class:com.yoc.visx.sdk.VisxAdManager

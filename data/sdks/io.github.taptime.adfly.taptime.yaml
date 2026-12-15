@@ -24,3 +24,8 @@ variants:
       - 1.0.9
     allOf:
     - class:com.adfly.taptime.AdflyTaptimeManger
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adfly/taptime/AdflyTaptimeManger;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/adfly/taptime/callback/InitCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/adfly/taptime/AdflyTaptimeManger;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/adfly/taptime/callback/InitCallback;)V

@@ -8,3 +8,12 @@ variants:
       - 5.7.0
     allOf:
     - class:com.kochava.tracker.TrackerApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/Tracker;->startWithAppGuid(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/Tracker;->startWithPartnerName(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/TrackerApi;->startWithAppGuid(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/TrackerApi;->startWithPartnerName(Landroid/content/Context;Ljava/lang/String;)V

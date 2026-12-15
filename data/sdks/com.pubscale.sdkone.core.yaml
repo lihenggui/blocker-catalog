@@ -33,6 +33,10 @@ variants:
     - class:com.pubscale.sdkone.core.GreedyGameAds
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/pubscale/sdkone/core/GreedyGameAds$Companion;->initWith(Lcom/pubscale/sdkone/core/AppConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/pubscale/sdkone/core/GreedyGameAds$Companion;->initWith(Lcom/pubscale/sdkone/core/AppConfig;Lcom/pubscale/sdkone/core/interfaces/GreedyGameAdsEventsListener;)V
+    - route: explicit
       entryPoint: method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;)V
     - route: explicit
       entryPoint: method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;Lcom/pubscale/sdkone/core/interfaces/GreedyGameAdsEventsListener;)V
@@ -43,6 +47,10 @@ variants:
     allOf:
     - class:com.greedygame.core.GreedyGameAds
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/greedygame/core/GreedyGameAds$Companion;->initWith(Lcom/greedygame/core/AppConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/greedygame/core/GreedyGameAds$Companion;->initWith(Lcom/greedygame/core/AppConfig;Lcom/greedygame/core/interfaces/GreedyGameAdsEventsListener;)V
     - route: explicit
       entryPoint: method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;)V
     - route: explicit

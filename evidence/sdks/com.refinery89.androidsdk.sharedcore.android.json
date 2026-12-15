@@ -4,14 +4,30 @@
       "module": "com.refinery89.androidsdk:sharedCore-android",
       "namespace": "com.refinery89.sharedcore",
       "declarations": [
-        "class:com.refinery89.sharedcore.R89SDK"
+        "class:com.refinery89.sharedcore.R89SDK",
+        "instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V"
       ],
       "components": [
         "component:activity:com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity",
         "component:provider:com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider"
       ],
       "versions": {
-        "2.3.4": "f4870aeacd5c634652e6a62f806ba513c426b83f2fccbeb4182ae80505b764b8",
+        "2.3.4": "f4870aeacd5c634652e6a62f806ba513c426b83f2fccbeb4182ae80505b764b8"
+      }
+    },
+    {
+      "module": "com.refinery89.androidsdk:sharedCore-android",
+      "namespace": "com.refinery89.sharedcore",
+      "declarations": [
+        "class:com.refinery89.sharedcore.R89SDK",
+        "instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Z)V",
+        "instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V"
+      ],
+      "components": [
+        "component:activity:com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity",
+        "component:provider:com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider"
+      ],
+      "versions": {
         "3.0.0": "1ce14575c385e66a731cd7c266790477b2dace9990cae18d9b1442de9e897812",
         "3.0.0-beta": "d170053aa967854739e01602c84efb5869cf0903850db2f0e81236ea60d3f9d1",
         "3.0.1": "a9b87c7a75b386bb93d616a3bf74eaaa188e2ea90ff37e920ee189f8bf2d482e",

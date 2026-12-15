@@ -18,6 +18,8 @@ variants:
     - class:com.alimm.tanx.core.TanxCoreSdk
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+    - route: explicit
       entryPoint: method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
   standard:
     sources:
@@ -46,6 +48,10 @@ variants:
     allOf:
     - class:com.alimm.tanx.core.TanxCoreSdk
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
     - route: explicit
       entryPoint: method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
     - route: explicit

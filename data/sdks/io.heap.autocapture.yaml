@@ -31,3 +31,10 @@ variants:
     - class:io.heap.autocapture.ViewAutocaptureSDK
     - class:io.heap.autocapture.capture.HeapInstrumentation
     - class:io.heap.autocapture.capture.SimpleInteractionEventHandler
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:io.heap.autocapture.HeapViewAutocaptureContentProvider
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/ViewAutocaptureSDK;->register()V
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/ViewAutocaptureSDK;->register(Z)V

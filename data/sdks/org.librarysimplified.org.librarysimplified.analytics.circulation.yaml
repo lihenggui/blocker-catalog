@@ -8,3 +8,6 @@ variants:
       - 7.0.2
     allOf:
     - class:org.nypl.simplified.analytics.circulation.CirculationAnalyticsSystem
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/nypl/simplified/analytics/circulation/CirculationAnalyticsSystems;->create(Lorg/nypl/simplified/analytics/api/AnalyticsConfiguration;)Lorg/nypl/simplified/analytics/api/AnalyticsSystem;

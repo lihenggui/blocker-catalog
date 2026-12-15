@@ -8,3 +8,6 @@ variants:
       - 0.20.8
     allOf:
     - class:com.amplitude.android.plugins.SessionReplayPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplitude/android/plugins/SessionReplayPlugin;->setup(Lcom/amplitude/core/Amplitude;)V

@@ -8,3 +8,6 @@ variants:
       - 8.16.0
     allOf:
     - class:io.sentry.android.replay.Recorder
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/sentry/android/replay/ReplayIntegration;->register(Lio/sentry/IScopes;Lio/sentry/SentryOptions;)V

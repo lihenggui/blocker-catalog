@@ -8,3 +8,12 @@ variants:
       - 2.0.3
     allOf:
     - class:com.taboola.android.api.TBPlacement
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/api/PublicApi$PublicTaboolaApi;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/taboola/android/api/TaboolaApi;
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/api/TaboolaApi;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/taboola/android/api/TaboolaApi;
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/js/PublicApi$PublicTaboolaJs;->init(Landroid/content/Context;)Lcom/taboola/android/js/TaboolaJs;
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/js/TaboolaJs;->init(Landroid/content/Context;)Lcom/taboola/android/js/TaboolaJs;

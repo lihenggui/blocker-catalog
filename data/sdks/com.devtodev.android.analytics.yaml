@@ -4,12 +4,38 @@ category: analytics
 components:
   com.devtodev.analytics.internal.lifecycle.service.SessionService: null
 variants:
-  standard:
+  api-5146254586:
     sources:
       com.devtodev:android-analytics:
       - 2.1.3
       - 2.1.4
       - 2.1.5
+    allOf:
+    - class:com.devtodev.analytics.internal.core.Core
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V
+  api-fc1722a07a:
+    sources:
+      com.devtodev:android-analytics:
+      - 2.6.0
+      - 2.6.1
+      - 2.6.2
+      - 2.6.3
+    allOf:
+    - class:com.devtodev.analytics.internal.core.Core
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initializeWithRemoteConfig(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;Lcom/devtodev/analytics/external/abtest/DTDRemoteConfigListener;)V
+  standard:
+    sources:
+      com.devtodev:android-analytics:
       - 2.2.0
       - 2.2.1
       - 2.2.2
@@ -23,9 +49,12 @@ variants:
       - 2.5.0
       - 2.5.1
       - 2.5.2
-      - 2.6.0
-      - 2.6.1
-      - 2.6.2
-      - 2.6.3
     allOf:
     - class:com.devtodev.analytics.internal.core.Core
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initializeWithAbTest(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;Lcom/devtodev/analytics/external/abtest/DTDRemoteConfigListener;)V

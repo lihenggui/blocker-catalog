@@ -58,3 +58,8 @@ variants:
       - 3.1.1.2
     allOf:
     - class:com.junion.JgAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/junion/JgAds;->init(Landroid/content/Context;Lcom/junion/config/JUnionInitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/junion/JgAds;->init(Landroid/content/Context;Lcom/junion/config/JUnionInitConfig;Lcom/junion/listener/JUnionInitListener;)V

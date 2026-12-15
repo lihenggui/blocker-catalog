@@ -9,21 +9,9 @@ components:
   com.hyprmx.android.sdk.utility.HyprMXFileProvider: null
   com.hyprmx.android.sdk.videoplayer.HyprMXVideoPlayerActivity: null
 variants:
-  standard:
+  api-9107a0b55a:
     sources:
       com.hyprmx.android:HyprMX-SDK:
-      - '4.3'
-      - 4.3.1
-      - '5.0'
-      - 5.0.1
-      - 5.1.0
-      - 5.1.2
-      - 6.0.0
-      - 6.0.1
-      - 6.0.2
-      - 6.0.3
-      - 6.2.0
-      - 6.2.3
       - 6.4.0
       - 6.4.1
       - 6.4.2
@@ -31,5 +19,47 @@ variants:
       - 6.4.5
       - 6.4.6
       - 6.4.7
+    allOf:
+    - class:com.hyprmx.android.sdk.activity.HyprMXBaseViewController
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hyprmx/android/sdk/core/HyprMX;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/hyprmx/android/sdk/core/HyprMXIf$HyprMXInitializationListener;)V
+  api-a02496ed02:
+    sources:
+      com.hyprmx.android:HyprMX-SDK:
+      - 6.0.2
+      - 6.0.3
+      - 6.2.0
+      - 6.2.3
+    allOf:
+    - class:com.hyprmx.android.sdk.activity.HyprMXBaseViewController
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hyprmx/android/sdk/core/HyprMX;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hyprmx/android/sdk/consent/ConsentStatus;Lcom/hyprmx/android/sdk/core/HyprMXIf$HyprMXInitializationListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hyprmx/android/sdk/core/HyprMX;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hyprmx/android/sdk/consent/ConsentStatus;ZLcom/hyprmx/android/sdk/core/HyprMXIf$HyprMXInitializationListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hyprmx/android/sdk/core/HyprMX;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hyprmx/android/sdk/core/HyprMXIf$HyprMXInitializationListener;)V
+  api-d8d0e80142:
+    sources:
+      com.hyprmx.android:HyprMX-SDK:
+      - '5.0'
+      - 5.0.1
+      - 5.1.0
+      - 5.1.2
+      - 6.0.0
+      - 6.0.1
+    allOf:
+    - class:com.hyprmx.android.sdk.activity.HyprMXBaseViewController
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hyprmx/android/sdk/core/HyprMX;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hyprmx/android/sdk/consent/ConsentStatus;Lcom/hyprmx/android/sdk/core/HyprMXIf$HyprMXInitializationListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hyprmx/android/sdk/core/HyprMX;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hyprmx/android/sdk/core/HyprMXIf$HyprMXInitializationListener;)V
+  standard:
+    sources:
+      com.hyprmx.android:HyprMX-SDK:
+      - '4.3'
+      - 4.3.1
     allOf:
     - class:com.hyprmx.android.sdk.activity.HyprMXBaseViewController

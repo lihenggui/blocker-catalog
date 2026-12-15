@@ -4,7 +4,8 @@
       "module": "ir.tapsell:core",
       "namespace": "ir.tapsell",
       "declarations": [
-        "class:ir.tapsell.CoreInitializer"
+        "class:ir.tapsell.CoreInitializer",
+        "instance:Lir/tapsell/internal/init/Initializer;->initialize(Landroid/content/Context;)V"
       ],
       "components": [
         "component:provider:ir.tapsell.internal.init.Initializer"
@@ -23,7 +24,8 @@
       "module": "ir.tapsell:core",
       "namespace": "ir.tapsell.core",
       "declarations": [
-        "class:ir.tapsell.core.CoreInitializer"
+        "class:ir.tapsell.core.CoreInitializer",
+        "instance:Lir/tapsell/core/internal/init/Initializer;->initialize(Landroid/content/Context;)V"
       ],
       "components": [
         "component:provider:ir.tapsell.core.internal.init.Initializer"
@@ -37,7 +39,8 @@
       "module": "ir.tapsell:core",
       "namespace": "ir.tapsell.mediation.core",
       "declarations": [
-        "class:ir.tapsell.mediation.core.CoreInitializer"
+        "class:ir.tapsell.mediation.core.CoreInitializer",
+        "instance:Lir/tapsell/mediation/core/internal/init/Initializer;->initialize(Landroid/content/Context;)V"
       ],
       "components": [
         "component:provider:ir.tapsell.mediation.core.internal.init.Initializer"
@@ -50,7 +53,21 @@
         "1.3.0-beta04": "d71529dc52c10fa8d6a0ec71a6387d29ed51e6526e366f9da3a6b2837c1a6fce",
         "1.3.0-beta05": "ac362272f3cb20c066e707ad71015745ad348847457e1244ffdd9dad52d9be75",
         "1.3.0-beta06": "3b606bc1c3d842620118757c50a14cacd5f73301e3b4e02d0194132454bb97a6",
-        "1.4.0-alpha01": "be8e5f73a6667c0d76c438291df78dde29c52fdd277b425868ef73218d42acee",
+        "1.4.0-alpha01": "be8e5f73a6667c0d76c438291df78dde29c52fdd277b425868ef73218d42acee"
+      }
+    },
+    {
+      "module": "ir.tapsell:core",
+      "namespace": "ir.tapsell.mediation.core",
+      "declarations": [
+        "class:ir.tapsell.mediation.core.CoreInitializer",
+        "instance:Lir/tapsell/mediation/core/CoreInitializer;->initialize(Landroid/content/Context;)V",
+        "instance:Lir/tapsell/mediation/core/internal/init/Initializer;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:provider:ir.tapsell.mediation.core.internal.init.Initializer"
+      ],
+      "versions": {
         "1.4.0-alpha02": "a83ccdcb4a776b9b35e3d86f5b594f3988188168edd37f14fb363563ab0da905"
       }
     },
@@ -61,6 +78,7 @@
         "class:ir.tapsell.mediation.core.CoreInitializer",
         "class:ir.tapsell.mediation.core.internal.init.InitProvider",
         "component:provider:ir.tapsell.mediation.core.internal.init.InitProvider",
+        "instance:Lir/tapsell/mediation/core/CoreInitializer;->initialize(Landroid/content/Context;)V",
         "method:Lir/tapsell/mediation/core/internal/init/Initializer;->initialize(Landroid/content/Context;)V"
       ],
       "components": [

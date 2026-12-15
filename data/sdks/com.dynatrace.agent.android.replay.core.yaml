@@ -6,6 +6,16 @@ components:
   com.dynatrace.android.sessionreplay.core.executor.services.SecondaryProcessService: null
   com.dynatrace.android.sessionreplay.core.executor.services.UseCaseQueueJobIntentService: null
 variants:
+  api-121edb988c:
+    sources:
+      com.dynatrace.agent:android-replay-core:
+      - 8.349.1.1010
+      - 8.349.2.1013
+    allOf:
+    - class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;Lcom/dynatrace/android/sessionreplay/tracking/gate/ReplayEventTriggerFlavor;)V
   standard:
     sources:
       com.dynatrace.agent:android-replay-core:
@@ -28,7 +38,8 @@ variants:
       - 8.345.1.1003
       - 8.347.1.1003
       - 8.347.2.1007
-      - 8.349.1.1010
-      - 8.349.2.1013
     allOf:
     - class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;)V

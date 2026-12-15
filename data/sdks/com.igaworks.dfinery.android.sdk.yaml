@@ -8,3 +8,8 @@ variants:
       - 2.2.0
     allOf:
     - class:com.igaworks.dfinery.Dfinery
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/igaworks/dfinery/Dfinery;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/igaworks/dfinery/Dfinery;->init(Landroid/app/Application;Ljava/lang/String;Lcom/igaworks/dfinery/DfineryConfig;)V

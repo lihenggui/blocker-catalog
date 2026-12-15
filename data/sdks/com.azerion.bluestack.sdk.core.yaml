@@ -36,6 +36,9 @@ variants:
     allOf:
     - class:com.azerion.bluestack.AdsFactory
     - class:com.azerion.bluestack.MobileAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/azerion/bluestack/MobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/azerion/bluestack/initialization/InitializationListener;)V
   api-86fdb42c1b:
     sources:
       com.azerion:bluestack-sdk-core:

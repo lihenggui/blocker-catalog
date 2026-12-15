@@ -48,7 +48,8 @@
       "module": "cloud.proxi.sdk:cloud.proxi.sdk",
       "namespace": "cloud.proxi.sdk",
       "declarations": [
-        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V"
       ],
       "components": [
         "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
@@ -68,7 +69,8 @@
       "module": "cloud.proxi.sdk:cloud.proxi.sdk",
       "namespace": "cloud.proxi.sdk",
       "declarations": [
-        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V"
       ],
       "components": [
         "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
@@ -88,7 +90,8 @@
       "module": "cloud.proxi.sdk:cloud.proxi.sdk",
       "namespace": "cloud.proxi.sdk",
       "declarations": [
-        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V"
       ],
       "components": [
         "component:receiver:cloud.proxi.sdk.RebootReceiver",
@@ -119,7 +122,8 @@
       "module": "cloud.proxi.sdk:cloud.proxi.sdk",
       "namespace": "cloud.proxi.sdk",
       "declarations": [
-        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V"
       ],
       "components": [
         "component:receiver:cloud.proxi.sdk.RebootReceiver",
@@ -135,7 +139,8 @@
       "module": "cloud.proxi.sdk:cloud.proxi.sdk",
       "namespace": "cloud.proxi.sdk",
       "declarations": [
-        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V"
       ],
       "components": [
         "component:receiver:cloud.proxi.sdk.RebootReceiver",
@@ -178,7 +183,30 @@
       ],
       "versions": {
         "3.0.4": "5a4a4f74dc89f4ad0b1e1799bfbdfd433a10376a2020c4b0e27ab22787111210",
-        "3.0.5": "a3729bdb0da9ee9f4d67299855e1ecea4e9e976f2968d1265acdd681f2577bc1",
+        "3.0.5": "a3729bdb0da9ee9f4d67299855e1ecea4e9e976f2968d1265acdd681f2577bc1"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.RebootReceiver",
+        "component:receiver:cloud.proxi.sdk.analytics.LoadLayoutReceiver",
+        "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
+        "component:service:cloud.proxi.sdk.analytics.LoadLayoutJob",
+        "component:service:cloud.proxi.sdk.analytics.SendAnalyticsJob",
+        "component:service:cloud.proxi.sdk.firebase.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
+        "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
+      ],
+      "versions": {
         "3.0.6": "37816c768c66105a544fb0e7d868b2830f96d6750eeec32f74cdab14a922db56"
       }
     }

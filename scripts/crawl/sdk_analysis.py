@@ -24,10 +24,12 @@ from sdk_rules import (
     CLASS,
     SOURCE,
     compile_catalog,
+    component_names,
     component_path,
     group_releases,
     group_sources,
     load_sdks,
+    owner_class,
     parse_module,
     read_evidence,
     read_module,
@@ -121,6 +123,10 @@ def merge_history(root, module, records, rule_ids):
             require(before.get(field) == current.get(field), f"{key}: use a new variant for changed declarations")
         refs = set(source_refs(current["sources"])) | set(source_refs(before["sources"]))
         current["sources"] = group_sources(refs)
+    if "sharedComponents" in prior:
+        shared = set(prior["sharedComponents"]).union(module.get("sharedComponents", []))
+        require(shared.isdisjoint(module.get("components", {})), "Cannot claim a shared component")
+        module["sharedComponents"] = sorted(shared)
     if "components" in prior:
         module["components"] = module.get("components", {}) | prior["components"]
 
@@ -159,7 +165,12 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
     module = parse_module(doc, rule_ids, source)
     required = requirements(module)
     require(files.keys() == required.keys(), "Supply exactly the AARs referenced by this answer")
-    records = {ref: inspect_file(files[ref], facts, module.get("components", {}))
+    components = component_names(module)
+    if name in verified:
+        prior = verified[name]
+        components.update(prior.components)
+        components.update(map(owner_class, prior.rule.get("sharedComponents", [])))
+    records = {ref: inspect_file(files[ref], facts, components)
                for ref, facts in sorted(required.items())}
     if expected_digests is not None:
         require({ref: row["aarSha256"] for ref, row in records.items()} == expected_digests,

@@ -10,6 +10,14 @@ variants:
     - class:io.karte.android.KarteApp
     initialization:
     - route: explicit
+      entryPoint: instance:Lio/karte/android/KarteApp$Companion;->setup(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/KarteApp$Companion;->setup(Landroid/content/Context;Lio/karte/android/core/config/Config;)V
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/KarteApp$Companion;->setup(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/KarteApp$Companion;->setup(Landroid/content/Context;Ljava/lang/String;Lio/karte/android/core/config/Config;)V
+    - route: explicit
       entryPoint: method:Lio/karte/android/KarteApp;->setup(Landroid/content/Context;)V
     - route: explicit
       entryPoint: method:Lio/karte/android/KarteApp;->setup(Landroid/content/Context;Lio/karte/android/core/config/Config;)V

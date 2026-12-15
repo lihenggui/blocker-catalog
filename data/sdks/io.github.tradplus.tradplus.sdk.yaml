@@ -10,9 +10,25 @@ variants:
       - 14.0.0.1
     allOf:
     - class:com.tradplus.ads.common.CacheService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/GlobalTradPlus;->initTradPlusSdk(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V
   standard:
     sources:
       io.github.tradplus:tradplus-sdk:
       - 5.8.0.1.0222
     allOf:
     - class:com.tradplus.ads.mobileads.api.TPMessageManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V

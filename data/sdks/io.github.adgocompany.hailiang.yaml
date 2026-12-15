@@ -12,3 +12,8 @@ variants:
       - 3.457.12.422x
     allOf:
     - class:com.hailiang.advlib.api.AiClkAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hailiang/advlib/api/AiClkAdManager;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hailiang/advlib/api/AiClkAdManager;->init(Lcom/hailiang/advlib/core/QMConfig;)V

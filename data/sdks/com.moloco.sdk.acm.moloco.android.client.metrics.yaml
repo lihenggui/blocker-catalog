@@ -8,3 +8,6 @@ variants:
       - 3.11.0
     allOf:
     - class:com.moloco.sdk.acm.AndroidClientMetrics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moloco/sdk/acm/AndroidClientMetrics;->initialize(Lcom/moloco/sdk/acm/InitConfig;Lcom/moloco/sdk/acm/AndroidClientMetricsCallback;)V

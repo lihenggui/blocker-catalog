@@ -13,3 +13,12 @@ variants:
     allOf:
     - class:com.appsflyer.AppsFlyerLib
     - class:com.appsflyer.PurchaseHandler
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;Ljava/lang/String;Lcom/appsflyer/attribution/AppsFlyerRequestListener;)V

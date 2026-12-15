@@ -29,3 +29,6 @@ variants:
       - 9.1.0
     allOf:
     - class:ru.rustore.sdk.metrics.MetricsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lru/rustore/sdk/metrics/MetricsClient$Companion;->getInstance(Landroid/content/Context;)Lru/rustore/sdk/metrics/MetricsClient;

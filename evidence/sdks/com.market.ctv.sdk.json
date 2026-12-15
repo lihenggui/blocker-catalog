@@ -4,7 +4,8 @@
       "module": "com.market:ctv-sdk",
       "namespace": "com.mobfox.sdk",
       "declarations": [
-        "class:com.mobfox.sdk.MobFoxSdk"
+        "class:com.mobfox.sdk.MobFoxSdk",
+        "instance:Lcom/mobfox/sdk/MobFoxSdk$Companion;->init(Lcom/mobfox/sdk/Configuration;)V"
       ],
       "components": [
         "component:activity:com.mobfox.sdk.presentation.AdActivity"
@@ -21,14 +22,28 @@
       "module": "com.market:ctv-sdk",
       "namespace": "com.market.ctv",
       "declarations": [
-        "class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl"
+        "class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl",
+        "instance:Lcom/market/ctv/MobFoxSdk$Companion;->init(Lcom/market/ctv/Configuration;)V"
       ],
       "components": [
         "component:activity:com.market.ctv.presentation.AdActivity"
       ],
       "versions": {
         "0.9.4": "22575a09425d26d2631c4b292caa7550d93e7063a553f780ec67d40ec10c3444",
-        "0.9.5": "f13e23cdf5f68c4ee156eec3c8707ce9880bdb7301cc068488c001bb0459406a",
+        "0.9.5": "f13e23cdf5f68c4ee156eec3c8707ce9880bdb7301cc068488c001bb0459406a"
+      }
+    },
+    {
+      "module": "com.market:ctv-sdk",
+      "namespace": "com.market.ctv",
+      "declarations": [
+        "class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl",
+        "instance:Lcom/market/ctv/CtvSdk$Companion;->init(Lcom/market/ctv/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.market.ctv.presentation.AdActivity"
+      ],
+      "versions": {
         "0.9.6": "c64503fc68fcf0787126bd72a84f81419b5df590751a890070a653eff9cb84d7"
       }
     }

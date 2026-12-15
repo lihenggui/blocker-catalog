@@ -8,3 +8,6 @@ variants:
       - 4.7.0-beta.2
     allOf:
     - class:com.taptap.sdk.db.TapDB
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/taptap/sdk/db/TapDB;->initialize()V

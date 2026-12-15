@@ -46,6 +46,31 @@ class RuleCompilationTest(unittest.TestCase):
     def evidence_text(self):
         return json_text(group_releases(self.evidence))
 
+    def test_instance_entries_are_omitted_only_from_the_legacy_payload(self):
+        previous = compile_rules(self.root, {10}).payload
+        target = "instance:Lsample/sdk/Api;->start()V"
+        self.file.write_text(RULE + f'      - route: deferred\n        entryPoint: "{target}"\n')
+        for record in self.evidence.values():
+            record["declarations"].insert(1, target)
+        write_text(self.proof, self.evidence_text())
+        compiled = compile_rules(self.root, {10})
+        self.assertEqual(compiled.legacy_payload, previous)
+        self.assertIn(target.encode(), compiled.payload)
+        self.file.write_text(RULE.replace("method:", "instance:"))
+        for record in self.evidence.values():
+            record["declarations"][1:] = ["instance:Lsample/sdk/Api;->init(I)V"]
+        write_text(self.proof, self.evidence_text())
+        rule = json.loads(compile_rules(self.root, {10}).legacy_payload)["rules"][0]
+        self.assertEqual(rule["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+
+    def test_instance_entries_cannot_change_identity_or_be_automatic(self):
+        instance = RULE.replace("method:", "instance:")
+        for invalid in (instance.replace("explicit", "automatic"),
+                        instance.replace("class:sample.sdk.Api", "instance:Lsample/sdk/Api;->init(I)V")):
+            self.file.write_text(invalid)
+            with self.assertRaises(RuleError):
+                read_module(self.file, {10})
+
     def test_sources_keep_version_gaps_and_distinguish_modules_with_the_same_version(self):
         refs = ["sample:sdk@1.2", "other:sdk@1.0", "sample:sdk@1.0"]
         groups = group_sources(refs)
@@ -163,6 +188,41 @@ components:
         write_text(self.file.with_name("other.metrics.yaml"), self.file.read_text().replace("example.metrics", "other.metrics"))
         write_text(self.proof.with_name("other.metrics.json"), self.proof.read_text())
         with self.assertRaisesRegex(RuleError, "Multiple SDK owners"):
+            compile_rules(self.root, {10})
+
+    def test_shared_components_need_independent_rules_and_matching_types(self):
+        target = "component:service:sample.sdk.Events"
+        source = RULE + "sharedComponents: [sample.sdk.Events]\n"
+        self.file.write_text(source)
+        for record in self.evidence.values():
+            record["components"] = [target]
+        self.proof.write_text(self.evidence_text())
+        with self.assertRaisesRegex(RuleError, "missing component description"):
+            compile_rules(self.root, {10})
+        write_text(self.root / "data/components/sample/sdk/Events.yaml", "i18n: {en: {description: Events}}")
+        with self.assertRaisesRegex(RuleError, "Unconfirmed shared component"):
+            compile_rules(self.root, {10})
+
+        def other(text):
+            return text.replace("example.metrics", "other.metrics").replace("sample:sdk", "sample:other").replace("Api", "Other")
+
+        second = self.file.with_name("other.metrics.yaml")
+        proof = self.proof.with_name("other.metrics.json")
+        second.write_text(other(source))
+        proof.write_text(other(self.evidence_text()))
+        result = compile_rules(self.root, {10})
+        self.assertEqual(result.links, {})
+        self.assertEqual(result.components, {})
+        self.assertNotIn(b"sharedComponents", result.legacy_payload)
+        for rule in json.loads(result.payload)["rules"]:
+            self.assertEqual(rule["sharedComponents"], [target])
+            self.assertNotIn("components", rule)
+        proof.write_text(other(self.evidence_text()).replace("service:", "receiver:"))
+        with self.assertRaisesRegex(RuleError, "Unconfirmed shared component"):
+            compile_rules(self.root, {10})
+        second.write_text(other(source).replace("Other", "Events"))
+        proof.write_text(other(self.evidence_text()).replace("Other", "Events"))
+        with self.assertRaisesRegex(RuleError, "exclusive declaration"):
             compile_rules(self.root, {10})
 
     def test_given_component_reference_when_description_is_missing_then_rejects_the_rule(self):

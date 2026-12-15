@@ -13,6 +13,8 @@ variants:
     - class:com.navercorp.ntracker.ntrackersdk.NTrackerExt
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt$Companion;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
       entryPoint: method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt;->configure(Landroid/content/Context;Ljava/lang/String;)V
     - route: explicit
       entryPoint: method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerExtPhase;)V
@@ -25,6 +27,18 @@ variants:
     allOf:
     - class:com.navercorp.ntracker.ntrackersdk.NTrackerExt
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore$Companion;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;)V
+    - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;Ljava/util/Set;)V
+    - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;Ljava/util/Set;Lcom/navercorp/ntracker/ntrackersdk/network/NTrackerNetworkClient;)V
+    - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt$Companion;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/navercorp/ntracker/ntrackersdk/NTrackerExt$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/navercorp/ntracker/ntrackersdk/NTrackerPhase;)V
     - route: explicit
       entryPoint: method:Lcom/navercorp/ntracker/ntrackersdk/NTrackerCore;->configure(Landroid/content/Context;Ljava/lang/String;)V
     - route: explicit

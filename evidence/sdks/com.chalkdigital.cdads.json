@@ -5,6 +5,7 @@
       "namespace": "com.chalkdigital.cdads",
       "declarations": [
         "class:com.chalkdigital.cdads.CDDefines",
+        "instance:Lcom/chalkdigital/cdads/CDAds;->start()V",
         "method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Activity;)Lcom/chalkdigital/cdads/CDAds;"
       ],
       "components": [
@@ -23,6 +24,7 @@
       "namespace": "com.chalkdigital.cdads",
       "declarations": [
         "class:com.chalkdigital.cdads.CDDefines",
+        "instance:Lcom/chalkdigital/cdads/CDAds;->start()V",
         "method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/content/Context;)Lcom/chalkdigital/cdads/CDAds;"
       ],
       "components": [
@@ -50,6 +52,7 @@
       "namespace": "com.chalkdigital.cdads",
       "declarations": [
         "class:com.chalkdigital.cdads.CDDefines",
+        "instance:Lcom/chalkdigital/cdads/CDAds;->start()V",
         "method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/cdads/CDAds;"
       ],
       "components": [
@@ -86,10 +89,21 @@
       "namespace": "com.chalkdigital",
       "declarations": [
         "class:com.chalkdigital.common.CDTrackingManager",
+        "instance:Lcom/chalkdigital/ads/CDAds;->start()V",
         "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;"
       ],
       "components": [
+        "component:activity:com.chalkdigital.common.CDAdBrowser",
+        "component:activity:com.chalkdigital.common.CDAdPermissionActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.CDAdActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.MraidActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.SparkActivity",
+        "component:receiver:com.chalkdigital.common.CDAdBootReceiver",
+        "component:receiver:com.chalkdigital.common.CDAdConnectivityChangeReceiver",
         "component:service:com.chalkdigital.common.CDAdIPGeolocationJobService",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerJobService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerService",
         "component:service:com.chalkdigital.common.CDAdTrackingJobService",
         "component:service:com.chalkdigital.common.CDTrackingService"
       ],
@@ -102,11 +116,22 @@
       "namespace": "com.chalkdigital",
       "declarations": [
         "class:com.chalkdigital.common.CDTrackingManager",
+        "instance:Lcom/chalkdigital/ads/CDAds;->start()V",
         "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;"
       ],
       "components": [
         "component:activity:com.chalkdigital.ads.CDAdVideoPlayerActivity",
+        "component:activity:com.chalkdigital.common.CDAdBrowser",
+        "component:activity:com.chalkdigital.common.CDAdPermissionActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.CDAdActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.MraidActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.SparkActivity",
+        "component:receiver:com.chalkdigital.common.CDAdBootReceiver",
+        "component:receiver:com.chalkdigital.common.CDAdConnectivityChangeReceiver",
         "component:service:com.chalkdigital.common.CDAdIPGeolocationJobService",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerJobService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerService",
         "component:service:com.chalkdigital.common.CDAdTrackingJobService",
         "component:service:com.chalkdigital.common.CDTrackingService"
       ],

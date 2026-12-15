@@ -4,7 +4,8 @@
       "module": "com.dynatrace.agent:android-replay-core",
       "namespace": "com.dynatrace.android.sessionreplay.core",
       "declarations": [
-        "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager"
+        "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager",
+        "instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;)V"
       ],
       "components": [
         "component:service:com.dynatrace.android.sessionreplay.core.executor.services.MessengerService",
@@ -20,7 +21,8 @@
       "module": "com.dynatrace.agent:android-replay-core",
       "namespace": "com.dynatrace.android.sessionreplay.core",
       "declarations": [
-        "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager"
+        "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager",
+        "instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;)V"
       ],
       "components": [
         "component:service:com.dynatrace.android.sessionreplay.core.executor.services.MessengerService",
@@ -43,7 +45,22 @@
         "8.343.1.1038": "c53ddd72ed56c512749e8510b028bb124102ffd3b2032ad5297fb55708cb6e78",
         "8.345.1.1003": "6bb85cd9b28a6d85a0ac47509f6f91984a593ab4700104d000567811fd3f9088",
         "8.347.1.1003": "a16a598161f8b4c18cc8f6224fb17553dd9a19d0b58dbc1fc74199f5279d2b89",
-        "8.347.2.1007": "a16a598161f8b4c18cc8f6224fb17553dd9a19d0b58dbc1fc74199f5279d2b89",
+        "8.347.2.1007": "a16a598161f8b4c18cc8f6224fb17553dd9a19d0b58dbc1fc74199f5279d2b89"
+      }
+    },
+    {
+      "module": "com.dynatrace.agent:android-replay-core",
+      "namespace": "com.dynatrace.android.sessionreplay.core",
+      "declarations": [
+        "class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager",
+        "instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;Lcom/dynatrace/android/sessionreplay/tracking/gate/ReplayEventTriggerFlavor;)V"
+      ],
+      "components": [
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.MessengerService",
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.SecondaryProcessService",
+        "component:service:com.dynatrace.android.sessionreplay.core.executor.services.UseCaseQueueJobIntentService"
+      ],
+      "versions": {
         "8.349.1.1010": "a5e234d4f50bedb6c9c51f186f67b1b08b141fb06a2324c79ba0a8f841bddd9b",
         "8.349.2.1013": "a5e234d4f50bedb6c9c51f186f67b1b08b141fb06a2324c79ba0a8f841bddd9b"
       }

@@ -8,3 +8,12 @@ variants:
       - 0.6.6
     allOf:
     - class:com.refinery89.androidSdk.domain_layer.R89SDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDK;->initializeWithConfigBuilder(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/refinery89/androidSdk/domain_layer/config/ConfigBuilder;Lcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDKBase;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDKBase;->initializeWithConfigBuilder(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/refinery89/androidSdk/domain_layer/config/ConfigBuilder;Lcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V

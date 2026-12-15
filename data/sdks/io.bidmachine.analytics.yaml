@@ -10,4 +10,8 @@ variants:
     - class:io.bidmachine.analytics.BidMachineAnalytics
     initialization:
     - route: explicit
+      entryPoint: instance:Lio/bidmachine/analytics/BidMachineAnalytics;->configure(Landroid/content/Context;Lio/bidmachine/analytics/AnalyticsConfig;)V
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/analytics/BidMachineAnalytics;->configure(Landroid/content/Context;Lio/bidmachine/analytics/AnalyticsConfig;Lio/bidmachine/analytics/ConfigureListener;)V
+    - route: explicit
       entryPoint: method:Lio/bidmachine/analytics/BidMachineAnalytics;->initialize(Landroid/content/Context;)V
