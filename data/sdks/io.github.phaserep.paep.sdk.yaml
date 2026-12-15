@@ -1,6 +1,13 @@
 id: io.github.phaserep.paep.sdk
 name: PAEP Ads SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:kr.co.paep.paepsdk.PaepAdInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:kr.co.paep.paepsdk.PaepAdView
 variants:
   standard:
     sources:

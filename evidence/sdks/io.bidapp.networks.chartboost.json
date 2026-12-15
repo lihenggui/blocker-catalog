@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidapp.networks.chartboost.BIDChartboostSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.chartboost.BIDChartboostBanner": "016565c7a130f4f12542af401b989f0d2175381cc05a0e85b964dcdc32345f78",
+          "io.bidapp.networks.chartboost.BIDChartboostInterstitial": "343edacaff16a1c1a50c2a31fe452ae65e508ca266caa2c1b74b613060f6b118",
+          "io.bidapp.networks.chartboost.BIDChartboostRewarded": "4c1fa0c122b1c22b4b64389f723d0019f04cde03f2170c3ba55219ee4171deef"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/chartboost/BIDChartboostBanner;->showOnView(Ljava/lang/ref/WeakReference;F)Z",
+              "Lcom/chartboost/sdk/ads/Banner;->show()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/chartboost/BIDChartboostInterstitial;->show(Landroid/app/Activity;)V",
+              "Lcom/chartboost/sdk/ads/Interstitial;->show()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/chartboost/BIDChartboostRewarded;->show(Landroid/app/Activity;)V",
+              "Lcom/chartboost/sdk/ads/Rewarded;->show()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.3.5": "d3dd669d645bdc2fc2623962f764ff1d7c2a4888eb7dcf3d54e963392165b9d6"
       }

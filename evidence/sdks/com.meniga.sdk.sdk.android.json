@@ -7,6 +7,20 @@
         "class:com.meniga.sdk.MenigaSDK",
         "method:Lcom/meniga/sdk/MenigaSDK;->init(Lcom/meniga/sdk/MenigaSettings;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.meniga.sdk.models.eventtracking.MenigaEventTracking": "94d88afe197d5d9132567d8d5b9cabc341fccf91e1f59b8a4bddf1203b5e2e18"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/meniga/sdk/models/eventtracking/MenigaEventTracking;->track()Lcom/meniga/sdk/helpers/Result;",
+              "Lcom/meniga/sdk/models/eventtracking/operators/MenigaEventTrackingOperations;->track(Lcom/meniga/sdk/models/eventtracking/MenigaEventTracking;)Lcom/meniga/sdk/helpers/Result;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.95": "f26031aa47cf3b9c113fc31782341aede1d732c465f8c2c49c7e638ad7ee9a72"
       }

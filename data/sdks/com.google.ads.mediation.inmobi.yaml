@@ -1,6 +1,10 @@
 id: com.google.ads.mediation.inmobi
 name: InMobi Google Mobile Ads Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.inmobi.renderers.InMobiInterstitialAd
 variants:
   standard:
     sources:

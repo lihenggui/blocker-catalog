@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.amplitude.android.migration.MigrationManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.amplitude.android.utilities.DefaultEventUtils": "d5d42834fe023a24f49b6ded848e4ac9b51a2e0a7a50fecc555104be09d468f1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amplitude/android/utilities/DefaultEventUtils;->trackScreenViewedEvent(Landroid/app/Activity;)V",
+              "Lcom/amplitude/core/Amplitude;->track$default(Lcom/amplitude/core/Amplitude;Ljava/lang/String;Ljava/util/Map;Lcom/amplitude/core/events/EventOptions;ILjava/lang/Object;)Lcom/amplitude/core/Amplitude;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.21.3": "f20be0c58552e5b3e377981dcecb84af5678daf5a2dcfb145ff75747891eb486"
       }

@@ -13,6 +13,20 @@
       "components": [
         "component:receiver:com.tune.TuneTracker"
       ],
+      "behavior": {
+        "classes": {
+          "com.tune.ma.analytics.TuneAnalyticsManager": "a6346285fedf062dfd23dc90d5e04069c502dee573b671befafeca2f2d68a819"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tune/ma/analytics/TuneAnalyticsManager;->storeAndTrackAnalyticsEvent(ZLcom/tune/ma/analytics/model/event/TuneAnalyticsEventBase;)V",
+              "Lcom/tune/ma/analytics/TuneAnalyticsManager;->addSessionVariablesToEvent(Lcom/tune/ma/analytics/model/event/TuneAnalyticsEventBase;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.3.0": "c21a8e186d9f811129dc6ff457a26654c9878daefdabf4578d6bf63db54657e7"
       }
@@ -28,6 +42,12 @@
       "components": [
         "component:receiver:com.tune.TuneTracker"
       ],
+      "behavior": {
+        "classes": {
+          "com.tune.ma.analytics.TuneAnalyticsManager": null
+        },
+        "paths": []
+      },
       "versions": {
         "6.0.0": "959ad280143f39f7e633e14a937eeae12010c66150e14d3964f8fea86e79528c",
         "6.0.1": "a6a13b58268ca6c18a9971d8b292a33958083a03c15531ec9f89c02b1ec9128b",

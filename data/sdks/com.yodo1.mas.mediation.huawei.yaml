@@ -1,6 +1,13 @@
 id: com.yodo1.mas.mediation.huawei
 name: Yodo1 MAS Huawei Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.huawei.Yodo1MasHuaweiInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.huawei.Yodo1MasHuaweiRewardAdapter
 variants:
   standard:
     sources:

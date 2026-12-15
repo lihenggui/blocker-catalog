@@ -1,6 +1,13 @@
 id: com.unity3d.ads.mediation.verve.adapter
 name: ironSource Verve Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.verve.interstitial.VerveInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.verve.rewardedvideo.VerveRewardedVideoAdapter
 variants:
   standard:
     sources:

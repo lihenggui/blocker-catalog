@@ -1,6 +1,16 @@
 id: net.admixer.sdk.mediation.applovin
 name: AppLovin Mediation Adapter (Admixer)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:net.admixer.sdk.mediatedviews.AppLovinBannerAdView
+- kind: ad-mediation
+  allOf:
+  - class:net.admixer.sdk.mediatedviews.AppLovinInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:net.admixer.sdk.mediatedviews.AppLovinRewardedAd
 variants:
   standard:
     sources:

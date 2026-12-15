@@ -1,6 +1,13 @@
 id: com.bidstack.mobile.ads.sdk
 name: Bidstack Mobile Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.bidstack.mobileAdsSdk.BidstackMobileAds$b
+- kind: ad-serving
+  allOf:
+  - class:com.bidstack.mobileadssdk.BidstackInterstitialAd
 components:
   com.bidstack.mobileAdsSdk.BidstackFullscreenActivity: null
   com.bidstack.mobileAdsSdk.DataDogProvider: null

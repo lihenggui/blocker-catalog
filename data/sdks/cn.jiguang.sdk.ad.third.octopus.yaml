@@ -1,6 +1,16 @@
 id: cn.jiguang.sdk.ad.third.octopus
 name: Octopus Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.octopus.ad.topon.OctopusATBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.octopus.ad.topon.OctopusATInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.octopus.ad.topon.OctopusATRewardVideoAdapter
 components:
   com.octopus.ad.AdActivity: null
   com.octopus.ad.DownloadService: null

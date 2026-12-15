@@ -1,6 +1,13 @@
 id: io.bidapp.networks.inmobi
 name: InMobi
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.inmobi.BIDInMobiBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.inmobi.BIDInMobiFullscreen
 variants:
   standard:
     sources:

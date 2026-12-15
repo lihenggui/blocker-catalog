@@ -1,6 +1,16 @@
 id: io.bidmachine.ads.networks.gam
 name: BidMachine Google Ad Manager Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam.GAMBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam.GAMInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam.GAMRewarded
 variants:
   standard:
     sources:

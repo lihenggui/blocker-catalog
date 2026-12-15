@@ -1,6 +1,16 @@
 id: com.my.target.mediation.adcolony
 name: myTarget AdColony Mediation
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.adcolony.AdColonyInterstitialAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.adcolony.AdColonyRewardedAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.adcolony.AdColonyStandardAdAdapter
 variants:
   standard:
     sources:

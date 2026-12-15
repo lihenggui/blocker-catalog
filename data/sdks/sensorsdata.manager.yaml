@@ -1,6 +1,10 @@
 id: sensorsdata.manager
 name: Sensors Analytics Data Manager
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.manager.AnalyticsFlushData
 components:
   com.sensorsdata.manager.db.SensorsDataManagerContentProvider: null
 variants:

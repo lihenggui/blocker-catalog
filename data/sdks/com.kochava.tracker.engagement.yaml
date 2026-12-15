@@ -1,6 +1,10 @@
 id: com.kochava.tracker.engagement
 name: Kochava Engagement
 category: engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kochava.tracker.engagement.push.internal.JobProcessPushOpen
 variants:
   standard:
     sources:

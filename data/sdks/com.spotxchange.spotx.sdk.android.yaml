@@ -1,6 +1,10 @@
 id: com.spotxchange.spotx.sdk.android
 name: SpotX Android SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.spotxchange.internal.adplayer.SpotXAdPlayerBase
 components:
   com.spotxchange.internal.view.InAppBrowserActivity: null
   com.spotxchange.internal.view.SpotXActivity: null

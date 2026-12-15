@@ -1,6 +1,10 @@
 id: com.mercadopago.android.px.checkout
 name: Mercado Pago Checkout
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.android.px.tracking.internal.MPTracker
 variants:
   standard:
     sources:

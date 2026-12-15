@@ -8,6 +8,13 @@
         "instance:Lnet/kidoz/sdk/Kidoz$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lnet/kidoz/sdk/KidozInitializationListener;)V",
         "method:Lnet/kidoz/sdk/Kidoz;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lnet/kidoz/sdk/KidozInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager": null,
+          "com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager": null
+        },
+        "paths": []
+      },
       "versions": {
         "10.0.2": "5c23fab831b9f472fdc1ce7a984b2e1d9301c02e1f14a3069158f6f2d3f7be06",
         "10.0.3": "fd9f569f9ebd0ecdd751206341e3e64c9a03ec041469bd0f6e7e092762feae9b",
@@ -40,6 +47,74 @@
         "9.0.0": "76554815dac7c7ce6a9e9ccc8836ba26472bb96fd4b863a80f19a4d34a6ad99f",
         "9.0.1": "9cf6b8bf1350236378af120d30f78dd05f67f9d78ae110a74cf7cedbabbda6aa",
         "9.0.2": "2f0193fcaedc540829bd8866b9240788c79f6736a1fc47ad1c2f0575b6af9c33"
+      },
+      "behaviorByVersion": {
+        "9.0.0": {
+          "classes": {
+            "com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager": "3564a77a53b87f2e275677271ffcba786cdd80bc2e2f75fbb8fbc69cb302f924",
+            "com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager": "7b765518b6225632565f5014ba7c0f5320adfaad44012bb801eef3ac94a85894"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialAdCallback;)V",
+                "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedAdCallback;)V",
+                "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+              ]
+            }
+          ]
+        },
+        "9.0.1": {
+          "classes": {
+            "com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager": "f661f84102522d5f5c86daa3945f74b168bff5122436a2cfd0079a3cd7e41d9b",
+            "com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager": "b595151aab51538a21d13f3f534e8baa7a9ad125d78a94dccef6a58a828ac74f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialAdCallback;)V",
+                "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedAdCallback;)V",
+                "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+              ]
+            }
+          ]
+        },
+        "9.0.2": {
+          "classes": {
+            "com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager": "14a8819f955823d8bbe3fc61272a61950037051fd27840b77ec090f5cfda0fef",
+            "com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager": "26dd2049f857b2c9de723ba1c8db1688b7ad3e0e3d41fb297da366d883540576"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialAdCallback;)V",
+                "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedAdCallback;)V",
+                "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -53,6 +128,28 @@
       "components": [
         "component:activity:com.kidoz.sdk.api.ui_views.interstitial.KidozAdActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager": "14a8819f955823d8bbe3fc61272a61950037051fd27840b77ec090f5cfda0fef",
+          "com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager": "26dd2049f857b2c9de723ba1c8db1688b7ad3e0e3d41fb297da366d883540576"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialAdCallback;)V",
+              "Lcom/kidoz/sdk/api/ads/fullscreen/interstitial/InterstitialManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedAdCallback;)V",
+              "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedManager;->loadFullScreenAd(Landroid/app/Activity;Ljava/lang/String;Lcom/kidoz/sdk/api/ads/AdCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "9.1.0": "b1c365d96b93561737e05e7d78aee2acb3662e397609dcbda5adb63e59f63f74",
         "9.1.1": "f839dd5787b2395a04a17e3b9bbb7f9e2a380683673ab223a898a8e006434aa6",

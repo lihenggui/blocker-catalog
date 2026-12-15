@@ -1,6 +1,10 @@
 id: com.sailthru.android.com.sailthru.android
 name: Sailthru
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sailthru.android.sdk.impl.api.ApiManager
 components:
   com.sailthru.android.sdk.impl.event.SailthruAppTrackService: null
   com.sailthru.android.sdk.impl.receivers.SailthruNetworkReceiver: null

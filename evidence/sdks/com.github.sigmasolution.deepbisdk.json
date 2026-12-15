@@ -8,6 +8,20 @@
         "method:Lcom/pl/deepbisdk/DeepBiManager;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
         "method:Lcom/pl/deepbisdk/DeepBiManager;->startCollecting(Landroid/app/Activity;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.pl.deepbisdk.MonitorService": "de320d28b85a8c4553443a6120ead10d39327cbaf98fe90cb572f82c86fe2d11"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/pl/deepbisdk/MonitorService;->fireEvents(Ljava/lang/String;)V",
+              "Lcom/pl/deepbisdk/queuemanager/DeepBiQueueManager;->addHitEvent(Lcom/pl/deepbisdk/queuemanager/HitEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.1": "0ed3594500a9bb80601ba6655ac21c001d99f29bf47cc0000813992a40a8b2a7"
       }

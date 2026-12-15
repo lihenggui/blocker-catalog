@@ -1,6 +1,13 @@
 id: com.yodo1.plugin.4399mob.4399mob.ks.ad.adapter
 name: Kuaishou Ads Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.kuaishou.KuaiShouNIAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.kuaishou.KuaiShouNSAdapter
 variants:
   standard:
     sources:

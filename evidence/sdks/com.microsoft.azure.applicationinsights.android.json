@@ -7,6 +7,20 @@
         "class:com.microsoft.applicationinsights.contracts.User",
         "method:Lcom/microsoft/applicationinsights/library/ApplicationInsights;->start()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.microsoft.applicationinsights.library.TelemetryClient": "d009f5cb68eb38a89b2cd4c4313aa0391e865cec5c2cd260af8f0dcac9f57a97"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/microsoft/applicationinsights/library/TelemetryClient;->trackPageView(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/microsoft/applicationinsights/library/TelemetryClient;->trackPageView(Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0-beta.10": "a7b46dd5c538b09fb2ce9f9d58bab2d4f499bef80826512074e7b0d49a742bef"
       }

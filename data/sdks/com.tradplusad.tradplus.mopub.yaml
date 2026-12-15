@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.mopub
 name: MoPub
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mopub.MoPubTwitterBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mopub.MoPubTwitterInterstitialVideo
 variants:
   standard:
     sources:

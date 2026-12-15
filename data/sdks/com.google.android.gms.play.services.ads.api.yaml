@@ -1,6 +1,12 @@
 id: com.google.android.gms.play.services.ads.api
 name: Google Mobile Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.AbstractAdViewAdapter
+additionalPackages:
+- com.google.ads.mediation
 components:
   com.google.android.gms.ads.AdActivity: null
   com.google.android.gms.ads.AdService: null

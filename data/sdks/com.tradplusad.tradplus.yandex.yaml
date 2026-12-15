@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.yandex
 name: TradPlus Yandex Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.yandex.YandexBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.yandex.YandexInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.yandex.YandexInterstitialVideo
 variants:
   standard:
     sources:

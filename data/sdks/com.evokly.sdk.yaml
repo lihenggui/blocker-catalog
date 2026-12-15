@@ -1,6 +1,10 @@
 id: com.evokly.sdk
 name: Evokly
 category: beacon-marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.evokly.sdk.analytics.Analytics
 components:
   com.evokly.sdk.actions.activity.ActionActivity: null
   com.evokly.sdk.actions.activity.NotificationActivity: null

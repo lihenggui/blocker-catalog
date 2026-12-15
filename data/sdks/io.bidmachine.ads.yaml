@@ -1,6 +1,10 @@
 id: io.bidmachine.ads
 name: BidMachine Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.BidMachineAd
 components:
   io.bidmachine.BidMachineInitProvider: null
   io.bidmachine.ads.networks.mraid.MraidActivity: null

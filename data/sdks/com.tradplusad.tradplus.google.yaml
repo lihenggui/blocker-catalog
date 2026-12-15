@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.google
 name: TradPlus Google Mobile Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.google.GooglePlayServicesBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.google.GooglePlayServicesInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.google.GooglePlayServicesInterstitialVideo
 variants:
   standard:
     sources:

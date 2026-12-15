@@ -1,6 +1,13 @@
 id: com.unity3d.mediation.facebook.adapter
 name: Unity Mediation Facebook Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.facebookadapter.InterstitialAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.facebookadapter.RewardedAdapter$1
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: io.github.bjmob.bjmob.gg
 name: Google Mobile Ads Adapter (BJMob)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.gg.GGBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.gg.GGRewardVideoAdapter
 variants:
   standard:
     sources:

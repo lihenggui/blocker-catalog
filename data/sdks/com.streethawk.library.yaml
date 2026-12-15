@@ -1,6 +1,10 @@
 id: com.streethawk.library
 name: StreetHawk
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.streethawk.library.AppActivityTracking
 components:
   com.streethawk.library.ActivityRecognitionIntentService: null
   com.streethawk.library.CrashReportingService: null

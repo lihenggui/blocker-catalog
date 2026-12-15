@@ -1,6 +1,13 @@
 id: app.lexilabs.basic.basic.ads.android
 name: Basic Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:app.lexilabs.basic.ads.InterstitialAdHandler
+- kind: ad-mediation
+  allOf:
+  - class:app.lexilabs.basic.ads.RewardedAdHandler
 variants:
   standard:
     sources:

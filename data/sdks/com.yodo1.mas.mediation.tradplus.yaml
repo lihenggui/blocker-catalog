@@ -1,6 +1,13 @@
 id: com.yodo1.mas.mediation.tradplus
 name: Yodo1 MAS TradPlus Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.tradplus.Yodo1MasTradPlusInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.tradplus.Yodo1MasTradPlusRewardAdapter
 variants:
   standard:
     sources:

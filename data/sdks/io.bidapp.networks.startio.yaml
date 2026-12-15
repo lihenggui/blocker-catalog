@@ -1,6 +1,13 @@
 id: io.bidapp.networks.startio
 name: Start.io
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.startIo.BIDStartIoBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.startIo.BIDStartIoFullscreen
 variants:
   standard:
     sources:

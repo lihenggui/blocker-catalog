@@ -9,6 +9,20 @@
       "components": [
         "component:activity:com.amazonaws.mobileconnectors.pinpoint.targeting.notification.PinpointNotificationActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.amazonaws.mobileconnectors.pinpoint.analytics.AnalyticsClient": "72d82e011df5ba4191fef14cbe453c07a1c2668ec11c7e491503dc0a14d7dc1a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsClient;->recordEvent(Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsEvent;)V",
+              "Lcom/amazonaws/mobileconnectors/pinpoint/internal/event/EventRecorder;->recordEvent(Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsEvent;)Landroid/net/Uri;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.67.0": "9832fb1b2fd00220dfa42c0f92ea18e8eee551f175ac673d43b397e22d3bc0f4",
         "2.68.0": "de0fd8573db6eaa27f5e4dfa17b9a2f5d4b530b606fd759a3b209127309c0a48",

@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidapp.networks.pangle.BIDPangleSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.pangle.BIDPangleBanner$Companion": "ed5b3daedf6e2e547478668d4c8278ee5736b64cdbc168e09761ffadac6bf7a0",
+          "io.bidapp.networks.pangle.BIDPangleInterstitial$Companion": "494ded04a2d8e691ead993d02ff6b879bfacb8b7f12a23348c66947457f1d294",
+          "io.bidapp.networks.pangle.BIDPangleRewarded$Companion": "6a51e2c44ccfe3ba62f0ad0d8a73c439292eac3860eac64d2b4c0661d1b46c08"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/pangle/BIDPangleBanner$Companion;->bid(Landroid/content/Context;Lio/bidapp/sdk/bid/BidappBidRequester;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerRequest;Lcom/bytedance/sdk/openadsdk/api/banner/PAGBannerAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/pangle/BIDPangleInterstitial$Companion;->bid(Landroid/content/Context;Lio/bidapp/sdk/bid/BidappBidRequester;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialRequest;Lcom/bytedance/sdk/openadsdk/api/interstitial/PAGInterstitialAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/pangle/BIDPangleRewarded$Companion;->bid(Landroid/content/Context;Lio/bidapp/sdk/bid/BidappBidRequester;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V",
+              "Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedAd;->loadAd(Ljava/lang/String;Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedRequest;Lcom/bytedance/sdk/openadsdk/api/reward/PAGRewardedAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.3.5": "c74dde9cb123bbadaa7e3926381222cf282bbc9d1384ac373d26ef1414bd4a94"
       }

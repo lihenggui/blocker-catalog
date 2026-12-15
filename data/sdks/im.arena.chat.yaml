@@ -1,6 +1,10 @@
 id: im.arena.chat
 name: Arena Chat
 category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:im.arena.chat.viewmodel.ChatViewModel$registerAnonymous$1
 variants:
   standard:
     sources:

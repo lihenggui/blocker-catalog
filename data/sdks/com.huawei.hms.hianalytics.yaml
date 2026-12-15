@@ -1,6 +1,10 @@
 id: com.huawei.hms.hianalytics
 name: Huawei Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.huawei.hms.analytics.bg
 components:
   com.huawei.hms.analytics.provider.AnalyticsInitializeProvider: null
   com.huawei.hms.analytics.receiver.HiAnalyticsSvcEvtReceiver: null

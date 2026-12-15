@@ -11,6 +11,52 @@
       "versions": {
         "1.1.0": "6c44fe3dcbbbe27cc072d14e734c4a826e6247fe1f1039f4f158808b03fe388a",
         "1.1.1": "d1d3b63c388401aa6c590ab3ef7057d533e1181c3a810973b3d5e5651c333472"
+      },
+      "behaviorByVersion": {
+        "1.1.0": {
+          "classes": {
+            "com.unity3d.mediation.facebookadapter.InterstitialAdapter$1": "9310c3428350f01945d86cdd3862e95ab52ec38ba11547e2ac3cb716ce449db9",
+            "com.unity3d.mediation.facebookadapter.RewardedAdapter$1": "8d10634ff1228baaeaab639e14cf762d755b6cc5d67525ea61f12c617aa0d8d2"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/unity3d/mediation/facebookadapter/InterstitialAdapter$1;->load(Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/unity3d/mediation/facebookadapter/RewardedAdapter$1;->load(Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.1": {
+          "classes": {
+            "com.unity3d.mediation.facebookadapter.InterstitialAdapter$1": "a5cdf4a088c3836aa9be4340ad84b37b36a46cb2aa1aab6429223b7b7a07aeb8",
+            "com.unity3d.mediation.facebookadapter.RewardedAdapter$1": "84403907b968f9c84b738a390fefd0a386138669e5a08bda1d0e9866c00cfdb5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/unity3d/mediation/facebookadapter/InterstitialAdapter$1;->loadAd(Lcom/facebook/ads/InterstitialAdListener;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/unity3d/mediation/facebookadapter/RewardedAdapter$1;->loadAd(Lcom/facebook/ads/RewardedVideoAdListener;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

@@ -1,6 +1,10 @@
 id: com.inmobi.swishfolder.analyticssdk
 name: Swish Analytics SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.inmobi.analyticssdk.analytics.internal.eventsync.network.EventSyncRequestManager
 components:
   com.inmobi.analyticssdk.analytics.internal.eventsync.schedule.ScheduleRetryJob: null
 variants:

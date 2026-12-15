@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.braintreepayments.api.core.BraintreeClient"
       ],
+      "behavior": {
+        "classes": {
+          "com.braintreepayments.api.core.AnalyticsClient": "2515666e07dda60ef0e24c1b20666cbef17dd0fccd70d8b649ecd54ee5d7a1eb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/braintreepayments/api/core/AnalyticsClient;->sendEvent(Ljava/lang/String;Lcom/braintreepayments/api/core/AnalyticsEventParams;Z)V",
+              "Lcom/braintreepayments/api/core/AnalyticsEventRepository;->addEvent(Lcom/braintreepayments/api/core/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.13.0": "ff75498efb2dbf8103d35e42600150795b39370b4d7c9bfdee1a7cde46b828ad"
       }

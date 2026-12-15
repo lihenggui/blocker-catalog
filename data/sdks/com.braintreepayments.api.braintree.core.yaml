@@ -1,6 +1,10 @@
 id: com.braintreepayments.api.braintree.core
 name: Braintree Core
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braintreepayments.api.core.AnalyticsClient
 variants:
   standard:
     sources:

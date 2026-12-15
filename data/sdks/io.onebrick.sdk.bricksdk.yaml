@@ -1,6 +1,10 @@
 id: io.onebrick.sdk.bricksdk
 name: OneBrick SDK
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.onebrick.sdk.util.TrackingManager$Companion
 components:
   io.onebrick.sdk.ui.WebviewActivity: null
   io.onebrick.sdk.ui.bank.BankCommonActivity: null

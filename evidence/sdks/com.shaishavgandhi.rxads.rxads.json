@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.shaishavgandhi.rxads.RxAdLoader"
       ],
+      "behavior": {
+        "classes": {
+          "com.shaishavgandhi.rxads.RxAdLoader$loadInstallAd$1": "0626e8696e8e5fdbc884435784a314f8cd9dcb2ddfa6904fca710c584a125b20",
+          "com.shaishavgandhi.rxads.RxAdLoader$loadInstallAds$1": "0166ea4e1bac50b17d792b17c3eb95482f390c5b857695eb46f901d26e9277b4"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/shaishavgandhi/rxads/RxAdLoader$loadInstallAd$1;->subscribe(Lio/reactivex/SingleEmitter;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/doubleclick/PublisherAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/shaishavgandhi/rxads/RxAdLoader$loadInstallAds$1;->subscribe(Lio/reactivex/ObservableEmitter;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAds(Lcom/google/android/gms/ads/AdRequest;I)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2": "ca75d6643b08547a6ca1eef5371b4a017aa1987d4a981cb320c1672fcd122bd7"
       }

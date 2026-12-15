@@ -1,6 +1,10 @@
 id: com.clevertap.android.clevertap.android.sdk
 name: CleverTap
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.clevertap.android.sdk.usereventlogs.UserEventLogDAOImpl
 components:
   com.clevertap.android.sdk.CleverTapFileProvider: null
   com.clevertap.android.sdk.InAppNotificationActivity: null

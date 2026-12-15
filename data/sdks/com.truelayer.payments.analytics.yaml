@@ -1,6 +1,10 @@
 id: com.truelayer.payments.analytics
 name: TrueLayer Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.truelayer.payments.analytics.sender.EventSenderWorker
 variants:
   standard:
     sources:

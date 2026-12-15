@@ -1,6 +1,10 @@
 id: com.taptap.sdk.tap.profile.androidx
 name: TapTap Profile AndroidX
 category: user-profiles
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.profile.androidx.internal.track.tracker.PageTracker
 components:
   com.taptap.sdk.profile.androidx.internal.ui.UserProfileActivity: null
 variants:

@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidmachine.ads.networks.facebook.FacebookConfig"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.ads.networks.facebook.FacebookBanner": "a11a5644fd6a7381df69f0349e4ad91ff6b9b08fb205dad0de2e8ea574185948",
+          "io.bidmachine.ads.networks.facebook.FacebookInterstitial": "e185347aa15996c0a355dfdff96c94394632c554015c97cfc2af63514d42ff56",
+          "io.bidmachine.ads.networks.facebook.FacebookRewarded": "c66c6739eeaefb95cad25e599daab6cad90dd9b50d4bce0bb16f7a1ecb6621a6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/facebook/FacebookBanner;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedBannerAdCallback;Lio/bidmachine/unified/UnifiedBannerAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/facebook/FacebookInterstitial;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/facebook/FacebookRewarded;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;)V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.9.5.11": "7baf911d5623ad148becec72346eb523f9809e5f8a2c2dcad190e6bf065b3a2e"
       }

@@ -7,6 +7,20 @@
         "class:com.mnubo.android.Mnubo",
         "method:Lcom/mnubo/android/Mnubo;->init(Landroid/content/Context;Lcom/mnubo/android/config/MnuboSDKConfig;Lcom/mnubo/android/api/AuthenticationProblemCallback;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.mnubo.android.api.operations.impl.EventOperationsImpl": "768523cac3c5d441474399e2e50df4607714429c96e081d670bbb8a474972e03"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mnubo/android/api/operations/impl/EventOperationsImpl;->sendEvents(Ljava/lang/String;Ljava/util/List;)V",
+              "Lcom/mnubo/android/internal/services/EventService;->sendEvents(Ljava/lang/String;Ljava/util/List;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.1": "6a5af0d83b9264ad10129a5bd9c75a7f659e7e7ac533e724c37cf2ce9e7905d6"
       }

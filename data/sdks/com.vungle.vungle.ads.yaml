@@ -1,6 +1,10 @@
 id: com.vungle.vungle.ads
 name: Vungle
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.vungle.ads.internal.AdInternal
 components:
   com.vungle.ads.VungleProvider: null
   com.vungle.ads.internal.ui.VungleActivity: null

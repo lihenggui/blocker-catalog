@@ -1,6 +1,10 @@
 id: com.pulsatehq.sdk.pulsatesdk
 name: Pulsate
 category: engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.pulsatehq.internal.features.location.beacon.room.PulsateBeaconRepo
 components:
   com.pulsatehq.internal.PulsateBootReceiver: null
   com.pulsatehq.internal.PulsateProvider: null

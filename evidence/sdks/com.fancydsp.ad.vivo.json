@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.ptg.vv.VvProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.ptg.vv.loader.VvBannerExpressLoader": "eea1e82491410ecbf6a05eef37ca5b80fe309797f3c5888220ff663ba1b02400",
+          "com.ptg.vv.loader.VvRewardVideoAdLoader": "40637f3f6f21c7066baf5089e1aa13de42fd7dc9c556cf6c40d4bb68f468185f",
+          "com.ptg.vv.loader.VvSplashADLoader": "e8fae2f138453f159a207785da89550f380934567ff7ca9d9e0f06f9ea7752ee"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ptg/vv/loader/VvBannerExpressLoader;->loadBannerExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$NativeExpressAdListener;)V",
+              "Lcom/vivo/mobilead/unified/banner/UnifiedVivoBannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ptg/vv/loader/VvRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+              "Lcom/vivo/mobilead/unified/reward/UnifiedVivoRewardVideoAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ptg/vv/loader/VvSplashADLoader;->loadSplashAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$SplashAdListener;)V",
+              "Lcom/vivo/mobilead/splash/VivoSplashAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.4.4": "fe4a2467f907e0231647028751961fe7248ba83bee22faa5f625e1d416d11ea6",
         "1.5.1": "d668d62782ae149e0b253a56804fc0b6fc1023c59acc0f3327b43209bd4e2626"

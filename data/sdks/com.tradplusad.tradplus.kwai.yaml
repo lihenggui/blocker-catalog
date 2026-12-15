@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.kwai
 name: TradPlus Kwai Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.kwai.KwaiInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.kwai.KwaiInterstitialVideo
 variants:
   standard:
     sources:

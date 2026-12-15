@@ -1,6 +1,10 @@
 id: app.cash.paykit.core
 name: Cash App PayKit
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:app.cash.paykit.core.impl.NetworkManagerImpl
 variants:
   standard:
     sources:

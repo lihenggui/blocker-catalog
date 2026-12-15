@@ -24,6 +24,12 @@
         "component:service:cloud.proxi.sdk.services.UpdateSettingsService",
         "component:service:cloud.proxi.sdk.services.UploadAnalyticsService"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": null
+        },
+        "paths": []
+      },
       "versions": {
         "2.14.1": "fa0998c5908ffc947b4d908fdd01321283781fbcd9175af503b95c62cf7a4f18",
         "2.14.2": "dfbba9358ab0c9dbef9ab2d78fdb803aa1a2762325f6986355fe56aa83fcd53e"
@@ -44,6 +50,12 @@
         "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver",
         "component:service:cloud.proxi.job.v23.ProxiJobV23Service"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": null
+        },
+        "paths": []
+      },
       "versions": {
         "2.14.3": "e0af6bac13c6730aea575719466ba20e6cb94f4fd9fc9ba8f979790444e37537"
       }
@@ -63,6 +75,20 @@
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": "d605bf27341bf3d98e7905b8e07415e3ce2096d618d8479af2b381d75c426760"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.0-RC1": "41d6edfccb55a4def8115b5978f5ce9a8114d370577dd35bed1c646011aee75c",
         "3.0.0.20": "e2324c2f464725c03a5e9b09f8540a495cf43c91942f731c5e79afbb64c4d283",
@@ -86,6 +112,20 @@
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": "0e9008434789b031c7ad6addcef7e1d242328ba7c1bc4214d80cb3d78e9aa28a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.1.21": "ea466f597194683cd6407b9f98e30abcfcb4133f714d6636d2cdbe26d40222c7"
       }
@@ -121,6 +161,106 @@
         "3.0.14": "3232f1519d08c131659f37c44b8f0896b6ce3f7836237d7a223dd0c7b8e516b0",
         "3.0.7": "9d6ba4fc7c221ca14770b13db05f19fb0ded8659c3861680574ca743ec6d9f9a",
         "3.0.9": "9c9cdadb5307bcf1e1fd4efd613e8f9ef4519fe36abcbfa37370c589002317b1"
+      },
+      "behaviorByVersion": {
+        "3.0.10": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "14a32a920a3d7123078a1fc37dc698103b91f65426379dfa57de8c82047830c4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.11": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "247ecd48bb21faf4f60989827e865f29cc48025d2e10953d6f0a0b6deb29bbcc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.12": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "247ecd48bb21faf4f60989827e865f29cc48025d2e10953d6f0a0b6deb29bbcc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.13": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "247ecd48bb21faf4f60989827e865f29cc48025d2e10953d6f0a0b6deb29bbcc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.14": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "247ecd48bb21faf4f60989827e865f29cc48025d2e10953d6f0a0b6deb29bbcc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.7": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "0a9ed61f90ef0570a91e16000ecf9f1b96f8d20867bca909e5c5d7e7b8de1a06"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.9": {
+          "classes": {
+            "cloud.proxi.sdk.ProxiCloudSdkImpl": "805fe24a179d43ac37180a259e766d149867810af7b368046980b30633134625"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -136,6 +276,20 @@
         "component:receiver:cloud.proxi.sdk.location.LocationReceiver",
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": "bc2760becdfb4418169ea43bf12df54836622c1cf40945cd23e89150fa1ddf27"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.15": "c91a9b65fcbe9f583a723824a6b825677f09c01b1af7902bcbc5ad3a84a6a728"
       }
@@ -162,6 +316,20 @@
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": "81920c732b8f8ab4bbffd3ca7e6d8c4de8c40045f91da2b23efc7c8fb972e543"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.2.21": "b808a8cdbd439af3200862c4187d16edd1edef478c39a3fe9638d320fcc0c916",
         "3.0.3.21": "b808a8cdbd439af3200862c4187d16edd1edef478c39a3fe9638d320fcc0c916"
@@ -186,6 +354,12 @@
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.0.4": "5a4a4f74dc89f4ad0b1e1799bfbdfd433a10376a2020c4b0e27ab22787111210",
         "3.0.5": "a3729bdb0da9ee9f4d67299855e1ecea4e9e976f2968d1265acdd681f2577bc1"
@@ -211,6 +385,20 @@
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdk.ProxiCloudSdkImpl": "cf3286b0c0b48663a30a242ab44dc0e60f0775751b02eaef49768f852affe0f2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdk/ProxiCloudSdkImpl;->sendCustomEvent(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcloud/proxi/sdk/location/services/HandleCustomEventService$Companion;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.6": "37816c768c66105a544fb0e7d868b2830f96d6750eeec32f74cdab14a922db56"
       }

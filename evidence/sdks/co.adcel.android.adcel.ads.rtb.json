@@ -13,6 +13,45 @@
         "2.0.0": "19e3ed6e83cb7358005851edf4d25011ff455686672450915917979c4bb2bf12",
         "2.0.4": "e52aa3a4f6cdc1610eb4fb05edd4d4649fa0b210de8d019818e3273b866556a9",
         "2.0.5": "c5b956ab06090d3d1680bf6af4fbc107d91ad726b1fe5d71cdf81ca457984b74"
+      },
+      "behaviorByVersion": {
+        "2.0.0": {
+          "classes": {
+            "co.adcel.ads.mediation.adbanner.ProviderAdCel": null,
+            "co.adcel.ads.mediation.adbanner.ProviderRtb": null
+          },
+          "paths": []
+        },
+        "2.0.4": {
+          "classes": {
+            "co.adcel.ads.mediation.adbanner.ProviderAdCel": "61d0c9288896789ed26ac1f8abbbd88dc98b315292813127901996a46760a3fc",
+            "co.adcel.ads.mediation.adbanner.ProviderRtb": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lco/adcel/ads/mediation/adbanner/ProviderAdCel;->loadNextAd()V",
+                "Lco/adcel/ads/rtb/BannerAdView;->load(Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.5": {
+          "classes": {
+            "co.adcel.ads.mediation.adbanner.ProviderAdCel": "61d0c9288896789ed26ac1f8abbbd88dc98b315292813127901996a46760a3fc",
+            "co.adcel.ads.mediation.adbanner.ProviderRtb": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lco/adcel/ads/mediation/adbanner/ProviderAdCel;->loadNextAd()V",
+                "Lco/adcel/ads/rtb/BannerAdView;->load(Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -24,6 +63,21 @@
       "components": [
         "component:activity:co.adcel.ads.rtb.AdActivity"
       ],
+      "behavior": {
+        "classes": {
+          "co.adcel.ads.mediation.adbanner.ProviderAdCel": null,
+          "co.adcel.ads.mediation.adbanner.ProviderRtb": "540bfcb3fa4c633c5ed61e152cf561d721a5fbd33229ffe5068dde79cd71416f"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lco/adcel/ads/mediation/adbanner/ProviderRtb;->loadGAMAd(Ljava/util/Map;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.5": "11df5c23e0c2e7cc8405432ca7ca2530f1106238a2c6f0eb1ba1f466787d650a"
       }

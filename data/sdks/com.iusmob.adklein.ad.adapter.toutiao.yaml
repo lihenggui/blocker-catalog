@@ -1,6 +1,16 @@
 id: com.iusmob.adklein.ad.adapter.toutiao
 name: AdKlein Toutiao Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.toutiao.adapter.banner.TTAggrBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.toutiao.adapter.feed.TTAggrNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.toutiao.adapter.splash.TTAggrSplash
 variants:
   standard:
     sources:

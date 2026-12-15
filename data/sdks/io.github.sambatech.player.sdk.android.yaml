@@ -1,6 +1,10 @@
 id: io.github.sambatech.player.sdk.android
 name: Samba Player
 category: media
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sambatech.player.plugins.TrackingLive$SttmLive
 variants:
   standard:
     sources:

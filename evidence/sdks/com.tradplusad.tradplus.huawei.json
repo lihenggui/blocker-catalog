@@ -7,6 +7,28 @@
         "class:com.tradplus.ads.huawei.CustomController",
         "class:com.tradplus.ads.huawei.HuaweiInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.huawei.HuaweiBanner": "7335c945d80257bbe9f6aa088ac510884dd72b01e442be552419fcbc8b68aa70",
+          "com.tradplus.ads.huawei.HuaweiInterstitial": "a506b2a2375420b63839a9307243e7315e27edd671b0ce77f1f62aea668f78dc"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/huawei/HuaweiBanner;->requestBanner(Landroid/content/Context;)V",
+              "Lcom/huawei/hms/ads/banner/BannerView;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/huawei/HuaweiInterstitial;->requestInterstital(Landroid/content/Context;Ljava/util/Map;)V",
+              "Lcom/huawei/hms/ads/InterstitialAd;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "41.14.0.0.1": "83becd816641d68cdaac1ad410d2489a7ce46c1d7d939855a0facfaf5f11943a"
       }
@@ -17,6 +39,28 @@
       "declarations": [
         "class:com.tradplus.ads.huawei.HuaweiInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.huawei.HuaweiBanner": "3ae37ae3a721274aaded9a9ff2eb828565f3be82c66fc9717c055a2690c0fb81",
+          "com.tradplus.ads.huawei.HuaweiInterstitial": "9c74f84653ce1a4c27f8c9fb2126cf6b7ddd5d933991ba77ff51689f15b580f8"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/huawei/HuaweiBanner;->requestBanner(Landroid/content/Context;)V",
+              "Lcom/huawei/hms/ads/banner/BannerView;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/huawei/HuaweiInterstitial;->requestInterstital(Landroid/content/Context;Ljava/util/Map;)V",
+              "Lcom/huawei/hms/ads/InterstitialAd;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "41.14.0.0.1": "bb370f8f444a9470e63a5084b4c05e2e866f5ec63f1b75e8b3e06ce8aecfbc59"
       }

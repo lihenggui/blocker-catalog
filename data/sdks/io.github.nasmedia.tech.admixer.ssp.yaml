@@ -1,6 +1,13 @@
 id: io.github.nasmedia.tech.admixer.ssp
 name: AdMixer SSP
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.nasmedia.admixerssp.ads.InterstitialAdView
+- kind: ad-mediation
+  allOf:
+  - class:com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView
 components:
   com.nasmedia.admixerssp.ads.AdMixerFileProvider: null
   com.nasmedia.admixerssp.ads.ReportWebViewActivity: null

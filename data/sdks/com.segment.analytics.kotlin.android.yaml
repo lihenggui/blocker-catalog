@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.android
 name: Segment Analytics Kotlin Android
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.android.plugins.AndroidLifecyclePlugin
 variants:
   standard:
     sources:

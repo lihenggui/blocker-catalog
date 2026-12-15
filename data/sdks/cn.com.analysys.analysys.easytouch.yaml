@@ -1,6 +1,10 @@
 id: cn.com.analysys.analysys.easytouch
 name: Analysys EasyTouch
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analysys.easdk.event.UploadEventManager
 components:
   com.analysys.easdk.view.tag.TagSettingActivity: null
 variants:

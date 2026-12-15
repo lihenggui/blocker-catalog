@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.huawei
 name: TradPlus Huawei Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.huawei.HuaweiBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.huawei.HuaweiInterstitial
 variants:
   api-b470fb346a:
     sources:

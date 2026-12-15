@@ -1,6 +1,10 @@
 id: ironsource.yandex
 name: Yandex Mobile Ads IronSource Adapter
 category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.yandex.YandexCustomBanner
 components:
   com.ironsource.adapters.custom.yandex.IronsourceIntegrityCheckProvider: null
 variants:

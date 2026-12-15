@@ -1,6 +1,13 @@
 id: io.github.spotim.rn.spotim.core
 name: Spot.IM
 category: community
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:spotIm.core.presentation.flow.ads.AdvertisementManager
+- kind: behavior-analytics
+  allOf:
+  - class:spotIm.core.domain.usecase.SendEventUseCase
 variants:
   standard:
     sources:

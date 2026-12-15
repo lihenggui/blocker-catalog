@@ -1,6 +1,16 @@
 id: com.gitee.tiamosu.gromore
 name: GroMore
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.beemans.gromore.banner.BannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.beemans.gromore.insert.full.InsertFullAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.beemans.gromore.insert.normal.InsertAdLoader
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.cleveradssolutions.cas.vast
 name: CAS VAST
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.cleversolutions.ads.android.vastplayer.OwnFactoryAgent
+- kind: ad-serving
+  allOf:
+  - class:com.cleversolutions.ads.android.vastplayer.InterstitialBridge
 components:
   com.cleversolutions.ads.android.vastplayer.AdPlayerActivity: null
 variants:

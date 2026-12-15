@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.tradplus.ads.columbus.ColumbusInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.columbus.ColumbusBanner": "c21aed146764364bd44b13f984709095b95f2b230b6efd10c46164a42ea7b7ac",
+          "com.tradplus.ads.columbus.ColumbusInterstitial": "9b3b712825cee765c080b2d938eb72dbc7a23a427132f0622c394d0e69960446",
+          "com.tradplus.ads.columbus.ColumbusNative": "dfd735b4f8649211fddbdedde37abef6b3ca93e6e64be75237d863555aaf032a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/columbus/ColumbusBanner;->request()V",
+              "Lcom/zeus/gmc/sdk/mobileads/columbus/ad/bannerad/BannerAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/columbus/ColumbusInterstitial;->request()V",
+              "Lcom/zeus/gmc/sdk/mobileads/columbus/ad/interstitialad/InterstitialAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/columbus/ColumbusNative;->request()V",
+              "Lcom/zeus/gmc/sdk/mobileads/columbus/ad/nativead/NativeAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "76.14.0.0.1": "8990af40ae605579d8f50578967d3493ceeb85e04c6a32a1f26387e6a4394855"
       }

@@ -12,6 +12,20 @@
         "component:receiver:io.castled.android.notifications.push.CastledNotificationReceiver",
         "component:service:io.castled.android.notifications.push.CastledFcmMessagingService"
       ],
+      "behavior": {
+        "classes": {
+          "io.castled.android.notifications.tracking.events.service.TrackEventRepository": "27c916d1d33ef9f2e7e98c86eecd89f81b7f61fadadbd5f397b7684d527a1a02"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/castled/android/notifications/tracking/events/service/TrackEventRepository;->reportUserTrackingEventNoRetry(Lio/castled/android/notifications/workmanager/models/CastledUserTrackingEventRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lio/castled/android/notifications/tracking/events/service/TrackEventApi;->reportUserTrackingEvent(Lio/castled/android/notifications/workmanager/models/CastledUserTrackingEventRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.5": "bb38079707df14e418d3a6833a15bf293d69601666c8e147c9f1bc12f6215f88",
         "2.4.6": "346b59d654a33cd502aca424f4b20eacd9f58c4ffdd741e456863f910a0e4f95",

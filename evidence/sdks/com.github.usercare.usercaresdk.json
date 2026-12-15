@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.usercare.UserCare"
       ],
+      "behavior": {
+        "classes": {
+          "com.usercare.events.EventsTracker": "2ae590a86ba4c01b49922390304792d7cdf2b40e0e536993e64cfd6ed0b07542"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+              "Lcom/usercare/events/c;->a(Landroid/content/Context;)Lcom/usercare/events/c;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.7": "05fdda6355fe6b6d7b01d669d66312d98a6c321d41034b4511f9439b1a172c16"
       }
@@ -26,6 +40,20 @@
         "component:activity:com.usercare.tickets.MyTicketsDetailsActivity",
         "component:service:com.usercare.cache.UserCareCacheService"
       ],
+      "behavior": {
+        "classes": {
+          "com.usercare.events.EventsTracker": "c6d07f802e98251601c8de9ebc43a781f2876c972a6495f6118c6c7da20b9709"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+              "Lcom/usercare/events/c;->a(Landroid/content/Context;)Lcom/usercare/events/c;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.10": "7e0651231b819ef08c60f3f4c3b771510cde4b290ee4f89cae9b48f846b88ced"
       }
@@ -47,6 +75,20 @@
         "component:service:com.usercare.cache.UserCareCacheService",
         "component:service:com.usercare.system.AppKillerWatchDog"
       ],
+      "behavior": {
+        "classes": {
+          "com.usercare.events.EventsTracker": "0e916324624277192a0af68fcd69950fe8207367460e3659f222d34958f24f5b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+              "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.11": "82a798898c3747bc9f63007d63ce346d4c155ebc974f48a697c1fd925e587ace",
         "1.0.11.1": "751d4f07d41733055b0179a6debe11633ab256b21c320bc1ef20deca7786d426"
@@ -63,6 +105,20 @@
         "component:service:com.usercare.cache.UserCareCacheService",
         "component:service:com.usercare.system.AppKillerWatchDog"
       ],
+      "behavior": {
+        "classes": {
+          "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+              "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.12": "cdcb025481721718c971230f490100a54e41ec98e69204fe2b1770c2e42d49aa",
         "1.0.12.1": "835e7cbf897706c58f2ff8bd0b5eee05ba184f256d7537280d2e6d08fba5415e",
@@ -82,6 +138,20 @@
         "component:service:com.usercare.network.filetransport.FileTransportService",
         "component:service:com.usercare.system.AppKillerWatchDog"
       ],
+      "behavior": {
+        "classes": {
+          "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+              "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.14": "f026347885748a143b44178ddcb6114cf1ea0ce677a707c795e788abdd3c653e",
         "1.0.14.1": "499077f5318b53a45ac45bfcb308f4d8adc52a45eee203e4514df0ed1651bd63",
@@ -110,6 +180,134 @@
         "1.0.18": "02293e97040a51df8206109e1d46c1870735d106f8fe821efb4588afbd491ed4",
         "1.0.19": "bc0ece70aff2a5fb74889f88bbef53217b643322e541ca799a90d5d791ad1739",
         "1.0.19.1": "060734e966200ee9d65608d85e90efdddb82e81159c0fff06a0d6e94ecf97d75"
+      },
+      "behaviorByVersion": {
+        "1.0.16": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+              ]
+            }
+          ]
+        },
+        "1.0.16.1": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+              ]
+            }
+          ]
+        },
+        "1.0.16.2": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+              ]
+            }
+          ]
+        },
+        "1.0.16.3": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+              ]
+            }
+          ]
+        },
+        "1.0.16.4": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+              ]
+            }
+          ]
+        },
+        "1.0.17": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "af200e3af66f211f4137f26f44cccf846a4e661a38bab501477b48067fe85c18"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsTracker;->a()Lcom/usercare/events/a;"
+              ]
+            }
+          ]
+        },
+        "1.0.18": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "186a7c74445ed07a421dc0d2b7acdbdeca706b25f733359316afc81602ec3fc0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsManager;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V"
+              ]
+            }
+          ]
+        },
+        "1.0.19": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "186a7c74445ed07a421dc0d2b7acdbdeca706b25f733359316afc81602ec3fc0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsManager;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V"
+              ]
+            }
+          ]
+        },
+        "1.0.19.1": {
+          "classes": {
+            "com.usercare.events.EventsTracker": "186a7c74445ed07a421dc0d2b7acdbdeca706b25f733359316afc81602ec3fc0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/usercare/events/EventsTracker;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+                "Lcom/usercare/events/EventsManager;->sendPurchaseEvent(Ljava/lang/String;Ljava/lang/String;J)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

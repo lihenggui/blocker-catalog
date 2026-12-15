@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.youdao
 name: TradPlus Youdao Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.youdao.YouDaoInterstitialAds
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.youdao.YouDaoNativeAds
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.youdao.YouDaoSplashInterstitialAds
 variants:
   standard:
     sources:

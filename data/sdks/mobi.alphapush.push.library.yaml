@@ -1,6 +1,10 @@
 id: mobi.alphapush.push.library
 name: Appspress Push Library
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appspress.push.library.events.EventsPushClickReceiverLogger
 variants:
   standard:
     sources:

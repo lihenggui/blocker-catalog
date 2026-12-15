@@ -1,6 +1,10 @@
 id: io.github.wonderandroid.wonderad.os.google.mediation
 name: WonderAd Google Mediation
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.wonderGame.mediation.ad.max.AdMaxNativeAd
 components:
   com.wonderGame.mediation.firebase.MyFirebaseMessagingService: null
 variants:

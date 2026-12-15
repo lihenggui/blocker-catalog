@@ -1,6 +1,10 @@
 id: com.tanx.tanxcoresdk
 name: Tanx Core SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.alimm.tanx.core.ad.loader.NewTanxAdLoader
 components:
   com.alimm.tanx.core.ad.ad.template.rendering.reward.RewardPortraitActivity: null
   com.alimm.tanx.core.ad.ad.template.rendering.reward.RewardVideoPortraitActivity: null

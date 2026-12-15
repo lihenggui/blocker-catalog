@@ -1,6 +1,10 @@
 id: com.mercadopago.sdk
 name: Mercado Pago
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.DiscountsActivity
 components:
   com.mercadopago.BankDealsActivity: null
   com.mercadopago.CallForAuthorizeActivity: null

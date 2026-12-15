@@ -1,6 +1,10 @@
 id: com.unity3d.ads.mediation.bidmachine.adapter
 name: IronSource BidMachine Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.bidmachine.interstitial.BidMachineInterstitialAdapter
 variants:
   standard:
     sources:

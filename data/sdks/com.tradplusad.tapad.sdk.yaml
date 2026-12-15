@@ -1,6 +1,16 @@
 id: com.tradplusad.tapad.sdk
 name: TapAd
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable
+- kind: ad-mediation
+  allOf:
+  - class:com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable
+- kind: ad-mediation
+  allOf:
+  - class:com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable
 components:
   com.tapsdk.tapad.internal.ApkNotificationReceiver: null
   com.tapsdk.tapad.internal.TapADFileProvider: null

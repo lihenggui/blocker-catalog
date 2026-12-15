@@ -1,6 +1,13 @@
 id: com.moloco.sdk.adapters.applovin
 name: Moloco AppLovin Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.moloco.sdk.adapter.applovin.ApplovinBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.moloco.sdk.adapter.applovin.ApplovinFullscreenAdAdapter
 variants:
   standard:
     sources:

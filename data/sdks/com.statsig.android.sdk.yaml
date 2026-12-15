@@ -1,6 +1,10 @@
 id: com.statsig.android.sdk
 name: Statsig
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.statsig.androidsdk.Statsig
 variants:
   standard:
     sources:

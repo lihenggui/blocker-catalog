@@ -1,6 +1,10 @@
 id: com.google.ads.mediation.yahoo
 name: Yahoo Ads Mediation
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.yahoo.YahooMediationAdapter
 variants:
   standard:
     sources:

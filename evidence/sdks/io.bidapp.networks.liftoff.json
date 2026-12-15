@@ -6,6 +6,28 @@
       "declarations": [
         "class:io.bidapp.networks.liftoff.BIDLiftoffSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.liftoff.BIDLiftoffBanner": "3ac70b026da8b9b36aef846e3f2115aadd1dae020b3bd2c0ca919e208701a508",
+          "io.bidapp.networks.liftoff.BIDLiftoffFullscreen": "ef5fb64eaeb771e7064fed57bbb18dbc3140f38b893f751e35092741f51f5c94"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/liftoff/BIDLiftoffBanner;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/vungle/ads/VungleBannerView;->load(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/liftoff/BIDLiftoffFullscreen;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/vungle/ads/RewardedAd;->load(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.1": "e50db8a3ee6211f38c25b3a8bcfc26842e51a3c7329c6950e1a43f7a02198b1f"
       }

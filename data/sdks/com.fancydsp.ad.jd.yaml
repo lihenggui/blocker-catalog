@@ -1,6 +1,13 @@
 id: com.fancydsp.ad.jd
 name: JD Advertising Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.jd.loader.JdBannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.jd.loader.JdFeedsAdLoader
 variants:
   standard:
     sources:

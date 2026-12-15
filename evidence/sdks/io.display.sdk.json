@@ -13,6 +13,12 @@
         "component:activity:io.display.sdk.DioTranslucentActivity",
         "component:activity:io.display.sdk.device.PermissionsHandler"
       ],
+      "behavior": {
+        "classes": {
+          "io.display.sdk.ads.supers.NativeAd": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0": "68afaa186115f911f5e578e00c32d2afdedb54aeeb1528badd0200fcb29afc49",
         "2.0.0": "68afaa186115f911f5e578e00c32d2afdedb54aeeb1528badd0200fcb29afc49"
@@ -33,6 +39,36 @@
       "versions": {
         "1.6.5": "f5a002f272b71332a987fe8c50f3acf5efff77f9b68b6111e481a5d4654cb5db",
         "1.6.6": "82fc9b49bd1c59b4bbe064346d2896f8903da1d1e89195b13fa1c74494fc2b1a"
+      },
+      "behaviorByVersion": {
+        "1.6.5": {
+          "classes": {
+            "io.display.sdk.ads.supers.NativeAd": "8d79f1886c336273211dcd625738a2f711f32a485e13d42b3a933a8e061f1500"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lio/display/sdk/ads/supers/NativeAd;->sendImpression()V",
+                "Lio/display/sdk/ads/supers/NativeAd;->callImpressionBeacon()V"
+              ]
+            }
+          ]
+        },
+        "1.6.6": {
+          "classes": {
+            "io.display.sdk.ads.supers.NativeAd": "117fc8894ed553b31dcfd25283701942479bb200a3dc30e38ed68386c57a251d"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lio/display/sdk/ads/supers/NativeAd;->sendImpression()V",
+                "Lio/display/sdk/ads/supers/NativeAd;->callImpressionBeacon()V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

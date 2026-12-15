@@ -7,6 +7,20 @@
         "class:com.qubit.android.sdk.api.QubitSDK",
         "instance:Lcom/qubit/android/sdk/internal/SDK;->start()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.qubit.android.sdk.internal.eventtracker.connector.EventsRestAPIConnectorImpl": "c7f48c79950a10b9ae66c3a7e400cca1223f42da97dc1ed857437040054990d1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/qubit/android/sdk/internal/eventtracker/connector/EventsRestAPIConnectorImpl;->sendEvents(Ljava/util/List;Z)Lcom/qubit/android/sdk/internal/eventtracker/connector/EventsRestAPIConnector$ResponseStatus;",
+              "Lcom/qubit/android/sdk/internal/eventtracker/connector/EventsRestAPI;->sendEvents(Ljava/lang/String;Z[Lcom/qubit/android/sdk/internal/eventtracker/connector/EventRestModel;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.2": "8331612cb93664ca6d5132e4dc112dcce2fb58705d25bce4f056694050e0ee21"
       }

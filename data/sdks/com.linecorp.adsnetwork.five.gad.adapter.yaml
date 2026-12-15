@@ -1,6 +1,16 @@
 id: com.linecorp.adsnetwork.five.gad.adapter
 name: Five Ad Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.five_corp.googleads.FiveGADCustomEventBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.five_corp.googleads.FiveGADCustomEventInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.five_corp.googleads.FiveGADCustomEventNativeAd
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.dynatrace.agent.android.replay.data
 name: Dynatrace Session Replay Data
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.sessionreplay.data.daos.sql.SQLEventDAO
 variants:
   standard:
     sources:

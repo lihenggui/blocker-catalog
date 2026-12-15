@@ -1,6 +1,10 @@
 id: com.my.target.mediation.ironsource
 name: myTarget IronSource Mediation
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.ironsource.IronSourceInterstitialAdAdapter
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus
 name: TradPlus SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tradplus.ads.open.banner.TPBanner
+- kind: ad-serving
+  allOf:
+  - class:com.tradplus.ads.open.interstitial.TPInterstitial
+- kind: ad-serving
+  allOf:
+  - class:com.tradplus.ads.open.nativead.TPNativeBanner
 additionalPackages:
 - com.tradplus.ads.mgr.interstitial.views
 components:

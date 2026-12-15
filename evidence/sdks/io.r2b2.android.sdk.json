@@ -6,6 +6,28 @@
       "declarations": [
         "class:io.r2b2.webservice.R2b2WsClient"
       ],
+      "behavior": {
+        "classes": {
+          "io.r2b2.AdMediationAdapter": "98dee18abbaadd7f11361324cbbc1fa4eaf204ffd5b63afbb8c9838570500409",
+          "io.r2b2.webservice.R2b2WsClient": "185c4b46ac09cc9bd0bcfc2556355cce138ff9f8355a7bd3b9fae98296e83c44"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lio/r2b2/webservice/R2b2WsClient;->sendImpressionReportRequest(Lio/r2b2/webservice/model/ImpressionReportParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lio/r2b2/webservice/R2b2WsClient;->prepareImpressionReportRequest(Lio/r2b2/webservice/model/ImpressionReportParams;)Lokhttp3/Request;"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/r2b2/AdMediationAdapter;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lio/r2b2/adHandler/BannerAdHandler;->execute()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.11": "c612f083c341635a78f25c5e3d23e3c7923cc63210c81b2164121cb8f6d626fc"
       }

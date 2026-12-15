@@ -1,6 +1,10 @@
 id: org.bidon.amazon.adapter
 name: Bidon Amazon Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.amazon.impl.AmazonBannerImpl
 variants:
   standard:
     sources:

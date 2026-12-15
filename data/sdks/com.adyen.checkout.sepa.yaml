@@ -1,6 +1,10 @@
 id: com.adyen.checkout.sepa
 name: Adyen SEPA
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.sepa.internal.ui.DefaultSepaDelegate$getTrackedSubmitFlow$1
 variants:
   standard:
     sources:

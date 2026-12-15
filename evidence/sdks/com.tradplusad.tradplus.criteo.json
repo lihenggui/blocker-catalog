@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.tradplus.criteo.CriteoBanner"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.criteo.CriteoAdvancedNative": "ac2a2432f5f4554c9c997056028bfd54a1171413240c8917e4ad9a30c2ef5823",
+          "com.tradplus.criteo.CriteoBanner": "8120a76e33971442b3abfe5a3d93e501ad1efa6fa89301fa6b6c88fc25da71ee",
+          "com.tradplus.criteo.CriteoInterstitialAd": "8456d00cb28e322ac1165d6f23174f04f4802fdc7e6ddcbc100f028d27be4521"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/criteo/CriteoAdvancedNative;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/criteo/publisher/advancednative/CriteoNativeLoader;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/criteo/CriteoBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/criteo/publisher/CriteoBannerView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/criteo/CriteoInterstitialAd;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/criteo/publisher/CriteoInterstitial;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "32.66.4.42.1.1.100": "c97ca4c455ca33cd1941f51fc11937dc31ad19f946ed7b03670540bad551ca5f"
       }

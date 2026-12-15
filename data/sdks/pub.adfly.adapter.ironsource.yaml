@@ -1,6 +1,13 @@
 id: pub.adfly.adapter.ironsource
 name: AdFly IronSource Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.adfly.AdFlyCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.adfly.AdFlyCustomRewardedVideo
 variants:
   standard:
     sources:

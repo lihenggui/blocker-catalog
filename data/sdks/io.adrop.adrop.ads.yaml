@@ -1,6 +1,22 @@
 id: io.adrop.adrop.ads
 name: Adrop Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.banner.AdropBannerHost
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.banner.AdropQuestBannerHost
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.interstitial.AdropInterstitialAdWebView
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.nativeAd.AdropNativeAd
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.popupAd.AdropPopupAdAdapter
 components:
   io.adrop.ads.banner.AdropQuestActivity: null
   io.adrop.ads.interstitial.AdropInterstitialAdActivity: null

@@ -1,6 +1,13 @@
 id: com.consoliads.kidoz.mediation
 name: Kidoz Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.kidoz.CAKidozInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.kidoz.CAKidozRewardedVideo
 variants:
   standard:
     sources:

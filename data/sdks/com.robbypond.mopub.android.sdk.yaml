@@ -1,6 +1,13 @@
 id: com.robbypond.mopub.android.sdk
 name: MoPub Android SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mopub.mobileads.CustomEventBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.mopub.mobileads.CustomEventInterstitialAdapter
 variants:
   standard:
     sources:

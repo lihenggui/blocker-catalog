@@ -1,6 +1,10 @@
 id: com.eyeofcloud.ab.android.sdk
 name: Eyeofcloud Android SDK
 category: experimentation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.eyeofcloud.ab.android.sdk.EyeofcloudClient
 variants:
   standard:
     sources:

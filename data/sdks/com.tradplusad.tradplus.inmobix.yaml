@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.inmobix
 name: TradPlus InMobi Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.inmobix.InmobiBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.inmobix.InmobiInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.inmobix.InmobiInterstitialVideo
 variants:
   standard:
     sources:

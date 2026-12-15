@@ -1,8 +1,16 @@
 id: beizi.fusion
 name: BeiZi Fusion
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.beizi.ad.internal.view.BannerAdViewImpl
+- kind: ad-serving
+  allOf:
+  - class:com.beizi.fusion.SplashAd
 v2RuleId: 458
 additionalPackages:
+- com.beizi.ad.internal.view
 - com.beizi.ad.v2.activity
 components:
   com.beizi.ad.v2.activity.BZDpActivity: null

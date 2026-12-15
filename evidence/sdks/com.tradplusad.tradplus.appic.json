@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.appic.AppicInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.appic.AppicBanner": "d69b1cef48e5918761c9428cb5fd34a30df2edca9cc247599d6a79a6c4b227dd",
+          "com.tradplus.ads.appic.AppicInterstitial": "8ad0c0697d4903dfce45e9b99c312e40391c0bc03f080dc7da314993f8ede07d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/appic/AppicBanner;->requestAd()V",
+              "Lcom/ap/android/trunk/sdk/ad/banner/APAdBannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/appic/AppicInterstitial;->requestAd()V",
+              "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->load()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "54.14.0.0.1": "b361b0a00fe78839279fd8342dc5a19aa21a897de0eecae59d88943a198ffc82"
       }

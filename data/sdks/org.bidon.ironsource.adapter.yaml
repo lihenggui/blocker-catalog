@@ -1,6 +1,10 @@
 id: org.bidon.ironsource.adapter
 name: Bidon IronSource Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.ironsource.impl.IronSourceInterstitialImpl
 variants:
   standard:
     sources:

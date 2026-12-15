@@ -1,6 +1,13 @@
 id: com.bidstack.adapters.admob.adapter
 name: Bidstack AdMob Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bidstack.adapter.BidstackMediationInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.bidstack.adapter.BidstackMediationRewarded
 variants:
   standard:
     sources:

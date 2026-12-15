@@ -1,6 +1,12 @@
 id: io.bidmachine.ads.extensions.unity
 name: BidMachine Unity Ads Extension
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.NativeAdDispatcher
+additionalPackages:
+- io.bidmachine
 variants:
   standard:
     sources:

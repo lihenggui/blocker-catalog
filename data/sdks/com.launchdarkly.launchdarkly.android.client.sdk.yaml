@@ -1,6 +1,10 @@
 id: com.launchdarkly.launchdarkly.android.client.sdk
 name: LaunchDarkly Android SDK
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.launchdarkly.sdk.android.ComponentsImpl$EventProcessorBuilderImpl$DefaultEventProcessorWrapper
 variants:
   standard:
     sources:

@@ -15,6 +15,120 @@
         "1.0.3": "8c92149e2bb91a9cdcdb94fc07843239edebad2e093f532925120b7d64c7b18a",
         "1.2.0": "82ea2dcb8d6f6d715b869c094826b3fa45606f1798185fca591ba4aa96d32103",
         "1.4.6-beta": "620b7e4935e2d93a3e9e1186ccb091538dbd8a25aac1c95c59d413b158ed3038"
+      },
+      "behaviorByVersion": {
+        "0.0.1": {
+          "classes": {
+            "com.inspetor.InspetorResource": "f68cdf42fe50896d20b576a5b5936065ddb7b521295239b325c5f8562d84ae5a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.2": {
+          "classes": {
+            "com.inspetor.InspetorResource": "040a131e2d22fda32f82c86824f86a1b11486ac8238736420f63d931783d74f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.3": {
+          "classes": {
+            "com.inspetor.InspetorResource": "45a1a0c865aa47594f194502e1a74e5854bffbd8d318be3438bfaff9e34d557c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.0": {
+          "classes": {
+            "com.inspetor.InspetorResource": "07739ebea275af5bcfbb08a9003cb202a43980531604cd74220b0a25001fcc65"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;Ljava/lang/String;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2": {
+          "classes": {
+            "com.inspetor.InspetorResource": "a2e320000e74b6dfa91074f4923946deaf4ae293744442f109317fea6fd54e5e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;Ljava/lang/String;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.3": {
+          "classes": {
+            "com.inspetor.InspetorResource": "d326b63bc738cfcd13d1f68c2a8594cddbf91aca8c04ab39780e40abd6d327db"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;Ljava/lang/String;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0": {
+          "classes": {
+            "com.inspetor.InspetorResource": "113f10cb781164733376695d246de77bcade38a8d8e297ac2b415f635197e672"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;Ljava/lang/String;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.4.6-beta": {
+          "classes": {
+            "com.inspetor.InspetorResource": "7106e5e25ace51f58995c53a673237c540f4b0dc3124f66ab500645ecf5dc782"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;Ljava/lang/String;)V",
+                "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -23,6 +137,20 @@
       "declarations": [
         "class:com.inspetor.InspetorClient"
       ],
+      "behavior": {
+        "classes": {
+          "com.inspetor.InspetorResource": "7106e5e25ace51f58995c53a673237c540f4b0dc3124f66ab500645ecf5dc782"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/inspetor/InspetorResource;->trackUnstructuredEvent(Ljava/lang/String;Ljava/util/HashMap;Ljava/lang/String;)V",
+              "Lcom/snowplowanalytics/snowplow/tracker/Tracker;->track(Lcom/snowplowanalytics/snowplow/tracker/events/Event;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.1": "a90b63327d8b0d87e23f7b51e4fecd17b6774c9d32ebf2e5fe58c746c9a0d0e6"
       }

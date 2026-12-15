@@ -1,6 +1,10 @@
 id: com.permutive.android.core
 name: Permutive Core
 category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.permutive.android.internal.appnexusadimpression.AppNexusAdImpressionTracker
 variants:
   standard:
     sources:

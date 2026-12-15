@@ -1,6 +1,10 @@
 id: com.growingio.android.database
 name: GrowingIO Event Database
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.database.EventDataManager
 components:
   com.growingio.android.database.EventDataContentProvider: null
 variants:

@@ -1,6 +1,13 @@
 id: com.coilads.base
 name: CoilAds Base
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.coilads.base.network.retrofit.RetrofitRequestProcessor
+- kind: ad-serving
+  allOf:
+  - class:com.coilads.base.network.retrofit.RetrofitRequestProcessor
 variants:
   standard:
     sources:

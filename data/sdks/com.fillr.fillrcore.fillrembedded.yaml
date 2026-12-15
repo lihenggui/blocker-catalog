@@ -1,6 +1,10 @@
 id: com.fillr.fillrcore.fillrembedded
 name: Fillr Embedded
 category: autofill
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.fillr.core.analytics.sdk.FillrFormApproveScreenAnalytics
 variants:
   standard:
     sources:

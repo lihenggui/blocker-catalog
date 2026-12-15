@@ -1,6 +1,13 @@
 id: io.github.afalabarce.jetpackcompose.admob
 name: Jetpack Compose AdMob
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.github.afalabarce.jetpackcompose.ads.admob.AdsComposablesKt$AdmobInterstitialAdvertView$2
+- kind: ad-mediation
+  allOf:
+  - class:io.github.afalabarce.jetpackcompose.ads.admob.AdsComposablesKt$AdmobRewardInterstitialAdvertView$2
 variants:
   standard:
     sources:

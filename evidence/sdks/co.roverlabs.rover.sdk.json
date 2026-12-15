@@ -11,6 +11,12 @@
         "component:activity:co.roverlabs.sdk.ui.CardListActivity",
         "component:receiver:co.roverlabs.sdk.RoverReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "co.roverlabs.sdk.model.RVCustomer": null
+        },
+        "paths": []
+      },
       "versions": {
         "0.1.0": "27f71a255bf3fbf9264aeecf788eb126974ab46abd554964407a07aae2c65cbc",
         "0.1.1": "638c96239ebcf96e4bfd7316340e21ca033b94c03ad8ac631c413c24e8106c4c"
@@ -29,6 +35,20 @@
         "component:service:co.roverlabs.sdk.RoverService",
         "component:service:co.roverlabs.sdk.network.EventTracker"
       ],
+      "behavior": {
+        "classes": {
+          "co.roverlabs.sdk.model.RVCustomer": "8418869b8d2f9cda8594399c480ed143607148dc03be20eea5c2c0c98ee4a061"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lco/roverlabs/sdk/model/RVCustomer;->addTraits(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lco/roverlabs/sdk/model/SharedPrefUtils;->writeObjectToSharedPrefs(Landroid/content/Context;Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.2.0": "4ac933d61b3bdcefb317449ffc27b0ef4562787593ef9998ed9267fc903ca6a2",
         "0.2.2": "3900d47aec533e580e57b17d10e5d4d305a0dc819ba5de99e093fd26b02bba40"
@@ -46,6 +66,20 @@
         "component:service:co.roverlabs.sdk.RoverService",
         "component:service:co.roverlabs.sdk.network.EventTracker"
       ],
+      "behavior": {
+        "classes": {
+          "co.roverlabs.sdk.model.RVCustomer": "8418869b8d2f9cda8594399c480ed143607148dc03be20eea5c2c0c98ee4a061"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lco/roverlabs/sdk/model/RVCustomer;->addTraits(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lco/roverlabs/sdk/model/SharedPrefUtils;->writeObjectToSharedPrefs(Landroid/content/Context;Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.2.3": "ad5795e5222b5eb8f789dbd09941afeab5ea779ba23016c561f5209a12f28f7e",
         "0.2.4": "c0bbb45286e072bb0c3ede4c1d9be2745fe3629c14ff1ad5358a7084acac6667"

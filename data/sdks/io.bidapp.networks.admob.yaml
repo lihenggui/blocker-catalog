@@ -1,6 +1,16 @@
 id: io.bidapp.networks.admob
 name: Bidapp AdMob
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.admob.BIDAdmobBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.admob.BIDAdmobInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.admob.BIDAdmobRewarded
 variants:
   standard:
     sources:

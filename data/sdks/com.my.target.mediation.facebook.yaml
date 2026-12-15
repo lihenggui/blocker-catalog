@@ -1,6 +1,13 @@
 id: com.my.target.mediation.facebook
 name: MyTarget Facebook Mediation
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.facebook.FBInterstitialAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.facebook.FBNativeAdAdapter
 variants:
   standard:
     sources:

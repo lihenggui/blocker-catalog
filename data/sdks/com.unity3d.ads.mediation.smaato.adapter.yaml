@@ -1,6 +1,16 @@
 id: com.unity3d.ads.mediation.smaato.adapter
 name: ironSource Smaato Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.smaato.banner.SmaatoBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.smaato.interstitial.SmaatoInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.smaato.rewardedvideo.SmaatoRewardedVideoAdapter
 variants:
   standard:
     sources:

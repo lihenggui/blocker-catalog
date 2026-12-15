@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.tradplus.ads.amazon.AmazonInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.amazon.AmazonBanner": "3b226e6fc7a516a7198a858417ca1e7320daed15137236c5e85d9a935a08123a",
+          "com.tradplus.ads.amazon.AmazonInterstitial": "10ebdaf153ab32d92b0903b4263ba0c0fba6b687b8e5cf3dd7d54a7e43aeb146",
+          "com.tradplus.ads.amazon.AmazonInterstitialVideo": "0b7eef3a0efe9ad2b7efa77754a8584e345605aeaf9f66de47f5a032e3d2e44d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/amazon/AmazonBanner;->requestBid(Ljava/util/Map;)V",
+              "Lcom/amazon/device/ads/DTBAdRequest;->loadAd(Lcom/amazon/device/ads/DTBAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/amazon/AmazonInterstitial;->requestBid(Ljava/util/Map;)V",
+              "Lcom/amazon/device/ads/DTBAdRequest;->loadAd(Lcom/amazon/device/ads/DTBAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/amazon/AmazonInterstitialVideo;->requestBid(Ljava/util/Map;)V",
+              "Lcom/amazon/device/ads/DTBAdRequest;->loadAd(Lcom/amazon/device/ads/DTBAdCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "70.14.0.0.1": "ccc46d843dec9af5c2371d62235fe2747cb39be4114569d27011586e8cfaa8c4"
       }

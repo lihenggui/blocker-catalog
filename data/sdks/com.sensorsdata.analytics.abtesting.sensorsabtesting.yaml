@@ -1,6 +1,10 @@
 id: com.sensorsdata.analytics.abtesting.sensorsabtesting
 name: Sensors AB Testing
 category: experimentation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.abtest.core.SensorsABTestTrackHelper
 variants:
   standard:
     sources:

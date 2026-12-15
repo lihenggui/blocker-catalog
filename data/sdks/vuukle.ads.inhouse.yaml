@@ -1,6 +1,16 @@
 id: vuukle.ads.inhouse
 name: Vuukle In-House Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.vuukle.ads.interstitialads.ProviderInHouse
+- kind: ad-serving
+  allOf:
+  - class:com.vuukle.ads.mediation.interstitialads.ProviderInHouse
+additionalPackages:
+- com.vuukle.ads.interstitialads
+- com.vuukle.ads.mediation.interstitialads
 components:
   com.vuukle.ads.inhouse.InHouseActivity: null
   com.vuukle.ads.inhouse.provider.Provider: null

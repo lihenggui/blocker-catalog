@@ -1,6 +1,10 @@
 id: com.bihe0832.android.services.google.ad
 name: Google Mobile Ads Integration for Android
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.bihe0832.android.services.google.ad.InterstitialAdManager
 variants:
   standard:
     sources:

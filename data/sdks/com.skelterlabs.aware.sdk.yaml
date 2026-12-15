@@ -1,6 +1,10 @@
 id: com.skelterlabs.aware.sdk
 name: Aware SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.skelterlabs.client.AwareClient$sendEvent$1
 components:
   com.skelterlabs.AwareInitProvider: null
 variants:

@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.signals.navigation
 name: Segment Signals Navigation
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.signals.navigation.SignalsComposeNavTrackingKt
 variants:
   standard:
     sources:

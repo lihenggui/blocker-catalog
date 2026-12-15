@@ -1,6 +1,16 @@
 id: io.github.bayescom.advance.tap
 name: Advance Tap Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.tap.TapBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.tap.TapInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.tap.TapSplashAdapter
 variants:
   standard:
     sources:

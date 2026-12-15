@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.five_corp.googleads.FiveGADCustomEventBannerAd"
       ],
+      "behavior": {
+        "classes": {
+          "com.five_corp.googleads.FiveGADCustomEventBannerAd": "e06a2521eae1ee79864f739370d4d81f7dc04ee6c6c1cbbaf260f527547bb1f4",
+          "com.five_corp.googleads.FiveGADCustomEventInterstitialAd": "b86c7796d4c54823fd7d333dd07bf9c5ac136a5ff5f4c813a552fbd83ea38dd7",
+          "com.five_corp.googleads.FiveGADCustomEventNativeAd": "55cd8ae1beea67c80e67b6e746ba9a14fa98050c07e92b2f10867cd0848a48db"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/five_corp/googleads/FiveGADCustomEventBannerAd;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/five_corp/ad/FiveAdCustomLayout;->loadAdAsync()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/five_corp/googleads/FiveGADCustomEventInterstitialAd;->loadInterstitialAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/five_corp/ad/FiveAdInterstitial;->loadAdAsync()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/five_corp/googleads/FiveGADCustomEventNativeAd;->loadNativeAd(Lcom/google/android/gms/ads/mediation/MediationNativeAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/five_corp/ad/FiveAdNative;->loadAdAsync()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.6.0": "48cca2ce90f642e9e6125b0efce0d6f6f7018f87ec8fe93d95537f8b1079c1fb"
       }

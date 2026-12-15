@@ -1,6 +1,10 @@
 id: io.heap.autocapture
 name: Heap View Autocapture
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.heap.autocapture.capture.util.CaptureUtil$emitComponentTransitionEvent$1
 components:
   io.heap.autocapture.HeapViewAutocaptureContentProvider: null
 variants:

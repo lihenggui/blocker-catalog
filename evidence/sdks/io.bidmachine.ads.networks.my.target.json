@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidmachine.ads.networks.my_target.MyTargetConfig"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.ads.networks.my_target.MyTargetBanner": "54cc7c3047bf5f99598894ec34eb3f34f21f08396c9365e50afed74618cfee32",
+          "io.bidmachine.ads.networks.my_target.MyTargetInterstitial": "17a8997398961944bf005754b77efecb6fb7e223dcb19ddc2c7807b766406704",
+          "io.bidmachine.ads.networks.my_target.MyTargetRewarded": "58247b0b38a59a4ed3d2a28ae2dab82b77220f00766b7dc423949420d0dbe411"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/my_target/MyTargetBanner;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedBannerAdCallback;Lio/bidmachine/unified/UnifiedBannerAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/my/target/ads/MyTargetView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/my_target/MyTargetInterstitial;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/my/target/ads/InterstitialAd;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/my_target/MyTargetRewarded;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/my/target/ads/RewardedAd;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.5.0.19": "36ff64490f3bd4bb47322c1854bfbd47f2abc5b5b51951c9bfc19c3e02da5c8a"
       }

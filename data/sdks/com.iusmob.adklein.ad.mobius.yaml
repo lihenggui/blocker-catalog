@@ -1,6 +1,16 @@
 id: com.iusmob.adklein.ad.mobius
 name: Mobius Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.iusmob.mobius.api.ad.MobiusAdBanner
+- kind: ad-serving
+  allOf:
+  - class:com.iusmob.mobius.api.ad.MobiusAdNative
+- kind: ad-serving
+  allOf:
+  - class:com.iusmob.mobius.api.ad.MobiusAdSplash
 components:
   com.iusmob.mobius.api.ad.views.MobiusAdWebActivity: null
   com.iusmob.mobius.api.ad.views.MobiusRewardVideoActivity: null

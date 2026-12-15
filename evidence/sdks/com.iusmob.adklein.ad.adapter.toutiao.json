@@ -7,6 +7,36 @@
         "class:com.iusmob.adklein.toutiao.adapter.AggrTTSdk",
         "method:Lcom/iusmob/adklein/toutiao/adapter/AggrTTSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLcom/iusmob/adklein/ad/AdKleinInitConfig;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.iusmob.adklein.toutiao.adapter.banner.TTAggrBanner": "d6f4bbf7a514d6e5ef0dc1da664beb3db60550347651924ca48936e334e8d3c2",
+          "com.iusmob.adklein.toutiao.adapter.feed.TTAggrNativeAd": "c50fc5d66b1df0ac40114f608d10bc1619544cf9162f7d8fca123b5d9a4c6ca8",
+          "com.iusmob.adklein.toutiao.adapter.splash.TTAggrSplash": "86ed54c3c7a5c662b8dced7df739cb462dc211b49d2eb48b024e2a7c3a2d8021"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/toutiao/adapter/banner/TTAggrBanner;->load()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/toutiao/adapter/feed/TTAggrNativeAd;->load()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFeedAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FeedAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/toutiao/adapter/splash/TTAggrSplash;->load()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$SplashAdListener;I)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.0": "25534b6e9e7a8efc8ffe1fe03c761d4e123c9b4168524018510ebdcfc748d1c8"
       }

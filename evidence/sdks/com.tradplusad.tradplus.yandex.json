@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.tradplus.ads.yandex.YandexInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.yandex.YandexBanner": "b4ac908429fe9ef19674f34a7406eea646fb59a3c2e526ec100d9ef03cd569b9",
+          "com.tradplus.ads.yandex.YandexInterstitial": "e9097f90dec1688ea15dbb70544ed76cc6ea477eb801cca5fd273244db4c2953",
+          "com.tradplus.ads.yandex.YandexInterstitialVideo": "7db1b9dd5f3bcdcc849741d214ec553a82867c0063c55f15ff1ba3d9ffb89ee9"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/yandex/YandexBanner;->requestBanner(Landroid/content/Context;)V",
+              "Lcom/yandex/mobile/ads/banner/BannerAdView;->loadAd(Lcom/yandex/mobile/ads/common/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/yandex/YandexInterstitial;->requestInterstitial(Landroid/content/Context;)V",
+              "Lcom/yandex/mobile/ads/interstitial/InterstitialAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/yandex/YandexInterstitialVideo;->requestRewardVideo(Landroid/content/Context;)V",
+              "Lcom/yandex/mobile/ads/rewarded/RewardedAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "50.14.0.0.1": "d64eb9e98e990b50132204bec1b875ae9fad02b2651ef977d6718b303d7859bf"
       }

@@ -1,6 +1,10 @@
 id: ai.promoted.android.metrics.sdk
 name: Promoted AI SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.promoted.metrics.usecases.TrackRecyclerViewUseCase
 components:
   ai.promoted.metrics.usecases.anomaly.ModalAnomalyActivity: null
 variants:

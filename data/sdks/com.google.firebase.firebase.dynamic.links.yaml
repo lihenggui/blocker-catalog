@@ -1,6 +1,10 @@
 id: com.google.firebase.firebase.dynamic.links
 name: Firebase Dynamic Links
 category: deep-linking
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.google.firebase.dynamiclinks.internal.FirebaseDynamicLinksImpl$DynamicLinkCallbacks
 variants:
   standard:
     sources:

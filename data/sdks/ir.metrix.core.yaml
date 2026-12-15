@@ -1,6 +1,10 @@
 id: ir.metrix.core
 name: Metrix
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ir.metrix.messaging.PostOffice
 components:
   ir.metrix.internal.MetrixInitializer: null
   ir.metrix.internal.init.Initializer: null

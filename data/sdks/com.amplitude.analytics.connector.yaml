@@ -1,6 +1,10 @@
 id: com.amplitude.analytics.connector
 name: Amplitude Analytics Connector
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplitude.analytics.connector.EventBridgeImpl
 variants:
   standard:
     sources:

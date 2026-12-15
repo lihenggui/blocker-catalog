@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.honor
 name: TradPlus Honor Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.honor.HonorBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.honor.HonorNative
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.honor.HonorSplash
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.kumulos.android.kumulos.android.release
 name: Kumulos Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kumulos.android.AnalyticsUploadHelper
 components:
   com.kumulos.android.KumulosInitProvider: null
   com.kumulos.android.PushOpenInvisibleActivity: null

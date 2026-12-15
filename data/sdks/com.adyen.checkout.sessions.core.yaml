@@ -1,6 +1,10 @@
 id: com.adyen.checkout.sessions.core
 name: Adyen Checkout Sessions
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.sessions.core.internal.SessionInteractor
 variants:
   standard:
     sources:

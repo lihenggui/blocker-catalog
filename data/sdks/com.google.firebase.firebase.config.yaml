@@ -1,6 +1,10 @@
 id: com.google.firebase.firebase.config
 name: Firebase Remote Config
 category: remote-config
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.google.firebase.remoteconfig.internal.Personalization
 variants:
   standard:
     sources:

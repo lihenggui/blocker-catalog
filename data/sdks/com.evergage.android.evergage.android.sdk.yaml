@@ -1,6 +1,10 @@
 id: com.evergage.android.evergage.android.sdk
 name: Evergage
 category: personalization
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.evergage.android.internal.QueuedEventSender
 components:
   com.evergage.android.EvergageActivity: null
 variants:

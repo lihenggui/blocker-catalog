@@ -1,6 +1,10 @@
 id: io.github.bootpay.core
 name: Bootpay
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:kr.co.bootpay.core.analytics.AnalyticsPresenter
 variants:
   standard:
     sources:

@@ -6,6 +6,28 @@
       "declarations": [
         "class:io.bidapp.networks.unity.BIDUnitySDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.unity.BIDUnityBanner": "c15a08b1521bf6eb48ae5b360195461e45b019e2e773e6749ab655aaeec7a11f",
+          "io.bidapp.networks.unity.BIDUnityFullscreen": "e6b25002ec8a012e136a25a6441f3e1feb36f3a3e46035d465274329b9cddff2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/unity/BIDUnityBanner;->load(Ljava/lang/Object;)V",
+              "Lcom/unity3d/services/banners/BannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/unity/BIDUnityFullscreen;->load(Ljava/lang/Object;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.0": "5ba74f1a71f530b7766ff2b44b59994bbdcd0282ee41de1b2840c210599f898e"
       }

@@ -1,6 +1,13 @@
 id: io.github.beesads.adapter.tradplus
 name: BeesAds TradPlus Adapter
 category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.tradplus.InterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.tradplus.RewardAdapter
 variants:
   standard:
     sources:

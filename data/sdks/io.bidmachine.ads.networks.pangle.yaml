@@ -1,6 +1,16 @@
 id: io.bidmachine.ads.networks.pangle
 name: BidMachine Pangle Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.pangle.PangleBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.pangle.PangleInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.pangle.PangleRewardedAd
 variants:
   standard:
     sources:

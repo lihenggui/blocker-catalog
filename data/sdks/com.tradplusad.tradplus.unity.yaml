@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.unity
 name: TradPlus Unity Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.unity.adapter.UnityBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.unity.adapter.UnityInterstitial
 variants:
   standard:
     sources:

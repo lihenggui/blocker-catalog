@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.maticoo.sdk.mediation.tradplus.NativeAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.maticoo.sdk.mediation.tradplus.BannerAdapter": "302cb125f123eeb3d8a614a6efef855c3d6b17417d255afc7aca4e110afc6084",
+          "com.maticoo.sdk.mediation.tradplus.InterstitialAdapter": "ecfe6b2ed5ad29e2ef6b8fee31ef9ada17e362de65b46b6bc8c00d70b59b527c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/maticoo/sdk/mediation/tradplus/BannerAdapter;->requestAd(Landroid/content/Context;)V",
+              "Lcom/maticoo/sdk/ad/banner/BannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/maticoo/sdk/mediation/tradplus/InterstitialAdapter;->requestAd()V",
+              "Lcom/maticoo/sdk/ad/interstitial/InterstitialAd;->loadAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.4": "9ad8dbbb07851701c1eb324f9635573b3143d407d06b892e787b1cc0e11b8d92"
       }

@@ -1,6 +1,10 @@
 id: yandex.mobileads
 name: Yandex Mobile Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.yandex.mobile.ads.banner.BannerAdView
 components:
   com.yandex.mobile.ads.common.AdActivity: null
   com.yandex.mobile.ads.core.initializer.MobileAdsInitializeProvider: null

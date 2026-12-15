@@ -1,6 +1,10 @@
 id: io.weavr.components.secure.components
 name: Weavr Secure Components
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.weavr.components.internal.analytics.WeavrAnalyticsTracker
 components:
   io.weavr.components.internal.sumsub.TermsConditionsActivity: null
   io.weavr.components.internal.weavrbiometric.HostActivity: null

@@ -1,6 +1,13 @@
 id: com.criteo.mediation.mopub.criteo.adapter
 name: Criteo MoPub Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.criteo.mediation.mopub.CriteoInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.criteo.mediation.mopub.advancednative.CriteoNativeAdapter
 variants:
   standard:
     sources:

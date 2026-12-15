@@ -1,6 +1,10 @@
 id: com.onfido.sdk.face.motion
 name: Onfido Face Motion
 category: identity-verification
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.onfido.sdk.module.motion.analytics.MotionModuleTracker
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.mnubo.sdk.android
 name: Mnubo SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mnubo.android.api.operations.impl.EventOperationsImpl
 variants:
   standard:
     sources:

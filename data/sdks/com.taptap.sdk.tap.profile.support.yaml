@@ -1,6 +1,10 @@
 id: com.taptap.sdk.tap.profile.support
 name: TapTap Profile
 category: user-profiles
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.profile.support.internal.base.BaseProfileFragment
 components:
   com.taptap.sdk.profile.support.internal.ui.UserProfileActivity: null
 variants:

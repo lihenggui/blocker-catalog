@@ -8,6 +8,20 @@
         "class:com.reteno.core.RetenoInitializer",
         "initializer:com.reteno.core.RetenoInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "com.reteno.core.domain.controller.EventController": "fff02072e19a6e38354f6e6e394c68959c70ebce8fdf3a733f3f7109864b44e6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/reteno/core/domain/controller/EventController;->trackScreenViewEvent(Ljava/lang/String;)V",
+              "Lcom/reteno/core/data/repository/EventsRepository;->saveEvent(Lcom/reteno/core/domain/model/event/Event;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.10.0": "ba23469a8c08975fdb1c07f4863d7ff872b390870dddcd0b6bfcaeba26d6f588",
         "2.10.1": "cf33348371ee3c25ac7bb5d2e385f0ede443f2c5dc1e8e1af99da91dbd356edb",
@@ -39,6 +53,20 @@
       "components": [
         "component:provider:com.reteno.core.RetenoContentProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.reteno.core.domain.controller.EventController": "6af4fed620348a1438734d4285ff443722115b5e78321d0649c4dc563a413da4"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/reteno/core/domain/controller/EventController;->trackScreenViewEvent(Ljava/lang/String;)V",
+              "Lcom/reteno/core/data/repository/EventsRepository;->saveEvent(Lcom/reteno/core/domain/model/event/Event;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.0-alpha01": "9c850c8f5a00ac7b1860011b69f96229e351e08d525eb024067d4d1b9e5118c2",
         "3.0.0-alpha02": "e6c0df16dffdcd2d48399a7a80b517250d5962bed8de2af2c8ec30fff771352f",

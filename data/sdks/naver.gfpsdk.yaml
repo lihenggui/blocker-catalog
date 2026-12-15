@@ -1,6 +1,13 @@
 id: naver.gfpsdk
 name: NAVER GFP Ad SDK
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.naver.gfpsdk.mediation.GfpBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.naver.gfpsdk.mediation.GfpRewardedAdAdapter
 components:
   com.naver.gfpsdk.GfpInitProvider: null
   com.naver.gfpsdk.debugger.file.GfpAdDebuggerFileProvider: null

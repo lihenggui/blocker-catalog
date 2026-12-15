@@ -1,6 +1,10 @@
 id: io.github.rakutentech.miniapp.miniapp
 name: Rakuten Mini App
 category: mini-apps
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.rakuten.tech.mobile.miniapp.js.AdBridgeDispatcher
 components:
   com.rakuten.tech.mobile.miniapp.MiniappSdkInitializer: null
   com.rakuten.tech.mobile.miniapp.display.MiniAppDefaultFileProvider: null

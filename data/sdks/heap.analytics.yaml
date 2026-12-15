@@ -1,6 +1,10 @@
 id: heap.analytics
 name: Heap Analytics Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.heapanalytics.android.internal.HeapImpl
 components:
   com.heapanalytics.android.internal.HeapContentProvider: null
 variants:

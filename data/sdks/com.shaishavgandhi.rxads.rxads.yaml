@@ -1,6 +1,13 @@
 id: com.shaishavgandhi.rxads.rxads
 name: RxAds
 category: ads
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.shaishavgandhi.rxads.RxAdLoader$loadInstallAd$1
+- kind: ad-serving
+  allOf:
+  - class:com.shaishavgandhi.rxads.RxAdLoader$loadInstallAds$1
 variants:
   standard:
     sources:

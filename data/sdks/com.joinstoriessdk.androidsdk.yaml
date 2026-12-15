@@ -1,6 +1,10 @@
 id: com.joinstoriessdk.androidsdk
 name: JOIN Stories
 category: media
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.joinstoriessdk.androidsdk.internal.data.remote.JOINRemoteRepository
 variants:
   standard:
     sources:

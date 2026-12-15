@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.consoliads.mediation.mopub.CAMopubManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.mopub.CAMopubBanner": "a1562c4db339f26c1a9f7ef9cdc4ddec78eacf8f246587ca9a52993170af771f",
+          "com.consoliads.mediation.mopub.CAMopubRewardedVideo": "089c1a4afea8ca32cb353a4a4212924b66ecb7ad5d4fb2c50bc14b5fb27805d8"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/mopub/CAMopubBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/mopub/mobileads/MoPubView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/mopub/CAMopubRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/mopub/mobileads/MoPubRewardedAds;->loadRewardedAd(Ljava/lang/String;[Lcom/mopub/common/MediationSettings;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "v5.18.0": "8692daeefc2a423b9b3bd5a1f3355f599025568168d4f11195f0c8f685ec8220",
         "v5.18.0-1.0": "8692daeefc2a423b9b3bd5a1f3355f599025568168d4f11195f0c8f685ec8220"

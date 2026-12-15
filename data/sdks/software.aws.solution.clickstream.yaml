@@ -1,6 +1,10 @@
 id: software.aws.solution.clickstream
 name: AWS Clickstream Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:software.aws.solution.clickstream.client.AutoRecordEventClient
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: io.groobee.message.groobee.sdk.message
 name: Groobee
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.groobee.message.Groobee
 components:
   io.groobee.message.GroobeeFirebaseReceiver: null
   io.groobee.message.GroobeeNotificationActionProxyActivity: null

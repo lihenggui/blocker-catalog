@@ -15,6 +15,56 @@
         "2.0.0": "9659505abd7ec85e4b762fd9e88c9813098d282744454d8dfb33042880c7c550",
         "2.1.0": "b209ce364cd8eae59114540fa35dca6ec107a8bcbb7159088600498fe67f7491",
         "2.2.0": "e7743f87d56a262755dcf15faed69626dd2dea84b0a7fa3e0f0ccd89ad5584ff"
+      },
+      "behaviorByVersion": {
+        "1.2.5": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": null
+          },
+          "paths": []
+        },
+        "2.0.0": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lir/intrack/android/sdk/EventQueue;->recordEvent(Lir/intrack/android/sdk/Event;)V",
+                "Lir/intrack/android/sdk/InTrackStore;->addEvent(Lir/intrack/android/sdk/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.0": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lir/intrack/android/sdk/EventQueue;->recordEvent(Lir/intrack/android/sdk/Event;)V",
+                "Lir/intrack/android/sdk/InTrackStore;->addEvent(Lir/intrack/android/sdk/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.0": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": "2ff0674d0e429cea13f270da82957c616374ea628da3d8d630f46f708ef2bee0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lir/intrack/android/sdk/EventQueue;->recordEvent(Lir/intrack/android/sdk/Event;)V",
+                "Lir/intrack/android/sdk/InTrackStore;->addEvent(Lir/intrack/android/sdk/Event;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -27,6 +77,12 @@
       "components": [
         "component:activity:sdk.main.core.PushTrampolineActivity"
       ],
+      "behavior": {
+        "classes": {
+          "ir.intrack.android.sdk.EventQueue": null
+        },
+        "paths": []
+      },
       "versions": {
         "2.6.3": "63aeba24c563ab9c1e00a119d5043ecf07d07c7133d4f712e5680312e4527b09",
         "2.6.4": "62ada39daefb9356026dd1af1f373fa96dc62670fc42af3983b792b45d3a6171",
@@ -46,6 +102,12 @@
         "component:receiver:sdk.main.core.pushmessaging.DismissNotificationReceiver",
         "component:service:sdk.main.core.pushmessaging.TimerNotificationService"
       ],
+      "behavior": {
+        "classes": {
+          "ir.intrack.android.sdk.EventQueue": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.0.1": "619499fd413b7fc8035742006147b9d6498fa5bfa1b00d1aece5ae9c41ab3fcb",
         "3.0.2": "05ed80ae1a30105d582d3b35fda20cd0b78e189e629033c89f9a88d1fb1e932c",

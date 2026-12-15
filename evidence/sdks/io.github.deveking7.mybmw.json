@@ -8,6 +8,12 @@
         "instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init()V",
         "instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init(Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.miaozhen.sitesdk.jsbridge.AppWebViewInterface": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.2.0": "9abdf42896aa1f73e01e8e72ba6f9b5aa1fc921361fe00915e14df188e5ffa82"
       }
@@ -20,6 +26,20 @@
         "instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init()V",
         "instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init(Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.miaozhen.sitesdk.jsbridge.AppWebViewInterface": "112b51dd5155723a156213e2c21f55ba4b1c8e64c6fba08079db281f6173bfcc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/miaozhen/sitesdk/jsbridge/AppWebViewInterface;->mzdataNativeTracker(Ljava/lang/String;)V",
+              "Lcom/miaozhen/sitesdk/api/MzSiteSDK;->trackH5Event(Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.1-alpha02": "25483d5370373647db3301309c7b39442077a821ea8539567b0421c8c82a5bc3"
       }

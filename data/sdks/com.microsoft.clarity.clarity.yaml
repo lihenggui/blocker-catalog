@@ -1,6 +1,13 @@
 id: com.microsoft.clarity.clarity
 name: Microsoft Clarity
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.clarity.Clarity
+- kind: session-replay
+  allOf:
+  - class:com.microsoft.clarity.helpers.SessionUploader
 components:
   com.microsoft.clarity.jobs.UploadSessionJob: null
 variants:

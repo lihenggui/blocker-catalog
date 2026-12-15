@@ -1,6 +1,10 @@
 id: io.sentry.sentry.android.replay
 name: Sentry Replay
 category: session-replay
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:io.sentry.android.replay.ReplayCache
 variants:
   standard:
     sources:

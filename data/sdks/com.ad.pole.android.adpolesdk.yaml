@@ -1,6 +1,10 @@
 id: com.ad.pole.android.adpolesdk
 name: AdPole SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adpole.sdk.AdPoleRestClient
 components:
   com.adpole.sdk.InterstitialActivity: null
 variants:

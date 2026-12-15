@@ -1,6 +1,10 @@
 id: com.mercadolibre.android.device.sdk
 name: Mercado Libre Device SDK
 category: device-identification
+capabilities:
+- kind: device-fingerprinting
+  allOf:
+  - class:com.mercadolibre.android.device.sdk.collectors.DeviceDataCollector
 variants:
   standard:
     sources:

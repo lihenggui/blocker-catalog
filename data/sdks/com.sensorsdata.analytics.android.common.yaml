@@ -1,6 +1,10 @@
 id: com.sensorsdata.analytics.android.common
 name: Sensors Analytics Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.SensorsDataAPI
 components:
   com.sensorsdata.analytics.android.sdk.data.SensorsDataContentProvider: null
 variants:

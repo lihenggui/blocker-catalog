@@ -1,6 +1,16 @@
 id: com.yodo1.mas.mediation.facebook
 name: Yodo1 MAS Facebook Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookRewardAdapter
 variants:
   standard:
     sources:

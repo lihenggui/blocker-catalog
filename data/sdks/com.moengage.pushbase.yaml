@@ -1,6 +1,10 @@
 id: com.moengage.pushbase
 name: MoEngage Push
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.pushbase.internal.action.ActionHandler
 components:
   com.moengage.pushbase.activities.PushClickDialogTracker: null
   com.moengage.pushbase.internal.MoEPushReceiver: null

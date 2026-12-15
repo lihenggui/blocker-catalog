@@ -1,6 +1,10 @@
 id: com.reteno.core
 name: Reteno Core
 category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.reteno.core.domain.controller.EventController
 components:
   com.reteno.core.RetenoContentProvider: null
 variants:

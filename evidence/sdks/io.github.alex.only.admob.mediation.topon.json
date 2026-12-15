@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.google.ads.mediation.topon.TopOnInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.topon.TopOnBannerAdapter": "a1e99b1f6c9398f6a17283ae4f2fcb8c57f14364b3aa01927e9ae1fea36b200e",
+          "com.google.ads.mediation.topon.TopOnNativeAdapter": "02baad8d68badb3d91e637ab352358eb2c889df1d348f2b5b74a3283c22815e1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/topon/TopOnBannerAdapter;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/anythink/banner/api/ATBannerView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/topon/TopOnNativeAdapter;->requestNativeAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/customevent/CustomEventNativeListener;Ljava/lang/String;Lcom/google/android/gms/ads/mediation/NativeMediationAdRequest;Landroid/os/Bundle;)V",
+              "Lcom/anythink/nativead/api/ATNative;->makeAdRequest()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.0": "1d5a135afadcb6f00da01ce2c40e44109023d4db58056440a08ec8d674898217"
       }

@@ -1,6 +1,10 @@
 id: optimove.sdk
 name: Optimove SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimove.sdk.optimove_sdk.main.event_handlers.EventDecorator
 components:
   com.optimove.sdk.optimove_sdk.OptipushNotificationOpenActivity: null
   com.optimove.sdk.optimove_sdk.main.OptimoveInitProvider: null

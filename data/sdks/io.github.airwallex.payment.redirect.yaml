@@ -1,6 +1,10 @@
 id: io.github.airwallex.payment.redirect
 name: Airwallex Payment Redirect
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.airwallex.android.redirect.RedirectComponent
 variants:
   standard:
     sources:

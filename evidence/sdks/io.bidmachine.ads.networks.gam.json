@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidmachine.ads.networks.gam.GAMAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.ads.networks.gam.GAMBanner": "3b80b3736eacf3afe7f635f67faec84ef9b8bdad6dcea4513258c7fe0a33dc17",
+          "io.bidmachine.ads.networks.gam.GAMInterstitial": "72f49aca9404f1aab0f3bbc8f0c846c460637250a331372ee6d9904e084697e0",
+          "io.bidmachine.ads.networks.gam.GAMRewarded": "82b8600e3c0329d38e9e174464ca5db94cfbb447b7c9fa64c76c9e342afcd6e9"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/gam/GAMBanner;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedBannerAdCallback;Lio/bidmachine/unified/UnifiedBannerAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lio/bidmachine/ads/networks/gam/GAMNetwork;->loadBanner(Lio/bidmachine/NetworkAdUnit;Lio/bidmachine/ads/networks/gam/InternalGAMBannerAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/gam/GAMInterstitial;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lio/bidmachine/ads/networks/gam/GAMNetwork;->loadInterstitial(Lio/bidmachine/NetworkAdUnit;Lio/bidmachine/ads/networks/gam/InternalGAMInterstitialAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/gam/GAMRewarded;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lio/bidmachine/ads/networks/gam/GAMNetwork;->loadRewarded(Lio/bidmachine/NetworkAdUnit;Lio/bidmachine/ads/networks/gam/InternalGAMRewardedAdListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.8.0.3": "b9805d857c7f18058e3c2f4d84d326ccaf5a0f6f28305a1fd8b0ad7be2495325"
       }

@@ -11,6 +11,28 @@
       "components": [
         "component:provider:com.iusmob.adklein.mimo.adapter.provider.MimoFileProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.iusmob.adklein.mimo.adapter.banner.MimoAggrBanner": "0bd9d384c9b1bae466488dfc3049803c4772ef0085f581c5ff3d934dcc9bb7ce",
+          "com.iusmob.adklein.mimo.adapter.interstitial.MimoAggrInterstitial": "15aa5a5590ccf8e89073e09fb56a6efe8556c74c446162b929bdb26fa61786a3"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/mimo/adapter/banner/MimoAggrBanner;->load()V",
+              "Lcom/miui/zeus/mimo/sdk/BannerAd;->loadAd(Ljava/lang/String;Lcom/miui/zeus/mimo/sdk/BannerAd$BannerLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/mimo/adapter/interstitial/MimoAggrInterstitial;->load()V",
+              "Lcom/miui/zeus/mimo/sdk/InterstitialAd;->loadAd(Ljava/lang/String;Lcom/miui/zeus/mimo/sdk/InterstitialAd$InterstitialAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.2": "38f1332d4b8b6875e6c20434c992f7fb1a11f19e11c0014c582e76a95dc57a4f",
         "2.1.0": "98fed76705dcd2cff8e4062a70bbe86b8775c84d022f519f0a28439b647ad18c"

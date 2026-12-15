@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.admob
 name: AdMob Mediation Adapter (Meson)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.admob.AdmobBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.admob.AdmobNativeAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.admob.AdmobRewardedAdapter
 variants:
   standard:
     sources:

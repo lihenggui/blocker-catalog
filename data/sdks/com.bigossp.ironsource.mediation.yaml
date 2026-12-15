@@ -1,6 +1,16 @@
 id: com.bigossp.ironsource.mediation
 name: Bigo Ads ironSource Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomRewardedVideo
 variants:
   standard:
     sources:

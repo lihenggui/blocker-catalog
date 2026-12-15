@@ -11,6 +11,20 @@
         "component:service:com.foryouandme.core.push.PushService",
         "component:service:com.foryouandme.researchkit.recorder.RecorderService"
       ],
+      "behavior": {
+        "classes": {
+          "com.foryouandme.data.datasource.analytics.AnalyticsFirebaseDataSource": "9f05ad26e0d6e67274adc38bb54c2919b135fca924751fa4d9d8f7aeaa153d08"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/foryouandme/data/datasource/analytics/AnalyticsFirebaseDataSource;->sendEvent(Lcom/foryouandme/domain/usecase/analytics/AnalyticsEvent;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.4.24": "1c0a359a008b595a583bbe8d03f40896e86672d50d4da70b1320073ec23c6246",
         "0.4.40": "931422e133b761eed4bf87a73cdbbb1aa0efa4e1c2febdf6e2cd6c8555de623e",

@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.coilads.base.network.RequestManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.coilads.base.network.retrofit.RetrofitRequestProcessor": "80df2be03a4ea742762f3235b17251c99a41e227372fe4b97ea14b44c8076bf9"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/coilads/base/network/retrofit/RetrofitRequestProcessor;->reportImpressionEvent(Lcom/coilads/base/network/model/AdEventRequest;Lcom/coilads/base/network/ResultCallback;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/coilads/base/network/retrofit/RetrofitApi;->reportImpressionEvent(Lcom/coilads/base/network/model/AdEventRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/coilads/base/network/retrofit/RetrofitRequestProcessor;->requestAd(Lcom/coilads/base/network/model/AdRequest;Lcom/coilads/base/network/ResultCallback;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/coilads/base/network/retrofit/RetrofitApi;->requestAd(Lcom/coilads/base/network/model/AdRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.8": "018d0ddadfb999a37c4326c7fccabe2d1230174082ec6f9eac5a2e612c41bad4"
       }

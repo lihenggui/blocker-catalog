@@ -1,6 +1,10 @@
 id: com.audienceproject.userreport
 name: UserReport
 category: surveys
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.audienceproject.userreport.InAppEventsTrack
 variants:
   standard:
     sources:

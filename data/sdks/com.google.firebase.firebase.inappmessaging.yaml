@@ -1,6 +1,10 @@
 id: com.google.firebase.firebase.inappmessaging
 name: Firebase In-App Messaging
 category: in-app-messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.google.firebase.inappmessaging.internal.MetricsLoggerClient
 variants:
   standard:
     sources:

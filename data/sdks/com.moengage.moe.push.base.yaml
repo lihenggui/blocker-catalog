@@ -1,6 +1,10 @@
 id: com.moengage.moe.push.base
 name: MoEngage Push Base
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.pushbase.push.PushActionManager
 components:
   com.moengage.pushbase.activities.SnoozeTracker: null
   com.moengage.pushbase.push.MoEPushWorker: null

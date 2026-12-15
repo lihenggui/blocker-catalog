@@ -1,6 +1,10 @@
 id: com.stytch.sdk.sdk
 name: Stytch
 category: authentication
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stytch.sdk.b2b.StytchB2BClient$StytchB2BClientCommonConfiguration
 components:
   com.stytch.sdk.common.sso.SSOManagerActivity: null
   com.stytch.sdk.common.sso.SSOReceiverActivity: null

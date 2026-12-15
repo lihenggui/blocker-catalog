@@ -1,6 +1,10 @@
 id: com.eyeofcloud.ab.android.sdk.event.handler
 name: Optimizely
 category: experimentation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.eyeofcloud.ab.android.event_handler.EventDispatcher
 components:
   com.eyeofcloud.ab.android.event_handler.EventRescheduler: null
 variants:

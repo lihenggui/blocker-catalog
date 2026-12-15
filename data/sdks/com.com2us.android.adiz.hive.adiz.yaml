@@ -1,9 +1,22 @@
 id: com.com2us.android.adiz.hive.adiz
 name: Adiz
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.hive.adiz.appopen.AppOpenAdMob
+- kind: ad-mediation
+  allOf:
+  - class:com.hive.adiz.interstitial.InterstitialAdMob
+- kind: ad-mediation
+  allOf:
+  - class:com.hive.adiz.nativead.NativeAdMob
 additionalPackages:
 - com.hive
 - com.hive.adiz
+- com.hive.adiz.appopen
+- com.hive.adiz.interstitial
+- com.hive.adiz.nativead
 - com.hive.adiz.plugin
 variants:
   api-3336e37253:

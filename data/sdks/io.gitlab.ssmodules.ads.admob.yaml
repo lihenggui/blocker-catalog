@@ -1,6 +1,13 @@
 id: io.gitlab.ssmodules.ads.admob
 name: Google Mobile Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.admob.ad.AdmobBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.admob.ad.AdmobNative
 variants:
   standard:
     sources:

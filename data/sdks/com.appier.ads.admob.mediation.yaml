@@ -1,6 +1,13 @@
 id: com.appier.ads.admob.mediation
 name: Appier AdMob Mediation
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appier.mediation.admob.ads.AppierBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.appier.mediation.admob.ads.AppierInterstitial
 variants:
   standard:
     sources:

@@ -1,6 +1,16 @@
 id: com.unity3d.ads.mediation.yandex.adapter
 name: Yandex IronSource Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.yandex.banner.YandexBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.yandex.interstitial.YandexInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.yandex.rewardedvideo.YandexRewardedVideoAdapter
 variants:
   standard:
     sources:

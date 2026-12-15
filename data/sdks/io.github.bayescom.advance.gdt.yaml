@@ -1,6 +1,16 @@
 id: io.github.bayescom.advance.gdt
 name: GDT Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.gdt.GdtBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.gdt.GdtInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.gdt.GdtRewardVideoAdItem
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.appic
 name: TradPlus Appic Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.appic.AppicBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.appic.AppicInterstitial
 variants:
   standard:
     sources:

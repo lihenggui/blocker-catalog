@@ -1,6 +1,10 @@
 id: com.optimove.android.optimove.android
 name: Optimove SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimove.android.main.event_handlers.EventDecorator
 components:
   com.optimove.android.optimobile.OptimobileInitProvider: null
   com.optimove.android.optimobile.PushOpenInvisibleActivity: null

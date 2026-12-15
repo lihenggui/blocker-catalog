@@ -1,6 +1,13 @@
 id: io.bidmachine.mediation.adapter.max
 name: AppLovin MAX mediation adapter
 category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.max.MaxBannerAdObject
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.max.MaxInterstitialAdObject
 variants:
   standard:
     sources:

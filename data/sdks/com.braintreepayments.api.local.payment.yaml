@@ -1,6 +1,10 @@
 id: com.braintreepayments.api.local.payment
 name: Braintree Local Payments
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braintreepayments.api.localpayment.LocalPaymentClient
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.consoliads.startapp.mediation
 name: ConsoliAds Start.io Mediation
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.startapp.CAStartAppBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.startapp.CAStartAppInterstitial
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.mintegral
 name: Mintegral TradPlus Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mintegral.MIntegralBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mintegral.MIntegralInterstitialVideo
 variants:
   standard:
     sources:

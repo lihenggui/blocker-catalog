@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.yso
 name: TradPlus YSO Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.yso.YsoBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.yso.YsoInterstitial
 variants:
   standard:
     sources:

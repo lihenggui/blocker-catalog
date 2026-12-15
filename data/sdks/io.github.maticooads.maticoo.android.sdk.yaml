@@ -1,6 +1,16 @@
 id: io.github.maticooads.maticoo.android.sdk
 name: Maticoo Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.maticoo.sdk.ad.banner.BannerAd
+- kind: ad-serving
+  allOf:
+  - class:com.maticoo.sdk.ad.interstitial.InterstitialAd
+- kind: ad-serving
+  allOf:
+  - class:com.maticoo.sdk.ad.nativead.AdLoader
 components:
   com.maticoo.sdk.core.MaticooProvider: null
   com.maticoo.sdk.core.imp.interact.InteractAdActivity: null

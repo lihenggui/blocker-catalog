@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.ogury
 name: TradPlus Ogury Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.ogury.OguryInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.ogury.OguryInterstitialVideo
 variants:
   standard:
     sources:

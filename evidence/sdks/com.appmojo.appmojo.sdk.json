@@ -7,6 +7,28 @@
         "class:com.appmojo.sdk.AppMojo",
         "method:Lcom/appmojo/sdk/AppMojo;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.appmojo.sdk.AMBannerController": "c2aa7c4dec6bc7c453661fb7221a697a209e4c1feb9a5730ecfefba6675caf07",
+          "com.appmojo.sdk.AMInterstitialController": "81cd51d626b58c9620bb98b41079616516a48c48c5ceb5951e97e0c4369c79df"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appmojo/sdk/AMBannerController;->applyAdRequest(Lcom/appmojo/sdk/AMCustomAdRequest;)V",
+              "Lcom/appmojo/sdk/AMCustomBanner;->loadBanner(Landroid/content/Context;Lcom/appmojo/sdk/AMCustomBannerListener;Lcom/appmojo/sdk/AMBannerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appmojo/sdk/AMInterstitialController;->applyAdRequest(Lcom/appmojo/sdk/AMCustomAdRequest;)V",
+              "Lcom/appmojo/sdk/AMCustomInterstitial;->loadInterstitial(Landroid/content/Context;Lcom/appmojo/sdk/AMCustomInterstitialListener;Lcom/appmojo/sdk/AMInterstitialAdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.2": "71b14b05caa312da48aa2f130381ebd185cde9674fb74b3b31ead41a5dc5dac5"
       }

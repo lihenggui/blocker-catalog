@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.facebook
 name: Meta Audience Network Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.fan.FANBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.fan.FANInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.fan.FANRewardedAdapter
 variants:
   standard:
     sources:

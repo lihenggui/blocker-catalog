@@ -1,6 +1,10 @@
 id: com.urbanairship.android.urbanairship.core
 name: Airship
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.urbanairship.analytics.data.EventManager
 components:
   com.urbanairship.actions.RateAppActivity: null
   com.urbanairship.actions.WalletLoadingActivity: null

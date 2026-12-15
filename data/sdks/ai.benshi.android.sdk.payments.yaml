@@ -1,6 +1,10 @@
 id: ai.benshi.android.sdk.payments
 name: Benshi Payments Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.benshi.android.sdk.payments.builders.BsLogDeferredPaymentEvent$Builder
 variants:
   standard:
     sources:

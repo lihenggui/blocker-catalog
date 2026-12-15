@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.columbus
 name: TradPlus Columbus Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.columbus.ColumbusBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.columbus.ColumbusInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.columbus.ColumbusNative
 variants:
   standard:
     sources:

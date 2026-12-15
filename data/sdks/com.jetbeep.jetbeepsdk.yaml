@@ -1,6 +1,10 @@
 id: com.jetbeep.jetbeepsdk
 name: JetBeep
 category: location
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.jetbeep.model.network.api.jetbeep.wrapper.WrapperAppEvents
 components:
   com.jetbeep.background.BeaconReceiver: null
   com.jetbeep.background.OnForceStopService: null

@@ -1,6 +1,10 @@
 id: com.coralogix.android.sdk
 name: Coralogix Android SDK
 category: observability
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.coralogix.android.sdk.internal.features.session_replay.SessionReplay
 variants:
   standard:
     sources:

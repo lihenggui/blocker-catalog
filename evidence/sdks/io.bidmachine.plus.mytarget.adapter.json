@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidmachine.plus.adapters.mytarget.MyTargetAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.plus.adapters.mytarget.c": "d9a0f20e2bf6a40b87b19bfb6c5de5b9473c28777fd0bf226e3871a343ae9149",
+          "io.bidmachine.plus.adapters.mytarget.e": "103d3149977baa7808aff4e4aa1ff985aa7e789bb00c110bba5a803c588f5b16",
+          "io.bidmachine.plus.adapters.mytarget.f": "aca83a256d98185e91cc66151473ad12a1fc9d9d3c7bad5ced537a75070d757a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/mytarget/c;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/my/target/ads/MyTargetView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/mytarget/e;->load(Lio/bidmachine/plus/mediation/adapter/AdLoadContext;)V",
+              "Lcom/my/target/ads/BaseInterstitialAd;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/mytarget/f;->load(Lio/bidmachine/plus/mediation/adapter/AdLoadContext;)V",
+              "Lcom/my/target/ads/BaseInterstitialAd;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.52.5.0": "25eb7b31e94961b7382ca59b984582f020cddf091cec7fbc074b81f905420d45"
       }

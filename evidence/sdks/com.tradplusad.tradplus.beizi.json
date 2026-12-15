@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.beizi.BeiziInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.beizi.BeiziInterstitialVideo": "fa8bb7f0dca6fceb21e414cd14711a456b8980cccc1da49b2c7c49f91e9afeaf",
+          "com.tradplus.ads.beizi.BeiziNative": "6ae625b91ed6da02c9eb394bb806ea0913830ff5d5bbc7e06afe0d146912f260"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/beizi/BeiziInterstitialVideo;->requestAd(Landroid/content/Context;)V",
+              "Lcom/beizi/fusion/RewardedVideoAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/beizi/BeiziNative;->requestAd()V",
+              "Lcom/beizi/fusion/NativeUnifiedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "58.14.0.0.1": "85e5c749ed72196d19abb423425e5eea6af3108dd2fa75391684cae8c36feb99"
       }

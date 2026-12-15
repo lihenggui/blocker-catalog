@@ -8,6 +8,36 @@
         "class:com.unity3d.mediation.unityadsadapter.unity.UnityAdsSdk",
         "initializer:com.unity3d.mediation.unityadsadapter.UnityAdsModuleInitializer"
       ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.unityadsadapter.UnityAdsBannerAdapter$1": "47529d7714cf4f03d1b0127c036bfb26d451e1b533d69c9f68c2a2075379682a",
+          "com.unity3d.mediation.unityadsadapter.UnityAdsInterstitialAdapter$1": "9e79a53aff543a0153a32df04c4d2cba9e9723ca56801ea48434a485eb71ac6c",
+          "com.unity3d.mediation.unityadsadapter.UnityAdsRewardedAdapter$1": "23ba6f9b88530610b8f7b56cc538c8f82f678fad5c922725031574b2f3fee4c0"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/unityadsadapter/UnityAdsBannerAdapter$1;->load(Lcom/unity3d/mediation/mediationadapter/ad/banner/IMediationBannerListener;)V",
+              "Lcom/unity3d/mediation/unityadsadapter/unity/IUnityBannerAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/banner/IMediationBannerListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/unityadsadapter/UnityAdsInterstitialAdapter$1;->load(Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+              "Lcom/unity3d/mediation/unityadsadapter/UnityAdsInterstitialAdapter$1;->loadAd(Lcom/unity3d/ads/UnityAdsLoadOptions;Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/unityadsadapter/UnityAdsRewardedAdapter$1;->load(Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V",
+              "Lcom/unity3d/mediation/unityadsadapter/UnityAdsRewardedAdapter$1;->loadAd(Lcom/unity3d/ads/UnityAdsLoadOptions;Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.0": "22bc6bd9f2efa89eff3df4e082e8aeb0f28004aed49753e519f3ca77a05f93a5"
       }

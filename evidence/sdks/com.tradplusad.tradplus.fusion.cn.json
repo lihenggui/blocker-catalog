@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.fusion.FusionInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.fusion.FusionNative": "25c93724cfc03194c10bb57932fc43f2f104cb194ff1c58cb267d58410da2083",
+          "com.tradplus.ads.fusion.FusionSplash": "c8c7db61401e6377b308b74179f3003497a8b6e091dd9be4e7906500df8578be"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fusion/FusionNative;->requestAd()V",
+              "Lcom/leyou/fusionsdk/api/FusionAdNative;->loadFeedAd(Lcom/leyou/fusionsdk/model/AdCode;Lcom/leyou/fusionsdk/api/FusionAdNative$FeedAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fusion/FusionSplash;->requestAd()V",
+              "Lcom/leyou/fusionsdk/api/FusionAdNative;->loadSplashAd(Lcom/leyou/fusionsdk/model/AdCode;Lcom/leyou/fusionsdk/api/FusionAdNative$SplashAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "62.14.0.0.1": "d51a8c42d2343ee15edba3971ce18193fbc819578961a16a8274c8a07efb0cb6"
       }

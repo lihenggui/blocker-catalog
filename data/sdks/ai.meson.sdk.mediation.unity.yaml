@@ -1,6 +1,13 @@
 id: ai.meson.sdk.mediation.unity
 name: Unity Ads Mediation Adapter (Meson)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.unity.UnityBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.unity.UnityInterstitialAdapter
 variants:
   standard:
     sources:

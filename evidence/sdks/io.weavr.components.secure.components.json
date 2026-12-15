@@ -10,6 +10,12 @@
         "component:activity:io.weavr.components.sumsub.TermsConditionsActivity",
         "component:activity:io.weavr.components.weavrbiometric.HostActivity"
       ],
+      "behavior": {
+        "classes": {
+          "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": null
+        },
+        "paths": []
+      },
       "versions": {
         "3.0.0-rc1": "26f2f369dba0e78348623f294ccc5956fcfce99465a51cde7c9ab62d079bd47b",
         "3.10.0": "c547c42d698f3adc7e9eb1507e19dd5cc55e29b4e1f1d179dd0dc0b81da1c333",
@@ -45,6 +51,50 @@
         "3.15.0": "af75d6630e4d3d5afbb578389869bc8fbbba8f32fe3738155b8d6d0959859b23",
         "3.15.1": "a7a2cdc57618affc991df15d4fe42181e5ffdb7e21247be11f94c9cfaae7f348",
         "3.15.2": "3d8c0c4efcf838435dd0ba4fb8787ca2f03f26b7c2d46820ed4a107ee4b1c9fb"
+      },
+      "behaviorByVersion": {
+        "3.15.0": {
+          "classes": {
+            "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": "b1610a992ed87c084982ecf4a6d91b0760310cf0442d7d69d5923fd9c7849695"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/weavr/components/internal/analytics/WeavrAnalyticsTracker;->track(Lio/weavr/analytics/EventName;Lio/weavr/analytics/EventCategory;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
+              ]
+            }
+          ]
+        },
+        "3.15.1": {
+          "classes": {
+            "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": "4be8e0778ad738c727e52c6514cb0ce2588689f43ed427c346846a0d2c180d72"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/weavr/components/internal/analytics/WeavrAnalyticsTracker;->track(Lio/weavr/analytics/EventName;Lio/weavr/analytics/EventCategory;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
+              ]
+            }
+          ]
+        },
+        "3.15.2": {
+          "classes": {
+            "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": "4be8e0778ad738c727e52c6514cb0ce2588689f43ed427c346846a0d2c180d72"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/weavr/components/internal/analytics/WeavrAnalyticsTracker;->track(Lio/weavr/analytics/EventName;Lio/weavr/analytics/EventCategory;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

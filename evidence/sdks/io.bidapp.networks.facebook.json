@@ -6,6 +6,36 @@
       "declarations": [
         "class:io.bidapp.networks.facebook.BIDFacebookSDK"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.facebook.BIDFacebookBanner": "b2c11927d6662452e10978ddb9240ffa11aadf25caf2a45fb288ab3f786013d1",
+          "io.bidapp.networks.facebook.BIDFacebookInterstitial": "4e6421b5962cbb6b714f21cb2d0b6c9840cd215826592450e3a67ed24708b223",
+          "io.bidapp.networks.facebook.BIDFacebookRewarded": "f15733161e9ccfd1bac2184aa3f0be1ca9b3d2c691fefef322d3b36cbce86090"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/facebook/BIDFacebookBanner;->load(Ljava/lang/Object;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/facebook/BIDFacebookInterstitial;->load(Ljava/lang/Object;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/facebook/BIDFacebookRewarded;->load(Ljava/lang/Object;)V",
+              "Lcom/facebook/ads/RewardedInterstitialAd;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.3.5": "0f316b40401d6bc2bea6310c26242c63b1483f60bfb25d76c19d5c0de3c183d6"
       }

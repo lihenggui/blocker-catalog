@@ -1,6 +1,10 @@
 id: com.fsryan.tools.logging.android.urbanairship
 name: FSRyan Urban Airship Logging
 category: logging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.fsryan.tools.logging.android.urbanairship.UrbanAirshipEventLogger
 variants:
   standard:
     sources:

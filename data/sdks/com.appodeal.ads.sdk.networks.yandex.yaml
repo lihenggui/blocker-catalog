@@ -1,6 +1,16 @@
 id: com.appodeal.ads.sdk.networks.yandex
 name: Yandex Ads Adapter (Appodeal)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.yandex.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.yandex.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.yandex.rewarded_video.a
 variants:
   standard:
     sources:

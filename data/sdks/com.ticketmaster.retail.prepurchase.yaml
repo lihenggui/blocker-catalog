@@ -1,6 +1,10 @@
 id: com.ticketmaster.retail.prepurchase
 name: Ticketmaster PrePurchase
 category: ticketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ticketmaster.prepurchase.unified.UnifiedJsInterface
 variants:
   standard:
     sources:

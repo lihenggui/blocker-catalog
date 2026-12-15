@@ -1,6 +1,10 @@
 id: com.microsoft.azure.applicationinsights.android
 name: Application Insights
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.applicationinsights.library.TelemetryClient
 variants:
   standard:
     sources:

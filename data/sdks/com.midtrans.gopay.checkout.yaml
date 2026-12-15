@@ -1,6 +1,10 @@
 id: com.midtrans.gopay.checkout
 name: GoPay Checkout
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.midtrans.sdk.gopaycheckout.analytics.AnalyticsTracker
 components:
   com.midtrans.sdk.gopaycheckout.core.web.GoPayCheckoutWebViewActivity: null
 variants:

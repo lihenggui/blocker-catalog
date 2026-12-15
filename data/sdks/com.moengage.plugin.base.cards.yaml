@@ -1,6 +1,10 @@
 id: com.moengage.plugin.base.cards
 name: MoEngage Cards Plugin
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.plugin.base.cards.internal.CardsEventHandler
 variants:
   standard:
     sources:

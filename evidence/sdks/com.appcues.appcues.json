@@ -12,6 +12,20 @@
         "component:activity:com.appcues.ui.InAppReviewActivity",
         "component:activity:com.appcues.ui.RequestPermissionActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.appcues.action.appcues.StepInteractionAction": "4317ac1ff4b0aa5ae45efa795d45b6b539b163e4751f33a7c29dae6b3ad855da"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appcues/action/appcues/StepInteractionAction;->execute(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/appcues/analytics/AnalyticsTracker;->track(Ljava/lang/String;Ljava/util/Map;ZZ)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.2.0": "645485495c9ca4744eec6a7f7a3e81a93d44a1744aefc665855a7177f12fdcf8",
         "4.3.0": "b454c03b01db41a4ff7e1089792a619ed479f90036874cbf8efc1a8fd6d56170",

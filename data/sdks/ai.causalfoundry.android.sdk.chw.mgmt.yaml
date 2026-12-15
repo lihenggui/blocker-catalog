@@ -1,6 +1,10 @@
 id: ai.causalfoundry.android.sdk.chw.mgmt
 name: CausalFoundry CHW Management Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.causalfoundry.android.sdk.chw_mgmt.builders.CfLogCounselingEvent$Builder
 variants:
   standard:
     sources:

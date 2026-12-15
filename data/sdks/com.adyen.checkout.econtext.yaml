@@ -1,6 +1,10 @@
 id: com.adyen.checkout.econtext
 name: Adyen E-context Component
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.econtext.internal.ui.DefaultEContextDelegate$getTrackedSubmitFlow$1
 variants:
   standard:
     sources:

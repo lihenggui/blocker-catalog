@@ -12,6 +12,20 @@
         "component:activity:com.dosh.poweredby.ui.PoweredByFeedActivity",
         "component:activity:com.dosh.poweredby.ui.PoweredByMainActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.dosh.poweredby.ui.tracking.ImpressionTrackerManager": "efd1a196c401c352fb768e3c9565d970b595294b0ce53f85402fe729348d5c28"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/dosh/poweredby/ui/tracking/ImpressionTrackerManager;->trackImpressionEvent(Lcom/dosh/poweredby/ui/tracking/ImpressionTrackingEntry;)V",
+              "Ldosh/cae/CAEImpressionsTracker;->trackImpressionEvent(Ldosh/cae/event/ImpressionMetadata;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "96021ed6e64248ffb2be00dab798d10942af77ed689a7b8e2f6e4f7d3146630f"
       }

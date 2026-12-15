@@ -1,6 +1,13 @@
 id: com.iusmob.adklein.mimo.adapter
 name: Xiaomi MiMo Ads SDK adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.mimo.adapter.banner.MimoAggrBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.mimo.adapter.interstitial.MimoAggrInterstitial
 components:
   com.iusmob.adklein.mimo.adapter.provider.MimoFileProvider: null
 variants:

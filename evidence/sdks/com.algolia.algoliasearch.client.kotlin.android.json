@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.algolia.search.configuration.AlgoliaSearchClient"
       ],
+      "behavior": {
+        "classes": {
+          "com.algolia.search.client.ClientInsights": "a6ec2582a74c9dd9a8a88789730a8a9105e5ed0f31a582bb1c34eaab6fb4755b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/algolia/search/client/ClientInsights;->sendEvents(Ljava/util/List;Lcom/algolia/search/transport/RequestOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/algolia/search/endpoint/EndpointInsightsImpl;->sendEvents(Ljava/util/List;Lcom/algolia/search/transport/RequestOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.4.0": "2a8e4ef2f7d2dcba13d1314f36002a6238feda739a4b10aa829b7d98435579d7"
       }

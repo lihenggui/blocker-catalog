@@ -1,6 +1,10 @@
 id: com.firework.feature.player.common
 name: Firework Player Common
 category: video
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.player.common.widget.playpause.PlayInteractionTrackingViewModel
 variants:
   standard:
     sources:

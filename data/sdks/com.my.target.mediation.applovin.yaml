@@ -1,6 +1,13 @@
 id: com.my.target.mediation.applovin
 name: MyTarget AppLovin Mediation
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.applovin.AppLovinInterstitialAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.applovin.AppLovinStandardAdAdapter
 variants:
   standard:
     sources:

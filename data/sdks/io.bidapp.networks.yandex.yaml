@@ -1,6 +1,16 @@
 id: io.bidapp.networks.yandex
 name: Yandex Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.yandex.BIDYandexBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.yandex.BIDYandexInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.yandex.BIDYandexRewarded
 variants:
   standard:
     sources:

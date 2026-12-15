@@ -1,6 +1,10 @@
 id: io.bidmachine.ads.networks.amazon
 name: Amazon Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.amazon.AmazonAdapter$AmazonLoader
 variants:
   standard:
     sources:

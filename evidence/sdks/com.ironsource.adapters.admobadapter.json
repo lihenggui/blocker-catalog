@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.ironsource.adapters.admob.AdMobAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.admob.banner.AdMobBannerAdapter": "61570c603d61cf4b6ed7e590b2e91d8315cf237558a0ca08df3d382ca393e67b",
+          "com.ironsource.adapters.admob.interstitial.AdMobInterstitialAdapter": "b9f45a1828bdff503d9de24c017a4d3e86cbdaddc2b4d643aad6a5c296170f2b",
+          "com.ironsource.adapters.admob.nativead.AdMobNativeAdAdapter": "83cc4121d5b3ca43e532bd07b6141cefe30b2d5c7d6621cb4be2b4ecf8a8fdd0"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/admob/banner/AdMobBannerAdapter;->loadNativeBanner(Lcom/ironsource/mediationsdk/ISBannerSize;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lorg/json/JSONObject;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/admob/interstitial/AdMobInterstitialAdapter;->loadInterstitialForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lcom/ironsource/adapters/admob/interstitial/AdMobInterstitialAdapter;->loadInterstitialInternal(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/admob/nativead/AdMobNativeAdAdapter;->loadNativeAdForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/ads/nativead/interfaces/NativeAdSmashListener;)V",
+              "Lcom/ironsource/adapters/admob/nativead/AdMobNativeAdAdapter;->loadNativeAdInternal(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/ads/nativead/interfaces/NativeAdSmashListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.2.0": "f10c78e6f385359c3cbe89584b1b529348fd949eed267925261316e9c521b6a4"
       }
@@ -16,6 +46,36 @@
       "declarations": [
         "class:com.ironsource.adapters.admob.AdMobAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.admob.banner.AdMobBannerAdapter": "d9b2e7d2c9587ab8fd5117ec9ebc301c5fad22e02f4061f740fef5d75de5c315",
+          "com.ironsource.adapters.admob.interstitial.AdMobInterstitialAdapter": "83793e924343628f2c17dd243884c2d2754ec919f4867a82b2bb58f730b50e3f",
+          "com.ironsource.adapters.admob.nativead.AdMobNativeAdAdapter": "1078a55c04217ea59143ccc02b65184160720477ef16a403727748b971233ca2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/admob/banner/AdMobBannerAdapter;->loadNativeBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lorg/json/JSONObject;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/admob/interstitial/AdMobInterstitialAdapter;->loadInterstitialForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lcom/ironsource/adapters/admob/interstitial/AdMobInterstitialAdapter;->loadInterstitialInternal(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/admob/nativead/AdMobNativeAdAdapter;->loadNativeAdForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/ads/nativead/interfaces/NativeAdSmashListener;)V",
+              "Lcom/ironsource/adapters/admob/nativead/AdMobNativeAdAdapter;->loadNativeAdInternal(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/ads/nativead/interfaces/NativeAdSmashListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.3.51": "c229bcab4730262dbc2fe0e928fb2869cfd7abb9e0930ac3c4897d055e734ecb"
       }

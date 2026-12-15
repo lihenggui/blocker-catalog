@@ -1,6 +1,10 @@
 id: com.google.firebase.firebase.messaging
 name: Firebase Cloud Messaging
 category: push-messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.google.firebase.messaging.MessagingAnalytics
 variants:
   standard:
     sources:

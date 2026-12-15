@@ -1,6 +1,13 @@
 id: com.tencent.qqmini.extra.ad
 name: Tencent QQ Mini Game Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tencent.qqmini.ad.proxyimpl.AdProxyDefault$BannerAdView
+- kind: ad-mediation
+  allOf:
+  - class:com.tencent.qqmini.ad.proxyimpl.AdProxyDefault$RewardVideoView
 components:
   com.tencent.qqmini.ad.RewardvideoLandscapeADActivity1: null
   com.tencent.qqmini.ad.RewardvideoLandscapeADActivity2: null

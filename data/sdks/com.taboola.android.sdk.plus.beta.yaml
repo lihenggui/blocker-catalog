@@ -1,6 +1,10 @@
 id: com.taboola.android.sdk.plus.beta
 name: Taboola SDK Plus
 category: content-discovery
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taboola.android.plus.notifications.scheduled.TBScheduledNotificationAnalyticsManager
 components:
   com.taboola.android.plus.core.RemoteConfigRefreshJob: null
   com.taboola.android.plus.home.screen.widget.TBHomeScreenWidget: null

@@ -16,6 +16,12 @@
         "component:receiver:com.popdeem.sdk.core.gcm.GCMBroadcastReceiver",
         "component:service:com.popdeem.sdk.core.gcm.GCMIntentService"
       ],
+      "behavior": {
+        "classes": {
+          "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": null
+        },
+        "paths": []
+      },
       "versions": {
         "0.1.21": "47e45680d60f2dc6aeb7b342a7434ff2f10c547297dd38052726169fa481aea4",
         "0.2.0": "7af3cec3e2d3b2184668b36534e6ce7e2e4f18a9b14a2a8af794778cb8c27a80",
@@ -46,6 +52,56 @@
         "1.2.2": "c5d1397cdd5c4ee7eb43f29c55148b4f8dd57aed5393b53a6b0708f118491b43",
         "1.2.3": "a7c04863020afa26f773239eab24ce70285fe98f131c8a08d52fc0aadc48c2e1",
         "1.2.4": "e6502031dd93a05c2ff68b449ba65c8a1b840ae61267f53011aebf7e09420870"
+      },
+      "behaviorByVersion": {
+        "1.1.0": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": null
+          },
+          "paths": []
+        },
+        "1.2.2": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.3": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.4": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -67,6 +123,20 @@
         "component:receiver:com.popdeem.sdk.core.gcm.GCMBroadcastReceiver",
         "component:service:com.popdeem.sdk.core.gcm.GCMIntentService"
       ],
+      "behavior": {
+        "classes": {
+          "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+              "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.7": "1fa0d5cb935df16272b43cabcfeac205237d986c4b39bebda0859c6141229974",
         "1.2.7.1": "dbe9c2cd04f0de1162a0b5fe9116b4f18719334449efb4c22ae69e6b64066899",

@@ -1,6 +1,10 @@
 id: io.github.airwallex.payment.3ds
 name: Airwallex 3D Secure
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.airwallex.android.threedsecurity.ThreeDSecurityManager
 components:
   com.airwallex.android.threedsecurity.ThreeDSecurityActivity: null
 variants:

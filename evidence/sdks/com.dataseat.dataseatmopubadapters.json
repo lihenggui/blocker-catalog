@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.mopub.mobileads.dataseat.DataseatInlineAd"
       ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.dataseat.DataseatInlineAd": "db0a05df70f590a6176d51e8130995e47e849eb1ac18aef1fa60a20063f6f6e2",
+          "com.mopub.mobileads.dataseat.DataseatInterstitialAd": "1fc9e401c1eafbc54ae890f67710eb36b7f942f09534bb53cf30b6d49d7eb66e",
+          "com.mopub.mobileads.dataseat.DataseatRewardedVideoAd": "1f3de9f129ab90d028ffda9cf63ddea4324a641bae414f9ce5e34f99115dfab8"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/dataseat/DataseatInlineAd;->load(Landroid/content/Context;Lcom/mopub/mobileads/AdData;)V",
+              "Lcom/dataseat/sdk/Dataseat;->loadBanner(Landroid/content/Context;IILjava/lang/String;FLcom/dataseat/sdk/AdvertListener;Lcom/dataseat/sdk/Dataseat$PreloadAdvertCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/dataseat/DataseatInterstitialAd;->show()V",
+              "Lcom/dataseat/sdk/Dataseat;->showInterstitialAd(Lcom/dataseat/sdk/AdvertListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/dataseat/DataseatRewardedVideoAd;->show()V",
+              "Lcom/dataseat/sdk/Dataseat;->showRewardedAd(Lcom/dataseat/sdk/AdvertListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.14.1": "910b1059ffc36b45ab21677ccf3a820d9101bad4f7f1a9b84ce1d61fff841a98"
       }

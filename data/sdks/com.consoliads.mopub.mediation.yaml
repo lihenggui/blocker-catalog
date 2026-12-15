@@ -1,6 +1,13 @@
 id: com.consoliads.mopub.mediation
 name: ConsoliAds MoPub Mediation
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.mopub.CAMopubBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.mopub.CAMopubRewardedVideo
 variants:
   standard:
     sources:

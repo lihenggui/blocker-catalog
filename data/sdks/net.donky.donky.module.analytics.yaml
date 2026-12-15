@@ -1,6 +1,10 @@
 id: net.donky.donky.module.analytics
 name: Donky Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:net.donky.core.analytics.AnalyticsInternalController
 variants:
   standard:
     sources:

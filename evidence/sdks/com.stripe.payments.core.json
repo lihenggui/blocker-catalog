@@ -17,6 +17,12 @@
         "component:activity:com.stripe.android.view.PaymentAuthWebViewActivity",
         "component:activity:com.stripe.android.view.PaymentRelayActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+        },
+        "paths": []
+      },
       "versions": {
         "21.19.0": "83d14424170597862e67ff03f4f3af4662d028d7cd7d4c53bfad98ae0d289ee7"
       }
@@ -54,6 +60,112 @@
         "23.16.0": "38868357feaf9366034243a11319329c3e04428eda672c6947fa65624d7686d4",
         "23.17.0": "25c03e04e3ccfeb043754033e260db246cabfcaa9651b66086530b563da3be8d",
         "23.17.1": "82c5519fe91f272d444ccf1d72f3079850d72f0dc780b4793292fde8340f1a42"
+      },
+      "behaviorByVersion": {
+        "23.10.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.10.1": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.11.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.11.1": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.12.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.13.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.13.1": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.14.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": null
+          },
+          "paths": []
+        },
+        "23.15.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": "da388224ce47431883054928c5b78fc8811dc0a9d855042fb5fe44b96cdd52aa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/stripe/android/view/DefaultCardElementAnalyticsRequestExecutor$report$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/stripe/android/core/networking/AnalyticsRequestV2Executor;->enqueue(Lcom/stripe/android/core/networking/AnalyticsRequestV2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "23.16.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": "d7c2f255da4500711e2c283600efa9a2e8e71f59d53ba9a1ae946a906492f62a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/stripe/android/view/DefaultCardElementAnalyticsRequestExecutor$report$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/stripe/android/core/networking/AnalyticsRequestV2Executor;->enqueue(Lcom/stripe/android/core/networking/AnalyticsRequestV2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "23.17.0": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": "d7c2f255da4500711e2c283600efa9a2e8e71f59d53ba9a1ae946a906492f62a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/stripe/android/view/DefaultCardElementAnalyticsRequestExecutor$report$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/stripe/android/core/networking/AnalyticsRequestV2Executor;->enqueue(Lcom/stripe/android/core/networking/AnalyticsRequestV2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "23.17.1": {
+          "classes": {
+            "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": "d7c2f255da4500711e2c283600efa9a2e8e71f59d53ba9a1ae946a906492f62a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/stripe/android/view/DefaultCardElementAnalyticsRequestExecutor$report$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/stripe/android/core/networking/AnalyticsRequestV2Executor;->enqueue(Lcom/stripe/android/core/networking/AnalyticsRequestV2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -77,6 +189,20 @@
         "component:activity:com.stripe.android.view.PaymentRelayActivity",
         "component:service:com.stripe.android.googlepaylauncher.callback.StripeGooglePayPaymentDataCallbacksService"
       ],
+      "behavior": {
+        "classes": {
+          "com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1": "d7c2f255da4500711e2c283600efa9a2e8e71f59d53ba9a1ae946a906492f62a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/stripe/android/view/DefaultCardElementAnalyticsRequestExecutor$report$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/stripe/android/core/networking/AnalyticsRequestV2Executor;->enqueue(Lcom/stripe/android/core/networking/AnalyticsRequestV2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "23.18.0": "23e5ffdb2e5c3a636fe2cf8f8d010679f4a2c2a6800aa44a81c7422ddb1e3125",
         "23.19.0": "eb6ff0422c6431417346eda8dd9b6756709253762e17b622ca993609d26b3679",

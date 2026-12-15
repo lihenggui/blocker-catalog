@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.bjmob.supplier.csj.CsjDrawAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.bjmob.supplier.csj.CsjBannerAdapter": "ccd14054dce1ec6fb6f3fa51516a52f8ab1b75f2ab32fc2ea1af6f167a0ab5b8",
+          "com.bjmob.supplier.csj.CsjInterstitialAdapter": "fd793bda64927c1cf6a3fc98675f1433884234f245086ada5d298ede7dc421f3",
+          "com.bjmob.supplier.csj.CsjSplashAdapter": "faa2b7dc831db85735b06ad5daf6b596bf30e4824429fbf78482e226f9cee30c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/csj/CsjBannerAdapter;->startLoadAD()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/csj/CsjInterstitialAdapter;->startLoadAD()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadInteractionExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/csj/CsjSplashAdapter;->startLoadAD()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.10": "4f6d40915a86e9c72fb4f10d3684f8c7bca5294641db10f64e7d549849a65f45",
         "0.0.9": "b078d2e9843c144b02e1b6d0e856f6c7a2fe73352327c23023021de74874cfb0"

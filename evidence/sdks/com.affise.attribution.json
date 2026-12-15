@@ -7,6 +7,20 @@
         "class:com.affise.attribution.AffiseApi",
         "instance:Lcom/affise/attribution/settings/AffiseSettings;->start(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.affise.attribution.events.EventsRepositoryImpl": "29e9601bada784ee6b4a3aebe978a904ecf7e6cb25b39a393938681d509e64cc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/affise/attribution/events/EventsRepositoryImpl;->storeWebEvent(Ljava/lang/String;Ljava/util/List;)V",
+              "Lcom/affise/attribution/storages/EventsStorage;->saveEvent(Ljava/lang/String;Lcom/affise/attribution/events/SerializedEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.6.59": "5a95b3740bcd528ad36c8ead40d7bee9d77328ce049ddab05c55602887f6520f"
       }

@@ -1,6 +1,13 @@
 id: io.bidapp.networks.mytarget
 name: MyTarget
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.mytarget.BIDMyTargetInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.mytarget.BIDMyTargetRewarded
 variants:
   standard:
     sources:

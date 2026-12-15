@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.tradplus.ads.fyber.FyberBanner"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.fyber.FyberBanner": "70aed3718aaa8ac4f149840c76d56057472bf7eec423d8091a60f737225b6412",
+          "com.tradplus.ads.fyber.FyberInterstitial": "507225f036776edcc6bd5953fd57ca1a8c59fc198b435d178bae0de89556bd96",
+          "com.tradplus.ads.fyber.FyberInterstitialVideo": "48cab452acbef4c5fb29f04282dbdfe07ae32d0b39394210c589268a988567ef"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fyber/FyberBanner;->requestBanner()V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fyber/FyberInterstitial;->requestInterstital()V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fyber/FyberInterstitialVideo;->requestRewardVideo()V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "24.66.4.42.1.1.100": "6cad5ed0fce7ef63a39f4b859396715916c9792a5fc62b414549ede7bb98ffbd"
       }

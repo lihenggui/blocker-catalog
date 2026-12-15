@@ -1,6 +1,10 @@
 id: com.mapp.sdk.intelligence.android
 name: Mapp Intelligence
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:webtrekk.android.sdk.core.WebtrekkImpl
 components:
   webtrekk.android.sdk.integration.EngageIntegrationReceiver: null
   webtrekk.android.sdk.integration.MappIntelligenceListener: null

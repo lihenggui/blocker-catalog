@@ -1,6 +1,10 @@
 id: com.kaltura.playkit.playkit
 name: Kaltura PlayKit
 category: media
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.kaltura.playkit.ads.DefaultAdvertisingControllerImpl
 variants:
   standard:
     sources:

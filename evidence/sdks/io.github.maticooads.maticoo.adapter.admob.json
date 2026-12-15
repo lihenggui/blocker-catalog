@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.maticoo.sdk.mediation.admob.AdmobAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.maticoo.sdk.mediation.admob.BannerAdLoader": "d21cb0ce83e5b5811c717ab3ee511946ba0f6ea5ad63ecc241c8457707510b9d",
+          "com.maticoo.sdk.mediation.admob.InterstitialAdLoader": "5d05c0861030a04e194bbc572f0ca60a5246792e545ba32cf2d0041b21621a07"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/maticoo/sdk/mediation/admob/BannerAdLoader;->loadAd()V",
+              "Lcom/maticoo/sdk/ad/banner/BannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/maticoo/sdk/mediation/admob/InterstitialAdLoader;->loadAd()V",
+              "Lcom/maticoo/sdk/ad/interstitial/InterstitialAd;->loadAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.9": "6c5e63899f59b4c921cc626cede6cdb1ce05cf47c8f2697a3671a86972405f09"
       }

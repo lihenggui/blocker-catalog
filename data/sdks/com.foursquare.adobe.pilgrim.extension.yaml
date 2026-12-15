@@ -1,6 +1,10 @@
 id: com.foursquare.adobe.pilgrim.extension
 name: Adobe Pilgrim Extension
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.foursquare.pilgrimsdk.adobe.PilgrimExtensionNotificationHandler
 variants:
   standard:
     sources:

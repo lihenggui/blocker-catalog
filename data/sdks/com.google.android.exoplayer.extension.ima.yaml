@@ -1,6 +1,10 @@
 id: com.google.android.exoplayer.extension.ima
 name: ExoPlayer IMA
 category: media
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.google.android.exoplayer2.ext.ima.AdTagLoader
 variants:
   standard:
     sources:

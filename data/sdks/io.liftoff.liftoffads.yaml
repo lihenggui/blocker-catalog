@@ -1,6 +1,10 @@
 id: io.liftoff.liftoffads
 name: Liftoff Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.liftoff.liftoffads.common.AdLoader
 components:
   io.liftoff.liftoffads.interstitials.HTMLInterstitialActivity: null
   io.liftoff.liftoffads.interstitials.UnifiedInterstitialActivity: null

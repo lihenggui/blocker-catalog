@@ -1,6 +1,16 @@
 id: com.yodo1.mas.mediation.fyber
 name: Yodo1 MAS Fyber Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.fyber.Yodo1MasFyberBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.fyber.Yodo1MasFyberInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.fyber.Yodo1MasFyberRewardAdapter
 variants:
   standard:
     sources:

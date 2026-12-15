@@ -1,6 +1,16 @@
 id: fyber.fairbid
 name: Fyber FairBid
 category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter
 additionalPackages:
 - com.fyber.fairbid.internal
 components:

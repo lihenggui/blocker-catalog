@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.ironsource.adapters.yandex.YandexAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.yandex.banner.YandexBannerAdapter": "6c78d96152b4cd59f9366ca79ff05368c0cf8b27d873217ec90eb153c0d5f47c",
+          "com.ironsource.adapters.yandex.interstitial.YandexInterstitialAdapter": "c93db69e3e53da11b6f90c9158e27db997f64176a0e0969053bfc5582acf8d6e",
+          "com.ironsource.adapters.yandex.rewardedvideo.YandexRewardedVideoAdapter": "8020ebf5d6be83c036cd179c98f6a2ef8df96330baf30d53e13db80fc57aaf92"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/yandex/banner/YandexBannerAdapter;->loadBannerForBidding$lambda$0(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;Lcom/ironsource/adapters/yandex/banner/YandexBannerAdapter;Lcom/yandex/mobile/ads/banner/BannerAdView;Lcom/yandex/mobile/ads/common/AdRequest;)V",
+              "Lcom/yandex/mobile/ads/banner/BannerAdView;->loadAd(Lcom/yandex/mobile/ads/common/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/yandex/interstitial/YandexInterstitialAdapter;->loadInterstitialForBidding$lambda$1(Lcom/yandex/mobile/ads/interstitial/InterstitialAdLoader;Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V",
+              "Lcom/yandex/mobile/ads/interstitial/InterstitialAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/yandex/rewardedvideo/YandexRewardedVideoAdapter;->loadRewardedVideoForBidding$lambda$1(Lcom/yandex/mobile/ads/rewarded/RewardedAdLoader;Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V",
+              "Lcom/yandex/mobile/ads/rewarded/RewardedAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.3.10": "3ca129340abb6b24e38e05652ac6739eb173f3326c591845d516f14dc6964187"
       }

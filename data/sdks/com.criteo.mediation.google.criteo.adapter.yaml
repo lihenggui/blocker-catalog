@@ -1,6 +1,10 @@
 id: com.criteo.mediation.google.criteo.adapter
 name: Criteo Google Mobile Ads Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.criteo.mediation.google.advancednative.CriteoNativeEventLoader$CriteoUnifiedNativeAdMapper
 variants:
   standard:
     sources:

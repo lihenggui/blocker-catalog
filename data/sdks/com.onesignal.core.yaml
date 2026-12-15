@@ -1,6 +1,12 @@
 id: com.onesignal.core
 name: OneSignal Core
 category: push-notifications
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.onesignal.session.internal.outcomes.impl.OutcomeEventsController
+additionalPackages:
+- com.onesignal.session.internal.outcomes.impl
 components:
   com.onesignal.core.activities.PermissionsActivity: null
   com.onesignal.core.services.SyncJobService: null

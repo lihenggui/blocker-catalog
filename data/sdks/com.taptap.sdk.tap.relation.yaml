@@ -1,6 +1,10 @@
 id: com.taptap.sdk.tap.relation
 name: TapTap Relation
 category: social
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.relation.internal.track.FollowEvent
 components:
   com.taptap.sdk.relation.internal.ui.landscape.LandscapeMessengerActivity: null
   com.taptap.sdk.relation.internal.ui.landscape.MessengerDialogActivity: null

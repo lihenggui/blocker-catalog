@@ -1,6 +1,10 @@
 id: com.hinadt.hicloud.android.hinaabtest
 name: Hina ABTest
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hina.analytics.abtest.core.HinaABTestTrackHelper
 variants:
   standard:
     sources:

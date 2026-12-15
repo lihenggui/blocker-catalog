@@ -1,6 +1,16 @@
 id: com.consoliads.admob.mediation
 name: AdMob Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.admob.CAAdmobBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.admob.CAAdmobNative$AdmobNative
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.admob.CAAdmobNativeBackup$AdmobNative
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: io.github.rakutenanalytics.analytics
 name: Rakuten Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rakuten.tech.mobile.analytics.Event
 components:
   com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider: null
   com.rakuten.tech.mobile.analytics.geo.receiver.LocationBroadcastReceiver: null

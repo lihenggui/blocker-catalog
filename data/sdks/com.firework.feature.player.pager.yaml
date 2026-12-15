@@ -1,6 +1,10 @@
 id: com.firework.feature.player.pager
 name: Firework Player Pager
 category: video-playback
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.player.pager.internal.PlayerActivityViewModel
 components:
   com.firework.player.pager.PlayerActivity: null
   com.firework.player.pager.SeparateSingleTaskPlayerActivity: null

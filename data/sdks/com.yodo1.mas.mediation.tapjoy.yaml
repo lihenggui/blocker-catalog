@@ -1,6 +1,13 @@
 id: com.yodo1.mas.mediation.tapjoy
 name: Yodo1 MAS Tapjoy Mediation
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.tapjoy.Yodo1MasTapjoyInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.tapjoy.Yodo1MasTapjoyRewardAdapter
 variants:
   standard:
     sources:

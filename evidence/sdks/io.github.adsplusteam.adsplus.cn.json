@@ -8,6 +8,28 @@
         "method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;)V",
         "method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;Lcom/adp/sdk/ADP$Builder;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.adp.sdk.ADPInterstitial": "bd54730c04b5f774d8e397ae3932ba82411d31db089a2065c57b5829bc74a520",
+          "com.adp.sdk.ADPRewarded": "0d5883eeb3186a71ab23235387fe261446c6bb122ad01edae96df5d22871f638"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adp/sdk/ADPInterstitial;->show()V",
+              "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adp/sdk/ADPRewarded;->show(Landroid/app/Activity;)V",
+              "Lcom/qq/e/ads/rewardvideo/RewardVideoAD;->showAD(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.2.7.2": "ce3d10236bc3df457890036c8a5537aca33822da957b72f6c48feb15ed463329"
       }
@@ -22,6 +44,28 @@
         "method:Lcom/adp/sdk/ADP;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/adp/sdk/ADP$InitCallback;I)V",
         "method:Lcom/adp/sdk/ADP;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/adp/sdk/ADP$InitCallback;IIII)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.adp.sdk.ADPInterstitial": "6dcc5e809e3234abd9ca924bafdae7d721c5dad8548024929ec1fb764c160c5e",
+          "com.adp.sdk.ADPRewarded": "882467dbecb74f5e895c5169b003389e226aacd4f55cc4fd58c8127b825a3c68"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adp/sdk/ADPInterstitial;->loadAdpAd()V",
+              "Lcom/adp/sdk/ADPInterstitial;->sdkLoadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adp/sdk/ADPRewarded;->loadAdpAd()V",
+              "Lcom/adp/sdk/ADPRewarded;->sdkLoadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.2.5.5": "cab1ca786e2cff0fc6313ee1decb7f10f9ef1e263df0ca25ed87c13e31260f5c"
       }
@@ -34,6 +78,28 @@
         "method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;)V",
         "method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;Lcom/adp/sdk/ADP$Builder;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.adp.sdk.ADPInterstitial": "08c90d65286fc165b97b56552713df1861b7314d95045689b8276fb0c423632c",
+          "com.adp.sdk.ADPRewarded": "f9680e19c662e43b7ac9ad3878e932538d2c3cb6d8d0d87e0e1107a5e202f7b6"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adp/sdk/ADPInterstitial;->show()V",
+              "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adp/sdk/ADPRewarded;->show(Landroid/app/Activity;)V",
+              "Lcom/qq/e/ads/rewardvideo/RewardVideoAD;->showAD(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.2.1": "8b6b8d29405d8dd4584d3f7d7c34f8aacd31c361e830fd9823d6f8bdbd3b7a8a"
       }

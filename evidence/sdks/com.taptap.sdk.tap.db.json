@@ -7,6 +7,20 @@
         "class:com.taptap.sdk.db.TapDB",
         "instance:Lcom/taptap/sdk/db/TapDB;->initialize()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.taptap.sdk.db.repository.EventRepository": "cc42be44e58e17ce3f44bb126c686b86869aee5441cf236a2b6d880b4515f72c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/taptap/sdk/db/repository/EventRepository;->flushEvents(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/taptap/sdk/db/repository/EventApi;->sendEvents(Lcom/taptap/sdk/db/data/request/TrackEventRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.7.0-beta.2": "854e1316e3922dd7a2da2a4681dab0791801147e44193f2fe9995cdb8a4425b6"
       }

@@ -1,6 +1,12 @@
 id: com.algolia.instantsearch.android
 name: Algolia InstantSearch Android
 category: search
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.algolia.instantsearch.tracker.internal.FilterDataTracker
+additionalPackages:
+- com.algolia.instantsearch.tracker.internal
 variants:
   standard:
     sources:

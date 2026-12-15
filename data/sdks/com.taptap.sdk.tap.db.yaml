@@ -1,6 +1,10 @@
 id: com.taptap.sdk.tap.db
 name: TapDB
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.db.repository.EventRepository
 variants:
   standard:
     sources:

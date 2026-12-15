@@ -1,6 +1,10 @@
 id: cn.alvince.droidprism.ezprism
 name: EZPrism
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.alvince.droidprism.internal.Instrumentation$emitExposeEventIfNotTooFrequent$2$1
 variants:
   standard:
     sources:

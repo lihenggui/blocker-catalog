@@ -1,6 +1,16 @@
 id: io.github.beesads.unity
 name: BeesAds Unity Plugin
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.sdk.unity.ad.BannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.sdk.unity.ad.InterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.sdk.unity.ad.NativeAd
 variants:
   standard:
     sources:

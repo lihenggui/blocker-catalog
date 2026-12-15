@@ -1,6 +1,13 @@
 id: com.adpdigital.push.chabok.lib
 name: Chabok (AdpDigital)
 category: push-notifications
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adpdigital.push.ChabokReferrerReceiver
+- kind: behavior-analytics
+  allOf:
+  - class:com.adpdigital.push.AdpPushClient
 components:
   com.adpdigital.push.AdpBroadcastReceiver: null
   com.adpdigital.push.ChabokContentProvider: null

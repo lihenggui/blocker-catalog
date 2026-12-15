@@ -1,6 +1,13 @@
 id: io.github.gamedevturbo.max.adapter.core
 name: AppLovin MAX Adapter
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.max.EyuBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.max.EyuInterstitialAdAdapter
 variants:
   standard:
     sources:

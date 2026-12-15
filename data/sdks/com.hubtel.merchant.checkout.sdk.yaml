@@ -1,6 +1,10 @@
 id: com.hubtel.merchant.checkout.sdk
 name: Hubtel Merchant Checkout
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hubtel.merchant.checkout.sdk.platform.analytics.AnalyticsRecorderKt
 variants:
   standard:
     sources:

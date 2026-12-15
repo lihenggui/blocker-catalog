@@ -1,6 +1,10 @@
 id: io.purchasely.core
 name: Purchasely
 category: subscriptions
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.purchasely.network.PLYAnalyticsRepository
 components:
   io.purchasely.providers.InitializerProvider: null
   io.purchasely.views.PLYActivity: null

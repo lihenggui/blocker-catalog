@@ -1,6 +1,10 @@
 id: com.stripe.connect
 name: Stripe Connect
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.connect.analytics.DefaultConnectAnalyticsService$track$1
 components:
   com.stripe.android.connect.StripeConnectRedirectActivity: null
 variants:

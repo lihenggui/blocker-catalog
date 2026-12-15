@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.ironsource.adapters.vungle.VungleAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.vungle.banner.VungleBannerAdapter": "fd23ac5ebf8105d6f2d2d455864031c2f0303db50789201d3511eb2bc5ca701e",
+          "com.ironsource.adapters.vungle.interstitial.VungleInterstitialAdapter": "f0415a5c21c5d4d4da2a5c0baa26e122067b7c4c426918ad8f480a8837f2fdf3",
+          "com.ironsource.adapters.vungle.rewardedvideo.VungleRewardedVideoAdapter": "16481d0f14813845293d972d50192ed388f7d697013f65d924d7113c8cc38a98"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/vungle/banner/VungleBannerAdapter;->loadBannerForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+              "Lcom/ironsource/adapters/vungle/banner/VungleBannerAdapter;->loadBannerInternal(Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/vungle/interstitial/VungleInterstitialAdapter;->loadInterstitialForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lcom/ironsource/adapters/vungle/interstitial/VungleInterstitialAdapter;->loadInterstitialInternal(Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/vungle/rewardedvideo/VungleRewardedVideoAdapter;->loadRewardedVideoForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+              "Lcom/ironsource/adapters/vungle/rewardedvideo/VungleRewardedVideoAdapter;->loadRewardedVideoInternal(Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.3.30": "e8d78053ae41991ca6ed115d2ddca1cf4b65669a3b87bc854efe626ee1500a17"
       }

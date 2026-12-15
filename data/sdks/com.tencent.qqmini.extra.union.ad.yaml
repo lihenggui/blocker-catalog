@@ -1,6 +1,10 @@
 id: com.tencent.qqmini.extra.union.ad
 name: Tencent Mini Program Union Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tencent.qqmini.union.ad.proxyimpl.UnionAdProxyDefault$BannerAdView
 variants:
   standard:
     sources:

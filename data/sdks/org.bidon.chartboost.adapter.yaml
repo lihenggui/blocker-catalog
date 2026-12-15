@@ -1,6 +1,10 @@
 id: org.bidon.chartboost.adapter
 name: Bidon Chartboost Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.chartboost.impl.ChartboostBannerImpl
 variants:
   standard:
     sources:

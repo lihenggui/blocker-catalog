@@ -1,6 +1,10 @@
 id: com.mobgen.halo.android.halo.analytics
 name: Halo Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mobgen.halo.android.analytics.AnalyticsInterceptor
 variants:
   standard:
     sources:

@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.appier.mediation.admob.AppierAdapterConfiguration"
       ],
+      "behavior": {
+        "classes": {
+          "com.appier.mediation.admob.ads.AppierBanner": "4415e91a18f3bd76fed972aa48eec5f61d5f95a7fb9fc5cbd08c3ab09767ae33",
+          "com.appier.mediation.admob.ads.AppierInterstitial": "f841484b5720fb21ea0abf89a10a82046cc7ec12867d19a75dc4335a535e523c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appier/mediation/admob/ads/AppierBanner;->requestBannerAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/customevent/CustomEventBannerListener;Ljava/lang/String;Lcom/google/android/gms/ads/AdSize;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Landroid/os/Bundle;)V",
+              "Lcom/appier/ads/AppierBannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appier/mediation/admob/ads/AppierInterstitial;->requestInterstitialAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/customevent/CustomEventInterstitialListener;Ljava/lang/String;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Landroid/os/Bundle;)V",
+              "Lcom/appier/ads/AppierInterstitialAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "ec363b830ff1317d6ffdc9cc6f9f44c1b4d203b44026114756d6427ec669ada0"
       }

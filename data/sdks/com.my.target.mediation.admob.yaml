@@ -1,6 +1,10 @@
 id: com.my.target.mediation.admob
 name: MyTarget AdMob Mediation
 category: ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.admob.AdmobNativeAdAdapter
 variants:
   standard:
     sources:

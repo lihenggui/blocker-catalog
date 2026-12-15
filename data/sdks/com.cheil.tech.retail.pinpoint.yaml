@@ -1,6 +1,10 @@
 id: com.cheil.tech.retail.pinpoint
 name: PinPoint
 category: location
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cheil.tech.retail.pinpoint.PinPoint$sendEvent$1
 variants:
   standard:
     sources:

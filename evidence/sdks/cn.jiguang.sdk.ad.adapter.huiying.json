@@ -6,6 +6,36 @@
       "declarations": [
         "class:cn.jiguang.jgssp.adapter.huiying.HYJGInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "cn.jiguang.jgssp.adapter.huiying.BannerAdLoader": "903f8d6c5d5815504881858ccb698e739328417540edf6f5a3be4e80b5bbcb37",
+          "cn.jiguang.jgssp.adapter.huiying.InterstitialAdLoader": "f7e8c4beec076cad91156034f44b8d1877605e520c9b3e72026dc59a685154a2",
+          "cn.jiguang.jgssp.adapter.huiying.NativeAdLoader": "9fc35d14ff8795d6268e2beaf2ae3c473a879d15b30b3194ebb4bc5e3671a5bf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcn/jiguang/jgssp/adapter/huiying/BannerAdLoader;->adapterLoadAd(Landroid/content/Context;Ljava/lang/String;Lcn/jiguang/jgssp/ad/adapter/bean/ADExtraData;)V",
+              "Lcn/haorui/sdk/core/ad/banner/BannerAdLoader;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcn/jiguang/jgssp/adapter/huiying/InterstitialAdLoader;->adapterLoadAd(Landroid/content/Context;Ljava/lang/String;Lcn/jiguang/jgssp/ad/adapter/bean/ADExtraData;)V",
+              "Lcn/haorui/sdk/core/ad/interstitial/InterstitialAdLoader;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcn/jiguang/jgssp/adapter/huiying/NativeAdLoader;->adapterLoadNativeAd(Landroid/content/Context;Ljava/lang/String;Lcn/jiguang/jgssp/ad/adapter/bean/ADExtraData;)V",
+              "Lcn/haorui/sdk/core/ad/recycler/RecyclerMixAdLoader;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.5.1.3.02191": "c969618f8fda2560ae3c24fc27debbc9a248db5acd7f32528813122697f1a89c"
       }

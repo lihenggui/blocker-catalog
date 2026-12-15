@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.octopus
 name: TradPlus Octopus Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.octopus.OctopusBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.octopus.OctopusInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.octopus.OctopusInterstitialVideo
 variants:
   standard:
     sources:

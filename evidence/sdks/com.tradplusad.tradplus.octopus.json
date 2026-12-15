@@ -6,6 +6,36 @@
       "declarations": [
         "class:com.tradplus.ads.octopus.OctopusInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.octopus.OctopusBanner": "a1f1cdcc58299b7eaa8f9ba914d56a70d3b6b3075a354b44c01d9f87c3f73f4e",
+          "com.tradplus.ads.octopus.OctopusInterstitial": "0c4dcb86d2df3a6873294a5d98f65cb4525f281f4cd98ef94675a1d936c0a2ac",
+          "com.tradplus.ads.octopus.OctopusInterstitialVideo": "541068a5089867f3ea98172da828b7d0de9f9410ed9ece95d35ecba055a60117"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/octopus/OctopusBanner;->requestAd()V",
+              "Lcom/octopus/ad/BannerAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/octopus/OctopusInterstitial;->requestAd()V",
+              "Lcom/octopus/ad/InterstitialAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/octopus/OctopusInterstitialVideo;->requestAd()V",
+              "Lcom/octopus/ad/RewardVideoAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "72.12.6.10.1": "42a4c16a95169f735b1fd355cb3dcbb53331014cfc5d2f501ed7a663222f7276"
       }

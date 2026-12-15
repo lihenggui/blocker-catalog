@@ -7,6 +7,20 @@
         "class:com.tapstream.sdk.AndroidApiClient",
         "method:Lcom/tapstream/sdk/Tapstream;->create(Landroid/app/Application;Lcom/tapstream/sdk/Config;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.tapstream.sdk.Tapstream": "5ac3e6376aa92f7610ed07358d92f60d97fc0f4a476f1aa216e6e653b8a5de19"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tapstream/sdk/Tapstream;->fireEvent(Lcom/tapstream/sdk/Event;)Lcom/tapstream/sdk/ApiFuture;",
+              "Lcom/tapstream/sdk/ApiClient;->fireEvent(Lcom/tapstream/sdk/Event;)Lcom/tapstream/sdk/ApiFuture;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.0.0": "7811a5c13e2c3021736d143f24decfa3f9ec0f3189f05720fc6c5a499321729a"
       }

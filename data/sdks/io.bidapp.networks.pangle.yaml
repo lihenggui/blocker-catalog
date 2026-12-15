@@ -1,6 +1,16 @@
 id: io.bidapp.networks.pangle
 name: Pangle
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.pangle.BIDPangleBanner$Companion
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.pangle.BIDPangleInterstitial$Companion
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.pangle.BIDPangleRewarded$Companion
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: io.castled.android.castled.notifications
 name: Castled Notifications
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.castled.android.notifications.tracking.events.service.TrackEventRepository
 components:
   io.castled.android.notifications.inbox.views.CastledInboxActivity: null
   io.castled.android.notifications.push.CastledFcmMessagingService: null

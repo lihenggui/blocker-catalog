@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.appnext.AppNextBanner"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.appnext.AppNextBanner": "91c7bd36f1d0d010cd0e8a191076c8c8e7c9fbfa655123ffff625d6afbedcf48",
+          "com.tradplus.appnext.AppNextInterstitial": "3cb2a92bdd2273da271db301d862aa1b43cb494844654dcf9b991f6790ab6a6e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/appnext/AppNextBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/appnext/banners/BannerView;->loadAd(Lcom/appnext/banners/BannerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/appnext/AppNextInterstitial;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/appnext/ads/interstitial/Interstitial;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "36.66.4.42.1.1.100": "da15c3897e70e0e520012762fc162c72a02129d6cba3061ed577e65da786d14e"
       }

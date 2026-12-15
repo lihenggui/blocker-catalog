@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.algorix
 name: TradPlus Algorix Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.algorix.AlgorixBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.algorix.AlgorixInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.algorix.AlgorixNative
 variants:
   standard:
     sources:

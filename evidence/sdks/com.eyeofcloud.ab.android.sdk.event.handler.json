@@ -9,6 +9,20 @@
       "components": [
         "component:receiver:com.eyeofcloud.ab.android.event_handler.EventRescheduler"
       ],
+      "behavior": {
+        "classes": {
+          "com.eyeofcloud.ab.android.event_handler.EventDispatcher": "af59bd4193c914f9d18170049cfdaab87339c7dab2417cea28d2f7894bd6b84c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/eyeofcloud/ab/android/event_handler/EventDispatcher;->dispatch(Lcom/eyeofcloud/ab/android/event_handler/Event;)Z",
+              "Lcom/eyeofcloud/ab/android/event_handler/EventDAO;->storeEvent(Lcom/eyeofcloud/ab/android/event_handler/Event;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.13.4": "8675f4738c637974be0093d0e6eff0cde5d16ec1cc20a40e0991f6035759b43c"
       }

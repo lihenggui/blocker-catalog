@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.tradplus.ads.mintegral.MintegralInitManager"
       ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.mintegral.MIntegralBanner": "e32563cbd959a5236e8f29b00688b0eb5104a08173530fc4fadf14d022d84705",
+          "com.tradplus.ads.mintegral.MIntegralInterstitialVideo": "beb758c34cc028aa50112f7f30ebb727c3106ca6cc46cc61046d3280a29694ac"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mintegral/MIntegralBanner;->requestBanner(Landroid/content/Context;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mintegral/MIntegralInterstitialVideo;->requestInterstitalVideo(Landroid/content/Context;)V",
+              "Lcom/tradplus/ads/mintegral/MIntegralInterstitialVideo;->loadNewBidInterstitial(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "18.12.4.10": "84b38eb59a07d656c333faff769fdb47eca3ba9f1aff7d60eb70c1da1d15d6a0",
         "18.12.4.20": "24f4057ee1b32d3174531c7fc812efc5aa5270db74d992fc603e0dd044b4c66d",

@@ -1,6 +1,12 @@
 id: com.tradplusad.tp.exchange
 name: TradPlus Exchange
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tp.ads.adx.AdxBannerAdapter
+additionalPackages:
+- com.tp.ads.adx
 components:
   com.tp.adx.sdk.ui.InnerActivity: null
   com.tp.adx.sdk.ui.InnerWebViewActivity: null

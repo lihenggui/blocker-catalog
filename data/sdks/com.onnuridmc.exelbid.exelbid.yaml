@@ -1,6 +1,13 @@
 id: com.onnuridmc.exelbid.exelbid
 name: ExelBid
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.onnuridmc.exelbid.common.AdNativeAdapter
+- kind: ad-serving
+  allOf:
+  - class:com.onnuridmc.exelbid.common.AdNativeRecyclerAdapter
 variants:
   api-5339d19eb0:
     sources:

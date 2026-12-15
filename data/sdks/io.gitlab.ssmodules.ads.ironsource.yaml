@@ -1,6 +1,13 @@
 id: io.gitlab.ssmodules.ads.ironsource
 name: ironSource Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.ironsource.ad.ISBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.ironsource.ad.ISInterstitial
 variants:
   standard:
     sources:

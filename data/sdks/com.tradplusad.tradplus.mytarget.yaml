@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.mytarget
 name: MyTarget TradPlus Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.mytarget.MyTargetInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.mytarget.MyTargetNativeAd
 variants:
   standard:
     sources:

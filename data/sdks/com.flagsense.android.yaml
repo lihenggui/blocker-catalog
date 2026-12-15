@@ -1,6 +1,10 @@
 id: com.flagsense.android
 name: Flagsense
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.flagsense.android.services.impl.DeviceEventServiceImpl$EventSender
 components:
   com.flagsense.android.listener.FSConnectivityReceiver: null
 variants:

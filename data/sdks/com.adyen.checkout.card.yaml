@@ -1,6 +1,10 @@
 id: com.adyen.checkout.card
 name: Adyen Card
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.card.internal.ui.DefaultCardDelegate$subscribeToDualBrandedAnalyticsEvents$$inlined$map$3$2
 variants:
   standard:
     sources:

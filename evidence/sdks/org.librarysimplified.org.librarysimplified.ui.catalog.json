@@ -6,6 +6,20 @@
       "declarations": [
         "class:org.nypl.simplified.ui.catalog.CatalogLaneAdapter"
       ],
+      "behavior": {
+        "classes": {
+          "org.nypl.simplified.ui.catalog.CatalogFeedViewModel": "8bed0e2bba29d925dc710ceec0325dd6ba8a3f021745a386213bda33f5ec09bf"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lorg/nypl/simplified/ui/catalog/CatalogFeedViewModel;->logSearchToAnalytics(Ljava/lang/String;)V",
+              "Lorg/nypl/simplified/analytics/api/AnalyticsType;->publishEvent(Lorg/nypl/simplified/analytics/api/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "7.0.2": "81627aae0767b9b11a97e047a22bd93786b2e64ba97569d3a9e778edafeb3ec5"
       }

@@ -1,6 +1,16 @@
 id: ai.meson.sdk.mediation.gam
 name: Google Ad Manager Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.gam.GAMBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.gam.GAMNativeAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.gam.GAMRewardedAdapter
 variants:
   standard:
     sources:

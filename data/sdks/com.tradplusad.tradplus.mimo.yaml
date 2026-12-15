@@ -1,6 +1,13 @@
 id: com.tradplusad.tradplus.mimo
 name: TradPlus Mimo Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mimo.MimoBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mimo.MimoInterstitial
 variants:
   standard:
     sources:

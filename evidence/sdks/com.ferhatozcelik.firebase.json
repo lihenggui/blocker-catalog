@@ -9,6 +9,20 @@
       "components": [
         "component:service:com.ferhatozcelik.firebase.fcm.FirebaseMessagingService"
       ],
+      "behavior": {
+        "classes": {
+          "com.ferhatozcelik.firebase.analytics.Analytics": "46e3e9ab32bd82e58906c691e98d88240bea8deffab163eca4264f9033bee1cf"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/ferhatozcelik/firebase/analytics/Analytics;->sendEventAnalytics(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.6": "dc291361530a0c257642b42e1a000ccc06fde7b590601761f3389d458c37d63a",
         "1.5.1": "d33b14e536d0cddec35879e217e3739f0ac4b401481ea67d2f8eaff61916082a",

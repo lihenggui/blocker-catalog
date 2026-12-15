@@ -1,6 +1,10 @@
 id: com.revenuecat.purchases.purchases.ui
 name: RevenueCat Purchases UI
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.revenuecat.purchases.ui.revenuecatui.customercenter.viewmodel.CustomerCenterViewModelImpl
 components:
   com.revenuecat.purchases.ui.revenuecatui.activity.PaywallActivity: null
   com.revenuecat.purchases.ui.revenuecatui.customercenter.CustomerCenterActivity: null

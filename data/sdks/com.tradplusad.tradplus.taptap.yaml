@@ -1,6 +1,16 @@
 id: com.tradplusad.tradplus.taptap
 name: TradPlus TapTap Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.taptap.TapTapBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.taptap.TapTapInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.taptap.TapTapSplash
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.iterable.iterableapi
 name: Iterable
 category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.iterable.iterableapi.IterablePushNotificationUtil
 components:
   com.iterable.iterableapi.IterableFirebaseMessagingService: null
   com.iterable.iterableapi.IterablePushActionReceiver: null

@@ -1,6 +1,10 @@
 id: io.heap.autocapture.heap.autocapture.compose
 name: Heap Compose Autocapture
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.heap.autocapture.compose.tree.ShadowCompositionImpl
 components:
   io.heap.autocapture.compose.HeapComposeAutocaptureContentProvider: null
 variants:

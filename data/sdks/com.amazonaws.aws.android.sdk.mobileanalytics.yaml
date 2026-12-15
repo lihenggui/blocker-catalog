@@ -1,8 +1,13 @@
 id: com.amazonaws.aws.android.sdk.mobileanalytics
 name: Amazon Mobile Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amazonaws.mobileconnectors.amazonmobileanalytics.internal.event.DefaultEventClient
 additionalPackages:
 - com.amazonaws.mobileconnectors.amazonmobileanalytics
+- com.amazonaws.mobileconnectors.amazonmobileanalytics.internal.event
 variants:
   standard:
     sources:

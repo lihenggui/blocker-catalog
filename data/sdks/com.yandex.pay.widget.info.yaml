@@ -1,6 +1,10 @@
 id: com.yandex.pay.widget.info
 name: Yandex Pay Widgets
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.widgets.info.api.view.YPayInfoWidgetView$handleCheckoutState$1
 components:
   com.yandex.pay.widgets.info.internal.presentation.main.WidgetsDialogActivity: null
 variants:
