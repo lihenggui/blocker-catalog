@@ -33,6 +33,9 @@ variants:
       - 1.7.0
     allOf:
     - class:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.AndroidScreenService
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.VanillaActivityViewTreeOwnerCompatStartupComponentInitialization
   api-788d827965:
     sources:
       com.moloco.sdk.xenoss.sdkdevkit.android:adrenderer:
@@ -40,3 +43,6 @@ variants:
       - 0.8.8
     allOf:
     - class:xenoss.sdkdevkit.android.adrenderer.internal.AndroidScreenService
+    initialization:
+    - route: automatic
+      entryPoint: initializer:xenoss.sdkdevkit.android.adrenderer.internal.VanillaActivityViewTreeOwnerCompatStartupComponentInitialization

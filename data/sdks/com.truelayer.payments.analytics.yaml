@@ -8,3 +8,6 @@ variants:
       - 3.9.1
     allOf:
     - class:com.truelayer.payments.analytics.TrueLayerAnalytics
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/truelayer/payments/analytics/TrueLayerAnalytics$Companion;->shared(Landroid/content/Context;Lcom/truelayer/payments/analytics/TrueLayerAnalytics$Configuration;Lkotlin/jvm/functions/Function0;Landroidx/work/WorkManager;Lkotlinx/coroutines/CoroutineScope;)Lcom/truelayer/payments/analytics/TrueLayerAnalytics;

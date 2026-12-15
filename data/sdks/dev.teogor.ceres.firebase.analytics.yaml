@@ -11,3 +11,6 @@ variants:
       - 1.0.0-alpha04
     allOf:
     - class:dev.teogor.ceres.firebase.analytics.FirebaseAnalyticsHelper
+    initialization:
+    - route: automatic
+      entryPoint: initializer:dev.teogor.ceres.firebase.analytics.AnalyticsManagerInitializer

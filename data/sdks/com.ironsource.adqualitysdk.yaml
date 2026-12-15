@@ -10,3 +10,8 @@ variants:
       - 7.25.0
     allOf:
     - class:com.ironsource.adqualitysdk.sdk.IronSourceAdQuality
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adqualitysdk/sdk/IronSourceAdQuality;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adqualitysdk/sdk/IronSourceAdQuality;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/ironsource/adqualitysdk/sdk/ISAdQualityConfig;)V

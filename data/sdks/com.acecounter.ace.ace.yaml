@@ -8,3 +8,8 @@ variants:
       - 02.08.01
     allOf:
     - class:com.acecounter.ace.ACSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/acecounter/ace/ACSDK;->configure(Lcom/acecounter/ace/AceConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/acecounter/ace/ACSDK;->configureWithCallback(Lcom/acecounter/ace/AceConfiguration;Lcom/acecounter/ace/ICallbackOfACE;)V

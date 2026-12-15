@@ -1,8 +1,14 @@
 id: ir.smartech.intrack.android.sdk
 name: Netcore Smartech InTrack SDK
 category: analytics
+additionalPackages:
+- sdk.main.core
+- sdk.main.core.pushmessaging
 components:
   ir.intrack.android.sdk.InTrackPushTrampolineActivity: null
+  sdk.main.core.PushTrampolineActivity: null
+  sdk.main.core.pushmessaging.DismissNotificationReceiver: null
+  sdk.main.core.pushmessaging.TimerNotificationService: null
 variants:
   api-cf4a680ed4:
     sources:
@@ -31,3 +37,6 @@ variants:
       - 3.1.1
     allOf:
     - class:ir.intrack.android.sdk.InTrack
+    initialization:
+    - route: explicit
+      entryPoint: method:Lsdk/main/core/CoreProxy;->init(Lsdk/main/core/Config;)V

@@ -28,3 +28,6 @@ variants:
       - 26.7.0
     allOf:
     - class:com.hive.analytics.provider.adjust.AnalyticsProviderAdjust
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.hive.analytics.provider.adjust.AdjustInitializer

@@ -33,3 +33,6 @@ variants:
       - 1.8.9.3-SNAPSHOT-PHONEGAP
     allOf:
     - class:com.streethawk.library.beacon.Beacons
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/beacon/Beacons;->startBeaconMonitoring()Z

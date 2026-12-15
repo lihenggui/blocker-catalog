@@ -17,7 +17,10 @@
       "module": "com.my.target:mytarget-sdk",
       "namespace": "com.my.target",
       "declarations": [
-        "class:com.my.target.common.MyTargetManager"
+        "class:com.my.target.common.MyTargetContentProvider",
+        "class:com.my.target.common.MyTargetManager",
+        "component:provider:com.my.target.common.MyTargetContentProvider",
+        "method:Lcom/my/target/common/MyTargetManager;->initSdk(Landroid/content/Context;)V"
       ],
       "components": [
         "component:activity:com.my.target.common.MyTargetActivity",

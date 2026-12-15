@@ -1,26 +1,43 @@
 id: appier.ads
 name: Appier Ads SDK
 category: advertising
+additionalPackages:
+- com.appier.internal.ads
+- com.appier.internal.ads.common
 components:
   com.appier.ads.AppierInterstitialActivity: null
   com.appier.ads.VideoInterstitialActivity: null
   com.appier.ads.common.AppierBrowserActivity: null
+  com.appier.internal.ads.AppierInterstitialActivity: null
+  com.appier.internal.ads.VideoInterstitialActivity: null
+  com.appier.internal.ads.common.AppierBrowserActivity: null
+  com.appier.internal.ads.common.AppierContentProvider: null
 variants:
-  standard:
+  api-0045f937b2:
     sources:
       com.appier:ads-android:
       - 0.0.1-test
       - 0.0.1-test.2
       - 0.0.1-test.3
-      - 2.0.0
-      - 2.0.0-rc.2
-      - 2.0.1
-      - 2.0.2-alpha.1
       - 2.1.0
       - 2.1.1
       - 2.2.0
       - 2.2.1
       - 2.3.0
+    allOf:
+    - class:com.appier.ads.Appier
+    - class:com.appier.ads.AppierBannerAd
+    - class:com.appier.ads.AppierBaseAd
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.appier.internal.ads.common.AppierContentProvider
+  standard:
+    sources:
+      com.appier:ads-android:
+      - 2.0.0
+      - 2.0.0-rc.2
+      - 2.0.1
+      - 2.0.2-alpha.1
     allOf:
     - class:com.appier.ads.Appier
     - class:com.appier.ads.AppierBannerAd

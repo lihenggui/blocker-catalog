@@ -1,6 +1,12 @@
 id: com.kakao.adfit.ads.base
 name: Kakao AdFit
 category: advertising
+additionalPackages:
+- com.kakao.adfit
+- com.kakao.adfit.common.inappbrowser.activity
+components:
+  com.kakao.adfit.AdFitSdkInitProvider: null
+  com.kakao.adfit.common.inappbrowser.activity.IABActivity: null
 variants:
   standard:
     sources:
@@ -28,3 +34,6 @@ variants:
       - 3.23.3
     allOf:
     - class:com.kakao.adfit.ads.ba.BannerAdView
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.kakao.adfit.AdFitSdkInitProvider

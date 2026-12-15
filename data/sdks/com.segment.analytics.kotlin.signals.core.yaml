@@ -9,3 +9,6 @@ variants:
     allOf:
     - class:com.segment.analytics.kotlin.signals.RawSignal
     - class:com.segment.analytics.kotlin.signals.Signals
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/signals/Signals;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

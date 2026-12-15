@@ -1,6 +1,8 @@
 id: com.tradplusad.kwai.adapi
 name: Kwai Ad API
 category: advertising
+additionalPackages:
+- com.kwai.network.sdk
 variants:
   standard:
     sources:
@@ -8,3 +10,6 @@ variants:
       - 1.2.7
     allOf:
     - class:com.kwai.network.sdk.api.KwaiAdLoaderManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kwai/network/sdk/KwaiAdSDK;->init(Landroid/content/Context;Lcom/kwai/network/sdk/api/SdkConfig;)V

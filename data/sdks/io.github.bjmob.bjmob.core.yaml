@@ -1,6 +1,8 @@
 id: io.github.bjmob.bjmob.core
 name: BJMob Core
 category: advertising
+additionalPackages:
+- com.bjmob
 variants:
   standard:
     sources:
@@ -8,3 +10,8 @@ variants:
       - 1.0.2
     allOf:
     - class:com.bjmob.core.BJAdBaseAdspot
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bjmob/BJAds;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bjmob/BJAds;->init(Landroid/app/Application;Ljava/lang/String;Lcom/bjmob/bjutils/callback/InitCallBack;)V

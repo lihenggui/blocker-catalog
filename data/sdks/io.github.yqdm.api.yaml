@@ -8,3 +8,6 @@ variants:
       - 1.0.2
     allOf:
     - class:com.yqdm.ad.api.ApiAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yqdm/ad/api/ApiAd;->init(Landroid/content/Context;Ljava/lang/String;)V

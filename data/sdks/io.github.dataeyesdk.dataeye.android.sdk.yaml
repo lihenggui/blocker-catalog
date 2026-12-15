@@ -19,3 +19,12 @@ variants:
       - 2.8.3
     allOf:
     - class:cn.dataeye.android.DataEyeAnalyticsSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Landroid/content/Context;Ljava/lang/String;)Lcn/dataeye/android/DataEyeAnalyticsSDK;
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcn/dataeye/android/DataEyeAnalyticsSDK;
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcn/dataeye/android/DataEyeAnalyticsSDK;
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Lcn/dataeye/android/DataEyeConfig;)Lcn/dataeye/android/DataEyeAnalyticsSDK;

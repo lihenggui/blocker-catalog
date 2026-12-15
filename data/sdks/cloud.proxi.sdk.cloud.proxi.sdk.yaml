@@ -1,7 +1,12 @@
 id: cloud.proxi.sdk.cloud.proxi.sdk
 name: Proxi
 category: analytics
+additionalPackages:
+- cloud.proxi.job
+- cloud.proxi.job.v23
 components:
+  cloud.proxi.job.OnBootCompletedReceiver: null
+  cloud.proxi.job.v23.ProxiJobV23Service: null
   cloud.proxi.sdk.RebootReceiver: null
   cloud.proxi.sdk.analytics.LoadLayoutJob: null
   cloud.proxi.sdk.analytics.LoadLayoutReceiver: null

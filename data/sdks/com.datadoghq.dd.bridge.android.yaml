@@ -8,3 +8,6 @@ variants:
       - 0.5.4
     allOf:
     - class:com.datadog.android.bridge.DdBridge
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/datadog/android/bridge/DdSdk;->initialize(Lcom/datadog/android/bridge/DdSdkConfiguration;)V

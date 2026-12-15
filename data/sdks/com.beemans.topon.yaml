@@ -2,13 +2,7 @@ id: com.beemans.topon
 name: TopOn
 category: advertising
 variants:
-  api-e9308482bb:
-    sources:
-      com.gitee.tiamosu:topon-overseas:
-      - 3.0.2
-    allOf:
-    - class:com.beemans.topon.TopOn
-  standard:
+  api-568fcb0038:
     sources:
       com.gitee.tiamosu:topon:
       - 3.0.5
@@ -20,6 +14,25 @@ variants:
       - 3.1.1
       - 3.1.2
       - 3.1.3
+    allOf:
+    - class:com.beemans.topon.TopOn
+    - class:com.beemans.topon.data.TpConfig
+    - class:com.beemans.topon.views.BannerAdLayout
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/beemans/topon/TopOn;->init(Lcom/beemans/topon/data/TpConfig;)V
+  api-e9308482bb:
+    sources:
+      com.gitee.tiamosu:topon-overseas:
+      - 3.0.2
+    allOf:
+    - class:com.beemans.topon.TopOn
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/beemans/topon/TopOn;->init(Lcom/beemans/topon/data/TpConfig;)V
+  standard:
+    sources:
+      com.gitee.tiamosu:topon:
       - 4.0.0
       - 4.0.1
       - 4.0.2
@@ -35,3 +48,6 @@ variants:
     - class:com.beemans.topon.TopOn
     - class:com.beemans.topon.data.TpConfig
     - class:com.beemans.topon.views.BannerAdLayout
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/beemans/topon/TopOn;->init(Landroid/content/Context;Lcom/beemans/topon/data/TpConfig;)V

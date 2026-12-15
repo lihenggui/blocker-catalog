@@ -242,6 +242,31 @@ components:
         with self.assertRaisesRegex(RuleError, "Multiple SDK IDs"):
             compile_rules(self.root, {10})
 
+    def test_additional_package_is_exact_and_used_only_during_verification(self):
+        rule = RULE.replace("sample/sdk/Api", "sample/client/Api")
+        self.proof.write_text(self.evidence_text().replace("sample/sdk/Api", "sample/client/Api"))
+        for packages in ("", "additionalPackages: [sample]", "additionalPackages: [sample.client, unused.api]"):
+            self.file.write_text(rule + packages)
+            with self.subTest(packages=packages), self.assertRaises(RuleError):
+                compile_rules(self.root, {10})
+        self.file.write_text(rule + "additionalPackages: [sample.client]")
+        compiled = compile_rules(self.root, {10})
+        self.assertIn(b"sample/client/Api", compiled.payload)
+        self.assertNotIn(b"additionalPackages", compiled.payload)
+        self.assertNotIn(b"additionalPackages", compiled.legacy_payload)
+
+    def test_additional_packages_cannot_supply_identity_or_platform_classes(self):
+        for package in ("other.api", "android.app"):
+            rule = RULE.replace("sample/sdk/Api", package.replace(".", "/") + "/Api")
+            evidence = self.evidence_text().replace("sample/sdk/Api", package.replace(".", "/") + "/Api")
+            if package == "other.api":
+                rule = rule.replace("sample.sdk.Api", "other.api.Api")
+                evidence = evidence.replace("sample.sdk.Api", "other.api.Api")
+            self.file.write_text(rule + f"additionalPackages: [{package}]")
+            self.proof.write_text(evidence)
+            with self.subTest(package=package), self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+                compile_rules(self.root, {10})
+
     def test_given_foreign_namespace_when_compiled_then_refuses_transitive_ownership(self):
         self.proof.write_text(self.proof.read_text().replace('"namespace": "sample.sdk"', '"namespace": "other.sdk"'))
         with self.assertRaisesRegex(RuleError, "outside SDK namespace"):

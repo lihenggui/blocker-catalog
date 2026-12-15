@@ -73,10 +73,22 @@
       "module": "com.chalkdigital:cdads",
       "namespace": "com.chalkdigital.ads",
       "declarations": [
-        "class:com.chalkdigital.ads.CDAdView"
+        "class:com.chalkdigital.ads.CDAdView",
+        "method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;"
       ],
       "components": [
-        "component:activity:com.chalkdigital.ads.CDAdVideoPlayerActivity"
+        "component:activity:com.chalkdigital.ads.CDAdVideoPlayerActivity",
+        "component:activity:com.chalkdigital.common.CDAdBrowser",
+        "component:activity:com.chalkdigital.common.CDAdPermissionActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.CDAdActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.MraidActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.SparkActivity",
+        "component:receiver:com.chalkdigital.common.CDAdBootReceiver",
+        "component:receiver:com.chalkdigital.common.CDAdConnectivityChangeReceiver",
+        "component:service:com.chalkdigital.common.CDAdConnectivityService",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerJobService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerService"
       ],
       "versions": {
         "2.1.0": "c87ac7131a772c76eb798af304d8fe79ef1a9972efbaae0825e8206e580576f2",
@@ -90,7 +102,8 @@
       "declarations": [
         "class:com.chalkdigital.common.CDTrackingManager",
         "instance:Lcom/chalkdigital/ads/CDAds;->start()V",
-        "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;"
+        "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;",
+        "method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;"
       ],
       "components": [
         "component:activity:com.chalkdigital.common.CDAdBrowser",
@@ -117,7 +130,8 @@
       "declarations": [
         "class:com.chalkdigital.common.CDTrackingManager",
         "instance:Lcom/chalkdigital/ads/CDAds;->start()V",
-        "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;"
+        "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;",
+        "method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;"
       ],
       "components": [
         "component:activity:com.chalkdigital.ads.CDAdVideoPlayerActivity",

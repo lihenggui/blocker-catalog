@@ -1,6 +1,8 @@
 id: com.amazonaws.aws.android.sdk.mobileanalytics
 name: Amazon Mobile Analytics
 category: analytics
+additionalPackages:
+- com.amazonaws.mobileconnectors.amazonmobileanalytics
 variants:
   standard:
     sources:
@@ -8,3 +10,14 @@ variants:
       - 2.20.1
     allOf:
     - class:com.amazonaws.services.mobileanalytics.AmazonMobileAnalyticsClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsCallback;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsConfig;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsConfig;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsCallback;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;

@@ -2,21 +2,37 @@ id: io.github.vinceglb.logsnag.kotlin.android
 name: LogSnag
 category: analytics
 variants:
+  api-9d5a5a519f:
+    sources:
+      io.github.vinceglb:logsnag-kotlin-android-debug:
+      - 1.0.0
+    allOf:
+    - class:com.logsnag.kotlin.client.LogSnag
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.logsnag.kotlin.init.EventTasksDataSourceInitializer
   api-a0d26e5448:
     sources:
       io.github.vinceglb:logsnag-kotlin-android-debug:
       - 0.1.0
-      - 1.0.0
     allOf:
     - class:com.logsnag.kotlin.client.LogSnag
-  standard:
+  api-fcbfd1ad12:
     sources:
       io.github.vinceglb:logsnag-kotlin-android:
-      - 0.1.0
       - 1.0.0
       - 1.1.0
       - 1.1.1
       - 1.2.0
       - 1.3.0
+    allOf:
+    - class:com.logsnag.kotlin.types.InsightBase
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.logsnag.kotlin.init.EventTasksDataSourceInitializer
+  standard:
+    sources:
+      io.github.vinceglb:logsnag-kotlin-android:
+      - 0.1.0
     allOf:
     - class:com.logsnag.kotlin.types.InsightBase

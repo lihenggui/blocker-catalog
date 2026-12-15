@@ -8,3 +8,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.adobe.griffon.Griffon
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/griffon/Griffon;->setup(Landroid/app/Application;)V

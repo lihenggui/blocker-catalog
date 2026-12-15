@@ -7,11 +7,13 @@
         "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
       "components": [
+        "component:receiver:cloud.proxi.job.OnBootCompletedReceiver",
         "component:receiver:cloud.proxi.sdk.location.GeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.location.HmsGeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.OnAppUpdatedReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver",
         "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver",
+        "component:service:cloud.proxi.job.v23.ProxiJobV23Service",
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInBackgroundService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInForegroundService",
@@ -34,11 +36,13 @@
         "class:cloud.proxi.sdk.location.GeofenceManager"
       ],
       "components": [
+        "component:receiver:cloud.proxi.job.OnBootCompletedReceiver",
         "component:receiver:cloud.proxi.sdk.location.GeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.location.HmsGeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.OnAppUpdatedReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver",
-        "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver"
+        "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver",
+        "component:service:cloud.proxi.job.v23.ProxiJobV23Service"
       ],
       "versions": {
         "2.14.3": "e0af6bac13c6730aea575719466ba20e6cb94f4fd9fc9ba8f979790444e37537"
@@ -97,6 +101,7 @@
         "component:receiver:cloud.proxi.sdk.RebootReceiver",
         "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:service:cloud.proxi.job.v23.ProxiJobV23Service",
         "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInBackgroundService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInForegroundService",

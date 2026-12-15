@@ -8,3 +8,8 @@ variants:
       - 3.3.1
     allOf:
     - class:com.algolia.instantsearch.insights.Insights
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/algolia/instantsearch/insights/InsightsKt;->registerInsights(Landroid/content/Context;Lcom/algolia/search/model/ApplicationID;Lcom/algolia/search/model/APIKey;Lcom/algolia/search/model/IndexName;Lcom/algolia/instantsearch/insights/Insights$Configuration;Lcom/algolia/search/logging/LogLevel;)Lcom/algolia/instantsearch/insights/Insights;
+    - route: explicit
+      entryPoint: method:Lcom/algolia/instantsearch/insights/InsightsKt;->registerInsights(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/algolia/instantsearch/insights/Insights$Configuration;Lcom/algolia/search/logging/LogLevel;)Lcom/algolia/instantsearch/insights/Insights;

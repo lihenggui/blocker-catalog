@@ -8,3 +8,6 @@ variants:
       - 1.1.0
     allOf:
     - class:com.automattic.android.tracks.TracksClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/automattic/android/tracks/TracksClient;->getClient(Landroid/content/Context;)Lcom/automattic/android/tracks/TracksClient;

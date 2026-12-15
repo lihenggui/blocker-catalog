@@ -123,6 +123,8 @@ def merge_history(root, module, records, rule_ids):
             require(before.get(field) == current.get(field), f"{key}: use a new variant for changed declarations")
         refs = set(source_refs(current["sources"])) | set(source_refs(before["sources"]))
         current["sources"] = group_sources(refs)
+    if "additionalPackages" in prior:
+        module["additionalPackages"] = sorted(set(prior["additionalPackages"]).union(module.get("additionalPackages", [])))
     if "sharedComponents" in prior:
         shared = set(prior["sharedComponents"]).union(module.get("sharedComponents", []))
         require(shared.isdisjoint(module.get("components", {})), "Cannot claim a shared component")

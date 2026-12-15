@@ -12,6 +12,8 @@ variants:
     - class:io.persona3.android.pms.ads.PersonaAdSDK
     initialization:
     - route: explicit
+      entryPoint: instance:Lio/persona3/android/pms/ads/PersonaAdSDK$Companion;->initialize(Landroid/content/Context;)V
+    - route: explicit
       entryPoint: method:Lio/persona3/android/pms/ads/PersonaAdSDK;->initialize(Landroid/content/Context;)V
   standard:
     sources:
@@ -21,3 +23,6 @@ variants:
       - 0.0.3
     allOf:
     - class:io.persona3.android.pms.ads.PersonaAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/persona3/android/pms/ads/PersonaAdSDK$Companion;->initialize(Landroid/content/Context;)V

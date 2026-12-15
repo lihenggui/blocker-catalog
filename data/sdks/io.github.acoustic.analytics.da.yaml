@@ -1,6 +1,8 @@
 id: io.github.acoustic.analytics.da
 name: Acoustic Digital Analytics
 category: analytics
+additionalPackages:
+- com.digitalanalytics.api
 variants:
   standard:
     sources:
@@ -10,3 +12,8 @@ variants:
       - 1.1.239
     allOf:
     - class:com.da.DigitalAnalyticsModule
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/da/DigitalAnalyticsModule;->startup(Landroid/app/Application;)Lcom/da/DigitalAnalyticsModule;
+    - route: explicit
+      entryPoint: method:Lcom/digitalanalytics/api/DigitalAnalytics;->startup(Landroid/app/Application;)Ljava/lang/Boolean;

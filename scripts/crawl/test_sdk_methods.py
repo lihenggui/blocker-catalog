@@ -36,6 +36,11 @@ class SdkFixture(FixtureTest):
                     public static void init(int n) {}
                     public static boolean isInitialized() { return false; }
                     public static void start() {}
+                    public static void startup() {}
+                    public static Api sharedInstance(String key) { return new Api(); }
+                    public static Api getDefaultInstance() { return new Api(); }
+                    public static Api instanceWithConfig(String key) { return new Api(); }
+                    public static Api getOrCreateInstance() { return new Api(); }
                     public void initialize() {}
                     public void onCreate(Api config) {}
                     public interface Client { void start(); }
@@ -62,6 +67,14 @@ class SdkFixture(FixtureTest):
 class SdkMethodTest(SdkFixture):
     def test_given_class_without_startup_methods_when_preparing_then_offers_independent_identity(self):
         self.assertIn("class:sample.sdk.MetricsCore", inspect_aar(self.aar)["declarations"])
+
+    def test_discovery_includes_startup_and_singleton_factories(self):
+        facts = inspect_aar(self.aar)["declarations"]
+        self.assertIn("method:Lsample/sdk/Api;->startup()V", facts)
+        self.assertIn("method:Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;", facts)
+        self.assertIn("method:Lsample/sdk/Api;->getDefaultInstance()Lsample/sdk/Api;", facts)
+        self.assertIn("method:Lsample/sdk/Api;->instanceWithConfig(Ljava/lang/String;)Lsample/sdk/Api;", facts)
+        self.assertIn("method:Lsample/sdk/Api;->getOrCreateInstance()Lsample/sdk/Api;", facts)
 
     def test_given_overloads_when_verified_then_only_requested_exact_declarations_are_recorded(self):
         facts = {"class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"}
@@ -99,6 +112,20 @@ class SdkMethodTest(SdkFixture):
         report = inspect_aar(raw, {"class:sample.sdk.Api"}, {"sample.sdk.Events", "sample.sdk.Missing", "sample.sdk.Api"})
         self.assertEqual(report["components"], ["component:service:sample.sdk.Events"])
         self.assertEqual(report["declarations"], ["class:sample.sdk.Api"])
+
+    def test_cross_package_declarations_must_come_from_the_primary_jar(self):
+        manifest = """<manifest package="sample.main" xmlns:android="http://schemas.android.com/apk/res/android">
+            <application><service android:name="sample.sdk.Events"/></application></manifest>"""
+        target = "method:Lsample/sdk/Api;->init(I)V"
+        component = "sample.sdk.Events"
+        primary = archive({"AndroidManifest.xml": manifest, "classes.jar": self.jar})
+        report = inspect_aar(primary, {target}, {component})
+        self.assertEqual(report["declarations"], [target])
+        self.assertEqual(report["components"], ["component:service:" + component])
+        dependency = archive({"AndroidManifest.xml": manifest, "libs/api.jar": self.jar})
+        with self.assertRaisesRegex(ValueError, "Missing AAR declarations"):
+            inspect_aar(dependency, {target})
+        self.assertNotIn("components", inspect_aar(dependency, set(), {component}))
 
     def test_component_class_must_match_its_jar_path(self):
         with ZipFile(BytesIO(self.jar)) as jar:

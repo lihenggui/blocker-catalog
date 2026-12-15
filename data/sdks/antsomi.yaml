@@ -18,6 +18,9 @@ variants:
       - '1.0'
     allOf:
     - class:com.antsomi.AntsomiSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/antsomi/AntsomiSdk$Builder;->build()V
   standard:
     sources:
       com.antsomi:antsomi:
@@ -45,3 +48,6 @@ variants:
     - class:com.antsomi.AntsomiApi
     - class:com.antsomi.AntsomiDataApi
     - class:com.antsomi.AntsomiSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/antsomi/AntsomiSdk$Builder;->build()V

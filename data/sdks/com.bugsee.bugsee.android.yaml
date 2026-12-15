@@ -15,10 +15,26 @@ components:
   com.bugsee.library.ui.EditScreenshotActivity: null
   com.bugsee.library.ui.NotificationBugReportProxyActivity: null
 variants:
-  standard:
+  api-04463de4ee:
     sources:
       com.bugsee:bugsee-android:
       - 5.7.6
+    allOf:
+    - class:com.bugsee.library.a0
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Activity;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Activity;Ljava/lang/String;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Application;Ljava/lang/String;Lcom/bugsee/library/LaunchOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Application;Ljava/lang/String;Ljava/util/HashMap;)V
+  standard:
+    sources:
+      com.bugsee:bugsee-android:
       - 7.0.0
       - 7.0.0-beta12
       - 7.0.0-beta13
@@ -41,3 +57,12 @@ variants:
       - 7.4.2
     allOf:
     - class:com.bugsee.library.a0
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/bugsee/library/contracts/common/Callback1;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Ljava/lang/String;)V
