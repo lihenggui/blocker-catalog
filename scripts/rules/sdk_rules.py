@@ -1,5 +1,6 @@
 """Compile SDK detection rules from reviewed library declarations."""
 
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -44,8 +45,8 @@ def slug(value, label):
 
 
 def strings(items, label):
-    require(isinstance(items, list) and 0 < len(items) <= 64, f"{label}: expected nonempty list")
-    require(all(isinstance(item, str) and 0 < len(item) <= 512 for item in items), f"{label}: invalid string")
+    require(isinstance(items, list) and items, f"{label}: expected nonempty list")
+    require(all(isinstance(item, str) and item for item in items), f"{label}: invalid string")
     require(len(set(items)) == len(items), f"{label}: duplicate value")
     return sorted(items)
 
@@ -73,8 +74,9 @@ def variant(value, label):
     mapping(value, {"sources", "allOf"}, {"initialization"}, label)
     result = {key: strings(value[key], f"{label}.{key}") for key in ("sources", "allOf")}
     require(all(SOURCE.fullmatch(ref) for ref in result["sources"]), f"{label}: invalid artifact reference")
+    require(len(result["allOf"]) <= 64, f"{label}: too many identity declarations")
     for fact in result["allOf"]:
-        require(fact.startswith(("class:", "method:")) and valid_signal(fact),
+        require(len(fact) <= 512 and fact.startswith(("class:", "method:")) and valid_signal(fact),
                 f"{label}: identity requires code declarations")
 
     entries = value.get("initialization", [])
@@ -149,9 +151,37 @@ def requirements(module):
     return result
 
 
+def group_releases(records):
+    """Share identical analysis inputs or verified declarations within one Maven module."""
+    groups = {}
+    for ref, record in sorted(records.items()):
+        module, version = ref.split("@")
+        fields = {k: v for k, v in record.items() if k != "aarSha256"}
+        key = (module, json.dumps(fields, sort_keys=True))
+        group = groups.setdefault(key, {"module": module, **fields, "versions": {}})
+        group["versions"][version] = record["aarSha256"]
+    return {"groups": list(groups.values())}
+
+
 def read_evidence(path):
     require(path.is_file(), f"Missing SDK evidence: {path}")
-    return yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+    doc = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+    mapping(doc, {"groups"}, set(), path.name)
+    groups = doc["groups"]
+    require(isinstance(groups, list) and groups, f"{path.name}: expected release groups")
+    records = {}
+    for group in groups:
+        mapping(group, {"module", "namespace", "declarations", "versions"}, {"components"}, path.name)
+        module, versions = group["module"], group["versions"]
+        require(isinstance(module, str) and isinstance(versions, dict) and versions,
+                f"{path.name}: expected a Maven module and its versions")
+        fields = {k: v for k, v in group.items() if k not in ("module", "versions")}
+        for version, digest in versions.items():
+            ref = f"{module}@{version}"
+            require(SOURCE.fullmatch(ref), f"{path.name}: invalid artifact reference {ref}")
+            require(ref not in records, f"{path.name}: duplicate release {ref}")
+            records[ref] = {"aarSha256": digest, **fields}
+    return records
 
 
 def verify_evidence(module, records):

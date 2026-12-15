@@ -5,7 +5,14 @@ import unittest
 from pathlib import Path
 
 from rulelib import RuleError, json_text, write_text
-from sdk_rules import VerifiedSdk, compile_catalog, compile_rules, read_module
+from sdk_rules import (
+    VerifiedSdk,
+    compile_catalog,
+    compile_rules,
+    group_releases,
+    read_evidence,
+    read_module,
+)
 
 RULE = """id: example.metrics
 name: Metrics
@@ -32,7 +39,44 @@ class RuleCompilationTest(unittest.TestCase):
         self.proof = self.root / "evidence/sdks/example.metrics.json"
         self.evidence = {f"sample:sdk@{v}.0": {"aarSha256": str(v) * 64, "namespace": "sample.sdk", "declarations": [
             "class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"]} for v in (1, 2)}
-        write_text(self.proof, json_text(self.evidence))
+        write_text(self.proof, self.evidence_text())
+
+    def evidence_text(self):
+        return json_text(group_releases(self.evidence))
+
+    def test_shared_declarations_preserve_every_digest_and_ignore_input_order(self):
+        self.assertEqual(read_evidence(self.proof), self.evidence)
+        group, = json.loads(self.proof.read_text())["groups"]
+        self.assertEqual(group["module"], "sample:sdk")
+        self.assertEqual(group["versions"], {"1.0": "1" * 64, "2.0": "2" * 64})
+        self.assertEqual(group["declarations"], self.evidence["sample:sdk@1.0"]["declarations"])
+        self.evidence = dict(reversed(self.evidence.items()))
+        self.assertEqual(self.evidence_text(), self.proof.read_text())
+
+    def test_grouping_keeps_distinct_modules_namespaces_and_component_sets_separate(self):
+        sample = self.evidence["sample:sdk@1.0"]
+        self.evidence.update({
+            "other:sdk@1.0": sample,
+            "sample:sdk@3.0": dict(sample, namespace="sample"),
+            "sample:sdk@4.0": dict(sample, components=["component:service:sample.sdk.Events"]),
+        })
+        self.proof.write_text(self.evidence_text())
+        self.assertEqual(len(json.loads(self.proof.read_text())["groups"]), 4)
+        self.assertEqual(read_evidence(self.proof), self.evidence)
+
+    def test_invalid_release_groups_cannot_hide_missing_or_conflicting_versions(self):
+        group, = json.loads(self.proof.read_text())["groups"]
+        for groups in [
+            [], [group, group], [dict(group, versions={})], [dict(group, module="invalid")],
+            [dict(group, versions={"1.0": "1" * 64})], [dict(group, versions={"1.0": "!", "2.0": "2" * 64})],
+            [dict(group, versions={"1.0@2.0": "1" * 64})], [dict(group, extra=True)],
+        ]:
+            self.proof.write_text(json_text({"groups": groups}))
+            with self.subTest(groups=groups), self.assertRaises(RuleError):
+                compile_rules(self.root, {10})
+        self.proof.write_text(self.evidence_text().replace('"2.0":', '"1.0":'))
+        with self.assertRaisesRegex(RuleError, "duplicate"):
+            read_evidence(self.proof)
 
     def test_large_catalog_keeps_every_module(self):
         catalog = {}
@@ -66,7 +110,7 @@ components:
 """)
         for record in self.evidence.values():
             record["components"] = ["component:service:sample.sdk.Events"]
-        self.proof.write_text(json_text(self.evidence))
+        self.proof.write_text(self.evidence_text())
         result = compile_rules(self.root, {10})
         manual = [(Path("sample/sdk/Events.yaml"), {"i18n": {"en": {"description": "Manual"}}})]
         self.assertEqual(result.merge_components(manual), manual)
@@ -82,7 +126,7 @@ components:
         self.file.write_text(RULE + "components: {sample.sdk.Events: null}\n")
         for record in self.evidence.values():
             record["components"] = ["component:service:sample.sdk.Events"]
-        self.proof.write_text(json_text(self.evidence))
+        self.proof.write_text(self.evidence_text())
         with self.assertRaisesRegex(RuleError, "missing component description"):
             compile_rules(self.root, {10})
 
@@ -90,7 +134,7 @@ components:
         other = RULE.replace("example.metrics", "other.metrics").replace("sdk.Api", "sdk.Second")
         other = other.replace("sdk/Api", "sdk/Second")
         write_text(self.file.with_name("other.metrics.yaml"), other)
-        evidence = json_text(self.evidence).replace("sdk.Api", "sdk.Second").replace("sdk/Api", "sdk/Second")
+        evidence = self.evidence_text().replace("sdk.Api", "sdk.Second").replace("sdk/Api", "sdk/Second")
         write_text(self.proof.with_name("other.metrics.json"), evidence)
         with self.assertRaisesRegex(RuleError, "Multiple SDK IDs"):
             compile_rules(self.root, {10})
@@ -131,12 +175,12 @@ components:
             self.file.write_text(source)
             for record in self.evidence.values():
                 record["declarations"] = sorted(["class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V", target])
-            self.proof.write_text(json_text(self.evidence))
+            self.proof.write_text(self.evidence_text())
             with self.subTest(kind=kind), self.assertRaisesRegex(RuleError, "recheck"):
                 compile_rules(self.root, {10})
             for record in self.evidence.values():
                 record["declarations"] = sorted([*record["declarations"], "class:sample.sdk.Auto"])
-            self.proof.write_text(json_text(self.evidence))
+            self.proof.write_text(self.evidence_text())
             compiled = json.loads(compile_rules(self.root, {10}).payload)["rules"][0]["variants"]["standard"]
             self.assertEqual(compiled["allOf"], ["class:sample.sdk.Api"])
             self.assertEqual(len(compiled["initialization"]), 2)
@@ -146,7 +190,7 @@ components:
 
     def test_given_missing_or_wrong_evidence_when_compiling_then_rejects_each_release_individually(self):
         self.evidence["sample:sdk@1.0"]["declarations"].pop()
-        self.proof.write_text(json_text(self.evidence))
+        self.proof.write_text(self.evidence_text())
         with self.assertRaisesRegex(RuleError, "recheck"):
             compile_rules(self.root, {10})
         self.proof.unlink()
@@ -156,6 +200,6 @@ components:
     def test_given_shared_targets_when_compiling_then_rejects_even_with_a_unique_class(self):
         other = RULE.replace("example.metrics", "other.metrics").replace("class:sample.sdk.Api", "class:sample.sdk.Other")
         write_text(self.file.with_name("other.metrics.yaml"), other)
-        write_text(self.proof.with_name("other.metrics.json"), json_text(self.evidence).replace("class:sample.sdk.Api", "class:sample.sdk.Other"))
+        write_text(self.proof.with_name("other.metrics.json"), self.evidence_text().replace("class:sample.sdk.Api", "class:sample.sdk.Other"))
         with self.assertRaisesRegex(RuleError, "shared entry point"):
             compile_rules(self.root, {10})

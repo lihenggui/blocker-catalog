@@ -11,6 +11,7 @@ from zipfile import ZipFile
 import yaml
 from indexlib.storage import write_json
 from sdk_batch import batch, pending
+from sdk_rules import read_evidence
 from test_sdk_methods import SdkFixture, archive
 from test_support import FixtureClient, response
 
@@ -78,22 +79,66 @@ class SdkBatchTest(SdkFixture):
         self.record(versions=("1", "2"))
         self.assertEqual(self.execute("prepare"), 0)
         request, = self.work.rglob("brief.txt")
-        self.assertIn('"catalogComponents": [', request.read_text())
+        inputs = json.loads(request.read_text().split("## Local analysis inputs\n\n")[1])
+        group, = inputs["groups"]
+        self.assertEqual(group["module"], "sample:metrics")
+        self.assertEqual(group["catalogComponents"], ["sample.sdk.Events"])
+        self.assertEqual(group["versions"], {"1": self.digest, "2": self.digest})
         self.assertEqual(self.execute("prepare"), 0)
         request.with_name("response.yaml").write_text(ANSWER)
         self.assertEqual(self.execute("apply"), 0, self.messages.getvalue())
-        self.assertEqual(set(json.loads(self.proof.read_text())), {"sample:metrics@1", "sample:metrics@2"})
+        self.assertEqual(set(read_evidence(self.proof)), {"sample:metrics@1", "sample:metrics@2"})
         self.assertEqual(self.execute("run", agent=["must-not-run"]), 0)
         self.assertEqual(len(self.client.calls), 2)
         self.record(versions=("1", "2", "3"))
-        agent = [sys.executable, "-c", "import sys; assert 'sample:metrics@3' in sys.stdin.read(); print(sys.argv[1])",
+        agent = [sys.executable, "-c", "import sys; sys.stdin.read(); print(sys.argv[1])",
                  ANSWER.replace("null", "{recommendToBlock: true, i18n: {en: {description: Changed}}}")]
         self.assertEqual(self.execute("run", agent=agent), 0, self.messages.getvalue())
+        latest, = set(self.work.rglob("brief.txt")) - {request}
+        release, = json.loads(latest.read_text().split("## Local analysis inputs\n\n")[1])["groups"]
+        self.assertEqual(release["versions"], {"3": self.digest})
         self.assertEqual(len(self.client.calls), 3)
         self.assertEqual(self.component.read_bytes(), before)
         module = yaml.safe_load(self.source.read_text())
         self.assertEqual(module["components"], {"sample.sdk.Events": None})
         self.assertEqual(len(module["variants"]["default"]["sources"]), 3)
+
+    def test_matching_declarations_with_different_dependencies_stay_separate_in_the_brief(self):
+        self.record(versions=("1", "2"))
+        path = self.store.evidence_path("sample:metrics")
+        data = json.loads(path.read_text())
+        data["versions"]["2"]["dependencies"] = ["sample:core"]
+        write_json(path, data)
+        self.assertEqual(self.execute("prepare"), 0)
+        request, = self.work.rglob("brief.txt")
+        groups = json.loads(request.read_text().split("## Local analysis inputs\n\n")[1])["groups"]
+        self.assertEqual([(g["dependencies"], list(g["versions"])) for g in groups],
+                         [([], ["1"]), (["sample:core"], ["2"])])
+
+    def test_preparing_grouped_inputs_preserves_an_older_pending_response(self):
+        key = json.dumps(["https://repo1.maven.org/maven2", {"sample:metrics@1": self.digest}], sort_keys=True)
+        previous = self.work / "jobs/sample/metrics" / hashlib.sha256(key.encode()).hexdigest()
+        previous.mkdir(parents=True)
+        (previous / "brief.txt").write_text("Previous brief")
+        (previous / "response.yaml").write_text(ANSWER)
+        self.assertEqual(self.execute("prepare"), 0)
+        current, = set(self.work.rglob("brief.txt")) - {previous / "brief.txt"}
+        self.assertIn('"groups":', current.read_text())
+        self.assertEqual((previous / "response.yaml").read_text(), ANSWER)
+        self.assertEqual(self.execute("apply"), 0)
+        self.assertFalse(self.proof.exists())
+
+    def test_adding_a_release_to_a_long_history_keeps_one_group_and_one_variant(self):
+        versions = [str(i) for i in range(65)]
+        # The identity uses a class only. Avoid running javap twice for each copy of the fixture.
+        with patch("sdk_batch.ask_agent", return_value=ANSWER), patch("indexlib.sdk._public_methods", return_value=[]):
+            self.record(versions=versions[:-1])
+            self.assertEqual(self.execute("run", agent=["fake"]), 0, self.messages.getvalue())
+            self.record(versions=versions)
+            self.assertEqual(self.execute("run", agent=["fake"]), 0, self.messages.getvalue())
+        group, = json.loads(self.proof.read_text())["groups"]
+        self.assertEqual(group["versions"], dict.fromkeys(versions, self.digest))
+        self.assertEqual(list(pending(self.store, ())), [])
 
     def test_failing_module_does_not_block_others_or_repeat_without_a_retry(self):
         self.record("other:invalid", digest="a" * 64)

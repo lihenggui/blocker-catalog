@@ -1,38 +1,26 @@
 {
-  "com.eventflit:pushnotifications@0.1.0": {
-    "aarSha256": "38e11b1a46f38bc3bfcba41567aec8baedba4f1e578a350fd4d7247cf341c647",
-    "namespace": "com.eventflit.pushnotifications",
-    "declarations": [
-      "class:com.eventflit.pushnotifications.PushNotifications",
-      "class:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
-      "component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
-      "method:Lcom/eventflit/pushnotifications/PushNotifications;->start(Landroid/content/Context;Ljava/lang/String;)Lcom/eventflit/pushnotifications/PushNotificationsInstance;"
-    ],
-    "components": [
-      "component:activity:com.eventflit.pushnotifications.reporting.OpenNotificationActivity",
-      "component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
-      "component:receiver:com.eventflit.pushnotifications.reporting.FCMMessageReceiver",
-      "component:service:com.eventflit.pushnotifications.fcm.FCMInstanceIDService",
-      "component:service:com.eventflit.pushnotifications.fcm.FCMMessagingService",
-      "component:service:com.eventflit.pushnotifications.reporting.ReportingJobService"
-    ]
-  },
-  "com.eventflit:pushnotifications@0.1.1": {
-    "aarSha256": "f9dda3e5a696fa3477d596fdd2517f3e15de878244e5dad62a509b0527055322",
-    "namespace": "com.eventflit.pushnotifications",
-    "declarations": [
-      "class:com.eventflit.pushnotifications.PushNotifications",
-      "class:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
-      "component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
-      "method:Lcom/eventflit/pushnotifications/PushNotifications;->start(Landroid/content/Context;Ljava/lang/String;)Lcom/eventflit/pushnotifications/PushNotificationsInstance;"
-    ],
-    "components": [
-      "component:activity:com.eventflit.pushnotifications.reporting.OpenNotificationActivity",
-      "component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
-      "component:receiver:com.eventflit.pushnotifications.reporting.FCMMessageReceiver",
-      "component:service:com.eventflit.pushnotifications.fcm.FCMInstanceIDService",
-      "component:service:com.eventflit.pushnotifications.fcm.FCMMessagingService",
-      "component:service:com.eventflit.pushnotifications.reporting.ReportingJobService"
-    ]
-  }
+  "groups": [
+    {
+      "module": "com.eventflit:pushnotifications",
+      "namespace": "com.eventflit.pushnotifications",
+      "declarations": [
+        "class:com.eventflit.pushnotifications.PushNotifications",
+        "class:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
+        "component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
+        "method:Lcom/eventflit/pushnotifications/PushNotifications;->start(Landroid/content/Context;Ljava/lang/String;)Lcom/eventflit/pushnotifications/PushNotificationsInstance;"
+      ],
+      "components": [
+        "component:activity:com.eventflit.pushnotifications.reporting.OpenNotificationActivity",
+        "component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider",
+        "component:receiver:com.eventflit.pushnotifications.reporting.FCMMessageReceiver",
+        "component:service:com.eventflit.pushnotifications.fcm.FCMInstanceIDService",
+        "component:service:com.eventflit.pushnotifications.fcm.FCMMessagingService",
+        "component:service:com.eventflit.pushnotifications.reporting.ReportingJobService"
+      ],
+      "versions": {
+        "0.1.0": "38e11b1a46f38bc3bfcba41567aec8baedba4f1e578a350fd4d7247cf341c647",
+        "0.1.1": "f9dda3e5a696fa3477d596fdd2517f3e15de878244e5dad62a509b0527055322"
+      }
+    }
+  ]
 }

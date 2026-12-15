@@ -203,7 +203,8 @@ def batch(store, work, mode, selectors=(), *, limit=10, agent=None, client=None,
         if mode == "list":
             print(*refs)
             continue
-        key = json.dumps([repository, refs], sort_keys=True).encode()
+        # Keep older briefs and responses intact when the same releases need a grouped brief.
+        key = json.dumps(["release-groups", repository, refs], sort_keys=True).encode()
         folder = work / "jobs" / Path(*coordinate.split(":")) / hashlib.sha256(key).hexdigest()
         error = folder / "error.txt"
         if not selectors:

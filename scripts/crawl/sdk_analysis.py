@@ -25,6 +25,7 @@ from sdk_rules import (
     SOURCE,
     compile_catalog,
     component_path,
+    group_releases,
     load_sdks,
     parse_module,
     read_evidence,
@@ -89,7 +90,7 @@ def prepare_analysis(store, files, *, existing_ids=None):
         unit = yaml.load(source.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
         existing.append({k: v for k, v in unit.items() if k != "components"})
     prompt = (instructions + "\n## Existing module keys and variants\n\n" + json_text(existing)
-              + "\n## Local analysis inputs\n\n" + json_text(result))
+              + "\n## Local analysis inputs\n\n" + json_text(group_releases(result)))
     return prompt, {ref: report["aarSha256"] for ref, report in result.items()}
 
 
@@ -159,9 +160,9 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
             for name, record in sorted(module["components"].items())
         }
     module["variants"] = dict(sorted(module["variants"].items()))
-    changes = {source: yaml_text(module), proof: json_text(dict(sorted(records.items())))}
     checked = verify_sdk(root, parse_module(module, rule_ids, source), records)
     compile_catalog(verified | {name: checked})
+    changes = {source: yaml_text(module), proof: json_text(group_releases(records))}
     previous = {}
     try:
         for relative, text in changes.items():
