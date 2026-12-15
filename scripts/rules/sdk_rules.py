@@ -6,6 +6,7 @@ from pathlib import Path
 
 import yaml
 from rulelib import (
+    COMPONENT_SOURCES,
     RuleError,
     UniqueKeyLoader,
     check_component_source,
@@ -116,7 +117,8 @@ def parse_module(doc, rule_ids, path):
         require(isinstance(key, str) and CLASS.fullmatch(key), f"{module}: invalid component name")
         require(key != "androidx.startup.InitializationProvider", f"{module}: shared startup provider")
         component_path(key)
-        check_component_source(record, key)
+        if record is not None:
+            check_component_source(record, key)
     if components:
         result["components"] = dict(sorted(components.items()))
     variants = doc["variants"]
@@ -147,13 +149,15 @@ def requirements(module):
     return result
 
 
-def verify_evidence(root, module):
-    """Check the saved declarations without downloading the original AARs."""
-    path = root / "evidence/sdks" / (module["id"] + ".json")
+def read_evidence(path):
     require(path.is_file(), f"Missing SDK evidence: {path}")
-    records = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+
+
+def verify_evidence(module, records):
+    """Check the saved declarations without downloading the original AARs."""
     requested = requirements(module)
-    mapping(records, requested.keys(), set(), path.name)
+    mapping(records, requested.keys(), set(), module["id"] + ".json")
     for ref, facts in requested.items():
         record = records[ref]
         mapping(record, {"aarSha256", "namespace", "declarations"}, {"components"}, ref)
@@ -175,7 +179,7 @@ def verify_evidence(root, module):
     linked = sorted({fact for record in records.values() for fact in record.get("components", [])})
     require(sorted(owner_class(f) for f in linked) == sorted(module.get("components", {})),
             f"{module['id']}: verify the component declarations against full AARs")
-    return linked, {ref: item["aarSha256"] for ref, item in records.items()}
+    return linked
 
 
 def owner_class(fact):
@@ -200,38 +204,68 @@ class CompiledSdks:
         merged = dict(existing)
         for name, record in self.components.items():
             path = component_path(name)
-            previous = merged.get(path)
-            if previous is None or previous.get("contributor") == "blocker-component-index":
-                merged[path] = record
+            if record is not None:
+                merged.setdefault(path, record)
         return sorted(merged.items())
 
 
-def compile_rules(root, rule_ids):
-    modules = []
-    owners, pins, classes = {}, {}, {}
-    links, descriptions = {}, {}
+@dataclass
+class VerifiedSdk:
+    rule: dict
+    components: dict
+    coordinates: set
+
+
+def verify_sdk(root, module, records):
+    linked = verify_evidence(module, records)
+    rule = dict(module)
+    metadata = rule.pop("components", {})
+    for name, record in metadata.items():
+        if record is None:
+            require((root / COMPONENT_SOURCES / component_path(name)).is_file(),
+                    f"{name}: missing component description")
+    if linked:
+        rule["components"] = linked
+    rule["variants"] = {
+        key: {k: v for k, v in variant.items() if k != "sources"}
+        for key, variant in module["variants"].items()
+    }
+    return VerifiedSdk(rule, metadata, {ref.split("@")[0] for ref in records})
+
+
+def load_sdks(root, rule_ids):
+    catalog = {}
     for path in sorted((root / "data/sdks").glob("*.yaml")):
         module = read_module(path, rule_ids)
-        linked, hashes = verify_evidence(root, module)
-        for ref, digest in hashes.items():
-            require(pins.setdefault(ref, digest) == digest, f"{ref}: inconsistent source digests")
-        metadata = module.pop("components", {})
-        if linked:
-            module["components"] = linked
-        for name, record in metadata.items():
+        records = read_evidence(root / "evidence/sdks" / (path.stem + ".json"))
+        catalog[path.stem] = verify_sdk(root, module, records)
+    proofs = {p.stem for p in (root / "evidence/sdks").glob("*.json")}
+    require(proofs == catalog.keys(), "Orphan SDK evidence")
+    return catalog
+
+
+def compile_rules(root, rule_ids):
+    return compile_catalog(load_sdks(root, rule_ids))
+
+
+def compile_catalog(catalog):
+    """Check ownership across modules before publishing or accepting a new analysis."""
+    modules = []
+    owners, classes = {}, {}
+    links, descriptions = {}, {}
+    for key, sdk in sorted(catalog.items()):
+        module = sdk.rule
+        for name, record in sdk.components.items():
             require(name not in descriptions, f"Multiple SDK owners for {name}")
             descriptions[name] = record
             if "v2RuleId" in module:
                 links[name] = module["v2RuleId"]
             classes.setdefault(name, set()).add(module["id"])
         for item in module["variants"].values():
-            del item["sources"]  # Provenance stays in the reviewed sources.
             for fact in declarations(item):
                 owners.setdefault(fact, set()).add(module["id"])
                 classes.setdefault(owner_class(fact), set()).add(module["id"])
         modules.append(module)
-    expected = {module["id"] for module in modules}
-    require({p.stem for p in (root / "evidence/sdks").glob("*.json")} == expected, "Orphan SDK evidence")
     for rule in modules:
         for key, item in rule["variants"].items():
             label = f"{rule['id']}.{key}"
@@ -242,6 +276,11 @@ def compile_rules(root, rule_ids):
                         f"{label}: shared entry point owner")
     for name in descriptions:
         require(len(classes[name]) == 1, f"Shared SDK component class: {name}")
+    claimed = set()
+    for sdk in catalog.values():
+        overlap = claimed & sdk.coordinates
+        require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
+        claimed.update(sdk.coordinates)
     require(len(modules) <= 4096, "Too many SDK modules")
     body = json_text({"rules": modules}).encode("utf-8")
     require(len(body) <= MAX_BYTES, "SDK catalog too large")

@@ -59,10 +59,29 @@ components:
         result = compile_rules(self.root, {10})
         manual = [(Path("sample/sdk/Events.yaml"), {"i18n": {"en": {"description": "Manual"}}})]
         self.assertEqual(result.merge_components(manual), manual)
+        manual[0][1]["contributor"] = "blocker-component-index"
+        self.assertEqual(result.merge_components(manual), manual)
         self.assertEqual(result.links, {"sample.sdk.Events": 10})
         write_text(self.file.with_name("other.metrics.yaml"), self.file.read_text().replace("example.metrics", "other.metrics"))
         write_text(self.proof.with_name("other.metrics.json"), self.proof.read_text())
         with self.assertRaisesRegex(RuleError, "Multiple SDK owners"):
+            compile_rules(self.root, {10})
+
+    def test_given_component_reference_when_description_is_missing_then_rejects_the_rule(self):
+        self.file.write_text(RULE + "components: {sample.sdk.Events: null}\n")
+        for record in self.evidence.values():
+            record["components"] = ["component:service:sample.sdk.Events"]
+        self.proof.write_text(json_text(self.evidence))
+        with self.assertRaisesRegex(RuleError, "missing component description"):
+            compile_rules(self.root, {10})
+
+    def test_given_distinct_classes_when_two_sdk_ids_claim_one_maven_module_then_rejects_both(self):
+        other = RULE.replace("example.metrics", "other.metrics").replace("sdk.Api", "sdk.Second")
+        other = other.replace("sdk/Api", "sdk/Second")
+        write_text(self.file.with_name("other.metrics.yaml"), other)
+        evidence = json_text(self.evidence).replace("sdk.Api", "sdk.Second").replace("sdk/Api", "sdk/Second")
+        write_text(self.proof.with_name("other.metrics.json"), evidence)
+        with self.assertRaisesRegex(RuleError, "Multiple SDK IDs"):
             compile_rules(self.root, {10})
 
     def test_given_foreign_namespace_when_compiled_then_refuses_transitive_ownership(self):

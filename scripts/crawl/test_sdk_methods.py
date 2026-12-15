@@ -25,7 +25,7 @@ def archive(entries):
     return buffer.getvalue()
 
 
-class SdkMethodTest(FixtureTest):
+class SdkFixture(FixtureTest):
     @classmethod
     def setUpClass(cls):
         with tempfile.TemporaryDirectory() as folder:
@@ -49,6 +49,8 @@ class SdkMethodTest(FixtureTest):
             <service android:name=".Events"/></application></manifest>""", "classes.jar": cls.jar})
         cls.digest = hashlib.sha256(cls.aar).hexdigest()
 
+
+class SdkMethodTest(SdkFixture):
     def test_given_class_without_startup_methods_when_preparing_then_offers_independent_identity(self):
         self.assertIn("class:sample.sdk.MetricsCore", inspect_aar(self.aar)["declarations"])
 
