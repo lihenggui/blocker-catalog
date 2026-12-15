@@ -1,0 +1,24 @@
+id: cloud.proxi.sdkv3.cloud.proxi.sharedv3
+name: Proxi SDK
+category: location
+variants:
+  api-1df80c8fac:
+    sources:
+      cloud.proxi:shared-androidRelease:
+      - 3.0.15
+    allOf:
+    - class:cloud.proxi.sdkv3.PCShared
+  api-e84d8bebc9:
+    sources:
+      cloud.proxi:shared-androidDebug:
+      - 3.0.2
+    allOf:
+    - class:cloud.proxi.sdkv3.api.UserAgent
+  standard:
+    sources:
+      cloud.proxi.sdkv3:cloud.proxi.sharedv3:
+      - 0.0.42
+      cloud.proxi:shared:
+      - 3.0.16
+    allOf:
+    - class:cloud.proxi.sdkv3.SharedEntryPoint

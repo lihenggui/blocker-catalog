@@ -1,0 +1,13 @@
+id: com.hyperwallet.android.insight.sdk
+name: Hyperwallet Insight
+category: analytics
+variants:
+  standard:
+    sources:
+      com.hyperwallet.android:insight-sdk:
+      - 1.0.0-beta02
+    allOf:
+    - class:com.hyperwallet.android.insight.Insight
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hyperwallet/android/insight/Insight;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

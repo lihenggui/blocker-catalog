@@ -1,0 +1,13 @@
+id: com.extscreen.sdk.log
+name: ESKit Logging
+category: utilities
+variants:
+  standard:
+    sources:
+      com.extscreen.sdk:log:
+      - 1.0.0
+    allOf:
+    - class:eskit.sdk.support.log.ESLog
+    initialization:
+    - route: explicit
+      entryPoint: method:Leskit/sdk/support/log/ESLog;->init(Leskit/sdk/support/log/LogConfiguration;[Leskit/sdk/support/log/printer/Printer;)V

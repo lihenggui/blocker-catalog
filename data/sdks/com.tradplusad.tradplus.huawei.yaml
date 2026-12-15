@@ -1,0 +1,17 @@
+id: com.tradplusad.tradplus.huawei
+name: TradPlus Huawei Ads Adapter
+category: advertising
+variants:
+  api-b470fb346a:
+    sources:
+      com.tradplusad:tradplus-huawei-cn:
+      - 41.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.huawei.CustomController
+    - class:com.tradplus.ads.huawei.HuaweiInitManager
+  standard:
+    sources:
+      com.tradplusad:tradplus-huawei:
+      - 41.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.huawei.HuaweiInitManager

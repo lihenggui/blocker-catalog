@@ -1,0 +1,16 @@
+id: live.ditto.dittodatabrowser.dittodatabrowser
+name: Ditto Data Browser
+category: database
+variants:
+  api-0a2e4d892b:
+    sources:
+      live.ditto:dittodatabrowser:
+      - 3.0.1
+    allOf:
+    - class:live.ditto.dittodatabrowser.DataBrowserKt
+  standard:
+    sources:
+      live.ditto.dittodatabrowser:DittoDataBrowser:
+      - 0.0.1
+    allOf:
+    - class:live.ditto.dittodatabrowser.DittoHandler

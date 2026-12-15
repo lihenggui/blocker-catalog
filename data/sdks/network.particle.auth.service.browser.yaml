@@ -1,0 +1,16 @@
+id: network.particle.auth.service.browser
+name: Particle Auth Service Browser
+category: authentication
+variants:
+  api-50db242405:
+    sources:
+      network.particle:auth-service-browser-tiramisu:
+      - 0.14.5
+    allOf:
+    - class:com.particle.browser.ParticleNetworkAuthTiramisu
+  standard:
+    sources:
+      network.particle:auth-service-browser:
+      - 0.14.5
+    allOf:
+    - class:com.particle.browser.utils.auth.BrowserUtils

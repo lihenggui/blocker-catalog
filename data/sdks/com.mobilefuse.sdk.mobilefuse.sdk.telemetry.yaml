@@ -1,0 +1,13 @@
+id: com.mobilefuse.sdk.mobilefuse.sdk.telemetry
+name: MobileFuse Telemetry
+category: telemetry
+variants:
+  standard:
+    sources:
+      com.mobilefuse.sdk:mobilefuse-sdk-telemetry:
+      - 1.9.2
+    allOf:
+    - class:com.mobilefuse.sdk.telemetry.TelemetryManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/telemetry/Telemetry;->initialize(Landroid/content/Context;Ljava/lang/String;)V

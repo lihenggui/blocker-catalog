@@ -1,0 +1,12 @@
+id: com.adyen.checkout.entercash
+name: Adyen Entercash
+category: payments
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:entercash:
+      - 5.12.0
+      com.adyen.checkout:entercash-base:
+      - 4.0.0-alpha02
+    allOf:
+    - class:com.adyen.checkout.entercash.EntercashComponent

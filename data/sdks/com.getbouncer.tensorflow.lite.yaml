@@ -1,0 +1,15 @@
+id: com.getbouncer.tensorflow.lite
+name: TensorFlow Lite
+category: machine-learning
+variants:
+  standard:
+    sources:
+      com.getbouncer:tensorflow-lite:
+      - 2.2.0003
+      com.getbouncer:tensorflow-lite-arm-only:
+      - 2.2.0003
+    allOf:
+    - class:org.tensorflow.lite.Interpreter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/tensorflow/lite/TensorFlowLite;->init()V

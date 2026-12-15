@@ -1,0 +1,10 @@
+id: io.sentry.sentry.android.okhttp
+name: Sentry OkHttp
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-android-okhttp:
+      - 8.0.0-alpha.2
+    allOf:
+    - class:io.sentry.android.okhttp.SentryOkHttpInterceptor

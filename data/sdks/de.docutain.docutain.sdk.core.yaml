@@ -1,0 +1,13 @@
+id: de.docutain.docutain.sdk.core
+name: Docutain SDK Core
+category: document-scanning
+variants:
+  standard:
+    sources:
+      de.docutain:Docutain-SDK-Core:
+      - 1.8.1.0
+    allOf:
+    - class:de.docutain.sdk.DocutainSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lde/docutain/sdk/DocutainSDK;->initSDK(Landroid/app/Application;Ljava/lang/String;)Z

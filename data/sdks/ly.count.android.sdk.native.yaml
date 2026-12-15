@@ -1,0 +1,13 @@
+id: ly.count.android.sdk.native
+name: Countly Native SDK
+category: analytics
+variants:
+  standard:
+    sources:
+      ly.count.android:sdk-native:
+      - 25.4.1-RC1
+    allOf:
+    - class:ly.count.android.sdknative.CountlyNative
+    initialization:
+    - route: explicit
+      entryPoint: method:Lly/count/android/sdknative/CountlyNative;->initNative(Landroid/content/Context;)Z

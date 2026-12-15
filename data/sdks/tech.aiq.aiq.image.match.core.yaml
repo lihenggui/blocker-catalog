@@ -1,0 +1,19 @@
+id: tech.aiq.aiq.image.match.core
+name: IQKit Image Matching
+category: image-recognition
+variants:
+  api-34289f6e51:
+    sources:
+      org.iqnect:iqkit-core:
+      - 0.9.3
+    allOf:
+    - class:org.iqnect.iqkit.IQKit
+  standard:
+    sources:
+      tech.aiq:aiq-image-match-core:
+      - 0.9.3
+    allOf:
+    - class:org.iqnect.iqkit.IQKit
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/iqnect/iqkit/IQKit;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lorg/iqnect/iqkit/IQKit;

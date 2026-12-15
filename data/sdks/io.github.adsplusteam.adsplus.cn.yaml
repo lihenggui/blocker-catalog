@@ -1,0 +1,18 @@
+id: io.github.adsplusteam.adsplus.cn
+name: AdsPlus
+category: advertising
+variants:
+  api-1e1ccda6a3:
+    sources:
+      io.github.adsplusteam:AdsPlus_sdk:
+      - 4.2.1
+    allOf:
+    - class:com.adp.sdk.ADPBannerAdLoader
+  standard:
+    sources:
+      io.github.adsplusteam:AdsPlus-CN:
+      - 4.2.7.2
+      io.github.adsplusteam:AdsPlus-Global:
+      - 4.2.5.5
+    allOf:
+    - class:com.adp.sdk.ADP

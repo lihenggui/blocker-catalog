@@ -1,0 +1,12 @@
+id: com.adyen.checkout.blik
+name: Adyen Blik
+category: payments
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:blik:
+      - 5.12.0
+      com.adyen.checkout:blik-base:
+      - 4.0.0-alpha02
+    allOf:
+    - class:com.adyen.checkout.blik.BlikComponent

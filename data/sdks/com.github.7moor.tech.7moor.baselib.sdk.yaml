@@ -1,0 +1,13 @@
+id: com.github.7moor.tech.7moor.baselib.sdk
+name: 7moor Base Library
+category: networking
+variants:
+  standard:
+    sources:
+      com.github.7moor-tech:7moor_baseLib_sdk:
+      - 1.0.10-alpha1
+    allOf:
+    - class:com.moor.imkf.lib.MoorBaseLibManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moor/imkf/lib/socket/websocket/WebSocketHandler;->init(Lcom/moor/imkf/lib/socket/websocket/WebSocketSetting;)Lcom/moor/imkf/lib/socket/websocket/WebSocketManager;

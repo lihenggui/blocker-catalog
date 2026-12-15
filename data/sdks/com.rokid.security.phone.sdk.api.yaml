@@ -1,0 +1,14 @@
+id: com.rokid.security.phone.sdk.api
+name: Rokid Phone Security SDK
+category: security
+variants:
+  standard:
+    sources:
+      com.rokid.security:phone.sdk.api:
+      - 2.5.1-P
+      - 2.6.2-P
+    allOf:
+    - class:com.rokid.security.phone.sdk.api.PSecuritySDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/rokid/security/phone/sdk/api/PSecuritySDK;->initSDK(Lcom/rokid/security/phone/sdk/base/data/EngineParam;Lkotlin/jvm/functions/Function1;)V

@@ -1,0 +1,16 @@
+id: com.palomamobile.android.sdk.friend
+name: Paloma Friends
+category: social
+variants:
+  api-0377373d79:
+    sources:
+      com.palomamobile.android.sdk:friends:
+      - '2.3'
+    allOf:
+    - class:com.palomamobile.android.sdk.friend.FriendManagerBuilder
+  standard:
+    sources:
+      com.palomamobile.android.sdk:friend:
+      - 2.7.1
+    allOf:
+    - class:com.palomamobile.android.sdk.friend.IFriendManager

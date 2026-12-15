@@ -1,0 +1,16 @@
+id: com.mparticle.android.kit.base
+name: mParticle Android Kit Base
+category: analytics
+variants:
+  api-e33ae1b4a1:
+    sources:
+      ly.iterative.mparticle:android-kit-base:
+      - 5.14.12
+    allOf:
+    - class:com.mparticle.kits.KitIntegration
+  standard:
+    sources:
+      com.mparticle:android-kit-base:
+      - 5.70.2
+    allOf:
+    - class:com.mparticle.kits.KitManagerImpl

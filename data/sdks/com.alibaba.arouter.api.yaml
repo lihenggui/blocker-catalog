@@ -1,0 +1,21 @@
+id: com.alibaba.arouter.api
+name: ARouter
+category: navigation
+variants:
+  api-57cb95c49b:
+    sources:
+      io.github.guosuweidev:arouter-api:
+      - 1.5.3
+      io.github.qqnp1100:arouter-api:
+      - 1.5.2
+    allOf:
+    - class:com.alibaba.android.arouter.launcher.ARouter
+  standard:
+    sources:
+      com.alibaba:arouter-api:
+      - 1.5.2
+    allOf:
+    - class:com.alibaba.android.arouter.launcher.ARouter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alibaba/android/arouter/launcher/ARouter;->init(Landroid/app/Application;)V

@@ -1,0 +1,45 @@
+id: com.github.7moor.tech.7moor.visitorim.sdk.autohome
+name: 7moor Visitor IM
+category: customer-support
+variants:
+  api-2bb3455d97:
+    sources:
+      com.github.7moor-tech:7moor_visitorIm_sdk:
+      - 4.12.0
+      com.github.7moor-tech:7moor_visitorIm_sdk_jryg:
+      - 3.6.6
+      com.github.7moor-tech:7moor_visitorIm_sdk_pravite:
+      - 3.6.1
+      com.github.7moor-tech:7moor_visitorIm_sdk_sea:
+      - 3.8.2
+      com.github.7moor-tech:7moor_visitorIm_sdk_shqs:
+      - 4.8.03
+      com.github.7moor-tech:7moor_visitorIm_sdk_walmart:
+      - 3.6.0.01
+      com.github.7moor-tech:7moor_visitorIm_video_sdk:
+      - 4.0.0
+      com.github.7moor-tech:7moor_visitorIm_video_sdk_soltrip:
+      - 3.4.0
+      com.github.7moor-tech:7moor_visitorIm_ylg:
+      - 3.6.5
+      com.github.boiyun:moor-sdk:
+      - 3.0.2
+    allOf:
+    - class:com.moor.imkf.IMChatManager
+  standard:
+    sources:
+      com.github.7moor-tech:7moor_visitorIm_sdk_autohome:
+      - 3.6.0.03
+      com.github.7moor-tech:7moor_visitorIm_sdk_gfkd:
+      - 3.6.0
+      com.github.7moor-tech:7moor_visitorIm_sdk_greatwall:
+      - 3.6.0
+      com.github.7moor-tech:7moor_visitorIm_sdk_hotcoin:
+      - 3.6.0
+      com.github.7moor-tech:7moor_visitorIm_sdk_hzbf:
+      - 3.6.0
+    allOf:
+    - class:com.moor.imkf.IMChatManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moor/imkf/websocket/WebSocketHandler;->init(Lcom/moor/imkf/websocket/WebSocketSetting;)Lcom/moor/imkf/websocket/WebSocketManager;

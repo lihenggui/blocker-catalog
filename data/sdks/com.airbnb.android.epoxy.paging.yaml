@@ -1,0 +1,16 @@
+id: com.airbnb.android.epoxy.paging
+name: Epoxy Paging
+category: ui
+variants:
+  api-956792f254:
+    sources:
+      com.github.alvazz:epoxy-paging:
+      - 4.1.1
+    allOf:
+    - class:com.airbnb.epoxy.paging.PagedListEpoxyController
+  standard:
+    sources:
+      com.airbnb.android:epoxy-paging:
+      - 5.0.0
+    allOf:
+    - class:com.airbnb.epoxy.paging.PagingEpoxyController

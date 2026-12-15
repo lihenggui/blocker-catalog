@@ -1,0 +1,11 @@
+id: com.google.android.gms.play.services.location
+name: Google Play services Location
+category: location
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-location:
+      - 21.4.0
+    allOf:
+    - class:com.google.android.gms.location.FusedLocationProviderClient
+    - class:com.google.android.gms.location.FusedOrientationProviderClient

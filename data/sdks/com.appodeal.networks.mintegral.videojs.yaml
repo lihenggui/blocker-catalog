@@ -1,0 +1,18 @@
+id: com.appodeal.networks.mintegral.videojs
+name: Mintegral Video
+category: advertising
+variants:
+  api-6fb6033fc6:
+    sources:
+      com.explorestack.mintegral:videojs:
+      - 10.2.0
+    allOf:
+    - class:com.mintegral.msdk.video.js.bridge.IVideoBridge
+  standard:
+    sources:
+      com.appodeal.networks:mintegral-videojs:
+      - 9.13.21
+      com.appodeal.networks:mobvista-videojs:
+      - 9.0.0
+    allOf:
+    - class:com.mintegral.msdk.video.js.bridge.VideoBridge

@@ -1,0 +1,13 @@
+id: com.liveperson.android.lp.messaging.sdk
+name: LivePerson Messaging SDK
+category: customer-messaging
+variants:
+  standard:
+    sources:
+      com.liveperson.android:lp_messaging_sdk:
+      - 5.25.0
+    allOf:
+    - class:com.liveperson.messaging.sdk.api.LivePerson
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/liveperson/messaging/sdk/api/LivePerson;->initialize(Landroid/content/Context;Lcom/liveperson/infra/InitLivePersonProperties;)V

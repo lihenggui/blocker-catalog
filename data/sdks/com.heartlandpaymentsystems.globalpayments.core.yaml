@@ -1,0 +1,12 @@
+id: com.heartlandpaymentsystems.globalpayments.core
+name: Global Payments Core
+category: payments
+variants:
+  standard:
+    sources:
+      com.heartlandpaymentsystems:globalpayments-core:
+      - 1.0.14
+      com.heartlandpaymentsystems:heartland-core:
+      - 1.0.14
+    allOf:
+    - class:com.tsys.payments.library.transaction.ITransactionManager

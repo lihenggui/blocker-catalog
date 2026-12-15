@@ -1,0 +1,22 @@
+id: com.mypos.smartsdk.mypossmartsdk
+name: myPOS Smart SDK
+category: payments
+variants:
+  api-2d54bb8236:
+    sources:
+      com.mypos:mypossmartsdk:
+      - 1.0.6
+    allOf:
+    - class:com.mypos.smartsdk.MyPOSUtil
+  api-604d7012d2:
+    sources:
+      com.mypos:smartsdk:
+      - 1.0.2
+    allOf:
+    - class:com.mypos.smartsdk.MyPOSRefund
+  standard:
+    sources:
+      com.mypos.smartsdk:mypossmartsdk:
+      - 1.0.2
+    allOf:
+    - class:com.mypos.smartsdk.MyPOSAPI

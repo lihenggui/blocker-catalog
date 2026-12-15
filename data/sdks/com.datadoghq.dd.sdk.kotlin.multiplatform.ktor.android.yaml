@@ -1,0 +1,12 @@
+id: com.datadoghq.dd.sdk.kotlin.multiplatform.ktor.android
+name: Datadog Kotlin Multiplatform Ktor
+category: networking
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-kotlin-multiplatform-ktor-android:
+      - 1.2.0
+      com.datadoghq:dd-sdk-kotlin-multiplatform-ktor3-android:
+      - 1.2.0
+    allOf:
+    - class:com.datadog.kmp.ktor.DatadogKtorPluginKt

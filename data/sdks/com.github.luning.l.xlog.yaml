@@ -1,0 +1,13 @@
+id: com.github.luning.l.xlog
+name: XLog (Luning)
+category: logging
+variants:
+  standard:
+    sources:
+      com.github.luning-l:xlog:
+      - 0.0.9
+    allOf:
+    - class:lie.assist.xlog.XLog
+    initialization:
+    - route: explicit
+      entryPoint: method:Llie/assist/xlog/XLog;->init(Llie/assist/xlog/LogConfiguration;[Llie/assist/xlog/printer/Printer;)V

@@ -1,0 +1,10 @@
+id: me.proton.core.feature.flag.data
+name: Proton Core Feature Flags
+category: feature-flags
+variants:
+  standard:
+    sources:
+      me.proton.core:feature-flag-data:
+      - 33.0.0
+    allOf:
+    - class:me.proton.core.featureflag.data.FeatureFlagManagerImpl

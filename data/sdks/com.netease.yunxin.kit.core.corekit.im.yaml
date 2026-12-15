@@ -1,0 +1,13 @@
+id: com.netease.yunxin.kit.core.corekit.im
+name: 网易云信 IM Kit
+category: messaging
+variants:
+  standard:
+    sources:
+      com.netease.yunxin.kit.core:corekit-im:
+      - 1.4.13
+    allOf:
+    - class:com.netease.yunxin.kit.corekit.im.IMKitClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/yunxin/kit/corekit/im/IMKitClient;->init(Landroid/content/Context;Lcom/netease/nimlib/sdk/auth/LoginInfo;Lcom/netease/nimlib/sdk/SDKOptions;)V

@@ -1,0 +1,15 @@
+id: com.github.matthew123cl.apexcollectmonitor
+name: Apex Collect Monitor
+category: analytics
+variants:
+  standard:
+    sources:
+      com.github.matthew123cl:ApexCollectMonitor:
+      - 1.0.0
+      com.github.matthew123cl:CQApexCollectMonitorSdk:
+      - 1.0.3
+    allOf:
+    - class:com.chinapex.android.monitor.MonitorTools
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/chinapex/android/monitor/MonitorTools;->init()V

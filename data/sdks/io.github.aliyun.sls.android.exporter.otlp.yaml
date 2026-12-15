@@ -1,0 +1,10 @@
+id: io.github.aliyun.sls.android.exporter.otlp
+name: Alibaba Cloud SLS OpenTelemetry Exporter
+category: telemetry
+variants:
+  standard:
+    sources:
+      io.github.aliyun-sls:android-exporter-otlp:
+      - 1.1.2
+    allOf:
+    - class:com.aliyun.sls.android.exporter.otlp.OtlpSLSSpanExporter

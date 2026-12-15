@@ -1,0 +1,12 @@
+id: com.edna.android.analytics.release
+name: EDNA Push Lite Analytics
+category: analytics
+variants:
+  standard:
+    sources:
+      com.edna.android:analytics-debug:
+      - 1.2.0
+      com.edna.android:analytics-release:
+      - 1.2.0
+    allOf:
+    - class:com.edna.android.push_lite.analytics.manager.EventManager

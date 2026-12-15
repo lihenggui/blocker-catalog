@@ -1,0 +1,19 @@
+id: cn.com.analysys.analysys.visual
+name: Analysys Visual
+category: analytics
+variants:
+  api-e7e237cd34:
+    sources:
+      cn.com.analysys:analysys-visual:
+      - 4.5.18
+    allOf:
+    - class:com.analysys.visual.VisualAgent
+  standard:
+    sources:
+      cn.com.analysys:analysys_visual:
+      - 4.3.8
+    allOf:
+    - class:com.analysys.visual.VisualAgent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/visual/VisualAgent;->init(Landroid/content/Context;)V

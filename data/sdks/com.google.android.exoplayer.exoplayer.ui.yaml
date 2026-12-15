@@ -1,0 +1,26 @@
+id: com.google.android.exoplayer.exoplayer.ui
+name: ExoPlayer UI
+category: media
+variants:
+  api-46334557e2:
+    sources:
+      com.amazon.android:exoplayer-ui:
+      - 2.18.7
+    allOf:
+    - class:com.google.android.exoplayer2.ui.DefaultTimeBar
+  api-b973250ec5:
+    sources:
+      com.eu.mediahub.android.exoplayer:exoplayer-ui:
+      - 2.17.1-2
+    allOf:
+    - class:com.google.android.exoplayer2.ui.TimeBar
+  standard:
+    sources:
+      com.github.axet.exoplayer:exoplayer-ui:
+      - 2.7.3
+      com.github.harmonicinc-com:exoplayer-ui:
+      - 2.13.13
+      com.google.android.exoplayer:exoplayer-ui:
+      - 2.19.1
+    allOf:
+    - class:com.google.android.exoplayer2.ui.PlayerView

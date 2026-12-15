@@ -1,0 +1,10 @@
+id: com.dynatrace.agent.android.replay.data
+name: Dynatrace Session Replay Data
+category: analytics
+variants:
+  standard:
+    sources:
+      com.dynatrace.agent:android-replay-data:
+      - 8.315.1.1005
+    allOf:
+    - class:com.dynatrace.android.sessionreplay.data.db.DatabaseManager
