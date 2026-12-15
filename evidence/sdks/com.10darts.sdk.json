@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "module": "com.10darts:sdk",
+      "namespace": "com.tendarts.sdk",
+      "declarations": [
+        "class:com.tendarts.sdk.TendartsSDK"
+      ],
+      "components": [
+        "component:receiver:com.tendarts.sdk.gcm.DartsReceiver",
+        "component:service:com.tendarts.sdk.gcm.GCMInstanceIdListener",
+        "component:service:com.tendarts.sdk.gcm.GCMListenerService",
+        "component:service:com.tendarts.sdk.gcm.GCMRegistrationIntentService"
+      ],
+      "versions": {
+        "1.20": "82d10fc9a0a58767657cfd49869bc9c7b3caf8b5750ac27d7b3b6e7bcb536a9c"
+      }
+    },
+    {
+      "module": "com.10darts:sdk",
+      "namespace": "com.tendarts.sdk",
+      "declarations": [
+        "class:com.tendarts.sdk.TendartsSDK"
+      ],
+      "components": [
+        "component:receiver:com.tendarts.sdk.gcm.DartsReceiver",
+        "component:service:com.tendarts.sdk.gcm.GCMInstanceIdListener",
+        "component:service:com.tendarts.sdk.gcm.GCMListenerService",
+        "component:service:com.tendarts.sdk.gcm.GCMRegistrationIntentService",
+        "component:service:com.tendarts.sdk.monitoring.IntentMonitorService"
+      ],
+      "versions": {
+        "1.21": "5f701ad9eb8d33cd008527e2065614302242c92f3e359ad0811869ee758df15d"
+      }
+    },
+    {
+      "module": "com.10darts:sdk",
+      "namespace": "com.tendarts.sdk",
+      "declarations": [
+        "class:com.tendarts.sdk.TendartsSDK"
+      ],
+      "components": [
+        "component:receiver:com.tendarts.sdk.communications.NetworkChangeReceiver",
+        "component:receiver:com.tendarts.sdk.gcm.DartsReceiver",
+        "component:service:com.tendarts.sdk.communications.PendingCommunicationsService",
+        "component:service:com.tendarts.sdk.gcm.GCMInstanceIdListener",
+        "component:service:com.tendarts.sdk.gcm.GCMListenerService",
+        "component:service:com.tendarts.sdk.gcm.GCMRegistrationIntentService",
+        "component:service:com.tendarts.sdk.monitoring.IntentMonitorService"
+      ],
+      "versions": {
+        "1.22": "d7b73b1edbc3f36000b98fd911380c4c5388764fdf607156936657c50686001a",
+        "1.23": "352cb23b7d0273fde11a3b176580d0ede6056db0af760fbf4e38cc1d8bd09b1c",
+        "1.24": "ce217c3d7a0fd8d18503ff564efd801b44e75b95a4305e63b95316078efa4f20",
+        "1.25": "90409c37a9f845401b22dcd1039a7c955721f6fe6c549987382b5d44659761f5"
+      }
+    }
+  ]
+}

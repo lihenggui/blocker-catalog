@@ -1,0 +1,13 @@
+id: one.pice.pice
+name: Pice SDK
+category: payments
+components:
+  one.pice.sdk.feature.activate.ActivateAccountActivity: null
+  one.pice.sdk.feature.pay.PayActivity: null
+variants:
+  standard:
+    sources:
+      one.pice:pice:
+      - 0.0.1
+    allOf:
+    - class:one.pice.sdk.common.PiceSdk

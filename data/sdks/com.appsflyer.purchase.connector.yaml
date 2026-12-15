@@ -1,0 +1,12 @@
+id: com.appsflyer.purchase.connector
+name: AppsFlyer Purchase Connector
+category: payments
+variants:
+  standard:
+    sources:
+      com.appsflyer:purchase-connector:
+      - 2.1.1
+      com.appsflyer:purchase-connector-beta:
+      - 2.1.1-rc1
+    allOf:
+    - class:com.appsflyer.api.PurchaseClient

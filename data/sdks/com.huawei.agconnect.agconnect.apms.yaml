@@ -1,0 +1,12 @@
+id: com.huawei.agconnect.agconnect.apms
+name: Huawei AppGallery Connect APM
+category: performance-monitoring
+components:
+  com.huawei.agconnect.apms.APMSInitializeProvider: null
+variants:
+  standard:
+    sources:
+      com.huawei.agconnect:agconnect-apms:
+      - 1.6.3.300
+    allOf:
+    - class:com.huawei.agconnect.apms.instrument.TraceManager

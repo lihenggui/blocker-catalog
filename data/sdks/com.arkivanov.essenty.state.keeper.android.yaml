@@ -1,0 +1,16 @@
+id: com.arkivanov.essenty.state.keeper.android
+name: Essenty State Keeper
+category: state-management
+variants:
+  api-52bea98114:
+    sources:
+      com.arkivanov.essenty:state-keeper-android-debug:
+      - 1.3.0-dev02
+    allOf:
+    - class:com.arkivanov.essenty.statekeeper.StateKeeperExtKt
+  standard:
+    sources:
+      com.arkivanov.essenty:state-keeper-android:
+      - 2.5.0
+    allOf:
+    - class:com.arkivanov.essenty.statekeeper.StateKeeper

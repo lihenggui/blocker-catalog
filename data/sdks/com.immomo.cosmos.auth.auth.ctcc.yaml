@@ -1,0 +1,13 @@
+id: com.immomo.cosmos.auth.auth.ctcc
+name: Cosmos Photon CTCC Auth
+category: authentication
+components:
+  cn.com.chinatelecom.account.sdk.ui.AuthActivity: null
+  cn.com.chinatelecom.account.sdk.ui.PrivacyWebviewActivity: null
+variants:
+  standard:
+    sources:
+      com.immomo.cosmos.auth:auth-ctcc:
+      - 1.1.0_0526
+    allOf:
+    - class:cn.com.chinatelecom.account.sdk.CtAuth

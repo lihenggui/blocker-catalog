@@ -1,0 +1,11 @@
+id: com.asamm.locus.api.android
+name: Locus API
+category: mapping
+variants:
+  standard:
+    sources:
+      com.asamm:locus-api-android:
+      - 0.9.64
+    allOf:
+    - class:locus.api.android.features.computeTrack.ComputeTrackService
+    - class:locus.api.android.features.mapProvider.MapTileService

@@ -1,0 +1,14 @@
+id: com.verifai.liveness.check
+name: Verifai Liveness
+category: identity-verification
+components:
+  com.verifai.liveness.VerifaiLivenessActivity: null
+variants:
+  standard:
+    sources:
+      com.verifai:liveness-check:
+      - 6.0.0
+      - 6.1.0
+      - 6.1.1
+    allOf:
+    - class:com.verifai.liveness.pub.VerifaiLiveness

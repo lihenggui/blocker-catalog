@@ -1,0 +1,18 @@
+id: com.azerion.bluestack.cmp.sdk
+name: BlueStack CMP SDK
+category: consent-management
+components:
+  com.madvertise.cmp.ui.activities.CMPActivity: null
+  com.madvertise.cmp.ui.activities.FeaturesActivity: null
+  com.madvertise.cmp.ui.activities.ManagePersonalDataActivity: null
+  com.madvertise.cmp.ui.activities.SPPurposesActivity: null
+  com.madvertise.cmp.ui.activities.VendorsActivity: null
+  com.madvertise.cmp.ui.activities.VendorsDetailActivity: null
+  com.madvertise.cmp.ui.activities.VendorsGoogleActivity: null
+variants:
+  standard:
+    sources:
+      com.azerion:bluestack-cmp-sdk:
+      - 66.0.0
+    allOf:
+    - class:com.madvertise.cmp.manager.ConsentManager

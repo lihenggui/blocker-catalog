@@ -1,0 +1,16 @@
+id: com.cleverpine.authentication
+name: CleverPine Authentication
+category: authentication
+components:
+  com.cleverpine.authentication.ui.LoginWebViewActivity: null
+  com.cleverpine.authentication.ui.RedirectActivity: null
+variants:
+  standard:
+    sources:
+      com.cleverpine:authentication:
+      - 0.0.2
+      - 0.0.3
+      - 0.0.4
+      - 0.0.5
+    allOf:
+    - class:com.cleverpine.authentication.authservice.AuthServiceImpl

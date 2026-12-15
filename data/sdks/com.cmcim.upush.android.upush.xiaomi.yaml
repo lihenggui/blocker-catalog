@@ -1,0 +1,12 @@
+id: com.cmcim.upush.android.upush.xiaomi
+name: UPush Xiaomi
+category: push-notifications
+components:
+  com.cmcim.upush.android.sdk.xiaomi.receive.XiaoMiMessageReceiver: null
+variants:
+  standard:
+    sources:
+      com.cmcim.upush.android:upush-xiaomi:
+      - 2.0.0
+    allOf:
+    - class:com.cmcim.upush.android.sdk.xiaomi.PushClient

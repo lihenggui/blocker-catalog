@@ -1,0 +1,16 @@
+id: org.readium.kotlin.toolkit.readium.streamer
+name: Readium Streamer
+category: reading
+variants:
+  api-9e80373294:
+    sources:
+      org.thepalaceproject.readium:readium-streamer:
+      - 3.0.0-alpha0001_palace
+    allOf:
+    - class:org.readium.r2.streamer.Streamer
+  standard:
+    sources:
+      org.readium.kotlin-toolkit:readium-streamer:
+      - 3.1.1
+    allOf:
+    - class:org.readium.r2.streamer.PublicationOpener

@@ -1,0 +1,13 @@
+id: io.bitrise.trace.trace.sdk
+name: Bitrise Trace
+category: analytics
+variants:
+  standard:
+    sources:
+      io.bitrise.trace:trace-sdk:
+      - 0.3.2
+    allOf:
+    - class:io.bitrise.trace.TraceSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bitrise/trace/TraceSdk;->init(Landroid/content/Context;Ljava/util/List;)V

@@ -1,0 +1,13 @@
+id: com.localazy.android.core
+name: Localazy
+category: localization
+variants:
+  standard:
+    sources:
+      com.localazy.android:core:
+      - 1.2.1
+    allOf:
+    - class:com.localazy.android.Localazy
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/localazy/android/Localazy;->init(Landroid/content/Context;Lcom/localazy/android/AbstractLocalazyImpl;Ljava/lang/String;Ljava/lang/String;)V

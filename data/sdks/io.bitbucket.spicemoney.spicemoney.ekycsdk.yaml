@@ -1,0 +1,25 @@
+id: io.bitbucket.spicemoney.spicemoney.ekycsdk
+name: Spice Money Mini KYC
+category: identity-verification
+components:
+  com.spice.minikyc.ui.authentication.Act_BTDiscovery: null
+  com.spice.minikyc.ui.authentication.DeviceBaseAuthActivity: null
+  com.spice.minikyc.ui.authentication.OTPBasedActivity: null
+  com.spice.minikyc.ui.authsuccess.KYCSuccessActivity: null
+  com.spice.minikyc.ui.authsuccess.KycCompletedActivity: null
+  com.spice.minikyc.ui.howtouse.TransparentYoutubeActivity: null
+  com.spice.minikyc.ui.products.ProductListActivity: null
+variants:
+  standard:
+    sources:
+      io.bitbucket.spicemoney:spicemoney-ekycsdk:
+      - '1.0'
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+    allOf:
+    - class:com.spice.minikyc.data.remote.ReKycService

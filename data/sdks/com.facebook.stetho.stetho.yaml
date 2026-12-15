@@ -1,0 +1,23 @@
+id: com.facebook.stetho.stetho
+name: Stetho
+category: debugging
+variants:
+  api-8694767a4e:
+    sources:
+      com.github.luispereira:stethorelease:
+      - 0.1.3
+    allOf:
+    - class:com.facebook.stetho.Stetho
+    - class:com.facebook.stetho.server.RegistryInitializer
+  standard:
+    sources:
+      com.facebook.stetho:stetho:
+      - 1.6.0
+    allOf:
+    - class:com.facebook.stetho.Stetho
+    - class:com.facebook.stetho.server.ServerManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/facebook/stetho/Stetho;->initialize(Lcom/facebook/stetho/Stetho$Initializer;)V
+    - route: explicit
+      entryPoint: method:Lcom/facebook/stetho/Stetho;->initializeWithDefaults(Landroid/content/Context;)V

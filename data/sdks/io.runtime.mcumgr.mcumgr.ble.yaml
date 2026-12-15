@@ -1,0 +1,12 @@
+id: io.runtime.mcumgr.mcumgr.ble
+name: MCUmgr BLE
+category: bluetooth
+variants:
+  standard:
+    sources:
+      io.runtime.mcumgr:mcumgr-ble:
+      - 0.12.0-beta4
+      no.nordicsemi.android:mcumgr-ble:
+      - 2.5.0
+    allOf:
+    - class:io.runtime.mcumgr.ble.McuMgrBleTransport

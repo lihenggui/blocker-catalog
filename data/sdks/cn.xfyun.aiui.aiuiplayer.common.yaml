@@ -1,0 +1,16 @@
+id: cn.xfyun.aiui.aiuiplayer.common
+name: AIUI Player Common
+category: media
+variants:
+  api-4133475eae:
+    sources:
+      io.github.aiuiplayer:common:
+      - '1026'
+    allOf:
+    - class:com.iflytek.aiui.player.common.default.MusicService
+  standard:
+    sources:
+      cn.xfyun.aiui.aiuiplayer:common:
+      - '1067'
+    allOf:
+    - class:com.iflytek.aiui.player.common.default.DefaultMusicService

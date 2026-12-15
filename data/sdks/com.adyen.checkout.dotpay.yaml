@@ -1,0 +1,12 @@
+id: com.adyen.checkout.dotpay
+name: Adyen Dotpay
+category: payments
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:dotpay:
+      - 5.12.0
+      com.adyen.checkout:dotpay-base:
+      - 4.0.0-alpha02
+    allOf:
+    - class:com.adyen.checkout.dotpay.DotpayComponent

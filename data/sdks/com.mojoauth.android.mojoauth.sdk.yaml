@@ -1,0 +1,16 @@
+id: com.mojoauth.android.mojoauth.sdk
+name: MojoAuth SDK
+category: authentication
+components:
+  com.mojoauth.android.social.FacebookNativeActivity: null
+  com.mojoauth.android.social.GoogleNativeActivity: null
+variants:
+  standard:
+    sources:
+      com.mojoauth.android:mojoauth-sdk:
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+    allOf:
+    - class:com.mojoauth.android.api.MojoAuthApi

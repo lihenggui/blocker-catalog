@@ -1,0 +1,13 @@
+id: com.jd.ad.jdsdk
+name: JADYun
+category: advertising
+variants:
+  standard:
+    sources:
+      com.jd.ad:jdsdk:
+      - 1.4.6
+    allOf:
+    - class:com.jd.ad.sdk.JadYunSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/jd/ad/sdk/JadYunSdk;->init(Landroid/app/Application;Lcom/jd/ad/sdk/JadYunSdkConfig;)V

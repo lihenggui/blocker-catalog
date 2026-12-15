@@ -1,0 +1,15 @@
+id: com.ouralabs.ouralabs
+name: Ouralabs
+category: analytics
+variants:
+  standard:
+    sources:
+      com.ouralabs:Ouralabs:
+      - 1.1.1
+      com.ouralabs:ouralabs:
+      - 2.7.2
+    allOf:
+    - class:com.ouralabs.Ouralabs
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ouralabs/Ouralabs;->init(Landroid/content/Context;Ljava/lang/String;)V

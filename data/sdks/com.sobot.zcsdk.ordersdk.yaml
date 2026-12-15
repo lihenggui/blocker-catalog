@@ -1,0 +1,24 @@
+id: com.sobot.zcsdk.ordersdk
+name: Sobot Work Order
+category: customer-support
+components:
+  com.sobot.workorder.activity.SobotTimeZoneActivity: null
+  com.sobot.workorder.activity.SobotWOFileDetailActivity: null
+  com.sobot.workorder.activity.SobotWOVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.sobot.zcsdk:ordersdk:
+      - '1.0'
+      - 1.0.0
+      - 2.0.0
+      - 2.0.3
+      - 2.0.4
+      - 2.1.0
+      - 2.2.0
+      - 2.2.1
+      com.sobot.zcsdk:ordersdk_x:
+      - '1.0'
+      - 2.0.0
+    allOf:
+    - class:com.sobot.workorder.SobotOrderApi

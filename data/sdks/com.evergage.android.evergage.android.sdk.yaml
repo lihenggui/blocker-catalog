@@ -1,0 +1,34 @@
+id: com.evergage.android.evergage.android.sdk
+name: Evergage
+category: personalization
+components:
+  com.evergage.android.EvergageActivity: null
+variants:
+  standard:
+    sources:
+      com.evergage.android:evergage-android-sdk:
+      - 1.2.2
+      - 1.2.3
+      - 1.3.0
+      - 1.3.1
+      - 1.4.0
+      - 1.4.1
+      - 1.4.2
+      - 1.5.0
+      - 1.5.1
+    allOf:
+    - class:com.evergage.android.Campaign
+    - class:com.evergage.android.CampaignHandler
+    - class:com.evergage.android.Context
+    - class:com.evergage.android.Evergage
+    - class:com.evergage.android.EvergageActivity
+    - class:com.evergage.android.LogLevel
+    - class:com.evergage.android.Screen
+    - class:com.evergage.android.promote.Article
+    - class:com.evergage.android.promote.Blog
+    - class:com.evergage.android.promote.Category
+    - class:com.evergage.android.promote.Item
+    - class:com.evergage.android.promote.Order
+    - class:com.evergage.android.promote.Product
+    - class:com.evergage.android.promote.Review
+    - class:com.evergage.android.promote.Tag

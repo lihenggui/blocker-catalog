@@ -1,0 +1,12 @@
+id: com.facebook.fresco.imagepipeline.okhttp
+name: Fresco Image Pipeline OkHttp
+category: image-loading
+variants:
+  standard:
+    sources:
+      com.facebook.fresco:imagepipeline-okhttp:
+      - 2.2.0
+      com.github.theyy:imagepipeline-okhttp:
+      - 0.8.3
+    allOf:
+    - class:com.facebook.imagepipeline.backends.okhttp.OkHttpNetworkFetcher

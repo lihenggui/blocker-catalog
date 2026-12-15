@@ -1,0 +1,63 @@
+id: io.github.dumarsma.bytedanceads.sdk
+name: Pangle
+category: advertising
+variants:
+  api-696681a8a5:
+    sources:
+      cn.jiguang.sdk.ad.third:toutiao:
+      - 5.9.0.8
+      - 6.1.0.4
+      - 6.2.1.7
+      - 6.6.0.5
+      com.yodo1.plugin.4399:4399tt:
+      - 5.6.1.5
+      com.yodo1.plugin.4399mob:4399mob-csj-ad:
+      - 5.7.0.5
+      io.github.adgocompany:csjplatform:
+      - 5.7.0.6
+      io.github.adsplusteam:csj:
+      - 5.7.0.6
+      - 5.9.0.6
+    allOf:
+    - class:com.bytedance.sdk.openadsdk.TTAdSdk
+  api-d188d084bc:
+    sources:
+      com.mjdy.ad:pangle:
+      - 4.0.1.1
+      - 4.3.0.6
+      - 4.5.1.1
+      - 4.5.2.2
+      - 4.6.0.7
+      com.yodo1.plugin.vivo:vivo-open-ad-sdk:
+      - 4.2.5.2
+    allOf:
+    - class:com.bytedance.sdk.openadsdk.TTAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V
+  standard:
+    sources:
+      io.github.dumarsma:bytedanceads-sdk:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.10
+      - 2.0.11
+      - 2.0.12
+      - 2.0.14
+      - 2.0.15
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+      - 2.0.7
+      - 2.0.8
+      - 2.0.9
+      - 2.1.0
+      - 2.1.2
+    allOf:
+    - class:com.bytedance.sdk.openadsdk.TTAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;

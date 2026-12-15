@@ -1,0 +1,15 @@
+id: in.easebuzz.android.v1
+name: Easebuzz V1
+category: payments
+components:
+  com.easebuzz.payment.kit.PWEBankPageActivity: null
+  com.easebuzz.payment.kit.PWECouponsActivity: null
+  com.easebuzz.payment.kit.PWETimerService: null
+variants:
+  standard:
+    sources:
+      in.easebuzz:android-v1:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.easebuzz.payment.kit.PWEUpiFragment

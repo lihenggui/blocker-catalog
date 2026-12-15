@@ -1,0 +1,15 @@
+id: io.castled.notifications
+name: Castled Notifications
+category: push-notifications
+components:
+  io.castled.notifications.CastledEventListener: null
+  io.castled.notifications.CastledEventReceiver: null
+  io.castled.notifications.CastledMessagingService: null
+variants:
+  standard:
+    sources:
+      io.castled:notifications:
+      - 0.1.2
+      - 1.0.3
+    allOf:
+    - class:io.castled.notifications.CastledNotifications

@@ -1,0 +1,43 @@
+id: co.lemnisk.app.android.androidsdk
+name: Lemnisk
+category: analytics
+components:
+  co.lemnisk.app.android.AppDestroyCaptureService: null
+  co.lemnisk.app.android.LemniskInitProvider: null
+  co.lemnisk.app.android.inapp.Popup: null
+  co.lemnisk.app.android.push.LemActivity: null
+  co.lemnisk.app.android.push.LemIntentService: null
+variants:
+  api-039c65e485:
+    sources:
+      co.lemnisk.app.android:AndroidSDK:
+      - 1.1.39
+      - 1.1.40
+      - 1.1.41
+      - 1.1.42
+      - 1.1.43
+      - 1.1.44
+      - 1.1.46
+      - 1.1.48
+      - 1.1.49
+      - 1.1.50
+      - 1.1.51
+      - 1.1.52
+      - 1.1.54
+      - 1.1.55
+      - 1.1.56
+      - 1.1.57
+      - 1.1.58
+      - 1.1.59
+    allOf:
+    - class:co.lemnisk.app.android.LemniskHelper
+  api-6782412154:
+    sources:
+      co.lemnisk.app.android:AndroidSDK:
+      - 1.2.0
+      - 1.2.1
+    allOf:
+    - class:co.lemnisk.app.android.LemniskHelper
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:co.lemnisk.app.android.LemniskInitProvider

@@ -1,0 +1,14 @@
+id: com.paymaya.sdk.android
+name: PayMaya SDK
+category: payments
+components:
+  com.paymaya.sdk.android.checkout.PayMayaCheckoutActivity: null
+variants:
+  standard:
+    sources:
+      com.paymaya:sdk-android:
+      - 0.5.1
+      - 0.5.2
+      - 0.6.0
+    allOf:
+    - class:com.paymaya.sdk.android.payment.PayMayaPayment

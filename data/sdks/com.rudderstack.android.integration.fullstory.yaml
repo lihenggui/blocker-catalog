@@ -1,0 +1,12 @@
+id: com.rudderstack.android.integration.fullstory
+name: RudderStack FullStory Integration
+category: analytics
+variants:
+  standard:
+    sources:
+      com.github.1abhishekpandey:ruddercore:
+      - 1.0.1
+      com.rudderstack.android.integration:fullstory:
+      - 1.1.0
+    allOf:
+    - class:com.rudderstack.android.integrations.fullstory.FullStoryIntegrationFactory

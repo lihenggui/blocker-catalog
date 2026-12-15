@@ -1,0 +1,20 @@
+id: com.github.chrisbanes.actionbarpulltorefresh.library
+name: ActionBar Pull To Refresh
+category: ui
+variants:
+  api-50bed1a490:
+    sources:
+      com.github.sebastianengel.actionbarpulltorefresh:library:
+      - 1.0.0
+    allOf:
+    - class:uk.co.senab.actionbarpulltorefresh.library.PullToRefreshAttacher
+  standard:
+    sources:
+      com.github.chrisbanes.actionbarpulltorefresh:library:
+      - 0.9.9
+      com.mcxiaoke.actionbarpulltorefresh:library:
+      - 0.9.5
+      it.sephiroth.android.library.fork.actionbarpulltorefresh:actionbarpulltorefresh:
+      - 0.9.92
+    allOf:
+    - class:uk.co.senab.actionbarpulltorefresh.library.ActionBarPullToRefresh

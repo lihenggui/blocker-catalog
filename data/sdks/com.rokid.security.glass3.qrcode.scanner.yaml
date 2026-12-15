@@ -1,0 +1,13 @@
+id: com.rokid.security.glass3.qrcode.scanner
+name: Rokid Glass QR Scanner
+category: barcode-scanning
+components:
+  com.rokid.security.glass3.qrcode.ui.GlassScanActivity: null
+variants:
+  standard:
+    sources:
+      com.rokid.security.glass3.qrcode:scanner:
+      - 1.0.5
+      - 1.0.6
+    allOf:
+    - class:com.rokid.security.glass3.qrcode.api.GlassScanner

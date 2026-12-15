@@ -1,0 +1,44 @@
+id: com.payclip.sdk.payment.ui
+name: Clip Payment SDK
+category: payments
+components:
+  com.payclip.paymentui.views.ClipSDKPaymentActivity: null
+  com.payclip.paymentui.views.remotepayment.ClipSDKRemotePaymentActivity: null
+  com.payclip.paymentui.views.settings.ClipSDKSettingsActivity: null
+variants:
+  api-48cb7aaa7b:
+    sources:
+      com.payclip.sdk:payment-ui:
+      - 2.4.0-alpha01
+    allOf:
+    - class:com.payclip.paymentui.Clip
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/payclip/paymentui/client/ClipApi;->init(Landroid/app/Application;Lcom/payclip/terminal/reader/ReaderApi;Lcom/payclip/paymentui/Environment;)V
+  api-85b17b41fe:
+    sources:
+      com.payclip.sdk:payment-ui:
+      - 2.10.0
+      - 2.10.1
+      - 2.10.2
+      - 2.3.0
+      - 2.3.1
+      - 2.4.0-alpha02
+      - 2.4.0-alpha03
+      - 2.4.0-beta01
+      - 2.4.0-beta02
+      - 2.5.0
+      - 2.6.0
+      - 2.7.0
+      - 2.8.0
+      - 2.8.1
+      - 2.8.2
+      - 2.8.3
+      - 2.9.0
+      - 2.9.1
+      - 2.9.2
+    allOf:
+    - class:com.payclip.paymentui.Clip
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/payclip/paymentui/client/ClipApi;->init(Landroid/app/Application;Lcom/payclip/terminal/reader/ReaderApi;)V

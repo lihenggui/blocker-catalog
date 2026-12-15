@@ -1,0 +1,27 @@
+id: com.spotxchange.spotx.sdk.android
+name: SpotX Android SDK
+category: advertising
+components:
+  com.spotxchange.internal.view.InAppBrowserActivity: null
+  com.spotxchange.internal.view.SpotXActivity: null
+variants:
+  api-5a1d3fd2eb:
+    sources:
+      com.spotxchange:spotx-sdk-android:
+      - 4.10.0
+      - 4.12.2
+    allOf:
+    - class:com.spotxchange.v4.SpotX
+  api-f1bf79b7b1:
+    sources:
+      com.spotxchange:spotx-sdk-android:
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:com.spotxchange.integration.mraid.SpotXView
+  api-fc616a2db4:
+    sources:
+      com.spotxchange:spotx-sdk-android:
+      - 2.0.0
+    allOf:
+    - class:com.spotxchange.sdk.android.SpotxAdView

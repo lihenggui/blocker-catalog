@@ -1,0 +1,12 @@
+id: com.yxt.opensdk.atool.tool.http
+name: YXT HTTP
+category: networking
+variants:
+  standard:
+    sources:
+      com.yxt.opensdk.atool:tool_http:
+      - '1.0'
+      com.yxt.opensdk:library_http:
+      - '2.3'
+    allOf:
+    - class:com.yxt.sdk.http.cookie.CookiesManager

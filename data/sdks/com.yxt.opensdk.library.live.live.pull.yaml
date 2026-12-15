@@ -1,0 +1,41 @@
+id: com.yxt.opensdk.library.live.live.pull
+name: YXT Live Pull
+category: live-streaming
+components:
+  com.yxt.sdk.live.pull.ui.activity.LivePullActivity: null
+  com.yxt.sdk.live.pull.ui.activity.LiveWaitingActivity: null
+  com.yxt.sdk.live.pull.ui.activity.LiveWebViewActivity: null
+  com.yxt.sdk.live.pull.ui.activity.LoginActivity: null
+  com.yxt.sdk.live.pull.ui.activity.RegisterActivity: null
+  com.yxt.sdk.live.pull.ui.activity.UserAgreementActivity: null
+  com.yxt.sdk.live.pull.ui.activity.UserInfoCheckActivity: null
+  com.yxt.sdk.live.pull.ui.activity.UserInfoCollectActivity: null
+variants:
+  standard:
+    sources:
+      com.yxt.opensdk.library_live:live_pull:
+      - 1.16.15
+      - 1.16.17
+      - 1.16.18
+      - 1.16.18.1
+      - 1.16.18.11
+      - 1.16.18.12
+      - 1.16.18.2
+      - 1.16.18.20
+      - 1.16.18.23
+      - 1.16.18.25
+      - 1.16.18.3
+      - 1.16.18.4
+      - 1.16.18.5
+      - 1.16.20
+      - 1.16.21
+      - 1.16.22
+      - 1.16.23
+      - 1.16.24
+      - 1.16.25
+      - 1.16.26
+    allOf:
+    - class:com.yxt.sdk.live.pull.LivePullManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yxt/sdk/live/pull/LivePullManager;->init(Landroid/content/Context;Lcom/yxt/sdk/live/pull/LivePullOptions;)V

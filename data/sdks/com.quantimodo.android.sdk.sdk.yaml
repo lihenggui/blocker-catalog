@@ -1,0 +1,16 @@
+id: com.quantimodo.android.sdk.sdk
+name: Quantimodo SDK
+category: health
+variants:
+  api-23bc48a813:
+    sources:
+      com.quantimodo.android:sdk:
+      - 2.3.0
+    allOf:
+    - class:com.quantimodo.android.sdk.login.LoginManager
+  standard:
+    sources:
+      com.quantimodo.android.sdk:sdk:
+      - 1.0.1
+    allOf:
+    - class:com.quantimodo.android.sdk.QuantimodoApi

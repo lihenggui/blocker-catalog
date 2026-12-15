@@ -1,0 +1,14 @@
+id: com.jiechic.library.umeng.update
+name: Umeng Update
+category: app-updates
+components:
+  com.umeng.update.UpdateDialogActivity: null
+  com.umeng.update.net.DownloadingService: null
+variants:
+  standard:
+    sources:
+      com.jiechic.library:umeng-update:
+      - 2.6.1
+      - 2.7.0
+    allOf:
+    - class:com.umeng.update.UmengUpdateAgent

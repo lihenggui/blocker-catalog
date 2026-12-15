@@ -1,0 +1,48 @@
+id: io.github.nasmedia.tech.nstationsdk
+name: NStation SDK
+category: advertising
+components:
+  com.nasmedia.nstation.presentation.activity.InAppBrowserActivity: null
+  com.nasmedia.nstation.presentation.activity.NapRewardActivity: null
+  com.nasmedia.nstation.presentation.activity.WebViewActivity: null
+  com.nasmedia.nstation.ui.activity.BenefitsReceivedActivity: null
+  com.nasmedia.nstation.ui.activity.DetailActivity: null
+  com.nasmedia.nstation.ui.activity.InAppBrowserActivity: null
+  com.nasmedia.nstation.ui.activity.NStationActivity: null
+  com.nasmedia.nstation.ui.activity.RequestActivity: null
+  com.nasmedia.nstation.ui.activity.WebViewActivity: null
+variants:
+  api-65a5101013:
+    sources:
+      io.github.nasmedia-tech:nstationsdk:
+      - 2.0.0-rc.1
+      - 2.0.0-rc.10
+      - 2.0.0-rc.11
+      - 2.0.0-rc.12
+      - 2.0.0-rc.14
+      - 2.0.0-rc.16
+      - 2.0.0-rc.17
+      - 2.0.0-rc.18
+      - 2.0.0-rc.19
+      - 2.0.0-rc.2
+      - 2.0.0-rc.20
+      - 2.0.0-rc.21
+      - 2.0.0-rc.3
+      - 2.0.0-rc.8
+      - 2.0.0-rc.9
+    allOf:
+    - class:com.nasmedia.nstation.presentation.NapRewardSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/nasmedia/nstation/presentation/NapReward;->init(Lcom/nasmedia/nstation/presentation/NapRewardConfig;)V
+  api-d094c25469:
+    sources:
+      io.github.nasmedia-tech:nstationsdk:
+      - 1.6.4
+      - 1.9.19
+      - 1.9.20
+      - 1.9.21
+      - 1.9.22
+      - 1.9.23
+    allOf:
+    - class:com.nasmedia.nstation.NStationSDK

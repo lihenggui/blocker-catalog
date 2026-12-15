@@ -1,0 +1,36 @@
+id: com.appswithlove.updraft.updraft.sdk
+name: Updraft
+category: app-feedback
+components:
+  com.appswithlove.updraft.android.UpdraftFeedbackActivity: null
+  com.appswithlove.updraft.android.UpdraftOverlayActivity: null
+  com.appswithlove.updraft.feedback.FeedbackActivity: null
+variants:
+  api-45601cea58:
+    sources:
+      com.appswithlove.updraft:updraft-sdk:
+      - 1.0.10
+      - 1.0.11
+      - 1.0.12
+      - 1.0.13
+      - 1.0.14
+      - 1.0.15
+      - 1.0.16
+      - 1.0.17
+      - 1.0.18
+      - 1.0.19
+      - 1.0.7
+      - 1.0.9
+      - 1.1.0
+      - 1.1.1
+      - 1.1.2
+    allOf:
+    - class:com.appswithlove.updraft.Updraft
+  api-98fc497656:
+    sources:
+      com.appswithlove.updraft:updraft-sdk:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+    allOf:
+    - class:com.appswithlove.updraft.android.UpdraftAndroid

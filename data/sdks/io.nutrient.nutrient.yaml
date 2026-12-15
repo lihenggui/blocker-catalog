@@ -1,0 +1,39 @@
+id: io.nutrient.nutrient
+name: Nutrient SDK
+category: document-processing
+variants:
+  api-6be1ab06d6:
+    sources:
+      io.nutrient:nutrient:
+      - 2024.1.0
+      - 2024.1.1
+      - 2024.1.2
+      - 2024.2.0
+      - 2024.2.1
+      - 2024.3.0
+      - 2024.3.1
+      - 2024.4.0
+      - 2024.5.0
+      - 2024.5.1
+      - 2024.6.0
+      - 2024.6.1
+      - 2024.7.0
+      - 2024.8.0
+      - 2024.8.1
+      - 2024.9.0
+      - 2024.9.1
+      - 2024.9.2
+    allOf:
+    - class:com.pspdfkit.undo.UndoManager
+  api-e8c06cdd83:
+    sources:
+      io.nutrient:nutrient:
+      - 11.7.0
+      - 12.0.0
+    allOf:
+    - class:com.pspdfkit.undo.UndoManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/Nutrient;->initialize(Landroid/content/Context;Lcom/pspdfkit/initialization/InitializationOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/Nutrient;->initialize(Landroid/content/Context;Ljava/lang/String;)V

@@ -1,0 +1,23 @@
+{
+  "groups": [
+    {
+      "module": "com.mapmyindia.sdk:mapmyindia-safety-plugin",
+      "namespace": "com.mapmyindia.sdk.safety",
+      "declarations": [
+        "class:com.mapmyindia.sdk.safety.MapmyIndiaSafetyPlugin"
+      ],
+      "components": [
+        "component:activity:com.mapmyindia.sdk.safety.internal.permission.LocationPermissionActivity",
+        "component:provider:com.mapmyindia.sdk.safety.SafetyPluginProvider",
+        "component:provider:com.mapmyindia.sdk.safety.core.MapmyIndiaProvider",
+        "component:receiver:com.mapmyindia.sdk.safety.internal.NetworkChangeReceiver",
+        "component:service:com.mapmyindia.sdk.safety.core.service.BeaconTrackerService",
+        "component:service:com.mapmyindia.sdk.safety.core.service.DetectedActivitiesIntentService"
+      ],
+      "versions": {
+        "0.1.0": "43a7d4e26a91b2635393a8fd43105dd739674014f1790478e83b86480ce4aa68",
+        "0.2.0": "3442c2739762dce6a168da1e92663306df840f2a0c8949eb477bea5c1763e2c1"
+      }
+    }
+  ]
+}

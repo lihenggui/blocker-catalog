@@ -1,0 +1,16 @@
+id: com.github.kaxi4it.okrx2lzy
+name: OkRx2
+category: networking
+variants:
+  api-f947865288:
+    sources:
+      com.lzy.net:okrx2:
+      - 2.0.2
+    allOf:
+    - class:com.lzy.okrx2.adapter.MaybeBody
+  standard:
+    sources:
+      com.github.kaxi4it:okrx2Lzy:
+      - 2.0.2
+    allOf:
+    - class:com.lzy.okrx2.observable.BodyObservable

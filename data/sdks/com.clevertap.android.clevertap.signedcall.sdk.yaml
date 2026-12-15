@@ -1,0 +1,40 @@
+id: com.clevertap.android.clevertap.signedcall.sdk
+name: CleverTap Signed Call
+category: communications
+components:
+  com.clevertap.android.signedcall.fcm.FcmPushService: null
+  com.clevertap.android.signedcall.fcm.foregroundService.FcmNotificationClickReceiver: null
+  com.clevertap.android.signedcall.m2p.foregroundService.M2PNotificationClickReceiver: null
+  com.clevertap.android.signedcall.receivers.CallNotificationActionReceiver: null
+  com.clevertap.android.signedcall.receivers.PhoneStateReceiver: null
+  com.clevertap.android.signedcall.services.CallNotificationService: null
+  com.clevertap.android.signedcall.services.JobSchedulerSocketService: null
+  com.clevertap.android.signedcall.services.SCOngoingCallService: null
+  com.clevertap.android.signedcall.services.SCTaskCleanupService: null
+  com.clevertap.android.signedcall.ui.SCNotificationOpenedActivity: null
+  com.clevertap.android.signedcall.ui.SignedCallActivity: null
+variants:
+  standard:
+    sources:
+      com.clevertap.android:clevertap-signedcall-sdk:
+      - 0.0.5.4
+      - 0.0.5.5
+      - 0.0.5.6
+      - 0.0.5.7
+      - 0.0.6-m2p-beta
+      - 0.0.6.1-m2p-beta
+      - 0.0.6.2-m2p-beta
+      - 0.0.7.0
+      - 0.0.7.0-m2p-beta
+      - 0.0.7.1
+      - 0.0.7.1-m2p-beta
+      - 0.0.7.2
+      - 0.0.7.3
+      - 0.0.7.4
+      - 0.0.7.5
+      - 0.0.7.6
+      - 0.0.7.7
+      - 0.0.8.1
+      - 0.0.9.0
+    allOf:
+    - class:com.clevertap.android.signedcall.SignedCallSessionConfig

@@ -1,0 +1,18 @@
+id: cn.com.analysys.analysys.easytouch.push
+name: Analysys EasyTouch Push
+category: push-notifications
+components:
+  com.analysys.eapushsdk.push.HuaweiPushService: null
+  com.analysys.eapushsdk.push.MeizuPushReceiver: null
+  com.analysys.eapushsdk.push.VivoPushReceiver: null
+  com.analysys.eapushsdk.push.XiaomiPushReceiver: null
+variants:
+  standard:
+    sources:
+      cn.com.analysys:analysys-easytouch-push:
+      - 0.3.0
+      - 0.3.1
+      - 0.3.2
+      - 0.3.3
+    allOf:
+    - class:com.analysys.eapushsdk.AnalysysEaPushManager

@@ -1,0 +1,19 @@
+id: cn.huolala.glog.android.glog.android.shared
+name: Glog
+category: logging
+variants:
+  standard:
+    sources:
+      cn.huolala.glog.android:glog-android-shared:
+      - 1.0.1
+      cn.huolala.glog.android:glog-android-static:
+      - 1.0.1
+      cn.mricefox.glog.android:glog-android:
+      - 0.0.1-rc.1
+      cn.mricefox.glog.android:glog-android-shared:
+      - 0.0.1-rc.2
+    allOf:
+    - class:glog.android.Glog
+    initialization:
+    - route: explicit
+      entryPoint: method:Lglog/android/Glog;->initialize(Lglog/android/Glog$InternalLogLevel;Lglog/android/Glog$LibraryLoader;)V

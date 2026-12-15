@@ -1,0 +1,15 @@
+id: com.tink.core
+name: Tink Core
+category: payments
+variants:
+  standard:
+    sources:
+      com.tink.moneymanager:core:
+      - 3.1.0
+      com.tink:core:
+      - 0.8.6
+    allOf:
+    - class:com.tink.core.Tink
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tink/core/Tink;->init(Lcom/tink/service/network/TinkConfiguration;Landroid/content/Context;)V

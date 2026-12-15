@@ -1,0 +1,32 @@
+id: io.tryvital.vital.health.connect
+name: Vital Health Connect
+category: health
+components:
+  io.tryvital.vitalhealthconnect.SyncBroadcastReceiver: null
+  io.tryvital.vitalhealthconnect.workers.SyncOnExactAlarmService: null
+variants:
+  standard:
+    sources:
+      io.tryvital:vital-health-connect:
+      - 4.1.3
+      - 4.1.4
+      - 4.2.0
+      - 4.2.0-beta.1
+      - 4.2.1
+      - 4.2.2
+      - 4.3.0
+      - 4.3.2
+      - 5.0.0
+      - 5.0.0-beta.1
+      - 5.0.0-beta.2
+      - 5.0.0-beta.3
+      - 5.0.0-beta.4
+      - 5.0.0-rc.1
+      - 5.0.1
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+      - 5.0.5
+      - 5.0.6
+    allOf:
+    - class:io.tryvital.vitalhealthconnect.VitalHealthConnectManager

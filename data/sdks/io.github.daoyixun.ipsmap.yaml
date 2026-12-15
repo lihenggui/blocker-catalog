@@ -1,0 +1,39 @@
+id: io.github.daoyixun.ipsmap
+name: IpsMap
+category: maps
+components:
+  com.daoyixun.ipsmap.LocationForegroundService: null
+  com.daoyixun.ipsmap.ui.activity.IpsFootprintActivity: null
+  com.daoyixun.ipsmap.ui.activity.IpsMapActivity: null
+  com.daoyixun.ipsmap.ui.activity.IpsSearchActivity: null
+variants:
+  standard:
+    sources:
+      io.github.daoyixun:ipsmap:
+      - 1.6.3.5
+      - 1.6.3.6
+      - 1.6.3.7
+      - 1.6.3.8
+      - 1.6.3.9
+      - 1.6.4.0
+      - 1.6.4.1
+      - 1.6.4.2
+      - 1.6.4.3
+      - 1.6.4.4
+      - 1.6.4.5
+      - 1.6.4.6
+      - 1.6.4.7
+      - 1.6.4.8
+      - 1.7.0.2
+      - 1.7.0.3
+      - 1.7.0.4
+      - 1.7.0.5
+      - 1.7.0.6
+      - 1.7.0.7
+    allOf:
+    - class:com.daoyixun.ipsmap.IpsMapSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/daoyixun/ipsmap/IpsMapSDK;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/daoyixun/ipsmap/IpsMapSDK;->init(Lcom/daoyixun/ipsmap/IpsMapSDK$Configuration;)V

@@ -1,0 +1,13 @@
+id: com.stakkfactory.mediacache.media.cache
+name: MediaCache
+category: utilities
+variants:
+  standard:
+    sources:
+      com.stakkfactory.mediacache:media-cache:
+      - 0.1.1
+    allOf:
+    - class:com.stakkfactory.mediacache.MediaCacheManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/stakkfactory/mediacache/MediaCacheManager;->init(Landroid/content/Context;)V

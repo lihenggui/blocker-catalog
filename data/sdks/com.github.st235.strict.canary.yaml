@@ -1,0 +1,13 @@
+id: com.github.st235.strict.canary
+name: StrictCanary
+category: developer-tools
+components:
+  st235.com.github.strictcanary.presentation.StrictCanaryActivity: null
+variants:
+  standard:
+    sources:
+      com.github.st235:strict-canary:
+      - 0.0.2
+    allOf:
+    - class:st235.com.github.strictcanary.StrictCanary
+    - class:st235.com.github.strictcanary.StrictCanaryViolationsHandler

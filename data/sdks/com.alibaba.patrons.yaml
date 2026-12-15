@@ -1,0 +1,13 @@
+id: com.alibaba.patrons
+name: Patronus
+category: performance
+variants:
+  standard:
+    sources:
+      com.alibaba:patrons:
+      - 1.1.0
+    allOf:
+    - class:com.alibaba.android.patronus.Patrons
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alibaba/android/patronus/Patrons;->init(Landroid/content/Context;Lcom/alibaba/android/patronus/Patrons$PatronsConfig;)I

@@ -1,0 +1,13 @@
+id: com.github.bosphere.android.filelogger.filelogger
+name: FileLogger
+category: logging
+variants:
+  standard:
+    sources:
+      com.github.bosphere.android-filelogger:filelogger:
+      - 1.0.7
+    allOf:
+    - class:com.bosphere.filelogger.FLConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bosphere/filelogger/FL;->init(Landroid/content/Context;)V

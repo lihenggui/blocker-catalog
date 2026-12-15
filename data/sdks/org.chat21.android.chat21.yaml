@@ -1,0 +1,26 @@
+id: org.chat21.android.chat21
+name: Chat21
+category: chat
+components:
+  org.chat21.android.connectivity.NetworkReceiver: null
+  org.chat21.android.core.receivers.ShutdownReceiver: null
+  org.chat21.android.instanceid.service.SaveFirebaseInstanceIdService: null
+  org.chat21.android.notifications.ChatFirebaseMessagingService: null
+  org.chat21.android.ui.chat_groups.activities.AddMembersToGroupActivity: null
+  org.chat21.android.ui.chat_groups.activities.GroupAdminPanelActivity: null
+  org.chat21.android.ui.chat_groups.activities.MyGroupsListActivity: null
+  org.chat21.android.ui.chat_groups.activities.NewGroupActivity: null
+  org.chat21.android.ui.contacts.activites.ContactListActivity: null
+  org.chat21.android.ui.conversations.activities.ConversationListActivity: null
+  org.chat21.android.ui.login.activities.ChatLoginActivity: null
+  org.chat21.android.ui.login.activities.ChatSignUpActivity: null
+  org.chat21.android.ui.messages.activities.ImageDetailsActivity: null
+  org.chat21.android.ui.messages.activities.MessageListActivity: null
+  org.chat21.android.ui.users.activities.PublicProfileActivity: null
+variants:
+  standard:
+    sources:
+      org.chat21.android:chat21:
+      - 1.0.0
+    allOf:
+    - class:org.chat21.android.core.ChatManager

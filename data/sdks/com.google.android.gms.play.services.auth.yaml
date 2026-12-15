@@ -1,0 +1,33 @@
+id: com.google.android.gms.play.services.auth
+name: Google Play services Auth
+category: authentication
+components:
+  com.google.android.gms.auth.api.signin.internal.SignInHubActivity: null
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-auth:
+      - 20.0.0
+      - 20.0.1
+      - 20.1.0
+      - 20.2.0
+      - 20.3.0
+      - 20.4.0
+      - 20.4.1
+      - 20.5.0
+      - 20.6.0
+      - 20.7.0
+      - 21.0.0
+      - 21.1.0
+      - 21.1.1
+      - 21.2.0
+      - 21.3.0
+      - 21.4.0
+      - 21.5.0
+      - 21.5.1
+      - 21.6.0
+      - 22.0.0
+    allOf:
+    - class:com.google.android.gms.auth.api.identity.Identity
+    - class:com.google.android.gms.auth.api.identity.SignInClient
+    - class:com.google.android.gms.auth.api.signin.internal.SignInHubActivity

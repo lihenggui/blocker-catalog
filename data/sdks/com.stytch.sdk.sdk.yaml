@@ -1,0 +1,35 @@
+id: com.stytch.sdk.sdk
+name: Stytch
+category: authentication
+components:
+  com.stytch.sdk.common.sso.SSOManagerActivity: null
+  com.stytch.sdk.common.sso.SSOReceiverActivity: null
+  com.stytch.sdk.ui.b2b.B2BAuthenticationActivity: null
+  com.stytch.sdk.ui.b2c.AuthenticationActivity: null
+variants:
+  standard:
+    sources:
+      com.stytch.sdk:sdk:
+      - 0.52.0
+      - 0.58.2
+      - 0.59.0
+      - 0.59.1
+      - 0.59.2
+      - 0.59.3
+      - 0.59.4
+      - 0.60.0
+      - 0.60.1
+      - 0.61.0
+      - 0.61.1
+      - 0.62.0
+      - 0.62.1
+      - 0.62.2
+      - 0.62.3
+      - 0.62.4
+      - 0.63.0
+      - 0.64.0
+      - 0.65.0
+      - 0.65.1
+      - 0.66.0
+    allOf:
+    - class:com.stytch.sdk.b2b.StytchB2BClient

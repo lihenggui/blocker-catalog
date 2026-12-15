@@ -1,0 +1,12 @@
+id: com.inkapplications.kimchi.firebase.crashlytics.android
+name: Firebase Crashlytics Adapter
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      com.inkapplications.kimchi-firebase:crashlytics-android:
+      - 2.0.0
+      com.inkapplications.kimchi-firebase:crashlytics-android-debug:
+      - 2.0.0
+    allOf:
+    - class:kimchi.bridge.firebase.crashlytics.FirebaseCrashlyticsExceptionAdapter

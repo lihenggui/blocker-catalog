@@ -1,0 +1,13 @@
+id: io.github.vip.test.mlysdk
+name: Mlytics
+category: analytics
+variants:
+  standard:
+    sources:
+      io.github.vip-test:mlysdk:
+      - 0.0.5
+      io.github.vip-test:mlysdk-rest:
+      - 0.0.2
+    allOf:
+    - class:com.mlytics.mlysdk.kernel.DriverManager
+    - class:com.mlytics.mlysdk.peer.PeerClient

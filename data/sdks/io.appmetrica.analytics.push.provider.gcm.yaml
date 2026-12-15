@@ -1,0 +1,15 @@
+id: io.appmetrica.analytics.push.provider.gcm
+name: Yandex AppMetrica GCM Provider
+category: push-notifications
+components:
+  io.appmetrica.analytics.push.provider.gcm.AppMetricaGcmListenerService: null
+  io.appmetrica.analytics.push.provider.gcm.AppMetricaInstanceIDListenerService: null
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:push-provider-gcm:
+      - 4.1.1
+      - 4.2.1
+      - 4.3.0
+    allOf:
+    - class:io.appmetrica.analytics.push.provider.gcm.AppMetricaGcmListenerService

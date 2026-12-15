@@ -1,0 +1,21 @@
+id: dev.zacsweers.ticktock.ticktock.android.tzdb.base
+name: TickTock Android TZDB Base
+category: time-zone
+variants:
+  api-10a9cbf742:
+    sources:
+      dev.zacsweers.ticktock:ticktock-android-tzdb:
+      - 1.0.0-2020d
+      - 1.1.0-2020f
+      - 1.2.0-2021e
+    allOf:
+    - class:dev.zacsweers.ticktock.android.tzdb.AndroidTzdbZoneRules
+  standard:
+    sources:
+      dev.zacsweers.ticktock:ticktock-android-tzdb-base:
+      - 0.2.1
+    allOf:
+    - class:dev.zacsweers.ticktock.android.tzdb.AndroidTzdbZoneRules
+    initialization:
+    - route: explicit
+      entryPoint: method:Ldev/zacsweers/ticktock/android/tzdb/AndroidTzdbZoneRules;->init(Landroid/content/Context;)V

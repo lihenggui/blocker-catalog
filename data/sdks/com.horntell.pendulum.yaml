@@ -1,0 +1,26 @@
+id: com.horntell.pendulum
+name: Horntell Pendulum
+category: messaging
+components:
+  com.horntell.pendulum.activity.ConsumerEmailFetchActivity: null
+  com.horntell.pendulum.network.socket.SocketService: null
+  com.horntell.pendulum.service.AlarmReceiver: null
+  com.horntell.pendulum.service.CheckSocketServiceReceiver: null
+  com.horntell.pendulum.service.UploadBugReportAlarmReceiver: null
+variants:
+  standard:
+    sources:
+      com.horntell:pendulum:
+      - 0.0.1
+      - 0.0.2
+      - 0.1.0
+      - 0.1.1
+      - 0.1.2
+      - 0.1.3
+      - 0.2.0
+      - 0.2.1
+      - 0.3.0
+      - 0.3.1
+      - 0.4.0
+    allOf:
+    - class:com.horntell.pendulum.manager.PendulumManager

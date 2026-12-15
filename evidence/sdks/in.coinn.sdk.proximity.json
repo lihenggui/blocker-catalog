@@ -1,0 +1,24 @@
+{
+  "groups": [
+    {
+      "module": "in.coinn.sdk:proximity",
+      "namespace": "in.coinn.client",
+      "declarations": [
+        "class:in.coinn.client.Coinn",
+        "method:Lin/coinn/client/network/CoinnClient;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lin/coinn/client/network/sdk/CoinnEnvironment;)V"
+      ],
+      "components": [
+        "component:activity:in.coinn.client.ui.CoinnScreen",
+        "component:receiver:in.coinn.client.pushNotifications.NotificationClickReceiver",
+        "component:receiver:in.coinn.client.pushNotifications.PushLibraryBroadcastReceiver",
+        "component:service:in.coinn.client.pushNotifications.MyGcmListenerService",
+        "component:service:in.coinn.client.pushNotifications.MyInstanceIDListenerService",
+        "component:service:in.coinn.client.pushNotifications.RegistrationIntentService",
+        "component:service:in.coinn.client.service.LocateMe"
+      ],
+      "versions": {
+        "0.0.1": "7313dcc926e7c7a1f4eed99b32a81fa42f9dc1f39b3f9b4165bdd905402d57b8"
+      }
+    }
+  ]
+}

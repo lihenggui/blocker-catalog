@@ -1,0 +1,34 @@
+id: org.smartregister.opensrp.client.core
+name: OpenSRP Client Core
+category: healthcare
+components:
+  org.smartregister.service.ImageUploadSyncService: null
+  org.smartregister.service.intentservices.ReplicationIntentService: null
+  org.smartregister.view.activity.CameraLaunchActivity: null
+  org.smartregister.view.activity.EligibleCoupleDetailActivity: null
+  org.smartregister.view.activity.FormActivity: null
+  org.smartregister.view.activity.HomeActivity: null
+  org.smartregister.view.activity.MicroFormActivity: null
+  org.smartregister.view.activity.NativeECSmartRegisterActivity: null
+  org.smartregister.view.activity.NativeHomeActivity: null
+  org.smartregister.view.activity.ReportIndicatorCaseListActivity: null
+  org.smartregister.view.activity.ReportIndicatorDetailActivity: null
+  org.smartregister.view.activity.ReportIndicatorListViewActivity: null
+  org.smartregister.view.activity.ReportsActivity: null
+  org.smartregister.view.activity.VideosActivity: null
+  org.smartregister.view.receiver.ConnectivityChangeReceiver: null
+  org.smartregister.view.receiver.SyncBroadcastReceiver: null
+  org.smartregister.view.receiver.TimeChangedBroadcastReceiver: null
+variants:
+  standard:
+    sources:
+      org.smartregister:opensrp-client-core:
+      - 1.0.0
+      - 1.0.1
+      - 1.1.0
+      - 1.1.1
+      - 1.2.0
+      - 1.2.1
+      - 1.2.3
+    allOf:
+    - class:org.smartregister.CoreLibrary

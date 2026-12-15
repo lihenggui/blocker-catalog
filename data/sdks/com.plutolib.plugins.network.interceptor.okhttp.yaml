@@ -1,0 +1,11 @@
+id: com.plutolib.plugins.network.interceptor.okhttp
+name: Pluto OkHttp Interceptor
+category: networking
+variants:
+  standard:
+    sources:
+      com.plutolib.plugins:network-interceptor-okhttp:
+      - 2.2.2
+    allOf:
+    - class:com.pluto.plugins.network.okhttp.PlutoOkhttpInterceptor
+    - class:com.pluto.plugins.network.okhttp.internal.ResponseReportingSinkCallback

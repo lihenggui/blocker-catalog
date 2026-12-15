@@ -1,0 +1,25 @@
+id: com.pulseid.pulse.sdk
+name: Pulse iD
+category: location
+components:
+  com.pulseid.sdk.activities.CampaignWebView: null
+  com.pulseid.sdk.jobs.LocationUpdateBroadcastReceiver: null
+  com.pulseid.sdk.services.BeaconService: null
+  com.pulseid.sdk.services.BootCompletedIntentReceiver: null
+  com.pulseid.sdk.services.ConfigService: null
+  com.pulseid.sdk.services.EventService: null
+  com.pulseid.sdk.services.GeofenceEventBroadcastReceiver: null
+  com.pulseid.sdk.services.GeofenceTransitionsService: null
+  com.pulseid.sdk.services.GeofencingService: null
+  com.pulseid.sdk.services.NotificationClickBroadcastReceiver: null
+  com.pulseid.sdk.services.NotificationService: null
+  com.pulseid.sdk.services.SegmentService: null
+variants:
+  standard:
+    sources:
+      com.pulseid:pulse-sdk:
+      - 5.0.0
+      - 5.0.1
+      - 5.1.0
+    allOf:
+    - class:com.pulseid.sdk.PulseSdk

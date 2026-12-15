@@ -1,0 +1,13 @@
+id: com.coilads.unity
+name: CoilAds Unity
+category: advertising
+variants:
+  standard:
+    sources:
+      com.coilads:unity:
+      - 0.1.8
+    allOf:
+    - class:com.coilads.unity.UnityCoilAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/coilads/unity/UnityCoilAds;->init(ZZLjava/lang/String;I)V

@@ -1,0 +1,36 @@
+id: com.paypal.checkout.android.sdk
+name: PayPal Checkout
+category: payments
+components:
+  com.paypal.pyplcheckout.home.view.activities.PYPLHomeActivity: null
+  com.paypal.pyplcheckout.home.view.activities.PYPLInitiateCheckoutActivity: null
+  com.paypal.pyplcheckout.threeds.ThreeDS20Activity: null
+  com.paypal.pyplcheckout.ui.feature.home.activities.PYPLHomeActivity: null
+  com.paypal.pyplcheckout.ui.feature.home.activities.PYPLInitiateCheckoutActivity: null
+  com.paypal.pyplcheckout.ui.feature.threeds.ThreeDS20Activity: null
+variants:
+  standard:
+    sources:
+      com.paypal.checkout:android-sdk:
+      - 0.112.0
+      - 0.112.2
+      - 0.7.3
+      - 0.8.0
+      - 0.8.1
+      - 0.8.14
+      - 0.8.2
+      - 0.8.3
+      - 0.8.4
+      - 0.8.5
+      - 0.8.6
+      - 0.8.7
+      - 0.8.8
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+    allOf:
+    - class:com.paypal.pyplcheckout.flavorauth.ThirdPartyAuth

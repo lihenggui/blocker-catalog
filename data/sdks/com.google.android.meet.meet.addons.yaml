@@ -1,0 +1,12 @@
+id: com.google.android.meet.meet.addons
+name: Google Meet Add-ons
+category: collaboration
+variants:
+  standard:
+    sources:
+      com.google.android.meet:meet-addons:
+      - 2.0.0-alpha10
+    allOf:
+    - class:com.google.android.meet.addons.AddonClient
+    - class:com.google.android.meet.addons.CoDoingClient
+    - class:com.google.android.meet.addons.CoWatchingClient

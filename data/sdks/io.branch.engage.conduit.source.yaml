@@ -1,0 +1,17 @@
+id: io.branch.engage.conduit.source
+name: Branch Engage Conduit Source Provider
+category: content
+components:
+  io.branch.engage.conduit.source.internal.SourceProvider: null
+variants:
+  standard:
+    sources:
+      io.branch.engage:conduit-source:
+      - 0.2.3-pocketcasts.5
+      - 0.2.3-pocketcasts.6
+      - 0.2.3-pocketcasts.7
+      - 0.2.3-pocketcasts.9
+      - 0.2.3-source-rc.1
+      - 0.2.3-source-rc.2
+    allOf:
+    - class:io.branch.engage.conduit.source.CatalogType

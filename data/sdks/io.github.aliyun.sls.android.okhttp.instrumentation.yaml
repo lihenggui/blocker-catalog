@@ -1,0 +1,10 @@
+id: io.github.aliyun.sls.android.okhttp.instrumentation
+name: Alibaba Cloud SLS OkHttp Instrumentation
+category: telemetry
+variants:
+  standard:
+    sources:
+      io.github.aliyun-sls:android-okhttp-instrumentation:
+      - 1.1.0-beta.1
+    allOf:
+    - class:com.aliyun.sls.android.okhttp.instrumentation.internal.OkHttp3InstrumentInterceptor

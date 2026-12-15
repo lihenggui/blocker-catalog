@@ -1,0 +1,15 @@
+id: io.asgardeo.android.ui.core
+name: Asgardeo Android UI Core
+category: authentication
+components:
+  io.asgardeo.android.core.core.ui.RedirectAuthenticationManagementActivity: null
+  io.asgardeo.android.core.core.ui.RedirectUriReceiverActivity: null
+variants:
+  standard:
+    sources:
+      io.asgardeo:android.ui.core:
+      - 0.1.1
+      - 0.1.2
+      - 0.1.3
+    allOf:
+    - class:io.asgardeo.android.core.core.managers.token.TokenManager

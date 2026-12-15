@@ -1,0 +1,16 @@
+id: com.mparticle.android.core
+name: mParticle Android Core
+category: analytics
+variants:
+  api-92c1888244:
+    sources:
+      ly.iterative.mparticle:android-core:
+      - 5.14.12
+    allOf:
+    - class:com.mparticle.MParticle
+  standard:
+    sources:
+      com.mparticle:android-core:
+      - 5.70.2
+    allOf:
+    - class:com.mparticle.WrapperSdk

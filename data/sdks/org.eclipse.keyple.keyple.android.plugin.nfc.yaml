@@ -1,0 +1,16 @@
+id: org.eclipse.keyple.keyple.android.plugin.nfc
+name: Keyple Android NFC Plugin
+category: nfc
+variants:
+  api-5ed8d954f4:
+    sources:
+      org.eclipse.keyple:keyple-plugin-android-nfc-java-lib:
+      - 3.0.0
+    allOf:
+    - class:org.eclipse.keyple.plugin.android.nfc.AndroidNfcConfig
+  standard:
+    sources:
+      org.eclipse.keyple:keyple-android-plugin-nfc:
+      - 1.0.0
+    allOf:
+    - class:org.eclipse.keyple.plugin.android.nfc.AndroidNfcPlugin

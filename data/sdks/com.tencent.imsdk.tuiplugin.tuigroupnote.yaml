@@ -1,0 +1,18 @@
+id: com.tencent.imsdk.tuiplugin.tuigroupnote
+name: Tencent Group Note
+category: messaging
+components:
+  com.tencent.qcloud.tuikit.tuigroupnote.TUIGroupNoteService: null
+  com.tencent.qcloud.tuikit.tuigroupnote.classicui.page.TUIGroupNoteActivity: null
+  com.tencent.qcloud.tuikit.tuigroupnote.classicui.page.TUIGroupNoteCreatorActivity: null
+variants:
+  standard:
+    sources:
+      com.tencent.imsdk.tuiplugin:tuigroupnote:
+      - 7.1.3925
+      - 7.2.4123
+      - 7.2.4126
+      - 7.2.4146
+    allOf:
+    - class:com.tencent.qcloud.tuikit.tuigroupnote.TUIGroupNoteService
+    - class:com.tencent.qcloud.tuikit.tuigroupnote.classicui.page.TUIGroupNoteActivity

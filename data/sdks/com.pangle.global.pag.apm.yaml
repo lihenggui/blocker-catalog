@@ -1,0 +1,13 @@
+id: com.pangle.global.pag.apm
+name: Pangle APM
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      com.pangle.global:pag-apm:
+      - 2008-20250701103116
+    allOf:
+    - class:com.apm.insight.Npth
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/apm/insight/Npth;->init(Landroid/app/Application;Landroid/content/Context;Lcom/apm/insight/ICommonParams;ZZZZJ)V

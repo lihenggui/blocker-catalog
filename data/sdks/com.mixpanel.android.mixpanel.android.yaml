@@ -1,0 +1,14 @@
+id: com.mixpanel.android.mixpanel.android
+name: Mixpanel
+category: analytics
+variants:
+  standard:
+    sources:
+      com.github.aloomaio:alooma-mixpanel-android:
+      - 4.5.3
+      com.mixpanel.android:mixpanel-android:
+      - 8.2.0
+      com.mixpanel.android:mixpanel-android-experimental:
+      - 4.6.1-EXPERIMENTAL
+    allOf:
+    - class:com.mixpanel.android.mpmetrics.MixpanelAPI

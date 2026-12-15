@@ -1,0 +1,21 @@
+id: org.tensorflow.tensorflow.lite.task.text.play.services
+name: TensorFlow Lite Task Text
+category: machine-learning
+variants:
+  api-9789feae29:
+    sources:
+      org.tensorflow:tflite-task-text-play-services:
+      - 0.4.1-beta02
+    allOf:
+    - class:org.tensorflow.lite.task.gms.text.TfLiteText
+  standard:
+    sources:
+      org.tensorflow:tensorflow-lite-task-text-play-services:
+      - 0.4.4
+    allOf:
+    - class:org.tensorflow.lite.task.gms.text.qa.QuestionAnswerer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/tensorflow/lite/task/gms/text/TfLiteText;->initialize(Landroid/content/Context;)Lcom/google/android/gms/tasks/Task;
+    - route: explicit
+      entryPoint: method:Lorg/tensorflow/lite/task/gms/text/TfLiteText;->initialize(Landroid/content/Context;Lcom/google/android/gms/tflite/client/TfLiteInitializationOptions;)Lcom/google/android/gms/tasks/Task;

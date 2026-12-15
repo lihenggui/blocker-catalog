@@ -1,0 +1,22 @@
+id: me.dm7.jrengage.android.jrengage
+name: Janrain Engage
+category: social-login
+components:
+  com.janrain.android.engage.ui.JRFragmentHostActivity: null
+variants:
+  standard:
+    sources:
+      me.dm7.jrengage.android:jrengage:
+      - '3.4'
+      - '3.5'
+      - '3.6'
+      - '3.8'
+    allOf:
+    - class:com.janrain.android.engage.JREngage
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/janrain/android/Jump;->init(Landroid/content/Context;Lcom/janrain/android/JumpConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/janrain/android/Jump;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/janrain/android/Jump$TraditionalSignInType;)V
+    - route: explicit
+      entryPoint: method:Lcom/janrain/android/engage/JREngage;->initInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/janrain/android/engage/JREngageDelegate;)Lcom/janrain/android/engage/JREngage;

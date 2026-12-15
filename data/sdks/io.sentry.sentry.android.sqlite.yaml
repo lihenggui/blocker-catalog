@@ -1,0 +1,10 @@
+id: io.sentry.sentry.android.sqlite
+name: Sentry SQLite
+category: database-monitoring
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-android-sqlite:
+      - 8.16.0
+    allOf:
+    - class:io.sentry.android.sqlite.SQLiteSpanManager

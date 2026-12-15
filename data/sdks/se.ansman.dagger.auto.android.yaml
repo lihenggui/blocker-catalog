@@ -1,0 +1,24 @@
+id: se.ansman.dagger.auto.android
+name: Dagger Auto Android Startup
+category: developer-tools
+variants:
+  standard:
+    sources:
+      se.ansman.dagger.auto:android:
+      - 0.10.0
+      - 0.11.0
+      - 0.6.2
+      - 0.6.3
+      - 0.6.4
+      - 0.6.5
+      - 0.7.0
+      - 0.8.0
+      - 0.9.0
+      - 0.9.1
+      - 1.0.0
+      - 1.1.0
+    allOf:
+    - class:se.ansman.dagger.auto.android.AutoDaggerStartupInitializer
+    initialization:
+    - route: automatic
+      entryPoint: initializer:se.ansman.dagger.auto.android.AutoDaggerStartupInitializer

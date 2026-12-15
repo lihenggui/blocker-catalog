@@ -1,0 +1,16 @@
+id: com.google.android.exoplayer.extension.ima
+name: ExoPlayer IMA
+category: media
+variants:
+  standard:
+    sources:
+      com.amazon.android:extension-ima:
+      - 2.18.7
+      com.eu.mediahub.android.exoplayer:extension-ima:
+      - 2.17.1-2
+      com.github.harmonicinc-com:extension-ima:
+      - 2.13.13
+      com.google.android.exoplayer:extension-ima:
+      - 2.19.1
+    allOf:
+    - class:com.google.android.exoplayer2.ext.ima.ImaAdsLoader

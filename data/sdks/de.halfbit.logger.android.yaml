@@ -1,0 +1,13 @@
+id: de.halfbit.logger.android
+name: Halfbit Logger
+category: logging
+variants:
+  standard:
+    sources:
+      de.halfbit:logger-android:
+      - '0.8'
+    allOf:
+    - class:de.halfbit.logger.LoggerKt
+    initialization:
+    - route: explicit
+      entryPoint: method:Lde/halfbit/logger/LogKt;->initializeLogger(Lkotlin/jvm/functions/Function1;)V

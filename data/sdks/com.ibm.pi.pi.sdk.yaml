@@ -1,0 +1,14 @@
+id: com.ibm.pi.pi.sdk
+name: IBM Presence Insights SDK
+category: analytics
+components:
+  com.ibm.pisdk.PIBeaconSensorService: null
+  com.ibm.pisdk.onBootComplete: null
+variants:
+  standard:
+    sources:
+      com.ibm.pi:pi-sdk:
+      - 1.2.0
+      - 1.3.0
+    allOf:
+    - class:com.ibm.pisdk.doctypes.PIBeacon

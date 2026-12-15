@@ -1,0 +1,17 @@
+id: com.verifai.core
+name: Verifai Core
+category: identity-verification
+components:
+  com.verifai.core.VerifaiCoreActivity: null
+variants:
+  standard:
+    sources:
+      com.verifai:core:
+      - 6.0.0
+      - 6.1.0
+      - 6.1.1
+    allOf:
+    - class:com.verifai.core.InternalResultListener
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/verifai/core/pub/Verifai;->start(Landroid/content/Context;Lcom/verifai/core/pub/listeners/ResultListener;Ljava/lang/String;)V

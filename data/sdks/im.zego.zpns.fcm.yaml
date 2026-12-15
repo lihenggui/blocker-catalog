@@ -1,0 +1,13 @@
+id: im.zego.zpns.fcm
+name: ZPNs FCM
+category: push-notifications
+components:
+  im.zego.zpns_android_plugin_fcm.FCMMessageService: null
+variants:
+  standard:
+    sources:
+      im.zego:zpns-fcm:
+      - 0.2.0
+      - 2.7.0
+    allOf:
+    - class:im.zego.zpns_android_plugin_fcm.FCMPushClient

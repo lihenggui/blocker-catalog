@@ -1,0 +1,20 @@
+id: com.gojek.clickstream.clickstream.event.visualiser.ui
+name: Clickstream Event Visualiser
+category: analytics
+components:
+  clickstream.eventvisualiser.ui.internal.ui.activity.CSEvHomeActivity: null
+variants:
+  standard:
+    sources:
+      com.gojek.clickstream:clickstream-event-visualiser-ui:
+      - 0.2.40
+      - 1.0.0-alpha-1
+      - 1.0.0-alpha-10
+      - 1.0.0-alpha-11
+      - 1.0.0-prealpha-1
+      - 2.0.0-alpha-1
+      - 2.0.0-alpha-1-kk
+      - 2.0.0-alpha-test-kshitij-12
+    allOf:
+    - class:clickstream.eventvisualiser.ui.CSEventVisualiserUI
+    - class:clickstream.eventvisualiser.ui.internal.ui.activity.CSEvHomeActivity

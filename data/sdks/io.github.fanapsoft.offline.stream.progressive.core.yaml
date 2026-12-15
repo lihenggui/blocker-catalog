@@ -1,0 +1,15 @@
+id: io.github.fanapsoft.offline.stream.progressive.core
+name: Offline Stream Progressive Core
+category: media
+variants:
+  standard:
+    sources:
+      io.github.fanapsoft:offline-stream-progressive-core:
+      - 1.0.3.4
+    allOf:
+    - class:com.fanap.android.offlinestream.progressivedatasource.ProgressiveSourceHelper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/fanap/android/offlinestream/progressivedatasource/ProgressiveDataSourceHelper;->init(Landroid/content/Context;I)Lcom/fanap/android/offlinestream/progressivedatasource/ProgressiveDataSourceHelper;
+    - route: explicit
+      entryPoint: method:Lcom/fanap/android/offlinestream/progressivedatasource/ProgressiveDataSourceHelper;->init(Ljava/lang/String;)Lcom/fanap/android/offlinestream/progressivedatasource/ProgressiveDataSourceHelper;

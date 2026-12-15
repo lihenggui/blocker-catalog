@@ -1,0 +1,16 @@
+id: co.early.fore.fore.core.android.kt
+name: Fore Core
+category: utilities
+variants:
+  api-2054710c80:
+    sources:
+      co.early.fore:fore-kt-android-core:
+      - 1.6.5
+    allOf:
+    - class:co.early.fore.kt.core.ui.ViewModelObservability
+  standard:
+    sources:
+      co.early.fore:fore-core-android-kt:
+      - 1.4.9
+    allOf:
+    - class:co.early.fore.kt.core.delegate.DebugDelegateDefault

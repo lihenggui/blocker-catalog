@@ -1,0 +1,23 @@
+id: com.khalti.khalti.android
+name: Khalti
+category: payments
+components:
+  com.khalti.checkout.CheckOutActivity: null
+  com.khalti.checkout.banking.deepLinkReceiver.DeepLink: null
+variants:
+  api-7e06fa9b6c:
+    sources:
+      com.khalti:khalti-android:
+      - 2.00.02
+      - 2.01.00
+      - 2.01.01
+      - 2.01.02
+      - 2.04.00
+    allOf:
+    - class:com.khalti.checkout.api.KhaltiApi
+  api-f3a9e512a9:
+    sources:
+      com.khalti:khalti-android:
+      - 2.01.03
+    allOf:
+    - class:com.khalti.android.Khalti

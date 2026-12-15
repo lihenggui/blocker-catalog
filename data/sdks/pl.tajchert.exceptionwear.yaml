@@ -1,0 +1,23 @@
+id: pl.tajchert.exceptionwear
+name: ExceptionWear
+category: crash-reporting
+components:
+  pl.tajchert.exceptionwear.ExceptionDataListenerService: null
+  pl.tajchert.exceptionwear.ExceptionService: null
+variants:
+  api-96e0fb974b:
+    sources:
+      pl.tajchert:exceptionwear:
+      - 0.1.0
+    allOf:
+    - class:pl.tajchert.exceptionwear.ExceptionService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lpl/tajchert/exceptionwear/ExceptionWearApp;->initialize(Landroid/content/Context;)V
+  api-f1c36e20e1:
+    sources:
+      pl.tajchert:exceptionwear:
+      - 0.1.1
+      - 0.1.2
+    allOf:
+    - class:pl.tajchert.exceptionwear.ExceptionService

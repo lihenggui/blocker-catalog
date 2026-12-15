@@ -1,0 +1,17 @@
+id: com.freshworks.sdk.freshservicesupportsdk
+name: Freshworks Support SDK
+category: customer-support
+components:
+  com.freshworks.sdk.freshservicesupportsdk.helper.RequestUserPermissionActivity: null
+  com.freshworks.sdk.freshservicesupportsdk.ui.authentication.AuthenticationResultActivity: null
+  com.freshworks.sdk.freshservicesupportsdk.ui.content.ContentActivity: null
+  com.freshworks.sdk.freshservicesupportsdk.ui.content.receiver.AttachmentDownloadCompleteReceiver: null
+  com.freshworks.sdk.freshservicesupportsdk.ui.launch.LaunchActivity: null
+variants:
+  standard:
+    sources:
+      com.freshworks.sdk:freshservicesupportsdk:
+      - 1.0.0-beta01
+      - 1.0.0-beta02
+    allOf:
+    - class:com.freshworks.sdk.freshservicesupportsdk.FSSupport

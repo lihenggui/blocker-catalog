@@ -1,0 +1,20 @@
+id: io.github.derrickchanjl.imcore
+name: ThinkIM
+category: messaging
+components:
+  com.thinkcar.thinkim.core.im.receiver.ScreenBroadcastReceiver: null
+  com.thinkcar.thinkim.core.im.receiver.TimeZoneReceiver: null
+  com.thinkcar.thinkim.core.im.service.FirebaseService: null
+  com.thinkcar.thinkim.core.im.service.IMService: null
+variants:
+  standard:
+    sources:
+      io.github.derrickchanjl:IMCore:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.8
+    allOf:
+    - class:com.thinkcar.thinkim.core.im.ThinkClient

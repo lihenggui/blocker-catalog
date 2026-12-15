@@ -1,0 +1,16 @@
+id: tech.iscanner.iscanner.iscanner
+name: iScanner
+category: barcode-scanning
+variants:
+  api-f32750f593:
+    sources:
+      tech.iscanner:iscanner:
+      - '1.3'
+    allOf:
+    - class:tech.iscanner.iscanner.ScannerOverlay
+  standard:
+    sources:
+      tech.iscanner.iscanner:iscanner:
+      - '1.0'
+    allOf:
+    - class:tech.iscanner.iscanner.ScannableCamera

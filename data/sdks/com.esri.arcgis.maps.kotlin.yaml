@@ -1,0 +1,13 @@
+id: com.esri.arcgis.maps.kotlin
+name: ArcGIS Maps SDK for Kotlin
+category: mapping
+variants:
+  standard:
+    sources:
+      com.esri:arcgis-maps-kotlin:
+      - 300.1.0
+    allOf:
+    - class:com.arcgismaps.geometry.GeometryEngine
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/arcgismaps/ArcGISEnvironment;->initialize()V

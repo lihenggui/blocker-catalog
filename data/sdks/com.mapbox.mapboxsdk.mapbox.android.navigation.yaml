@@ -1,0 +1,51 @@
+id: com.mapbox.mapboxsdk.mapbox.android.navigation
+name: Mapbox Navigation SDK v5
+category: navigation
+components:
+  com.mapbox.services.android.navigation.v5.internal.navigation.NavigationService: null
+variants:
+  api-288887b4e4:
+    sources:
+      io.github.swatmobility:mapbox-android-navigation:
+      - 0.0.1-alpha.02
+      - 0.0.1-alpha.03
+      - 0.0.1-alpha.04
+      - 0.0.1-alpha.05
+      - 0.0.1-alpha.06
+      - 0.0.1-alpha.07
+      - 0.0.1-alpha.08
+      - 0.0.1-alpha.09
+      - 0.0.1-alpha.10
+      - 0.0.1-alpha.11
+      - 0.0.1-alpha.12
+      - 0.0.1-alpha.13
+      - 0.0.1-alpha.14
+      - 0.0.1-alpha.15
+      - 0.42.5
+    allOf:
+    - class:com.mapbox.services.android.navigation.v5.navigation.NavigationService
+  standard:
+    sources:
+      com.mapbox.mapboxsdk:mapbox-android-navigation:
+      - 0.32.0
+      - 0.33.0
+      - 0.33.1
+      - 0.33.2
+      - 0.34.0
+      - 0.35.0
+      - 0.36.0
+      - 0.37.0
+      - 0.38.0
+      - 0.39.0
+      - 0.40.0
+      - 0.41.0
+      - 0.42.0
+      - 0.42.1
+      - 0.42.2
+      - 0.42.3
+      - 0.42.4
+      - 0.42.5
+      - 0.42.6
+      - 0.43.0-alpha.1
+    allOf:
+    - class:com.mapbox.services.android.navigation.v5.route.RouteFetcher

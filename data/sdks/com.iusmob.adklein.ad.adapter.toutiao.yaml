@@ -1,0 +1,13 @@
+id: com.iusmob.adklein.ad.adapter.toutiao
+name: AdKlein Toutiao Adapter
+category: advertising
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad.adapter:toutiao:
+      - 2.1.0
+    allOf:
+    - class:com.iusmob.adklein.toutiao.adapter.AggrTTSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iusmob/adklein/toutiao/adapter/AggrTTSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLcom/iusmob/adklein/ad/AdKleinInitConfig;)V

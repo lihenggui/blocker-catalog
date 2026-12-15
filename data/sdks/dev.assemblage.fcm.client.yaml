@@ -1,0 +1,13 @@
+id: dev.assemblage.fcm.client
+name: FCM Client
+category: push-notifications
+components:
+  dev.assemblage.fcm.client.FcmClientMessageService: null
+variants:
+  standard:
+    sources:
+      dev.assemblage:fcm-client:
+      - 5.1.0
+      - 5.2.1
+    allOf:
+    - class:dev.assemblage.fcm.client.FcmClientHelper

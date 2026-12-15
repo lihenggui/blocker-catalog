@@ -1,0 +1,16 @@
+id: com.2c2p.pgw.sdk.helper
+name: 2C2P PGW SDK Helper
+category: payments
+components:
+  com.ccpp.pgw.sdk.helper.android.payment.deeplink.DeepLinkPayment: null
+  com.ccpp.pgw.sdk.helper.android.payment.googlepay.GooglePayPayment: null
+  com.ccpp.pgw.sdk.helper.android.payment.zalopay.ZaloPayPayment: null
+variants:
+  standard:
+    sources:
+      com.2c2p:pgw-sdk-helper:
+      - 4.1.1
+      - 4.2.0
+      - 4.2.1
+    allOf:
+    - class:com.ccpp.pgw.sdk.helper.android.core.PGWSDKHelper

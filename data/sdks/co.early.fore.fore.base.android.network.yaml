@@ -1,0 +1,24 @@
+id: co.early.fore.fore.base.android.network
+name: Fore Network Apollo
+category: networking
+variants:
+  api-960b81fac7:
+    sources:
+      co.early.fore:fore-jv-android-network:
+      - 1.6.5
+      co.early.fore:fore-network-jv:
+      - 1.4.9
+    allOf:
+    - class:co.early.fore.net.apollo.ApolloCaller
+  api-a302250a84:
+    sources:
+      co.early.fore:fore-network:
+      - 1.4.1
+    allOf:
+    - class:co.early.fore.net.apollo.CallProcessorApollo
+  standard:
+    sources:
+      co.early.fore:fore-base-android-network:
+      - 1.5.14
+    allOf:
+    - class:co.early.fore.net.apollo.ErrorHandler

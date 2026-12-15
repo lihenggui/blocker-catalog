@@ -1,0 +1,21 @@
+id: ru.yoomoney.sdk.qr.sdk.qr.sdk
+name: YooMoney QR SDK
+category: payments
+components:
+  ru.yoomoney.sdk.qr_sdk.barcodeRecognize.ui.BarcodeScannerActivity: null
+  ru.yoomoney.sdk.qr_sdk.info.ScannerInfoActivity: null
+  ru.yoomoney.sdk.qr_sdk.scanner.ui.QrScannerActivity: null
+variants:
+  standard:
+    sources:
+      ru.yoomoney.sdk.qr-sdk:qr-sdk:
+      - 0.2.0
+      - 0.3.1
+      - 0.3.2
+      - 0.3.3
+      - 0.3.4
+      - 0.4.0
+      - 0.4.1
+      - 0.4.2
+    allOf:
+    - class:ru.yoomoney.sdk.qr_sdk.YooMoneyQrSDK

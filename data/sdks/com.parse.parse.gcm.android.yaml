@@ -1,0 +1,15 @@
+id: com.parse.parse.gcm.android
+name: Parse GCM
+category: push-notifications
+components:
+  com.parse.gcm.ParseGCMJobService: null
+variants:
+  standard:
+    sources:
+      com.parse:parse-gcm-android:
+      - 1.17.0
+      - 1.17.1
+      - 1.17.2
+      - 1.17.3
+    allOf:
+    - class:com.parse.gcm.ParseGCM

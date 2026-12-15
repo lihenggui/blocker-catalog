@@ -1,0 +1,13 @@
+id: com.hinadt.hicloud.android.hinaabtest
+name: Hina ABTest
+category: analytics
+variants:
+  standard:
+    sources:
+      com.hinadt.hicloud.android:HinaABTest:
+      - 1.0.0
+    allOf:
+    - class:com.hina.analytics.abtest.HinaABTest
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hina/analytics/abtest/HinaABTest;->init(Landroid/content/Context;Lcom/hina/analytics/abtest/HinaABTestConfig;)V

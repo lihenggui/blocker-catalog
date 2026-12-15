@@ -1,0 +1,11 @@
+id: com.plutolib.plugins.network
+name: Pluto Network
+category: networking
+variants:
+  standard:
+    sources:
+      com.plutolib.plugins:network:
+      - 2.2.2
+    allOf:
+    - class:com.pluto.plugins.network.PlutoNetworkPlugin
+    - class:com.pluto.plugins.network.internal.ApiCallData

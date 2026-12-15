@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.netease.nimlib.coexist:basesdk",
+      "namespace": "com.netease.nimlib.coexist",
+      "declarations": [
+        "class:com.netease.nimlib.coexist.sdk.NIMClient"
+      ],
+      "components": [
+        "component:provider:com.netease.nimlib.coexist.ipc.NIMContentProvider",
+        "component:provider:com.netease.nimlib.coexist.ipc.NIMContentProviderV2",
+        "component:provider:com.netease.nimlib.coexist.ipc.cp.provider.PreferenceContentProvider",
+        "component:receiver:com.netease.nimlib.coexist.service.NimReceiver",
+        "component:receiver:com.netease.nimlib.coexist.service.ResponseReceiver",
+        "component:service:com.netease.nimlib.coexist.job.NIMJobService",
+        "component:service:com.netease.nimlib.coexist.push.net.HeartbeatService",
+        "component:service:com.netease.nimlib.coexist.service.NimService",
+        "component:service:com.netease.nimlib.coexist.service.NimServiceV2",
+        "component:service:com.netease.nimlib.coexist.service.ResponseService"
+      ],
+      "versions": {
+        "10.9.60": "dddeaba2f2de44db67c5c1fb540103bef4abd29a55a0eb635f4e95c4e4370673",
+        "10.9.62": "7893770a02a118827419d87445b960de6e22be2228fda2f503da0c09fde7f663"
+      }
+    },
+    {
+      "module": "com.netease.nimlib.coexist:basesdk",
+      "namespace": "com.netease.nimlib.coexist",
+      "declarations": [
+        "class:com.netease.nimlib.coexist.sdk.NIMClient"
+      ],
+      "components": [
+        "component:provider:com.netease.nimlib.coexist.ipc.NIMContentProvider",
+        "component:provider:com.netease.nimlib.coexist.ipc.cp.provider.PreferenceContentProvider",
+        "component:receiver:com.netease.nimlib.coexist.service.ResponseReceiver",
+        "component:service:com.netease.nimlib.coexist.service.NimService",
+        "component:service:com.netease.nimlib.coexist.service.ResponseService"
+      ],
+      "versions": {
+        "8.6.117": "62d537855af4bf2e297e0ed55b73409b4a281a734d81a2429356848cb928d8b5",
+        "8.6.118": "9b98e01e80c83f02b4a60249e2e01414025a47f900a696bba2eef688865e7b1d"
+      }
+    }
+  ]
+}

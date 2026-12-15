@@ -1,0 +1,17 @@
+id: com.vwo.insights
+name: VWO Insights
+category: analytics
+variants:
+  standard:
+    sources:
+      com.vwo:insights:
+      - 1.0.1
+      com.vwo:insights-flutter:
+      - 1.0.3
+      com.vwo:insights-reactnative:
+      - 1.0.3
+    allOf:
+    - class:com.vwo.insights.VWOInsights
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/vwo/insights/VWOInsights;->init(Landroid/app/Application;Lcom/vwo/insights/exposed/IVwoInitCallback;Lcom/vwo/insights/exposed/models/ClientConfiguration;)V

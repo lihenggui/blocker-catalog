@@ -1,0 +1,13 @@
+id: io.appinfra.appsferry.analytics
+name: Appsferry Analytics
+category: analytics
+variants:
+  standard:
+    sources:
+      io.appinfra:appsferry-analytics:
+      - 0.0.1-beta01
+    allOf:
+    - class:com.appsferry.analytics.AfAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appsferry/analytics/AfAnalytics;->init()V

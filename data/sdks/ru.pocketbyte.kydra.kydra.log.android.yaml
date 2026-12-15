@@ -1,0 +1,17 @@
+id: ru.pocketbyte.kydra.kydra.log.android
+name: Kydra Log
+category: logging
+variants:
+  standard:
+    sources:
+      ru.pocketbyte.kydra:kydra-log-android:
+      - 2.2.1
+      ru.pocketbyte.kydra:kydra-log-android-debug:
+      - 2.2.1
+    allOf:
+    - class:ru.pocketbyte.kydra.log.InitializableLogger
+    initialization:
+    - route: explicit
+      entryPoint: method:Lru/pocketbyte/kydra/log/InitializableLogger_InitExtensionKt;->initDefault(Lru/pocketbyte/kydra/log/InitializableLogger;Lru/pocketbyte/kydra/log/LogLevel;Ljava/util/Set;)V
+    - route: explicit
+      entryPoint: method:Lru/pocketbyte/kydra/log/InitializableLogger_InitExtensionKt;->initOrIgnore(Lru/pocketbyte/kydra/log/InitializableLogger;Lru/pocketbyte/kydra/log/Logger;)V

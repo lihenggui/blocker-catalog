@@ -1,0 +1,127 @@
+id: com.swrve.sdk.android.swrve
+name: Swrve SDK
+category: customer-engagement
+variants:
+  api-057f2f3c3c:
+    sources:
+      com.swrve.sdk.android:swrve-amazon:
+      - 10.12.0
+      - 10.13.0
+      - 10.14.0
+      - 10.15.0
+      - 10.15.1
+      - 10.16.0
+      - 11.0.0
+      - 11.1.0
+      - 11.1.1
+      - 11.1.2
+      - 11.2.0
+      - 11.3.0
+      - 11.4.0
+      - 11.4.1
+      - 11.5.0
+      - 11.6.0
+      - 11.7.0
+      - 11.8.0
+      - 11.9.0
+      - 11.9.1
+      com.swrve.sdk.android:swrve-firebase:
+      - 10.16.0
+      - 11.0.0
+      - 11.1.0
+      - 11.1.1
+      - 11.1.2
+      - 11.2.0
+      - 11.3.0
+      - 11.4.0
+      - 11.4.1
+      - 11.5.0
+      - 11.6.0
+      - 11.7.0
+      - 11.8.0
+      - 11.9.0
+      - 11.9.1
+      - 12.0.0
+      - 12.1.0
+      - 12.2.0
+      - 12.2.1
+      - 12.3.0
+    allOf:
+    - class:com.swrve.sdk.SwrveSDK
+  api-5822e9df86:
+    sources:
+      com.swrve.sdk.android:swrve-beta:
+      - 11.2.0-beta3
+      - 11.4.1-beta5
+      com.swrve.sdk.android:swrve-firebase-beta:
+      - 10.12.0-beta1
+      - 10.12.0-beta3
+      - 10.12.0-beta6
+      - 10.15.2-beta1
+      - 11.2.0-beta1
+      - 11.2.0-beta2
+      - 11.2.0-beta3
+      - 11.4.1-beta3
+      - 11.4.1-beta5
+      - 7.5.0-beta4
+      - 7.5.0-beta5
+      - 8.0.0-beta1
+      - 8.0.0-beta2
+      - 9.0.0-beta1
+      - 9.1.0-beta1
+      - 9.1.0-beta2
+      com.swrve.sdk.android:swrve-huawei-beta:
+      - 10.12.0-beta1
+      - 10.12.0-beta3
+      - 10.12.0-beta6
+      - 10.15.2-beta1
+      - 11.2.0-beta1
+      - 11.2.0-beta2
+      - 11.2.0-beta3
+      - 11.4.1-beta3
+      - 11.4.1-beta5
+      - 7.5.0-beta4
+      - 7.5.0-beta5
+      - 8.0.0-beta1
+      - 8.0.0-beta2
+      - 9.0.0-beta1
+      - 9.1.0-beta1
+      - 9.1.0-beta2
+    allOf:
+    - class:com.swrve.sdk.SwrveSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/swrve/sdk/SwrveSDKBase;->start(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lcom/swrve/sdk/SwrveSDKBase;->start(Landroid/app/Activity;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.swrve.sdk.android:swrve:
+      - 10.16.0
+      - 11.0.0
+      - 11.1.0
+      - 11.1.1
+      - 11.1.2
+      - 11.2.0
+      - 11.3.0
+      - 11.4.0
+      - 11.4.1
+      - 11.5.0
+      - 11.6.0
+      - 11.7.0
+      - 11.8.0
+      - 11.9.0
+      - 11.9.1
+      - 12.0.0
+      - 12.1.0
+      - 12.2.0
+      - 12.2.1
+      - 12.3.0
+    allOf:
+    - class:com.swrve.sdk.SwrveBase
+    - class:com.swrve.sdk.SwrveSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/swrve/sdk/SwrveSDKBase;->start(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lcom/swrve/sdk/SwrveSDKBase;->start(Landroid/app/Activity;Ljava/lang/String;)V

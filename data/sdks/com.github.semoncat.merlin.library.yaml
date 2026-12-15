@@ -1,0 +1,14 @@
+id: com.github.semoncat.merlin.library
+name: Merlin
+category: networking
+components:
+  com.novoda.merlin.receiver.ConnectivityReceiver: null
+  com.novoda.merlin.service.MerlinService: null
+variants:
+  standard:
+    sources:
+      com.github.semoncat.merlin:library:
+      - '0.5'
+    allOf:
+    - class:com.novoda.merlin.Merlin
+    - class:com.novoda.merlin.receiver.ConnectivityReceiver

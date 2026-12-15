@@ -1,0 +1,16 @@
+id: me.dmdev.premo.premo.android
+name: Premo
+category: architecture
+variants:
+  api-ceb98b9e9b:
+    sources:
+      me.dmdev.premo:premo-android-debug:
+      - 1.0.0-alpha.09
+    allOf:
+    - class:me.dmdev.premo.Premo
+  standard:
+    sources:
+      me.dmdev.premo:premo-android:
+      - 1.0.0-alpha.15
+    allOf:
+    - class:me.dmdev.premo.PmDelegate

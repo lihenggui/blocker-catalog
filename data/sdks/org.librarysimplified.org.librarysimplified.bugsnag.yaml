@@ -1,0 +1,13 @@
+id: org.librarysimplified.org.librarysimplified.bugsnag
+name: Bugsnag Integration for Library Simplified
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      org.librarysimplified:org.librarysimplified.bugsnag:
+      - 4.0.0
+    allOf:
+    - class:org.nypl.simplified.bugsnag.IfBugsnag
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/nypl/simplified/bugsnag/IfBugsnag;->init(Landroid/content/Context;Ljava/lang/String;)V

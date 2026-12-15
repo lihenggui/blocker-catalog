@@ -1,0 +1,13 @@
+id: com.soasta.mpulse.mpulse.android
+name: mPulse Android
+category: performance-monitoring
+variants:
+  standard:
+    sources:
+      com.soasta.mpulse:mpulse-android:
+      - 2.6.3
+    allOf:
+    - class:com.soasta.mpulse.android.MPulse
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/soasta/mpulse/android/MPulse;->initializeWithAPIKey(Ljava/lang/String;Ljava/net/URL;Landroid/content/Context;Lcom/soasta/mpulse/core/config/MPulseSettings;)Lcom/soasta/mpulse/android/MPulse;

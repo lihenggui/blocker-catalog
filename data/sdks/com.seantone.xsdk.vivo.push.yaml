@@ -1,0 +1,14 @@
+id: com.seantone.xsdk.vivo.push
+name: Vivo Push (xSDK)
+category: push-notifications
+components:
+  com.seantone.xsdk.vivo_push.PushMessageReceiverImpl: null
+  com.seantone.xsdk.vivo_push.VivoPushActivity: null
+variants:
+  standard:
+    sources:
+      com.seantone.xsdk:vivo_push:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.seantone.xsdk.vivo_push.PushMessageReceiverImpl

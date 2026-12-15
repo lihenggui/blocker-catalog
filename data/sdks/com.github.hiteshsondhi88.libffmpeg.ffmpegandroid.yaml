@@ -1,0 +1,19 @@
+id: com.github.hiteshsondhi88.libffmpeg.ffmpegandroid
+name: FFmpeg Android
+category: media
+variants:
+  api-e8c400305d:
+    sources:
+      org.bitbucket.yahor_makouski:custom-FFmpegAndroid:
+      - 0.2.5.5
+    allOf:
+    - class:com.github.hiteshsondhi88.libffmpeg.FFmpeg
+    - class:com.github.hiteshsondhi88.libffmpeg.FFmpegCommandExecutor
+  standard:
+    sources:
+      com.github.hiteshsondhi88.libffmpeg:FFmpegAndroid:
+      - 0.2.5
+      com.writingminds:FFmpegAndroid:
+      - 0.3.2
+    allOf:
+    - class:com.github.hiteshsondhi88.libffmpeg.FFmpeg

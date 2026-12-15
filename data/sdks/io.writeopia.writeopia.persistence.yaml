@@ -1,0 +1,16 @@
+id: io.writeopia.writeopia.persistence
+name: Writeopia Persistence
+category: database
+variants:
+  api-2deaf3c407:
+    sources:
+      com.github.leandroborgesferreira:writeopia-persistence:
+      - 0.3.0
+    allOf:
+    - class:io.writeopia.sdk.persistence.tracker.OnUpdateDocumentTracker
+  standard:
+    sources:
+      io.writeopia:writeopia-persistence:
+      - 0.4.1
+    allOf:
+    - class:io.writeopia.sdk.persistence.repository.DocumentRepositoryImpl

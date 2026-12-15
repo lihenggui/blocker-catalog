@@ -1,0 +1,21 @@
+id: com.bigossp.admob.mediation
+name: Bigo Ads AdMob Adapter
+category: advertising
+variants:
+  standard:
+    sources:
+      com.bigossp:admob-mediation:
+      - 5.3.0.0
+      com.bigossp:admob-mediation-customize:
+      - 4.0.2.0
+      com.bigossp:admob-mediation-lite:
+      - 5.0.0.1
+      com.bigossp:admob-mediation-spec:
+      - 5.3.0.0
+      com.bigossp:admob-mediation-spec-lite:
+      - 5.0.0.1
+    allOf:
+    - class:com.google.ads.mediation.bigoads.BigoAdsInitializer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/ads/mediation/bigoads/BigoAdsInitializer;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

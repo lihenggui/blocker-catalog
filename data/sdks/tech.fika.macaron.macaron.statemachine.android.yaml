@@ -1,0 +1,16 @@
+id: tech.fika.macaron.macaron.statemachine.android
+name: Macaron State Machine
+category: state-management
+variants:
+  api-ed111cd64a:
+    sources:
+      tech.fika.macaron:macaron-statemachine-android-debug:
+      - 0.1.0
+    allOf:
+    - class:tech.fika.macaron.statemachine.components.StateMachineReducer
+  standard:
+    sources:
+      tech.fika.macaron:macaron-statemachine-android:
+      - 0.1.0
+    allOf:
+    - class:tech.fika.macaron.statemachine.components.StateMachine

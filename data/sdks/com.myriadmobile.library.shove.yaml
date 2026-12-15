@@ -1,0 +1,13 @@
+id: com.myriadmobile.library.shove
+name: Shove Push Client
+category: push-notifications
+components:
+  com.myriadmobile.library.shove.ShoveBroadcastReceiver: null
+  com.myriadmobile.library.shove.ShoveIntentService: null
+variants:
+  standard:
+    sources:
+      com.myriadmobile.library:shove:
+      - 0.9.0
+    allOf:
+    - class:com.myriadmobile.library.shove.ShoveClient

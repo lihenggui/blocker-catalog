@@ -1,0 +1,15 @@
+id: io.ona.kujaku.library
+name: Kujaku
+category: maps
+components:
+  io.ona.kujaku.activities.MapActivity: null
+  io.ona.kujaku.receivers.KujakuNetworkChangeReceiver: null
+  io.ona.kujaku.services.MapboxOfflineDownloaderService: null
+  io.ona.kujaku.services.TrackingService: null
+variants:
+  standard:
+    sources:
+      io.ona.kujaku:library:
+      - 0.9.0
+    allOf:
+    - class:io.ona.kujaku.KujakuLibrary

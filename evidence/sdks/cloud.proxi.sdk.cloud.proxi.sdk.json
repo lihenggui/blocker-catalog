@@ -1,0 +1,168 @@
+{
+  "groups": [
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.location.HmsGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.receivers.OnAppUpdatedReceiver",
+        "component:receiver:cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver",
+        "component:service:cloud.proxi.sdk.services.HostApplicationInBackgroundService",
+        "component:service:cloud.proxi.sdk.services.HostApplicationInForegroundService",
+        "component:service:cloud.proxi.sdk.services.PermissionService",
+        "component:service:cloud.proxi.sdk.services.ReportEventService",
+        "component:service:cloud.proxi.sdk.services.SetAdvertisingIdentifierService",
+        "component:service:cloud.proxi.sdk.services.SetLoggingService",
+        "component:service:cloud.proxi.sdk.services.UpdateSettingsService",
+        "component:service:cloud.proxi.sdk.services.UploadAnalyticsService"
+      ],
+      "versions": {
+        "2.14.1": "fa0998c5908ffc947b4d908fdd01321283781fbcd9175af503b95c62cf7a4f18",
+        "2.14.2": "dfbba9358ab0c9dbef9ab2d78fdb803aa1a2762325f6986355fe56aa83fcd53e"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.GeofenceManager"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.location.HmsGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.receivers.OnAppUpdatedReceiver",
+        "component:receiver:cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver"
+      ],
+      "versions": {
+        "2.14.3": "e0af6bac13c6730aea575719466ba20e6cb94f4fd9fc9ba8f979790444e37537"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
+        "component:service:cloud.proxi.sdk.fcm.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
+      ],
+      "versions": {
+        "3.0.0-RC1": "41d6edfccb55a4def8115b5978f5ce9a8114d370577dd35bed1c646011aee75c",
+        "3.0.0.20": "e2324c2f464725c03a5e9b09f8540a495cf43c91942f731c5e79afbb64c4d283",
+        "3.0.0.21": "41d6edfccb55a4def8115b5978f5ce9a8114d370577dd35bed1c646011aee75c"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
+        "component:service:cloud.proxi.sdk.analytics.SendAnalyticsJob",
+        "component:service:cloud.proxi.sdk.fcm.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
+      ],
+      "versions": {
+        "3.0.1.21": "ea466f597194683cd6407b9f98e30abcfcb4133f714d6636d2cdbe26d40222c7"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:service:cloud.proxi.sdk.services.HostApplicationInBackgroundService",
+        "component:service:cloud.proxi.sdk.services.HostApplicationInForegroundService",
+        "component:service:cloud.proxi.sdk.services.PermissionService",
+        "component:service:cloud.proxi.sdk.services.ReportEventService",
+        "component:service:cloud.proxi.sdk.services.SetAdvertisingIdentifierService",
+        "component:service:cloud.proxi.sdk.services.SetLoggingService",
+        "component:service:cloud.proxi.sdk.services.UpdateSettingsService",
+        "component:service:cloud.proxi.sdk.services.UploadAnalyticsService"
+      ],
+      "versions": {
+        "3.0.10": "e5677f9e5107a3e358726646e682c40e7d28ec04e5ee639f3975e73503c2c579",
+        "3.0.11": "59402fe9d145c9810757004e491dacb131701cd7efa613964e3e66c4bd061f57",
+        "3.0.12": "9b66721f62469a429a3205af7ea32b5763d08b4fceb37e0871e4446f75af12e4",
+        "3.0.13": "3232f1519d08c131659f37c44b8f0896b6ce3f7836237d7a223dd0c7b8e516b0",
+        "3.0.14": "3232f1519d08c131659f37c44b8f0896b6ce3f7836237d7a223dd0c7b8e516b0",
+        "3.0.7": "9d6ba4fc7c221ca14770b13db05f19fb0ded8659c3861680574ca743ec6d9f9a",
+        "3.0.9": "9c9cdadb5307bcf1e1fd4efd613e8f9ef4519fe36abcbfa37370c589002317b1"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "versions": {
+        "3.0.15": "c91a9b65fcbe9f583a723824a6b825677f09c01b1af7902bcbc5ad3a84a6a728"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.analytics.LoadLayoutReceiver",
+        "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
+        "component:service:cloud.proxi.sdk.analytics.LoadLayoutJob",
+        "component:service:cloud.proxi.sdk.analytics.SendAnalyticsJob",
+        "component:service:cloud.proxi.sdk.firebase.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.location.jobs.HandleGeofenceJob",
+        "component:service:cloud.proxi.sdk.location.jobs.HandleLocationResult",
+        "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
+      ],
+      "versions": {
+        "3.0.2.21": "b808a8cdbd439af3200862c4187d16edd1edef478c39a3fe9638d320fcc0c916",
+        "3.0.3.21": "b808a8cdbd439af3200862c4187d16edd1edef478c39a3fe9638d320fcc0c916"
+      }
+    },
+    {
+      "module": "cloud.proxi.sdk:cloud.proxi.sdk",
+      "namespace": "cloud.proxi.sdk",
+      "declarations": [
+        "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.analytics.LoadLayoutReceiver",
+        "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
+        "component:service:cloud.proxi.sdk.analytics.LoadLayoutJob",
+        "component:service:cloud.proxi.sdk.analytics.SendAnalyticsJob",
+        "component:service:cloud.proxi.sdk.firebase.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
+      ],
+      "versions": {
+        "3.0.4": "5a4a4f74dc89f4ad0b1e1799bfbdfd433a10376a2020c4b0e27ab22787111210",
+        "3.0.5": "a3729bdb0da9ee9f4d67299855e1ecea4e9e976f2968d1265acdd681f2577bc1",
+        "3.0.6": "37816c768c66105a544fb0e7d868b2830f96d6750eeec32f74cdab14a922db56"
+      }
+    }
+  ]
+}

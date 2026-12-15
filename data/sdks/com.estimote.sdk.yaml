@@ -1,0 +1,39 @@
+id: com.estimote.sdk
+name: Estimote SDK
+category: beacons
+components:
+  com.estimote.mgmtsdk.connection.strategy.DeviceConnectionProviderService: null
+  com.estimote.mgmtsdk.repackaged.dfu_v0_6_1.no.nordicsemi.android.dfu.DfuBaseService: null
+  com.estimote.sdk.connection.internal.DeviceConnectionProviderService: null
+  com.estimote.sdk.repackaged.dfu_v0_6_1.no.nordicsemi.android.dfu.DfuBaseService: null
+variants:
+  api-75e1ee6118:
+    sources:
+      com.estimote:sdk:
+      - 0.10.0
+      - 0.10.1
+      - 0.10.2
+      - 0.10.3
+      - 0.10.4
+      - 0.10.5
+      - 0.10.6
+      - 0.10.7
+      - 0.10.8
+      - 0.11.0
+      - 0.11.1
+      - 0.12.0
+      - 0.13.0
+      - 0.15.0
+      - 0.16.0
+      - 0.16.1
+    allOf:
+    - class:com.estimote.sdk.BeaconManager
+  api-b8cb1f0adf:
+    sources:
+      com.estimote:sdk:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+    allOf:
+    - class:com.estimote.mgmtsdk.feature.mesh.MeshManager

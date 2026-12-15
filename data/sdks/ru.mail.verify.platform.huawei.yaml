@@ -1,0 +1,32 @@
+id: ru.mail.verify.platform.huawei
+name: Mail.ru Verify Huawei
+category: push-notifications
+components:
+  ru.mail.libverify.platform.huawei.gcm.HmsMessageHandlerService: null
+  ru.mail.libverify.platform.huawei.sms.SmsRetrieverReceiver: null
+variants:
+  standard:
+    sources:
+      ru.mail.verify:platform-huawei:
+      - 2.12.3
+      - 2.12.4
+      - 2.12.5
+      - 2.13.0
+      - 2.13.0-alpha02
+      - 2.13.0-alpha03
+      - 2.13.1
+      - 2.13.2
+      - 2.13.3
+      - 2.13.4
+      - 2.13.5
+      - 2.13.6
+      - 2.13.6-alpha01
+      - 2.14.0
+      - 2.15.0
+      - 2.15.1
+      - 2.15.2
+      - 2.16.0
+      - 2.16.1
+      - 2.16.2
+    allOf:
+    - class:ru.mail.libverify.platform.huawei.HuaweiCoreService

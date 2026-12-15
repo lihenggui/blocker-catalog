@@ -1,0 +1,16 @@
+id: pub.doric.dangle.engine
+name: Dangle
+category: graphics
+variants:
+  api-b75650f60e:
+    sources:
+      pub.doric:dangle:
+      - 0.1.16
+    allOf:
+    - class:pub.doric.dangle.library.DangleLibrary
+  standard:
+    sources:
+      pub.doric.dangle:engine:
+      - 0.1.1
+    allOf:
+    - class:pub.doric.dangle.Dangle

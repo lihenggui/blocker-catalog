@@ -1,0 +1,48 @@
+id: io.github.yongzheng7.module.logger
+name: Atom Module Logger
+category: utilities
+components:
+  com.atom.module.logger.provider.FileLogProvider: null
+  com.atom.module.logger.ui.FileLogDetailActivity: null
+  com.atom.module.logger.ui.FileLogPagerActivity: null
+variants:
+  api-03c1c40217:
+    sources:
+      io.github.yongzheng7:module-logger:
+      - 2.0.0
+      - 3.0.0
+    allOf:
+    - class:com.atom.module.logger.Logcat
+  api-a9442fd26b:
+    sources:
+      io.github.yongzheng7:module-logger:
+      - 6.0.0
+      - 7.0.0
+      - 7.0.1
+      - 7.0.2
+      - 8.0.0
+    allOf:
+    - class:com.atom.module.logger.Logger
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/atom/module/logger/Logger;->init(ZZLjava/lang/String;)V
+  api-d1655333ae:
+    sources:
+      io.github.yongzheng7:module-logger:
+      - 9.0.0
+    allOf:
+    - class:com.atom.module.logger.Logger
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/atom/module/logger/Logger;->init(Landroid/app/Application;ZZ)V
+  api-e9adbe1c27:
+    sources:
+      io.github.yongzheng7:module-logger:
+      - 4.0.0
+      - 5.0.0
+      - 5.0.1
+    allOf:
+    - class:com.atom.module.logger.Logcat
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/atom/module/logger/Logcat;->init(Ljava/lang/String;ZLjava/lang/String;)V

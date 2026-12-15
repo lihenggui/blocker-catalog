@@ -1,0 +1,15 @@
+id: com.facebook.soloader.soloader
+name: SoLoader
+category: native-loading
+variants:
+  standard:
+    sources:
+      com.facebook.soloader:soloader:
+      - 0.12.1
+    allOf:
+    - class:com.facebook.soloader.NativeDeps
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/facebook/soloader/SoLoader;->init(Landroid/content/Context;ILcom/facebook/soloader/SoFileLoader;)V
+    - route: explicit
+      entryPoint: method:Lcom/facebook/soloader/SoLoader;->init(Landroid/content/Context;Lcom/facebook/soloader/ExternalSoMapping;)V

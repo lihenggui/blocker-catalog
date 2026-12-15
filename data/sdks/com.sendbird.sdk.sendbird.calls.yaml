@@ -1,0 +1,13 @@
+id: com.sendbird.sdk.sendbird.calls
+name: Sendbird Calls
+category: communications
+variants:
+  standard:
+    sources:
+      com.sendbird.sdk:sendbird-calls:
+      - 1.12.5
+    allOf:
+    - class:com.sendbird.calls.internal.directcall.CallManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sendbird/calls/SendBirdCall;->init(Landroid/content/Context;Ljava/lang/String;)Z

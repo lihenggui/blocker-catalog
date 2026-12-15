@@ -1,0 +1,10 @@
+id: io.sentry.sentry.compose.android
+name: Sentry Compose
+category: performance-monitoring
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-compose-android:
+      - 8.16.0
+    allOf:
+    - class:io.sentry.compose.SentryModifier

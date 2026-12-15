@@ -1,0 +1,22 @@
+id: com.qq.e.gdt
+name: Tencent GDT
+category: advertising
+variants:
+  api-aa2c46e8e9:
+    sources:
+      com.iusmob.adklein.ad.third:gdt:
+      - 2.1.0
+      com.qq.e:gdt:
+      - 4.453.1323
+    allOf:
+    - class:com.qq.e.ads.AbstractAD
+  api-c48b47a969:
+    sources:
+      com.qq.e:gdt:
+      - 4.251.1121
+      - 4.351.1221
+    allOf:
+    - class:com.qq.e.ads.AbstractAD
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/qq/e/ads/cfg/GDTAD;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/qq/e/ads/cfg/GDTAD$InitListener;)V

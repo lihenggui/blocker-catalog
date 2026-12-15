@@ -1,0 +1,13 @@
+id: com.toast.android.pushsdk
+name: Toast Push SDK
+category: push-notifications
+components:
+  com.toast.android.pushsdk.richmessage.NotificationActionReceiver: null
+variants:
+  standard:
+    sources:
+      com.toast.android:pushsdk:
+      - 1.7.0
+      - 1.7.0-rc0
+    allOf:
+    - class:com.toast.android.pushsdk.PushSdk

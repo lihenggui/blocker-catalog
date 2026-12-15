@@ -1,0 +1,51 @@
+id: ch.acra.acra.core
+name: ACRA
+category: crash-reporting
+components:
+  org.acra.sender.JobSenderService: null
+  org.acra.sender.LegacySenderService: null
+variants:
+  api-b7cef42360:
+    sources:
+      com.faendir.acra:acra-core:
+      - 5.0.0-alpha10
+      - 5.0.0-alpha11
+      - 5.0.0-alpha12
+      - 5.0.0-alpha13
+      - 5.0.0-alpha14
+      - 5.0.0-alpha4
+      - 5.0.0-alpha5
+      - 5.0.0-alpha6
+      - 5.0.0-alpha7
+      - 5.0.0-rc1
+      - 5.0.0-rc2
+    allOf:
+    - class:org.acra.ACRA
+  standard:
+    sources:
+      ch.acra:acra-core:
+      - 5.10.0
+      - 5.10.0-beta03
+      - 5.10.1
+      - 5.11.0
+      - 5.11.1
+      - 5.11.2
+      - 5.11.3
+      - 5.11.4
+      - 5.12.0
+      - 5.13.1
+      - 5.14.2
+      - 5.9.0
+      - 5.9.0-rc2
+      - 5.9.1
+      - 5.9.3
+      - 5.9.5
+      - 5.9.6
+      - 5.9.7
+      - 5.9.8-beta01
+      - 5.9.8-beta02
+    allOf:
+    - class:org.acra.ACRA
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/acra/ACRA;->init(Landroid/app/Application;Lorg/acra/config/CoreConfiguration;Z)V

@@ -1,0 +1,18 @@
+id: com.squaredem.composecalendar
+name: Compose Calendar
+category: ui
+variants:
+  api-26f65b70a5:
+    sources:
+      com.seanproctor:compose-calendar-android:
+      - 1.1.0
+    allOf:
+    - class:com.squaredem.composecalendar.composable.CalendarDayKt
+  standard:
+    sources:
+      com.squaredem:composecalendar:
+      - '1.01'
+      io.github.mobile-development-group:composecalendar:
+      - 2.2.0
+    allOf:
+    - class:com.squaredem.composecalendar.ComposeCalendarKt

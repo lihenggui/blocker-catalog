@@ -1,0 +1,26 @@
+id: ir.metrix.utils.cordova
+name: Metrix Utils
+category: utilities
+variants:
+  api-123e90ab48:
+    sources:
+      ir.metrix:utils:
+      - 1.2.0-beta5
+    allOf:
+    - class:ir.metrix.utils.ManifestReader
+  standard:
+    sources:
+      ir.metrix.utils:cordova:
+      - 1.2.0-beta3
+      ir.metrix.utils:flutter:
+      - 1.2.0-beta3
+      ir.metrix.utils:metrix:
+      - 1.2.0-beta3
+      ir.metrix.utils:reactnative:
+      - 1.2.0-beta3
+      ir.metrix.utils:unity:
+      - 1.2.0-beta3
+      ir.metrix.utils:webview:
+      - 1.2.0-beta3
+    allOf:
+    - class:ir.metrix.utils.MemoryInfo

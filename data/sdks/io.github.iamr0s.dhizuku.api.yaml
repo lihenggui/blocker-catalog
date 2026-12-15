@@ -1,0 +1,13 @@
+id: io.github.iamr0s.dhizuku.api
+name: Dhizuku API
+category: device-management
+variants:
+  standard:
+    sources:
+      io.github.iamr0s:Dhizuku-API:
+      - 2.5.3
+    allOf:
+    - class:com.rosan.dhizuku.api.Dhizuku
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/rosan/dhizuku/api/Dhizuku;->init(Landroid/content/Context;)Z

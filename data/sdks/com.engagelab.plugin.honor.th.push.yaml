@@ -1,0 +1,12 @@
+id: com.engagelab.plugin.honor.th.push
+name: Honor Push
+category: push-notifications
+variants:
+  standard:
+    sources:
+      com.engagelab.plugin:honor_th_push:
+      - 5.0.1
+      com.umeng.umsdk:honor-push:
+      - 8.0.12.307
+    allOf:
+    - class:com.hihonor.push.sdk.HonorPushClient

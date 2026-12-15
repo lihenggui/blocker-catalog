@@ -1,0 +1,15 @@
+id: com.truecaller.android.sdk.truecaller.sdk
+name: Truecaller SDK
+category: identity-verification
+variants:
+  standard:
+    sources:
+      com.truecaller.android.sdk:truecaller-sdk:
+      - 3.1.0
+    allOf:
+    - class:com.truecaller.android.sdk.oAuth.TcSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/truecaller/android/sdk/legacy/TruecallerSDK;->init(Lcom/truecaller/android/sdk/legacy/TruecallerSdkScope;)V
+    - route: explicit
+      entryPoint: method:Lcom/truecaller/android/sdk/oAuth/TcSdk;->init(Lcom/truecaller/android/sdk/oAuth/TcSdkOptions;)V

@@ -1,0 +1,16 @@
+id: com.google.maps.android.places.ktx
+name: Places KTX
+category: places
+variants:
+  api-267b1a59f6:
+    sources:
+      com.google.maps.android:places-v3-ktx:
+      - 2.0.0
+    allOf:
+    - class:com.google.android.libraries.places.ktx.api.net.FindAutocompletePredictionsRequestKt
+  standard:
+    sources:
+      com.google.maps.android:places-ktx:
+      - 3.3.1
+    allOf:
+    - class:com.google.android.libraries.places.ktx.api.net.PlacesClientKt

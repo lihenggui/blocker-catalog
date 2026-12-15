@@ -1,0 +1,11 @@
+id: com.adyen.checkout.issuer.list.base
+name: Adyen Issuer List
+category: payments
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:issuer-list-base:
+      - 4.0.0-alpha02
+    allOf:
+    - class:com.adyen.checkout.issuerlist.IssuerListInputData
+    - class:com.adyen.checkout.issuerlist.IssuerModel

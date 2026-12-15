@@ -1,0 +1,28 @@
+id: cafe.adriel.voyager.voyager.transitions.android
+name: Voyager Transitions
+category: navigation
+variants:
+  api-846a44c6a9:
+    sources:
+      ca.gosyer:voyager-transitions-android-debug:
+      - 1.0.0-rc08
+      cafe.adriel.voyager:voyager-transitions-android-debug:
+      - 1.1.0-alpha03
+    allOf:
+    - class:cafe.adriel.voyager.transitions.FadeTransitionKt
+  api-a4fbdab3b8:
+    sources:
+      ca.gosyer:voyager-transitions-android:
+      - 1.0.0-rc08
+      io.github.jordond.voyager:voyager-transitions-android:
+      - 1.0.0-rc06
+      io.github.jordond.voyager:voyager-transitions-android-debug:
+      - 1.0.0-rc06
+    allOf:
+    - class:cafe.adriel.voyager.transitions.ScreenTransitionKt
+  standard:
+    sources:
+      cafe.adriel.voyager:voyager-transitions-android:
+      - 1.1.0-beta03
+    allOf:
+    - class:cafe.adriel.voyager.transitions.ScreenTransition

@@ -1,0 +1,15 @@
+id: org.mongodb.stitch.android.services.mongodb.local
+name: MongoDB Stitch Local MongoDB Service
+category: database
+components:
+  com.mongodb.stitch.android.services.mongodb.local.internal.MongoDbMobileProvider: null
+variants:
+  standard:
+    sources:
+      org.mongodb:stitch-android-services-mongodb-local:
+      - 4.0.0
+      - 4.0.0-beta-1
+      - 4.0.0-beta-3
+      - 4.0.0-beta-4
+    allOf:
+    - class:com.mongodb.stitch.android.services.mongodb.local.LocalMongoDbService

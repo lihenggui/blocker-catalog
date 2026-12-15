@@ -1,0 +1,20 @@
+id: io.github.skyjie6.itvpn
+name: ITVPN
+category: vpn
+components:
+  com.netease.libitvpn.VpnPingService: null
+  com.netease.libitvpn.activity.VpnDnsActivity: null
+  com.netease.libitvpn.downloader.DownloadFileProvider: null
+  com.netease.libitvpn.downloader.DownloadService: null
+  com.netease.libitvpn.downloader.SystemDownloadReceiver: null
+  com.netease.libitvpn.downloader.UpgradeDialogActivity: null
+  com.netease.libitvpn.downloader.UpgradePermissionDialogActivity: null
+  com.netease.libitvpn.sdk.CallbackContentProvider: null
+variants:
+  standard:
+    sources:
+      io.github.skyjie6:itvpn:
+      - 1.0.6
+    allOf:
+    - class:com.netease.libitvpn.VpnPingService
+    - class:com.netease.libitvpn.VpnState

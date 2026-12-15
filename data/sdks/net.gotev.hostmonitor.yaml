@@ -1,0 +1,13 @@
+id: net.gotev.hostmonitor
+name: Gotev Host Monitor
+category: networking
+components:
+  net.gotev.hostmonitor.ConnectivityReceiver: null
+  net.gotev.hostmonitor.HostMonitor: null
+variants:
+  standard:
+    sources:
+      net.gotev:hostmonitor:
+      - '2.0'
+    allOf:
+    - class:net.gotev.hostmonitor.HostMonitor

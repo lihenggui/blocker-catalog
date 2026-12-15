@@ -1,0 +1,23 @@
+id: com.rokid.prengine.filamat.android
+name: Filament Material Builder
+category: developer-tools
+variants:
+  api-6db9c5d86e:
+    sources:
+      com.google.android.filament:filamat-android:
+      - 1.71.5
+      com.google.android.filament:filamat-android-full:
+      - 1.4.5
+      com.google.android.filament:filamat-android-lite:
+      - 1.44.0
+    allOf:
+    - class:com.google.android.filament.filamat.MaterialBuilder
+  standard:
+    sources:
+      com.rokid.prengine:filamat-android:
+      - 1.31.4-1
+    allOf:
+    - class:com.google.android.filament.filamat.MaterialBuilder
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/android/filament/filamat/MaterialBuilder;->init()V

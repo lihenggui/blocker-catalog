@@ -1,0 +1,14 @@
+id: com.github.2ndlines.download
+name: ShipLus Download
+category: download-management
+components:
+  com.shiplus.download.BootCompletedReceiver: null
+  com.shiplus.download.DownloadProvider: null
+  com.shiplus.download.DownloadService: null
+variants:
+  standard:
+    sources:
+      com.github.2ndlines:download:
+      - 1.0.2
+    allOf:
+    - class:com.shiplus.download.DownloadFacade

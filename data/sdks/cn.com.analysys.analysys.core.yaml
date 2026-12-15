@@ -1,0 +1,67 @@
+id: cn.com.analysys.analysys.core
+name: Analysys
+category: analytics
+components:
+  com.analysys.push.HuaweiPushRevicer: null
+  com.analysys.push.HuaweiPushService: null
+  com.analysys.push.MeizuPushReceiver: null
+  com.analysys.push.VivoPushReceiver: null
+  com.analysys.push.XiaomiPushReceiver: null
+variants:
+  api-907f4bcbdd:
+    sources:
+      cn.com.analysys:analysys-core:
+      - 4.5.19
+    allOf:
+    - class:com.analysys.AnalysysAgent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/analysys/AnalysysAgent;->start(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V
+  api-f023377dd2:
+    sources:
+      cn.com.analysys:analysys-core:
+      - 4.5.10
+      - 4.5.11
+      - 4.5.12
+      - 4.5.13
+      - 4.5.13.1
+      - 4.5.14
+      - 4.5.15
+      - 4.5.16
+      - 4.5.16.4
+      - 4.5.16.6
+      - 4.5.17.7
+      - 4.5.17.8
+      - 4.5.18
+      - 4.5.3.1
+      - 4.5.4
+      - 4.5.6
+      - 4.5.7
+      - 4.5.8
+      - 4.5.9
+      cn.com.analysys:analysys_core:
+      - 4.3.8
+    allOf:
+    - class:com.analysys.AnalysysAgent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V
+  standard:
+    sources:
+      cn.com.analysys:analysys-core-easytouch:
+      - 4.4.0
+      - 4.4.2
+      - 4.4.3
+      - 4.4.4
+      - 4.4.5
+      - 4.4.5.1
+      - 4.4.5.2
+      - 4.4.5.5
+      - 4.4.5.7
+      - 4.4.6
+      - 4.4.7
+      - 4.4.8
+    allOf:
+    - class:com.analysys.AnalysysAgent

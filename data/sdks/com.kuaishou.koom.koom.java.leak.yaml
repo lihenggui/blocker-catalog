@@ -1,0 +1,20 @@
+id: com.kuaishou.koom.koom.java.leak
+name: KOOM Java Leak
+category: memory-leak-detection
+variants:
+  standard:
+    sources:
+      com.kuaishou.koom:koom-java-leak:
+      - 1.0.1
+      - 2.0.0
+      - 2.0.0-beta1
+      - 2.1.0
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      com.kuaishou.koom:koom-java-leak-static:
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+    allOf:
+    - class:com.kwai.koom.javaoom.monitor.OOMMonitor

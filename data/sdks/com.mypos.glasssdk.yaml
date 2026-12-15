@@ -1,0 +1,16 @@
+id: com.mypos.glasssdk
+name: myPOS Glass SDK
+category: payments
+variants:
+  api-b1c3fbc090:
+    sources:
+      com.mypos:myposglasssdk:
+      - 1.0.4
+    allOf:
+    - class:com.mypos.glasssdk.MyPOSRefund
+  standard:
+    sources:
+      com.mypos:glasssdk:
+      - 1.0.6
+    allOf:
+    - class:com.mypos.glasssdk.MyPOSVoid

@@ -1,0 +1,41 @@
+id: com.rokid.cooperation.remotecooperation
+name: Rokid Remote Cooperation
+category: communication
+components:
+  com.rokid.glass.mobileapp.remotecooperation.activity.CallingActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.CameraDetailActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ConferenceMainActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ConferenceSettingActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ConferenceSlamActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ContactActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ContactDetailActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.DoodleShareActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.GroupMemberActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.InviteContactActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.LoginActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ModifyPwdActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.PersonalCenterActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.RenewRemindActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.activity.ScreenShareActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.service.InConferenceService: null
+  com.rokid.glass.mobileapp.remotecooperation.service.RKHeartbeatService: null
+  com.rokid.glass.mobileapp.remotecooperation.service.ReceiveCallMessageService: null
+  com.rokid.glass.mobileapp.remotecooperation.utils.AliveJobService: null
+  com.rokid.glass.mobileapp.remotecooperation.utils.qrcode.ConferenceShareActivity: null
+  com.rokid.glass.mobileapp.remotecooperation.utils.qrcode.google.zxing.activity.CaptureActivity: null
+variants:
+  standard:
+    sources:
+      com.rokid.cooperation:remotecooperation:
+      - 0.8.0
+      - 0.8.1
+      - 0.8.2
+      - 0.8.4
+      - 0.8.5
+      - 0.8.6
+      - 0.8.7
+      - 0.8.8
+      - 0.8.9
+      - 0.9.0
+    allOf:
+    - class:com.rokid.glass.mobileapp.remotecooperation.conference.CanvasManager

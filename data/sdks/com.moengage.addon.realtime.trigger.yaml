@@ -1,0 +1,15 @@
+id: com.moengage.addon.realtime.trigger
+name: MoEngage Addon Realtime Trigger
+category: marketing
+components:
+  com.moengage.addon.trigger.DTIntentService: null
+  com.moengage.addon.trigger.DTSyncAlarmReceiver: null
+  com.moengage.addon.trigger.DTSyncJob: null
+variants:
+  standard:
+    sources:
+      com.moengage:addon-realtime-trigger:
+      - 3.3.00
+      - 3.3.01
+    allOf:
+    - class:com.moengage.addon.trigger.DTParser

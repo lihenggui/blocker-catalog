@@ -1,0 +1,14 @@
+id: tk.jamun.pickers
+name: Jamun Pickers
+category: utilities
+components:
+  tk.jamun.pickers.views.country.PickerCountryActivity: null
+  tk.jamun.pickers.views.language.PickerLanguageActivity: null
+variants:
+  standard:
+    sources:
+      tk.jamun:pickers:
+      - 0.0.1
+    allOf:
+    - class:tk.jamun.pickers.database.DBCountry
+    - class:tk.jamun.pickers.models.ModelIntentPicker

@@ -1,0 +1,15 @@
+id: co.bugfreak.bugfreak
+name: BugFreak
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      co.bugfreak:BugFreak:
+      - 1.1.7
+    allOf:
+    - class:co.bugfreak.BugFreak
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/bugfreak/BugFreak;->init()V
+    - route: explicit
+      entryPoint: method:Lco/bugfreak/Initializer;->initialize()V

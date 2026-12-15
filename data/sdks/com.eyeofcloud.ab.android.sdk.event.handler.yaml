@@ -1,0 +1,12 @@
+id: com.eyeofcloud.ab.android.sdk.event.handler
+name: Optimizely
+category: experimentation
+components:
+  com.eyeofcloud.ab.android.event_handler.EventRescheduler: null
+variants:
+  standard:
+    sources:
+      com.eyeofcloud.ab:android-sdk-event-handler:
+      - 3.13.4
+    allOf:
+    - class:com.eyeofcloud.ab.android.event_handler.DefaultEventHandler

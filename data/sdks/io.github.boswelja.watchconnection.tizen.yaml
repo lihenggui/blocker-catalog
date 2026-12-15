@@ -1,0 +1,42 @@
+id: io.github.boswelja.watchconnection.tizen
+name: Tizen Accessory SDK
+category: wearables
+variants:
+  api-45933abe26:
+    sources:
+      io.github.boswelja.watchconnection:platform-tizen-android:
+      - 6.0.0
+      - 6.0.1
+      - 6.0.2
+      - 6.0.3
+      - 6.0.4
+      - 6.0.5
+      - 6.1.0
+      io.github.boswelja.watchconnection:tizen:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 3.0.0
+      - 4.0.0
+      - 4.0.1
+      - 4.0.2
+      - 5.0.0
+      - 5.0.1
+    allOf:
+    - class:com.boswelja.watchconnection.tizen.TizenAccessoryAgent
+  api-bddcfa0b50:
+    sources:
+      io.github.boswelja.watchconnection:tizen:
+      - 0.2.2
+      - 0.3.0
+      - 0.3.1
+      - 0.3.2
+      - 0.3.3
+      - 0.3.4
+      - 0.3.5
+      - 0.3.6
+    allOf:
+    - class:com.boswelja.watchconnection.tizen.TizenConnectionHandler

@@ -1,0 +1,15 @@
+id: com.launchdarkly.launchdarkly.android.client.sdk
+name: LaunchDarkly Android SDK
+category: feature-flags
+variants:
+  standard:
+    sources:
+      com.launchdarkly:launchdarkly-android-client-sdk:
+      - 5.8.0
+    allOf:
+    - class:com.launchdarkly.sdk.android.LDClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/launchdarkly/sdk/android/LDClient;->init(Landroid/app/Application;Lcom/launchdarkly/sdk/android/LDConfig;Lcom/launchdarkly/sdk/LDContext;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lcom/launchdarkly/sdk/android/LDClient;->init(Landroid/app/Application;Lcom/launchdarkly/sdk/android/LDConfig;Lcom/launchdarkly/sdk/LDContext;I)Lcom/launchdarkly/sdk/android/LDClient;

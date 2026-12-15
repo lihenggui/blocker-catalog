@@ -1,0 +1,17 @@
+id: io.upnext.beaconcontrol.beaconcontrol
+name: BeaconControl
+category: beacons
+components:
+  io.upnext.beaconcontrol.sdk.backend.events.WebViewActivity: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconActionProcessor: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconConfigurationChangeProcessor: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconProximityChangeProcessor: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconService: null
+variants:
+  standard:
+    sources:
+      io.upnext.beaconcontrol:beaconcontrol:
+      - 1.0.0
+      - 1.0.2
+    allOf:
+    - class:io.upnext.beaconcontrol.sdk.BeaconControl

@@ -1,0 +1,22 @@
+id: com.facebook.react.react.native
+name: React Native
+category: framework
+variants:
+  api-5bf8cade37:
+    sources:
+      com.beatjs.android:react-native-core:
+      - 0.64.2.0
+      com.walmartlabs.ern:react-native:
+      - 0.68.1001
+      io.github.eafy:react-native:
+      - 6.3.2.5
+    allOf:
+    - class:com.facebook.react.ReactInstanceManager
+  standard:
+    sources:
+      com.facebook.react:react-native:
+      - 0.61.5-cometchat.2
+      com.wallee.resources:react-native:
+      - 1.0.0
+    allOf:
+    - class:com.facebook.react.ReactApplication

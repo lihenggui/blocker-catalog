@@ -1,0 +1,13 @@
+id: se.ansman.deager.android
+name: Deager Android
+category: dependency-injection
+variants:
+  standard:
+    sources:
+      se.ansman.deager:android:
+      - 0.1.0
+    allOf:
+    - class:se.ansman.deager.android.DeagerInitializer
+    initialization:
+    - route: automatic
+      entryPoint: initializer:se.ansman.deager.android.DeagerInitializer

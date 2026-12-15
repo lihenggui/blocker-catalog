@@ -1,0 +1,11 @@
+id: cn.hikyson.godeye.godeye.monitor
+name: GodEye Monitor
+category: debugging
+variants:
+  standard:
+    sources:
+      cn.hikyson.godeye:godeye-monitor:
+      - 1.7.4
+    allOf:
+    - class:cn.hikyson.godeye.monitor.GodEyeMonitor
+    - class:cn.hikyson.godeye.monitor.modules.CpuModule

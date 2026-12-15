@@ -1,0 +1,26 @@
+id: one.credify.sdk.android.sdk
+name: Credify Android SDK
+category: identity
+components:
+  one.credify.sdk.scenes.base.SDKWebViewActivity: null
+  one.credify.sdk.scenes.passport.PassportActivity: null
+variants:
+  standard:
+    sources:
+      com.github.credify-pte-ltd:android-sdk:
+      - v0.1.0
+      one.credify.sdk:android-sdk:
+      - v0.1.10
+      - v0.1.11
+      - v0.1.12
+      - v0.1.13
+      - v0.1.14
+      - v0.1.15
+      - v0.1.16
+      - v0.1.6
+      - v0.1.7
+      - v0.1.8
+      - v0.1.9
+      - v0.1.9-SN1
+    allOf:
+    - class:one.credify.sdk.CredifySDK

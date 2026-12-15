@@ -1,0 +1,117 @@
+id: cn.rongcloud.sdk.im.kit
+name: RongCloud IM Kit
+category: messaging
+components:
+  io.rong.imkit.usermanage.group.mention.GroupMentionActivity: null
+variants:
+  api-6e1a321676:
+    sources:
+      net.rongcloud.sdk:im_kit:
+      - 5.22.200
+      - 5.22.202
+    allOf:
+    - class:io.rong.imkit.GlideKitImageEngine
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/IMCenter;->init(Landroid/app/Application;Ljava/lang/String;Lio/rong/imlib/model/InitOption;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/IMCenter;->init(Landroid/app/Application;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/IMCenter;->init(Landroid/app/Application;Ljava/lang/String;ZLjava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;Lio/rong/imlib/model/InitOption;)V
+  api-7b7e27ea5d:
+    sources:
+      cn.rongcloud.private.sdk:im_kit:
+      - 5.3.3.52
+      - 5.3.3.53
+      - 5.3.3.56
+      - 5.3.3.57
+    allOf:
+    - class:io.rong.imkit.config.FeatureConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;ZLjava/lang/Boolean;)V
+  api-a8114b2136:
+    sources:
+      cn.rongcloud.private.sdk:im_kit:
+      - 5.12.0.50
+      - 5.12.0.51
+      - 5.12.0.54
+      - 5.20.0.50
+      - 5.30.0.50
+      - 5.6.2.50
+      - 5.6.2.52
+      - 5.6.2.56
+      - 5.8.1.55
+    allOf:
+    - class:io.rong.imkit.config.FeatureConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/IMCenter;->init(Landroid/app/Application;Ljava/lang/String;Lio/rong/imlib/model/InitOption;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;Lio/rong/imlib/model/InitOption;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;ZLjava/lang/Boolean;)V
+  api-cba91e8b3a:
+    sources:
+      cn.rongcloud.private.sdk:im_kit:
+      - 5.1.3
+      - 5.1.3.3
+    allOf:
+    - class:io.rong.imkit.config.FeatureConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/app/Application;Ljava/lang/String;Z)V
+  api-ee4b359226:
+    sources:
+      com.github.userswlwork:imkit:
+      - 1.0.0
+    allOf:
+    - class:io.rong.imkit.RongContext
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/RongIM;->init(Landroid/content/Context;Ljava/lang/String;)V
+  standard:
+    sources:
+      cn.rongcloud.sdk:im_kit:
+      - 5.20.0
+      - 5.32.0
+      - 5.32.1
+      - 5.32.2
+      - 5.34.0
+      - 5.34.1
+      - 5.34.2
+      - 5.36.0
+      - 5.36.1
+      - 5.36.2
+      - 5.36.3
+      - 5.36.4
+      - 5.36.5
+      - 5.38.0
+      - 5.40.0
+      - 5.40.1
+      - 5.40.2
+      - 5.42.0
+      - 5.44.0
+      - 5.44.1
+      - 5.46.0
+    allOf:
+    - class:io.rong.imkit.manager.SendImageManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imkit/IMCenter;->init(Landroid/app/Application;Ljava/lang/String;Lio/rong/imlib/model/InitOption;)V

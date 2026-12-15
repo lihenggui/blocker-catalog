@@ -1,0 +1,12 @@
+id: com.cmcim.upush.android.upush.meizu
+name: UPush Meizu
+category: push-notifications
+components:
+  com.cmcim.upush.android.sdk.meizu.receiver.UPushMeizuMessageReceiver: null
+variants:
+  standard:
+    sources:
+      com.cmcim.upush.android:upush-meizu:
+      - 2.0.0
+    allOf:
+    - class:com.cmcim.upush.android.sdk.meizu.PushClient

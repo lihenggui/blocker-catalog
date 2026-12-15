@@ -1,0 +1,10 @@
+id: com.wultra.android.sslpinning.wultra.ssl.pinning
+name: Wultra SSL Pinning
+category: network-security
+variants:
+  standard:
+    sources:
+      com.wultra.android.sslpinning:wultra-ssl-pinning:
+      - 1.5.0
+    allOf:
+    - class:com.wultra.android.sslpinning.integration.SSLPinningX509TrustManager

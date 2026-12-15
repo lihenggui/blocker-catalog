@@ -1,0 +1,13 @@
+id: io.github.crow.misia.libwebrtc.libwebrtc.ktx
+name: WebRTC Kotlin Extensions
+category: realtime-communications
+variants:
+  standard:
+    sources:
+      io.github.crow-misia.libwebrtc:libwebrtc-ktx:
+      - 1.10.0
+    allOf:
+    - class:io.github.crow_misia.webrtc.PeerConnectionFactoryKt
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/github/crow_misia/webrtc/PeerConnectionFactoryKt;->initializePeerConnectionFactory(Landroid/app/Application;ZLjava/lang/String;Lorg/webrtc/Logging$Severity;Ljava/lang/String;Lorg/webrtc/NativeLibraryLoader;)V

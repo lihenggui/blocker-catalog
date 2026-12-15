@@ -1,0 +1,15 @@
+id: io.github.watayouxiang.tio.jpush
+name: Tio JPush
+category: push-notifications
+components:
+  com.tiocloud.jpush.receiver.NewJPushReceiver: null
+  com.tiocloud.jpush.receiver.OldJPushReceiver: null
+  com.tiocloud.jpush.service.PushService: null
+variants:
+  standard:
+    sources:
+      io.github.watayouxiang.tio:jpush:
+      - 2.4.5
+      - 2.4.6
+    allOf:
+    - class:com.tiocloud.jpush.PushLauncher

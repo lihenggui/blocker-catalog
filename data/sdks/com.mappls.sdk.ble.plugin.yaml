@@ -1,0 +1,13 @@
+id: com.mappls.sdk.ble.plugin
+name: Mappls BLE Plugin
+category: location
+components:
+  com.mappls.sdk.bleplugin.BleContentProvider: null
+variants:
+  standard:
+    sources:
+      com.mappls.sdk:ble-plugin:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.mappls.sdk.bleplugin.ExternalSensor

@@ -1,0 +1,55 @@
+id: fm.bullhorn.sdk
+name: Bullhorn SDK
+category: media
+components:
+  com.carrierx.bullhorn.download.MediaDownloadService: null
+  com.carrierx.bullhorn.fcm.FCMListenerService: null
+  com.carrierx.bullhorn.media.MediaPlaybackService: null
+  com.carrierx.bullhorn.media.MediaSessionService: null
+  com.carrierx.bullhorn.media.compat.MediaSessionService: null
+  com.carrierx.bullhorn.media.compat.notification.MediaNotificationActionReceiver: null
+  com.carrierx.bullhorn.media.notification.MediaNotificationActionReceiver: null
+  com.carrierx.bullhorn.notifications.NotificationActionReceiver: null
+  com.carrierx.bullhorn.ui.activity.DownloadsActivity: null
+  com.carrierx.bullhorn.ui.activity.EpisodeDetailsActivity: null
+  com.carrierx.bullhorn.ui.activity.FavoritesActivity: null
+  com.carrierx.bullhorn.ui.activity.FollowedUsersActivity: null
+  com.carrierx.bullhorn.ui.activity.NotificationsActivity: null
+  com.carrierx.bullhorn.ui.activity.PlayerActivity: null
+  com.carrierx.bullhorn.ui.activity.PlayerChatActivity: null
+  com.carrierx.bullhorn.ui.activity.PlayerQuestionsActivity: null
+  com.carrierx.bullhorn.ui.activity.RecentSearchActivity: null
+  com.carrierx.bullhorn.ui.activity.WebActivity: null
+  com.carrierx.bullhorn.ui.activity.userprofile.UserProfileActivity: null
+  com.carrierx.bullhorn.ui.main.MainActivity: null
+  com.carrierx.bullhorn.ui.player.PlayerActivity: null
+variants:
+  standard:
+    sources:
+      fm.bullhorn:sdk:
+      - 0.0.163
+      - 0.0.164
+      - 0.0.165
+      - 0.0.166
+      - 0.0.167
+      - 0.0.168
+      - 0.0.169
+      - 0.0.170
+      - 0.0.171
+      - 0.0.172
+      - 0.0.174
+      - 0.0.175
+      - 0.0.176
+      - 0.0.177
+      - 0.0.178
+      - 0.0.179
+      - 0.0.180
+      - 0.0.181
+      - 0.0.182
+      - 0.0.183
+      - 0.0.76
+    allOf:
+    - class:com.carrierx.bullhorn.sdk.BullhornSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/carrierx/bullhorn/sdk/BullhornSdk;->initialize(Landroid/content/Context;Lcom/carrierx/bullhorn/sdk/BullhornSdkConfiguration;)V

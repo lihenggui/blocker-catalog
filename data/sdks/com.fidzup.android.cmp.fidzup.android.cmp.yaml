@@ -1,0 +1,17 @@
+id: com.fidzup.android.cmp.fidzup.android.cmp
+name: Fidzup CMP
+category: consent-management
+components:
+  com.fidzup.android.cmp.activity.ConsentToolActivity: null
+  com.fidzup.android.cmp.activity.ConsentToolPreferencesActivity: null
+  com.fidzup.android.cmp.activity.PrivacyPolicyActivity: null
+  com.fidzup.android.cmp.activity.PurposeActivity: null
+  com.fidzup.android.cmp.activity.VendorActivity: null
+  com.fidzup.android.cmp.activity.VendorListActivity: null
+variants:
+  standard:
+    sources:
+      com.fidzup.android.cmp:fidzup-android-cmp:
+      - 1.0.0
+    allOf:
+    - class:com.fidzup.android.cmp.manager.ConsentManager

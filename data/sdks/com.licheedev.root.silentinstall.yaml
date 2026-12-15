@@ -1,0 +1,12 @@
+id: com.licheedev.root.silentinstall
+name: LicheeDev Root Silent Install
+category: app-installation
+components:
+  com.licheedev.silentinstall.ApkInstalledReceiver: null
+variants:
+  standard:
+    sources:
+      com.licheedev:root-silentinstall:
+      - 1.0.2
+    allOf:
+    - class:com.licheedev.silentinstall.SilentInstall

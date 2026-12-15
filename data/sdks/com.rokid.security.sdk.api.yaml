@@ -1,0 +1,13 @@
+id: com.rokid.security.sdk.api
+name: Rokid Security SDK
+category: security
+variants:
+  standard:
+    sources:
+      com.rokid.security:sdk.api:
+      - 1.0.0
+    allOf:
+    - class:com.rokid.security.sdk.api.SecuritySDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/rokid/security/sdk/api/SecuritySDK;->initSDK(Lcom/rokid/security/sdk/api/engine/bean/EngineParam;Lkotlin/jvm/functions/Function1;)V

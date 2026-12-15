@@ -1,0 +1,13 @@
+id: com.guardanis.daily.alarm.service
+name: Daily Alarm Service
+category: utilities
+components:
+  com.guardanis.alarms.DailyAlarmKillMediaPlaybackReceiver: null
+  com.guardanis.alarms.DailyAlarmWakeUpReceiver: null
+variants:
+  standard:
+    sources:
+      com.guardanis:daily-alarm-service:
+      - 1.0.0
+    allOf:
+    - class:com.guardanis.alarms.DailyAlarmService

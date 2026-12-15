@@ -1,0 +1,20 @@
+id: io.github.watayouxiang.tio.account
+name: Tio Account
+category: authentication
+components:
+  com.tiocloud.account.feature.account.AccountActivity: null
+  com.tiocloud.account.feature.bind_phone.BindPhoneActivity: null
+  com.tiocloud.account.feature.login.LoginActivity: null
+  com.tiocloud.account.feature.login_sms.SmsLoginActivity: null
+  com.tiocloud.account.feature.phone_modify.ModifyPhoneActivity: null
+  com.tiocloud.account.feature.register.RegisterActivity: null
+  com.tiocloud.account.feature.retrieve_pwd.RetrievePwdActivity: null
+  com.tiocloud.account.feature.t_bind_phone.TBindPhoneActivity: null
+  com.tiocloud.account.feature.unregister.UnregisterActivity: null
+variants:
+  standard:
+    sources:
+      io.github.watayouxiang.tio:account:
+      - 2.4.5
+    allOf:
+    - class:com.tiocloud.account.TioAccount

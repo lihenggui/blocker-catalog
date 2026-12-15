@@ -1,0 +1,38 @@
+id: com.wonderpush.wonderpush.android.sdk
+name: WonderPush
+category: push-notifications
+components:
+  com.wonderpush.sdk.ConfigurationChangedReceiver: null
+  com.wonderpush.sdk.PromptActivity: null
+  com.wonderpush.sdk.WonderPushFileProvider: null
+  com.wonderpush.sdk.WonderPushInitProvider: null
+  com.wonderpush.sdk.WonderPushNotificationTrackingReceiver: null
+  com.wonderpush.sdk.WonderPushResourcesService: null
+  com.wonderpush.sdk.WonderPushService: null
+variants:
+  standard:
+    sources:
+      com.wonderpush:wonderpush-android-sdk:
+      - 4.0.7
+      - 4.0.8
+      - 4.1.0
+      - 4.1.1
+      - 4.1.2
+      - 4.1.3
+      - 4.1.4
+      - 4.1.5
+      - 4.2.0
+      - 4.3.0
+      - 4.3.1
+      - 4.3.2
+      - 4.3.3
+      - 4.3.4
+      - 4.3.5
+      - 4.4.0
+      - 4.4.1
+      - 4.5.0
+      - 4.6.0
+      - 4.7.0
+    allOf:
+    - class:com.wonderpush.sdk.InstallationManager
+    - class:com.wonderpush.sdk.PresenceManager

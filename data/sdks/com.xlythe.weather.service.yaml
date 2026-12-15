@@ -1,0 +1,21 @@
+id: com.xlythe.weather.service
+name: Weather Service
+category: weather
+components:
+  com.xlythe.service.weather.OpenWeatherService: null
+  com.xlythe.service.weather.UpdateReceiver: null
+  com.xlythe.service.weather.WeatherUndergroundService: null
+variants:
+  standard:
+    sources:
+      com.xlythe:weather-service:
+      - '2.1'
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5
+      - 2.1.6
+      - 2.1.7
+    allOf:
+    - class:com.xlythe.service.weather.WeatherService

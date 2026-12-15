@@ -1,0 +1,34 @@
+id: cloud.ez.push.sdk
+name: EZPush
+category: push-notifications
+components:
+  cloud.ezpush.android.EzPushReceivePushService: null
+  cloud.ezpush.android.NotificationsEventReceiver: null
+  cloud.ezpush.android.activity.PairingDeviceActivity: null
+  cloud.ezpush.android.activity.TrampolineActivity: null
+variants:
+  standard:
+    sources:
+      cloud.ez-push:sdk:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+      - 3.1.0
+      - 3.1.1
+      - 4.0.0
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.0.4
+      - 4.0.5
+      - 4.1.0
+      - 4.2.0
+      - 4.3.0
+      - 4.4.0
+      - 4.5.1
+      - 4.5.2
+      - 4.5.3
+      - 4.5.4
+    allOf:
+    - class:cloud.ezpush.android.EZPush

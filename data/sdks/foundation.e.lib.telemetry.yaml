@@ -1,0 +1,13 @@
+id: foundation.e.lib.telemetry
+name: e Foundation Telemetry
+category: analytics
+variants:
+  standard:
+    sources:
+      foundation.e.lib:telemetry:
+      - 1.0.3-release
+    allOf:
+    - class:foundation.e.lib.telemetry.Telemetry
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfoundation/e/lib/telemetry/Telemetry;->init(Ljava/lang/String;Landroid/app/Application;Z)V

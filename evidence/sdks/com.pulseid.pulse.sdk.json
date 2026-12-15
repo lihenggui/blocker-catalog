@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.pulseid:pulse-sdk",
+      "namespace": "com.pulseid.sdk",
+      "declarations": [
+        "class:com.pulseid.sdk.PulseSdk"
+      ],
+      "components": [
+        "component:activity:com.pulseid.sdk.activities.CampaignWebView",
+        "component:receiver:com.pulseid.sdk.jobs.LocationUpdateBroadcastReceiver",
+        "component:receiver:com.pulseid.sdk.services.BootCompletedIntentReceiver",
+        "component:receiver:com.pulseid.sdk.services.GeofenceEventBroadcastReceiver",
+        "component:receiver:com.pulseid.sdk.services.NotificationClickBroadcastReceiver",
+        "component:service:com.pulseid.sdk.services.BeaconService",
+        "component:service:com.pulseid.sdk.services.ConfigService",
+        "component:service:com.pulseid.sdk.services.EventService",
+        "component:service:com.pulseid.sdk.services.GeofenceTransitionsService",
+        "component:service:com.pulseid.sdk.services.GeofencingService",
+        "component:service:com.pulseid.sdk.services.NotificationService",
+        "component:service:com.pulseid.sdk.services.SegmentService"
+      ],
+      "versions": {
+        "5.0.0": "497e6ca45efce07f25aade294ba6a015e7750ebbfa262994e7438379ad7f2686",
+        "5.0.1": "a5639cb45054838b6dfcb1bb3fbed3e55c5743d57806304556bce75f45699526",
+        "5.1.0": "1ded5659fe27825b45a394b11cb191c8d70596e3ff75a8a19d2c8be08dc9d3d8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+id: com.heartlandpaymentsystems.globalpayments.bbpos
+name: Global Payments BBPOS
+category: payments
+variants:
+  standard:
+    sources:
+      com.heartlandpaymentsystems:globalpayments-bbpos:
+      - 1.0.7
+      com.heartlandpaymentsystems:heartland-bbpos:
+      - 1.0.7
+    allOf:
+    - class:com.tsys.payments.hardware.bbpos.BbposControllerFactory

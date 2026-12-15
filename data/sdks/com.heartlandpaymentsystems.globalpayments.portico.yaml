@@ -1,0 +1,12 @@
+id: com.heartlandpaymentsystems.globalpayments.portico
+name: Global Payments Portico
+category: payments
+variants:
+  standard:
+    sources:
+      com.heartlandpaymentsystems:globalpayments-portico:
+      - 1.0.16
+      com.heartlandpaymentsystems:heartland-portico:
+      - 1.0.16
+    allOf:
+    - class:com.tsys.payments.host.portico.PorticoGatewayController

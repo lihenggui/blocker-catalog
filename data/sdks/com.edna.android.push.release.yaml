@@ -1,0 +1,12 @@
+id: com.edna.android.push.release
+name: EDNA Push
+category: push-notifications
+variants:
+  standard:
+    sources:
+      com.edna.android:push-debug:
+      - 3.12.1
+      com.edna.android:push-release:
+      - 3.12.1
+    allOf:
+    - class:com.edna.android.push.PushUI

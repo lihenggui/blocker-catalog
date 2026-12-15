@@ -1,0 +1,42 @@
+id: com.applivery.applivery.sdk
+name: Applivery
+category: app-distribution
+components:
+  com.applivery.android.sdk.AppliveryFileProvider: null
+  com.applivery.android.sdk.feedback.FeedbackActivity: null
+  com.applivery.android.sdk.feedback.FeedbackSelectorActivity: null
+  com.applivery.android.sdk.feedback.video.MediaProjectionActivity: null
+  com.applivery.android.sdk.feedback.video.recorder.ScreenRecorderService: null
+  com.applivery.android.sdk.feedback.video.recorder.StopScreenRecordingNotificationReceiver: null
+  com.applivery.android.sdk.login.LoginActivity: null
+  com.applivery.android.sdk.login.RedirectUriReceiverActivity: null
+  com.applivery.android.sdk.updates.DownloadBuildService: null
+  com.applivery.android.sdk.updates.ForceUpdateActivity: null
+  com.applivery.android.sdk.updates.SuggestedUpdateActivity: null
+variants:
+  standard:
+    sources:
+      com.applivery:applivery-sdk:
+      - 4.0.0
+      - 4.1.0
+      - 4.1.1
+      - 4.2.0
+      - 4.2.1
+      - 4.2.2
+      - 4.3.0
+      - 4.4.0
+      - 4.4.1
+      - 4.4.2
+      - 4.5.0
+      - 4.6.0
+      - 4.7.0
+      - 4.7.0-RC1
+      - 4.8.0
+      - 4.8.0-RC1
+      - 4.9.0
+      - 4.9.0-RC1
+      - 5.0.0
+      - 5.0.0-RC1
+    allOf:
+    - class:com.applivery.android.sdk.AppliverySdk
+    - class:com.applivery.android.sdk.domain.usecases.GetAppConfig

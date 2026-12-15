@@ -1,0 +1,13 @@
+id: com.cloudfiveapp.push.android
+name: CloudFive Push
+category: push-notifications
+components:
+  com.cloudfiveapp.push.FCMIntentService: null
+variants:
+  standard:
+    sources:
+      com.cloudfiveapp:push-android:
+      - 1.2.0
+      - 1.3.0
+    allOf:
+    - class:com.cloudfiveapp.push.CloudFivePush

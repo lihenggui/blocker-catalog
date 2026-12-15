@@ -1,0 +1,13 @@
+id: com.huawei.hms.hianalytics
+name: Huawei Analytics
+category: analytics
+components:
+  com.huawei.hms.analytics.provider.AnalyticsInitializeProvider: null
+  com.huawei.hms.analytics.receiver.HiAnalyticsSvcEvtReceiver: null
+variants:
+  standard:
+    sources:
+      com.huawei.hms:hianalytics:
+      - 6.12.0.301
+    allOf:
+    - class:com.huawei.hms.analytics.type.HALogConfig

@@ -1,0 +1,25 @@
+id: com.zoho.salesiq.mobilisten
+name: Zoho SalesIQ
+category: customer-support
+components:
+  com.zoho.livechat.android.NotificationDeleteReceiver: null
+  com.zoho.livechat.android.ViewBotCardImageActivity: null
+  com.zoho.livechat.android.modules.brand.ui.activities.SupportActivity: null
+  com.zoho.livechat.android.modules.calls.domain.activities.CallActivity: null
+  com.zoho.livechat.android.modules.common.ui.activities.PreChatFormActivity: null
+  com.zoho.livechat.android.modules.conversations.ui.activities.ConversationsActivity: null
+  com.zoho.livechat.android.modules.knowledgebase.ui.activities.SelfServiceActivity: null
+  com.zoho.livechat.android.modules.messages.ui.activities.MobilistenImageViewerActivity: null
+  com.zoho.livechat.android.modules.notifications.ui.activities.NotificationReceiverActivity: null
+  com.zoho.livechat.android.provider.MobilistenFileProvider: null
+  com.zoho.livechat.android.provider.ZohoLDContentProvider: null
+  com.zoho.livechat.android.ui.activities.ChatActivity: null
+  com.zoho.livechat.android.ui.activities.ResourceActivity: null
+variants:
+  standard:
+    sources:
+      com.zoho.salesiq:mobilisten:
+      - 9.0.2
+    allOf:
+    - class:com.zoho.livechat.android.NotificationService
+    - class:com.zoho.livechat.android.modules.calls.data.remote.CallApiService

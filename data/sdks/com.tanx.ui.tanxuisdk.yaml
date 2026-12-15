@@ -1,0 +1,24 @@
+id: com.tanx.ui.tanxuisdk
+name: Tanx UI SDK
+category: advertising
+variants:
+  api-7166c35d12:
+    sources:
+      com.tanx:TanxUISDK:
+      - 3.7.17
+    allOf:
+    - class:com.alimm.tanx.ui.TanxSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+  standard:
+    sources:
+      com.tanx.ui:TanxUISDK:
+      - 1.0.12
+    allOf:
+    - class:com.alimm.tanx.ui.TanxSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/ui/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V

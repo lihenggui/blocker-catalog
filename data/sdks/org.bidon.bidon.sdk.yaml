@@ -1,0 +1,13 @@
+id: org.bidon.bidon.sdk
+name: Bidon
+category: advertising
+variants:
+  standard:
+    sources:
+      org.bidon:bidon-sdk:
+      - 0.4.25-alpha.2
+    allOf:
+    - class:org.bidon.sdk.BidonSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/bidon/sdk/BidonSdk;->initialize(Landroid/content/Context;Ljava/lang/String;)V

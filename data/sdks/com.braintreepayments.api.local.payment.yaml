@@ -1,0 +1,10 @@
+id: com.braintreepayments.api.local.payment
+name: Braintree Local Payments
+category: payments
+variants:
+  standard:
+    sources:
+      com.braintreepayments.api:local-payment:
+      - 5.13.0
+    allOf:
+    - class:com.braintreepayments.api.localpayment.LocalPaymentClient

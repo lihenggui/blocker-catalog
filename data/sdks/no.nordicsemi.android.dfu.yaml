@@ -1,0 +1,18 @@
+id: no.nordicsemi.android.dfu
+name: Nordic DFU
+category: firmware-update
+variants:
+  api-6b9fc4567d:
+    sources:
+      com.github.comthings:dfu:
+      - 0.0.2
+    allOf:
+    - class:no.nordicsemi.android.dfu.DfuServiceInitiator
+  standard:
+    sources:
+      com.github.bayounesamine:dfu:
+      - 0.0.8
+      no.nordicsemi.android:dfu:
+      - 2.9.0
+    allOf:
+    - class:no.nordicsemi.android.dfu.DfuBaseService

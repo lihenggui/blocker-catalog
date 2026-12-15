@@ -1,0 +1,14 @@
+id: io.github.kaustubhpatange.app.updater
+name: App Updater
+category: utilities
+components:
+  com.kpstv.app_updater.UpdaterInitializer: null
+variants:
+  standard:
+    sources:
+      io.github.kaustubhpatange:app-updater:
+      - '1.0'
+      - '1.1'
+      - '1.2'
+    allOf:
+    - class:com.kpstv.app_updater.Verifier

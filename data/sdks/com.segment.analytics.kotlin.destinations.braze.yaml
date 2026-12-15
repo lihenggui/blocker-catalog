@@ -1,0 +1,12 @@
+id: com.segment.analytics.kotlin.destinations.braze
+name: Segment Braze Destination
+category: analytics
+variants:
+  standard:
+    sources:
+      com.braze:braze-segment-kotlin:
+      - 3.0.0
+      com.segment.analytics.kotlin.destinations:braze:
+      - 1.0.1
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.braze.BrazeDestination

@@ -1,0 +1,34 @@
+id: io.mehow.squashit.timber
+name: Squash It Timber Integration
+category: logging
+components:
+  io.mehow.squashit.timber.SquashItTimberInitializer: null
+variants:
+  standard:
+    sources:
+      io.mehow.squashit:timber:
+      - 0.3.3
+      - 0.3.4
+      - 0.3.5
+      - 0.4.0
+      - 0.4.1
+      - 0.4.2
+      - 0.4.3
+      - 0.5.0
+      - 0.6.0
+      - 0.6.1
+      - 0.6.2
+      - 0.6.3
+      - 0.7.0
+      - 0.7.1
+      - 0.7.2
+      - 0.7.3
+      - 0.7.4
+      - 0.7.5
+      - 0.7.6
+      - 0.7.7
+    allOf:
+    - class:io.mehow.squashit.timber.SquashItTimberTree
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:io.mehow.squashit.timber.SquashItTimberInitializer

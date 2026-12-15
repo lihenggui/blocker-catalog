@@ -1,0 +1,12 @@
+id: com.github.dementhius.battlenet.oauth2
+name: Battle.net OAuth2
+category: authentication
+components:
+  com.dementh.lib.battlenet_oauth2.activities.BnOAuthAccessTokenActivity: null
+variants:
+  standard:
+    sources:
+      com.github.dementhius:battlenet-oauth2:
+      - 0.0.2
+    allOf:
+    - class:com.dementh.lib.battlenet_oauth2.connections.BnOAuth2Helper

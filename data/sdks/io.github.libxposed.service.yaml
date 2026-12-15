@@ -1,0 +1,13 @@
+id: io.github.libxposed.service
+name: LibXposed Service
+category: developer-tools
+components:
+  io.github.libxposed.service.XposedProvider: null
+variants:
+  standard:
+    sources:
+      io.github.libxposed:service:
+      - 101.0.0
+      - 102.0.0
+    allOf:
+    - class:io.github.libxposed.service.XposedService

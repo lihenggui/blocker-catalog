@@ -1,0 +1,17 @@
+id: com.clevertap.android.clevertap.directcall.sdk
+name: CleverTap Direct Call
+category: communications
+components:
+  com.clevertap.android.directcall.fcm.FcmSigSockService: null
+  com.clevertap.android.directcall.receivers.CallNotificationActionReceiver: null
+  com.clevertap.android.directcall.receivers.PhoneStateReceiver: null
+  com.clevertap.android.directcall.services.CallNotificationService: null
+  com.clevertap.android.directcall.services.JobSchedulerSocketService: null
+  com.clevertap.android.directcall.ui.DirectCallingActivity: null
+variants:
+  standard:
+    sources:
+      com.clevertap.android:clevertap-directcall-sdk:
+      - 0.0.1
+    allOf:
+    - class:com.clevertap.android.directcall.DCCoreFactory

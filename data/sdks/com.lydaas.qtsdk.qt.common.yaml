@@ -1,0 +1,28 @@
+id: com.lydaas.qtsdk.qt.common
+name: Umeng Common SDK
+category: analytics
+variants:
+  api-ce880fa5f3:
+    sources:
+      com.umeng.umsdk:common:
+      - 9.8.5
+    allOf:
+    - class:com.umeng.commonsdk.UMInnerImpl
+  api-df57e4865b:
+    sources:
+      com.umeng.umsdk:qt-common:
+      - 1.4.8.P
+    allOf:
+    - class:com.umeng.commonsdk.UMConfigure
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+  standard:
+    sources:
+      com.lydaas.qtsdk:qt-common:
+      - 1.6.1.P
+    allOf:
+    - class:com.umeng.commonsdk.QtConfigure
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V

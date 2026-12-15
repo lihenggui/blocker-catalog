@@ -1,0 +1,42 @@
+id: com.lydaas.qtsdk.apm.crash
+name: Umeng Crash
+category: crash-reporting
+variants:
+  api-bc7af9f7ce:
+    sources:
+      com.umeng.umsdk:apm:
+      - 1.8.1
+      - 1.9.0
+      - 1.9.1
+      - 1.9.10
+      - 1.9.11
+      - 1.9.12
+      - 1.9.13
+      - 1.9.2
+      - 1.9.3
+      - 1.9.4
+      - 1.9.5
+      - 1.9.8
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.6
+      - 2.0.8
+      - 2.1.0
+      com.umeng.umsdk:apm-crash:
+      - 1.5.2.1.0.0.3_pv
+      com.umeng.umsdk:crash:
+      - 0.0.5
+    allOf:
+    - class:com.umeng.umcrash.UMCrash
+  standard:
+    sources:
+      com.lydaas.qtsdk:apm-crash:
+      - 2.0.1
+    allOf:
+    - class:com.umeng.umcrash.UMCrash
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/umeng/umcrash/UMCrash;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

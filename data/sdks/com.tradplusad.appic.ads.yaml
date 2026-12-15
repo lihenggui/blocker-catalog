@@ -1,0 +1,30 @@
+id: com.tradplusad.appic.ads
+name: Appic Ads
+category: advertising
+components:
+  com.ap.android.trunk.sdk.ad.activity.APADViewActivity: null
+  com.ap.android.trunk.sdk.ad.activity.APDialogActivity: null
+  com.ap.android.trunk.sdk.ad.activity.APIVideoADActivity: null
+  com.ap.android.trunk.sdk.ad.provider.AppicAdProvider: null
+  com.ap.android.trunk.sdk.ad.service.DownloadService: null
+  com.ap.android.trunk.sdk.ad.wrapper.ks.KsFileProvider: null
+  com.ap.android.trunk.sdk.core.utils.MPSharedPreferences: null
+  com.ap.android.trunk.sdk.core.utils.PermissionAct: null
+  com.ap.android.trunk.sdk.debug.activity.APADDebugActivity: null
+  com.ap.android.trunk.sdk.debug.activity.APADDebugRunActivity: null
+  com.ap.android.trunk.sdk.debug.activity.APCoreDebugActivity: null
+  com.ap.android.trunk.sdk.dynamic.DynamicProvider: null
+  com.ap.android.trunk.sdk.tick.bridge.proxy.ProxyActivity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:appic-ads:
+      - 4.5.7.0
+      - 4.5.7.4
+      - 5.0.11.38
+      - 5.0.7.8
+      - 5.0.9.14
+      - 5.1.0.10
+      - 5.1.0.24
+    allOf:
+    - class:com.ap.android.trunk.sdk.core.APSDK

@@ -1,0 +1,16 @@
+id: io.appmetrica.analytics.push.plugin.adapter
+name: Yandex AppMetrica Push Plugin Adapter
+category: push-notifications
+components:
+  io.appmetrica.analytics.push.plugin.adapter.internal.AppMetricaPushPluginMessagingService: null
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:push-plugin-adapter:
+      - 3.2.0
+      - 3.3.0
+      - 4.0.0
+      - 4.1.1
+      - 4.2.1
+    allOf:
+    - class:io.appmetrica.analytics.push.plugin.adapter.internal.AppMetricaPushPluginMessagingService

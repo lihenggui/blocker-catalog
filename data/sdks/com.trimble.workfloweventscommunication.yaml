@@ -1,0 +1,14 @@
+id: com.trimble.workfloweventscommunication
+name: Trimble Workflow Events Communication
+category: workflow
+components:
+  com.trimble.ttm.workfloweventscommunication.service.WorkflowEventsCommunicationService: null
+variants:
+  standard:
+    sources:
+      com.trimble:workfloweventscommunication:
+      - 2.1.1
+      - 2.1.3
+      - 3.0.0
+    allOf:
+    - class:com.trimble.ttm.workfloweventscommunication.manager.WorkflowEventListenerManager

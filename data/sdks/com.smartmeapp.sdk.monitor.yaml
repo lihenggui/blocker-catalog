@@ -1,0 +1,16 @@
+id: com.smartmeapp.sdk.monitor
+name: Smartme Analytics Monitor
+category: analytics
+components:
+  com.smartme.analytics.monitor.components.receivers.BootReceiver: null
+  com.smartme.analytics.monitor.components.services.AppUsageService: null
+  com.smartme.analytics.monitor.components.services.AudioListenerService: null
+  com.smartme.analytics.monitor.components.services.LocationUpdatesService: null
+  com.smartme.analytics.monitor.components.services.RegisterReceiverService: null
+variants:
+  standard:
+    sources:
+      com.smartmeapp.sdk:monitor:
+      - 0.1.0
+    allOf:
+    - class:com.smartme.analytics.monitor.Monitor

@@ -1,0 +1,13 @@
+id: im.zego.zpns.xiaomi
+name: ZPNs Xiaomi
+category: push-notifications
+components:
+  im.zego.zpns_android_plugin_xiaomi.XiaoMiMessageReceiver: null
+variants:
+  standard:
+    sources:
+      im.zego:zpns-xiaomi:
+      - 2.7.0
+      - 2.7.1
+    allOf:
+    - class:im.zego.zpns_android_plugin_xiaomi.XiaoMiPushClient

@@ -1,0 +1,13 @@
+id: id.unify.sdk.sdk.gaitauth
+name: UnifyID GaitAuth
+category: authentication
+variants:
+  standard:
+    sources:
+      id.unify.sdk:sdk-gaitauth:
+      - 1.6.7
+    allOf:
+    - class:id.unify.sdk.gaitauth.GaitAuth
+    initialization:
+    - route: explicit
+      entryPoint: method:Lid/unify/sdk/gaitauth/GaitAuth;->initialize(Landroid/content/Context;Lid/unify/sdk/core/UnifyIDConfig;)V

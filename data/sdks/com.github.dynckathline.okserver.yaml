@@ -1,0 +1,18 @@
+id: com.github.dynckathline.okserver
+name: OkServer
+category: file-transfer
+variants:
+  api-0aa5a80436:
+    sources:
+      com.github.kaxi4it:okserverLzy:
+      - 2.0.5
+    allOf:
+    - class:com.lzy.okserver.OkUpload
+  standard:
+    sources:
+      com.github.dynckathline:okserver:
+      - 4.0.7
+      com.lzy.net:okserver:
+      - 2.0.5
+    allOf:
+    - class:com.lzy.okserver.OkDownload

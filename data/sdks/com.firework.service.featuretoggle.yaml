@@ -1,0 +1,10 @@
+id: com.firework.service.featuretoggle
+name: Firework Feature Toggle
+category: feature-flags
+variants:
+  standard:
+    sources:
+      com.firework.service:featuretoggle:
+      - 6.21.0
+    allOf:
+    - class:com.firework.featuretoggle.ToggleHub

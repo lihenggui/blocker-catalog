@@ -1,0 +1,16 @@
+id: com.cometchat.chat.sdk.android
+name: CometChat Chat SDK
+category: messaging
+variants:
+  standard:
+    sources:
+      com.cometchat:chat-sdk-android:
+      - 5.0.7
+      - 5.1.0
+      - 5.1.1
+      - 5.1.2
+    allOf:
+    - class:com.cometchat.chat.core.CometChat
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/cometchat/chat/core/CometChat;->init(Landroid/content/Context;Ljava/lang/String;Lcom/cometchat/chat/core/AppSettings;Lcom/cometchat/chat/core/CometChat$CallbackListener;)V

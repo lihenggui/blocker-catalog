@@ -1,0 +1,20 @@
+id: com.wonderpush.wonderpush.android.sdk.fcm
+name: WonderPush FCM
+category: push-notifications
+components:
+  com.wonderpush.sdk.push.fcm.FirebaseMessagingService: null
+variants:
+  standard:
+    sources:
+      com.wonderpush:wonderpush-android-sdk-fcm:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+    allOf:
+    - class:com.wonderpush.sdk.push.fcm.FCMPushService
+    - class:com.wonderpush.sdk.push.fcm.FirebaseMessagingService

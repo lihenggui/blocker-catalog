@@ -1,0 +1,13 @@
+id: io.smooth.way.viewie.android
+name: Viewie Android
+category: ui
+variants:
+  standard:
+    sources:
+      io.smooth-way:viewie-android:
+      - 0.1.0
+    allOf:
+    - class:io.smooth.viewie.android.handler.ViewVisibility
+    initialization:
+    - route: automatic
+      entryPoint: initializer:io.smooth.viewie.android.startup.ErrorsServiceInitializer

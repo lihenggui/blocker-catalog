@@ -1,0 +1,18 @@
+id: com.mapmyindia.sdk.mapmyindia.safety.plugin
+name: MapmyIndia Safety Plugin
+category: location
+components:
+  com.mapmyindia.sdk.safety.SafetyPluginProvider: null
+  com.mapmyindia.sdk.safety.core.MapmyIndiaProvider: null
+  com.mapmyindia.sdk.safety.core.service.BeaconTrackerService: null
+  com.mapmyindia.sdk.safety.core.service.DetectedActivitiesIntentService: null
+  com.mapmyindia.sdk.safety.internal.NetworkChangeReceiver: null
+  com.mapmyindia.sdk.safety.internal.permission.LocationPermissionActivity: null
+variants:
+  standard:
+    sources:
+      com.mapmyindia.sdk:mapmyindia-safety-plugin:
+      - 0.1.0
+      - 0.2.0
+    allOf:
+    - class:com.mapmyindia.sdk.safety.MapmyIndiaSafetyPlugin

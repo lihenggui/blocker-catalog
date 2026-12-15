@@ -1,0 +1,14 @@
+id: com.pangle.global.tiktok.business.android.sdk.comp
+name: TikTok Business SDK
+category: analytics
+variants:
+  standard:
+    sources:
+      com.pangle.global:tiktok-business-android-sdk-comp:
+      - 1.7.0
+      - 1.7.2
+    allOf:
+    - class:com.tiktok.TikTokBusinessSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tiktok/TikTokBusinessSdk;->initializeSdk(Lcom/tiktok/TikTokBusinessSdk$TTConfig;Lcom/tiktok/TikTokBusinessSdk$TTInitCallback;)V

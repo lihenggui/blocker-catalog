@@ -1,0 +1,19 @@
+id: com.uber.sdk2.authentication
+name: Uber Authentication
+category: authentication
+components:
+  com.uber.sdk2.auth.internal.AuthActivity: null
+  com.uber.sdk2.auth.internal.AuthRedirectActivity: null
+variants:
+  standard:
+    sources:
+      com.uber.sdk2:authentication:
+      - 2.0.0
+      - 2.0.0-BETA
+      - 2.0.1-BETA
+      - 2.0.2-BETA
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+    allOf:
+    - class:com.uber.sdk2.auth.client.UberAuthClient
