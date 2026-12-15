@@ -1,0 +1,29 @@
+id: net.rongcloud.sdk.im.lib
+name: RongCloud IM
+category: messaging
+variants:
+  api-2a012b4925:
+    sources:
+      cn.rongcloud.private.sdk:im_lib:
+      - 5.30.0.50
+      cn.rongcloud.sdk:im_lib:
+      - 5.20.0
+    allOf:
+    - class:io.rong.imlib.RongIMClient
+  standard:
+    sources:
+      net.rongcloud.sdk:im_lib:
+      - 5.22.202
+    allOf:
+    - class:io.rong.imlib.RongIMClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/imlib/RongIMClient;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imlib/RongIMClient;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imlib/RongIMClient;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imlib/RongIMClient;->init(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lio/rong/imlib/RongIMClient;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/Boolean;)V

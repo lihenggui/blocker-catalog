@@ -1,0 +1,22 @@
+id: com.google.mlkit.smart.reply
+name: ML Kit Smart Reply
+category: machine-learning
+variants:
+  api-3b00c2ea64:
+    sources:
+      com.google.mlkit:smart-reply:
+      - 17.0.2
+      - 17.0.3
+      - 17.0.4
+    allOf:
+    - class:com.google.mlkit.nl.smartreply.bundled.internal.ThickSmartReplyRegistrar
+  api-62875480d2:
+    sources:
+      com.google.mlkit:smart-reply:
+      - 16.0.0
+      - 16.1.0
+      - 16.1.1
+      - 16.2.0
+      - 17.0.0
+    allOf:
+    - class:com.google.mlkit.nl.smartreply.SmartReply

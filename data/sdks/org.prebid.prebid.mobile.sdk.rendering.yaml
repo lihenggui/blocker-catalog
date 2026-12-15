@@ -1,0 +1,15 @@
+id: org.prebid.prebid.mobile.sdk.rendering
+name: Prebid Mobile SDK Rendering
+category: advertising
+variants:
+  standard:
+    sources:
+      org.prebid:prebid-mobile-sdk-rendering:
+      - 1.13.0-beta1
+      - 1.13.0-beta2
+      - 1.14.0
+    allOf:
+    - class:org.prebid.mobile.rendering.sdk.Manager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/prebid/mobile/rendering/sdk/PrebidRenderingSettings;->initializeSDK(Landroid/content/Context;Lorg/prebid/mobile/rendering/sdk/deviceData/listeners/SdkInitListener;)V

@@ -1,0 +1,21 @@
+id: com.umeng.umsdk.xiaomi.push
+name: Xiaomi Push
+category: push-notifications
+variants:
+  standard:
+    sources:
+      com.tencent.timpush:xiaomi-native:
+      - 5.6.2
+      com.umeng.umsdk:xiaomi-push:
+      - 5.0.8
+      - 5.1.2
+      - 5.6.2
+      - 5.9.9
+      - 6.0.1
+      - 7.12.4
+      - 7.9.2
+      io.github.hebeiliang.mipush:Push:
+      - 1.0.0
+      - 2.0.0
+    allOf:
+    - class:com.xiaomi.push.service.XMPushService

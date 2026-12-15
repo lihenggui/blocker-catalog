@@ -1,0 +1,329 @@
+id: fm.feed.android.player.sdk
+name: Feed.fm Player SDK ExoPlayer Adapters
+category: audio
+variants:
+  api-2de5db1db2:
+    sources:
+      fm.feed.android:player-sdk-exo260:
+      - 5.1.14
+      - 5.1.15
+      - 5.1.16
+      - 5.1.17
+      fm.feed.android:player-sdk-exo261:
+      - 5.1.14
+      - 5.1.15
+      - 5.1.16
+      - 5.1.17
+    allOf:
+    - class:fm.feed.android.playersdk.FeedAudioPlayer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Lfm/feed/android/playersdk/FeedAudioPlayer$Builder;)V
+  api-33e61008ca:
+    sources:
+      fm.feed.android:player-sdk-exo2151:
+      - 6.10.0
+      - 6.13.0
+      - 6.13.1
+      - 6.4.4
+      - 6.5.0
+      - 6.5.1
+      - 6.6.0
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      fm.feed.android:player-sdk-exo2161:
+      - 6.10.0
+      - 6.13.0
+      - 6.13.1
+      - 6.4.4
+      - 6.5.0
+      - 6.5.1
+      - 6.6.0
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      fm.feed.android:player-sdk-exo2171:
+      - 6.10.0
+      - 6.13.0
+      - 6.13.1
+      - 6.5.0
+      - 6.5.1
+      - 6.6.0
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+    allOf:
+    - class:fm.feed.android.playersdk.FeedPlayerService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Lfm/feed/android/playersdk/FeedAudioPlayer$Builder;)V
+  api-4d22a712cb:
+    sources:
+      fm.feed.android:player-sdk-v24:
+      - 5.1.8
+      - 5.1.8-2
+    allOf:
+    - class:fm.feed.android.playersdk.FeedPlayerService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V
+  api-89063c69d9:
+    sources:
+      fm.feed.android:player-sdk-exo260:
+      - 5.2.0
+      - 5.2.1
+      - 5.2.2
+      - 5.2.3
+      - 5.2.4
+      - 5.2.5
+      - 5.2.6
+      - 5.2.7
+      - 5.2.8
+      - 5.2.9
+      - 5.3.0
+      - 5.3.1
+      - 5.3.2
+      - 5.3.3
+      - 5.3.4
+      - 5.3.5
+      fm.feed.android:player-sdk-exo261:
+      - 5.2.0
+      - 5.2.1
+      - 5.2.2
+      - 5.2.3
+      - 5.2.4
+      - 5.2.5
+      - 5.2.6
+      - 5.2.7
+      - 5.2.8
+      - 5.2.9
+      - 5.3.0
+      - 5.3.1
+      - 5.3.2
+      - 5.3.3
+      - 5.3.4
+      - 5.3.5
+    allOf:
+    - class:fm.feed.android.playersdk.FeedAudioPlayer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Lfm/feed/android/playersdk/FeedAudioPlayer$Builder;)V
+  api-ecd3d7daae:
+    sources:
+      fm.feed.android:player-sdk-exo2106:
+      - 6.0.10
+      - 6.0.11
+      - 6.0.12
+      - 6.0.13
+      - 6.0.14
+      - 6.0.15
+      - 6.0.6
+      - 6.0.7
+      - 6.0.8
+      - 6.0.9
+      - 6.1.0
+      - 6.1.1
+      - 6.1.2
+      - 6.1.3
+      - 6.1.4
+      - 6.1.5
+      - 6.1.6
+      - 6.1.7
+      - 6.1.8
+      - 6.1.9
+      fm.feed.android:player-sdk-exo2118:
+      - 6.0.10
+      - 6.0.11
+      - 6.0.12
+      - 6.0.13
+      - 6.0.14
+      - 6.0.15
+      - 6.1.0
+      - 6.1.1
+      - 6.1.2
+      - 6.1.3
+      - 6.1.4
+      - 6.1.5
+      - 6.1.6
+      - 6.1.7
+      - 6.1.8
+      - 6.1.9
+      - 6.2.0
+      - 6.2.2
+      fm.feed.android:player-sdk-exo2131:
+      - 6.10.0
+      - 6.13.0
+      - 6.13.1
+      - 6.4.4
+      - 6.5.0
+      - 6.5.1
+      - 6.6.0
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      fm.feed.android:player-sdk-exo2141:
+      - 6.10.0
+      - 6.13.0
+      - 6.13.1
+      - 6.4.4
+      - 6.5.0
+      - 6.5.1
+      - 6.6.0
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      fm.feed.android:player-sdk-exo290:
+      - 6.0.10
+      - 6.0.11
+      - 6.0.12
+      - 6.0.13
+      - 6.0.14
+      - 6.0.15
+      - 6.0.3
+      - 6.0.4
+      - 6.0.5
+      - 6.0.6
+      - 6.0.7
+      - 6.0.8
+      - 6.0.9
+      - 6.1.0
+      - 6.1.1
+      - 6.1.2
+      - 6.1.3
+      - 6.1.4
+      - 6.1.5
+      - 6.1.6
+      fm.feed.android:player-sdk-exoAmzn:
+      - 6.10.0
+      - 6.13.0
+      - 6.13.1
+      - 6.4.4
+      - 6.5.0
+      - 6.5.1
+      - 6.6.0
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      fm.feed.android:player-sdk-kt13-exo2161:
+      - 6.6.0
+    allOf:
+    - class:fm.feed.android.playersdk.FeedPlayerService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Lfm/feed/android/playersdk/FeedAudioPlayer$Builder;)V
+  standard:
+    sources:
+      fm.feed.android:player-sdk:
+      - 6.10.0
+      - 6.11.0
+      - 6.12.0
+      - 6.12.1
+      - 6.12.2
+      - 6.13.0
+      - 6.13.1
+      - 6.7.5
+      - 6.7.6
+      - 6.7.8
+      - 6.7.9
+      - 6.8.0
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      - 7.0.0
+      - 7.0.0-pre-1
+      - 7.0.1
+      - 7.1.0
+      - 7.1.1
+      fm.feed.android:player-sdk-exo281:
+      - 5.2.7
+      - 5.2.8
+      - 5.2.9
+      - 5.3.0
+      - 5.3.1
+      - 5.3.2
+      - 5.3.3
+      - 5.3.4
+      - 5.3.5
+      - 6.0.0
+      - 6.0.0-beta
+      - 6.0.1
+      - 6.0.2
+      - 6.0.3
+      - 6.0.4
+      - 6.0.5
+      - 6.0.6
+      - 6.0.7
+      - 6.0.8
+      - 6.0.9
+    allOf:
+    - class:fm.feed.android.playersdk.FeedAudioPlayer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lfm/feed/android/playersdk/FeedPlayerService;->initialize(Lfm/feed/android/playersdk/FeedAudioPlayer$Builder;)V

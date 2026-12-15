@@ -1,0 +1,19 @@
+id: com.github.devilsen.czxing
+name: CZXing
+category: barcode-scanning
+variants:
+  api-e9d24018df:
+    sources:
+      io.github.devilsen:czxing:
+      - 1.1.0
+      - 1.2.0
+    allOf:
+    - class:me.devilsen.czxing.Scanner
+  standard:
+    sources:
+      com.github.devilsen:CZXing:
+      - 0.8.1
+      - 1.2.1-alpha1
+      - 1.2.2
+    allOf:
+    - class:me.devilsen.czxing.ScannerManager

@@ -1,0 +1,23 @@
+id: io.bitbucket.mobscannersdk.docscannerlib
+name: MobSpace Document Scanner
+category: document-scanning
+variants:
+  api-453670089c:
+    sources:
+      io.bitbucket.BharatJyt90:docscannerlib:
+      - 0.1.31
+      io.bitbucket.mobscannersdk:customdocscannerlib:
+      - 0.2.20
+      - 0.2.21
+      - 0.2.22
+    allOf:
+    - class:com.mobspace.docscanner.sdk.MobScannerSDK
+  standard:
+    sources:
+      io.bitbucket.mobscannersdk:docscannerlib:
+      - 0.1.31
+    allOf:
+    - class:com.mobspace.docscanner.sdk.MobScannerSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobspace/docscanner/sdk/MobScannerSDK;->init(Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;Lcom/mobspace/docscanner/sdk/interfaces/ISdkInitCallback;)V

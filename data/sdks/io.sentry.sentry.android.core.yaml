@@ -1,0 +1,33 @@
+id: io.sentry.sentry.android.core
+name: Sentry Android Core
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-android-core:
+      - 8.16.0
+      - 8.44.1
+      - 8.45.0
+      - 8.46.0
+      - 8.47.0
+      - 8.48.0
+      - 8.49.0
+      - 8.50.0
+      - 8.50.1
+      - 8.51.0
+      - 8.52.0
+      - 8.53.0
+      - 8.54.0
+      - 8.55.0
+      - 8.56.0
+      - 8.57.0
+      - 8.58.0
+      - 8.59.0
+      - 8.60.0
+      - 8.61.0
+      - 8.61.1
+    allOf:
+    - class:io.sentry.android.core.SentryAndroid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/sentry/android/core/SentryAndroid;->init(Landroid/content/Context;Lio/sentry/ILogger;Lio/sentry/Sentry$OptionsConfiguration;)V

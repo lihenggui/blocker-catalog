@@ -1,0 +1,35 @@
+id: media.kamel.kamel.core.android
+name: Kamel
+category: image-loading
+variants:
+  standard:
+    sources:
+      media.kamel:kamel-core-android:
+      - 0.9.4
+      - 0.9.4-wasm
+      - 0.9.5
+      - 0.9.5-wasm
+      - 1.0.0
+      - 1.0.0-beta.1
+      - 1.0.0-beta.2
+      - 1.0.0-beta.3
+      - 1.0.0-beta.4
+      - 1.0.0-beta.5
+      - 1.0.0-beta.6
+      - 1.0.0-beta.7
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+    allOf:
+    - class:io.kamel.core.cache.Cache
+    - class:io.kamel.core.cache.HttpCache_androidKt
+    - class:io.kamel.core.cache.LruCache
+    - class:io.kamel.core.cache.disk.DiskCacheStorage
+    - class:io.kamel.core.cache.disk.DiskCacheStorageKt
+    - class:io.kamel.core.cache.disk.DiskLruCache
+    - class:io.kamel.core.cache.disk.FaultHidingSink

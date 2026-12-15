@@ -1,0 +1,30 @@
+id: com.webex.connect.webexconnect.core
+name: Webex Connect
+category: messaging
+variants:
+  api-c47fdb095d:
+    sources:
+      com.webex.connect:core:
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:com.webex.connect.core.internal.CoreDependencyManager
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.webex.connect.core.startup.CoreModuleInitializer
+  standard:
+    sources:
+      com.webex.connect:webexconnect-core:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+      - 3.0.4
+      - 3.0.5
+      - 3.0.6
+      - 3.1.0
+    allOf:
+    - class:com.webex.connect.core.WebexConnect
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.webex.connect.core.startup.CoreModuleInitializer

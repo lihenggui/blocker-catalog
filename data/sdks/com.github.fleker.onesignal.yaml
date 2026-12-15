@@ -1,0 +1,13 @@
+id: com.github.fleker.onesignal
+name: OneSignal Android SDK
+category: push-notifications
+variants:
+  standard:
+    sources:
+      com.github.fleker:onesignal:
+      - 1.0.0
+    allOf:
+    - class:com.onesignal.OneSignal
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;)V
