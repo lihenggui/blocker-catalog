@@ -1,0 +1,13 @@
+id: com.trackingio.tkio
+name: ReYun Tracking
+category: analytics
+variants:
+  standard:
+    sources:
+      com.trackingio:tkio:
+      - 1.8.2
+    allOf:
+    - class:com.reyun.tracking.sdk.Tracking
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

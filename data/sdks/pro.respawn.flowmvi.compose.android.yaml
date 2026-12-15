@@ -1,0 +1,16 @@
+id: pro.respawn.flowmvi.compose.android
+name: FlowMVI Compose
+category: mvi
+variants:
+  api-13d3ac8767:
+    sources:
+      pro.respawn.flowmvi:compose-android-debug:
+      - 2.3.0-rc
+    allOf:
+    - class:pro.respawn.flowmvi.compose.preview.StateProvider
+  standard:
+    sources:
+      pro.respawn.flowmvi:compose-android:
+      - 3.0.0
+    allOf:
+    - class:pro.respawn.flowmvi.compose.dsl.ComposeDslKt

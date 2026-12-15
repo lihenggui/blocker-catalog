@@ -1,0 +1,16 @@
+id: io.opentelemetry.android.instrumentation.network
+name: OpenTelemetry Android Network Instrumentation
+category: observability
+variants:
+  api-345cffde4b:
+    sources:
+      io.opentelemetry.android:instrumentation-network:
+      - 0.10.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.network.NetworkChangeMonitor
+  standard:
+    sources:
+      io.opentelemetry.android.instrumentation:network:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.network.NetworkChangeInstrumentation

@@ -1,0 +1,13 @@
+id: com.fifty.five.cargo.cargo
+name: Cargo
+category: analytics
+variants:
+  standard:
+    sources:
+      com.fifty-five.cargo:cargo:
+      - 2.0.0
+    allOf:
+    - class:com.fiftyfive.cargo.Cargo
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/fiftyfive/cargo/Cargo;->init(Landroid/app/Application;)V

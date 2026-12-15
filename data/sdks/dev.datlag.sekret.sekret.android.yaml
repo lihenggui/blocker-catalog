@@ -1,0 +1,16 @@
+id: dev.datlag.sekret.sekret.android
+name: Sekret
+category: security
+variants:
+  api-2c06c00776:
+    sources:
+      dev.datlag.sekret:sekret-android-debug:
+      - 2.0.0-alpha-01
+    allOf:
+    - class:dev.datlag.sekret.SHA256
+  standard:
+    sources:
+      dev.datlag.sekret:sekret-android:
+      - 2.1.2
+    allOf:
+    - class:dev.datlag.sekret.SekretConfig

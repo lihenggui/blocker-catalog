@@ -1,0 +1,13 @@
+id: com.appmojo.appmojo.sdk
+name: AppMojo
+category: advertising
+variants:
+  standard:
+    sources:
+      com.appmojo:appmojo-sdk:
+      - 0.0.2
+    allOf:
+    - class:com.appmojo.sdk.AppMojo
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appmojo/sdk/AppMojo;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

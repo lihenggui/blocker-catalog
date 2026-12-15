@@ -1,0 +1,12 @@
+id: com.forceai.glide.concurrent.integration
+name: Glide Concurrent Integration
+category: image-loading
+variants:
+  standard:
+    sources:
+      com.forceai.glide:concurrent-integration:
+      - 4.11.0.10
+      com.github.bumptech.glide:concurrent-integration:
+      - 5.0.0-rc01
+    allOf:
+    - class:com.bumptech.glide.integration.concurrent.GlideFutures

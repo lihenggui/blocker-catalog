@@ -1,0 +1,12 @@
+id: com.slack.circuit.circuit.test.android
+name: Circuit Test
+category: testing
+variants:
+  standard:
+    sources:
+      com.slack.circuit:circuit-test-android:
+      - 0.28.1
+      dev.chrisbanes.circuit:circuit-test-android:
+      - 0.9.1-compose-mp
+    allOf:
+    - class:com.slack.circuit.test.FakeNavigator

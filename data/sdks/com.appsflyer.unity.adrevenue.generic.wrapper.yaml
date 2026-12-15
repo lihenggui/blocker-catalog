@@ -1,0 +1,13 @@
+id: com.appsflyer.unity.adrevenue.generic.wrapper
+name: AppsFlyer AdRevenue Unity (Generic wrapper)
+category: advertising
+variants:
+  standard:
+    sources:
+      com.appsflyer:unity-adrevenue-generic-wrapper:
+      - 6.9.1
+    allOf:
+    - class:com.appsflyer.unity.afunityadrevenuegenericplugin.AdRevenueUnityWrapper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appsflyer/unity/afunityadrevenuegenericplugin/AdRevenueUnityWrapper;->start(Landroid/app/Application;)V

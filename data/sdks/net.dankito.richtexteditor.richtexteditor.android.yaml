@@ -1,0 +1,17 @@
+id: net.dankito.richtexteditor.richtexteditor.android
+name: Android Rich Text Editor
+category: text-editor
+variants:
+  api-18078e4b6b:
+    sources:
+      net.dankito.richtexteditor:rrichtexteditor-android:
+      - 1.1.1
+    allOf:
+    - class:net.dankito.richtexteditor.android.AndroidJavaScriptExecutor
+    - class:net.dankito.richtexteditor.android.RichTextEditor
+  standard:
+    sources:
+      net.dankito.richtexteditor:richtexteditor-android:
+      - 2.0.20
+    allOf:
+    - class:net.dankito.richtexteditor.android.RichTextEditor

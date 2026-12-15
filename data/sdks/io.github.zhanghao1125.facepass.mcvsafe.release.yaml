@@ -1,0 +1,15 @@
+id: io.github.zhanghao1125.facepass.mcvsafe.release
+name: FacePass
+category: biometrics
+variants:
+  standard:
+    sources:
+      io.github.zhanghao1125:FacePass-McvSafe-release:
+      - 3.10.4
+    allOf:
+    - class:mcv.facepass.FacePassHandler
+    initialization:
+    - route: explicit
+      entryPoint: method:Lmcv/facepass/FacePassHandler;->initSDK(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lmcv/facepass/FacePassHandler;->initSDK(Landroid/content/Context;Lmcv/facepass/FacePassHandler$FacePassSDKMode;)V

@@ -1,0 +1,13 @@
+id: io.github.luoxuwei.jsrouter.api
+name: JSRouter
+category: navigation
+variants:
+  standard:
+    sources:
+      io.github.luoxuwei:jsrouter-api:
+      - 1.0.1
+    allOf:
+    - class:com.luoxuwei.jsrouter.JSRouter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/luoxuwei/jsrouter/JSRouter;->init(Landroid/app/Application;)V

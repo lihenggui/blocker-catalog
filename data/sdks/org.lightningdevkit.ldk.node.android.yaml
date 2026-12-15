@@ -1,0 +1,16 @@
+id: org.lightningdevkit.ldk.node.android
+name: LDK Node Android
+category: cryptocurrency
+variants:
+  api-dc25b5b7e7:
+    sources:
+      co.jurvis:ldk-node-android:
+      - 0.0.1
+    allOf:
+    - class:org.lightningdevkit.ldknode.Node
+  standard:
+    sources:
+      org.lightningdevkit:ldk-node-android:
+      - 0.6.1
+    allOf:
+    - class:org.lightningdevkit.ldknode.Library

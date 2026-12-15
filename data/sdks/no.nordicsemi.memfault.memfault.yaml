@@ -1,0 +1,12 @@
+id: no.nordicsemi.memfault.memfault
+name: Memfault
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      no.nordicsemi.android:memfault:
+      - 1.0.2
+      no.nordicsemi.memfault:memfault:
+      - 1.1.0
+    allOf:
+    - class:no.nordicsemi.memfault.lib.MemfaultFactory

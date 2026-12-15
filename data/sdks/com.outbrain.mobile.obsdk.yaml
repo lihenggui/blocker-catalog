@@ -1,0 +1,16 @@
+id: com.outbrain.mobile.obsdk
+name: Outbrain
+category: advertising
+variants:
+  api-22fd79d10f:
+    sources:
+      com.outbrain.mobile:obsdk:
+      - 5.1.4
+    allOf:
+    - class:com.outbrain.OBSDK.Outbrain
+  standard:
+    sources:
+      com.outbrain.mobile:OBSDK:
+      - 5.0.0
+    allOf:
+    - class:com.outbrain.OBSDK.OBClickListener

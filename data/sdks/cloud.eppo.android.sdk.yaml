@@ -1,0 +1,21 @@
+id: cloud.eppo.android.sdk
+name: Eppo
+category: feature-flags
+variants:
+  api-f8dddf6b71:
+    sources:
+      cloud.eppo:android:
+      - 0.0.1
+    allOf:
+    - class:cloud.eppo.android.EppoClient
+  standard:
+    sources:
+      cloud.eppo:android-sdk:
+      - 4.9.0
+    allOf:
+    - class:cloud.eppo.android.EppoClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/eppo/android/EppoClient;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcloud/eppo/logging/AssignmentLogger;Z)Lcloud/eppo/android/EppoClient;
+    - route: explicit
+      entryPoint: method:Lcloud/eppo/android/EppoClient;->initAsync(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcloud/eppo/logging/AssignmentLogger;Z)Ljava/util/concurrent/CompletableFuture;

@@ -1,0 +1,16 @@
+id: com.trendyol.medusa
+name: Medusa
+category: navigation
+variants:
+  api-c4305f4d09:
+    sources:
+      io.github.trendyol:medusa:
+      - 0.9.0
+    allOf:
+    - class:com.trendyol.medusalib.navigator.MultipleStackNavigator
+  standard:
+    sources:
+      com.trendyol:medusa:
+      - 0.12.2
+    allOf:
+    - class:com.trendyol.medusalib.navigator.Navigator

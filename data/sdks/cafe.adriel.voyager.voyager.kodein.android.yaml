@@ -1,0 +1,22 @@
+id: cafe.adriel.voyager.voyager.kodein.android
+name: Voyager Kodein
+category: dependency-injection
+variants:
+  api-71e61f7169:
+    sources:
+      ca.gosyer:voyager-kodein-android:
+      - 1.0.0-rc08
+      ca.gosyer:voyager-kodein-android-debug:
+      - 1.0.0-rc08
+      io.github.jordond.voyager:voyager-kodein-android:
+      - 1.0.0-rc06
+    allOf:
+    - class:cafe.adriel.voyager.kodein.ScreenModelKt
+  standard:
+    sources:
+      cafe.adriel.voyager:voyager-kodein-android:
+      - 1.1.0-beta03
+      cafe.adriel.voyager:voyager-kodein-android-debug:
+      - 1.1.0-alpha03
+    allOf:
+    - class:cafe.adriel.voyager.kodein.ScreenLifecycleScope

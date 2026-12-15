@@ -1,0 +1,12 @@
+id: com.kroger.telemetry.android
+name: Kroger Telemetry Android
+category: analytics
+variants:
+  standard:
+    sources:
+      com.kroger.telemetry:android:
+      - 1.1.0
+      com.kroger:telemetry-android:
+      - 1.0.0-alpha.6
+    allOf:
+    - class:com.kroger.telemetry.android.relay.LogRelay

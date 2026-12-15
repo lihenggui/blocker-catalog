@@ -1,0 +1,19 @@
+id: io.github.juphoon.app.jrtcsdk
+name: Juphoon JRTC SDK
+category: communications
+variants:
+  api-da866529f9:
+    sources:
+      io.github.juphoon-app:IOTSDK:
+      - 4.0.3
+    allOf:
+    - class:com.juphoon.cloud.jrtc.JRTCEngine
+  standard:
+    sources:
+      io.github.juphoon-app:JRTCSDK:
+      - 4.0.3
+    allOf:
+    - class:com.juphoon.cloud.jrtc.JRTCEngine
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/juphoon/cloud/rtc/MtcApi;->init(Landroid/content/Context;Lorg/json/JSONObject;)Z

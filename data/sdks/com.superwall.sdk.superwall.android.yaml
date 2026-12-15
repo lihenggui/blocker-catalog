@@ -1,0 +1,16 @@
+id: com.superwall.sdk.superwall.android
+name: Superwall
+category: monetization
+variants:
+  api-2d92d7e2ee:
+    sources:
+      com.superwall.sdk:superwall-android-agp-7:
+      - 1.4.1
+    allOf:
+    - class:com.superwall.sdk.paywall.manager.PaywallManager
+  standard:
+    sources:
+      com.superwall.sdk:superwall-android:
+      - 2.2.3-debuggable-notifications
+    allOf:
+    - class:com.superwall.sdk.network.SubscriptionService

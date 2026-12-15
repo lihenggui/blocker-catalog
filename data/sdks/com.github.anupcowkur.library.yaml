@@ -1,0 +1,15 @@
+id: com.github.anupcowkur.library
+name: Reservoir Android Cache
+category: utilities
+variants:
+  standard:
+    sources:
+      com.github.anupcowkur:library:
+      - '1.1'
+      com.github.anupcowkur:reservoir:
+      - '1.2'
+    allOf:
+    - class:com.anupcowkur.reservoir.Reservoir
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/anupcowkur/reservoir/Reservoir;->init(Landroid/content/Context;J)V

@@ -1,0 +1,15 @@
+id: com.amplitude.android.sdk
+name: Amplitude Android SDK
+category: analytics
+variants:
+  standard:
+    sources:
+      com.amplitude:android-sdk:
+      - 3.35.1
+    allOf:
+    - class:com.amplitude.api.Amplitude
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/api/Amplitude;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/api/Amplitude;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

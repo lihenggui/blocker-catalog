@@ -1,0 +1,13 @@
+id: com.comscore.android.analytics
+name: comScore Analytics
+category: analytics
+variants:
+  standard:
+    sources:
+      com.comscore:android-analytics:
+      - 6.12.1
+    allOf:
+    - class:com.comscore.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/comscore/Analytics;->start(Landroid/content/Context;)V

@@ -1,0 +1,16 @@
+id: me.saket.telephoto.sub.sampling.image
+name: Telephoto Subsampling Image
+category: image
+variants:
+  api-1168237ce0:
+    sources:
+      me.saket.telephoto:sub-sampling-image-android:
+      - 0.16.0
+    allOf:
+    - class:me.saket.telephoto.subsamplingimage.RealSubSamplingImageState
+  standard:
+    sources:
+      me.saket.telephoto:sub-sampling-image:
+      - 1.0.0-alpha02
+    allOf:
+    - class:me.saket.telephoto.subsamplingimage.SubSamplingImageSource

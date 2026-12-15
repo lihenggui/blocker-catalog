@@ -1,0 +1,11 @@
+id: com.plutolib.plugins.exceptions
+name: Pluto Exceptions
+category: crash-reporting
+variants:
+  standard:
+    sources:
+      com.plutolib.plugins:exceptions:
+      - 2.2.2
+    allOf:
+    - class:com.pluto.plugins.exceptions.UncaughtANRHandler
+    - class:com.pluto.plugins.exceptions.internal.ExceptionData

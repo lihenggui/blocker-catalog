@@ -1,0 +1,15 @@
+id: com.nifcloud.mbaas.ncmb.core
+name: NCMB
+category: backend
+variants:
+  standard:
+    sources:
+      com.nifcloud.mbaas:ncmb-core:
+      - 4.0.2
+      com.nifcloud.mbaas:ncmb_android:
+      - 4.2.0
+    allOf:
+    - class:com.nifcloud.mbaas.core.NCMB
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/nifcloud/mbaas/core/NCMB;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V

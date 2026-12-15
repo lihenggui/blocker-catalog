@@ -1,0 +1,16 @@
+id: net.polyv.android.polyvsdkbusiness
+name: Polyv SDK Business
+category: video
+variants:
+  api-6325a97c66:
+    sources:
+      net.polyv.test:polyvSDKBusiness:
+      - 1.4.0
+    allOf:
+    - class:com.easefun.polyv.businesssdk.PolyvThirdSDKClient
+  standard:
+    sources:
+      net.polyv.android:polyvSDKBusiness:
+      - 1.4.2
+    allOf:
+    - class:com.easefun.polyv.businesssdk.vodplayer.PolyvVodSDKClient

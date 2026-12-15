@@ -1,0 +1,13 @@
+id: com.meniga.sdk.sdk.android
+name: Meniga SDK
+category: finance
+variants:
+  standard:
+    sources:
+      com.meniga.sdk:sdk-android:
+      - 1.1.95
+    allOf:
+    - class:com.meniga.sdk.MenigaSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/meniga/sdk/MenigaSDK;->init(Lcom/meniga/sdk/MenigaSettings;)V

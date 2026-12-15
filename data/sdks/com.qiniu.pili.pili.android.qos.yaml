@@ -1,0 +1,13 @@
+id: com.qiniu.pili.pili.android.qos
+name: Qiniu QoS
+category: analytics
+variants:
+  standard:
+    sources:
+      com.qiniu.pili:pili-android-qos:
+      - 0.8.20
+    allOf:
+    - class:com.qiniu.pili.droid.report.core.QosReporter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/qiniu/pili/droid/report/QosEnv;->init(Landroid/content/Context;)V

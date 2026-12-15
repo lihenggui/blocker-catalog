@@ -1,0 +1,13 @@
+id: io.github.humorsmith.memory.detect
+name: Memory Detect
+category: performance-monitoring
+variants:
+  standard:
+    sources:
+      io.github.humorsmith:memory-detect:
+      - 1.0.0
+    allOf:
+    - class:com.jhzl.memorydetect.MemoryDetectApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/jhzl/memorydetect/JVMTIHelper;->init(Landroid/content/Context;)V

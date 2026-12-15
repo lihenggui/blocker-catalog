@@ -1,0 +1,14 @@
+id: com.squareup.sqldelight.android.driver
+name: SQLDelight Android Driver
+category: database
+variants:
+  standard:
+    sources:
+      co.touchlab:android-arch-driver:
+      - 1.2.1-noandroidx
+      com.squareup.sqldelight:android-driver:
+      - 1.5.5
+      net.mbonnin.sqldelight:android-driver:
+      - 1.5.6
+    allOf:
+    - class:com.squareup.sqldelight.android.AndroidSqliteDriver

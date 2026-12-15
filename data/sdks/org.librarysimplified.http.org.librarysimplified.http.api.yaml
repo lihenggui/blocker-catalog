@@ -1,0 +1,16 @@
+id: org.librarysimplified.http.org.librarysimplified.http.api
+name: Simplified HTTP API
+category: networking
+variants:
+  api-458f7ed224:
+    sources:
+      org.thepalaceproject.http:org.librarysimplified.http.api:
+      - 1.7.0
+    allOf:
+    - class:org.librarysimplified.http.api.LSHTTPCookie
+  standard:
+    sources:
+      org.librarysimplified.http:org.librarysimplified.http.api:
+      - 0.0.25
+    allOf:
+    - class:org.librarysimplified.http.api.LSHTTPClientType

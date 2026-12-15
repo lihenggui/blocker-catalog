@@ -1,0 +1,16 @@
+id: com.google.android.filament.gltfio.android
+name: Filament glTF I/O
+category: graphics
+variants:
+  api-b7aceec21f:
+    sources:
+      com.rokid.prengine:gltfio-android:
+      - 1.35.0.8
+    allOf:
+    - class:com.google.android.filament.gltfio.Gltfio
+  standard:
+    sources:
+      com.google.android.filament:gltfio-android:
+      - 1.71.5
+    allOf:
+    - class:com.google.android.filament.gltfio.AssetLoader

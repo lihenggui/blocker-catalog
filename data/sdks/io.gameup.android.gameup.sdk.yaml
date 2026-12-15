@@ -1,0 +1,11 @@
+id: io.gameup.android.gameup.sdk
+name: GameUp
+category: gaming
+variants:
+  standard:
+    sources:
+      io.gameup.android:gameup-sdk:
+      - 0.8.0
+    allOf:
+    - class:io.gameup.android.push.GcmIntentService
+    - class:io.gameup.android.push.Push

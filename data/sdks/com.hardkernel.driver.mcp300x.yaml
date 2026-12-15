@@ -1,0 +1,12 @@
+id: com.hardkernel.driver.mcp300x
+name: ODROID MCP300x Driver
+category: hardware
+variants:
+  standard:
+    sources:
+      com.hardkernel:driver-Mcp300x:
+      - 0.5.1
+      io.github.xiane:driver-Mcp300x:
+      - 0.5.1
+    allOf:
+    - class:com.hardkernel.odroid.things.contrib.Mcp300x.Mcp300x

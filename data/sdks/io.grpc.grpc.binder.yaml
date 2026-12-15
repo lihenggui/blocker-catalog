@@ -1,0 +1,10 @@
+id: io.grpc.grpc.binder
+name: gRPC Binder
+category: networking
+variants:
+  standard:
+    sources:
+      io.grpc:grpc-binder:
+      - 1.73.0
+    allOf:
+    - class:io.grpc.binder.BinderChannelBuilder

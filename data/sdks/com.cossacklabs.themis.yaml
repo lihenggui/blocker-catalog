@@ -1,0 +1,16 @@
+id: com.cossacklabs.themis
+name: Themis
+category: cryptography
+variants:
+  api-7187f9439d:
+    sources:
+      com.cossacklabs.com:themis:
+      - 0.15.5
+    allOf:
+    - class:com.cossacklabs.themis.SecureCell
+  standard:
+    sources:
+      com.cossacklabs:themis:
+      - 0.12.0
+    allOf:
+    - class:com.cossacklabs.themis.SecureSession

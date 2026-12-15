@@ -1,0 +1,13 @@
+id: com.microsoft.trouter.client.android
+name: Microsoft Trouter Client
+category: networking
+variants:
+  standard:
+    sources:
+      com.microsoft:trouter-client-android:
+      - 0.2.0
+    allOf:
+    - class:com.microsoft.trouterclient.ISelfHostedTrouterClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/trouterclient/TrouterClientHost;->initialize(Landroid/content/Context;Ljava/lang/String;ZII)Lcom/microsoft/trouterclient/TrouterClientHost;

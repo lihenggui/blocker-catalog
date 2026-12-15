@@ -1,0 +1,13 @@
+id: io.glassfy.androidsdk
+name: Glassfy
+category: payments
+variants:
+  standard:
+    sources:
+      io.glassfy:androidsdk:
+      - 1.6.1
+    allOf:
+    - class:io.glassfy.androidsdk.Glassfy
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/glassfy/androidsdk/Glassfy;->initialize(Landroid/content/Context;Ljava/lang/String;ZLio/glassfy/androidsdk/InitializeCallback;)V

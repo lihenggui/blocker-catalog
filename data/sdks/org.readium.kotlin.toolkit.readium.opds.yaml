@@ -1,0 +1,12 @@
+id: org.readium.kotlin.toolkit.readium.opds
+name: Readium OPDS
+category: reading
+variants:
+  standard:
+    sources:
+      org.readium.kotlin-toolkit:readium-opds:
+      - 3.1.1
+      org.thepalaceproject.readium:readium-opds:
+      - 3.0.0-alpha0001_palace
+    allOf:
+    - class:org.readium.r2.opds.OPDS1Parser

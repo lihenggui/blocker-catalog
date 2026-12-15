@@ -1,0 +1,13 @@
+id: com.yandex.varioqub.config
+name: Varioqub
+category: configuration
+variants:
+  standard:
+    sources:
+      com.yandex.varioqub:config:
+      - 0.7.0
+    allOf:
+    - class:com.yandex.varioqub.config.VarioqubApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yandex/varioqub/config/Varioqub;->init(Lcom/yandex/varioqub/config/VarioqubSettings;Lcom/yandex/varioqub/analyticadapter/VarioqubConfigAdapter;Landroid/content/Context;)V

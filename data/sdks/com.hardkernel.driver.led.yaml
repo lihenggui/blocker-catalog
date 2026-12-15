@@ -1,0 +1,12 @@
+id: com.hardkernel.driver.led
+name: ODROID LED Driver
+category: hardware
+variants:
+  standard:
+    sources:
+      com.hardkernel:driver-Led:
+      - '0.6'
+      io.github.xiane:driver-Led:
+      - '0.6'
+    allOf:
+    - class:com.hardkernel.odroid.things.contrib.Led.Led

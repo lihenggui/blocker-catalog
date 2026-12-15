@@ -1,0 +1,16 @@
+id: dev.ahmedmourad.bundlizer.bundlizer
+name: Bundlizer
+category: serialization
+variants:
+  api-db59f30cc9:
+    sources:
+      dev.ahmedmourad.bundlizer:bundlizer-core:
+      - 0.8.0
+    allOf:
+    - class:dev.ahmedmourad.bundlizer.BundleDecoder
+  standard:
+    sources:
+      dev.ahmedmourad.bundlizer:bundlizer:
+      - 0.1.0
+    allOf:
+    - class:dev.ahmedmourad.bundlizer.Bundlizer

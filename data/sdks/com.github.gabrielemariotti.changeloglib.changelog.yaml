@@ -1,0 +1,17 @@
+id: com.github.gabrielemariotti.changeloglib.changelog
+name: ChangeLogLib
+category: changelog
+variants:
+  api-39e2bc8c80:
+    sources:
+      com.github.gabrielemariotti.changeloglib:library:
+      - 1.5.2
+    allOf:
+    - class:it.gmariotti.changelibs.library.view.ChangeLogListView
+  standard:
+    sources:
+      com.github.gabrielemariotti.changeloglib:changelog:
+      - 2.1.0
+    allOf:
+    - class:it.gmariotti.changelibs.library.view.ChangeLogListView
+    - class:it.gmariotti.changelibs.library.view.ChangeLogRecyclerView

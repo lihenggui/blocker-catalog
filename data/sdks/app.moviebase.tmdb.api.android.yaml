@@ -1,0 +1,12 @@
+id: app.moviebase.tmdb.api.android
+name: TMDb API
+category: media-api
+variants:
+  standard:
+    sources:
+      app.moviebase:tmdb-api-android:
+      - 0.3.0
+      app.moviebase:tmdb-api-android-debug:
+      - 0.3.0
+    allOf:
+    - class:app.moviebase.tmdb.api.TmdbSearchApi

@@ -1,0 +1,15 @@
+id: com.ironcorelabs.ironoxide.android
+name: IronOxide
+category: security
+variants:
+  standard:
+    sources:
+      com.ironcorelabs:ironoxide-android:
+      - 0.16.0
+    allOf:
+    - class:com.ironcorelabs.sdk.IronOxide
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ironcorelabs/sdk/IronOxide;->initialize(Lcom/ironcorelabs/sdk/DeviceContext;Lcom/ironcorelabs/sdk/IronOxideConfig;)Lcom/ironcorelabs/sdk/IronOxide;
+    - route: explicit
+      entryPoint: method:Lcom/ironcorelabs/sdk/IronOxide;->initializeAndRotate(Lcom/ironcorelabs/sdk/DeviceContext;Ljava/lang/String;Lcom/ironcorelabs/sdk/IronOxideConfig;Lcom/ironcorelabs/sdk/Duration;)Lcom/ironcorelabs/sdk/IronOxide;

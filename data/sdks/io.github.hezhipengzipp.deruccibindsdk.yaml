@@ -1,0 +1,13 @@
+id: io.github.hezhipengzipp.deruccibindsdk
+name: Derucci Bind SDK
+category: iot
+variants:
+  standard:
+    sources:
+      io.github.hezhipengzipp:deruccibindsdk:
+      - 1.0.1
+    allOf:
+    - class:com.het.deruccibind.DerucciSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/het/deruccibind/DerucciSdk;->initSDK(Landroid/app/Application;)V

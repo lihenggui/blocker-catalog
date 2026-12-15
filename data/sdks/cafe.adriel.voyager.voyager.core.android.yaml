@@ -1,0 +1,26 @@
+id: cafe.adriel.voyager.voyager.core.android
+name: Voyager
+category: navigation
+variants:
+  api-dc918ccc23:
+    sources:
+      io.github.jordond.voyager:voyager-core-android:
+      - 1.0.0-rc06
+    allOf:
+    - class:cafe.adriel.voyager.core.annotation.ExperimentalVoyagerApi
+  api-eba42b87c1:
+    sources:
+      ca.gosyer:voyager-core-android:
+      - 1.0.0-rc08
+      ca.gosyer:voyager-core-android-debug:
+      - 1.0.0-rc08
+    allOf:
+    - class:cafe.adriel.voyager.core.screen.Screen
+  standard:
+    sources:
+      cafe.adriel.voyager:voyager-core-android:
+      - 1.1.0-beta03
+      cafe.adriel.voyager:voyager-core-android-debug:
+      - 1.1.0-alpha03
+    allOf:
+    - class:cafe.adriel.voyager.core.stack.Stack

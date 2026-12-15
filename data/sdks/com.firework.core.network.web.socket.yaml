@@ -1,0 +1,12 @@
+id: com.firework.core.network.web.socket
+name: Firework WebSocket Client
+category: networking
+variants:
+  standard:
+    sources:
+      com.firework.core.network:web-socket:
+      - 8.2.0
+      com.firework.core.network:websocket:
+      - 6.3.4
+    allOf:
+    - class:com.firework.network.websocket.WebSocketClient

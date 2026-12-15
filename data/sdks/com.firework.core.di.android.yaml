@@ -1,0 +1,20 @@
+id: com.firework.core.di.android
+name: Firework DI Android
+category: utilities
+variants:
+  api-edd7c5da9c:
+    sources:
+      com.firework.core.di:di-android:
+      - 8.0.0
+      com.firework.core.di:fwAndroid:
+      - 6.8.1
+      com.firework.core:diAndroid:
+      - 7.0.1
+    allOf:
+    - class:com.firework.di.android.ViewScopeComponent
+  standard:
+    sources:
+      com.firework.core.di:android:
+      - 6.3.4
+    allOf:
+    - class:com.firework.di.android.ViewProviderKt
