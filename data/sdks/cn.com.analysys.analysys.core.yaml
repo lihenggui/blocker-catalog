@@ -2,6 +2,7 @@ id: cn.com.analysys.analysys.core
 name: Analysys
 category: analytics
 components:
+  com.analysys.database.AnsContentProvider: null
   com.analysys.push.HuaweiPushRevicer: null
   com.analysys.push.HuaweiPushService: null
   com.analysys.push.MeizuPushReceiver: null
@@ -41,15 +42,6 @@ variants:
       - 4.5.7
       - 4.5.8
       - 4.5.9
-      cn.com.analysys:analysys_core:
-      - 4.3.8
-    allOf:
-    - class:com.analysys.AnalysysAgent
-    initialization:
-    - route: explicit
-      entryPoint: method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V
-  standard:
-    sources:
       cn.com.analysys:analysys-core-easytouch:
       - 4.4.0
       - 4.4.2
@@ -63,5 +55,10 @@ variants:
       - 4.4.6
       - 4.4.7
       - 4.4.8
+      cn.com.analysys:analysys_core:
+      - 4.3.8
     allOf:
     - class:com.analysys.AnalysysAgent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V

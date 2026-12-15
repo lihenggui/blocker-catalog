@@ -8,3 +8,12 @@ variants:
       - 3.5.0
     allOf:
     - class:io.piano.android.analytics.PianoAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;)Lio/piano/android/analytics/PianoAnalytics;
+    - route: explicit
+      entryPoint: method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;)Lio/piano/android/analytics/PianoAnalytics;
+    - route: explicit
+      entryPoint: method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;Lio/piano/android/analytics/DataEncoder;)Lio/piano/android/analytics/PianoAnalytics;
+    - route: explicit
+      entryPoint: method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;Lio/piano/android/analytics/DataEncoder;Lio/piano/android/analytics/CustomHttpDataProvider;)Lio/piano/android/analytics/PianoAnalytics;

@@ -8,3 +8,6 @@ variants:
       - 3.0.3
     allOf:
     - class:com.microsoft.cll.android.Cll
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/cll/android/AndroidCll;->initialize(Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;)Lcom/microsoft/telemetry/IChannel;

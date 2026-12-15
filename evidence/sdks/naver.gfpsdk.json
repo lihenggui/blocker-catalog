@@ -9,7 +9,8 @@
         "class:com.naver.gfpsdk.GfpSdk",
         "class:com.naver.gfpsdk.GfpVideoAdManager",
         "component:provider:com.naver.gfpsdk.GfpInitProvider",
-        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V"
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V"
       ],
       "components": [
         "component:provider:com.naver.gfpsdk.GfpInitProvider"
@@ -24,7 +25,14 @@
       "module": "com.naver.gfpsdk:nam-core",
       "namespace": "com.naver.gfpsdk",
       "declarations": [
-        "class:com.naver.gfpsdk.UnifiedAdApi"
+        "class:com.naver.gfpsdk.UnifiedAdApi",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.naver.gfpsdk.internal.inspector.ui.adlogs.GfpAdInspectorAdLogActivity",
+        "component:activity:com.naver.gfpsdk.internal.inspector.ui.main.GfpAdInspectorMainActivity",
+        "component:provider:com.naver.gfpsdk.inspector.file.GfpAdInspectorFileProvider"
       ],
       "versions": {
         "8.10.0": "a15eecfcdb967be65ab21c7dce69cea537d16419a3f76d960d79720fcb8683a7",
@@ -35,6 +43,25 @@
         "8.11.1": "5c443ca4994981656b4b4420ff6fcba38d6acdd42776caeb7dec1e6625480b17",
         "8.12.0": "0261cd364f6b19fc775964db61f3963094b2912c48bd626925e2afb3aef0603e",
         "8.13.0": "6d561f56abac65afa2b800962c30c7e7bb858c3d395c2a584ddf3db8f91c56a5",
+        "8.8.4": "e20c4b71524e8dcb13a13e052d39bc710c2a3c7cb7464ef19f32a39dadd13acf",
+        "8.9.0": "6f8d9158cab675c2c111132830cb71b0289d31e86a8866fadcdab1487b31d4f0"
+      }
+    },
+    {
+      "module": "com.naver.gfpsdk:nam-core",
+      "namespace": "com.naver.gfpsdk",
+      "declarations": [
+        "class:com.naver.gfpsdk.UnifiedAdApi",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.naver.gfpsdk.internal.debugger.ui.adlogs.GfpAdDebuggerAdLogActivity",
+        "component:activity:com.naver.gfpsdk.internal.debugger.ui.cachedads.GfpAdDebuggerCachedAdDetailActivity",
+        "component:activity:com.naver.gfpsdk.internal.debugger.ui.main.GfpAdDebuggerMainActivity",
+        "component:provider:com.naver.gfpsdk.debugger.file.GfpAdDebuggerFileProvider"
+      ],
+      "versions": {
         "8.14.0": "fe1de52ae49095499793685432616b6bf2ca6fc0c8d1dd10940a9fc33c60d82a",
         "8.15.0": "3eee155b29c1f8e6b5d8dff2ae70a2e084ee77e937a2ac3e4f14943d5b288d0c",
         "8.15.1": "0ed21c286185106723468c1b13eb8a2fd221f3aa55cabb5207e97f6fb369367b",
@@ -44,10 +71,19 @@
         "8.17.2": "d053cba0de0f8305c71e84a213ab9488be0ae95df6aebe8bd412fe0a459e25a4",
         "8.18.0": "510d316f17ab547a902d63eda331b8925892c07e2e6fbd93b501e510b69df483",
         "8.18.1": "9071703575c9020da9a1c812bd2f852c477e8fe12a316b45ab6d12cb0ea73aab",
-        "8.19.0": "746c23040420ed1951e2024591e76e109d1820c3f1e48641b878cd80865f352d",
-        "8.4.2": "d255c5437db50bb7717c28cf60886baa2643729c720aa26ec887895f9b6e5769",
-        "8.8.4": "e20c4b71524e8dcb13a13e052d39bc710c2a3c7cb7464ef19f32a39dadd13acf",
-        "8.9.0": "6f8d9158cab675c2c111132830cb71b0289d31e86a8866fadcdab1487b31d4f0"
+        "8.19.0": "746c23040420ed1951e2024591e76e109d1820c3f1e48641b878cd80865f352d"
+      }
+    },
+    {
+      "module": "com.naver.gfpsdk:nam-core",
+      "namespace": "com.naver.gfpsdk",
+      "declarations": [
+        "class:com.naver.gfpsdk.UnifiedAdApi",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V"
+      ],
+      "versions": {
+        "8.4.2": "d255c5437db50bb7717c28cf60886baa2643729c720aa26ec887895f9b6e5769"
       }
     }
   ]

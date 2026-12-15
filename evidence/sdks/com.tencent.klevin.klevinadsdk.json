@@ -5,7 +5,18 @@
       "namespace": "com.tencent.klevin",
       "declarations": [
         "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
         "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.tencent.klevin.ads.nativ.view.NativeAdDetailActivity",
+        "component:activity:com.tencent.klevin.ads.view.AlertDialogActivity",
+        "component:activity:com.tencent.klevin.ads.view.InteractiveActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialWebAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.SplashAdActivity",
+        "component:receiver:com.tencent.klevin.ads.receiver.NotificationBroadcastReceiver"
       ],
       "versions": {
         "2.5.1": "3fe85f208be324057d1c7210f5bbfd29f72318a83a59b1f72389734562e6eeb3",
@@ -14,9 +25,7 @@
         "2.6.0.8": "c22889157ab458c5e11c2a23084b1f2260c7fdc5cb366c018bd2106635509702",
         "2.6.1.7": "16eb0f848d7d63a27032195a26bff767edb886c68cc69544c08f3a72fff4251e",
         "2.6.2.3": "fa12d007716377b8b2d13979a03c3355a052e565ab0a01d29a3f13fc3b6607e7",
-        "2.6.2.7": "094a0959765e8ff7a34761d706068e0607852d1fb8922f366c64100a6b8d6756",
-        "2.9.1.3": "17458d18e627d9a7695d5cf4cb7cdc39dd6ff98ca97e34c8dbce1e2865fe1fd1",
-        "2.9.1.5": "487ea6e50bfebb954463f5e3b113f6843c6aa76dfd7e3807759f58daf68c6df9"
+        "2.6.2.7": "094a0959765e8ff7a34761d706068e0607852d1fb8922f366c64100a6b8d6756"
       }
     },
     {
@@ -24,11 +33,19 @@
       "namespace": "com.tencent.klevin",
       "declarations": [
         "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
         "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
       ],
       "components": [
+        "component:activity:com.tencent.klevin.ads.nativ.view.NativeAdDetailActivity",
+        "component:activity:com.tencent.klevin.ads.view.AlertDialogActivity",
         "component:activity:com.tencent.klevin.ads.view.ComplianceDialogActivity",
-        "component:activity:com.tencent.klevin.ads.view.SplashAdDetailActivity"
+        "component:activity:com.tencent.klevin.ads.view.InteractiveActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialWebAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.SplashAdDetailActivity",
+        "component:receiver:com.tencent.klevin.ads.receiver.NotificationBroadcastReceiver"
       ],
       "versions": {
         "2.7.1.3": "47f8dd794a2e43bc0600cae86fe4c0f95b56c73f601dae45f34ad8447b37e5b2",
@@ -38,14 +55,45 @@
       }
     },
     {
+      "module": "com.tencent.klevin:KlevinAdSDK",
+      "namespace": "com.tencent.klevin",
+      "declarations": [
+        "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.tencent.klevin.ads.nativ.view.NativeAdDetailActivity",
+        "component:activity:com.tencent.klevin.ads.view.InteractiveActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialWebAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.LandingPageActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.CancelDownloadActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.ComplianceActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.InstallTipActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.NetworkTipActivity"
+      ],
+      "versions": {
+        "2.9.1.3": "17458d18e627d9a7695d5cf4cb7cdc39dd6ff98ca97e34c8dbce1e2865fe1fd1",
+        "2.9.1.5": "487ea6e50bfebb954463f5e3b113f6843c6aa76dfd7e3807759f58daf68c6df9"
+      }
+    },
+    {
       "module": "com.tencent:klevin",
       "namespace": "com.tencent.klevin",
       "declarations": [
         "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
         "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
       ],
       "components": [
-        "component:receiver:com.tencent.klevin.ads.receiver.DownloadBroadcastReceiver"
+        "component:activity:com.tencent.klevin.ads.view.AlertDialogActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.SplashAdActivity",
+        "component:receiver:com.tencent.klevin.ads.receiver.DownloadBroadcastReceiver",
+        "component:receiver:com.tencent.klevin.ads.receiver.NotificationBroadcastReceiver"
       ],
       "versions": {
         "1.5.028": "68600744adb08742d7556b201d006d74063e41870de333938844308c8da49233",
@@ -57,7 +105,16 @@
       "namespace": "com.tencent.klevin",
       "declarations": [
         "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
         "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.tencent.klevin.ads.view.AlertDialogActivity",
+        "component:activity:com.tencent.klevin.ads.view.InteractiveActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.SplashAdActivity",
+        "component:receiver:com.tencent.klevin.ads.receiver.NotificationBroadcastReceiver"
       ],
       "versions": {
         "2.3.0.17": "12a89bcb7a84a46635e39227f230cd6046b5f2b1351e2e939f5274cf93509667"
@@ -67,7 +124,21 @@
       "module": "com.tradplusad:klevin-ads",
       "namespace": "com.tencent.klevin",
       "declarations": [
-        "class:com.tencent.klevin.KlevinManager"
+        "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.tencent.klevin.ads.nativ.view.NativeAdDetailActivity",
+        "component:activity:com.tencent.klevin.ads.view.InteractiveActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialWebAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.LandingPageActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.CancelDownloadActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.ComplianceActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.InstallTipActivity",
+        "component:activity:com.tencent.klevin.download.apkdownloader.view.NetworkTipActivity"
       ],
       "versions": {
         "2.11.0.3": "b90881aa39d4598f2b61327e8ca724c86a240d1592a50902b462b6df86257b3b"

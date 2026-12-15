@@ -8,3 +8,12 @@ variants:
       - 6.0.3
     allOf:
     - class:com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Z)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;

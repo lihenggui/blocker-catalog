@@ -2,12 +2,19 @@ id: io.persona3.android.pms.mobile.ad.sdk
 name: Persona Mobile Ad SDK
 category: advertising
 variants:
-  standard:
+  api-17a9a97e32:
     sources:
       io.github.HarshitPersona:personaadsdk:
       - 0.0.23
       io.persona3.android.pms:mobile-ad-sdk:
       - 0.0.12
+    allOf:
+    - class:io.persona3.android.pms.ads.PersonaAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/persona3/android/pms/ads/PersonaAdSDK;->initialize(Landroid/content/Context;)V
+  standard:
+    sources:
       io.persona3.android:mobile-ad-sdk:
       - 0.0.1
       io.persona3:mobile-ad-sdk:

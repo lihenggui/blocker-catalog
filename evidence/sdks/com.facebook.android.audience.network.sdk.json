@@ -1,6 +1,23 @@
 {
   "groups": [
     {
+      "module": "com.appodeal.networks:facebook",
+      "namespace": "com.facebook.ads",
+      "declarations": [
+        "class:com.facebook.ads.AudienceNetworkContentProvider",
+        "class:com.facebook.ads.NativeAd",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.facebook.ads.AudienceNetworkActivity",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider"
+      ],
+      "versions": {
+        "5.5.0": "e09105a9fc76853f4a1ddb41848d3d47231f15612fcba31b675f7b97ed94b2d2"
+      }
+    },
+    {
       "module": "com.facebook.android:audience-network-sdk",
       "namespace": "com.facebook.ads",
       "declarations": [
@@ -19,8 +36,14 @@
       "module": "com.facebook.android:audience-network-sdk",
       "namespace": "com.facebook.ads",
       "declarations": [
+        "class:com.facebook.ads.AudienceNetworkContentProvider",
         "class:com.facebook.ads.NativeAd",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
         "method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.facebook.ads.AudienceNetworkActivity",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider"
       ],
       "versions": {
         "6.20.0": "df05e45973ae8388e4114c252b76734bd3718c4ed3017e1b795eea1bc1262a0e",

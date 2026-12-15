@@ -2,14 +2,22 @@ id: com.trackingplan.client.sdk
 name: Trackingplan
 category: analytics
 variants:
+  api-583c367d40:
+    sources:
+      com.trackingplan.client:sdk:
+      - 1.4.0
+      - 1.4.1
+    allOf:
+    - class:com.trackingplan.client.sdk.TrackingplanClient
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.trackingplan.client.sdk.TrackingplanInitializer
   standard:
     sources:
       com.trackingplan.client:sdk:
       - 1.10.0
       - 1.11.0
       - 1.11.1
-      - 1.4.0
-      - 1.4.1
       - 1.5.0
       - 1.5.1
       - 1.5.2
@@ -27,3 +35,8 @@ variants:
       - 3.1.1
     allOf:
     - class:com.trackingplan.client.sdk.TrackingplanClient
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.trackingplan.client.sdk.TrackingplanInitializer
+    - route: explicit
+      entryPoint: method:Lcom/trackingplan/client/sdk/Trackingplan;->start(Lcom/trackingplan/client/sdk/TrackingplanConfig;)V

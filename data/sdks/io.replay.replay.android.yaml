@@ -1,6 +1,8 @@
 id: io.replay.replay.android
 name: Replay
 category: session-replay
+components:
+  io.replay.framework.ReplayWatchdogService: null
 variants:
   standard:
     sources:
@@ -12,3 +14,12 @@ variants:
       - 0.9.6
     allOf:
     - class:io.replay.framework.ReplayActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Lio/replay/framework/Config;)V
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->start()V

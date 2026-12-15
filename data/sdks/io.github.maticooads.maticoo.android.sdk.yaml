@@ -1,6 +1,13 @@
 id: io.github.maticooads.maticoo.android.sdk
 name: Maticoo Ads
 category: advertising
+components:
+  com.maticoo.sdk.core.MaticooProvider: null
+  com.maticoo.sdk.core.imp.interact.InteractAdActivity: null
+  com.maticoo.sdk.core.imp.interstitial.InterstitialAdActivity: null
+  com.maticoo.sdk.core.imp.interstitial.InterstitialMActivity: null
+  com.maticoo.sdk.core.imp.splash.SplashAdActivity: null
+  com.maticoo.sdk.core.imp.video.VideoAdActivity2: null
 variants:
   standard:
     sources:
@@ -8,3 +15,8 @@ variants:
       - 1.8.5.1
     allOf:
     - class:com.maticoo.sdk.core.MaticooManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/maticoo/sdk/core/MaticooAds;->init(Landroid/app/Activity;Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/maticoo/sdk/core/MaticooAds;->init(Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V

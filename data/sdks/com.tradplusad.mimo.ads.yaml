@@ -1,10 +1,28 @@
 id: com.tradplusad.mimo.ads
 name: MiMo SDK
 category: advertising
+components:
+  com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity: null
+  com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivityNew: null
+  com.miui.zeus.mimo.sdk.view.WebViewActivity: null
 variants:
+  api-c479ec9a6b:
+    sources:
+      com.iusmob.adklein.ad.third:mimo:
+      - 2.1.0
+    allOf:
+    - class:com.miui.zeus.mimo.sdk.MimoSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.tradplusad:mimo-ads:
       - 5.2.1
     allOf:
     - class:com.miui.zeus.mimo.sdk.MimoSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;Lcom/miui/zeus/mimo/sdk/MimoSdk$InitCallback;)V

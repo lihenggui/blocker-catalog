@@ -27,6 +27,38 @@ variants:
       - 2.1.2
     allOf:
     - class:com.unity3d.ads.UnityAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V
+  api-ec50f97adb:
+    sources:
+      com.unity3d.ads:unity-ads:
+      - 4.17.0
+      - 4.18.0
+      - 4.18.1
+      - 4.19.0
+      - 4.20.0
+      - 4.20.1
+      - 4.21.0
+    allOf:
+    - class:com.unity3d.ads.gatewayclient.GatewayClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Lcom/unity3d/ads/InitializationConfiguration;Lcom/unity3d/ads/InitializationListener;)V
   standard:
     sources:
       com.unity3d.ads:unity-ads:
@@ -43,13 +75,6 @@ variants:
       - 4.16.4
       - 4.16.5
       - 4.16.6
-      - 4.17.0
-      - 4.18.0
-      - 4.18.1
-      - 4.19.0
-      - 4.20.0
-      - 4.20.1
-      - 4.21.0
     allOf:
     - class:com.unity3d.ads.gatewayclient.GatewayClient
     initialization:

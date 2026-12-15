@@ -1,12 +1,44 @@
 {
   "groups": [
     {
+      "module": "io.bidmachine:ads-beta",
+      "namespace": "io.bidmachine",
+      "declarations": [
+        "class:io.bidmachine.AdView",
+        "method:Lio/bidmachine/BidMachine;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lio/bidmachine/BidMachine;->initialize(Landroid/content/Context;Ljava/lang/String;Lio/bidmachine/InitializationCallback;)V"
+      ],
+      "components": [
+        "component:activity:io.bidmachine.nativead.view.VideoPlayerActivity"
+      ],
+      "versions": {
+        "1.4.3": "63758c8c763111490c7f489556b017b09fde24d69dce2392570015820a453284",
+        "1.4.3.1": "2a053bf31e8f140d911dce89ba47d058b5d4754345dfef44eefb172c419e192f",
+        "1.4.3.10": "0a3069c9cf1ffdaa75d61526c055bb050a9dd277e63241d89fe5e8f32e3777d0",
+        "1.4.3.11": "2d9380c223253476365b89d9bf71eed2a9c5d9d562f62bec02d49e606d33dc1a",
+        "1.4.3.2": "b7baf6c2cc654e8613e068bea63adb77529068f2fadfcb9862ea861abbfe833b",
+        "1.4.3.3": "31ec5d1ceffe7fafdc99f240834310d268f9be5ab723f45600554949200aff46",
+        "1.4.3.4": "ade02accd703d623280dee1426394c744881fcc2a9e956128a3f18e19e32fb8a",
+        "1.4.3.5": "cd733d7a50d58991a3793fe9f51878db38a4a5d882ad913f76b343e79f7304cc",
+        "1.4.3.6": "79306974be95b2b3b77f1b25996fb22dfaf64e0daab275cf9811ca602c1b642a",
+        "1.4.3.7": "e74d4d11d98acf657f3b96fd0275ceb0f9412b9873bb8f697a2885578fb68bd4",
+        "1.4.3.8": "a32f3d882d192898913c42f7dde724dd5bb39bef33b808eb3836c8cd1d3f456b",
+        "1.4.3.9": "ace234a070b49eb9b19038e023b2dcf41a5c51ff9741be2b438ff8275b6597b9",
+        "1.6.2": "03180fff30c5f2f07c647c3ff1b2a1012f6610e6d3a9acc6a6ecbf542b553e55",
+        "1.7.0": "ae2e1c3bc13195fcc589335a2a3c908585d6f3b4bf9203b478253a8267003a31",
+        "1.7.2": "e4bb5c6ae29b81d99ac88a25ca31dcd2c67199b744fb04bdfa5cb9125b86c177"
+      }
+    },
+    {
       "module": "io.bidmachine:ads",
       "namespace": "io.bidmachine",
       "declarations": [
-        "class:io.bidmachine.AdView"
+        "class:io.bidmachine.AdView",
+        "method:Lio/bidmachine/BidMachine;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lio/bidmachine/BidMachine;->initialize(Landroid/content/Context;Ljava/lang/String;Lio/bidmachine/InitializationCallback;)V"
       ],
       "components": [
+        "component:activity:io.bidmachine.nativead.view.VideoPlayerActivity",
         "component:provider:io.bidmachine.BidMachineInitProvider"
       ],
       "versions": {

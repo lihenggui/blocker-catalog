@@ -1,13 +1,14 @@
 id: com.nhnace.adlib
 name: NHN ACE Adlib
 category: advertising
+components:
+  com.nhnace.adlib.interstitial.InterstitialAdActivity: null
+  com.nhnace.adlib.nativead.NativeInterstitialActivity: null
+  com.nhnace.adlib.video.VideoAdsActivity: null
 variants:
-  standard:
+  api-9f6793e958:
     sources:
       com.nhnace:adlib:
-      - '0.1'
-      - 1.0.1
-      - 1.0.2
       - 6.0.0
       - 6.0.1
       - 6.0.2
@@ -17,11 +18,24 @@ variants:
       - 6.0.6
       - 6.0.7
       - 6.0.7.1
-      - SNAPSHOT-0.0.2
-      - SNAPSHOT-1.0.1
       - SNAPSHOT-1.0.3
       - SNAPSHOT-6.0.0
       - SNAPSHOT1-1.0.3
       - SNAPSHOT2-1.0.3
+    allOf:
+    - class:com.nhnace.adlib.AdlibConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/nhnace/adlib/AdlibSdk;->initialize(Landroid/content/Context;Lcom/nhnace/adlib/AdlibSdk$SdkInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/nhnace/adlib/AdlibSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/nhnace/adlib/AdlibSdk$SdkInitListener;)V
+  standard:
+    sources:
+      com.nhnace:adlib:
+      - '0.1'
+      - 1.0.1
+      - 1.0.2
+      - SNAPSHOT-0.0.2
+      - SNAPSHOT-1.0.1
     allOf:
     - class:com.nhnace.adlib.AdlibConfig

@@ -9,3 +9,8 @@ variants:
       - 1.0.1
     allOf:
     - class:com.yodo1.ua.Yodo1UA
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/ua/Yodo1UA;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/ua/Yodo1UA;->initialize(Landroid/content/Context;Lcom/yodo1/ua/Yodo1UA$UAInitConfig;)V

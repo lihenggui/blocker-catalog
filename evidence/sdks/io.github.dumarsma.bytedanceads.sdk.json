@@ -4,13 +4,50 @@
       "module": "cn.jiguang.sdk.ad.third:toutiao",
       "namespace": "com.bytedance.sdk.openadsdk",
       "declarations": [
-        "class:com.bytedance.sdk.openadsdk.TTAdSdk"
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Z",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
       ],
       "versions": {
         "5.9.0.8": "d0e6b2e5e4521f5d493375d96fa6b3b0561a55e9adf63d57bd274277e0d05b04",
         "6.1.0.4": "f6fae711ca538356fd8a279171bb8d50eab4cae316b90b3bd57eae1f385cdf18",
         "6.2.1.7": "9ef64b11b166683826591ada435997e47a0327d4f6c0c3d8724e0d90d4a324fb",
         "6.6.0.5": "a9705d80d1719b73424e719b6894792180b2440c54f21519ad2bb3b4c5d09187"
+      }
+    },
+    {
+      "module": "co.adcel.android:adcel-pangle",
+      "namespace": "com.bytedance",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTDelegateActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTFullScreenExpressVideoActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTFullScreenVideoActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTLandingPageActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTPlayableLandingPageActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTRewardExpressVideoActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTRewardVideoActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTVideoLandingPageActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.activity.TTWebsiteActivity",
+        "component:activity:com.bytedance.sdk.openadsdk.adapter.PangleAdInterstitialActivity"
+      ],
+      "versions": {
+        "3.1.0.1": "fac584c8a3a74c2be221efeabf9259321ab10e0b419a54cde5b0506843f7ff24"
       }
     },
     {
@@ -21,19 +58,161 @@
         "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;",
         "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V"
       ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager"
+      ],
       "versions": {
-        "4.0.1.1": "6e47728a140151824ad634754757db4ee9d4328e12a61446a7be4bb1182be689",
-        "4.3.0.6": "54cd15329626de9ca8605d09a9bb341e09488f44b1f42073228665a37d6ea646",
+        "4.0.1.1": "6e47728a140151824ad634754757db4ee9d4328e12a61446a7be4bb1182be689"
+      }
+    },
+    {
+      "module": "com.mjdy.ad:pangle",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
+      ],
+      "versions": {
+        "4.3.0.6": "54cd15329626de9ca8605d09a9bb341e09488f44b1f42073228665a37d6ea646"
+      }
+    },
+    {
+      "module": "com.mjdy.ad:pangle",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
+      ],
+      "versions": {
         "4.5.1.1": "e145ce1e555e7590c589df25d2ecaafa54c5092d30aa297581818541c660edd7",
         "4.5.2.2": "10f73c2aaf66bf78d28bf3ec1199e9ac2b349f672c91b6f9cbda824922760122",
         "4.6.0.7": "cfae3a30e670cc8025ddc3ea444dfad3815bea0bd9dd641563debc3d74b824ae"
       }
     },
     {
+      "module": "com.yodo1.mas.plugin:vivo-open-ad-sdk",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager"
+      ],
+      "versions": {
+        "4.2.5.2": "8843c5d4bcc2bc58dc680f37adf91897c931ad0ed1d72bc5f237c5418dd9b64f"
+      }
+    },
+    {
+      "module": "com.yodo1.plugin.4399:4399-tt-ad",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
+      ],
+      "versions": {
+        "5.6.1.5": "6874518dda91655d79bb651ecb4b31cf89782f4449edc0aba7c1bd5d27aedcd8"
+      }
+    },
+    {
+      "module": "com.yodo1.plugin.4399:4399-tt-ad",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Z",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
+      ],
+      "versions": {
+        "6.6.0.5": "a9705d80d1719b73424e719b6894792180b2440c54f21519ad2bb3b4c5d09187",
+        "6.8.2.0": "b30f09dbb39dcdb56adcd338fdca54867753066cdd7f2ef2931eafc26e9de4c7"
+      }
+    },
+    {
       "module": "com.yodo1.plugin.4399:4399tt",
       "namespace": "com.bytedance.sdk.openadsdk",
       "declarations": [
-        "class:com.bytedance.sdk.openadsdk.TTAdSdk"
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
       ],
       "versions": {
         "5.6.1.5": "6874518dda91655d79bb651ecb4b31cf89782f4449edc0aba7c1bd5d27aedcd8"
@@ -43,10 +222,48 @@
       "module": "com.yodo1.plugin.4399mob:4399mob-csj-ad",
       "namespace": "com.bytedance.sdk.openadsdk",
       "declarations": [
-        "class:com.bytedance.sdk.openadsdk.TTAdSdk"
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
       ],
       "versions": {
         "5.7.0.5": "327b55e3c87ecda8a7849b85ffced21e9d0880acd252d16edeade416ab67783d"
+      }
+    },
+    {
+      "module": "com.yodo1.plugin.uc:open-ad-sdk",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Z",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
+      ],
+      "versions": {
+        "3.2.0.1": "01a4d73953a6aceae1f3c72f73043c4b0ac5850cf90cab91551e2de19e10f6c0"
       }
     },
     {
@@ -57,6 +274,16 @@
         "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;",
         "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V"
       ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager"
+      ],
       "versions": {
         "4.2.5.2": "8843c5d4bcc2bc58dc680f37adf91897c931ad0ed1d72bc5f237c5418dd9b64f"
       }
@@ -65,7 +292,21 @@
       "module": "io.github.adgocompany:csjplatform",
       "namespace": "com.bytedance.sdk.openadsdk",
       "declarations": [
-        "class:com.bytedance.sdk.openadsdk.TTAdSdk"
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
       ],
       "versions": {
         "5.7.0.6": "ae16557d310eb12f1c50062f058bdfaa2a3cf641d9c4be968dee73236a7c9150"
@@ -75,10 +316,47 @@
       "module": "io.github.adsplusteam:csj",
       "namespace": "com.bytedance.sdk.openadsdk",
       "declarations": [
-        "class:com.bytedance.sdk.openadsdk.TTAdSdk"
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)V",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
       ],
       "versions": {
-        "5.7.0.6": "ae16557d310eb12f1c50062f058bdfaa2a3cf641d9c4be968dee73236a7c9150",
+        "5.7.0.6": "ae16557d310eb12f1c50062f058bdfaa2a3cf641d9c4be968dee73236a7c9150"
+      }
+    },
+    {
+      "module": "io.github.adsplusteam:csj",
+      "namespace": "com.bytedance.sdk.openadsdk",
+      "declarations": [
+        "class:com.bytedance.sdk.openadsdk.TTAdSdk",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Z",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->start(Lcom/bytedance/sdk/openadsdk/TTAdSdk$Callback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.multipro.TTMultiProvider",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
+      ],
+      "versions": {
         "5.9.0.6": "90f189ee6011eeffacb07508b98ee9aaeecdebb72fd5cabe41a16b0b415a9282"
       }
     },
@@ -87,7 +365,19 @@
       "namespace": "com.bytedance.sdk.openadsdk",
       "declarations": [
         "class:com.bytedance.sdk.openadsdk.TTAdSdk",
-        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;"
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;)Lcom/bytedance/sdk/openadsdk/TTAdManager;",
+        "method:Lcom/bytedance/sdk/openadsdk/TTAdSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/TTAdConfig;Lcom/bytedance/sdk/openadsdk/TTAdSdk$InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_SingleTask_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Activity_T",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.DownloaderServerManager",
+        "component:provider:com.bytedance.sdk.openadsdk.stub.server.MainServerManager"
       ],
       "versions": {
         "2.0.0": "fc9924f751c13828c4b4a4cad95ac426201c383ebbb5252b5785dfc827b016f3",

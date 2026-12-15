@@ -28,7 +28,9 @@
       "module": "net.kidoz.sdk:kidoz-android-native",
       "namespace": "com.kidoz.sdk.api",
       "declarations": [
-        "class:com.kidoz.sdk.api.KidozSDK"
+        "class:com.kidoz.sdk.api.KidozSDK",
+        "method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:com.kidoz.sdk.api.ui_views.interstitial.KidozAdActivity"
@@ -36,7 +38,21 @@
       "versions": {
         "9.0.0": "76554815dac7c7ce6a9e9ccc8836ba26472bb96fd4b863a80f19a4d34a6ad99f",
         "9.0.1": "9cf6b8bf1350236378af120d30f78dd05f67f9d78ae110a74cf7cedbabbda6aa",
-        "9.0.2": "2f0193fcaedc540829bd8866b9240788c79f6736a1fc47ad1c2f0575b6af9c33",
+        "9.0.2": "2f0193fcaedc540829bd8866b9240788c79f6736a1fc47ad1c2f0575b6af9c33"
+      }
+    },
+    {
+      "module": "net.kidoz.sdk:kidoz-android-native",
+      "namespace": "com.kidoz.sdk.api",
+      "declarations": [
+        "class:com.kidoz.sdk.api.KidozSDK",
+        "method:Lcom/kidoz/sdk/api/Kidoz;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/kidoz/sdk/api/SDKInitializationListener;)V",
+        "method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.kidoz.sdk.api.ui_views.interstitial.KidozAdActivity"
+      ],
+      "versions": {
         "9.1.0": "b1c365d96b93561737e05e7d78aee2acb3662e397609dcbda5adb63e59f63f74",
         "9.1.1": "f839dd5787b2395a04a17e3b9bbb7f9e2a380683673ab223a898a8e006434aa6",
         "9.1.2": "143053361930c05dbcb5975db58760d6606b532df62772c5a66fc0118d7c9964"

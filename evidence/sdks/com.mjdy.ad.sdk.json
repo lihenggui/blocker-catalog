@@ -4,7 +4,18 @@
       "module": "com.mjdy.ad:base",
       "namespace": "com.mobjump.mjadsdk",
       "declarations": [
-        "class:com.mobjump.mjadsdk.MJAd"
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mobjump.mjadsdk.AdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMAdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallJumpActivity",
+        "component:activity:com.mobjump.mjadsdk.FMWebActivity",
+        "component:provider:com.mobjump.mjadsdk.provider.MJFileProvider",
+        "component:service:com.mobjump.mjadsdk.service.SafeService"
       ],
       "versions": {
         "1.8.9": "b53978dc58e9e193cae3e8aad395a07ca9446b085c4961ab0612acd7f87f6981",
@@ -19,7 +30,18 @@
       "module": "com.mjdy.ad:sdk",
       "namespace": "com.mobjump.mjadsdk",
       "declarations": [
-        "class:com.mobjump.mjadsdk.MJAd"
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mobjump.mjadsdk.AdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMAdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallJumpActivity",
+        "component:activity:com.mobjump.mjadsdk.FMWebActivity",
+        "component:provider:com.mobjump.mjadsdk.provider.MJFileProvider",
+        "component:service:com.mobjump.mjadsdk.service.SafeService"
       ],
       "versions": {
         "2.2.6": "20fe5c25d60985d9d27d729466175c56d86f933d683377623fb8d58f352e2cbd",
@@ -35,7 +57,28 @@
         "2.3.2": "3f2f0f5dd70db4ff882d5327f99a8f0c44790b21d0e8fe9b288e452279dd60dd",
         "2.3.3": "07840f2ae5b1ed0b1f9797b620dbd26d4c6875555e42c1c547c95b70ee80fbd1",
         "2.3.4": "787893d1b47a2866b73c2706406e446b1c3fcdf97d4d88b39f71138a7864ff94",
-        "2.3.5": "ee26eefc5787d8cb19a9ac0fd3b37153a9edd35edfe70711b2fc27a713a6fb23",
+        "2.3.5": "ee26eefc5787d8cb19a9ac0fd3b37153a9edd35edfe70711b2fc27a713a6fb23"
+      }
+    },
+    {
+      "module": "com.mjdy.ad:sdk",
+      "namespace": "com.mobjump.mjadsdk",
+      "declarations": [
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mobjump/mjadsdk/bean/MJSdkConfig;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mobjump.mjadsdk.AdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMAdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallJumpActivity",
+        "component:activity:com.mobjump.mjadsdk.FMWebActivity",
+        "component:provider:com.mobjump.mjadsdk.provider.MJFileProvider",
+        "component:service:com.mobjump.mjadsdk.service.SafeService"
+      ],
+      "versions": {
         "2.3.6": "654af5b3b8b22ae358d837432d91c12143eb56effdcd838255be9a2bd18e2052",
         "2.3.6.2": "8ddb73540106ff63990a7e39aaca346169c2c7f6b11e9001549ad75d61b57e00",
         "2.3.7": "428d6addc709c0c5f521de7bc8d7bcfde269b6752bdffbe40ef33822b19e4236",
@@ -48,7 +91,10 @@
       "module": "com.mjdy.ad:sdk_core",
       "namespace": "com.mobjump.mjadsdk",
       "declarations": [
-        "class:com.mobjump.mjadsdk.MJAd"
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mobjump/mjadsdk/bean/MJSdkConfig;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "versions": {
         "2.3.6": "c3b7b692e17d5062b06137ae0781d34675e7914f88c3b3ea40093246a5a83e4a"

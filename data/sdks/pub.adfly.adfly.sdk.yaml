@@ -33,3 +33,6 @@ variants:
       - 0.22.2-beta01
     allOf:
     - class:com.adfly.sdk.core.AdFlySdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adfly/sdk/core/AdFlySdk;->initialize(Landroid/app/Application;Lcom/adfly/sdk/core/SdkConfiguration;Lcom/adfly/sdk/core/SdkInitializationListener;)V

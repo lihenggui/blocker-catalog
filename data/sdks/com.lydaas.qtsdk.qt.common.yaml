@@ -8,6 +8,13 @@ variants:
       - 9.8.5
     allOf:
     - class:com.umeng.commonsdk.UMInnerImpl
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   api-df57e4865b:
     sources:
       com.umeng.umsdk:qt-common:
@@ -16,7 +23,15 @@ variants:
     - class:com.umeng.commonsdk.UMConfigure
     initialization:
     - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/QtConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/QtConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
       entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.lydaas.qtsdk:qt-common:
@@ -25,4 +40,12 @@ variants:
     - class:com.umeng.commonsdk.QtConfigure
     initialization:
     - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/QtConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/QtConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
       entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/umeng/commonsdk/UMConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

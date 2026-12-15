@@ -11,7 +11,8 @@
         "method:Lcn/testin/analysis/data/TestinDataApi;->init(Landroid/content/Context;Ljava/lang/String;Lcn/testin/analysis/data/TestinDataConfig;)V"
       ],
       "components": [
-        "component:activity:cn.testin.analysis.data.assistant.TesterActivity"
+        "component:activity:cn.testin.analysis.data.assistant.TesterActivity",
+        "component:provider:cn.testin.analysis.data.common.db.TestinContentProvider"
       ],
       "versions": {
         "5.0.1": "967b597311124e456ece72e76d7ec72685ae6c2ca301cbadbf967105e44a216b",
@@ -21,7 +22,27 @@
         "5.0.5": "d92761fd6f8727fc9b3aed6d8a9f96725560def36ce2cb2e2f9d78c699e3d608",
         "5.0.6": "83a8da901728985e8953c2baa514b6845b8e793911e2a574ac395acdbc03ce2f",
         "5.0.7": "37deda70a30b77dcae3a5eacda241905292a0abcfa92dabe3f844c01f443f882",
-        "5.0.8": "9c7560d1a9478f84145fda8f319d935eeb5eaa84b5d8a98b8aea20ab77eac1a2",
+        "5.0.8": "9c7560d1a9478f84145fda8f319d935eeb5eaa84b5d8a98b8aea20ab77eac1a2"
+      }
+    },
+    {
+      "module": "cn.testin.analysis:testin-data",
+      "namespace": "cn.testin.analysis",
+      "declarations": [
+        "class:cn.testin.analysis.data.TestinDataApi",
+        "class:cn.testin.analysis.data.TestinDataConfig",
+        "class:cn.testin.analysis.data.common.agent.TestinAgent",
+        "method:Lcn/testin/analysis/data/TestinDataApi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcn/testin/analysis/data/TestinDataApi;->init(Landroid/content/Context;Ljava/lang/String;Lcn/testin/analysis/data/TestinDataConfig;)V",
+        "method:Lcn/testin/analysis/data/TestinDataApi;->initMulti(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/testin/analysis/data/TestinDataConfig;)V",
+        "method:Lcn/testin/analysis/data/TestinDataApi;->initYouguo(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcn/testin/analysis/data/TestinDataApi;->initYouguo(Landroid/content/Context;Ljava/lang/String;Lcn/testin/analysis/data/TestinDataConfig;)V"
+      ],
+      "components": [
+        "component:activity:cn.testin.analysis.data.assistant.TesterActivity",
+        "component:provider:cn.testin.analysis.data.common.db.TestinContentProvider"
+      ],
+      "versions": {
         "5.0.9": "a7e0e60c98298213d4106310273e1177810985d3e4b32b9080ec8e3a6de845ef",
         "5.1.0": "1538c780b6f3f1a72fc4d25a7a604ed8e121d7b0e6fce1176b41b6ef97a0f8de",
         "5.1.1": "50bd0d46c138bb4834054967b32a6fa7788655308e01111943ad1f54aafb5869",

@@ -27,3 +27,8 @@ variants:
       - 3.0.1
     allOf:
     - class:com.movableink.inked.MIClient
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.movableink.inked.MovableInitializer
+    - route: explicit
+      entryPoint: method:Lcom/movableink/inked/MIClient;->start()V

@@ -6,8 +6,24 @@
       "declarations": [
         "class:cn.yunxi.analytics.android.sdk.YXEventManager"
       ],
+      "components": [
+        "component:provider:cn.yunxi.analytics.android.sdk.data.SensorsDataContentProvider"
+      ],
       "versions": {
-        "0.0.1": "94e14d0f6238adc4464b4ce491b85bfc0436c3015af5fb4854768f1bfdca3fe8",
+        "0.0.1": "94e14d0f6238adc4464b4ce491b85bfc0436c3015af5fb4854768f1bfdca3fe8"
+      }
+    },
+    {
+      "module": "io.github.sunningg:core",
+      "namespace": "cn.yunxi.analytics.android.sdk",
+      "declarations": [
+        "class:cn.yunxi.analytics.android.sdk.YXEventManager",
+        "method:Lcn/yunxi/analytics/android/sdk/YunxiDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcn/yunxi/analytics/android/sdk/YXConfigOptions;)V"
+      ],
+      "components": [
+        "component:provider:cn.yunxi.analytics.android.sdk.data.YunxiDataContentProvider"
+      ],
+      "versions": {
         "0.0.2": "d2103a999eadfd65280d68319a0408947f242f3718b675339689d7f6cf8b26de",
         "0.0.3": "b3d4117df9a89c6cb64e7a9bd4d3b949ab71be9fb9a5e307f4fd2d2222c5e4a6"
       }

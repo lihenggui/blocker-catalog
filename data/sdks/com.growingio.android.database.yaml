@@ -1,6 +1,8 @@
 id: com.growingio.android.database
 name: GrowingIO Event Database
 category: analytics
+components:
+  com.growingio.android.database.EventDataContentProvider: null
 variants:
   standard:
     sources:
@@ -27,3 +29,6 @@ variants:
       - 4.6.0
     allOf:
     - class:com.growingio.android.database.EventDataManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.growingio.android.database.EventDataContentProvider

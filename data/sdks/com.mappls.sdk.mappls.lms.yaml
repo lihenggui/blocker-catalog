@@ -9,3 +9,8 @@ variants:
       - 1.0.9
     allOf:
     - class:com.mappls.android.lms.MapplsLMSManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mappls/android/lms/MapplsLMSManager;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/mappls/android/lms/MapplsLMSManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V

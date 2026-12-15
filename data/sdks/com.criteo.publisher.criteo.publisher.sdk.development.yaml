@@ -1,7 +1,20 @@
 id: com.criteo.publisher.criteo.publisher.sdk.development
 name: Criteo Publisher SDK
 category: advertising
+components:
+  com.criteo.publisher.CriteoInterstitialActivity: null
+  com.criteo.publisher.adview.MraidExpandedActivity: null
 variants:
+  api-5f96ea6548:
+    sources:
+      io.github.mobon:adapter-criteo:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.criteo.publisher.Criteo
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/criteo/publisher/Criteo;->init(Landroid/app/Application;Ljava/lang/String;Ljava/util/List;)Lcom/criteo/publisher/Criteo;
   standard:
     sources:
       com.criteo.publisher:criteo-publisher-sdk:
@@ -43,8 +56,5 @@ variants:
       - 5.0.3-20230914.1411
       - 7.0.0-20240823.1311
       - 7.1.0-20240926.1418
-      io.github.mobon:adapter-criteo:
-      - 1.0.0
-      - 1.0.1
     allOf:
     - class:com.criteo.publisher.Criteo

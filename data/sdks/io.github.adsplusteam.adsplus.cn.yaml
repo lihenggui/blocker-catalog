@@ -2,17 +2,40 @@ id: io.github.adsplusteam.adsplus.cn
 name: AdsPlus
 category: advertising
 variants:
+  api-0aaad23607:
+    sources:
+      io.github.adsplusteam:AdsPlus-CN:
+      - 4.2.7.2
+    allOf:
+    - class:com.adp.sdk.ADP
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;Lcom/adp/sdk/ADP$Builder;)V
   api-1e1ccda6a3:
     sources:
       io.github.adsplusteam:AdsPlus_sdk:
       - 4.2.1
     allOf:
     - class:com.adp.sdk.ADPBannerAdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/app/Application;Lcom/adp/sdk/ADP$InitCallback;Lcom/adp/sdk/ADP$Builder;)V
   standard:
     sources:
-      io.github.adsplusteam:AdsPlus-CN:
-      - 4.2.7.2
       io.github.adsplusteam:AdsPlus-Global:
       - 4.2.5.5
     allOf:
     - class:com.adp.sdk.ADP
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Lcom/adp/sdk/dto/ADPConfig;Ljava/lang/String;Landroid/content/Context;Lcom/adp/sdk/ADP$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/adp/sdk/ADP$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/adp/sdk/ADP$InitCallback;I)V
+    - route: explicit
+      entryPoint: method:Lcom/adp/sdk/ADP;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/adp/sdk/ADP$InitCallback;IIII)V

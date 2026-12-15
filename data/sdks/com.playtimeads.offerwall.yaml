@@ -2,6 +2,16 @@ id: com.playtimeads.offerwall
 name: Playtime Ads
 category: advertising
 components:
+  com.playtimeads.PackageInstallReceiver:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Playtime Ads registers this receiver for app installation broadcasts.
+        disableEffect: This receiver no longer receives installation events. Android can still install
+          apps.
+      zh-CN:
+        description: Playtime Ads 通过此接收器监听应用安装广播。
+        disableEffect: 禁用后，此接收器将收不到应用安装事件，不影响系统安装应用。
   com.playtimeads.UsageTrackingAlarmReceiver: null
   com.playtimeads.UsageTrackingService: null
   com.playtimeads.activity.PlaytimeOfferWallActivity: null

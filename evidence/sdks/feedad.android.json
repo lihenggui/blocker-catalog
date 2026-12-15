@@ -4,7 +4,12 @@
       "module": "com.feedad.android:com.feedad.android",
       "namespace": "com.feedad.android",
       "declarations": [
-        "class:com.feedad.android.FeedAd"
+        "class:com.feedad.android.FeedAd",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/app/Application;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:service:com.feedad.android.core.FeedAdService"
       ],
       "versions": {
         "1.1.12": "de10d3e21b75b4d3ee332a19ef17c04846b947fe067ea7b73ff5ec2737cf13fb",
@@ -21,10 +26,14 @@
         "class:com.feedad.android.InterstitialAd",
         "class:com.feedad.android.core.FeedAdInitContentProvider",
         "component:provider:com.feedad.android.core.FeedAdInitContentProvider",
-        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;)V"
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;Z)V",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;ZZ)V"
       ],
       "components": [
-        "component:activity:com.feedad.android.core.InterstitialAdActivity"
+        "component:activity:com.feedad.android.core.InterstitialAdActivity",
+        "component:provider:com.feedad.android.core.FeedAdInitContentProvider",
+        "component:service:com.feedad.android.core.FeedAdService"
       ],
       "versions": {
         "1.4.10": "cd2c24fa7e07dd283afa73090100e09fa668f8e3f10472a6e7bc1915fa8494aa",
@@ -40,7 +49,29 @@
         "1.5.4": "3c34ae3e43ddcf5c3cda344dc3393b24d7fc7704a44539ed679f00e4ad8602a9",
         "1.5.5": "c91934a135e1d5588dd079f3ec23acfec34505a31153f77eab414c999095edeb",
         "1.5.6": "c83c084e9a6037ca0c698dc4629392f6fe98726bb36c0e87afb9bdc17e414019",
-        "1.5.7": "c23e5adad0abfa6a5c597bfa2273e563597fbb29176c1b5d2a4270cc6639ff48",
+        "1.5.7": "c23e5adad0abfa6a5c597bfa2273e563597fbb29176c1b5d2a4270cc6639ff48"
+      }
+    },
+    {
+      "module": "com.feedad.android:feedad-sdk",
+      "namespace": "com.feedad.android",
+      "declarations": [
+        "class:com.feedad.android.FeedAd",
+        "class:com.feedad.android.FeedAdView",
+        "class:com.feedad.android.InterstitialAd",
+        "class:com.feedad.android.core.FeedAdInitContentProvider",
+        "component:provider:com.feedad.android.core.FeedAdInitContentProvider",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;Lcom/feedad/android/FeedAdSdkOptions;)V",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;Z)V",
+        "method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;ZZ)V"
+      ],
+      "components": [
+        "component:activity:com.feedad.android.core.InterstitialAdActivity",
+        "component:provider:com.feedad.android.core.FeedAdInitContentProvider",
+        "component:service:com.feedad.android.core.FeedAdService"
+      ],
+      "versions": {
         "1.5.8": "4bef8b35c79f489181a6ff2e76989a3df11dc134f1e81025b5503e3335fd1b8f",
         "1.6.0": "3f28a90edf6b88d8910a9c59907d4021bd9842784ed823014cce67ee672ea93b",
         "1.6.1": "7b157945d68a4ad848808f0c65dd29e393048bdf80f84e2c72217687579d1299",

@@ -1,14 +1,26 @@
 id: com.tanx.tanxcoresdk
 name: Tanx Core SDK
 category: advertising
+components:
+  com.alimm.tanx.core.ad.ad.template.rendering.reward.RewardPortraitActivity: null
+  com.alimm.tanx.core.ad.ad.template.rendering.reward.RewardVideoPortraitActivity: null
+  com.alimm.tanx.core.ad.ad.template.rendering.table.screen.TableScreenPortraitActivity: null
+  com.alimm.tanx.core.ad.browser.TanxBrowserActivity: null
 variants:
-  standard:
+  api-e14dbe1ada:
     sources:
       com.tanx.core:TanxCoreSDK:
       - 1.0.6
       com.tanx.ui:TanxCoreSDK:
       - 1.0.10
       - 1.0.11
+    allOf:
+    - class:com.alimm.tanx.core.TanxCoreSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+  standard:
+    sources:
       com.tanx:TanxCoreSDK:
       - 3.7.17
       - 3.7.19
@@ -33,3 +45,8 @@ variants:
       - 3.7.37
     allOf:
     - class:com.alimm.tanx.core.TanxCoreSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V

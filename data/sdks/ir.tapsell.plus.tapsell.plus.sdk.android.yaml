@@ -8,9 +8,15 @@ variants:
       - 2.2.2
     allOf:
     - class:ir.tapsell.plus.TapsellPlus
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/tapsell/plus/TapsellPlus;->initialize(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/plus/TapsellPlusInitListener;)V
   standard:
     sources:
       ir.tapsell.plus:tapsell-plus-sdk-android:
       - 2.3.2
     allOf:
     - class:ir.tapsell.plus.TapsellPlusManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/tapsell/plus/TapsellPlus;->initialize(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/plus/TapsellPlusInitListener;)V

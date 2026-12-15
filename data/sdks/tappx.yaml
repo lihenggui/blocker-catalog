@@ -7,6 +7,7 @@ components:
   com.tappx.sdk.android.InterstitialAdActivity: null
   com.tappx.sdk.android.PrivacyConsentActivity: null
   com.tappx.sdk.android.RewardedVideoActivity: null
+  com.tappx.sdk.android.TappxInitializationManager: null
   com.tappx.sdk.android.VideoAdActivity: null
 variants:
   standard:
@@ -37,5 +38,9 @@ variants:
     - class:com.tappx.sdk.android.TappxInterstitial
     - class:com.tappx.sdk.android.TappxPrivacyManager
     initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tappx/sdk/android/Tappx;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/tappx/sdk/android/AdRequest;[Lcom/tappx/sdk/android/AdFormat;)V
+    - route: explicit
+      entryPoint: method:Lcom/tappx/sdk/android/Tappx;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tappx/sdk/android/AdRequest;[Lcom/tappx/sdk/android/AdFormat;)V
     - route: explicit
       entryPoint: method:Lcom/tappx/sdk/android/Tappx;->initialize(Landroid/content/Context;Ljava/lang/String;[Lcom/tappx/sdk/android/AdFormat;)V

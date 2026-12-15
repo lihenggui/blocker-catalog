@@ -4,9 +4,11 @@
       "module": "cn.com.analysys:analysys-core-easytouch",
       "namespace": "com.analysys",
       "declarations": [
-        "class:com.analysys.AnalysysAgent"
+        "class:com.analysys.AnalysysAgent",
+        "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
       ],
       "components": [
+        "component:provider:com.analysys.database.AnsContentProvider",
         "component:receiver:com.analysys.push.MeizuPushReceiver",
         "component:receiver:com.analysys.push.XiaomiPushReceiver",
         "component:service:com.analysys.push.HuaweiPushService"
@@ -21,9 +23,11 @@
       "module": "cn.com.analysys:analysys-core-easytouch",
       "namespace": "com.analysys",
       "declarations": [
-        "class:com.analysys.AnalysysAgent"
+        "class:com.analysys.AnalysysAgent",
+        "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
       ],
       "components": [
+        "component:provider:com.analysys.database.AnsContentProvider",
         "component:receiver:com.analysys.push.HuaweiPushRevicer",
         "component:receiver:com.analysys.push.MeizuPushReceiver",
         "component:receiver:com.analysys.push.XiaomiPushReceiver"
@@ -36,7 +40,11 @@
       "module": "cn.com.analysys:analysys-core-easytouch",
       "namespace": "com.analysys",
       "declarations": [
-        "class:com.analysys.AnalysysAgent"
+        "class:com.analysys.AnalysysAgent",
+        "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
+      ],
+      "components": [
+        "component:provider:com.analysys.database.AnsContentProvider"
       ],
       "versions": {
         "4.4.4": "c4140494e3f6627fc965370ccf3f6f8c621fb9439fb2cb6a7f120fad82fed9f7"
@@ -46,9 +54,11 @@
       "module": "cn.com.analysys:analysys-core-easytouch",
       "namespace": "com.analysys",
       "declarations": [
-        "class:com.analysys.AnalysysAgent"
+        "class:com.analysys.AnalysysAgent",
+        "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
       ],
       "components": [
+        "component:provider:com.analysys.database.AnsContentProvider",
         "component:receiver:com.analysys.push.XiaomiPushReceiver"
       ],
       "versions": {
@@ -59,9 +69,11 @@
       "module": "cn.com.analysys:analysys-core-easytouch",
       "namespace": "com.analysys",
       "declarations": [
-        "class:com.analysys.AnalysysAgent"
+        "class:com.analysys.AnalysysAgent",
+        "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
       ],
       "components": [
+        "component:provider:com.analysys.database.AnsContentProvider",
         "component:receiver:com.analysys.push.MeizuPushReceiver",
         "component:receiver:com.analysys.push.VivoPushReceiver",
         "component:receiver:com.analysys.push.XiaomiPushReceiver",
@@ -78,9 +90,11 @@
       "module": "cn.com.analysys:analysys-core-easytouch",
       "namespace": "com.analysys",
       "declarations": [
-        "class:com.analysys.AnalysysAgent"
+        "class:com.analysys.AnalysysAgent",
+        "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
       ],
       "components": [
+        "component:provider:com.analysys.database.AnsContentProvider",
         "component:receiver:com.analysys.push.MeizuPushReceiver",
         "component:service:com.analysys.push.HuaweiPushService"
       ],
@@ -95,6 +109,9 @@
       "declarations": [
         "class:com.analysys.AnalysysAgent",
         "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
+      ],
+      "components": [
+        "component:provider:com.analysys.database.AnsContentProvider"
       ],
       "versions": {
         "4.5.10": "9dfa793b486b70b0be6bea4a9f258106b85ad08000a41693c2403c42b81bff2b",
@@ -126,6 +143,9 @@
         "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V",
         "method:Lcom/analysys/AnalysysAgent;->start(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
       ],
+      "components": [
+        "component:provider:com.analysys.database.AnsContentProvider"
+      ],
       "versions": {
         "4.5.19": "5bda80b2c252e3f07466f771e31f9aa713375c2872ec647e1704d6a69fab2828"
       }
@@ -136,6 +156,9 @@
       "declarations": [
         "class:com.analysys.AnalysysAgent",
         "method:Lcom/analysys/AnalysysAgent;->init(Landroid/content/Context;Lcom/analysys/AnalysysConfig;)V"
+      ],
+      "components": [
+        "component:provider:com.analysys.database.AnsContentProvider"
       ],
       "versions": {
         "4.3.8": "d6e0285c0b20ebd8c238e3bdfdc69b424f5d37f649495d2bcb1e855d5064c03c"

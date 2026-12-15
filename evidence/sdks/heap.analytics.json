@@ -10,6 +10,7 @@
         "class:com.heapanalytics.android.internal.HeapImpl",
         "component:provider:com.heapanalytics.android.internal.HeapContentProvider",
         "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heapanalytics/android/config/Options;)V",
         "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Z)V"
       ],
       "components": [
@@ -23,19 +24,37 @@
         "1.10.4": "796f848fdb81397b20285165801f5dcc27d8294fc4bcabb1e8db33b9b3ad1b88",
         "1.10.5": "ce666d38716015b70d8684d7f54dd4241c5110e97cb97c25418f08d0731630f4",
         "1.10.6": "09d8657a6365ef417b00a2c7075590b48afea8981ebfabef5130950e1e0ef6e0",
-        "1.7.1": "b6d234eae619845ec7890b91b808ac9b4d4c52fd025bdee334c36c7ec72fc4e8",
-        "1.7.1-rc.1": "4b6ce6b4785a9d08488fb097b11cbff8a43bd3d8592e7c5c854ad4fea714de28",
-        "1.7.2": "dfaed5b67e614a5c792a03ea0638b79dc5b4a3aefeeba370b382143df5279e91",
-        "1.8.0": "3107535e4e3b19d272c25edb663fa8c2998dedaadb96359bb60d46217cd7b57e",
-        "1.8.1": "418dda96edc288073745a7e1fed7d3ff9a48f150cdf3f1df3ba3b0df70a1b6dd",
-        "1.8.2": "3bab30f62d989bc2777b36042760d3e3b275f2f4e700292c60a714accf3195cb",
-        "1.8.3": "3aaa32ee595fcf7846977973ac68113d82ef159899a7fa78623c7ce0ac5dd8dc",
         "1.9.0": "29c1388029d0199a3e407ad392572099bea467438d5419e8be9419252c8ed3a3",
         "1.9.1": "7ca6777c0567898da9004ba0e47ccc40836e6ebb86180f7985124526dd198d63",
         "1.9.2": "e0161db8c969622a28783f0e2ac41515b48b2ffe19f3784d3c1c402c91150481",
         "1.9.2-rc.1": "7abb3ae66575d43d63ce12ee5f29cf4a693d1535e8b96ef2d0a12f986f00522e",
         "1.9.3": "c702aa2fadf97665c41349ab94d13866ee36a4564ec28d8b20c2b6da31529491",
         "1.9.4": "493b5f1e0221b1b1a95cb2bc47b112e194e9ca431ad1559d87d05bc3922399be"
+      }
+    },
+    {
+      "module": "com.heapanalytics.android:heap-android-client",
+      "namespace": "com.heapanalytics.android",
+      "declarations": [
+        "class:com.heapanalytics.android.Heap",
+        "class:com.heapanalytics.android.eventdef.HeapEVClient",
+        "class:com.heapanalytics.android.internal.HeapContentProvider",
+        "class:com.heapanalytics.android.internal.HeapImpl",
+        "component:provider:com.heapanalytics.android.internal.HeapContentProvider",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:provider:com.heapanalytics.android.internal.HeapContentProvider"
+      ],
+      "versions": {
+        "1.7.1": "b6d234eae619845ec7890b91b808ac9b4d4c52fd025bdee334c36c7ec72fc4e8",
+        "1.7.1-rc.1": "4b6ce6b4785a9d08488fb097b11cbff8a43bd3d8592e7c5c854ad4fea714de28",
+        "1.7.2": "dfaed5b67e614a5c792a03ea0638b79dc5b4a3aefeeba370b382143df5279e91",
+        "1.8.0": "3107535e4e3b19d272c25edb663fa8c2998dedaadb96359bb60d46217cd7b57e",
+        "1.8.1": "418dda96edc288073745a7e1fed7d3ff9a48f150cdf3f1df3ba3b0df70a1b6dd",
+        "1.8.2": "3bab30f62d989bc2777b36042760d3e3b275f2f4e700292c60a714accf3195cb",
+        "1.8.3": "3aaa32ee595fcf7846977973ac68113d82ef159899a7fa78623c7ce0ac5dd8dc"
       }
     }
   ]

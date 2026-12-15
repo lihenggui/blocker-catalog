@@ -4,7 +4,25 @@
       "module": "net.veloxity.sdk:veloxitysdk",
       "namespace": "net.veloxity.sdk",
       "declarations": [
-        "class:net.veloxity.sdk.Veloxity"
+        "class:net.veloxity.sdk.Veloxity",
+        "method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;)V",
+        "method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;Z)V"
+      ],
+      "components": [
+        "component:activity:net.veloxity.sdk.DataUsageActivity",
+        "component:activity:net.veloxity.sdk.NotificationOpenedReceiver",
+        "component:provider:net.veloxity.sdk.VlxDeviceIdProvider",
+        "component:provider:net.veloxity.sdk.preferences.MultiprocessPreferences",
+        "component:receiver:net.veloxity.sdk.AppUpdateReceiver",
+        "component:receiver:net.veloxity.sdk.BootReceiver",
+        "component:receiver:net.veloxity.sdk.LifeCheckReceiver",
+        "component:receiver:net.veloxity.sdk.ModeReceiver",
+        "component:receiver:net.veloxity.sdk.STReceiver",
+        "component:receiver:net.veloxity.sdk.customdata.CustomDataBroadcast",
+        "component:receiver:net.veloxity.sdk.locationUpload.LocationUpdatesReceiver",
+        "component:service:net.veloxity.sdk.VeloxityHelperService",
+        "component:service:net.veloxity.sdk.VeloxityService",
+        "component:service:net.veloxity.sdk.fcm.VeloxityDefaultMessagingService"
       ],
       "versions": {
         "6.0.1": "55e2d3f08c85bb0dedb4c9863927e0823851d824f6ac6194558d362e3553df2c",
@@ -21,12 +39,63 @@
         "6.1.2": "3687a5ddafdbf7dbcaa1d56eb40f6640c988df4b5ada43ee17c2033814f8f8e1",
         "6.1.4": "0ef8c2d3f866470d8704949bf5301ff688a74add0c2b0b624ba2f5266fa455b5",
         "6.1.5": "1f201347c494a7de2a01cbd02b8010fb684f5a898275b8cdfcae52ca7f49ec77",
-        "6.1.6": "f456a681a8da8fb8a5398a80e695768b70641d953fb7e471f3b575351fef1135",
-        "6.1.7": "a70c7d1422b075612d0f1b4043a14c46c2745b0823bc47584994d91686e91815",
-        "6.1.8": "4b8b8928181030cc0277a8c1a2d4441386d010d897e39a6c3956c5ca95e0f78a",
-        "6.1.9": "4336a111300318013435fb368e203ed5a3b6308a94b494a94c6a2dfc898b21cd",
         "7.0.0": "2d731628e8a2cca65a43262a977a4c0ac72d6691349c37046e12c20adf4113e1",
         "7.0.3": "3ffeff6e2dd8df2b948220c81d536be79ff2fd6289e0abe95bc6fac52df681c5"
+      }
+    },
+    {
+      "module": "net.veloxity.sdk:veloxitysdk",
+      "namespace": "net.veloxity.sdk",
+      "declarations": [
+        "class:net.veloxity.sdk.Veloxity",
+        "method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;)V",
+        "method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;Z)V"
+      ],
+      "components": [
+        "component:activity:net.veloxity.sdk.DataUsageActivity",
+        "component:activity:net.veloxity.sdk.NotificationOpenedReceiver",
+        "component:provider:net.veloxity.sdk.VlxDeviceIdProvider",
+        "component:provider:net.veloxity.sdk.preferences.MultiprocessPreferences",
+        "component:receiver:net.veloxity.sdk.AppUpdateReceiver",
+        "component:receiver:net.veloxity.sdk.BootReceiver",
+        "component:receiver:net.veloxity.sdk.LifeCheckReceiver",
+        "component:receiver:net.veloxity.sdk.ModeReceiver",
+        "component:receiver:net.veloxity.sdk.STReceiver",
+        "component:receiver:net.veloxity.sdk.customdata.CustomDataBroadcast",
+        "component:receiver:net.veloxity.sdk.locationUpload.LocationUpdatesReceiver",
+        "component:service:net.veloxity.sdk.VeloxityService",
+        "component:service:net.veloxity.sdk.fcm.VeloxityDefaultMessagingService"
+      ],
+      "versions": {
+        "6.1.6": "f456a681a8da8fb8a5398a80e695768b70641d953fb7e471f3b575351fef1135",
+        "6.1.8": "4b8b8928181030cc0277a8c1a2d4441386d010d897e39a6c3956c5ca95e0f78a",
+        "6.1.9": "4336a111300318013435fb368e203ed5a3b6308a94b494a94c6a2dfc898b21cd"
+      }
+    },
+    {
+      "module": "net.veloxity.sdk:veloxitysdk",
+      "namespace": "net.veloxity.sdk",
+      "declarations": [
+        "class:net.veloxity.sdk.Veloxity",
+        "method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;)V",
+        "method:Lnet/veloxity/sdk/Veloxity;->initialize(Lnet/veloxity/sdk/VeloxityOptions;Z)V"
+      ],
+      "components": [
+        "component:activity:net.veloxity.sdk.DataUsageActivity",
+        "component:provider:net.veloxity.sdk.VlxDeviceIdProvider",
+        "component:provider:net.veloxity.sdk.preferences.MultiprocessPreferences",
+        "component:receiver:net.veloxity.sdk.AppUpdateReceiver",
+        "component:receiver:net.veloxity.sdk.BootReceiver",
+        "component:receiver:net.veloxity.sdk.LifeCheckReceiver",
+        "component:receiver:net.veloxity.sdk.ModeReceiver",
+        "component:receiver:net.veloxity.sdk.STReceiver",
+        "component:receiver:net.veloxity.sdk.customdata.CustomDataBroadcast",
+        "component:receiver:net.veloxity.sdk.locationUpload.LocationUpdatesReceiver",
+        "component:service:net.veloxity.sdk.VeloxityHelperService",
+        "component:service:net.veloxity.sdk.VeloxityService"
+      ],
+      "versions": {
+        "6.1.7": "a70c7d1422b075612d0f1b4043a14c46c2745b0823bc47584994d91686e91815"
       }
     }
   ]

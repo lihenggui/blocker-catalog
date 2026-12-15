@@ -4,14 +4,60 @@
       "module": "cn.jiguang.sdk.ad.third:beizi_ad_sdk",
       "namespace": "com.beizi.ad",
       "declarations": [
-        "class:com.beizi.ad.BeiZi"
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:service:com.beizi.ad.DownloadService"
       ],
       "versions": {
         "3.4.20.20": "f3397284e510ccdcc13fbd480d86d7fdabcd7890826e33ea37a0a903f90d9f2d",
         "3.4.20.32": "349825ffa4e05cd6e4ac01bebcfd91194aeab512f9f76bf54e2a7a583daf16cf",
-        "3.4.20.35": "f71de42f4925d08205bfcd9fe26edebd078f65a8a6138aa1de16e9e0878e28fb",
+        "3.4.20.35": "f71de42f4925d08205bfcd9fe26edebd078f65a8a6138aa1de16e9e0878e28fb"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_ad_sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
         "3.5.0.22": "6372535ca946ef57ee8201bdbab739f48ba7bb2745c81390e2594e7ea950a961",
-        "3.5.0.33": "e2fc7270c8d7422505b94b487ee6600bfaf9d171a9e39e40eb9b49045615f05b",
+        "3.5.0.33": "e2fc7270c8d7422505b94b487ee6600bfaf9d171a9e39e40eb9b49045615f05b"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_ad_sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiRewardVideoActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
         "3.5.0.43": "f6f3da6b827544e07e96c1812e743802a8f107582e364eab8b94a1ffa8a40f2c"
       }
     },
@@ -19,24 +65,77 @@
       "module": "com.tradplusad:beizi-ads-sdk",
       "namespace": "com.beizi.ad",
       "declarations": [
-        "class:com.beizi.ad.BeiZi"
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:service:com.beizi.ad.DownloadService"
       ],
       "versions": {
         "3.4.20.15": "7ddf22c608d575d14bc594e8916526f98f8b1d101a63ea3e71127656b1fc9c5b",
         "3.4.20.23": "1d932e377af8c0c3625f8f55257178aa58b21b59b508defe84a6a56261d0c735",
         "3.4.20.34": "82ecf00629d0f0b20eb66521ad3899e5d64165d7729b428c42df1c48439d13e6",
-        "3.4.20.37": "fd077453738255e917f442cc17f1f399599d70f30484d353ea9c702d932882ff",
+        "3.4.20.37": "fd077453738255e917f442cc17f1f399599d70f30484d353ea9c702d932882ff"
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-ads-sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
         "3.5.0.31": "7c0a88d8a1229cffc972789220c5af035eabdb189c5ed55c01012aa6bc859408",
-        "3.5.0.43": "f6f3da6b827544e07e96c1812e743802a8f107582e364eab8b94a1ffa8a40f2c",
         "3.5.0.5": "163fc6d4b0646c79ae256f3d9b01c60fcd93525588da17efec93eea6f3db89bf",
         "3.5.0.9": "bc9a363e40493324703d553ff3c631a86f9f0dfbe8b7eaff6237d2356bf88231"
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-ads-sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiRewardVideoActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
+        "3.5.0.43": "f6f3da6b827544e07e96c1812e743802a8f107582e364eab8b94a1ffa8a40f2c"
       }
     },
     {
       "module": "com.tradplusad:beizi-ads",
       "namespace": "com.beizi.ad",
       "declarations": [
-        "class:com.beizi.ad.BeiZi"
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:service:com.beizi.ad.DownloadService"
       ],
       "versions": {
         "3.4.20.15": "7ddf22c608d575d14bc594e8916526f98f8b1d101a63ea3e71127656b1fc9c5b"

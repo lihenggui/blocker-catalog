@@ -8,3 +8,6 @@ variants:
       - 4.0.0
     allOf:
     - class:com.tapstream.sdk.AndroidApiClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tapstream/sdk/Tapstream;->create(Landroid/app/Application;Lcom/tapstream/sdk/Config;)V

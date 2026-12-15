@@ -2,10 +2,17 @@ id: is.leap.android.observer.sdk
 name: Leap Observer
 category: analytics
 variants:
-  standard:
+  api-b5d457fdc6:
     sources:
       is.leap.android.compose:observer-sdk:
       - 1.0.3
+    allOf:
+    - class:is.leap.android.observer.LeapObserver
+    initialization:
+    - route: explicit
+      entryPoint: method:Lis/leap/android/observer/LeapObserver;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
       is.leap.android.flutter:observer-sdk:
       - 1.1.0
       is.leap.android.test:observer-sdk:
@@ -14,3 +21,6 @@ variants:
       - 1.0.5
     allOf:
     - class:is.leap.android.observer.LeapObserver
+    initialization:
+    - route: explicit
+      entryPoint: method:Lis/leap/android/observer/LeapObserver;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/String;)V

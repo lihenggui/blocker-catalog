@@ -8,6 +8,24 @@ variants:
       - 2.6.7.1
     allOf:
     - class:com.unad.sdk.UNADGameAdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;Lcom/unad/sdk/UNAD$Builder;)V
+  api-ed6bd32001:
+    sources:
+      io.github.adgocompany:unad_global:
+      - 2.6.9.3
+    allOf:
+    - class:com.unad.sdk.UNAD
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;I)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;IIII)V
   standard:
     sources:
       io.github.adgocompany:unad_cn:
@@ -28,7 +46,10 @@ variants:
       - 2.7.1
       - 2.7.2
       - unad_cn
-      io.github.adgocompany:unad_global:
-      - 2.6.9.3
     allOf:
     - class:com.unad.sdk.UNAD
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;Lcom/unad/sdk/UNAD$Builder;)V

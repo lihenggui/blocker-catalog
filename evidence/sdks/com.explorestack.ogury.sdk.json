@@ -4,13 +4,20 @@
       "module": "com.appodeal.networks:ogury",
       "namespace": "io.presage",
       "declarations": [
-        "class:io.presage.common.PresageSdk"
+        "class:io.presage.common.PresageSdk",
+        "method:Lio/presage/common/PresageSdk;->init(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
+        "component:activity:io.presage.EulaActivity",
         "component:activity:io.presage.interstitial.InterstitialActivity",
         "component:activity:io.presage.interstitial.InterstitialAndroid8RotableActivity",
         "component:activity:io.presage.interstitial.InterstitialAndroid8TransparentActivity",
-        "component:receiver:io.presage.receiver.AlarmReceiver"
+        "component:activity:io.presage.mraid.browser.ShortcutActivity",
+        "component:receiver:io.presage.common.profig.schedule.ProfigAlarmReceiver",
+        "component:receiver:io.presage.receiver.AlarmReceiver",
+        "component:service:io.presage.PSD",
+        "component:service:io.presage.common.profig.schedule.ProfigJobService",
+        "component:service:io.presage.common.profig.schedule.ProfigSyncIntentService"
       ],
       "versions": {
         "3.0.22": "fcd272cde4bec3e964a81f73321f6847855aad3dc00a8e631c40f51849d705e5"
@@ -20,10 +27,20 @@
       "module": "com.appodeal.networks:ogury",
       "namespace": "io.presage",
       "declarations": [
-        "class:io.presage.common.PresageSdk"
+        "class:io.presage.common.PresageSdk",
+        "method:Lio/presage/common/PresageSdk;->init(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
-        "component:receiver:io.presage.receiver.AlarmReceiver"
+        "component:activity:io.presage.EulaActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialAndroid8RotableActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialAndroid8TransparentActivity",
+        "component:activity:io.presage.mraid.browser.ShortcutActivity",
+        "component:receiver:io.presage.common.profig.schedule.ProfigAlarmReceiver",
+        "component:receiver:io.presage.receiver.AlarmReceiver",
+        "component:service:io.presage.PSD",
+        "component:service:io.presage.common.profig.schedule.ProfigJobService",
+        "component:service:io.presage.common.profig.schedule.ProfigSyncIntentService"
       ],
       "versions": {
         "3.0.36": "513bc59cd0c02e3766a9abc3d1461cbbe2bf6347d58af3d170cfd4cb0ee5752c"
@@ -33,11 +50,17 @@
       "module": "com.explorestack.ogury:sdk",
       "namespace": "io.presage",
       "declarations": [
-        "class:io.presage.common.PresageSdk"
+        "class:io.presage.common.PresageSdk",
+        "method:Lio/presage/common/PresageSdk;->init(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:io.presage.core.activity.SBActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialAndroid8RotableActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialAndroid8TransparentActivity",
         "component:activity:io.presage.mraid.browser.Android8AndLaterShortcutActivity",
+        "component:activity:io.presage.mraid.browser.ShortcutActivity",
+        "component:receiver:io.presage.common.profig.schedule.ProfigAlarmReceiver",
         "component:receiver:io.presage.core.receiver.AlarmReceiver",
         "component:receiver:io.presage.core.receiver.BluetoothReceiver",
         "component:receiver:io.presage.core.receiver.BootCompletedReceiver",
@@ -47,6 +70,8 @@
         "component:receiver:io.presage.core.receiver.PackageFullyRemovedReceiver",
         "component:receiver:io.presage.core.receiver.TimeSetReceiver",
         "component:receiver:io.presage.core.receiver.UserPresentReceiver",
+        "component:service:io.presage.common.profig.schedule.ProfigJobService",
+        "component:service:io.presage.common.profig.schedule.ProfigSyncIntentService",
         "component:service:io.presage.core.service.SMJobService",
         "component:service:io.presage.core.service.SdkJobService",
         "component:service:io.presage.core.service.SdkService"

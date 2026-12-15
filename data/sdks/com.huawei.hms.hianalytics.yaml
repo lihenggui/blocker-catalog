@@ -11,3 +11,12 @@ variants:
       - 6.12.0.301
     allOf:
     - class:com.huawei.hms.analytics.type.HALogConfig
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider
+    - route: deferred
+      entryPoint: method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/app/Activity;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;
+    - route: deferred
+      entryPoint: method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;
+    - route: deferred
+      entryPoint: method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;

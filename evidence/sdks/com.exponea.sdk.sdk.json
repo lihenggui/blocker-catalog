@@ -7,10 +7,14 @@
         "class:com.exponea.sdk.manager.InAppMessageManager"
       ],
       "components": [
+        "component:activity:com.exponea.sdk.services.ExponeaPushTrackingActivity",
+        "component:activity:com.exponea.sdk.services.ExponeaPushTrackingActivityOlderApi",
         "component:activity:com.exponea.sdk.view.AppInboxDetailActivity",
         "component:activity:com.exponea.sdk.view.AppInboxListActivity",
         "component:activity:com.exponea.sdk.view.InAppMessageActivity",
-        "component:activity:com.exponea.sdk.view.NotificationsPermissionActivity"
+        "component:activity:com.exponea.sdk.view.NotificationsPermissionActivity",
+        "component:provider:com.exponea.sdk.services.ExponeaContextProvider",
+        "component:receiver:com.exponea.sdk.receiver.AppUpdateReceiver"
       ],
       "versions": {
         "4.0.1": "fbec07ce1f7210767b131e1c01d51699cfac796719ce14bc0f7361552e1ffcbb",

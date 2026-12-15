@@ -8,3 +8,6 @@ variants:
       - 2.8.0.0
     allOf:
     - class:net.donky.core.analytics.DonkyAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/donky/core/analytics/DonkyAnalytics;->initialiseAnalytics(Landroid/app/Application;Lnet/donky/core/DonkyListener;)V

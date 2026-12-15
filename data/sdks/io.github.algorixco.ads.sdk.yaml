@@ -2,8 +2,11 @@ id: io.github.algorixco.ads.sdk
 name: AlxAdSDK
 category: advertising
 components:
+  com.alxad.view.AlxWebActivity: null
+  com.alxad.view.interstitial.AlxInterstitialFullScreenWebActivity: null
   com.alxad.view.interstitial.AlxInterstitialLandscapeFullScreenWebActivity: null
   com.alxad.view.interstitial.AlxInterstitialPortraitFullScreenWebActivity: null
+  com.alxad.view.video.AlxVideoActivity: null
   com.alxad.view.video.AlxVideoLandscapeActivity: null
   com.alxad.view.video.AlxVideoPortraitActivity: null
 variants:
@@ -34,3 +37,8 @@ variants:
       - 4.0.1
     allOf:
     - class:com.alxad.api.AlxAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alxad/api/AlxAdSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/alxad/api/AlxAdSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/alxad/api/AlxSdkInitCallback;)V

@@ -2,6 +2,11 @@ id: com.explorestack.ogury.sdk
 name: Ogury
 category: advertising
 components:
+  io.presage.EulaActivity: null
+  io.presage.PSD: null
+  io.presage.common.profig.schedule.ProfigAlarmReceiver: null
+  io.presage.common.profig.schedule.ProfigJobService: null
+  io.presage.common.profig.schedule.ProfigSyncIntentService: null
   io.presage.core.activity.SBActivity: null
   io.presage.core.receiver.AlarmReceiver: null
   io.presage.core.receiver.BluetoothReceiver: null
@@ -18,7 +23,11 @@ components:
   io.presage.interstitial.InterstitialActivity: null
   io.presage.interstitial.InterstitialAndroid8RotableActivity: null
   io.presage.interstitial.InterstitialAndroid8TransparentActivity: null
+  io.presage.interstitial.ui.InterstitialActivity: null
+  io.presage.interstitial.ui.InterstitialAndroid8RotableActivity: null
+  io.presage.interstitial.ui.InterstitialAndroid8TransparentActivity: null
   io.presage.mraid.browser.Android8AndLaterShortcutActivity: null
+  io.presage.mraid.browser.ShortcutActivity: null
   io.presage.receiver.AlarmReceiver: null
 variants:
   standard:
@@ -34,3 +43,6 @@ variants:
       - 4.7.6
     allOf:
     - class:io.presage.common.PresageSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/presage/common/PresageSdk;->init(Landroid/content/Context;Ljava/lang/String;)V

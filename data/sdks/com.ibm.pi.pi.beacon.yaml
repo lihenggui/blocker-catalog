@@ -12,3 +12,6 @@ variants:
       - 1.0.1
     allOf:
     - class:com.ibm.pi.beacon.PIBeaconData
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/ibm/pi/beacon/PIBeaconSensor;->getInstance(Landroid/content/Context;Lcom/ibm/pi/core/PIAPIAdapter;)Lcom/ibm/pi/beacon/PIBeaconSensor;

@@ -3,19 +3,18 @@ name: Fyber Inneractive Marketplace SDK
 category: advertising
 components:
   com.fyber.inneractive.sdk.activities.FyberReportAdActivity: null
+  com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity: null
+  com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity: null
+  com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore: null
   com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity: null
   com.fyber.inneractive.sdk.dv.DVKit: null
 variants:
-  api-8d073c378d:
+  standard:
     sources:
       com.fyber.vamp:core-sdk:
       - 7.8.2
       - 7.8.3
       - 7.8.4
-    allOf:
-    - class:com.fyber.inneractive.sdk.external.InneractiveAdManager
-  standard:
-    sources:
       com.fyber:marketplace-sdk:
       - 8.2.7
       - 8.3.0
@@ -40,5 +39,7 @@ variants:
     allOf:
     - class:com.fyber.inneractive.sdk.external.InneractiveAdManager
     initialization:
+    - route: explicit
+      entryPoint: method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V
     - route: explicit
       entryPoint: method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/fyber/inneractive/sdk/external/OnFyberMarketplaceInitializedListener;)V

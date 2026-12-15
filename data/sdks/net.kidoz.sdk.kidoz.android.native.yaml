@@ -4,17 +4,32 @@ category: advertising
 components:
   com.kidoz.sdk.api.ui_views.interstitial.KidozAdActivity: null
 variants:
+  api-21977ae37e:
+    sources:
+      net.kidoz.sdk:kidoz-android-native:
+      - 9.1.0
+      - 9.1.1
+      - 9.1.2
+    allOf:
+    - class:com.kidoz.sdk.api.KidozSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/Kidoz;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/kidoz/sdk/api/SDKInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   api-993f289ffe:
     sources:
       net.kidoz.sdk:kidoz-android-native:
       - 9.0.0
       - 9.0.1
       - 9.0.2
-      - 9.1.0
-      - 9.1.1
-      - 9.1.2
     allOf:
     - class:com.kidoz.sdk.api.KidozSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   api-eea12df935:
     sources:
       net.kidoz.sdk:kidoz-android-native:

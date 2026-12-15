@@ -1,0 +1,14 @@
+id: com.mobilefuse.sdk.mobilefuse.sdk.omsdk
+name: MobileFuse Open Measurement SDK
+category: advertising-measurement
+variants:
+  standard:
+    sources:
+      com.mobilefuse.sdk:mobilefuse-sdk-omsdk:
+      - 1.4.13
+    allOf:
+    - class:com.iab.omid.library.mobilefuse.Omid
+    - class:com.iab.omid.library.mobilefuse.adsession.AdSession
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/mobilefuse/Omid;->activate(Landroid/content/Context;)V

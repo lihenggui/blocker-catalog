@@ -16,11 +16,21 @@ components:
   com.ap.android.trunk.sdk.dynamic.DynamicProvider: null
   com.ap.android.trunk.sdk.tick.bridge.proxy.ProxyActivity: null
 variants:
-  standard:
+  api-0c0bae728b:
     sources:
       com.tradplusad:appic-ads:
       - 4.5.7.0
       - 4.5.7.4
+    allOf:
+    - class:com.ap.android.trunk.sdk.core.APSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ap/android/trunk/sdk/ad/APAD;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/ap/android/trunk/sdk/core/APSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/ap/android/trunk/sdk/core/utils/APSDKListener;)V
+  standard:
+    sources:
+      com.tradplusad:appic-ads:
       - 5.0.11.38
       - 5.0.7.8
       - 5.0.9.14
@@ -28,3 +38,6 @@ variants:
       - 5.1.0.24
     allOf:
     - class:com.ap.android.trunk.sdk.core.APSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ap/android/trunk/sdk/core/APSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/ap/android/trunk/sdk/core/utils/APSDKListener;)V

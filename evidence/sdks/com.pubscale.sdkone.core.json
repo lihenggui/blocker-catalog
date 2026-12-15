@@ -4,7 +4,14 @@
       "module": "com.pubscale.sdkone:core",
       "namespace": "com.greedygame.core",
       "declarations": [
-        "class:com.greedygame.core.GreedyGameAds"
+        "class:com.greedygame.core.GreedyGameAds",
+        "method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;)V",
+        "method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;Lcom/greedygame/core/interfaces/GreedyGameAdsEventsListener;)V"
+      ],
+      "components": [
+        "component:activity:com.greedygame.core.uii.GreedyGameActivity",
+        "component:service:com.greedygame.core.reporting.crash.CrashReporterService",
+        "component:service:com.greedygame.core.reporting.crash.SupportCrashReporterService"
       ],
       "versions": {
         "0.01-beta2": "b5eea6def1b74a67952f87a60b2f9a25f4a4232ac707d6aff9219902a6c5d409"
@@ -14,7 +21,9 @@
       "module": "com.pubscale.sdkone:core",
       "namespace": "com.pubscale.sdkone.core",
       "declarations": [
-        "class:com.pubscale.sdkone.core.GreedyGameAds"
+        "class:com.pubscale.sdkone.core.GreedyGameAds",
+        "method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;)V",
+        "method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;Lcom/pubscale/sdkone/core/interfaces/GreedyGameAdsEventsListener;)V"
       ],
       "components": [
         "component:activity:com.pubscale.sdkone.core.uii.GreedyGameActivity",

@@ -28,9 +28,15 @@ variants:
       - 1.0.0
     allOf:
     - class:com.relateddigital.relateddigital_android.RelatedDigital
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/relateddigital/relateddigital_android/RelatedDigital;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.github.relateddigital:relateddigital-android:
       - 1.0.3
     allOf:
     - class:com.relateddigital.relateddigital_android.api.SApiClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/relateddigital/relateddigital_android/RelatedDigital;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

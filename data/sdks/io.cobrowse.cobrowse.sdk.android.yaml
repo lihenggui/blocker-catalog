@@ -5,6 +5,9 @@ components:
   io.cobrowse.CobrowseAccessibilityService: null
   io.cobrowse.CobrowseInitProvider: null
   io.cobrowse.CobrowseService: null
+  io.cobrowse.CobrowseService$Receiver: null
+  io.cobrowse.DeviceRegistrationLoop$CobrowseRegistrationJob: null
+  io.cobrowse.FullDeviceFrameSource$PermissionRequestActivity: null
 variants:
   standard:
     sources:
@@ -35,3 +38,6 @@ variants:
     - class:io.cobrowse.CobrowseIO
     - class:io.cobrowse.CobrowseService
     - class:io.cobrowse.Session
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:io.cobrowse.CobrowseInitProvider

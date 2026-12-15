@@ -8,3 +8,6 @@ variants:
       - 3.4.2
     allOf:
     - class:com.my.tracker.MyTracker
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/my/tracker/MyTracker;->initTracker(Ljava/lang/String;Landroid/app/Application;)V

@@ -4,7 +4,12 @@
       "module": "com.huawei.hms:hianalytics",
       "namespace": "com.huawei.hms.analytics",
       "declarations": [
-        "class:com.huawei.hms.analytics.type.HALogConfig"
+        "class:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider",
+        "class:com.huawei.hms.analytics.type.HALogConfig",
+        "component:provider:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider",
+        "method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/app/Activity;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;",
+        "method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;",
+        "method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;"
       ],
       "components": [
         "component:provider:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider",

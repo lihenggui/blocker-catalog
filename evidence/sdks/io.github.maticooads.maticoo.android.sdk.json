@@ -4,7 +4,17 @@
       "module": "io.github.maticooads:maticoo-android-sdk",
       "namespace": "com.maticoo.sdk",
       "declarations": [
-        "class:com.maticoo.sdk.core.MaticooManager"
+        "class:com.maticoo.sdk.core.MaticooManager",
+        "method:Lcom/maticoo/sdk/core/MaticooAds;->init(Landroid/app/Activity;Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V",
+        "method:Lcom/maticoo/sdk/core/MaticooAds;->init(Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.maticoo.sdk.core.imp.interact.InteractAdActivity",
+        "component:activity:com.maticoo.sdk.core.imp.interstitial.InterstitialAdActivity",
+        "component:activity:com.maticoo.sdk.core.imp.interstitial.InterstitialMActivity",
+        "component:activity:com.maticoo.sdk.core.imp.splash.SplashAdActivity",
+        "component:activity:com.maticoo.sdk.core.imp.video.VideoAdActivity2",
+        "component:provider:com.maticoo.sdk.core.MaticooProvider"
       ],
       "versions": {
         "1.8.5.1": "b02fc4baf7aeaf2effdf057e4d0abb7f28f177b32b65882eb6f38a039ea4be94"

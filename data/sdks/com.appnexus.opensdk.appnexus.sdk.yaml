@@ -4,7 +4,7 @@ category: advertising
 components:
   com.appnexus.opensdk.AdActivity: null
 variants:
-  standard:
+  api-c086b293ff:
     sources:
       com.appnexus.opensdk:appnexus-sdk:
       - 9.10.0
@@ -27,6 +27,15 @@ variants:
       - 9.7.0
       - 9.8.0
       - 9.9.0
+    allOf:
+    - class:com.appnexus.opensdk.NativeAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appnexus/opensdk/XandrAd;->init(ILandroid/content/Context;ZLcom/appnexus/opensdk/InitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/appnexus/opensdk/XandrAd;->init(ILandroid/content/Context;ZZLcom/appnexus/opensdk/InitListener;)V
+  standard:
+    sources:
       com.appnexus.opensdk:appnexus-sdk-alpha:
       - '3.0'
     allOf:

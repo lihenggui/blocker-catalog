@@ -29,3 +29,8 @@ variants:
       - 0.9.7
     allOf:
     - class:io.heap.core.Heap
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/heap/core/Heap;->startRecording(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/heap/core/Heap;->startRecording(Landroid/content/Context;Ljava/lang/String;Lio/heap/core/Options;)V

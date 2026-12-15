@@ -4,7 +4,17 @@
       "module": "com.google.android.gms:play-services-ads-api",
       "namespace": "com.google.android.gms.ads",
       "declarations": [
-        "class:com.google.android.gms.ads.AdSize"
+        "class:com.google.android.gms.ads.AdSize",
+        "class:com.google.android.gms.ads.MobileAds",
+        "method:Lcom/google/android/gms/ads/MobileAds;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/google/android/gms/ads/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/initialization/OnInitializationCompleteListener;)V"
+      ],
+      "components": [
+        "component:activity:com.google.android.gms.ads.AdActivity",
+        "component:activity:com.google.android.gms.ads.NotificationHandlerActivity",
+        "component:activity:com.google.android.gms.ads.OutOfContextTestingActivity",
+        "component:provider:com.google.android.gms.ads.MobileAdsInitProvider",
+        "component:service:com.google.android.gms.ads.AdService"
       ],
       "versions": {
         "24.1.0": "07a49331a2479fb105b2e1b1aac0bc15fff1c4f1fd27bd714101b112ebb75429",

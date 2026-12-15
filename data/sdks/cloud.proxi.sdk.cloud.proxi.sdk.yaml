@@ -2,21 +2,35 @@ id: cloud.proxi.sdk.cloud.proxi.sdk
 name: Proxi
 category: analytics
 components:
+  cloud.proxi.sdk.RebootReceiver: null
   cloud.proxi.sdk.analytics.LoadLayoutJob: null
   cloud.proxi.sdk.analytics.LoadLayoutReceiver: null
   cloud.proxi.sdk.analytics.SendAnalyticsJob: null
   cloud.proxi.sdk.analytics.SendAnalyticsReceiver: null
   cloud.proxi.sdk.fcm.jobs.HandleFcmJob: null
   cloud.proxi.sdk.firebase.jobs.HandleFcmJob: null
+  cloud.proxi.sdk.location.GeofenceReceiver: null
   cloud.proxi.sdk.location.HmsGeofenceReceiver: null
+  cloud.proxi.sdk.location.LocationReceiver: null
   cloud.proxi.sdk.location.PCGeofenceReceiver: null
   cloud.proxi.sdk.location.PCLocationReceiver: null
   cloud.proxi.sdk.location.jobs.HandleGeofenceJob: null
   cloud.proxi.sdk.location.jobs.HandleLocationResult: null
+  cloud.proxi.sdk.location.services.HandleCustomEventService: null
   cloud.proxi.sdk.receivers.OnAppUpdatedReceiver: null
   cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver: null
   cloud.proxi.sdk.services.HostApplicationInBackgroundService: null
   cloud.proxi.sdk.services.HostApplicationInForegroundService: null
+  cloud.proxi.sdk.services.NotifyConversionStatusService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Proxi registers this service for conversion status updates.
+        disableEffect: Proxi cannot send work to this service. The effect on conversion reporting depends
+          on the SDK version.
+      zh-CN:
+        description: Proxi 为转化状态更新注册的后台服务。
+        disableEffect: 禁用后，Proxi 无法将任务交给此服务处理。对转化上报的影响取决于 SDK 版本。
   cloud.proxi.sdk.services.PermissionService: null
   cloud.proxi.sdk.services.ReportEventService: null
   cloud.proxi.sdk.services.SetAdvertisingIdentifierService: null

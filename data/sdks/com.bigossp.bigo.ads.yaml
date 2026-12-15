@@ -1,6 +1,18 @@
 id: com.bigossp.bigo.ads
 name: BIGO Ads
 category: advertising
+components:
+  sg.bigo.ads.ad.splash.AdSplashActivity: null
+  sg.bigo.ads.ad.splash.LandscapeAdSplashActivity: null
+  sg.bigo.ads.api.AdActivity: null
+  sg.bigo.ads.api.CompanionAdActivity: null
+  sg.bigo.ads.api.LandingStyleableActivity: null
+  sg.bigo.ads.api.LandscapeAdActivity: null
+  sg.bigo.ads.api.LandscapeCompanionAdActivity: null
+  sg.bigo.ads.api.PopupAdActivity: null
+  sg.bigo.ads.controller.form.AdFormActivity: null
+  sg.bigo.ads.controller.provider.BigoAdsProvider: null
+  sg.bigo.ads.core.mraid.MraidVideoActivity: null
 variants:
   standard:
     sources:
@@ -56,3 +68,6 @@ variants:
       - 5.0.1
     allOf:
     - class:sg.bigo.ads.api.AdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lsg/bigo/ads/BigoAdSdk;->initialize(Landroid/content/Context;Lsg/bigo/ads/api/AdConfig;Lsg/bigo/ads/BigoAdSdk$InitListener;)V

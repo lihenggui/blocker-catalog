@@ -7,10 +7,12 @@
         "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
       "components": [
+        "component:receiver:cloud.proxi.sdk.location.GeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.location.HmsGeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.OnAppUpdatedReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver",
         "component:receiver:cloud.proxi.sdk.wifi.WifiLocationReceiver",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInBackgroundService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInForegroundService",
         "component:service:cloud.proxi.sdk.services.PermissionService",
@@ -32,6 +34,7 @@
         "class:cloud.proxi.sdk.location.GeofenceManager"
       ],
       "components": [
+        "component:receiver:cloud.proxi.sdk.location.GeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.location.HmsGeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.OnAppUpdatedReceiver",
         "component:receiver:cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver",
@@ -52,6 +55,7 @@
         "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
         "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
         "component:service:cloud.proxi.sdk.fcm.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
       "versions": {
@@ -73,6 +77,7 @@
         "component:receiver:cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver",
         "component:service:cloud.proxi.sdk.analytics.SendAnalyticsJob",
         "component:service:cloud.proxi.sdk.fcm.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
       "versions": {
@@ -86,10 +91,13 @@
         "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
       "components": [
+        "component:receiver:cloud.proxi.sdk.RebootReceiver",
         "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
         "component:receiver:cloud.proxi.sdk.location.PCLocationReceiver",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInBackgroundService",
         "component:service:cloud.proxi.sdk.services.HostApplicationInForegroundService",
+        "component:service:cloud.proxi.sdk.services.NotifyConversionStatusService",
         "component:service:cloud.proxi.sdk.services.PermissionService",
         "component:service:cloud.proxi.sdk.services.ReportEventService",
         "component:service:cloud.proxi.sdk.services.SetAdvertisingIdentifierService",
@@ -113,6 +121,12 @@
       "declarations": [
         "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
+      "components": [
+        "component:receiver:cloud.proxi.sdk.RebootReceiver",
+        "component:receiver:cloud.proxi.sdk.location.GeofenceReceiver",
+        "component:receiver:cloud.proxi.sdk.location.LocationReceiver",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService"
+      ],
       "versions": {
         "3.0.15": "c91a9b65fcbe9f583a723824a6b825677f09c01b1af7902bcbc5ad3a84a6a728"
       }
@@ -124,6 +138,7 @@
         "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
       "components": [
+        "component:receiver:cloud.proxi.sdk.RebootReceiver",
         "component:receiver:cloud.proxi.sdk.analytics.LoadLayoutReceiver",
         "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
         "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
@@ -134,6 +149,7 @@
         "component:service:cloud.proxi.sdk.firebase.jobs.HandleFcmJob",
         "component:service:cloud.proxi.sdk.location.jobs.HandleGeofenceJob",
         "component:service:cloud.proxi.sdk.location.jobs.HandleLocationResult",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
       "versions": {
@@ -148,6 +164,7 @@
         "class:cloud.proxi.sdk.location.services.HandleCustomEventService"
       ],
       "components": [
+        "component:receiver:cloud.proxi.sdk.RebootReceiver",
         "component:receiver:cloud.proxi.sdk.analytics.LoadLayoutReceiver",
         "component:receiver:cloud.proxi.sdk.analytics.SendAnalyticsReceiver",
         "component:receiver:cloud.proxi.sdk.location.PCGeofenceReceiver",
@@ -156,6 +173,7 @@
         "component:service:cloud.proxi.sdk.analytics.LoadLayoutJob",
         "component:service:cloud.proxi.sdk.analytics.SendAnalyticsJob",
         "component:service:cloud.proxi.sdk.firebase.jobs.HandleFcmJob",
+        "component:service:cloud.proxi.sdk.location.services.HandleCustomEventService",
         "component:service:cloud.proxi.sdk.wifi.jobs.ScanWifiJob"
       ],
       "versions": {

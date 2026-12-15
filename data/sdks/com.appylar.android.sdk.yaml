@@ -4,14 +4,35 @@ category: advertising
 components:
   com.appylar.android.sdk.interstitial.InterstitialActivity: null
 variants:
+  api-c4f3294017:
+    sources:
+      com.appylar:android-sdk:
+      - 2.5.0
+    allOf:
+    - class:com.appylar.android.sdk.Appylar
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;ZLjava/lang/String;)V
+  api-dfe53afc67:
+    sources:
+      com.appylar:android-sdk:
+      - 2.5.1
+      - 2.5.2
+    allOf:
+    - class:com.appylar.android.sdk.Appylar
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;ZLjava/lang/String;)V
   standard:
     sources:
       com.appylar:android-sdk:
       - 1.2.3
       - 2.4.10
       - 2.4.3
-      - 2.5.0
-      - 2.5.1
-      - 2.5.2
     allOf:
     - class:com.appylar.android.sdk.Appylar
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appylar/android/sdk/Appylar;->init(Landroid/content/Context;Ljava/lang/String;[Lcom/appylar/android/sdk/enums/AdType;Z)V

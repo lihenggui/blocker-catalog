@@ -55,3 +55,6 @@ variants:
       - unfat-8562-20261202101816-release
     allOf:
     - class:com.bytedance.sdk.openadsdk.api.init.PAGSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/sdk/openadsdk/api/init/PAGSdk;->init(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/api/init/PAGConfig;Lcom/bytedance/sdk/openadsdk/api/init/PAGSdk$PAGInitCallback;)V

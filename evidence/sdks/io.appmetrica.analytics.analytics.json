@@ -4,7 +4,12 @@
       "module": "io.appmetrica.analytics:analytics",
       "namespace": "io.appmetrica.analytics",
       "declarations": [
-        "class:io.appmetrica.analytics.AppMetrica"
+        "class:io.appmetrica.analytics.AppMetrica",
+        "method:Lio/appmetrica/analytics/AppMetrica;->activate(Landroid/content/Context;Lio/appmetrica/analytics/AppMetricaConfig;)V"
+      ],
+      "components": [
+        "component:provider:io.appmetrica.analytics.internal.PreloadInfoContentProvider",
+        "component:service:io.appmetrica.analytics.internal.AppMetricaService"
       ],
       "versions": {
         "7.11.0": "aca9085a7c00b193f4277f66bc81518be02b7bfb001dd13909c271b4149f2e21",

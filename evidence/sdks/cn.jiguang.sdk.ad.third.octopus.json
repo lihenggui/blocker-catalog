@@ -4,12 +4,75 @@
       "module": "cn.jiguang.sdk.ad.third:octopus",
       "namespace": "com.octopus.ad",
       "declarations": [
-        "class:com.octopus.ad.Octopus"
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
       ],
       "versions": {
-        "1.5.8.7": "c4971f9d615c05ecfd2c1ffb031f87de335aaf72951258f2efec008fec6e163c",
-        "1.5.9.13": "33ea7ec56cba19b60174bf7b35040161ac873709f9291dde0ed0724697010fe1",
-        "1.6.0.2": "76f728cd4d8b43a1a39ee8ecc793b9140d9fc39f2a60d60e8ed51a4c7471551a",
+        "1.5.8.7": "c4971f9d615c05ecfd2c1ffb031f87de335aaf72951258f2efec008fec6e163c"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:octopus",
+      "namespace": "com.octopus.ad",
+      "declarations": [
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.utils.AndroidOPermissionActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
+      ],
+      "versions": {
+        "1.5.9.13": "33ea7ec56cba19b60174bf7b35040161ac873709f9291dde0ed0724697010fe1"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:octopus",
+      "namespace": "com.octopus.ad",
+      "declarations": [
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.internal.activity.DownloadDialogActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
+      ],
+      "versions": {
+        "1.6.0.2": "76f728cd4d8b43a1a39ee8ecc793b9140d9fc39f2a60d60e8ed51a4c7471551a"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:octopus",
+      "namespace": "com.octopus.ad",
+      "declarations": [
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.TransparentActivity",
+        "component:activity:com.octopus.ad.internal.activity.DownloadDialogActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
+      ],
+      "versions": {
         "1.6.1.1": "cba9cee6b0e4deebca397d86b0fde3ca2acb8e8ee12cf6eff71912810872d094",
         "1.6.1.8": "36715dc240404b68998a7635c47ad78383f495fadc27ccff116cb9948b131443",
         "1.6.2.0": "d690a85a9d7ab140c24d2887c5436ba85efa23e12aa929220fdaf373a6119096",
@@ -20,10 +83,18 @@
       "module": "cn.jiguang.sdk.ad.third:octopus",
       "namespace": "com.octopus.ad",
       "declarations": [
-        "class:com.octopus.ad.Octopus"
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
       ],
       "components": [
-        "component:activity:com.octopus.ad.internal.activity.BrowserAdActivity"
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.TransparentActivity",
+        "component:activity:com.octopus.ad.internal.activity.BrowserAdActivity",
+        "component:activity:com.octopus.ad.internal.activity.DownloadDialogActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
       ],
       "versions": {
         "1.6.3.6": "d431c9a31f800f06acb659eda43a16a70fda8e111f721f1723b864925d06ffbc",
@@ -34,12 +105,20 @@
       "module": "cn.jiguang.sdk.ad.third:octopus",
       "namespace": "com.octopus.ad",
       "declarations": [
-        "class:com.octopus.ad.Octopus"
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
       ],
       "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.TransparentActivity",
         "component:activity:com.octopus.ad.internal.activity.BrowserAdActivity",
+        "component:activity:com.octopus.ad.internal.activity.DownloadDialogActivity",
         "component:activity:com.octopus.ad.internal.activity.EndingPageActivity",
-        "component:activity:com.octopus.ad.internal.activity.StopoverDialogActivity"
+        "component:activity:com.octopus.ad.internal.activity.StopoverDialogActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
       ],
       "versions": {
         "2.5.10.5": "9a6979b4521dbff1698050ffc36ccf3d51eda9baec335644c867c6fcc546b9bc",
@@ -55,12 +134,56 @@
       "module": "com.tradplusad:octopus-ads",
       "namespace": "com.octopus.ad",
       "declarations": [
-        "class:com.octopus.ad.Octopus"
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
       ],
       "versions": {
         "1.5.9.1": "8cd3db6cd60006d19125d004b852e4b940e3d0e8b80cb81fb154ed181bb21f3e",
-        "1.5.9.13": "33ea7ec56cba19b60174bf7b35040161ac873709f9291dde0ed0724697010fe1",
-        "1.5.9.16": "862b5877cdb86bbaf95a9ddeeecc09702523889b464662ebab0f9a1a8d0d1f8b",
+        "1.5.9.16": "862b5877cdb86bbaf95a9ddeeecc09702523889b464662ebab0f9a1a8d0d1f8b"
+      }
+    },
+    {
+      "module": "com.tradplusad:octopus-ads",
+      "namespace": "com.octopus.ad",
+      "declarations": [
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.utils.AndroidOPermissionActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
+      ],
+      "versions": {
+        "1.5.9.13": "33ea7ec56cba19b60174bf7b35040161ac873709f9291dde0ed0724697010fe1"
+      }
+    },
+    {
+      "module": "com.tradplusad:octopus-ads",
+      "namespace": "com.octopus.ad",
+      "declarations": [
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:activity:com.octopus.ad.internal.activity.DownloadDialogActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
+      ],
+      "versions": {
         "1.6.0.2": "76f728cd4d8b43a1a39ee8ecc793b9140d9fc39f2a60d60e8ed51a4c7471551a",
         "1.6.0.5_1": "efdb631998d9372af7e910f399049ae0878aa256f117db46cd0a9b0d7e0028dd"
       }
@@ -69,7 +192,15 @@
       "module": "io.github.adgocompany:octopus_ad_sdk",
       "namespace": "com.octopus.ad",
       "declarations": [
-        "class:com.octopus.ad.Octopus"
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
       ],
       "versions": {
         "1.5.9.16": "862b5877cdb86bbaf95a9ddeeecc09702523889b464662ebab0f9a1a8d0d1f8b",
@@ -80,7 +211,15 @@
       "module": "io.github.adsplusteam:octopus",
       "namespace": "com.octopus.ad",
       "declarations": [
-        "class:com.octopus.ad.Octopus"
+        "class:com.octopus.ad.Octopus",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V",
+        "method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.octopus.ad.AdActivity",
+        "component:provider:com.octopus.ad.OctopusProvider",
+        "component:service:com.octopus.ad.DownloadService"
       ],
       "versions": {
         "1.5.8.9": "afbfb8ae56193855b68be7bbc1a76a4a3246e6b2619ff0d4561dfcd9b3056cdf",

@@ -8,3 +8,10 @@ variants:
       - 2.1.5
     allOf:
     - class:com.vuukle.ads.mediation.AdMediationSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/vuukle/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lcom/vuukle/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lcom/vuukle/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V

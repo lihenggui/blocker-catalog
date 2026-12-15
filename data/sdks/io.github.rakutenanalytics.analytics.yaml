@@ -1,7 +1,24 @@
 id: io.github.rakutenanalytics.analytics
 name: Rakuten Analytics
 category: analytics
+components:
+  com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider: null
+  com.rakuten.tech.mobile.analytics.geo.receiver.LocationBroadcastReceiver: null
 variants:
+  api-5b0693f459:
+    sources:
+      io.github.rakutenanalytics:analytics:
+      - 12.0.0
+      - 13.0.0
+      - 13.0.1
+      - 13.1.0
+    allOf:
+    - class:com.rakuten.tech.mobile.analytics.Tracker
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/rakuten/tech/mobile/analytics/AnalyticsManager;->initialize(Landroid/content/Context;)V
   standard:
     sources:
       io.github.rakutenanalytics:analytics:
@@ -11,9 +28,8 @@ variants:
       - 11.2.1
       - 11.3.0
       - 11.4.0
-      - 12.0.0
-      - 13.0.0
-      - 13.0.1
-      - 13.1.0
     allOf:
     - class:com.rakuten.tech.mobile.analytics.Tracker
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider

@@ -8,9 +8,15 @@ variants:
       - 5.14.12
     allOf:
     - class:com.mparticle.MParticle
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mparticle/MParticle;->start(Lcom/mparticle/MParticleOptions;)V
   standard:
     sources:
       com.mparticle:android-core:
       - 5.70.2
     allOf:
     - class:com.mparticle.WrapperSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mparticle/MParticle;->start(Lcom/mparticle/MParticleOptions;)V

@@ -4,6 +4,17 @@ category: customer-engagement
 components:
   com.reteno.core.RetenoContentProvider: null
 variants:
+  api-f2aae579f2:
+    sources:
+      com.reteno:core:
+      - 3.0.0-alpha01
+      - 3.0.0-alpha02
+      - 3.0.0-beta01
+    allOf:
+    - class:com.reteno.core.Reteno
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.reteno.core.RetenoContentProvider
   standard:
     sources:
       com.reteno:core:
@@ -24,8 +35,8 @@ variants:
       - 2.9.4
       - 2.9.5
       - 2.9.6
-      - 3.0.0-alpha01
-      - 3.0.0-alpha02
-      - 3.0.0-beta01
     allOf:
     - class:com.reteno.core.Reteno
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.reteno.core.RetenoInitializer

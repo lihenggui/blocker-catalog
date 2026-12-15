@@ -8,9 +8,23 @@ variants:
       - 2.1.5
     allOf:
     - class:co.adcel.ads.mediation.AdMediationSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V
   standard:
     sources:
       co.adcel.android:adcel-ads-mediation:
       - 2.0.6
     allOf:
     - class:co.adcel.ads.mediation.LogService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V

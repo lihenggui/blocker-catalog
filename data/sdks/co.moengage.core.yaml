@@ -3,17 +3,66 @@ name: MoEngage Core
 category: analytics
 components:
   com.moengage.core.internal.data.reports.DataSyncJob: null
+  com.moengage.core.internal.storage.providers.MoEngageFileProvider: null
 variants:
-  standard:
+  api-6d45cbf8b1:
+    sources:
+      co.moengage:core:
+      - 7.3.0
+      - 7.5.0
+    allOf:
+    - class:com.moengage.core.internal.SdkInstanceManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+  api-95e397429a:
     sources:
       co.moengage:core:
       - 6.7.0
       - 6.8.3
       - 6.9.3
-      - 7.3.0
-      - 7.5.0
+    allOf:
+    - class:com.moengage.core.internal.SdkInstanceManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialise(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+  api-c0af297440:
+    sources:
+      co.moengage:core:
       - 7.5.2
       - 8.0.1
+      com.moengage:core:
+      - 7.5.2
+    allOf:
+    - class:com.moengage.core.internal.SdkInstanceManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+  standard:
+    sources:
+      co.moengage:core:
       - 9.2.0
       com.moengage:core:
       - 10.0.0
@@ -21,7 +70,6 @@ variants:
       - 10.2.0
       - 10.3.0
       - 10.4.0
-      - 7.5.2
       - 8.4.1
       - 8.5.0
       - 8.5.1
@@ -39,3 +87,18 @@ variants:
       - 9.2.1
     allOf:
     - class:com.moengage.core.internal.SdkInstanceManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V

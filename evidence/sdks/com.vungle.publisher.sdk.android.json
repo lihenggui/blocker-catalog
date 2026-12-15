@@ -5,7 +5,14 @@
       "namespace": "com.vungle.warren",
       "declarations": [
         "class:com.vungle.warren.Vungle",
-        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V"
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.vungle.warren.ui.VungleActivity",
+        "component:provider:com.vungle.warren.utility.VungleProvider",
+        "component:receiver:com.vungle.warren.NetworkProviderReceiver"
       ],
       "versions": {
         "6.9.1": "c9791d17522e655dc9da28d6b31d15d15338ed5cdad753a944f4742312fbe36a"
@@ -16,7 +23,13 @@
       "namespace": "com.vungle.warren",
       "declarations": [
         "class:com.vungle.warren.Vungle",
-        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V"
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.vungle.warren.ui.VungleActivity",
+        "component:provider:com.vungle.warren.utility.VungleProvider"
       ],
       "versions": {
         "6.10.1": "6f22c3b75e5b2497f4f485954d8d275aa7d5de790a0dc5b94c8f9fd81ef1222b",
@@ -26,7 +39,24 @@
         "6.10.5": "99afc19b8f413c45c1b0d41d7c7db03bcf6497afde41b97766c8f04902fdd78d",
         "6.11.0": "01bd7f37e345b4c405c16e1b35fc27784265957bb2ab50f293f6e4fe4fe45658",
         "6.12.0": "b48ad0672dd38be64c0703b5011835ae1d769000f8f870b652150c857970a5d2",
-        "6.12.1": "5f84c190479838c57b580da2af6e5447f2c7c0b36e13e42f8754bb53ceadc5dc",
+        "6.12.1": "5f84c190479838c57b580da2af6e5447f2c7c0b36e13e42f8754bb53ceadc5dc"
+      }
+    },
+    {
+      "module": "com.vungle:publisher-sdk-android",
+      "namespace": "com.vungle.warren",
+      "declarations": [
+        "class:com.vungle.warren.Vungle",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.vungle.warren.ui.VungleActivity",
+        "component:provider:com.vungle.warren.utility.VungleProvider",
+        "component:receiver:com.vungle.warren.NetworkProviderReceiver"
+      ],
+      "versions": {
         "6.9.1": "4403807684838ee0364ff54c4307ed19f8f2fdc415ddd2ef223a7da99da13e27"
       }
     }

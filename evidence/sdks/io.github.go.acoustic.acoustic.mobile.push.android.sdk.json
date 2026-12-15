@@ -4,7 +4,29 @@
       "module": "io.github.go-acoustic:acoustic-mobile-push-android-sdk",
       "namespace": "co.acoustic.mobile.push.sdk",
       "declarations": [
-        "class:co.acoustic.mobile.push.sdk.api.MceSdk"
+        "class:co.acoustic.mobile.push.sdk.api.MceSdk",
+        "method:Lco/acoustic/mobile/push/sdk/api/MceApplication;->init(Landroid/app/Application;Lco/acoustic/mobile/push/sdk/api/MceSdkConfiguration;Lco/acoustic/mobile/push/sdk/api/SdkInitLifecycleCallbacks;)V",
+        "method:Lco/acoustic/mobile/push/sdk/api/MceSdk;->startSdk(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:co.acoustic.mobile.push.sdk.notification.NotificationProcessingActivity",
+        "component:provider:co.acoustic.mobile.push.sdk.db.Provider",
+        "component:receiver:co.acoustic.mobile.push.sdk.location.GeofenceBroadcastReceiver",
+        "component:receiver:co.acoustic.mobile.push.sdk.location.LocationBroadcastReceiver",
+        "component:receiver:co.acoustic.mobile.push.sdk.location.LocationUpdateCaller",
+        "component:receiver:co.acoustic.mobile.push.sdk.notification.NotifActionReceiver",
+        "component:receiver:co.acoustic.mobile.push.sdk.wi.AlarmReceiver",
+        "component:service:co.acoustic.mobile.push.sdk.attributes.AttributesQueueConsumer",
+        "component:service:co.acoustic.mobile.push.sdk.beacons.BeaconsVerifier",
+        "component:service:co.acoustic.mobile.push.sdk.beacons.MceBluetoothScanner",
+        "component:service:co.acoustic.mobile.push.sdk.events.EventsAlarmListener",
+        "component:service:co.acoustic.mobile.push.sdk.job.MceJobService",
+        "component:service:co.acoustic.mobile.push.sdk.location.LocationEventsIntentService",
+        "component:service:co.acoustic.mobile.push.sdk.location.LocationRetrieveService",
+        "component:service:co.acoustic.mobile.push.sdk.location.LocationSyncAlarmListener",
+        "component:service:co.acoustic.mobile.push.sdk.messaging.fcm.FcmMessagingService",
+        "component:service:co.acoustic.mobile.push.sdk.registration.PhoneHomeIntentService",
+        "component:service:co.acoustic.mobile.push.sdk.registration.RegistrationIntentService"
       ],
       "versions": {
         "3.10.111": "78dd04007293afdf37039a9786b1dc1677816e96d51cf9bd69a6c198b0309487",

@@ -6,17 +6,72 @@
       "declarations": [
         "class:com.redbricklane.zapr.basedatasdk.util.BaseDataSDKUtility"
       ],
+      "components": [
+        "component:provider:com.redbricklane.zapr.basedatasdk.db.ConfigContentProvider",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.BaseSDKBroadcastReceiver",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.PriorityReceiver",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.ConfigJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.SyncJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.ConfigUpdateService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.PriorityService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.SyncService"
+      ],
       "versions": {
         "6.0.5": "4ab4f8566ac7cec48e1460b8889d209bb49f0d96b2686ee8260a691297fb3435",
+        "6.3.0": "ae499ab9bccf5429f275081cb2aef54659ae199090c8605655535ffbdf55d82a"
+      }
+    },
+    {
+      "module": "com.redbricklane.zapr.basedatasdk:zapr-base-data-sdk",
+      "namespace": "com.redbricklane.zapr.basedatasdk",
+      "declarations": [
+        "class:com.redbricklane.zapr.basedatasdk.util.BaseDataSDKUtility"
+      ],
+      "components": [
+        "component:provider:com.redbricklane.zapr.basedatasdk.db.ConfigContentProvider",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.BaseSDKBroadcastReceiver",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.HandshakeReceiver",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.PriorityReceiver",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.ConfigJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.SyncJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.TimeSyncPeriodicRequestJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.ConfigUpdateService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.PriorityService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.SyncService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.TimeSyncPeriodicRequestAlarmService"
+      ],
+      "versions": {
         "6.2.4": "d015133fa1cc52498e74d2f6ab26d01925dc83007640cf7959390b8f779ab1eb",
         "6.2.5": "98e98c086f454cf2b0a2a5b6adf14840e4400eba711d629196a01564d222de0e",
         "6.2.7": "f1388d414e76fa73cf09fce2749cea4dc17135c0b9b3e6cf93b1a7fe9ea8426d",
         "6.2.8": "71206e86d4f83ea0eface32d59d82b7ed2c232eadcef3c2e679af74f4de17ab6",
-        "6.3.0": "ae499ab9bccf5429f275081cb2aef54659ae199090c8605655535ffbdf55d82a",
         "7.0.2": "87c94a1b4d0e06d62b6959c89a964cd9d3986224b04c6d1a357831f85ac42148",
         "7.0.3": "3714d9c7308220fab7b25cb331b856337998bc74cd623e1ccbeb134dc3aa7d17",
         "7.2.0": "9706bdc506558ab8abe7244a6d465fd15c232cdf4493e6d8dfb8950b1fac18aa",
-        "7.2.1": "7b086c7cb4644993983280973703862188900829203dcb3e011df935d4a8c70e",
+        "7.2.1": "7b086c7cb4644993983280973703862188900829203dcb3e011df935d4a8c70e"
+      }
+    },
+    {
+      "module": "com.redbricklane.zapr.basedatasdk:zapr-base-data-sdk",
+      "namespace": "com.redbricklane.zapr.basedatasdk",
+      "declarations": [
+        "class:com.redbricklane.zapr.basedatasdk.util.BaseDataSDKUtility"
+      ],
+      "components": [
+        "component:provider:com.redbricklane.zapr.basedatasdk.db.ConfigContentProvider",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.BaseSDKBroadcastReceiver",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.HandshakeReceiver",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.PriorityReceiver",
+        "component:receiver:com.redbricklane.zapr.basedatasdk.receivers.TimeChangeBroadcastReceiver",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.ConfigJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.SyncJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.jobSchedulers.TimeSyncPeriodicRequestJobService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.ConfigUpdateService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.PriorityService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.SyncService",
+        "component:service:com.redbricklane.zapr.basedatasdk.services.TimeSyncPeriodicRequestAlarmService"
+      ],
+      "versions": {
         "8.1.0": "693a692af300bf4570aaaa770855e629b6d9ad41f4335c0c587995c35a278218"
       }
     }
