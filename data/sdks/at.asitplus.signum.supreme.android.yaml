@@ -1,0 +1,33 @@
+id: at.asitplus.signum.supreme.android
+name: Signum Supreme Android
+category: security
+components:
+  at.asitplus.signum.supreme.InitProvider: null
+variants:
+  standard:
+    sources:
+    - at.asitplus.signum:supreme-android@0.10.0
+    - at.asitplus.signum:supreme-android@0.10.1
+    - at.asitplus.signum:supreme-android@0.10.2
+    - at.asitplus.signum:supreme-android@0.11.0
+    - at.asitplus.signum:supreme-android@0.11.1
+    - at.asitplus.signum:supreme-android@0.11.2
+    - at.asitplus.signum:supreme-android@0.11.3
+    - at.asitplus.signum:supreme-android@0.12.0
+    - at.asitplus.signum:supreme-android@0.12.1
+    - at.asitplus.signum:supreme-android@0.13.0
+    - at.asitplus.signum:supreme-android@0.14.0
+    - at.asitplus.signum:supreme-android@0.15.0
+    - at.asitplus.signum:supreme-android@0.16.0
+    - at.asitplus.signum:supreme-android@0.7.0
+    - at.asitplus.signum:supreme-android@0.7.2
+    - at.asitplus.signum:supreme-android@0.8.0
+    - at.asitplus.signum:supreme-android@0.8.1
+    - at.asitplus.signum:supreme-android@0.8.2
+    - at.asitplus.signum:supreme-android@0.8.3
+    - at.asitplus.signum:supreme-android@0.9.0
+    allOf:
+    - class:at.asitplus.signum.supreme.os.AndroidKeyStoreProvider
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:at.asitplus.signum.supreme.InitProvider
