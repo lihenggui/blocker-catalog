@@ -281,7 +281,6 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    require(len(modules) <= 4096, "Too many SDK modules")
     body = json_text({"rules": modules}).encode("utf-8")
     require(len(body) <= MAX_BYTES, "SDK catalog too large")
     return CompiledSdks(body, descriptions, links)

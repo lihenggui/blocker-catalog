@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from rulelib import RuleError, json_text, write_text
-from sdk_rules import compile_rules, read_module
+from sdk_rules import VerifiedSdk, compile_catalog, compile_rules, read_module
 
 RULE = """id: example.metrics
 name: Metrics
@@ -33,6 +33,17 @@ class RuleCompilationTest(unittest.TestCase):
         self.evidence = {f"sample:sdk@{v}.0": {"aarSha256": str(v) * 64, "namespace": "sample.sdk", "declarations": [
             "class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"]} for v in (1, 2)}
         write_text(self.proof, json_text(self.evidence))
+
+    def test_large_catalog_keeps_every_module(self):
+        catalog = {}
+        for i in range(5000):
+            key = f"sample.sdk{i}"
+            rule = {"id": key, "name": "Example", "category": "analytics",
+                    "variants": {"main": {"allOf": [f"class:sample.sdk.Client{i}"]}}}
+            catalog[key] = VerifiedSdk(rule, {}, {f"sample:sdk{i}"})
+
+        rules = json.loads(compile_catalog(catalog).payload)["rules"]
+        self.assertEqual([rule["id"] for rule in rules], sorted(catalog))
 
     def test_given_new_module_when_rebuilt_and_removed_then_advances_once_per_payload(self):
         compiled = compile_rules(self.root, {10})
