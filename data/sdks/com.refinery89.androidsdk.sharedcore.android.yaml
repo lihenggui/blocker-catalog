@@ -5,7 +5,16 @@ components:
   com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity: null
   com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider: null
 variants:
-  api-ece9bd668f:
+  api-ac0de1f0ee:
+    sources:
+      com.refinery89.androidsdk:sharedCore-android:
+      - 2.3.4
+    allOf:
+    - class:com.refinery89.sharedcore.R89SDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V
+  standard:
     sources:
       com.refinery89.androidsdk:sharedCore-android:
       - 3.0.0
@@ -24,9 +33,5 @@ variants:
     initialization:
     - route: explicit
       entryPoint: instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Z)V
-  standard:
-    sources:
-      com.refinery89.androidsdk:sharedCore-android:
-      - 2.3.4
-    allOf:
-    - class:com.refinery89.sharedcore.R89SDK
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V

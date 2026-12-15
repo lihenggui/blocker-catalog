@@ -9,3 +9,6 @@ variants:
     allOf:
     - class:ai.systema.configuration.DynamicConfigurationManager
     - class:ai.systema.configuration.SystemaSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/systema/client/SystemaAI;->initialize(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

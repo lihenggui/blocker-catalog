@@ -37,6 +37,7 @@ class SdkFixture(FixtureTest):
                     public static boolean isInitialized() { return false; }
                     public static void start() {}
                     public void initialize() {}
+                    public void onCreate(Api config) {}
                     public interface Client { void start(); }
                     public abstract static class Base { public abstract void configure(); }
                     public static class Impl extends Base implements Client {
@@ -71,7 +72,8 @@ class SdkMethodTest(SdkFixture):
                 inspect_aar(self.aar, {bad})
 
     def test_public_instance_methods_keep_their_dispatch_kind(self):
-        expected = {"instance:Lsample/sdk/Api;->initialize()V", "instance:Lsample/sdk/Api$Client;->start()V",
+        expected = {"instance:Lsample/sdk/Api;->onCreate(Lsample/sdk/Api;)V",
+                    "instance:Lsample/sdk/Api;->initialize()V", "instance:Lsample/sdk/Api$Client;->start()V",
                     "instance:Lsample/sdk/Api$Base;->configure()V"}
         self.assertTrue(expected.issubset(inspect_aar(self.aar)["declarations"]))
         self.assertEqual(inspect_aar(self.aar, expected)["declarations"], sorted(expected))

@@ -10,4 +10,6 @@ variants:
     - class:com.datadog.android.sessionreplay.SessionReplay
     initialization:
     - route: explicit
-      entryPoint: instance:Lcom/datadog/android/sessionreplay/SessionReplay;->startRecording(Lcom/datadog/android/api/SdkCore;)V
+      entryPoint: method:Lcom/datadog/android/sessionreplay/SessionReplay;->enable(Lcom/datadog/android/sessionreplay/SessionReplayConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/sessionreplay/SessionReplay;->enable(Lcom/datadog/android/sessionreplay/SessionReplayConfiguration;Lcom/datadog/android/api/SdkCore;)V

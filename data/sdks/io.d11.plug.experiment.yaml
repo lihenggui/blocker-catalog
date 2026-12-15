@@ -8,3 +8,6 @@ variants:
       - 1.7.0
     allOf:
     - class:com.dream.sports.experiment.DRSExperimentService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dream/sports/experiment/DRSPlugin;->init(Landroid/content/Context;Lcom/dream/sports/pluggermodule/base/IConfigProvider;)V

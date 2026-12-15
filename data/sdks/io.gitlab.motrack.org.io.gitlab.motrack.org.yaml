@@ -8,3 +8,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.motrack.sdk.GooglePlayServicesClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/motrack/sdk/MotrackInstance;->onCreate(Lcom/motrack/sdk/MotrackConfig;)V

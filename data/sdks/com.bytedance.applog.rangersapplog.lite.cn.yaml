@@ -23,6 +23,10 @@ variants:
     - class:com.bytedance.applog.AppLog
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V
+    - route: explicit
       entryPoint: method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V
     - route: explicit
       entryPoint: method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V

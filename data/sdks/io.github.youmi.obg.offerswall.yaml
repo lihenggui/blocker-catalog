@@ -8,7 +8,17 @@ components:
   net.youmi.overseas.android.ui.activity.YoumiReceivePointDialog: null
   net.youmi.overseas.android.ui.activity.YoumiTaskDetailActivity: null
 variants:
-  api-652e2bae9f:
+  api-77a51a25f4:
+    sources:
+      io.github.youmi-obg:offerswall:
+      - 1.6.0
+      - 1.7.0
+    allOf:
+    - class:net.youmi.overseas.android.YoumiOffersWallSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/youmi/overseas/android/YoumiOffersWallSdk;->init(Landroid/app/Application;Ljava/lang/String;)V
+  standard:
     sources:
       io.github.youmi-obg:offerswall:
       - 1.8.0
@@ -34,10 +44,3 @@ variants:
     initialization:
     - route: explicit
       entryPoint: instance:Lnet/youmi/overseas/android/YoumiOffersWallSdk;->init(Landroid/app/Application;Ljava/lang/String;)V
-  standard:
-    sources:
-      io.github.youmi-obg:offerswall:
-      - 1.6.0
-      - 1.7.0
-    allOf:
-    - class:net.youmi.overseas.android.YoumiOffersWallSdk

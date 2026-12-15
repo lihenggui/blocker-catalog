@@ -4,7 +4,19 @@ category: analytics
 components:
   com.cursorinsight.trap.util.TrapPermissionActivity: null
 variants:
-  api-502169d499:
+  api-2b507fc648:
+    sources:
+      com.cursorinsight:trap:
+      - 1.1.4
+      - 1.1.5
+    allOf:
+    - class:com.cursorinsight.trap.TrapManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cursorinsight/trap/TrapManager$Companion;->getInstance(Landroid/app/Application;Lcom/cursorinsight/trap/TrapConfig;Landroid/app/Activity;)Lcom/cursorinsight/trap/TrapManager;
+  api-34484f5825:
     sources:
       com.cursorinsight:trap:
       - '1.0'
@@ -16,6 +28,8 @@ variants:
     initialization:
     - route: explicit
       entryPoint: instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)Lcom/cursorinsight/trap/TrapManager;
+    - route: explicit
+      entryPoint: instance:Lcom/cursorinsight/trap/TrapManager$Companion;->getInstance(Landroid/app/Application;Lcom/cursorinsight/trap/TrapConfig;)Lcom/cursorinsight/trap/TrapManager;
   standard:
     sources:
       com.cursorinsight:trap:
@@ -23,7 +37,10 @@ variants:
       - 1.1.1
       - 1.1.2
       - 1.1.3
-      - 1.1.4
-      - 1.1.5
     allOf:
     - class:com.cursorinsight.trap.TrapManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cursorinsight/trap/TrapManager$Companion;->getInstance(Landroid/app/Application;Lcom/cursorinsight/trap/TrapConfig;)Lcom/cursorinsight/trap/TrapManager;

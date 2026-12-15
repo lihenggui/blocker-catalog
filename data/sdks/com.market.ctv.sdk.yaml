@@ -21,6 +21,9 @@ variants:
       - 0.9.5
     allOf:
     - class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/market/ctv/MobFoxSdk$Companion;->init(Lcom/market/ctv/Configuration;)V
   api-cd6ed86fb7:
     sources:
       com.market:ctv-sdk:

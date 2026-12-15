@@ -8,3 +8,6 @@ variants:
       - 1.5.2
     allOf:
     - class:com.dream.sports.events.EventService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dream/sports/events/EventsPlugin;->init(Landroid/content/Context;Lcom/dream/sports/pluggermodule/base/IConfigProvider;)V

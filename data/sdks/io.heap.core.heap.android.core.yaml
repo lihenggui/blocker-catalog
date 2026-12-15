@@ -31,6 +31,8 @@ variants:
     - class:io.heap.core.Heap
     initialization:
     - route: explicit
+      entryPoint: instance:Lio/heap/core/api/contract/HeapApi;->startRecording(Ljava/lang/String;Lio/heap/core/Options;Ljava/util/Date;)V
+    - route: explicit
       entryPoint: method:Lio/heap/core/Heap;->startRecording(Landroid/content/Context;Ljava/lang/String;)V
     - route: explicit
       entryPoint: method:Lio/heap/core/Heap;->startRecording(Landroid/content/Context;Ljava/lang/String;Lio/heap/core/Options;)V

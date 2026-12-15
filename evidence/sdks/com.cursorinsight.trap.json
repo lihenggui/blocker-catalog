@@ -5,7 +5,8 @@
       "namespace": "com.cursorinsight.trap",
       "declarations": [
         "class:com.cursorinsight.trap.TrapManager",
-        "instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)Lcom/cursorinsight/trap/TrapManager;"
+        "instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)Lcom/cursorinsight/trap/TrapManager;",
+        "instance:Lcom/cursorinsight/trap/TrapManager$Companion;->getInstance(Landroid/app/Application;Lcom/cursorinsight/trap/TrapConfig;)Lcom/cursorinsight/trap/TrapManager;"
       ],
       "components": [
         "component:activity:com.cursorinsight.trap.util.TrapPermissionActivity"
@@ -21,7 +22,9 @@
       "module": "com.cursorinsight:trap",
       "namespace": "com.cursorinsight.trap",
       "declarations": [
-        "class:com.cursorinsight.trap.TrapManager"
+        "class:com.cursorinsight.trap.TrapManager",
+        "instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)V",
+        "instance:Lcom/cursorinsight/trap/TrapManager$Companion;->getInstance(Landroid/app/Application;Lcom/cursorinsight/trap/TrapConfig;)Lcom/cursorinsight/trap/TrapManager;"
       ],
       "components": [
         "component:activity:com.cursorinsight.trap.util.TrapPermissionActivity"
@@ -30,7 +33,21 @@
         "1.1.0": "5cf7247286039e8f12bb672a34ce0681d23401f7b41cb9e51d459367fd97f3ce",
         "1.1.1": "8109402a33b3ddae9bbf98ae9b9b81090bd979c1e84cc7805927de57782922be",
         "1.1.2": "b00b03b18630fd64178e7495d4c0c6c9fe2135dcc86537787f0273124c272dad",
-        "1.1.3": "6d82e092472afd873db493958e765c5f4df46d427549640412b143956c795393",
+        "1.1.3": "6d82e092472afd873db493958e765c5f4df46d427549640412b143956c795393"
+      }
+    },
+    {
+      "module": "com.cursorinsight:trap",
+      "namespace": "com.cursorinsight.trap",
+      "declarations": [
+        "class:com.cursorinsight.trap.TrapManager",
+        "instance:Lcom/cursorinsight/trap/TrapApplication$Companion;->initialize(Landroid/app/Application;)V",
+        "instance:Lcom/cursorinsight/trap/TrapManager$Companion;->getInstance(Landroid/app/Application;Lcom/cursorinsight/trap/TrapConfig;Landroid/app/Activity;)Lcom/cursorinsight/trap/TrapManager;"
+      ],
+      "components": [
+        "component:activity:com.cursorinsight.trap.util.TrapPermissionActivity"
+      ],
+      "versions": {
         "1.1.4": "69409a079877458ed9fc69ca8fcbb967f701e2a6728c3f747d2fd214b0d699a3",
         "1.1.5": "94b24c3837c94fc2b84fc2492d9ab5d22214f8342e364b54025d74aba6f54757"
       }

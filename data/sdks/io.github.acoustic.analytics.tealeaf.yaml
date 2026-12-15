@@ -10,6 +10,8 @@ variants:
     - class:com.tl.uic.Tealeaf
     initialization:
     - route: explicit
+      entryPoint: instance:Lcom/tl/uic/TealeafEOLifecycleObject;->init(Landroid/app/Application;)V
+    - route: explicit
       entryPoint: method:Lcom/tl/uic/Tealeaf;->enable()V
     - route: explicit
       entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;)V
@@ -22,6 +24,8 @@ variants:
     allOf:
     - class:com.tl.uic.TLFCache
     initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tl/uic/TealeafEOLifecycleObject;->init(Landroid/app/Application;)V
     - route: explicit
       entryPoint: method:Lcom/tl/uic/Tealeaf;->enable()V
     - route: explicit

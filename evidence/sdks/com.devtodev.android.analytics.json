@@ -14,7 +14,22 @@
       "versions": {
         "2.1.3": "e2fc6c12ebe674bae3d26ec985e80616fbee646c5bcaea18343dc59dba73fa04",
         "2.1.4": "7e60a1e5d5a75d17ccd1e59e1b6cb7eb857dfd7e55551b63621d98f067d9dfa4",
-        "2.1.5": "cd0da4d8dce148ba833ef0fc02e18fe8cc8f12bbce30c27ec9864cc56ce16b8c",
+        "2.1.5": "cd0da4d8dce148ba833ef0fc02e18fe8cc8f12bbce30c27ec9864cc56ce16b8c"
+      }
+    },
+    {
+      "module": "com.devtodev:android-analytics",
+      "namespace": "com.devtodev.analytics",
+      "declarations": [
+        "class:com.devtodev.analytics.internal.core.Core",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initializeWithAbTest(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;Lcom/devtodev/analytics/external/abtest/DTDRemoteConfigListener;)V"
+      ],
+      "components": [
+        "component:service:com.devtodev.analytics.internal.lifecycle.service.SessionService"
+      ],
+      "versions": {
         "2.2.0": "4e336cd24f5dc197422e11f439b9574ce214334621830e937f3bfc6617230c36",
         "2.2.1": "a5c525365c17c897f233640b84bf16b2e3f0e765856e9aa46bbc595ae7c28b59",
         "2.2.2": "419d99f820615b172bfed2e0b9485ef95ca501710990f651714177acc3aaf8ca",
@@ -27,7 +42,22 @@
         "2.4.0": "95869a703e97dc6bf35763b826e29377c69c3ef5c9e04e19e039a3fac3d33770",
         "2.5.0": "6d820ad463c3eda120d91a4dd96b1e7366a26e9a432f020e87782a037745feda",
         "2.5.1": "745f88475f7926072682c4e5d90e85d3862d6fcc8136e87aa3b291d2e2aef70b",
-        "2.5.2": "fc4434b2cb64731e9f5f7a6dc4fd6f7781b767adb423ce6fa80367463fd3df1b",
+        "2.5.2": "fc4434b2cb64731e9f5f7a6dc4fd6f7781b767adb423ce6fa80367463fd3df1b"
+      }
+    },
+    {
+      "module": "com.devtodev:android-analytics",
+      "namespace": "com.devtodev.analytics",
+      "declarations": [
+        "class:com.devtodev.analytics.internal.core.Core",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Landroid/content/Context;)V",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initialize(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;)V",
+        "instance:Lcom/devtodev/analytics/external/analytics/DTDAnalytics;->initializeWithRemoteConfig(Ljava/lang/String;Lcom/devtodev/analytics/external/analytics/DTDAnalyticsConfiguration;Landroid/content/Context;Lcom/devtodev/analytics/external/abtest/DTDRemoteConfigListener;)V"
+      ],
+      "components": [
+        "component:service:com.devtodev.analytics.internal.lifecycle.service.SessionService"
+      ],
+      "versions": {
         "2.6.0": "3431f4a8065623a6efa5235f342362c65c381dfcbae246f6edaf313df526f5cb",
         "2.6.1": "0106d32a108209cb4e49d7f2192cddb5b9db27019055398306bf4b2f18cde7aa",
         "2.6.2": "9c62d815e5a11a589c42542877f4f547e633b3df5075ab5bd6466e87ccc04c17",

@@ -16,7 +16,8 @@ MAX_CONTENT = 128 * 1024 * 1024
 MAX_IDENTITY_HINTS = 256
 CANDIDATE = re.compile(
     r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|start(?:[A-Z]\w*)?|"
-    r"set[Uu]p|configure|activate|launch|bootstrap|getInstance|build)"
+    r"set[Uu]p|configure|activate|launch|bootstrap|getInstance|build|install|"
+    r"onCreate|create|register(?:Sdk|SDK|App)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
 )
 METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
 

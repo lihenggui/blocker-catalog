@@ -2,7 +2,18 @@ id: cn.jiguang.sdk.joperate
 name: Jiguang JOperate
 category: analytics
 variants:
-  api-d276c17568:
+  api-ea65ad2c6d:
+    sources:
+      cn.jiguang.sdk:joperate:
+      - 2.0.8
+      - 2.0.9
+      - 2.2.0
+    allOf:
+    - class:cn.jiguang.joperate.api.JOperateInterface
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/joperate/api/JOperateInterface;->initialize()V
+  standard:
     sources:
       cn.jiguang.sdk:joperate:
       - 2.0.0
@@ -14,11 +25,3 @@ variants:
     initialization:
     - route: explicit
       entryPoint: instance:Lcn/jiguang/joperate/api/JOperateInterface;->init()V
-  standard:
-    sources:
-      cn.jiguang.sdk:joperate:
-      - 2.0.8
-      - 2.0.9
-      - 2.2.0
-    allOf:
-    - class:cn.jiguang.joperate.api.JOperateInterface

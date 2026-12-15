@@ -4,7 +4,11 @@
       "module": "com.tradplusad:tradplus-sdk",
       "namespace": "com.tradplus.ads",
       "declarations": [
-        "class:com.tradplus.ads.common.CacheService"
+        "class:com.tradplus.ads.common.CacheService",
+        "instance:Lcom/tradplus/ads/base/GlobalTradPlus;->initTradPlusSdk(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V",
+        "instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V"
       ],
       "versions": {
         "14.0.0.1": "75287d715a5cb3e01b016c7826fb9c94901d3fc19f52502299618031394f0794"
@@ -14,7 +18,10 @@
       "module": "io.github.tradplus:tradplus-sdk",
       "namespace": "com.tradplus.ads",
       "declarations": [
-        "class:com.tradplus.ads.mobileads.api.TPMessageManager"
+        "class:com.tradplus.ads.mobileads.api.TPMessageManager",
+        "instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V",
+        "instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V"
       ],
       "components": [
         "component:activity:com.tradplus.ads.mobileads.gdpr.TradplusGDPRAuthActivity"

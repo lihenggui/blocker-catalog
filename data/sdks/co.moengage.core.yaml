@@ -55,7 +55,46 @@ variants:
     - route: explicit
       entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
     - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V
+  api-fc51a3a7dd:
+    sources:
+      com.moengage:core:
+      - 10.0.0
+      - 10.1.0
+      - 10.2.0
+      - 10.3.0
+      - 10.4.0
+    allOf:
+    - class:com.moengage.core.internal.SdkInstanceManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;
     - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V
     - route: explicit
@@ -69,11 +108,6 @@ variants:
       co.moengage:core:
       - 9.2.0
       com.moengage:core:
-      - 10.0.0
-      - 10.1.0
-      - 10.2.0
-      - 10.3.0
-      - 10.4.0
       - 8.4.1
       - 8.5.0
       - 8.5.1
@@ -94,6 +128,18 @@ variants:
     initialization:
     - route: explicit
       entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V
     - route: explicit
       entryPoint: method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V
     - route: explicit
