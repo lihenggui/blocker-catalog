@@ -3,10 +3,12 @@
 import hashlib
 import io
 import json
+import os
+import stat
 import subprocess
 import sys
 import tempfile
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
@@ -18,10 +20,15 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
+import indexlib.sdk as indexlib_sdk
+from indexlib.sdk import PinnedAar
 from indexlib.storage import write_json
+import sdk_batch
+import sdk_capabilities
 import sdk_review
 from rulelib import trim_trackers
-from sdk_review import aar_relpath, discover_sdks, job_dir, main, prompt_instructions, review
+from sdk_capabilities import aar_digest, read_aar, stage_local_aar
+from sdk_review import aar_relpath, discover_sdks, job_dir, main, prompt_instructions, review, stage_archives
 from sdk_rules import read_evidence
 from test_support import FixtureClient, FixtureTest, response
 
@@ -584,6 +591,108 @@ class SdkReviewTest(FixtureTest):
         })
         self.assertEqual([e.sdk_id for e in discover_sdks(self.store, ["a.dep", "z.ns"])], ["a.dep", "z.ns"])
         self.assertEqual({e.sdk_id: job_dir(self.work, e, prompt_sha) for e in after}, hashes_before)
+
+    def _oversized_tracker(self):
+        with ZipFile(BytesIO(self.tracker_aar)) as zf:
+            raw = archive({
+                "AndroidManifest.xml": zf.read("AndroidManifest.xml"),
+                "classes.jar": zf.read("classes.jar"),
+                "jni/arm64-v8a/libnative.so": b"ELF" + bytes(range(256)) * 16,
+            })
+        threshold = max(len(self.tracker_aar), len(self.util_aar)) + 64
+        self.assertGreater(len(raw), threshold)
+        return raw, hashlib.sha256(raw).hexdigest(), threshold
+
+    def _cap_max_aar(self, threshold):
+        stack = ExitStack()
+        for mod in (indexlib_sdk, sdk_capabilities, sdk_review, sdk_batch):
+            stack.enter_context(patch.object(mod, "MAX_AAR", threshold))
+        return stack
+
+    def test_offline_review_supports_pinned_oversized_local_aars(self):
+        big_tracker, big_sha, threshold = self._oversized_tracker()
+        src, ev = self.add_sdk("sample.large", name="Large Tracker", category="analytics", groups=[
+            {
+                "module": "sample:tracker", "namespace": "sample.tracker",
+                "declarations": ["class:sample.tracker.Tracker"], "versions": {"1.0": big_sha},
+            },
+            {
+                "module": "sample:util", "namespace": "sample.util",
+                "declarations": ["class:sample.util.Util"], "versions": {"1.0": self.util_sha},
+            },
+        ])
+        local_big = self.work / aar_relpath("sample:tracker@1.0")
+        local_util = self.work / aar_relpath("sample:util@1.0")
+        local_big.parent.mkdir(parents=True, exist_ok=True)
+        local_util.parent.mkdir(parents=True, exist_ok=True)
+        local_big.write_bytes(big_tracker)
+        local_util.write_bytes(self.util_aar)
+
+        with self._cap_max_aar(threshold):
+            with stage_archives(self.store, self.work, None, read_evidence(ev)) as staged_files:
+                pinned = staged_files["sample:tracker@1.0"]
+                self.assertIsInstance(pinned, PinnedAar)
+                self.assertEqual(staged_files["sample:util@1.0"], local_util)
+                self.assertNotEqual(pinned.path, local_big)
+                self.assertEqual(stat.S_IMODE(os.stat(pinned.path).st_mode), 0o600)
+                staged_copy = pinned.path
+            self.assertFalse(staged_copy.exists())
+
+            self.assertEqual(self.run_review("prepare", ["sample.large"], offline=True), 0, self.messages.getvalue())
+            brief, = list((self.work / "jobs/sample.large").rglob("brief.txt"))
+            brief.with_name("response.yaml").write_text(VALID_ANSWER, encoding="utf-8")
+            self.assertEqual(self.run_review("apply", ["sample.large"], offline=True), 0, self.messages.getvalue())
+
+        self.assertEqual(yaml.safe_load(src.read_text(encoding="utf-8"))["capabilities"], [
+            {"kind": "behavior-analytics", "allOf": ["class:sample.tracker.Tracker"]},
+        ])
+        self.assertIn("behavior", read_evidence(ev)["sample:tracker@1.0"])
+        self.assertEqual(local_big.read_bytes(), big_tracker)
+        self.assertEqual(local_util.read_bytes(), self.util_aar)
+
+    def test_oversized_cap_retained_for_ordinary_and_remote_inputs(self):
+        big_tracker, big_sha, threshold = self._oversized_tracker()
+        local_big = self.root / "oversized.aar"
+        local_big.write_bytes(big_tracker)
+        self.add_sdk("sample.remote", name="Remote Large", category="analytics", groups=[{
+            "module": "sample:remote", "namespace": "sample.tracker",
+            "declarations": ["class:sample.tracker.Tracker"], "versions": {"1.0": big_sha},
+        }])
+
+        with self._cap_max_aar(threshold):
+            with self.assertRaisesRegex(ValueError, "oversized AAR"):
+                read_aar(local_big)
+            with self.assertRaisesRegex(ValueError, "oversized AAR"):
+                aar_digest(local_big)
+            client = FixtureClient(handler=lambda url, **kw: response(big_tracker))
+            self.assertEqual(self.run_review("prepare", ["sample.remote"], client=client), 1)
+            self.assertIn("oversized aar", self.messages.getvalue().lower())
+
+    def test_oversized_local_aar_rejects_bad_digest_before_zip_and_cleans_up(self):
+        _, big_sha, threshold = self._oversized_tracker()
+        stage_dir = self.root / "stage-check"
+        stage_dir.mkdir()
+        bad_big = self.root / "bad-big.aar"
+        bad_big.write_bytes(b"NOT_A_ZIP" * 600)
+
+        corrupt_raw = b"CORRUPT_AAR_DATA" * 400
+        corrupt_sha = hashlib.sha256(corrupt_raw).hexdigest()
+        self.add_sdk("sample.corrupt", name="Corrupt Large", category="utilities", groups=[{
+            "module": "sample:corrupt", "namespace": "sample.util",
+            "declarations": ["class:sample.util.Util"], "versions": {"1.0": corrupt_sha},
+        }])
+        corrupt_local = self.work / aar_relpath("sample:corrupt@1.0")
+        corrupt_local.parent.mkdir(parents=True, exist_ok=True)
+        corrupt_local.write_bytes(corrupt_raw)
+
+        with self._cap_max_aar(threshold):
+            with patch("indexlib.sdk.ZipFile", side_effect=AssertionError("must not open unverified zip")):
+                with self.assertRaisesRegex(ValueError, "does not match evidence"):
+                    stage_local_aar(bad_big, big_sha, stage_dir)
+            self.assertEqual(list(stage_dir.iterdir()), [])
+            self.assertEqual(self.run_review("prepare", ["sample.corrupt"], offline=True), 1)
+            self.assertIn("not a zip file", self.messages.getvalue().lower())
+        self.assertEqual(corrupt_local.read_bytes(), corrupt_raw)
 
 
 if __name__ == "__main__":

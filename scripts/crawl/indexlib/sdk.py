@@ -1,9 +1,13 @@
 """Read class and manifest declarations from an AAR without loading SDK code."""
 import hashlib
 import io
+import os
 import re
+import stat
 import subprocess
 import tempfile
+from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -14,6 +18,7 @@ from .evidence import ANDROID, parse_manifest, qualified_component_name
 MAX_AAR = 50 * 1024 * 1024
 MAX_CONTENT = 128 * 1024 * 1024
 MAX_IDENTITY_HINTS = 256
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 CANDIDATE = re.compile(
     r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|start(?:[A-Z]\w*)?|"
     r"set[Uu]p|startup|configure(?:WithCallback)?|activate|launch|bootstrap|build|install|"
@@ -22,6 +27,81 @@ CANDIDATE = re.compile(
     r"register(?:[A-Z]\w*)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
 )
 METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
+
+
+@dataclass(frozen=True, slots=True)
+class PinnedAar:
+    """Verified SHA-256-pinned local AAR opened directly without buffering full archive bytes."""
+
+    path: Path
+    sha256: str
+    size: int
+    dev: int | None = None
+    ino: int | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.path, Path):
+            raise TypeError("PinnedAar path must be a Path")
+        if not self.path.is_absolute() or ".." in self.path.parts:
+            raise ValueError("PinnedAar path must be an absolute normalized path")
+        if not isinstance(self.sha256, str) or not _SHA256.fullmatch(self.sha256):
+            raise ValueError("Invalid pinned AAR SHA-256 digest")
+        if not isinstance(self.size, int) or isinstance(self.size, bool) or self.size < 0:
+            raise ValueError("Invalid pinned AAR size")
+        if (self.dev is None) != (self.ino is None):
+            raise ValueError("PinnedAar dev and ino must be set together")
+        if self.dev is not None and (
+            not isinstance(self.dev, int) or isinstance(self.dev, bool)
+            or not isinstance(self.ino, int) or isinstance(self.ino, bool)
+        ):
+            raise ValueError("Invalid pinned AAR file identity")
+
+
+@contextmanager
+def _open_pinned_stream(source: PinnedAar):
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(source.path, flags)
+    try:
+        stream = os.fdopen(fd, "rb")
+    except BaseException:
+        os.close(fd)
+        raise
+    with stream:
+        st = os.fstat(stream.fileno())
+        if not stat.S_ISREG(st.st_mode):
+            raise ValueError("Pinned AAR is not a regular file")
+        if st.st_size != source.size:
+            raise ValueError("Pinned AAR size changed")
+        if source.dev is not None and (st.st_dev != source.dev or st.st_ino != source.ino):
+            raise ValueError("Pinned AAR file was replaced")
+        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if stream.tell() != source.size or actual != source.sha256:
+            raise ValueError("Pinned AAR digest mismatch")
+        stream.seek(0)
+        yield stream
+
+
+def verify_pinned_aar(source: PinnedAar) -> str:
+    """Re-verify a pinned AAR file on disk and return its full SHA-256 digest."""
+    if not isinstance(source, PinnedAar):
+        raise TypeError("Expected PinnedAar")
+    with _open_pinned_stream(source):
+        return source.sha256
+
+
+@contextmanager
+def open_aar(source):
+    """Open AAR bytes (size-bounded) or a verified PinnedAar as a ZipFile."""
+    if isinstance(source, PinnedAar):
+        with _open_pinned_stream(source) as stream, ZipFile(stream) as archive:
+            yield archive
+        return
+    if not isinstance(source, (bytes, bytearray, memoryview)):
+        raise TypeError("Expected AAR bytes or PinnedAar")
+    if len(source) > MAX_AAR:
+        raise ValueError("Oversized AAR")
+    with ZipFile(io.BytesIO(source)) as archive:
+        yield archive
 
 
 def _member(archive, entry, limit):
@@ -174,15 +254,13 @@ def _manifest(raw, requested):
 
 def inspect_aar(raw, requested=None, component_names=()):
     """List classes and possible startup methods, or verify the requested declarations on import."""
-    if len(raw) > MAX_AAR:
-        raise ValueError("Oversized AAR")
     owners = None
     if requested is not None:
         owners = {key[6:] for key in requested if key.startswith("class:")}
         owners.update(key.partition(":L")[2].split(";->")[0].replace("/", ".")
                       for key in requested if key.startswith(("method:", "instance:")))
     facts = set()
-    with ZipFile(io.BytesIO(raw)) as archive, tempfile.TemporaryDirectory() as temp:
+    with open_aar(raw) as archive, tempfile.TemporaryDirectory() as temp:
         manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
         if len(manifests) != 1 or manifests[0].file_size > 4 * 1024 * 1024:
             raise ValueError("Expected one AndroidManifest.xml file of at most 4 MiB")
@@ -220,7 +298,8 @@ def inspect_aar(raw, requested=None, component_names=()):
         if missing:
             raise ValueError(f"Missing AAR declarations: {sorted(missing)}")
         facts = requested
-    report = {"aarSha256": hashlib.sha256(raw).hexdigest(), "namespace": namespace, "declarations": sorted(facts)}
+    digest = raw.sha256 if isinstance(raw, PinnedAar) else hashlib.sha256(raw).hexdigest()
+    report = {"aarSha256": digest, "namespace": namespace, "declarations": sorted(facts)}
     if components:
         report["components"] = components
     return report

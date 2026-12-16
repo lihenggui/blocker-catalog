@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resumable capability review over existing SDK catalog entries."""
+"""Resumable capability and startup initialization review over existing SDK catalog entries."""
 
 import argparse
 import hashlib
@@ -19,16 +19,17 @@ from indexlib.http import HttpClient
 from indexlib.sdk import MAX_AAR
 from indexlib.storage import Store
 import sdk_analysis
-from sdk_analysis import ROOT, import_context, require
 import sdk_batch
+import sdk_startup
+from sdk_analysis import ROOT, import_context, require
 from sdk_batch import REPOSITORIES, save
-from sdk_capabilities import aar_digest
+from sdk_capabilities import stage_local_aar
 
 _RULES = Path(__file__).resolve().parents[1] / "rules"
 if _RULES.is_dir() and str(_RULES) not in sys.path:
     sys.path.insert(0, str(_RULES))
 from rulelib import UniqueKeyLoader, load_ignored, load_snapshot, signatures
-from sdk_rules import CLASS, SHA256, SOURCE, mapping, owner_class, read_evidence, slug
+from sdk_rules import CAPABILITY_FILTERS, CLASS, SHA256, SOURCE, mapping, owner_class, read_evidence, slug
 
 YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 TOKEN_SPLIT = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|\b)|[A-Z]?[a-z]+|\d+")
@@ -65,7 +66,9 @@ Return `capabilities: []` if no capability applies. Do not add `additionalPackag
 """
 
 
-def prompt_instructions():
+def prompt_instructions(*, startup=False):
+    if startup:
+        return sdk_startup.STARTUP_INSTRUCTIONS
     text = ANALYSIS_DOC.read_text(encoding="utf-8")
     _, found, rest = text.partition(CAPABILITIES_HEADING)
     require(bool(found), f"{ANALYSIS_DOC.name}: missing {CAPABILITIES_HEADING} section")
@@ -99,7 +102,23 @@ def has_exodus_match(names, prefixes):
     return False
 
 
-def discover_sdks(store, selectors=()):
+def _has_verified_ads_tracking(doc):
+    return any(
+        CAPABILITY_FILTERS.get(item.get("kind"))
+        for item in (doc.get("capabilities") or ())
+        if isinstance(item, dict)
+    )
+
+
+def _missing_startup(doc):
+    variants = doc.get("variants")
+    return not isinstance(variants, dict) or not variants or any(
+        not isinstance(item, dict) or not item.get("initialization")
+        for item in variants.values()
+    )
+
+
+def discover_sdks(store, selectors=(), *, startup=False):
     """Load existing SDKs and order all of them by independent generic clues with stable ID tie-break."""
     root = store.root
     if selectors:
@@ -154,10 +173,31 @@ def discover_sdks(store, selectors=()):
             if "dependency" not in clues and any(coord_owner.get(dep) in clue_sdks for dep in deps):
                 clues.add("dependency")
     entries = [SdkEntry(sdk_id, frozenset(clues), doc, records) for sdk_id, clues, _, doc, records in rows]
-    return entries if selectors else sorted(entries, key=lambda item: (-len(item.clues), item.sdk_id))
+    if selectors:
+        return entries
+    if startup:
+        return sorted(
+            entries,
+            key=lambda item: (
+                not _missing_startup(item.doc),
+                not _has_verified_ads_tracking(item.doc),
+                -len(item.clues),
+                item.sdk_id,
+            ),
+        )
+    return sorted(entries, key=lambda item: (-len(item.clues), item.sdk_id))
 
 
-def job_dir(work, entry, prompt_sha):
+def job_dir(work, entry, prompt_sha, *, startup=False):
+    if startup:
+        doc_in = {k: v for k, v in entry.doc.items() if k != "variants"}
+        identities = sdk_startup.variant_identities(entry.doc)
+        ev_in = {ref: {k: v for k, v in rec.items() if k != "declarations"} for ref, rec in sorted(entry.records.items())}
+        payload = json.dumps(
+            ["startup", entry.sdk_id, doc_in, identities, ev_in, prompt_sha],
+            sort_keys=True, ensure_ascii=False,
+        ).encode()
+        return work / "startup-jobs" / entry.sdk_id / hashlib.sha256(payload).hexdigest()
     doc_in = {k: v for k, v in entry.doc.items() if k != "capabilities"}
     ev_in = {ref: {k: v for k, v in rec.items() if k != "behavior"} for ref, rec in sorted(entry.records.items())}
     payload = json.dumps([entry.sdk_id, doc_in, ev_in, prompt_sha], sort_keys=True, ensure_ascii=False).encode()
@@ -237,9 +277,7 @@ def stage_archives(store, work, client, records):
             rel = aar_relpath(ref)
             local_path = work / rel
             if local_path.is_file():
-                actual = aar_digest(local_path)
-                require(actual == expected, f"{local_path.name}: AAR SHA-256 does not match evidence")
-                files[ref] = local_path
+                files[ref] = stage_local_aar(local_path, expected, stage_root)
                 continue
             dest = stage_root / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -248,28 +286,30 @@ def stage_archives(store, work, client, records):
         yield files
 
 
-def build_prompt(store, sdk_id, files, records):
+def build_prompt(store, sdk_id, files, records, *, startup=False):
     base, digests = sdk_analysis.prepare_analysis(store, files, existing_ids=[sdk_id])
     _, found, sections = base.partition(BRIEF_MARKER)
     require(bool(found), f"{sdk_id}: unexpected prepare_analysis output")
     require(digests == {ref: rec["aarSha256"] for ref, rec in records.items()}, f"{sdk_id}: inspected AAR digest mismatch")
-    return prompt_instructions() + BRIEF_MARKER + sections
+    return prompt_instructions(startup=startup) + BRIEF_MARKER + sections
 
 
-def load_proposals(answer, sdk_id):
+def load_proposals(answer, sdk_id, *, startup=False, known_refs=None):
+    if startup:
+        return sdk_startup.load_startup_proposals(answer, sdk_id, known_refs=known_refs)
     require(isinstance(answer, str) and answer.strip(), f"{sdk_id}: empty capability response")
     doc = yaml.load(answer, Loader=UniqueKeyLoader)
     mapping(doc, {"capabilities"}, set(), sdk_id)
     return doc["capabilities"]
 
 
-def review(store, work, mode, selectors=(), *, agent=None, client=None, offline=False):
-    entries = discover_sdks(store, selectors)
-    prompt_sha = hashlib.sha256(prompt_instructions().encode("utf-8")).hexdigest()
+def review(store, work, mode, selectors=(), *, agent=None, client=None, offline=False, startup=False):
+    entries = discover_sdks(store, selectors, startup=startup)
+    prompt_sha = hashlib.sha256(prompt_instructions(startup=startup).encode("utf-8")).hexdigest()
     if mode == "list":
         counts = Counter()
         for entry in entries:
-            status = job_status(store.root, job_dir(work, entry, prompt_sha), entry.sdk_id)
+            status = job_status(store.root, job_dir(work, entry, prompt_sha, startup=startup), entry.sdk_id)
             counts[status] += 1
             print(f"{entry.sdk_id}\t{len(entry.records)}\t{len(entry.clues)}\t{status}")
         print(f"Listed {len(entries)} SDKs (done={counts['done']}, stale={counts['stale']}, ready={counts['ready']}, "
@@ -279,7 +319,7 @@ def review(store, work, mode, selectors=(), *, agent=None, client=None, offline=
     active_client = None if offline else (client if client is not None else HttpClient())
     catalog, succeeded, failures = None, 0, 0
     for entry in entries:
-        sdk_id, folder = entry.sdk_id, job_dir(work, entry, prompt_sha)
+        sdk_id, folder = entry.sdk_id, job_dir(work, entry, prompt_sha, startup=startup)
         request, response, applied, error = folder / "brief.txt", folder / "response.yaml", folder / "applied", folder / "error.txt"
         status = job_status(store.root, folder, sdk_id)
         if status == "done" or (mode == "prepare" and status in ("prepared", "ready")):
@@ -298,9 +338,9 @@ def review(store, work, mode, selectors=(), *, agent=None, client=None, offline=
             if mode == "apply":
                 require(status != "stale", f"{sdk_id}: stale applied response; catalog or response changed since application")
                 require(request.is_file() and response.is_file(), f"{sdk_id}: missing {request} or {response}")
-                proposals = load_proposals(response.read_text(encoding="utf-8"), sdk_id)
+                proposals = load_proposals(response.read_text(encoding="utf-8"), sdk_id, startup=startup, known_refs=entry.records.keys())
             with stage_archives(store, work, active_client, entry.records) as files:
-                prompt = build_prompt(store, sdk_id, files, entry.records)
+                prompt = build_prompt(store, sdk_id, files, entry.records, startup=startup)
                 if mode == "prepare":
                     archive_response(response)
                     applied.unlink(missing_ok=True)
@@ -321,13 +361,17 @@ def review(store, work, mode, selectors=(), *, agent=None, client=None, offline=
                         archive_response(response)
                         save(request, prompt)
                         save(response, answer)
-                    proposals = load_proposals(answer, sdk_id)
-                if catalog is None:
+                    proposals = load_proposals(answer, sdk_id, startup=startup, known_refs=entry.records.keys())
+                if catalog is None and (proposals or not startup):
                     catalog = import_context(store.root)
-                sdk_analysis.ingest_capabilities(store.root, sdk_id, proposals, files, catalog=catalog)
+                if startup:
+                    sdk_startup.ingest_startup(store.root, sdk_id, proposals, files, catalog=catalog)
+                else:
+                    sdk_analysis.ingest_capabilities(store.root, sdk_id, proposals, files, catalog=catalog)
                 save(applied, applied_stamp(store.root, sdk_id, response))
                 error.unlink(missing_ok=True)
-                print(f"Applied {sdk_id} ({len(proposals)} capabilities)")
+                noun = "initialization entries" if startup else "capabilities"
+                print(f"Applied {sdk_id} ({len(proposals)} {noun})")
                 succeeded += 1
         except (OSError, ValueError, BadZipFile, ParseError, yaml.YAMLError, subprocess.SubprocessError) as exc:
             failures += 1
@@ -338,18 +382,42 @@ def review(store, work, mode, selectors=(), *, agent=None, client=None, offline=
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, epilog="Save response.yaml next to brief.txt for apply.")
-    parser.add_argument("mode", choices=("list", "prepare", "apply", "run"))
-    parser.add_argument("sdks", nargs="*", metavar="sdk_id")
-    parser.add_argument("--state-dir", type=Path, help="Optional crawler state directory for repository and dependency clues")
-    parser.add_argument("--work-dir", type=Path, default=ROOT / ".local/sdk-review", help="Directory for briefs, responses and local AARs")
-    parser.add_argument("--offline", action="store_true", help="Use only local AARs under work-dir/aar")
-    parser.add_argument("--agent", nargs=argparse.REMAINDER, help="Local command that reads a brief and writes YAML")
+    common = argparse.ArgumentParser(add_help=False, argument_default=argparse.SUPPRESS)
+    common.add_argument("--startup", action="store_true", default=argparse.SUPPRESS,
+                        help="Review SDK startup initialization instead of capabilities")
+    common.add_argument("--state-dir", type=Path, help="Optional crawler state directory for repository and dependency clues")
+    common.add_argument("--work-dir", type=Path, help="Directory for briefs, responses, and local AARs")
+    common.add_argument("--offline", action="store_true", default=argparse.SUPPRESS,
+                        help="Use only local AARs under work-dir/aar")
+
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Save response.yaml next to brief.txt for apply.",
+        parents=[common],
+    )
+    commands = parser.add_subparsers(dest="mode", required=True)
+    for mode, help_text in (
+        ("list", "List SDKs in review priority order with current job status"),
+        ("prepare", "Generate review briefs without calling an agent"),
+        ("apply", "Verify and apply saved response.yaml files"),
+        ("run", "Run a local agent command and apply verified responses"),
+    ):
+        sub = commands.add_parser(mode, parents=[common], help=help_text)
+        sub.add_argument("sdks", nargs="*", metavar="sdk_id")
+        sub.add_argument("--agent", nargs=argparse.REMAINDER, default=None, help="Local command that reads a brief and writes YAML")
     args = parser.parse_args(argv)
     if (args.mode == "run") != bool(args.agent):
         parser.error("run requires --agent. Other modes use local files.")
     try:
-        failures = review(Store(ROOT, state_dir=args.state_dir), args.work_dir, args.mode, args.sdks, agent=args.agent, offline=args.offline)
+        failures = review(
+            Store(ROOT, state_dir=getattr(args, "state_dir", None)),
+            getattr(args, "work_dir", ROOT / ".local/sdk-review"),
+            args.mode,
+            args.sdks,
+            agent=args.agent,
+            offline=getattr(args, "offline", False),
+            startup=getattr(args, "startup", False),
+        )
     except (OSError, ValueError, yaml.YAMLError) as exc:
         parser.error(str(exc))
     return int(bool(failures))

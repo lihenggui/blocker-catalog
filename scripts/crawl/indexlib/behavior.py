@@ -1,10 +1,8 @@
 """Extract direct JVM invocation edges from AAR class files without loading them."""
 import hashlib
-import io
 import struct
-from zipfile import ZipFile
 
-from .sdk import MAX_AAR, _classes, _valid_internal_name
+from .sdk import PinnedAar, _classes, _valid_internal_name, open_aar
 
 # Instruction length in bytes for JVM opcodes 0x00..0xc9.
 # Negative values mark variable-length opcodes: -1 tableswitch, -2 lookupswitch, -3 wide.
@@ -292,16 +290,14 @@ def _parse_class(expected_internal: str, data: bytes) -> dict[str, list[str]]:
     return dict(sorted(calls.items()))
 
 
-def inspect_behavior(raw: bytes, owners: set[str] | None = None, *, namespace: str | None = None) -> dict:
+def inspect_behavior(raw: bytes | PinnedAar, owners: set[str] | None = None, *, namespace: str | None = None) -> dict:
     """Return hashes and direct invocation edges for primary classes in an AAR.
 
     ``owners`` limits inspected classes by dot-form class name. Call targets
     remain unrestricted so cross-package behavior is still visible.
     """
-    if len(raw) > MAX_AAR:
-        raise ValueError("Oversized AAR")
     report = {}
-    with ZipFile(io.BytesIO(raw)) as archive:
+    with open_aar(raw) as archive:
         for internal, name, code in _classes(archive, owners, namespace=namespace, primary_only=True):
             report[name] = {
                 "sha256": hashlib.sha256(code).hexdigest(),

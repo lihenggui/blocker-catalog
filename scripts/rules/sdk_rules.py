@@ -110,14 +110,31 @@ def source_refs(sources):
             yield f"{module}@{version}"
 
 
+def validate_sources(value, label):
+    require(isinstance(value, dict) and value and all(isinstance(k, str) for k in value),
+            f"{label}: expected Maven modules and their versions")
+    groups = {key: strings(value[key], f"{label}.sources.{key}") for key in sorted(value)}
+    require(all(SOURCE.fullmatch(ref) for ref in source_refs(groups)), f"{label}: invalid artifact reference")
+    return groups
+
+
+def validate_initialization(entry, label):
+    mapping(entry, {"route", "entryPoint"}, set(), label)
+    route, target = entry["route"], entry["entryPoint"]
+    require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
+    require(isinstance(target, str) and valid_signal(target),
+            f"{label}: invalid entry point")
+    kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:", "instance:")
+    require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
+    return {"route": route, "entryPoint": target}
+
+
 def variant(value, label):
     mapping(value, {"sources", "allOf"}, {"initialization"}, label)
-    sources = value["sources"]
-    require(isinstance(sources, dict) and sources and all(isinstance(k, str) for k in sources),
-            f"{label}: expected Maven modules and their versions")
-    groups = {key: strings(sources[key], f"{label}.sources.{key}") for key in sorted(sources)}
-    require(all(SOURCE.fullmatch(ref) for ref in source_refs(groups)), f"{label}: invalid artifact reference")
-    result = {"sources": groups, "allOf": strings(value["allOf"], f"{label}.allOf")}
+    result = {
+        "sources": validate_sources(value["sources"], label),
+        "allOf": strings(value["allOf"], f"{label}.allOf"),
+    }
     for fact in result["allOf"]:
         require(fact.startswith(("class:", "method:")) and valid_signal(fact),
                 f"{label}: identity requires code declarations")
@@ -126,15 +143,10 @@ def variant(value, label):
     require(isinstance(entries, list), f"{label}: invalid initialization list")
     routes = {}
     for entry in entries:
-        mapping(entry, {"route", "entryPoint"}, set(), label)
-        route, target = entry["route"], entry["entryPoint"]
-        require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
-        require(isinstance(target, str) and valid_signal(target),
-                f"{label}: invalid entry point")
-        kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:", "instance:")
-        require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
+        item = validate_initialization(entry, label)
+        target = item["entryPoint"]
         require(target not in routes, f"{label}: duplicate entry point")
-        routes[target] = route
+        routes[target] = item["route"]
     if routes:
         result["initialization"] = [{"route": routes[key], "entryPoint": key} for key in sorted(routes)]
     return result

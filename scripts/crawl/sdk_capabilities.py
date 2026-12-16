@@ -1,12 +1,15 @@
 """Verify SDK behavioral capabilities against AAR bytecode and update catalog files."""
 
 import hashlib
+import os
+import stat
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
 from indexlib.behavior import inspect_behavior
-from indexlib.sdk import MAX_AAR
+from indexlib.sdk import MAX_AAR, PinnedAar, verify_pinned_aar
 
 _RULES_DIR = str(Path(__file__).resolve().parents[1] / "rules")
 if _RULES_DIR not in sys.path:
@@ -21,6 +24,7 @@ from rulelib import (
 from sdk_rules import (
     CLASS,
     PLATFORM_PREFIXES,
+    SHA256,
     call_markers,
     capabilities,
     capability_key,
@@ -40,6 +44,8 @@ from sdk_rules import (
 
 def read_aar(path):
     """Read an AAR once with the size bound and return its bytes and full SHA-256."""
+    if isinstance(path, PinnedAar):
+        return path, verify_pinned_aar(path)
     path = Path(path)
     with path.open("rb") as stream:
         raw = stream.read(MAX_AAR + 1)
@@ -49,6 +55,8 @@ def read_aar(path):
 
 def aar_digest(path):
     """Stream an AAR with the size bound and return its full SHA-256 without retaining bytes."""
+    if isinstance(path, PinnedAar):
+        return verify_pinned_aar(path)
     path = Path(path)
     digest = hashlib.sha256()
     total = 0
@@ -58,6 +66,45 @@ def aar_digest(path):
             require(total <= MAX_AAR, f"{path}: oversized AAR")
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def stage_local_aar(path, expected, stage_root):
+    """Verify a preexisting local AAR against its pinned digest, staging oversized files privately."""
+    path = Path(path)
+    stage_root = Path(stage_root)
+    require(isinstance(expected, str) and SHA256.fullmatch(expected), f"{path.name}: invalid AAR digest")
+    require(path.is_file(), f"{path.name}: expected a regular file")
+    with path.open("rb") as src:
+        st = os.fstat(src.fileno())
+        require(stat.S_ISREG(st.st_mode), f"{path.name}: expected a regular file")
+        if st.st_size <= MAX_AAR:
+            require(aar_digest(path) == expected, f"{path.name}: AAR SHA-256 does not match evidence")
+            return path
+        require(stage_root.is_absolute() and ".." not in stage_root.parts
+                and stage_root.is_dir() and not stage_root.is_symlink(),
+                f"{stage_root}: invalid staging directory")
+        staged = None
+        try:
+            with tempfile.NamedTemporaryFile(dir=stage_root, prefix="pinned-", suffix=".aar", delete=False) as dst:
+                staged = Path(dst.name)
+                digest = hashlib.sha256()
+                total = 0
+                while chunk := src.read(1024 * 1024):
+                    total += len(chunk)
+                    digest.update(chunk)
+                    dst.write(chunk)
+                dst.flush()
+                dst_st = os.fstat(dst.fileno())
+            require(digest.hexdigest() == expected, f"{path.name}: AAR SHA-256 does not match evidence")
+            require(dst_st.st_size == total, f"{path.name}: staged AAR size mismatch")
+            if total <= MAX_AAR:
+                staged.unlink(missing_ok=True)
+                return path
+            return PinnedAar(staged, expected, total, dst_st.st_dev, dst_st.st_ino)
+        except BaseException:
+            if staged is not None:
+                staged.unlink(missing_ok=True)
+            raise
 
 
 def import_context(root):
