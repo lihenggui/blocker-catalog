@@ -2,6 +2,50 @@
   "groups": [
     {
       "module": "com.flurry.android:marketing",
+      "namespace": "com.android.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryInstanceIDListenerService",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "versions": {
+        "12.0.3": "c9ec1130c108c813210dd309dc5d8db5d7902c8f07d7b925b64f43d8a5d16b52"
+      }
+    },
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.android.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "versions": {
+        "12.1.0": "bf88c574986c49c42256621f25074f334f96eb7ec6e85dd10b01a6063a89ef9d",
+        "12.11.0": "4c02476d0be21188136bd28483266108db39a6984c6f028a9b789855f34a26e6",
+        "12.13.0": "29633a7fe8037052276eb939f4ca36e9f8487c3504c1f1956c6474088760ce52",
+        "12.2.0": "5432969135b5821390a54703748dd55daa58d18f17c120f9046dd0bc2a77a5c1",
+        "12.3.0": "c1f42aa6880f998f6daed8ee806e1f8e3eaad9d2ef0d8509fb93e2b1b9e5052a",
+        "12.4.0": "267a52331b783919ebd06325db3ad6551a8a628beb0fb8968a39f75f1894bc67",
+        "12.5.0": "f6eedb5bebe8c2dedabedde96210ca26b16ef36923d6c1491163c816d89859c0",
+        "12.7.0": "1f0a913be4acecbfc1479627565c7c302d4864c2efc8eb92b9f84268022cb2a1",
+        "12.9.0": "4f825c0ec70a8f47b01708ed59cf4eae3da8e944ab54624d5756f2432ed2765d",
+        "13.0.0": "f561179adfe129204106e931ffbdff2d2b5c42e98bd4e38fad86af11e59ec66c",
+        "13.0.1": "70247ab5442a9a1216d594d5ec6bb5c8006d18181dff974f1d857dae8d985812",
+        "13.1.0": "61b91422f608f23ee70edb79bd7c4ba329abba7bf8b389b90e1ce13ec550125a",
+        "13.2.0": "c48e9cf15733b843697d7183e60062fc8fa009c68cc20ce2c92e67f8c999087b",
+        "13.3.0": "6210938ecc4acbca0123a8a53069449548604fadcdd85adaae3e6cf90180c729"
+      }
+    },
+    {
+      "module": "com.flurry.android:marketing",
       "namespace": "com.flurry.android.marketing",
       "declarations": [
         "class:com.flurry.android.marketing.FlurryMarketingModule"

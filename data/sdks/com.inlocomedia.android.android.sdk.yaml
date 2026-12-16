@@ -5,11 +5,18 @@ capabilities:
 - kind: ad-serving
   allOf:
   - class:com.inlocomedia.android.ads.AdView
+additionalPackages:
+- in.ubee.api
+- in.ubee.api.ads
+- in.ubee.api.location
 components:
   com.inlocomedia.android.InLocoMediaActivity: null
   com.inlocomedia.android.InLocoMediaReceiver: null
   com.inlocomedia.android.InLocoMediaService: null
   com.inlocomedia.android.ads.AdActivity: null
+  in.ubee.api.InLocoMediaActivity: null
+  in.ubee.api.ads.AdActivity: null
+  in.ubee.api.location.LocationService: null
 variants:
   standard:
     sources:
@@ -27,3 +34,23 @@ variants:
     initialization:
     - route: explicit
       entryPoint: method:Lcom/inlocomedia/android/InLocoMedia;->init(Landroid/content/Context;Lcom/inlocomedia/android/InLocoMediaOptions;)V
+  ubee-api:
+    sources:
+      com.inlocomedia.android:android-sdk:
+      - 1.10.5
+      - 1.10.6
+      - 1.10.7
+      - 1.10.8
+      - 1.10.9
+      - 1.11.0
+      - 1.11.1
+      - 1.11.2
+      - 1.11.3
+      - 1.11.4
+      - 1.11.5
+      - 1.11.6
+    allOf:
+    - class:in.ubee.android.view.AdvertisementView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lin/ubee/api/Ubee;->init(Landroid/content/Context;Lin/ubee/api/UbeeOptions;)V

@@ -17,6 +17,7 @@ from rulelib import (
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*@[A-Za-z0-9_][A-Za-z0-9_.+-]*")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*")
 NAME = r"[A-Za-z_$][A-Za-z0-9_$]*"
+PACKAGE = re.compile(rf"{NAME}(?:\.{NAME})*")
 CLASS = re.compile(rf"{NAME}(?:\.{NAME})+")
 OWNER = rf"L{NAME}(?:/{NAME})*;"
 TYPE = re.compile(rf"\[{{0,255}}(?:[BCDFIJSZ]|{OWNER})")
@@ -377,10 +378,6 @@ def read_evidence(path):
 def verify_evidence(module, records):
     """Check the saved declarations without downloading the original AARs."""
     requested = requirements(module)
-    identities = {}
-    for item in module["variants"].values():
-        for ref in source_refs(item["sources"]):
-            identities.setdefault(ref, set()).update(item["allOf"])
     packages = set(module.get("additionalPackages", []))
     used = set()
     mapping(records, requested.keys(), set(), module["id"] + ".json")
@@ -388,7 +385,7 @@ def verify_evidence(module, records):
         record = records[ref]
         mapping(record, {"aarSha256", "namespace", "declarations"}, {"components", "behavior"}, ref)
         namespace = record["namespace"]
-        require(isinstance(namespace, str) and CLASS.fullmatch(namespace), f"{ref}: invalid AAR namespace")
+        require(isinstance(namespace, str) and PACKAGE.fullmatch(namespace), f"{ref}: invalid AAR namespace")
         digest = record["aarSha256"]
         require(isinstance(digest, str) and SHA256.fullmatch(digest), f"{ref}: invalid digest")
         require(record["declarations"] == sorted(facts), f"{ref}: recheck declarations against the AAR")
@@ -397,16 +394,33 @@ def verify_evidence(module, records):
         for fact in components:
             require(isinstance(fact, str) and fact.startswith("component:") and valid_signal(fact),
                     f"{ref}: invalid component")
-        for fact in facts | set(components):
+        require(components == sorted(set(components)), f"{ref}: expected sorted distinct components")
+    anchored = set()
+    for item in module["variants"].values():
+        all_of = tuple(item["allOf"])
+        if all(fact.startswith("class:") for fact in all_of):
+            for ref in source_refs(item["sources"]):
+                namespace = records[ref]["namespace"]
+                if all(owner_class(fact).startswith(namespace + ".") for fact in all_of):
+                    anchored.add((ref.split("@", 1)[0], all_of))
+    identities = {}
+    for item in module["variants"].values():
+        all_of = tuple(item["allOf"])
+        for ref in source_refs(item["sources"]):
+            if (ref.split("@", 1)[0], all_of) not in anchored:
+                identities.setdefault(ref, set()).update(all_of)
+    for ref, facts in requested.items():
+        record = records[ref]
+        namespace = record["namespace"]
+        for fact in facts | set(record.get("components", [])):
             name = owner_class(fact)
             require(not name.startswith(PLATFORM_PREFIXES),
                     f"{ref}: declaration outside SDK namespace: {name}")
             if not name.startswith(namespace + "."):
                 package = name.rpartition(".")[0]
-                require(fact not in identities[ref] and package in packages,
+                require(fact not in identities.get(ref, ()) and package in packages,
                         f"{ref}: declaration outside SDK namespace: {name}")
                 used.add(package)
-        require(components == sorted(set(components)), f"{ref}: expected sorted distinct components")
     used.update(verify_capabilities(module, records))
     require(used == packages, f"{module['id']}: unused additional packages: {sorted(packages - used)}")
     linked = sorted({fact for record in records.values() for fact in record.get("components", [])})

@@ -83,6 +83,43 @@
         "4.7.2": "74cda5096172a197ecffd3345cb350a0ae8fca0bdd73c8f8928f8920674c0a9a",
         "4.7.6": "08aca4c5b9bc46f7aa788509e0743d967b7ff714c7437e627fc40befd235cbc5"
       }
+    },
+    {
+      "module": "com.explorestack.ogury:sdk",
+      "namespace": "com.ogury.sdk.merged",
+      "declarations": [
+        "class:io.presage.common.PresageSdk",
+        "method:Lio/presage/common/PresageSdk;->init(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.ogury.analytics.activity.SBActivity",
+        "component:activity:com.ogury.cm.ConsentActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialAndroid8RotableActivity",
+        "component:activity:io.presage.interstitial.ui.InterstitialAndroid8TransparentActivity",
+        "component:activity:io.presage.mraid.browser.Android8AndLaterShortcutActivity",
+        "component:activity:io.presage.mraid.browser.ShortcutActivity",
+        "component:receiver:com.ogury.analytics.receiver.AlarmReceiver",
+        "component:receiver:com.ogury.analytics.receiver.BluetoothReceiver",
+        "component:receiver:com.ogury.analytics.receiver.BootCompletedReceiver",
+        "component:receiver:com.ogury.analytics.receiver.CarrierConfigChangedReceiver",
+        "component:receiver:com.ogury.analytics.receiver.EventReminderReceiver",
+        "component:receiver:com.ogury.analytics.receiver.NextAlarmClockChangedReceiver",
+        "component:receiver:com.ogury.analytics.receiver.PackageFullyRemovedReceiver",
+        "component:receiver:com.ogury.analytics.receiver.TimeSetReceiver",
+        "component:receiver:com.ogury.analytics.receiver.UserPresentReceiver",
+        "component:receiver:io.presage.common.profig.schedule.ProfigAlarmReceiver",
+        "component:service:com.ogury.analytics.service.SMJobService",
+        "component:service:com.ogury.analytics.service.SdkJobService",
+        "component:service:com.ogury.analytics.service.SdkService",
+        "component:service:io.presage.common.profig.schedule.ProfigJobService",
+        "component:service:io.presage.common.profig.schedule.ProfigSyncIntentService"
+      ],
+      "versions": {
+        "5.0.4": "fd2d188d5deed4ec0d0c79740366a131a1461d8448817eee5af7b936d8d0dd4c",
+        "5.0.6": "8757fd3baef4036b65eeccc2845c1156d9c67e4db5c9f090097a5097ff4b714d",
+        "5.0.7": "1b16e84afb3d2454b97e5524d10d5d65ed6cf650178f0958bc4325801473889c"
+      }
     }
   ]
 }

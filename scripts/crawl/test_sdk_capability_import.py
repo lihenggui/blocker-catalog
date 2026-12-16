@@ -507,3 +507,24 @@ class SdkCapabilitiesTest(FixtureTest):
             with self.subTest(case=label), self.assertRaisesRegex(RuleError, pattern):
                 ingest_capabilities(self.root, sdk_id, v1_only, {coord: aar})
             self.assertEqual(((self.root / src).read_bytes(), (self.root / prf).read_bytes()), snap)
+
+    def test_ingest_accepts_single_segment_manifest_namespace(self):
+        single_classes = compile_classes({
+            "single/Tracker.java": "package single; public class Tracker { public static void track(String v) { System.getProperty(v); } }",
+        })
+        p_single = self.root / "single.aar"
+        p_single.write_bytes(make_aar("single", single_classes, services=()))
+        single_track = "Lsingle/Tracker;->track(Ljava/lang/String;)V"
+        caps = [cap("behavior-analytics", "single.Tracker", [single_track, GET_PROP])]
+        source, proof = ingest(
+            self.root,
+            self._answer(caps, sdk_id="sample.single", variant="class:single.Tracker", v2_rule_id=None),
+            {"sample:single@1.0": p_single},
+        )
+        record = read_evidence(self.root / proof)["sample:single@1.0"]
+        self.assertEqual(record["namespace"], "single")
+        self.assertEqual(record["behavior"]["paths"], [{"kind": "behavior-analytics", "path": [single_track, GET_PROP]}])
+        self.assertEqual(read_module(self.root / source, {1})["capabilities"], [
+            {"kind": "behavior-analytics", "allOf": ["class:single.Tracker"]},
+        ])
+        compile_rules(self.root, {1})

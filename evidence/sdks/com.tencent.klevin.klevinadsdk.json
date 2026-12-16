@@ -214,6 +214,45 @@
     },
     {
       "module": "com.tencent.klevin:KlevinAdSDK",
+      "namespace": "com.tencent.klevin.main",
+      "declarations": [
+        "class:com.tencent.klevin.KlevinManager",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V",
+        "method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.tencent.klevin.ads.nativ.view.NativeAdDetailActivity",
+        "component:activity:com.tencent.klevin.ads.view.AlertDialogActivity",
+        "component:activity:com.tencent.klevin.ads.view.ComplianceDialogActivity",
+        "component:activity:com.tencent.klevin.ads.view.InteractiveActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.InterstitialWebAdActivity",
+        "component:activity:com.tencent.klevin.ads.view.LandingPageActivity",
+        "component:activity:com.tencent.klevin.ads.view.NetworkTipActivity",
+        "component:activity:com.tencent.klevin.ads.view.RewardAdActivity",
+        "component:receiver:com.tencent.klevin.ads.receiver.NotificationBroadcastReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tencent.klevin.ads.ad.SplashAd": "c1c435cf42522515344d3c4241edf68d5ecc5aeba7baea3781da48370f1261e8"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/tencent/klevin/ads/ad/SplashAd;->load(Lcom/tencent/klevin/ads/ad/SplashAdRequest;Lcom/tencent/klevin/ads/ad/SplashAd$SplashAdLoadListener;)V",
+              "Lcom/tencent/klevin/a/e/A;-><init>(Lcom/tencent/klevin/ads/ad/SplashAdRequest;Lcom/tencent/klevin/ads/ad/SplashAd$SplashAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.8.0.6": "33c981e08f70148ab84e53253b2e56538e64443df99fd83a45c73966dc117914",
+        "2.8.0.9": "1b3cb2d24d0bee15969c31f975b46f22d1003b134fe8166cfb536171e353a636"
+      }
+    },
+    {
+      "module": "com.tencent.klevin:KlevinAdSDK",
       "namespace": "com.tencent.klevin",
       "declarations": [
         "class:com.tencent.klevin.KlevinManager",
