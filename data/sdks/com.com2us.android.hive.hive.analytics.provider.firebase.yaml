@@ -1,6 +1,10 @@
 id: com.com2us.android.hive.hive.analytics.provider.firebase
 name: HIVE Firebase Analytics Provider
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hive.analytics.provider.firebase.AnalyticsProviderFirebase
 variants:
   standard:
     sources:

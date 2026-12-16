@@ -6,28 +6,24 @@
       "declarations": [
         "class:com.zoyi.channel.plugin.android.ChannelIO"
       ],
+      "components": [
+        "component:activity:com.zoyi.channel.plugin.android.activity.chat.ChatActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.download.DownloadActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.language_selector.LanguageSelectorActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.photo_picker.PhotoPickerActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.video.VideoViewerActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.webview.ChWebViewActivity",
+        "component:activity:com.zoyi.channel.plugin.android.push.TransparentNotificationTrampolineActivity31",
+        "component:provider:com.zoyi.channel.plugin.android.global.ChannelFileProvider",
+        "component:receiver:com.zoyi.channel.plugin.android.push.ChannelBroadcastReceiver"
+      ],
       "versions": {
         "12.11.0": "1613fb01c13dc31200a959cc3e8de6dd46df02590c5291cfaf65c6041045246a",
         "13.1.1": "27d6b19e47b2145340bc55ef49a87cf0ee1e02813c1ba3fc37551a8dc71b63c3",
         "13.1.2": "3c9f42a3f029dcad071a32e7cc17ec622de3ee1e83a362a9206a73badc55cb0d",
         "13.1.3": "6aeba591166cddeb0c1172cabf3d89f944b9c07a6f2ffe1e738a57111a3df6b5",
         "13.2.0": "539fc2efc76fc5164336932932cfb837add16d863b685ca4b8ae8bd2ba3edbd8",
-        "13.2.1": "8ff389eb7623c6f8c7882870aec559f31214e5ebe948b3be7d062b76d17a8935",
-        "13.2.2": "2423b414b0f9523c003f5fd2688c3424eb5bfa2e9a0effcbff632f120f1cc847",
-        "13.2.3": "c287535efde1c4914ea930e4ee6bd5a711abb58736235dd72df90e7895b0193c",
-        "13.3.0": "bf47877a47697b1041c288f924ee55ebb034719be6597058a001d27898b9b8dd",
-        "13.3.1": "aa6503a48d74a779247463d618c52ded374e72d58c333673afb2cb8a596f95a4",
-        "13.3.2": "3d4864b7f19db319e70e64a61ca62449ecf93290db02eecb94b95066f0bca654",
-        "13.3.3": "d7a2e573988707cb13ddb882417b84eb06de34ed032dfa346528991608555937",
-        "13.3.4": "56410f180a5f4ff41eb0df0521ce87585c6b7fc62409e709f90060cde41e2812",
-        "13.4.0": "01a9dfa252a8a732077d61518e93935e2869abad4ecdb631d351f9af078469ed",
-        "13.4.1": "721016df0d2e80bf9a85f20b7944d41878ee99543a2c198f59312aef23b3bcf1",
-        "13.5.0": "c20edc14bffcbb1b9b24109ef4c35da9eea9afc3d7c0b1b757be29dfda54acd1",
-        "13.5.1": "4cb9414aa953a6d52a55d0ace0c3364b75506a38b8b6c0936e3b9f4ba523cc2a",
-        "13.5.2": "767a5632f6806662f341bc25933035afc0805c7575a4be56fc5cbf2c1c00eb0c",
-        "13.5.3": "08ba6ef3a2bdabad49597a5602e479ef90bb7959d083c1ae1fd4b60575baa311",
-        "13.5.4": "175843350a7a8a92dbeb2549df1fab051d6c9b59d6241c27bdef7e9870672862",
-        "13.5.5": "7e359fc53c78d6f4d6f3268823831a14b7ed979944ddf2fc1116b1de6cdefb7f"
+        "13.2.1": "8ff389eb7623c6f8c7882870aec559f31214e5ebe948b3be7d062b76d17a8935"
       },
       "behaviorByVersion": {
         "12.11.0": {
@@ -113,217 +109,57 @@
               ]
             }
           ]
-        },
-        "13.2.2": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.2.3": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.3.0": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.3.1": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.3.2": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.3.3": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.3.4": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.4.0": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.4.1": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.5.0": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.5.1": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.5.2": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.5.3": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.5.4": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
-        },
-        "13.5.5": {
-          "classes": {
-            "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
-                "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "io.channel:plugin-android",
+      "namespace": "com.zoyi.channel.plugin.android",
+      "declarations": [
+        "class:com.zoyi.channel.plugin.android.ChannelIO"
+      ],
+      "components": [
+        "component:activity:com.zoyi.channel.plugin.android.activity.chat.ChatActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.download.DownloadActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.language_selector.LanguageSelectorActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.photo_picker.PhotoPickerActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.video.VideoViewerActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.video.YouTubeFullscreenActivity",
+        "component:activity:com.zoyi.channel.plugin.android.activity.webview.ChWebViewActivity",
+        "component:activity:com.zoyi.channel.plugin.android.push.TransparentNotificationTrampolineActivity31",
+        "component:provider:com.zoyi.channel.plugin.android.global.ChannelFileProvider",
+        "component:receiver:com.zoyi.channel.plugin.android.push.ChannelBroadcastReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.zoyi.channel.plugin.android.action.EventAction": "2eb93b341b96beba4eb16b187488dc2693cba57a6fe45ae769b3dd50ed14acbf"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/zoyi/channel/plugin/android/action/EventAction;->trackPageView()V",
+              "Lcom/zoyi/channel/plugin/android/action/EventAction;->track(Lcom/zoyi/channel/plugin/android/model/etc/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "13.2.2": "2423b414b0f9523c003f5fd2688c3424eb5bfa2e9a0effcbff632f120f1cc847",
+        "13.2.3": "c287535efde1c4914ea930e4ee6bd5a711abb58736235dd72df90e7895b0193c",
+        "13.3.0": "bf47877a47697b1041c288f924ee55ebb034719be6597058a001d27898b9b8dd",
+        "13.3.1": "aa6503a48d74a779247463d618c52ded374e72d58c333673afb2cb8a596f95a4",
+        "13.3.2": "3d4864b7f19db319e70e64a61ca62449ecf93290db02eecb94b95066f0bca654",
+        "13.3.3": "d7a2e573988707cb13ddb882417b84eb06de34ed032dfa346528991608555937",
+        "13.3.4": "56410f180a5f4ff41eb0df0521ce87585c6b7fc62409e709f90060cde41e2812",
+        "13.4.0": "01a9dfa252a8a732077d61518e93935e2869abad4ecdb631d351f9af078469ed",
+        "13.4.1": "721016df0d2e80bf9a85f20b7944d41878ee99543a2c198f59312aef23b3bcf1",
+        "13.5.0": "c20edc14bffcbb1b9b24109ef4c35da9eea9afc3d7c0b1b757be29dfda54acd1",
+        "13.5.1": "4cb9414aa953a6d52a55d0ace0c3364b75506a38b8b6c0936e3b9f4ba523cc2a",
+        "13.5.2": "767a5632f6806662f341bc25933035afc0805c7575a4be56fc5cbf2c1c00eb0c",
+        "13.5.3": "08ba6ef3a2bdabad49597a5602e479ef90bb7959d083c1ae1fd4b60575baa311",
+        "13.5.4": "175843350a7a8a92dbeb2549df1fab051d6c9b59d6241c27bdef7e9870672862",
+        "13.5.5": "7e359fc53c78d6f4d6f3268823831a14b7ed979944ddf2fc1116b1de6cdefb7f"
       }
     }
   ]

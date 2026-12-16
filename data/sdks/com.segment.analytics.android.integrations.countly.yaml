@@ -1,6 +1,10 @@
 id: com.segment.analytics.android.integrations.countly
 name: Segment Countly Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.countly.CountlyIntegration
 variants:
   standard:
     sources:

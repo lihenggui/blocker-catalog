@@ -1,6 +1,10 @@
 id: com.segment.analytics.android.integrations.flurry
 name: Segment Flurry Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.flurry.FlurryIntegration
 variants:
   standard:
     sources:

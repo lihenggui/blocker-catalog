@@ -13,3 +13,6 @@ variants:
       - 6.22.1.0
     allOf:
     - class:com.google.ads.mediation.facebook.FacebookMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/facebook/FacebookMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

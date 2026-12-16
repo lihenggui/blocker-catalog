@@ -1,6 +1,10 @@
 id: com.inkapplications.kimchi.firebase.analytics.android
 name: Firebase Analytics Adapter
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:kimchi.bridge.firebase.analytics.FirebaseAnalyticsAdapter
 variants:
   standard:
     sources:

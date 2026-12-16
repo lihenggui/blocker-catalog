@@ -1,6 +1,10 @@
 id: com.tradplusad.appic.ads
 name: Appic Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial
 components:
   com.ap.android.trunk.sdk.ad.activity.APADViewActivity: null
   com.ap.android.trunk.sdk.ad.activity.APDialogActivity: null

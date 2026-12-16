@@ -1,6 +1,10 @@
 id: com.rudderstack.android.integration.amplitude
 name: RudderStack Amplitude Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.amplitude.AmplitudeIntegrationFactory
 variants:
   standard:
     sources:

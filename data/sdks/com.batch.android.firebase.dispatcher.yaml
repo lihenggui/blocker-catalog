@@ -1,6 +1,10 @@
 id: com.batch.android.firebase.dispatcher
 name: Batch Firebase Dispatcher
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.firebase.FirebaseDispatcher
 variants:
   standard:
     sources:

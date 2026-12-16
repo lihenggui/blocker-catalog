@@ -1,6 +1,13 @@
 id: com.moengage.geofence
 name: MoEngage Geofence
 category: location
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.geofence.internal.GeofenceController
+components:
+  com.moengage.geofence.internal.GeoFenceBroadcastReceiver: null
+  com.moengage.geofence.internal.GeofenceJobIntentService: null
 variants:
   standard:
     sources:

@@ -4,7 +4,18 @@
       "module": "com.izooto:android-sdk",
       "namespace": "com.izooto",
       "declarations": [
-        "class:com.izooto.iZootoHmsMessagingService"
+        "class:com.izooto.iZootoHmsMessagingService",
+        "method:Lcom/izooto/iZooto;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/izooto/iZooto$Builder;"
+      ],
+      "components": [
+        "component:activity:com.izooto.NewsHubActivity",
+        "component:activity:com.izooto.NotificationPermission",
+        "component:activity:com.izooto.TargetActivity",
+        "component:activity:com.izooto.iZootoWebViewActivity",
+        "component:receiver:com.izooto.NotificationActionReceiver",
+        "component:receiver:com.izooto.NotificationDismissedReceiver",
+        "component:receiver:com.izooto.fcmreceiver.iZootoReceiver",
+        "component:service:com.izooto.iZootoHmsMessagingService"
       ],
       "versions": {
         "3.1.3": "b61a9fb54c2a70ba6511fe3d40e671d87a298793371b464af2cab9952bf22d2a",
@@ -381,8 +392,46 @@
       "declarations": [
         "class:com.izooto.iZooto"
       ],
+      "components": [
+        "component:activity:com.izooto.iZootoWebViewActivity",
+        "component:receiver:com.izooto.NotificationActionReceiver",
+        "component:receiver:com.izooto.XiaomiPushReceiver",
+        "component:service:com.izooto.iZootoMessagingService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.izooto.AdMediation": null,
+          "com.izooto.iZooto": "6fae7dee2d612c732900886d1beb5450920d4d0b26d055b82ac56996d102c40b",
+          "com.izooto.l1$c$a": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/izooto/iZooto;->addEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+              "Lcom/izooto/iZooto;->addEventAPI(Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
-        "1.0.0": "e432710ae1c9971e9dccd3f1e13545b298c36805fccdfa396ea883f72895f1ac",
+        "1.0.0": "e432710ae1c9971e9dccd3f1e13545b298c36805fccdfa396ea883f72895f1ac"
+      }
+    },
+    {
+      "module": "com.izooto:power-push",
+      "namespace": "com.izooto",
+      "declarations": [
+        "class:com.izooto.iZooto"
+      ],
+      "components": [
+        "component:activity:com.izooto.iZootoWebViewActivity",
+        "component:receiver:com.izooto.NotificationActionReceiver",
+        "component:receiver:com.izooto.XiaomiPushReceiver",
+        "component:service:com.izooto.iZootoHmsMessagingService",
+        "component:service:com.izooto.iZootoMessagingService"
+      ],
+      "versions": {
         "1.0.1": "571bde28c04be550e0a37bb99c9df3e13f83bc9412acabf4766690895b6f529f",
         "1.0.2": "43d8c18ebcfb43afc5ad0131827f5103e0cbceede358bcc6a7a09e6122766fda",
         "1.0.3": "2d0757d84c892156183366518d88fc9e1790ff29dad3f567f9eda68e9be1a515",
@@ -390,26 +439,9 @@
         "1.1.0": "908c26d575b5075a5a0b3c33257a854b4bf8d0a2a4da90356b1a34ee54f19150",
         "1.1.1": "75244e5a8a6c5e3a425002afae22e4f6015d5025c0ef2f00b01cd05f029efcc6",
         "1.3.0": "f14ac86b922f6f33e391a7ee61d35f752af2262237f28e87d4236ba12f92809f",
-        "1.3.2": "95e472d787138d75cb6c0d55b63c81f8a8a0ee0dd894d3ddf8d52924afea2b34",
-        "1.3.3": "9799a34ec1b9c76576168bb6d5006b96763d5a9ba595c8885aabfcef1a90d7a4"
+        "1.3.2": "95e472d787138d75cb6c0d55b63c81f8a8a0ee0dd894d3ddf8d52924afea2b34"
       },
       "behaviorByVersion": {
-        "1.0.0": {
-          "classes": {
-            "com.izooto.AdMediation": null,
-            "com.izooto.iZooto": "6fae7dee2d612c732900886d1beb5450920d4d0b26d055b82ac56996d102c40b",
-            "com.izooto.l1$c$a": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/izooto/iZooto;->addEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
-                "Lcom/izooto/iZooto;->addEventAPI(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            }
-          ]
-        },
         "1.0.1": {
           "classes": {
             "com.izooto.AdMediation": "cd44d89488399e6fbc85314c667c7a50dadfb3c5105dce94a1ad549c6d424093",
@@ -593,37 +625,66 @@
               ]
             }
           ]
-        },
-        "1.3.3": {
-          "classes": {
-            "com.izooto.AdMediation": "f2108b0ca30b57f041eb7bd06bf16aa609c7081351d542c2865a4f675aceae53",
-            "com.izooto.iZooto": "8b744efb334a86f5332cf2ff7e5c85470345260b767a1ada6b46ae86bfd7a100",
-            "com.izooto.l1$c$a": null
-          },
-          "paths": [
-            {
-              "kind": "ad-measurement",
-              "path": [
-                "Lcom/izooto/AdMediation;->ShowCLCIKAndImpressionData(Lcom/izooto/Payload;)V",
-                "Lcom/izooto/AdMediation;->mediationImpression(Ljava/lang/String;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/izooto/iZooto;->addEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
-                "Lcom/izooto/iZooto;->addEventAPI(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.izooto:power-push",
+      "namespace": "com.izooto",
+      "declarations": [
+        "class:com.izooto.iZooto",
+        "method:Lcom/izooto/iZooto;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/izooto/iZooto$Builder;"
+      ],
+      "components": [
+        "component:activity:com.izooto.iZootoWebViewActivity",
+        "component:receiver:com.izooto.NotificationActionReceiver",
+        "component:receiver:com.izooto.XiaomiPushReceiver",
+        "component:service:com.izooto.iZootoHmsMessagingService",
+        "component:service:com.izooto.iZootoMessagingService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.izooto.AdMediation": "f2108b0ca30b57f041eb7bd06bf16aa609c7081351d542c2865a4f675aceae53",
+          "com.izooto.iZooto": "8b744efb334a86f5332cf2ff7e5c85470345260b767a1ada6b46ae86bfd7a100",
+          "com.izooto.l1$c$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/izooto/AdMediation;->ShowCLCIKAndImpressionData(Lcom/izooto/Payload;)V",
+              "Lcom/izooto/AdMediation;->mediationImpression(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/izooto/iZooto;->addEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+              "Lcom/izooto/iZooto;->addEventAPI(Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.3.3": "9799a34ec1b9c76576168bb6d5006b96763d5a9ba595c8885aabfcef1a90d7a4"
       }
     },
     {
       "module": "com.izooto:sdk",
       "namespace": "com.izooto",
       "declarations": [
-        "class:com.izooto.iZootoHmsMessagingService"
+        "class:com.izooto.iZootoHmsMessagingService",
+        "method:Lcom/izooto/iZooto;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/izooto/iZooto$Builder;"
+      ],
+      "components": [
+        "component:activity:com.izooto.NewsHubActivity",
+        "component:activity:com.izooto.NotificationPermission",
+        "component:activity:com.izooto.TargetActivity",
+        "component:activity:com.izooto.iZootoWebViewActivity",
+        "component:receiver:com.izooto.NotificationActionReceiver",
+        "component:receiver:com.izooto.NotificationDismissedReceiver",
+        "component:receiver:com.izooto.fcmreceiver.iZootoReceiver",
+        "component:service:com.izooto.iZootoHmsMessagingService"
       ],
       "versions": {
         "3.0.0": "48cb4cfa0c3208f0f7a23ad6ab14556fdce8daf612da8860463fbbaf68c4357f",

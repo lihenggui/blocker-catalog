@@ -10,7 +10,13 @@
         "component:activity:com.onfido.android.sdk.capture.core.CoreActivity",
         "component:activity:com.onfido.android.sdk.capture.ui.OnfidoActivity",
         "component:activity:com.onfido.android.sdk.capture.ui.OnfidoSplashActivity",
-        "component:activity:com.onfido.android.sdk.capture.ui.camera.CaptureActivity"
+        "component:activity:com.onfido.android.sdk.capture.ui.camera.CaptureActivity",
+        "component:provider:com.onfido.android.sdk.capture.utils.OnfidoProcessMlKitProvider",
+        "component:provider:com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider",
+        "component:provider:com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal",
+        "component:service:com.onfido.android.sdk.capture.ui.CrashHandlerService",
+        "component:service:com.onfido.android.sdk.capture.ui.MainProcessStarterService",
+        "component:service:com.onfido.android.sdk.capture.ui.OnfidoStarterService"
       ],
       "versions": {
         "22.10.0": "0b555cced5906f40213704fc540c26aebfc225043e47645a2e57df487020d69e",
@@ -33,6 +39,288 @@
         "23.7.0": "26cd1402465fccfb285746df38ae3aeae953a0a99b1abc85b56a3cfb49846bb3",
         "23.8.0": "724cb0de37e880822cdffb6b641f78f6959cf0c57287bee6dd60ea384b657cf5",
         "23.9.0": "2f2862326b0ffa03b3a435eff4073e05c6cc969437d13604552cba6178f32608"
+      },
+      "behaviorByVersion": {
+        "22.10.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "ae1aeb873ade34cd324352735bb972cd8288111f08df48c0a43f78871952ab86"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "22.6.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "b2bdacb00850b6c92be71ad527272fcb0c1aa0263218737e5519afa39779fdf5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "22.7.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "62996491a2c515433a369e7e9822d54aec9b28c7ca3c810a4ad3a96763696835"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "22.8.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "2aefcb0283e01138fb741362bad1e44949b0cb55e15d434d8c7d4e528e576b31"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "22.9.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "993f53daba89d97109fd7377790aaadf36bb9751d455a50842cee8fa1dc0f6da"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "22.9.1": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "993f53daba89d97109fd7377790aaadf36bb9751d455a50842cee8fa1dc0f6da"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "22.9.2": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "993f53daba89d97109fd7377790aaadf36bb9751d455a50842cee8fa1dc0f6da"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.0.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "e7dfecc91d8e2de056b712ab8d4fc849868ffcbd751d5ea8f701ca23a423caa7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.1.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "97cb8b141f654354b909ce6afdf33ce4aa63c921cada9a4f6f67a43ec1554608"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.10.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "678e01f9380172b472803f8561c0406e90c0ed2f8e503f4b6b40db4d1dfc9547"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.11.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "ab7f620853b7ac695436694a654309345befe4765a75cc8ed68adda946dd98f8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.12.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "ab7f620853b7ac695436694a654309345befe4765a75cc8ed68adda946dd98f8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.2.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "97cb8b141f654354b909ce6afdf33ce4aa63c921cada9a4f6f67a43ec1554608"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.3.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "1f63bb4046e005a080530b4eac9522e9d2e4e5626dd60fa416f06b419ca688b5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.4.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "332f1e22930ac49d868abd03b66a6bac8a61de19783654b9ce704e60af0cfec1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.5.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "7a3aa9884e705697b8e890bad29b743075a8ee55dd554fbe3751f06075d1a417"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.6.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "3e91646fcbe21c1af0ec02c28c5f3764e52ab4d5d7a025d9e48eaae3c4e04cc0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.7.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "b0a4269b710562f4947b484c2626fc77bbd1c06eedce497f5d743cdbf55c1bd1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.8.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "678e01f9380172b472803f8561c0406e90c0ed2f8e503f4b6b40db4d1dfc9547"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "23.9.0": {
+          "classes": {
+            "com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl": "678e01f9380172b472803f8561c0406e90c0ed2f8e503f4b6b40db4d1dfc9547"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/onfido/android/sdk/capture/component/active/video/capture/presentation/capture/viewmodel/MotionCaptureViewModelImpl;->trackScreenAnalyticsEvent()V",
+                "Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/OnfidoAnalytics;->track(Lcom/onfido/android/sdk/capture/internal/analytics/inhouse/domain/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

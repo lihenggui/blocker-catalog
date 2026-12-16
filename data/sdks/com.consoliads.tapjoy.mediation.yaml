@@ -1,6 +1,10 @@
 id: com.consoliads.tapjoy.mediation
 name: ConsoliAds Tapjoy Mediation
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.tapjoy.CATapJoyRewarded
 variants:
   standard:
     sources:
@@ -12,3 +16,6 @@ variants:
       - v12.8.1-1.1
     allOf:
     - class:com.consoliads.mediation.tapjoy.CATapJoyManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/tapjoy/CATapJoyManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

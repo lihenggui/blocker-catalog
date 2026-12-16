@@ -5,6 +5,9 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:org.bidon.dtexchange.impl.DTExchangeBanner
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.dtexchange.impl.DTExchangeInterstitial
 variants:
   standard:
     sources:
@@ -12,3 +15,6 @@ variants:
       - 8.4.7.0
     allOf:
     - class:org.bidon.dtexchange.DTExchangeAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/dtexchange/DTExchangeAdapter;->init(Landroid/content/Context;Lorg/bidon/dtexchange/DTExchangeParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

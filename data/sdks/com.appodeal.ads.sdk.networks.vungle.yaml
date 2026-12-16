@@ -1,6 +1,19 @@
 id: com.appodeal.ads.sdk.networks.vungle
 name: Vungle Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.mrec.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.rewarded_video.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.video.a
 variants:
   standard:
     sources:

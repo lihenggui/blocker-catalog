@@ -7,6 +7,9 @@ capabilities:
   - class:com.facebook.appevents.AppEventCollection
 additionalPackages:
 - com.facebook.appevents
+- com.facebook.internal
+components:
+  com.facebook.internal.FacebookInitProvider: null
 variants:
   standard:
     sources:
@@ -33,3 +36,6 @@ variants:
       - 19.0.0
     allOf:
     - class:com.facebook.core.Core
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.facebook.internal.FacebookInitProvider

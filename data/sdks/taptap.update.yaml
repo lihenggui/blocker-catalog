@@ -1,6 +1,13 @@
 id: taptap.update
 name: TapTap Update
 category: app-update
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.update.dialog.TapForceUpdateDialog$initView$1
+components:
+  com.taptap.sdk.update.download.OkDownloadProvider: null
+  com.taptap.sdk.update.internal.TapUpdateFileProvider: null
 variants:
   standard:
     sources:

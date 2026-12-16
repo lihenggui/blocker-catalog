@@ -6,6 +6,14 @@
       "declarations": [
         "class:com.cashfree.pg.CFPaymentService"
       ],
+      "components": [
+        "component:activity:com.cashfree.pg.ui.CFResponseHandlerActivity",
+        "component:activity:com.cashfree.pg.ui.amazonpay.AmazonPayActivity",
+        "component:activity:com.cashfree.pg.ui.gpay.GooglePayActivity",
+        "component:activity:com.cashfree.pg.ui.phonepe.CFPhonePayActivity",
+        "component:activity:com.cashfree.pg.ui.upi.CFUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.ui.web_checkout.CFPaymentActivity"
+      ],
       "versions": {
         "1.7.14": "d8af5b1ef37f1c16980c237a95798245239b23d337ab2d0330c5206ff749a57c",
         "1.7.15": "2eee8e0e50014a89ae9e9c7519038c4bc81e32af02e7f36aaffd21fce5d650c9",
@@ -13,15 +21,7 @@
         "1.7.19": "0b8bb8135bdf0705594eea4e18569ff6cfd014580181014d20dec03c5cc489ea",
         "1.7.20": "666411ed1e6a96024be17ea2094394b431458c72dedb0286de480a4a335ecac4",
         "1.7.21": "b59c711b78877f6ac5f5aec99f33a127adb1c7f9936ef39bf8e227c782d8d6f0",
-        "1.7.22": "7858b2eab9d68db67839a4db942acc8c989452fde877cac04bc77e56d2e34ed4",
-        "1.7.23": "181a0ee96f4bffd96b5d7ff559ab4a702598056cfd23895df3a6bed331272fc2",
-        "1.7.24": "ae895b9d964d98bd2f6a9f0478a12c4bfae0d15936b5a2a521b57640833e5f1d",
-        "1.7.25": "a116dcb0e0cabecb44ba8ebcfe432a18aebcc3658792b7eb21e99e91b154f849",
-        "1.7.26": "f9c50d331f16e9d9b9564106c6f16d592188c79f0d7ede498504e276ce388651",
-        "1.7.27": "c7c878e96f8164c94612af14a1b8d679d3b05cfd42ff34d17c800cec4a6804b8",
-        "1.7.28": "9eaf8cc73dc4aefd7fc0f75534169156b8a10cbda986b49ab560097eac6907fe",
-        "1.7.29": "7be17ff2363a9f8736fd2ffb5a84141eb5d9db9bc29bc50cd5fcc24ea4ab22ff",
-        "1.7.30": "98dc9dce94ef02e647ac452d9d000c3815c8a7944b2274b6740a4a36c655977d"
+        "1.7.22": "7858b2eab9d68db67839a4db942acc8c989452fde877cac04bc77e56d2e34ed4"
       },
       "behaviorByVersion": {
         "1.7.14": {
@@ -121,7 +121,37 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "com.cashfree.pg:android-sdk",
+      "namespace": "com.cashfree.pg",
+      "declarations": [
+        "class:com.cashfree.pg.CFPaymentService",
+        "class:com.cashfree.pg.CashfreeAndroidSdkContentProvider",
+        "component:provider:com.cashfree.pg.CashfreeAndroidSdkContentProvider"
+      ],
+      "components": [
+        "component:activity:com.cashfree.pg.ui.CFResponseHandlerActivity",
+        "component:activity:com.cashfree.pg.ui.amazonpay.AmazonPayActivity",
+        "component:activity:com.cashfree.pg.ui.gpay.GooglePayActivity",
+        "component:activity:com.cashfree.pg.ui.phonepe.CFPhonePayActivity",
+        "component:activity:com.cashfree.pg.ui.upi.CFUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.ui.web_checkout.CFPaymentActivity",
+        "component:provider:com.cashfree.pg.CashfreeAndroidSdkContentProvider"
+      ],
+      "versions": {
+        "1.7.23": "181a0ee96f4bffd96b5d7ff559ab4a702598056cfd23895df3a6bed331272fc2",
+        "1.7.24": "ae895b9d964d98bd2f6a9f0478a12c4bfae0d15936b5a2a521b57640833e5f1d",
+        "1.7.25": "a116dcb0e0cabecb44ba8ebcfe432a18aebcc3658792b7eb21e99e91b154f849",
+        "1.7.26": "f9c50d331f16e9d9b9564106c6f16d592188c79f0d7ede498504e276ce388651",
+        "1.7.27": "c7c878e96f8164c94612af14a1b8d679d3b05cfd42ff34d17c800cec4a6804b8",
+        "1.7.28": "9eaf8cc73dc4aefd7fc0f75534169156b8a10cbda986b49ab560097eac6907fe",
+        "1.7.29": "7be17ff2363a9f8736fd2ffb5a84141eb5d9db9bc29bc50cd5fcc24ea4ab22ff",
+        "1.7.30": "98dc9dce94ef02e647ac452d9d000c3815c8a7944b2274b6740a4a36c655977d"
+      },
+      "behaviorByVersion": {
         "1.7.23": {
           "classes": {
             "com.cashfree.pg.ui.CFBasePaymentActivity": "d023ccfd12f9bac987290f4c6bcac9ee9cb71eba426d352b4a768bc1e84b99c5"

@@ -1,6 +1,14 @@
 id: com.swrve.sdk.android.swrve.conversations
 name: Swrve Conversations
 category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swrve.sdk.SwrveConversationEventHelper
+additionalPackages:
+- com.swrve.sdk
+components:
+  com.swrve.sdk.conversations.ui.ConversationActivity: null
 variants:
   standard:
     sources:

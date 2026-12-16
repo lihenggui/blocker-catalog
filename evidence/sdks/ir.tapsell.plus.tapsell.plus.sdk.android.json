@@ -7,6 +7,28 @@
         "class:ir.tapsell.plus.TapsellPlus",
         "method:Lir/tapsell/plus/TapsellPlus;->initialize(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/plus/TapsellPlusInitListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.plus.adNetworks.tapsell.TapsellNativeVideo": "f94bdcd345464ef4d91e080df26c97ee8179dfbddeab22b8d92dbb288dd0c119",
+          "ir.tapsell.plus.adNetworks.tapsell.TapsellRewardedVideoAd": "238ba50c2797163992f9d575c529134e687c77e453abb8fe16c6fbd4c90f7ac6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/plus/adNetworks/tapsell/TapsellNativeVideo;->a(Lir/tapsell/plus/model/show/AdNetworkNativeVideoShowParams;)V",
+              "Lir/tapsell/sdk/nativeads/TapsellNativeVideoAdLoader;->loadAd(Lir/tapsell/sdk/nativeads/TapsellNativeVideoAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lir/tapsell/plus/adNetworks/tapsell/TapsellRewardedVideoAd;->b(Lir/tapsell/plus/model/request/GeneralAdRequestParams;Lir/tapsell/plus/j/e/h;)V",
+              "Lir/tapsell/sdk/Tapsell;->requestAd(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/sdk/TapsellAdRequestOptions;Lir/tapsell/sdk/TapsellAdRequestListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.2.2": "c7dd5608c7482d94282a07ee81d5ee49e4020aabd260fd68a8564bfec6fb5a7b"
       }
@@ -18,6 +40,28 @@
         "class:ir.tapsell.plus.TapsellPlusManager",
         "method:Lir/tapsell/plus/TapsellPlus;->initialize(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/plus/TapsellPlusInitListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.plus.adNetworks.tapsell.TapsellNativeVideo": "46deeff8cc83185226ac5c46574e41351ff8fb5220491895ce3f3e3886fc5e37",
+          "ir.tapsell.plus.adNetworks.tapsell.TapsellRewardedVideoAd": "68942e8e951bcfee9443c2cc9e7c816673841385951a3335672ec7894dc7b94c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/plus/adNetworks/tapsell/TapsellNativeVideo;->a(Lir/tapsell/plus/model/show/AdNetworkNativeVideoShowParams;)V",
+              "Lir/tapsell/sdk/nativeads/TapsellNativeVideoAdLoader;->loadAd(Lir/tapsell/sdk/nativeads/TapsellNativeVideoAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lir/tapsell/plus/adNetworks/tapsell/TapsellRewardedVideoAd;->b(Lir/tapsell/plus/model/request/GeneralAdRequestParams;Lir/tapsell/plus/n;)V",
+              "Lir/tapsell/sdk/Tapsell;->requestAd(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/sdk/TapsellAdRequestOptions;Lir/tapsell/sdk/TapsellAdRequestListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.3.2": "3e1a7a9d50dce48b9138867bdff3f7ddde69d9695951a431b930f8ef079e1e8e"
       }

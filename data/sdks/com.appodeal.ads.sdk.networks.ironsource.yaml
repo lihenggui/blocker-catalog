@@ -1,6 +1,13 @@
 id: com.appodeal.ads.sdk.networks.ironsource
 name: IronSource Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.ironsource.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.ironsource.rewarded_video.a
 variants:
   standard:
     sources:

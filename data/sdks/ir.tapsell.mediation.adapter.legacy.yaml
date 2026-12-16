@@ -1,6 +1,10 @@
 id: ir.tapsell.mediation.adapter.legacy
 name: Tapsell Legacy Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.legacy.adaptation.banner.a$d
 variants:
   standard:
     sources:
@@ -16,3 +20,6 @@ variants:
       - 1.0.2-beta08
     allOf:
     - class:ir.tapsell.mediation.adapter.legacy.LegacyInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/legacy/AbstractLegacyInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

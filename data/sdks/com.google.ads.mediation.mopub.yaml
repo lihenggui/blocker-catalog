@@ -5,6 +5,8 @@ capabilities:
 - kind: ad-mediation
   allOf:
   - class:com.mopub.mobileads.dfp.adapters.MoPubAdapter$4
+additionalPackages:
+- com.google.ads.mediation.mopub
 variants:
   standard:
     sources:
@@ -12,3 +14,6 @@ variants:
       - 5.18.0.0
     allOf:
     - class:com.mopub.mobileads.dfp.adapters.MoPubAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/mopub/MoPubSingleton;->initializeMoPubSDK(Landroid/content/Context;Lcom/mopub/common/SdkConfiguration;Lcom/mopub/common/SdkInitializationListener;)V

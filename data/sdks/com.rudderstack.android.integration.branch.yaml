@@ -1,6 +1,10 @@
 id: com.rudderstack.android.integration.branch
 name: RudderStack Branch Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.branch.BranchIntegrationFactory
 variants:
   standard:
     sources:

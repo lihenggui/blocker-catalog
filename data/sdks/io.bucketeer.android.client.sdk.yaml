@@ -31,3 +31,6 @@ variants:
       - 2.3.1
     allOf:
     - class:io.bucketeer.sdk.android.BKTClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bucketeer/sdk/android/BKTClient$Companion;->initialize(Landroid/content/Context;Lio/bucketeer/sdk/android/BKTConfig;Lio/bucketeer/sdk/android/BKTUser;J)Ljava/util/concurrent/Future;

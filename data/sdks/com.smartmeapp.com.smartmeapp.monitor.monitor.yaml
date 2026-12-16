@@ -5,6 +5,12 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.smartmeapp.monitor.services.AppsLaunchedService
+components:
+  com.smartmeapp.monitor.receivers.BootReceiver: null
+  com.smartmeapp.monitor.receivers.ScreenReceiver: null
+  com.smartmeapp.monitor.receivers.ShutdownReceiver: null
+  com.smartmeapp.monitor.services.AppsLaunchedService: null
+  com.smartmeapp.monitor.services.LocationUpdatesService: null
 variants:
   standard:
     sources:

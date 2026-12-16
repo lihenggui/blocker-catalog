@@ -6,8 +6,48 @@
       "declarations": [
         "class:com.indigitall.android.Indigitall"
       ],
+      "components": [
+        "component:activity:com.indigitall.android.inapp.HiddenInAppActivity",
+        "component:activity:com.indigitall.android.push.HiddenActivity",
+        "component:receiver:com.indigitall.android.inapp.receivers.InAppBootReceiver",
+        "component:receiver:com.indigitall.android.push.receivers.BootReceiver",
+        "component:service:com.indigitall.android.inapp.services.StatisticInAppService",
+        "component:service:com.indigitall.android.push.services.StatisticService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.indigitall.android.inapp.api.InAppClient": "578c7ebf962227c9a42f6cc9539d31f835ceece0ba5dda7377d197e3d0aa45b2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/indigitall/android/inapp/api/InAppClient;->postEventClickRequest(Lcom/indigitall/android/inapp/api/request/EventInAppRequest;)V",
+              "Lcom/indigitall/android/inapp/api/request/EventInAppRequest;->eventPostInAppClickRequest()Lcom/indigitall/android/inapp/api/request/EventInAppRequest;"
+            ]
+          }
+        ]
+      },
       "versions": {
-        "5.18.1": "abeaa993956cf6167d1ae591588f30542cf7c68979c3a12a1ddfa35c3af22b52",
+        "5.18.1": "abeaa993956cf6167d1ae591588f30542cf7c68979c3a12a1ddfa35c3af22b52"
+      }
+    },
+    {
+      "module": "com.indigitall:android",
+      "namespace": "com.indigitall.android",
+      "declarations": [
+        "class:com.indigitall.android.Indigitall",
+        "method:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Lcom/indigitall/android/push/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.indigitall.android.inapp.HiddenInAppActivity",
+        "component:activity:com.indigitall.android.push.HiddenActivity",
+        "component:receiver:com.indigitall.android.inapp.receivers.InAppBootReceiver",
+        "component:receiver:com.indigitall.android.push.receivers.BootReceiver",
+        "component:service:com.indigitall.android.inapp.services.StatisticInAppService",
+        "component:service:com.indigitall.android.push.services.StatisticService"
+      ],
+      "versions": {
         "5.24.0": "208e73fadccba037270d162aff725d42c7c9f1c65393a3c3e171471e748c5af9",
         "5.24.1": "28a66406419b823cb72a3147ca7c3687d24eefd497d3fc758ce28b0801e465c6",
         "5.24.2": "1e651303f55a1606d313027d2844d360a37dd64842215a50dbabf18d7779082c",
@@ -18,32 +58,9 @@
         "5.26.0": "89e4647efb082e177dc1d5865950be8265f3201cc01b61d537c7de92e2d6b948",
         "5.26.1": "ca32c5684d6f2b60727e48f7d12b7f15b497d18a1ce711e0c5348a478f3919f7",
         "5.26.2": "15ab846a1424057a9cbc50d1c08c3cb3691c788ac07ba5c6796da8c0c886821e",
-        "5.26.3": "525fd90c738e7f6908d3ce2c6dcea71ca555a75458157a0440bf06e3ef0f4812",
-        "6.0.0": "1f729457e57440c6bec8ac38fd8d4a4bba0e1e49fa372b5ac60977d29c8684d3",
-        "6.0.1": "555eb93600dad30ccedb03144ea0bf12f0ecb04abf4a6e07d32036d838a4cc33",
-        "6.0.2": "72ae2017e0cf4c8452a60b5328d9f8b0113c85364095448abd7f92e4c081b8fb",
-        "6.0.3": "48ac21ea4cc699d36ff6d412cc1d4dc0cc06226fbff231f8aed8b5b1775767c9",
-        "6.0.4": "9ea0edc84b97d0c5c26d5414c06b19b6dbb73e71cadee186ba90d3e5d721e1b2",
-        "7.0.0": "8d215ae3f007d2930a46a97715844a8e02c7c0e28cc4399a5a17fd5967343bfb",
-        "7.0.1": "ca99ecc1697995c2ceaa0170c054d7c213395a530edf0204824ae11d8f67a76c",
-        "7.0.2": "8499dd6461a2bf091a7129d44417b2312e99bf4920e7a8b766466c166fe639f3",
-        "7.0.3": "3e796a4e4221fd49407d90941102949c02f77d9d3cfe5e04a7a61396be08ad39"
+        "5.26.3": "525fd90c738e7f6908d3ce2c6dcea71ca555a75458157a0440bf06e3ef0f4812"
       },
       "behaviorByVersion": {
-        "5.18.1": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": "578c7ebf962227c9a42f6cc9539d31f835ceece0ba5dda7377d197e3d0aa45b2"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/indigitall/android/inapp/api/InAppClient;->postEventClickRequest(Lcom/indigitall/android/inapp/api/request/EventInAppRequest;)V",
-                "Lcom/indigitall/android/inapp/api/request/EventInAppRequest;->eventPostInAppClickRequest()Lcom/indigitall/android/inapp/api/request/EventInAppRequest;"
-              ]
-            }
-          ]
-        },
         "5.24.0": {
           "classes": {
             "com.indigitall.android.inapp.api.InAppClient": "964c58a8a6ed7284922488ec8372ba04d7d514d3dc32abfda81f4f3a34f03bdd"
@@ -197,61 +214,32 @@
               ]
             }
           ]
-        },
-        "6.0.0": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "6.0.1": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "6.0.2": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "6.0.3": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "6.0.4": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "7.0.0": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "7.0.1": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "7.0.2": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
-        },
-        "7.0.3": {
-          "classes": {
-            "com.indigitall.android.inapp.api.InAppClient": null
-          },
-          "paths": []
         }
+      }
+    },
+    {
+      "module": "com.indigitall:android",
+      "namespace": "com.indigitall.android",
+      "declarations": [
+        "class:com.indigitall.android.Indigitall",
+        "method:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Lcom/indigitall/android/push/Configuration;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.indigitall.android.inapp.api.InAppClient": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "6.0.0": "1f729457e57440c6bec8ac38fd8d4a4bba0e1e49fa372b5ac60977d29c8684d3",
+        "6.0.1": "555eb93600dad30ccedb03144ea0bf12f0ecb04abf4a6e07d32036d838a4cc33",
+        "6.0.2": "72ae2017e0cf4c8452a60b5328d9f8b0113c85364095448abd7f92e4c081b8fb",
+        "6.0.3": "48ac21ea4cc699d36ff6d412cc1d4dc0cc06226fbff231f8aed8b5b1775767c9",
+        "6.0.4": "9ea0edc84b97d0c5c26d5414c06b19b6dbb73e71cadee186ba90d3e5d721e1b2",
+        "7.0.0": "8d215ae3f007d2930a46a97715844a8e02c7c0e28cc4399a5a17fd5967343bfb",
+        "7.0.1": "ca99ecc1697995c2ceaa0170c054d7c213395a530edf0204824ae11d8f67a76c",
+        "7.0.2": "8499dd6461a2bf091a7129d44417b2312e99bf4920e7a8b766466c166fe639f3",
+        "7.0.3": "3e796a4e4221fd49407d90941102949c02f77d9d3cfe5e04a7a61396be08ad39"
       }
     }
   ]

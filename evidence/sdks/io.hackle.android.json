@@ -18,24 +18,7 @@
         "2.54.0": "8fc8fe182db54f534cfeded8b30c5c466beeed68e5ab5aaafccd392c2a2893c2",
         "2.59.0": "d19048c55f50cf5e6f98629bc3f6535d5c59d9dd3ae81a71050a815f87960ca2",
         "2.60.0": "8f8b1ab7c444f79a3a25037a0806ed35bd7ed4ab5bba5a600a6d274474dd7fea",
-        "2.60.1": "d440ebb76956b75366d5a5bded29e71286db2e3196cae1b52a93ea194f8f1e0d",
-        "2.61.0": "08837761a3c481a1a018b7787b8f45f2f21d227fcd784e3468ac039de458ecd9",
-        "2.62.0": "cc9df3c671caafff68989c69bded6debc6508eb79277240da29e5d62478f5009",
-        "2.62.1": "7d29d3c5c63137e329d4fa56d7d7f5b50c7d0bdb121fb3f50ebdac1eb56330dc",
-        "2.63.0": "e97fe35c691a5ae4f36d93515817fdc13c61bd7b705b4bbbcb0479bb1975d1f3",
-        "2.63.1": "a4f1ef0ea1582070f7196ca6460178e8efb362fa9b44ce93f3272f82a49efbe8",
-        "2.64.0": "04bb562cf31c2fe6e4b66603a59fd5566ebecc25800fb023b446028e339e1e0a",
-        "2.65.0": "8ccbc6c340d302b3f3f14d9660aea9b2394c274eaf2a96ff9d2c4cd82cb4efb2",
-        "2.66.0": "720e62d2f6c4d6082e3aedcbe765c655fae7712a8da74654583927e21416f0eb",
-        "2.66.1": "e0c51db1ad32cfb67e31f73ffd1d0b8ef6f08505392b760b77ab0c7caa0b49ac",
-        "2.67.0": "5fef332cf49e02bf58476ec512642033d52d133a571771f76b2f70dc85b53cab",
-        "3.0.0": "017ea65be6a30ad4c73d40b4b3cd3119e3f14402eff1fc94e7ae078bc6ade86f",
-        "3.1.0": "73ba444bf325444a8c907b8d8c7e6e4e6b5486f5a94505f466ea57f9dfca2ac8",
-        "3.1.1": "f0bb44947ce9873b56245806b5c315283b5fd595c0406c46d6f629cb9e812ec7",
-        "4.0.0": "de7b976e8b13065e4890529ac8b641d85e571b1fef371052e3433d57a05e7741",
-        "4.1.0": "096565ce8e4eaacd991c7561eac3e236abe95b91a9b1e480883b7331569ca51d",
-        "4.2.0": "e5b9c49bf694581fc8e8b6135533c3fb1b70b7284cfb900e2ddf33011f5dcf69",
-        "4.3.0": "fbb72ac700172fb17e207d44ec83a12dcfe5409c13d32ac6bc1de608ff67e8e2"
+        "2.60.1": "d440ebb76956b75366d5a5bded29e71286db2e3196cae1b52a93ea194f8f1e0d"
       },
       "behaviorByVersion": {
         "2.54.0": {
@@ -97,7 +80,44 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "io.hackle:hackle-android-sdk",
+      "namespace": "io.hackle.android",
+      "declarations": [
+        "class:io.hackle.android.HackleApp",
+        "class:io.hackle.android.HackleConfig",
+        "class:io.hackle.android.internal.engagement.EngagementManager",
+        "method:Lio/hackle/android/HackleApp;->initializeApp(Landroid/content/Context;Ljava/lang/String;Lio/hackle/android/HackleConfig;)Lio/hackle/android/HackleApp;"
+      ],
+      "components": [
+        "component:activity:io.hackle.android.ui.explorer.activity.HackleUserExplorerActivity",
+        "component:activity:io.hackle.android.ui.notification.NotificationTrampolineActivity",
+        "component:provider:io.hackle.android.provider.LifecycleProvider",
+        "component:receiver:io.hackle.android.ui.notification.NotificationBroadcastReceiver"
+      ],
+      "versions": {
+        "2.61.0": "08837761a3c481a1a018b7787b8f45f2f21d227fcd784e3468ac039de458ecd9",
+        "2.62.0": "cc9df3c671caafff68989c69bded6debc6508eb79277240da29e5d62478f5009",
+        "2.62.1": "7d29d3c5c63137e329d4fa56d7d7f5b50c7d0bdb121fb3f50ebdac1eb56330dc",
+        "2.63.0": "e97fe35c691a5ae4f36d93515817fdc13c61bd7b705b4bbbcb0479bb1975d1f3",
+        "2.63.1": "a4f1ef0ea1582070f7196ca6460178e8efb362fa9b44ce93f3272f82a49efbe8",
+        "2.64.0": "04bb562cf31c2fe6e4b66603a59fd5566ebecc25800fb023b446028e339e1e0a",
+        "2.65.0": "8ccbc6c340d302b3f3f14d9660aea9b2394c274eaf2a96ff9d2c4cd82cb4efb2",
+        "2.66.0": "720e62d2f6c4d6082e3aedcbe765c655fae7712a8da74654583927e21416f0eb",
+        "2.66.1": "e0c51db1ad32cfb67e31f73ffd1d0b8ef6f08505392b760b77ab0c7caa0b49ac",
+        "2.67.0": "5fef332cf49e02bf58476ec512642033d52d133a571771f76b2f70dc85b53cab",
+        "3.0.0": "017ea65be6a30ad4c73d40b4b3cd3119e3f14402eff1fc94e7ae078bc6ade86f",
+        "3.1.0": "73ba444bf325444a8c907b8d8c7e6e4e6b5486f5a94505f466ea57f9dfca2ac8",
+        "3.1.1": "f0bb44947ce9873b56245806b5c315283b5fd595c0406c46d6f629cb9e812ec7",
+        "4.0.0": "de7b976e8b13065e4890529ac8b641d85e571b1fef371052e3433d57a05e7741",
+        "4.1.0": "096565ce8e4eaacd991c7561eac3e236abe95b91a9b1e480883b7331569ca51d",
+        "4.2.0": "e5b9c49bf694581fc8e8b6135533c3fb1b70b7284cfb900e2ddf33011f5dcf69",
+        "4.3.0": "fbb72ac700172fb17e207d44ec83a12dcfe5409c13d32ac6bc1de608ff67e8e2"
+      },
+      "behaviorByVersion": {
         "2.61.0": {
           "classes": {
             "io.hackle.android.ui.inappmessage.event.InAppMessageEventTracker": "036423c8060eae5e03f2422f5e333d21b6ed9fd619b4359afa0ce7ffbead76d3",

@@ -4,7 +4,8 @@
       "module": "org.bidon:meta-adapter",
       "namespace": "org.bidon.meta",
       "declarations": [
-        "class:org.bidon.meta.MetaAudienceAdapter"
+        "class:org.bidon.meta.MetaAudienceAdapter",
+        "instance:Lorg/bidon/meta/MetaAudienceAdapter;->init(Landroid/content/Context;Lorg/bidon/meta/impl/MetaParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
       ],
       "behavior": {
         "classes": {
@@ -16,6 +17,13 @@
             "path": [
               "Lorg/bidon/meta/impl/MetaBannerImpl;->sendShowImpression()V",
               "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/meta/impl/MetaBannerImpl;->load$lambda$2(Lorg/bidon/meta/impl/MetaBannerAuctionParams;Lorg/bidon/meta/impl/MetaBannerImpl;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
             ]
           }
         ]

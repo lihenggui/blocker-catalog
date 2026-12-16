@@ -12,3 +12,6 @@ variants:
       - 9.14.1.0
     allOf:
     - class:com.google.ads.mediation.chartboost.ChartboostMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/chartboost/ChartboostInitializer;->initialize(Landroid/content/Context;Lcom/google/ads/mediation/chartboost/ChartboostParams;Lcom/google/ads/mediation/chartboost/ChartboostInitializer$Listener;)V

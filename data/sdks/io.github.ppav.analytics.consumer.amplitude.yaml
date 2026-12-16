@@ -1,6 +1,10 @@
 id: io.github.ppav.analytics.consumer.amplitude
 name: Amplitude Analytics Consumer
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:analytics.consumer.amplitude.AmplitudeConsumer
 variants:
   standard:
     sources:

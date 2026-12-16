@@ -4,7 +4,8 @@
       "module": "org.bidon:mobilefuse-adapter",
       "namespace": "org.bidon.mobilefuse",
       "declarations": [
-        "class:org.bidon.mobilefuse.MobileFuseAdapter"
+        "class:org.bidon.mobilefuse.MobileFuseAdapter",
+        "instance:Lorg/bidon/mobilefuse/MobileFuseAdapter;->init(Landroid/content/Context;Lorg/bidon/mobilefuse/MobileFuseParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
       ],
       "behavior": {
         "classes": {
@@ -16,6 +17,13 @@
             "path": [
               "Lorg/bidon/mobilefuse/impl/MobileFuseBannerImpl;->sendShowImpression()V",
               "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/mobilefuse/impl/MobileFuseBannerImpl;->load(Lorg/bidon/mobilefuse/impl/MobileFuseBannerAuctionParams;)V",
+              "Lcom/mobilefuse/sdk/MobileFuseBannerAd;->loadAdFromBiddingToken(Ljava/lang/String;)V"
             ]
           }
         ]

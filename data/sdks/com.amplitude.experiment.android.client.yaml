@@ -12,3 +12,6 @@ variants:
       - 1.13.1
     allOf:
     - class:com.amplitude.experiment.ExperimentClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/experiment/Experiment;->initialize(Landroid/app/Application;Ljava/lang/String;Lcom/amplitude/experiment/ExperimentConfig;)Lcom/amplitude/experiment/ExperimentClient;

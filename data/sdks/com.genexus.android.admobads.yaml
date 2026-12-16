@@ -1,6 +1,10 @@
 id: com.genexus.android.admobads
 name: Google AdMob Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.genexus.android.ads.admob.AdMobAdProvider$AdsViewController
 variants:
   standard:
     sources:
@@ -28,3 +32,6 @@ variants:
       - 2.9.0
     allOf:
     - class:com.genexus.android.ads.admob.AdMobModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/genexus/android/ads/admob/AdMobModule;->initialize(Landroid/content/Context;)V

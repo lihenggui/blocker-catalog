@@ -4,8 +4,19 @@
       "module": "ir.tapsell.mediation.adapter:applovin-cordova",
       "namespace": "ir.tapsell.mediation.adapter.applovin",
       "declarations": [
-        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer"
+        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer",
+        "instance:Lir/tapsell/mediation/adapter/applovin/AbstractApplovinInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.adapter.applovin.b$a": null,
+          "ir.tapsell.mediation.adapter.applovin.g$c": null,
+          "ir.tapsell.mediation.adapter.applovin.s$d": null,
+          "ir.tapsell.mediation.adapter.applovin.u$a": null,
+          "ir.tapsell.mediation.adapter.applovin.x$a": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.0-beta03": "913aa8d8f6453f9cdaa549a056ca28e086210ac29ec8eefbd2cb77eb7948cb8a"
       }
@@ -14,8 +25,19 @@
       "module": "ir.tapsell.mediation.adapter:applovin-flutter",
       "namespace": "ir.tapsell.mediation.adapter.applovin",
       "declarations": [
-        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer"
+        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer",
+        "instance:Lir/tapsell/mediation/adapter/applovin/AbstractApplovinInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.adapter.applovin.b$a": null,
+          "ir.tapsell.mediation.adapter.applovin.g$c": null,
+          "ir.tapsell.mediation.adapter.applovin.s$d": null,
+          "ir.tapsell.mediation.adapter.applovin.u$a": null,
+          "ir.tapsell.mediation.adapter.applovin.x$a": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.2-beta08": "96ea1c9e348d39b224d54c8b6f680dd09f7a15709ae4eaa58fc8d8812b353bd0"
       }
@@ -24,8 +46,41 @@
       "module": "ir.tapsell.mediation.adapter:applovin-reactnative",
       "namespace": "ir.tapsell.mediation.adapter.applovin",
       "declarations": [
-        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer"
+        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer",
+        "instance:Lir/tapsell/mediation/adapter/applovin/AbstractApplovinInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.adapter.applovin.b$a": "6429138d064ced1ee65d75efd45fd3faa71e6294b98128c77b63cab8452c400b",
+          "ir.tapsell.mediation.adapter.applovin.g$c": "0a5348cfe06b6a5038a7f7ceed5341c48d8f2172dc18d0308bab056ff7124a31",
+          "ir.tapsell.mediation.adapter.applovin.s$d": null,
+          "ir.tapsell.mediation.adapter.applovin.u$a": "02859acff5528ddb477dc980192122ec73b9eeedecc3995097386dae63315971",
+          "ir.tapsell.mediation.adapter.applovin.x$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/b$a;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAppOpenAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/g$c;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/u$a;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxRewardedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2-beta08": "9a79dd6a911a4e099cdb6312559375f858ba4484ce54340097cee3cc797977f8"
       }
@@ -34,8 +89,41 @@
       "module": "ir.tapsell.mediation.adapter:applovin-unity",
       "namespace": "ir.tapsell.mediation.adapter.applovin",
       "declarations": [
-        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer"
+        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer",
+        "instance:Lir/tapsell/mediation/adapter/applovin/AbstractApplovinInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.adapter.applovin.b$a": "6429138d064ced1ee65d75efd45fd3faa71e6294b98128c77b63cab8452c400b",
+          "ir.tapsell.mediation.adapter.applovin.g$c": "0a5348cfe06b6a5038a7f7ceed5341c48d8f2172dc18d0308bab056ff7124a31",
+          "ir.tapsell.mediation.adapter.applovin.s$d": null,
+          "ir.tapsell.mediation.adapter.applovin.u$a": "02859acff5528ddb477dc980192122ec73b9eeedecc3995097386dae63315971",
+          "ir.tapsell.mediation.adapter.applovin.x$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/b$a;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAppOpenAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/g$c;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/u$a;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxRewardedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2-beta08": "2963271c82eda055297cbdfe19a34efbf1d27c5716dcd5614570514bfc6f33c6"
       }
@@ -44,8 +132,48 @@
       "module": "ir.tapsell.mediation.adapter:applovin",
       "namespace": "ir.tapsell.mediation.adapter.applovin",
       "declarations": [
-        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer"
+        "class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer",
+        "instance:Lir/tapsell/mediation/adapter/applovin/AbstractApplovinInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.adapter.applovin.b$a": "498c44dc22d1202feca804eebd4832c2be6dcd2253a9811d62149e14499d9632",
+          "ir.tapsell.mediation.adapter.applovin.g$c": "ef22ef47a1ff134c41a4ce027d1ed18ef671e695746a909a5d8420fa6196acce",
+          "ir.tapsell.mediation.adapter.applovin.s$d": "f547139f64f5d39f79986db106476974b64449b63f9c35019c14362eb38e8594",
+          "ir.tapsell.mediation.adapter.applovin.u$a": null,
+          "ir.tapsell.mediation.adapter.applovin.x$a": "7c44f852f74bff99af882a76afd0341d96b123ad0b8ae09f5b955c4c44dc456a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/b$a;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAppOpenAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/g$c;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/s$d;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/nativeAds/MaxNativeAdLoader;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/applovin/x$a;->invoke()Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxRewardedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2-beta08": "38df1de185f1de9940e8927f068366485d319bb815e34905c345db9103290e4f"
       }

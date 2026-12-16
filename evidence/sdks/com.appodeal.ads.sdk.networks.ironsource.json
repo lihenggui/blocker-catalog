@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.appodeal.ads.adapters.ironsource.IronSourceNetwork"
       ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.ironsource.interstitial.a": "1d7eab425c6a14ce37ac0bb156d0085edeba3d8a11d0d98d4dadf5ef6f7a9454",
+          "com.appodeal.ads.adapters.ironsource.rewarded_video.a": "3e4870f79919de6bb3ce0ac262dd20242a0eabac6f4fa364b7bfde4ea348757c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/ironsource/interstitial/a;->show(Landroid/app/Activity;Lcom/appodeal/ads/unified/UnifiedFullscreenAdCallback;)V",
+              "Lcom/ironsource/mediationsdk/IronSource;->showISDemandOnlyInterstitial(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/ironsource/rewarded_video/a;->show(Landroid/app/Activity;Lcom/appodeal/ads/unified/UnifiedFullscreenAdCallback;)V",
+              "Lcom/ironsource/mediationsdk/IronSource;->showISDemandOnlyRewardedVideo(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.1.1": "84f94f64f557cbe912e0f2ef2dd8937835dad15bfd506c6d2f3b665d6255b419"
       }

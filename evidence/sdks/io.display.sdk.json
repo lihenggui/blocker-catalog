@@ -15,9 +15,26 @@
       ],
       "behavior": {
         "classes": {
+          "io.display.sdk.AdProvider": "4b9fc490889add698e4cd2c2f47aeec5bec74d407f3682721c6e8bee88a054ff",
+          "io.display.sdk.ads.Interstitial$InterstitialVast": "f8ebd3e983485d6c0985d80e1350ab4eece3b3407e6847a64ace1ba8d9359cd7",
           "io.display.sdk.ads.supers.NativeAd": null
         },
-        "paths": []
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/display/sdk/AdProvider;->loadAd()V",
+              "Lio/display/sdk/AdProvider;->_loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/display/sdk/ads/Interstitial$InterstitialVast;->render(Landroid/content/Context;)V",
+              "Lio/display/sdk/ads/Interstitial$InterstitialVast;->renderAdComponents()V"
+            ]
+          }
+        ]
       },
       "versions": {
         "1.0.0": "68afaa186115f911f5e578e00c32d2afdedb54aeeb1528badd0200fcb29afc49",
@@ -43,6 +60,8 @@
       "behaviorByVersion": {
         "1.6.5": {
           "classes": {
+            "io.display.sdk.AdProvider": null,
+            "io.display.sdk.ads.Interstitial$InterstitialVast": "c4f9be51c68e00aaa835846d38c5ec33c911f8a972a45bba4da4c07204654c23",
             "io.display.sdk.ads.supers.NativeAd": "8d79f1886c336273211dcd625738a2f711f32a485e13d42b3a933a8e061f1500"
           },
           "paths": [
@@ -52,11 +71,20 @@
                 "Lio/display/sdk/ads/supers/NativeAd;->sendImpression()V",
                 "Lio/display/sdk/ads/supers/NativeAd;->callImpressionBeacon()V"
               ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lio/display/sdk/ads/Interstitial$InterstitialVast;->render(Landroid/content/Context;)V",
+                "Lio/display/sdk/ads/Interstitial$InterstitialVast;->renderAdComponents()V"
+              ]
             }
           ]
         },
         "1.6.6": {
           "classes": {
+            "io.display.sdk.AdProvider": null,
+            "io.display.sdk.ads.Interstitial$InterstitialVast": "1c1269b089832843444b6b3e39bee08cbcedf537aecfe4d36943418c1a8f2ee8",
             "io.display.sdk.ads.supers.NativeAd": "117fc8894ed553b31dcfd25283701942479bb200a3dc30e38ed68386c57a251d"
           },
           "paths": [
@@ -65,6 +93,13 @@
               "path": [
                 "Lio/display/sdk/ads/supers/NativeAd;->sendImpression()V",
                 "Lio/display/sdk/ads/supers/NativeAd;->callImpressionBeacon()V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lio/display/sdk/ads/Interstitial$InterstitialVast;->render(Landroid/content/Context;)V",
+                "Lio/display/sdk/ads/Interstitial$InterstitialVast;->renderAdComponents()V"
               ]
             }
           ]

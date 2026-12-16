@@ -1,6 +1,16 @@
 id: ir.tapsell.mediation.adapter.chartboost
 name: Chartboost Mediation Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.chartboost.adaptation.banner.BannerAdapter$c
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.chartboost.adaptation.interstitial.InterstitialAdapter$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.chartboost.adaptation.rewarded.RewardedAdapter$a
 variants:
   standard:
     sources:
@@ -16,3 +26,6 @@ variants:
       - 1.0.2-beta08
     allOf:
     - class:ir.tapsell.mediation.adapter.chartboost.ChartboostInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/chartboost/ChartboostInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

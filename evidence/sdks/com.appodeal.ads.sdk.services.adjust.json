@@ -9,6 +9,36 @@
       "versions": {
         "3.0.1.0": "b0e2f296fd6b84698702e6ac9e02794f404cb21b6c9e16aa08561de91c5e0764",
         "3.0.1.1": "2e9965a66d09051626c29c10667badbc26e885dfdb9fc7ac892bc830b0c1c109"
+      },
+      "behaviorByVersion": {
+        "3.0.1.0": {
+          "classes": {
+            "com.appodeal.ads.services.adjust.AdjustService": "b26958a9220ccef46101c440550c5f9c0299809f311272e90d797be98b8f52a8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/appodeal/ads/services/adjust/AdjustService;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/adjust/sdk/Adjust;->trackEvent(Lcom/adjust/sdk/AdjustEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1.1": {
+          "classes": {
+            "com.appodeal.ads.services.adjust.AdjustService": "2ce028eadbc9eefa116bb9b58c7578d450320e3a0c30db6809f62ef8426a4cf4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/appodeal/ads/services/adjust/AdjustService;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/adjust/sdk/Adjust;->trackEvent(Lcom/adjust/sdk/AdjustEvent;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

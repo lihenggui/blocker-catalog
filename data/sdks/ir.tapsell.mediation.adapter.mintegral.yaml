@@ -1,6 +1,19 @@
 id: ir.tapsell.mediation.adapter.mintegral
 name: Mintegral Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.b$e
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.j$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.p$d
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.v$a
 variants:
   standard:
     sources:
@@ -16,3 +29,6 @@ variants:
       - 1.0.2-beta08
     allOf:
     - class:ir.tapsell.mediation.adapter.mintegral.MintegralInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/mintegral/AbstractMintegralInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

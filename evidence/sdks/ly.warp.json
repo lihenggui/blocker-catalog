@@ -24,7 +24,14 @@
         "component:activity:ly.warp.sdk.activities.ShopsActivity",
         "component:activity:ly.warp.sdk.activities.ShopsHuaweiActivity",
         "component:activity:ly.warp.sdk.activities.TelcoActivity",
-        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity"
+        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.BluetoothStateChangeReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
       ],
       "behavior": {
         "classes": {
@@ -82,7 +89,13 @@
         "component:activity:ly.warp.sdk.activities.ShopsActivity",
         "component:activity:ly.warp.sdk.activities.ShopsHuaweiActivity",
         "component:activity:ly.warp.sdk.activities.TelcoActivity",
-        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity"
+        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
       ],
       "behavior": {
         "classes": {
@@ -107,7 +120,67 @@
         ]
       },
       "versions": {
-        "4.5.5.4r40": "aec8585edce3e2320f728ee1be503d6312f4fb3980c8d0eb603c2704c62f2084",
+        "4.5.5.4r40": "aec8585edce3e2320f728ee1be503d6312f4fb3980c8d0eb603c2704c62f2084"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.ActiveCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.ActiveUnifiedCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.ContextualActivity",
+        "component:activity:ly.warp.sdk.activities.CouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.CouponShareActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsetInfoActivity",
+        "component:activity:ly.warp.sdk.activities.GiftsForYouActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyHistoryActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyMarketAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.MarketPassActivity",
+        "component:activity:ly.warp.sdk.activities.MarketPassInfoActivity",
+        "component:activity:ly.warp.sdk.activities.MoreForYouActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsHuaweiActivity",
+        "component:activity:ly.warp.sdk.activities.TelcoActivity",
+        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.BluetoothStateChangeReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "0eec4230cd5db12a1ea45f66b53b4c26560dda6982be7e2349f17df142e1071e",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": "b047c0865ee365ad9f4bb499fb6da7629c8affd4013e03ed782dd171e7819208"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker;->trackCampaignClick(Lly/warp/sdk/io/models/Campaign;)V",
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker$TrackCampaignsTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+            ]
+          }
+        ]
+      },
+      "versions": {
         "4.5.5.4r41": "71353ba5e4b00a84437480cd339cddf8870f4f615e044677cdabd31d8dd0ae68",
         "4.5.5.4r42": "e6c03cd978917362fe3fbd8bb06c4fba83f6ac67878c267da73c566594b72d8d",
         "4.5.5.4r43": "90de35a04771ce8ec09abb1615129f81cffddcd4ec1e7e6832d919ab538dde5a",
@@ -125,7 +198,10 @@
         "class:ly.warp.sdk.utils.managers.WarplySessionManager"
       ],
       "components": [
-        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity"
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver"
       ],
       "behavior": {
         "classes": {
@@ -153,6 +229,20 @@
         "class:ly.warp.sdk.Warply",
         "class:ly.warp.sdk.utils.managers.WarplyManager",
         "class:ly.warp.sdk.utils.managers.WarplySessionManager"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.BluetoothStateChangeReceiver",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.FCMBaseMessagingService",
+        "component:service:ly.warp.sdk.services.HMSBaseMessagingService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
       ],
       "behavior": {
         "classes": {
@@ -194,7 +284,15 @@
         "component:activity:ly.warp.sdk.activities.HomeActivity",
         "component:activity:ly.warp.sdk.activities.ProfileActivity",
         "component:activity:ly.warp.sdk.activities.SingleCouponActivity",
-        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity"
+        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:provider:ly.warp.sdk.utils.WarplyProvider",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
       ],
       "behavior": {
         "classes": {
@@ -229,7 +327,15 @@
         "component:activity:ly.warp.sdk.activities.HomeActivity",
         "component:activity:ly.warp.sdk.activities.ProfileActivity",
         "component:activity:ly.warp.sdk.activities.SingleCouponActivity",
-        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity"
+        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:provider:ly.warp.sdk.utils.WarplyProvider",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
       ],
       "behavior": {
         "classes": {
@@ -266,7 +372,15 @@
         "component:activity:ly.warp.sdk.activities.ProfileActivity",
         "component:activity:ly.warp.sdk.activities.ShopsActivity",
         "component:activity:ly.warp.sdk.activities.SingleCouponActivity",
-        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity"
+        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:provider:ly.warp.sdk.utils.WarplyProvider",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
       ],
       "behavior": {
         "classes": {

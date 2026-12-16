@@ -1,7 +1,12 @@
 id: com.applovin.axon.sdk
 name: AppLovin Axon
 category: advertising
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.applovin.impl.SessionTracker
 additionalPackages:
+- com.applovin.impl
 - com.applovin.ui
 components:
   com.applovin.ui.AxonDebuggerActivity: null

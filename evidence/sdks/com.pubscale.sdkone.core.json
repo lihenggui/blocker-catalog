@@ -17,6 +17,7 @@
       ],
       "behavior": {
         "classes": {
+          "com.greedygame.core.adview.general.GGAdview": "51f32ce5ec1fe2e0f812d4922b6ba8491e8bf78a4d072f557be08b3563943801",
           "com.greedygame.core.network.model.responses.Ad": "7b987f2551f6cebb056a464a3f50496eeaf840741b81abd9ea9eaa9b5b5c05b4"
         },
         "paths": [
@@ -25,6 +26,13 @@
             "path": [
               "Lcom/greedygame/core/network/model/responses/Ad;->fireGGImpressionSignal(Lcom/greedygame/core/ad/models/AdUnitMeasurements;)V",
               "Lcom/pubscale/sdkone/core/ct;->submit()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/greedygame/core/adview/general/GGAdview;->onVisibilityChanged(Z)V",
+              "Lcom/greedygame/core/adview/general/GGAdview;->loadAd(Lcom/greedygame/core/adview/general/AdLoadCallback;)V"
             ]
           }
         ]
@@ -50,6 +58,7 @@
       ],
       "behavior": {
         "classes": {
+          "com.greedygame.core.adview.general.GGAdview": null,
           "com.greedygame.core.network.model.responses.Ad": null
         },
         "paths": []

@@ -1,6 +1,16 @@
 id: com.intergi.playwiremobile.core
 name: Playwire Mobile
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.intergi.playwiremobile.ads.PMInterstitialAdLoader
+- kind: ad-serving
+  allOf:
+  - class:com.intergi.playwiremobile.rendering.PMAdViewPresenter
+- kind: ad-serving
+  allOf:
+  - class:com.intergi.playwiremobile.rendering.floatingbanner.PMFloatingBannerManager
 components:
   com.intergi.playwiremobile.rendering.PMFullScreenAdActivity: null
 variants:

@@ -1,6 +1,12 @@
 id: com.growingio.android.gpush.gpush.core
 name: GrowingIO Push
 category: push
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.sdk.gtouch.adapter.bury.saas.EventUploader
+additionalPackages:
+- com.growingio.android.sdk.gtouch.adapter.bury.saas
 variants:
   standard:
     sources:

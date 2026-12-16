@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.appsflyer
 name: Segment AppsFlyer Destination
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.appsflyer.AppsFlyerDestination
 variants:
   standard:
     sources:

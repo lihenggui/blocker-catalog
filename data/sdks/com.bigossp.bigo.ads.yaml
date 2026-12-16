@@ -1,6 +1,13 @@
 id: com.bigossp.bigo.ads
 name: BIGO Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:sg.bigo.ads.ad.banner.BigoAdView
+- kind: ad-serving
+  allOf:
+  - class:sg.bigo.ads.controller.loader.AbstractAdLoader
 components:
   sg.bigo.ads.ad.splash.AdSplashActivity: null
   sg.bigo.ads.ad.splash.LandscapeAdSplashActivity: null

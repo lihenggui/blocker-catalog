@@ -12,17 +12,19 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:spotIm.core.domain.usecase.SendEventUseCase
+components:
+  spotIm.core.OWFileProvider: null
+  spotIm.core.android.OWInitializationProvider: null
+  spotIm.core.presentation.flow.comment.CommentCreationActivity: null
+  spotIm.core.presentation.flow.login.LoginActivity: null
+  spotIm.core.presentation.flow.profile.ProfileActivity: null
+  spotIm.core.presentation.flow.reportreasons.ReportReasonsActivity: null
+  spotIm.core.presentation.flow.zoom.FullScreenImageActivity: null
+  spotIm.core.presentation.navigation.NavigationActivity: null
 variants:
   standard:
     sources:
       io.github.spotim.rn:spotim-core:
-      - 1.22.2
-      - 1.22.3
-      - 1.22.4
-      - 1.22.5
-      - 1.22.6
-      - 1.22.7
-      - 1.22.8
       - 2.4.0
       - 2.4.1
       - 2.4.2
@@ -59,3 +61,18 @@ variants:
       - 3.3.0
     allOf:
     - class:spotIm.core.SpotImSdkManager
+  standard-init:
+    sources:
+      io.github.spotim.rn:spotim-core:
+      - 1.22.2
+      - 1.22.3
+      - 1.22.4
+      - 1.22.5
+      - 1.22.6
+      - 1.22.7
+      - 1.22.8
+    allOf:
+    - class:spotIm.core.SpotImSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:LspotIm/core/SpotImSdkManager;->init(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V

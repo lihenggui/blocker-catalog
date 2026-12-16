@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.firebase
 name: Segment Firebase Destination
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.firebase.FirebaseDestination
 variants:
   standard:
     sources:

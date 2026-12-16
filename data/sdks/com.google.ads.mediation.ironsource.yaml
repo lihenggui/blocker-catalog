@@ -33,3 +33,6 @@ variants:
       - 9.8.0.0
     allOf:
     - class:com.google.ads.mediation.ironsource.IronSourceAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/ironsource/IronSourceMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

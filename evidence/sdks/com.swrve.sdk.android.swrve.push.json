@@ -6,6 +6,23 @@
       "declarations": [
         "class:com.swrve.sdk.push.SwrvePushDeDuper"
       ],
+      "components": [
+        "component:receiver:com.swrve.sdk.SwrveEngageEventSender"
+      ],
+      "behavior": {
+        "classes": {
+          "com.swrve.sdk.SwrveEngageEventSender": "6a3193f7e6da657721d66330320c5a4afbd828c4151a935b6c3d4e61dc9a0756"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/swrve/sdk/SwrveEngageEventSender;->sendEngagedEvent(Ljava/lang/String;)V",
+              "Lcom/swrve/sdk/ISwrveCommon;->sendEventsWakefully(Landroid/content/Context;Ljava/util/ArrayList;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.9.0": "98454724e58d788f0f59bbaab2f5f96e43fe3c378f4d12cf20ee1984afa22fb2"
       }
@@ -20,6 +37,12 @@
         "component:receiver:com.swrve.sdk.push.SwrvePushServiceDefaultReceiver",
         "component:service:com.swrve.sdk.push.SwrvePushServiceDefaultJobIntentService"
       ],
+      "behavior": {
+        "classes": {
+          "com.swrve.sdk.SwrveEngageEventSender": null
+        },
+        "paths": []
+      },
       "versions": {
         "5.3.0": "dcda217844f735e6c09860d3e5896a332eea2d8fdf52f9d77ed64400a397c999"
       }

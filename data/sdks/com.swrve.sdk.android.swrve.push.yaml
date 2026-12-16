@@ -1,7 +1,14 @@
 id: com.swrve.sdk.android.swrve.push
 name: Swrve Push
 category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swrve.sdk.SwrveEngageEventSender
+additionalPackages:
+- com.swrve.sdk
 components:
+  com.swrve.sdk.SwrveEngageEventSender: null
   com.swrve.sdk.push.SwrvePushServiceDefaultJobIntentService: null
   com.swrve.sdk.push.SwrvePushServiceDefaultReceiver: null
 variants:

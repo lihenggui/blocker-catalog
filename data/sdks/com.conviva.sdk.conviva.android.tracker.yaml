@@ -33,3 +33,6 @@ variants:
       - 1.6.0
     allOf:
     - class:com.conviva.apptracker.ConvivaAppAnalytics
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.conviva.apptracker.internal.tracker.LaunchProvider

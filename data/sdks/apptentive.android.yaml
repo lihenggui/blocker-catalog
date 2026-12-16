@@ -7,6 +7,8 @@ capabilities:
   - class:com.apptentive.android.sdk.module.metric.MetricModule
 components:
   com.apptentive.android.sdk.ApptentiveViewActivity: null
+  com.apptentive.android.sdk.debug.ApptentiveAttachmentFileProvider: null
+  com.apptentive.android.sdk.debug.LogBroadcastReceiver: null
   com.apptentive.android.sdk.module.engagement.notification.ApptentiveNotificationInteractionBroadcastReceiver: null
 variants:
   standard:
@@ -36,3 +38,6 @@ variants:
     - class:com.apptentive.android.sdk.Apptentive
     - class:com.apptentive.android.sdk.ApptentiveConfiguration
     - class:com.apptentive.android.sdk.ApptentiveInstance
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/apptentive/android/sdk/Apptentive;->register(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V

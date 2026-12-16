@@ -4,8 +4,23 @@
       "module": "com.genexus.android:AdMobAds",
       "namespace": "com.genexus.android.ads.admob",
       "declarations": [
-        "class:com.genexus.android.ads.admob.AdMobModule"
+        "class:com.genexus.android.ads.admob.AdMobModule",
+        "instance:Lcom/genexus/android/ads/admob/AdMobModule;->initialize(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.genexus.android.ads.admob.AdMobAdProvider$AdsViewController": "6095107ec9dfb703ca663fc1f1a52c6895caef65d2e18175692a3fcbc35bd705"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/genexus/android/ads/admob/AdMobAdProvider$AdsViewController;->requestAdView(Z)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.10.0": "e58baffa7e6badeab47f153fd4954e410bf9a5d7f7cef2e4ce343b8882693b6b",
         "2.10.1": "e58baffa7e6badeab47f153fd4954e410bf9a5d7f7cef2e4ce343b8882693b6b",

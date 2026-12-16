@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.adobe.analytics
 name: Segment Adobe Analytics Destination
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.adobeanalytics.AdobeAnalyticsDestination
 variants:
   standard:
     sources:

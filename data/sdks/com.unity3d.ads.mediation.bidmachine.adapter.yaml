@@ -12,3 +12,6 @@ variants:
       - 4.3.13
     allOf:
     - class:com.ironsource.adapters.bidmachine.BidMachineAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/bidmachine/BidMachineAdapter;->initSdk(Ljava/lang/String;)V

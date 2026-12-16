@@ -4,7 +4,8 @@
       "module": "org.bidon:inmobi-adapter",
       "namespace": "org.bidon.inmobi",
       "declarations": [
-        "class:org.bidon.inmobi.InmobiAdapter"
+        "class:org.bidon.inmobi.InmobiAdapter",
+        "instance:Lorg/bidon/inmobi/InmobiAdapter;->init(Landroid/content/Context;Lorg/bidon/inmobi/InmobiParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
       ],
       "behavior": {
         "classes": {
@@ -16,6 +17,13 @@
             "path": [
               "Lorg/bidon/inmobi/impl/InmobiBannerImpl;->sendShowImpression()V",
               "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/inmobi/impl/InmobiBannerImpl;->load(Lorg/bidon/inmobi/impl/InmobiBannerAuctionParams;)V",
+              "Lcom/inmobi/ads/InMobiBanner;->load([B)V"
             ]
           }
         ]

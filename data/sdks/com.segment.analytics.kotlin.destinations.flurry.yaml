@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.flurry
 name: Segment Flurry Destination
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.flurry.FlurryDestination
 variants:
   standard:
     sources:

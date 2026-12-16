@@ -4,7 +4,12 @@
       "module": "com.facebook.android:facebook-core",
       "namespace": "com.facebook.core",
       "declarations": [
-        "class:com.facebook.core.Core"
+        "class:com.facebook.core.Core",
+        "class:com.facebook.internal.FacebookInitProvider",
+        "component:provider:com.facebook.internal.FacebookInitProvider"
+      ],
+      "components": [
+        "component:provider:com.facebook.internal.FacebookInitProvider"
       ],
       "versions": {
         "15.0.2": "c3e549698fb8697d2cfeae68fecda4736cfc8eef527d9bdff3a82fa91694b923",

@@ -6,6 +6,11 @@
       "declarations": [
         "class:com.theoplayer.android.api.THEOplayerView"
       ],
+      "components": [
+        "component:activity:com.theoplayer.android.api.fullscreen.FullScreenActivity",
+        "component:activity:com.theoplayer.android.internal.pip.PiPActivity",
+        "component:service:com.theoplayer.android.internal.cache.CacheService"
+      ],
       "versions": {
         "11.10.0": "c1aa5669caa1c5b1a40a93943824df9a06c3285ebf2e7d2b2a4967c10d51fe3e",
         "11.10.1": "191e5ccd70f10af2531da1e089cdeb4658fae5aae512719d625e27f294aa7170",
@@ -33,6 +38,188 @@
         "11.8.1": "4929f5307dadcc8f145a6d35ff568b008dc994d6c1ce00dda1f464a55a09a688",
         "11.9.0": "0ff4ecea1a91dbf2857903254b78840f098fe6d51349f0f7b84ece8ebf052db3",
         "11.9.1": "b184039cb31f4f0992940c95150cfc61b19cbdb3dcab8487e57c68114dcea73e"
+      },
+      "behaviorByVersion": {
+        "11.10.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.10.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.10.2": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.11.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.12.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.12.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.13.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.14.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.14.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.15.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.15.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.16.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": "1c84a8d74664b62fd053ccc56d819448d50b86c7d14ce21272a93ff88c8e56dc"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/theoplayer/android/api/ads/LinearAdPlayer;->load$default(Lcom/theoplayer/android/api/ads/LinearAdPlayer;Lcom/theoplayer/android/api/source/TypedSource;Lcom/theoplayer/android/api/ads/Ad;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/theoplayer/android/api/ads/LinearAdPlayer;->load(Lcom/theoplayer/android/api/source/TypedSource;Lcom/theoplayer/android/api/ads/Ad;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "11.16.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": "6b81ea10a67c9cb735aba50caefa13d39b792c5b197702d363f7febe13a12e2c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/theoplayer/android/api/ads/LinearAdPlayer;->load$default(Lcom/theoplayer/android/api/ads/LinearAdPlayer;Lcom/theoplayer/android/api/source/TypedSource;Lcom/theoplayer/android/api/ads/Ad;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/theoplayer/android/api/ads/LinearAdPlayer;->load(Lcom/theoplayer/android/api/source/TypedSource;Lcom/theoplayer/android/api/ads/Ad;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "11.17.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": "24306604795cbbe0b0af9eef8edcfa19aa9d1621a2c24601e2ab0eb6d5d71a2a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/theoplayer/android/api/ads/LinearAdPlayer;->load$default(Lcom/theoplayer/android/api/ads/LinearAdPlayer;Lcom/theoplayer/android/api/source/TypedSource;Lcom/theoplayer/android/api/ads/Ad;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/theoplayer/android/api/ads/LinearAdPlayer;->load(Lcom/theoplayer/android/api/source/TypedSource;Lcom/theoplayer/android/api/ads/Ad;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "11.5.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.5.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.5.2": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.5.3": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.5.4": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.6.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.6.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.7.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.8.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.8.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.9.0": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        },
+        "11.9.1": {
+          "classes": {
+            "com.theoplayer.android.api.ads.LinearAdPlayer": null
+          },
+          "paths": []
+        }
       }
     }
   ]

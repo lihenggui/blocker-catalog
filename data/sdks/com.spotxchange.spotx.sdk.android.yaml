@@ -5,6 +5,9 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:com.spotxchange.internal.adplayer.SpotXAdPlayerBase
+- kind: ad-serving
+  allOf:
+  - class:com.spotxchange.integration.mraid.SpotXView
 components:
   com.spotxchange.internal.view.InAppBrowserActivity: null
   com.spotxchange.internal.view.SpotXActivity: null

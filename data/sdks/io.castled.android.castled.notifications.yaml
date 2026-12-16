@@ -36,3 +36,6 @@ variants:
       - 2.6.6
     allOf:
     - class:io.castled.android.notifications.CastledNotifications
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/castled/android/notifications/CastledNotifications;->initialize(Landroid/app/Application;Lio/castled/android/notifications/CastledConfigs;)V

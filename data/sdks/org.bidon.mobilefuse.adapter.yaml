@@ -5,6 +5,9 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:org.bidon.mobilefuse.impl.MobileFuseBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.mobilefuse.impl.MobileFuseBannerImpl
 variants:
   standard:
     sources:
@@ -12,3 +15,6 @@ variants:
       - 1.12.0.0
     allOf:
     - class:org.bidon.mobilefuse.MobileFuseAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/mobilefuse/MobileFuseAdapter;->init(Landroid/content/Context;Lorg/bidon/mobilefuse/MobileFuseParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

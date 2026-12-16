@@ -1,6 +1,13 @@
 id: com.appodeal.ads.sdk.networks.admob
 name: AdMob Adapter (Appodeal)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.admob.banner.UnifiedAdmobBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.admob.native_ad.UnifiedAdmobNative
 variants:
   standard:
     sources:

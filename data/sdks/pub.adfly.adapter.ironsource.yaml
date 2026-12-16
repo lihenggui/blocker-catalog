@@ -15,3 +15,6 @@ variants:
       - 0.14.3.0
     allOf:
     - class:com.ironsource.adapters.custom.adfly.AdFlyCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/adfly/AdFlyCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

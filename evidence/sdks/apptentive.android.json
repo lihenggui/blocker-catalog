@@ -6,10 +6,13 @@
       "declarations": [
         "class:com.apptentive.android.sdk.Apptentive",
         "class:com.apptentive.android.sdk.ApptentiveConfiguration",
-        "class:com.apptentive.android.sdk.ApptentiveInstance"
+        "class:com.apptentive.android.sdk.ApptentiveInstance",
+        "method:Lcom/apptentive/android/sdk/Apptentive;->register(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:com.apptentive.android.sdk.ApptentiveViewActivity",
+        "component:provider:com.apptentive.android.sdk.debug.ApptentiveAttachmentFileProvider",
+        "component:receiver:com.apptentive.android.sdk.debug.LogBroadcastReceiver",
         "component:receiver:com.apptentive.android.sdk.module.engagement.notification.ApptentiveNotificationInteractionBroadcastReceiver"
       ],
       "versions": {
