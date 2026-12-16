@@ -1,0 +1,24 @@
+id: com.bugsnag.bugsnag.android.core
+name: Bugsnag Android Core
+category: crash-reporting
+additionalPackages:
+- com.bugsnag.android
+- com.bugsnag.android.internal
+components:
+  com.bugsnag.android.internal.BugsnagContentProvider: null
+variants:
+  standard:
+    sources:
+      com.bugsnag:bugsnag-android-core:
+      - 6.28.0
+    allOf:
+    - class:com.bugsnag.android.Bugsnag
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.bugsnag.android.internal.BugsnagContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/bugsnag/android/Bugsnag;->start(Landroid/content/Context;)Lcom/bugsnag/android/Client;
+    - route: explicit
+      entryPoint: method:Lcom/bugsnag/android/Bugsnag;->start(Landroid/content/Context;Lcom/bugsnag/android/Configuration;)Lcom/bugsnag/android/Client;
+    - route: explicit
+      entryPoint: method:Lcom/bugsnag/android/Bugsnag;->start(Landroid/content/Context;Ljava/lang/String;)Lcom/bugsnag/android/Client;

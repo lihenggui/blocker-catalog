@@ -14,6 +14,7 @@ from sdk_rules import (
     read_evidence,
     read_module,
     source_refs,
+    verify_evidence,
 )
 
 RULE = """id: example.metrics
@@ -515,6 +516,60 @@ variants:
 """)
             with self.subTest(v1_versions=v1_versions), self.assertRaisesRegex(RuleError, "outside SDK namespace"):
                 compile_rules(self.root, {10})
+
+    def test_maven_group_sibling_identity_requires_matching_group_exclusive_component_and_additional_package(self):
+        def case(
+            *,
+            group="dev.example.sdk",
+            namespace="dev.example.sdk.feature",
+            all_of=("class:dev.example.sdk.Feature",),
+            component="dev.example.sdk.feature.FeatureActivity",
+            shared=False,
+            additional=("dev.example.sdk",),
+            extra_ref=False,
+        ):
+            coord = f"{group}:feature"
+            versions = ["2.0", "3.0"] if extra_ref else ["3.0"]
+            module = {
+                "id": "example.metrics",
+                "additionalPackages": list(additional),
+                "variants": {"standard": {"sources": {coord: versions}, "allOf": list(all_of)}},
+            }
+            if component:
+                module["sharedComponents" if shared else "components"] = [component] if shared else {component: None}
+            decls = sorted(all_of)
+            rec = {"aarSha256": "3" * 64, "namespace": namespace, "declarations": decls}
+            if component:
+                rec["components"] = [f"component:activity:{component}"]
+            records = {f"{coord}@3.0": rec}
+            if extra_ref:
+                records[f"{coord}@2.0"] = {"aarSha256": "2" * 64, "namespace": namespace, "declarations": decls}
+            return module, records
+
+        self.assertEqual(verify_evidence(*case()), ["component:activity:dev.example.sdk.feature.FeatureActivity"])
+        for label, kwargs in [
+            ("unrelated_group", {"group": "dev.other.sdk"}),
+            ("single_segment_group", {"group": "example"}),
+            *(
+                (f"generic_{group}", {
+                    "group": group, "namespace": f"{group}.feature",
+                    "all_of": (f"class:{group}.Feature",), "component": f"{group}.feature.FeatureActivity",
+                    "additional": (group,),
+                })
+                for group in ("com.github", "io.github", "com.gitlab", "io.gitlab", "com.bitbucket", "io.bitbucket", "net.sf")
+            ),
+            ("prefix_namespace", {"namespace": "dev.example.sdk2.feature", "component": "dev.example.sdk2.feature.FeatureActivity"}),
+            ("prefix_identity", {"all_of": ("class:dev.example.sdk2.Feature",), "additional": ("dev.example.sdk2",)}),
+            ("no_component", {"component": None}),
+            ("component_outside_group", {"component": "dev.other.sdk.FeatureActivity", "additional": ("dev.example.sdk", "dev.other.sdk")}),
+            ("shared_component", {"shared": True}),
+            ("component_is_marker", {"component": "dev.example.sdk.Feature"}),
+            ("no_additional_package", {"additional": ()}),
+            ("mixed_allof", {"all_of": ("class:dev.example.sdk.Feature", "method:Ldev/example/sdk/Feature;->start()V")}),
+            ("other_ref_missing_component", {"extra_ref": True}),
+        ]:
+            with self.subTest(case=label), self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+                verify_evidence(*case(**kwargs))
 
     def test_manifest_namespace_allows_single_identifier_and_rejects_malformed_packages(self):
         for record in self.evidence.values():

@@ -1,0 +1,20 @@
+id: com.ost.ost.client.android.sdk
+name: OST Client SDK
+category: blockchain
+components:
+  com.ost.mobilesdk.biometric.FingerprintAuthenticationDialogActivity: null
+  com.ost.mobilesdk.workflows.services.OstDevicePollingService: null
+  com.ost.mobilesdk.workflows.services.OstRecoveryPollingService: null
+  com.ost.mobilesdk.workflows.services.OstSessionPollingService: null
+  com.ost.mobilesdk.workflows.services.OstTransactionPollingService: null
+  com.ost.mobilesdk.workflows.services.OstUserPollingService: null
+variants:
+  standard:
+    sources:
+      com.ost:ost-client-android-sdk:
+      - 0.1.0.beta.9
+    allOf:
+    - class:com.ost.mobilesdk.OstSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ost/mobilesdk/OstSdk;->init(Landroid/content/Context;Ljava/lang/String;)V

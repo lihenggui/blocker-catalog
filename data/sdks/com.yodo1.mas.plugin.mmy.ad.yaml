@@ -1,0 +1,25 @@
+id: com.yodo1.mas.plugin.mmy.ad
+name: VGame Ads
+category: advertising
+additionalPackages:
+- com.ss.union.game.sdk.v.vad.ad.banner.detail
+- com.ss.union.game.sdk.v.vad.ad.interstitial.show
+- com.ss.union.game.sdk.v.vad.ad.permission
+- com.ss.union.game.sdk.v.vad.ad.reward.show
+components:
+  com.ss.union.game.sdk.v.vad.ad.banner.detail.AdBannerDetailLandscapeActivity: null
+  com.ss.union.game.sdk.v.vad.ad.banner.detail.AdBannerDetailLandscapeActivity26: null
+  com.ss.union.game.sdk.v.vad.ad.banner.detail.AdBannerDetailPortraitActivity: null
+  com.ss.union.game.sdk.v.vad.ad.banner.detail.AdBannerDetailPortraitActivity26: null
+  com.ss.union.game.sdk.v.vad.ad.interstitial.show.VInterstitialAdPortraitActivity: null
+  com.ss.union.game.sdk.v.vad.ad.permission.AdPermissionActivity: null
+  com.ss.union.game.sdk.v.vad.ad.reward.show.VRewardAdPortraitActivity: null
+variants:
+  standard:
+    sources:
+      com.yodo1.mas.plugin:mmy-ad:
+      - 1.4.6.4
+      com.yodo1.plugin.mmy:mmy-ad:
+      - 1.4.6.4
+    allOf:
+    - class:com.ss.union.game.sdk.v.ad.VGameAd

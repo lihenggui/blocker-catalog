@@ -1,0 +1,15 @@
+id: com.inmobi.analyticssdk.dspluginsdk
+name: InMobi Data Store Plugin
+category: analytics
+components:
+  com.swish.dspluginsdk.schedule.DsScheduleRetryJob: null
+variants:
+  standard:
+    sources:
+      com.inmobi.analyticssdk:dsPluginSDK:
+      - 1.7.0
+    allOf:
+    - class:com.swish.dspluginsdk.DataStorePlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/dspluginsdk/DataStorePlugin;->init()V

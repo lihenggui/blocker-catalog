@@ -1,0 +1,29 @@
+id: com.playidonesdk.zzyl.sdk.onesdk
+name: OneSDK
+category: authentication
+components:
+  com.oauth.onesdk.view.autoLogin.oneSDKAutoLoginView: null
+  com.oauth.onesdk.view.forget.oneSDKForgetView: null
+  com.oauth.onesdk.view.info.oneSDKUserInfoView: null
+  com.oauth.onesdk.view.loading.oneSDKLoadingView: null
+  com.oauth.onesdk.view.login.oneSDKAutoLoginView: null
+  com.oauth.onesdk.view.login.oneSDKLoginView: null
+  com.oauth.onesdk.view.login.oneSDKPlayParkLoginView: null
+  com.oauth.onesdk.view.login.oneSDKSelfLoginView: null
+  com.oauth.onesdk.view.moreAccount.oneSDKMoreAccount: null
+  com.oauth.onesdk.view.openWeb.oneSDKOpenWeb: null
+  com.oauth.onesdk.view.realName.oneSDKRealNameView: null
+  com.oauth.onesdk.view.register.oneSDKSelfRegisterView: null
+  com.oauth.onesdk.view.showTips.oneSDKEliminateTipsView: null
+  com.oauth.onesdk.view.showTips.oneSDKTipsView: null
+variants:
+  standard:
+    sources:
+      com.playidonesdk.zzyl-sdk:oneSDK:
+      - 1.9.8
+      - 2.1.5
+    allOf:
+    - class:com.oauth.onesdk.onesdk.oneSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/oauth/onesdk/onesdk/oneSDK;->initSDK(Landroid/content/Context;)V

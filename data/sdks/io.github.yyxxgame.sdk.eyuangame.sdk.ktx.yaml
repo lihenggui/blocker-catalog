@@ -1,0 +1,20 @@
+id: io.github.yyxxgame.sdk.eyuangame.sdk.ktx
+name: YYXX eYuan Game SDK
+category: game-sdk
+components:
+  cn.yyxx.eyuangame.core.impl.center.HybridActivity: null
+  cn.yyxx.eyuangame.core.impl.center.MemberActivity: null
+  cn.yyxx.eyuangame.core.impl.floatball.FloatCenterService: null
+  cn.yyxx.eyuangame.core.impl.login.LoginActivity: null
+variants:
+  standard:
+    sources:
+      io.github.yyxxgame.sdk:eyuangame-sdk-ktx:
+      - 1.0.1-rc4
+    allOf:
+    - class:cn.yyxx.eyuangame.core.SdkBridge
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/yyxx/eyuangame/core/SdkBridge;->initApplication(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcn/yyxx/eyuangame/core/SdkBridge;->initialize(Landroid/app/Activity;ZLcn/yyxx/eyuangame/base/internal/ICallback;Lcn/yyxx/eyuangame/base/internal/IInitialize;)V

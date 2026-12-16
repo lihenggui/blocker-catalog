@@ -149,7 +149,25 @@
         "1.2.0-beta4": "f8285367160fa6be7992a7b8d214d2f3b6af798717643a4b57cf56f35f44852f",
         "1.2.0-beta5": "9718d51523f8bde997e9d5b7b79ea1336db0f5bf1666d0b670129eb317e7cb3f",
         "1.2.0-beta6": "1390f93f9e660fab48b58509a49baaf5f5fb4fb7756490e15560d25b0d21ad71",
-        "1.2.0-beta7": "770e9f1901cdf42acecdab8324e9622e352dc6fb66220c1f861ad1b6678fefb8",
+        "1.2.0-beta7": "770e9f1901cdf42acecdab8324e9622e352dc6fb66220c1f861ad1b6678fefb8"
+      }
+    },
+    {
+      "module": "ir.metrix:notification",
+      "namespace": "ir.metrix.notification",
+      "declarations": [
+        "class:ir.metrix.notification.MetrixNotification"
+      ],
+      "components": [
+        "component:activity:ir.metrix.notification.ui.PopupDialogActivity",
+        "component:activity:ir.metrix.notification.ui.WebViewActivity",
+        "component:receiver:ir.metrix.notification.push.NotificationAppInstaller$DownloadCompleteNotificationClickReceiver",
+        "component:receiver:ir.metrix.notification.push.NotificationAppInstaller$DownloadCompleteReceiver",
+        "component:receiver:ir.metrix.notification.push.ScheduledNotificationReceiver",
+        "component:receiver:ir.metrix.notification.receivers.BootCompletedIntentReceiver",
+        "component:service:ir.metrix.notification.push.NotificationActionService"
+      ],
+      "versions": {
         "1.2.1": "c1cc7e0136d71556127f1fdafbf9cff3868f33789da2843fcfa9517c19a3cb2b"
       }
     }

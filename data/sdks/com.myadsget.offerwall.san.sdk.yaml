@@ -1,0 +1,92 @@
+id: com.myadsget.offerwall.san.sdk
+name: SAN Ads SDK
+category: advertising
+components:
+  com.san.alive.strategy.notification.AliveNotifyService: null
+  com.san.az.AdAppOperator: null
+  com.san.common.offline.OfflineNetGuideActivity: null
+  com.san.convert.launch.ConvertTaskActivity: null
+  com.san.core.CommonProtectActivity: null
+  com.san.core.CommonStartOpenActivity: null
+  com.san.core.WeakIniter: null
+  com.san.core.receiver.AppPkgReceiver: null
+  com.san.cpi.service.NotifyManagerService: null
+  com.san.hybrid.HybridService: null
+  com.san.hybrid.ui.HybridLocalActivity: null
+  com.san.hybrid.ui.HybridRemoteActivity: null
+  com.san.landingpage.AdLandingPageActivity: null
+  com.san.mads.FullScreenActivity: null
+  com.san.mads.mraid.MraidVideoPlayerActivity: null
+  com.san.mads.splash.SplashAdActivity: null
+  com.san.mads.webview.WebViewActivity: null
+  com.san.offerwall.notify.NotifyAlarmReceive: null
+  com.san.proactive.OutProActiveImproveActivity: null
+  com.san.proactive.OutProActiveOperatorActivity: null
+  com.san.proaz.IncentiveDownloadUtils: null
+  com.san.proaz.NotificationCleanReceiver: null
+  com.san.proaz.OutProAzImproveActivity: null
+  com.san.proaz.OutProAzOperatorActivity: null
+  com.san.proaz.addDownloadListener: null
+  com.san.proaz.unifiedDownload: null
+  com.san.reserve.receive.ReserveAlarmReceive: null
+  com.san.reserve.service.IncentiveDownloadUtils: null
+  com.san.reserve.service.ReserveAlarmService: null
+  com.san.reserve.service.ReserveNotifyService: null
+  com.san.reserve.service.addDownloadListener: null
+  com.san.reserve.service.getDownloadingList: null
+  com.san.reserve.service.removeDownloadListener: null
+  com.san.xz.service.IXzService: null
+variants:
+  api-4a299c052c:
+    sources:
+      com.myadsget:offerwall-san-sdk:
+      - 3.12.6.19
+      - 3.12.6.2
+      - 3.12.6.2-test
+      - 3.12.6.5
+      - 3.12.6.8
+    allOf:
+    - class:com.san.api.SanAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;Lcom/san/api/SanAdSettings;)V
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;Z)V
+  api-683ac76ba0:
+    sources:
+      com.myadsget:san-ex-offerwall-sdk:
+      - 3.10.9
+    allOf:
+    - class:com.san.api.SanAdSdk
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.san.core.WeakIniter
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;Lcom/san/api/SanAdSettings;)V
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;Z)V
+  api-7b4aa60730:
+    sources:
+      com.myadsget:san-ex-sdk:
+      - 3.13.9.13-alpha02
+      - 3.13.9.13-alpha03
+      - 3.13.9.16
+      - 3.13.9.17
+      - 3.13.9.5
+      - 3.13.9.5-alpha
+      - 3.13.9.6
+      - 3.13.9.7
+      - 3.13.9.9
+      com.myadsget:san-sdk:
+      - 3.13.9.7
+    allOf:
+    - class:com.san.api.SanAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/san/api/SanAdSdk;->init(Landroid/content/Context;Lcom/san/api/SanAdSettings;)V

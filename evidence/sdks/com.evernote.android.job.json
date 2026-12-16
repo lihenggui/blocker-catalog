@@ -25,7 +25,25 @@
         "1.3.0-rc1": "d04166564a9f4e590b21ac8cac7cb4c6c11735f9b8cb3973ad528d32f091c8d8",
         "1.4.0": "1b662a44ba80205f1d67af4d6a40f078a8e47bd2efc6022a3341e7dd269815f0",
         "1.4.1": "4f782d9c76181bb0da6edec7a98368db86bae25c36f76ab2eac95a60822a1737",
-        "1.4.2": "2d1ee7c97cdf486a61455cc8a556836421a74780a286542c519abda71649ac98",
+        "1.4.2": "2d1ee7c97cdf486a61455cc8a556836421a74780a286542c519abda71649ac98"
+      }
+    },
+    {
+      "module": "com.evernote:android-job",
+      "namespace": "com.evernote.android.job",
+      "declarations": [
+        "class:com.evernote.android.job.JobManager"
+      ],
+      "components": [
+        "component:receiver:com.evernote.android.job.JobBootReceiver",
+        "component:receiver:com.evernote.android.job.v14.PlatformAlarmReceiver",
+        "component:service:com.evernote.android.job.JobRescheduleService",
+        "component:service:com.evernote.android.job.gcm.PlatformGcmService",
+        "component:service:com.evernote.android.job.v14.PlatformAlarmService",
+        "component:service:com.evernote.android.job.v14.PlatformAlarmServiceExact",
+        "component:service:com.evernote.android.job.v21.PlatformJobService"
+      ],
+      "versions": {
         "1.4.3": "f1231ee0318d1c64607fc8702cfc3d73ec09dbedaeb9e5b3be54d6d93f7011e3"
       }
     },

@@ -25,7 +25,6 @@
         "10.10.14": "4ecd1755e367daf462dae9e6be5aa2ef52e41494f7c59489d0c066a1c8032542",
         "10.11.0": "968da05169a2149107575626f018c26a256a27c32c5a8e154be3d3024787c814",
         "10.11.1": "d6d04afba9d02619ce411242f47aedaeff761e9e46960ce611d066f63ae735db",
-        "10.11.2": "754453f77d64aeb1b0c7f9070effe27b1b6ff06ccb220ad07c215d3d13db34c4",
         "10.9.11": "76b161d21904facc730d32d74d5df7ddf92254d6204f29392d38c78972885bfb",
         "10.9.77": "795e264538de9221848dd85cc9553cf9c7494c749ba3a3df9d33cd24134f1a68",
         "10.9.80": "5987028d61f9e72c551d7ba57b474fd78c2770e8f31bc6f240e7d5cf49559215",
@@ -37,6 +36,26 @@
         "10.9.88": "4d24ccecf9495970223c72935cbbb34f6cf3b9f50bf5279d6238e5a639bd3ccd",
         "10.9.90": "62a0248f8781aa40073fd3ef0fb96d182611d627c80beaa32e549a9befb007e9",
         "10.9.91": "e52f637caa1c203f6cdcb7ccca08a08041bbd5b03403930981882c10511e090e"
+      }
+    },
+    {
+      "module": "com.netease.nimlib:basesdk",
+      "namespace": "com.netease.nimlib",
+      "declarations": [
+        "class:com.netease.nimlib.sdk.NIMClient",
+        "class:com.netease.nimlib.sdk.msg.MessageBuilder",
+        "class:com.netease.nimlib.session.MsgDBHelper",
+        "method:Lcom/netease/nimlib/sdk/NIMClient;->init(Landroid/content/Context;Lcom/netease/nimlib/sdk/auth/LoginInfo;Lcom/netease/nimlib/sdk/SDKOptions;)V",
+        "method:Lcom/netease/nimlib/sdk/NIMClient;->initDelay(Landroid/content/Context;Lcom/netease/nimlib/sdk/auth/LoginInfo;Lcom/netease/nimlib/sdk/SDKOptions;)V",
+        "method:Lcom/netease/nimlib/sdk/NIMClient;->initSDK()V",
+        "method:Lcom/netease/nimlib/sdk/NIMClient;->initV2(Landroid/content/Context;Lcom/netease/nimlib/sdk/SDKOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.netease.nimlib.ipc.cp.provider.PreferenceContentProvider",
+        "component:service:com.netease.nimlib.service.NimServiceV2"
+      ],
+      "versions": {
+        "10.11.2": "754453f77d64aeb1b0c7f9070effe27b1b6ff06ccb220ad07c215d3d13db34c4"
       }
     }
   ]

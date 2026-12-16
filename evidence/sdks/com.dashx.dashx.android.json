@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.dashx:dashx-android",
+      "namespace": "com.dashx.sdk",
+      "declarations": [
+        "class:com.dashx.sdk.DashX",
+        "instance:Lcom/dashx/sdk/DashX$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/dashx/sdk/data/LibraryInfo;)V"
+      ],
+      "components": [
+        "component:receiver:com.dashx.sdk.NotificationDismissedReceiver"
+      ],
+      "versions": {
+        "1.0.14": "d44ca8c0a36e234a55a4e5b47e6cc048b5a671f872c8f5214fee5fdb155d80d1"
+      }
+    },
+    {
+      "module": "com.dashx:dashx-android",
+      "namespace": "com.dashx.android",
+      "declarations": [
+        "class:com.dashx.android.DashX",
+        "instance:Lcom/dashx/android/DashX$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/coroutines/CoroutineDispatcher;)V"
+      ],
+      "components": [
+        "component:activity:com.dashx.android.NotificationReceiver",
+        "component:receiver:com.dashx.android.NotificationDismissedReceiver",
+        "component:service:com.dashx.android.DashXFirebaseMessagingService"
+      ],
+      "versions": {
+        "1.4.1": "d11be38760582edd331682af1197924ad2df62d773a3390b18a02d89fc49ec19"
+      }
+    }
+  ]
+}

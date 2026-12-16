@@ -1,0 +1,15 @@
+id: io.github.dinesh.scaletech.upaxis
+name: UpAxis Analytics SDK
+category: analytics
+components:
+  com.scaletech.hsanalytic.service.TrackingService: null
+variants:
+  standard:
+    sources:
+      io.github.dinesh-scaletech:UpAxis:
+      - 1.0.3
+    allOf:
+    - class:com.scaletech.hsanalytic.UpAxis
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/scaletech/hsanalytic/UpAxis;->startUserTrackingService()V

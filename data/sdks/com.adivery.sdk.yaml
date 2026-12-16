@@ -1,0 +1,25 @@
+id: com.adivery.sdk
+name: Adivery SDK
+category: ad-mediation
+additionalPackages:
+- com.adivery.data.location
+components:
+  com.adivery.data.location.LocationJobService: null
+  com.adivery.sdk.core.UninstallReceiver: null
+  com.adivery.sdk.networks.adivery.AdActivity: null
+  com.adivery.sdk.networks.adivery.DeepLinkActivity: null
+variants:
+  standard:
+    sources:
+      com.adivery:sdk:
+      - 4.8.3-beta3
+      - 4.9.0
+      com.adivery:sdk-apptimize:
+      - 4.7.6
+      com.adivery:sdk-plus:
+      - 4.7.3
+    allOf:
+    - class:com.adivery.sdk.Adivery
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adivery/sdk/Adivery;->configure(Landroid/app/Application;Ljava/lang/String;)V

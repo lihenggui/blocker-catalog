@@ -26,6 +26,31 @@
       }
     },
     {
+      "module": "com.ziggeo:android-sdk-androidnativeeditor",
+      "namespace": "com.ziggeo.androidsdk",
+      "declarations": [
+        "class:com.ziggeo.androidsdk.recorder.RecorderConfig"
+      ],
+      "components": [
+        "component:activity:com.ziggeo.androidsdk.fileselector.FileSelectorActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.AudioRecorderActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.CameraRecorderActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.ImageViewActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.PlayerActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.QrScannerActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.ScreenRecorderActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.UriParserActivity",
+        "component:activity:com.ziggeo.androidsdk.videoeditor.VideoEditorActivity",
+        "component:service:com.ziggeo.androidsdk.analytics.AnalyticsIntentService",
+        "component:service:com.ziggeo.androidsdk.crashtracking.CrashTrackingIntentService",
+        "component:service:com.ziggeo.androidsdk.net.uploading.impl.UploadingService",
+        "component:service:com.ziggeo.androidsdk.recorder.ScreenRecordingService"
+      ],
+      "versions": {
+        "2.6.25": "4aac44df7e8cdb1590f886c4f791d680688d48b8ebf0ff6d4ed80e65e74a1ae2"
+      }
+    },
+    {
       "module": "com.ziggeo:android-sdk-xamarin",
       "namespace": "com.ziggeo.androidsdk",
       "declarations": [
@@ -99,8 +124,31 @@
         "2.6.22": "778e220b0a8d2a761b4a32c6c090a50bfada6d7c7b21c442153aee358bfda45a",
         "2.6.23": "fd4d632f0705b3a1e646d64a3dd1389e0afa4252caea05d7f0b410cd9ed76774",
         "2.6.24": "0e7dcf0b215e5f7509a9bd67427b7cad8bd58207620a2800d355c54fb5b21f86",
-        "2.6.25": "af93f2866d286c692216b8bd3c06b2864ca3361619d0393112651936bc06f257",
         "2.6.9": "d97287b402106354229ac2ba131fe679aca998ac887c4460f813fdf3a2c8329e"
+      }
+    },
+    {
+      "module": "com.ziggeo:android-sdk",
+      "namespace": "com.ziggeo.androidsdk",
+      "declarations": [
+        "class:com.ziggeo.androidsdk.player.PlayerConfig"
+      ],
+      "components": [
+        "component:activity:com.ziggeo.androidsdk.fileselector.FileSelectorActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.AudioRecorderActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.CameraRecorderActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.ImageViewActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.PlayerActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.QrScannerActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.ScreenRecorderActivity",
+        "component:activity:com.ziggeo.androidsdk.ui.activities.UriParserActivity",
+        "component:service:com.ziggeo.androidsdk.analytics.AnalyticsIntentService",
+        "component:service:com.ziggeo.androidsdk.crashtracking.CrashTrackingIntentService",
+        "component:service:com.ziggeo.androidsdk.net.uploading.impl.UploadingService",
+        "component:service:com.ziggeo.androidsdk.recorder.ScreenRecordingService"
+      ],
+      "versions": {
+        "2.6.25": "af93f2866d286c692216b8bd3c06b2864ca3361619d0393112651936bc06f257"
       }
     }
   ]

@@ -1,6 +1,16 @@
 id: com.mistplay.hex
 name: Mistplay Hex
 category: gaming
+additionalPackages:
+- com.mistplay.common.scheduler.receiver.notification
+- com.mistplay.timetracking.receiver
+sharedComponents:
+- com.mistplay.common.scheduler.receiver.notification.AlarmReceiver
+- com.mistplay.common.scheduler.receiver.notification.NotificationClickReceiver
+- com.mistplay.common.scheduler.receiver.notification.NotificationDismissReceiver
+- com.mistplay.timetracking.receiver.BootCompletedBroadcastReceiver
+- com.mistplay.timetracking.receiver.PackageAddedBroadcastReceiver
+- com.mistplay.timetracking.receiver.PackageRemovedBroadcastReceiver
 variants:
   standard:
     sources:

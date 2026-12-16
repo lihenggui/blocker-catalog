@@ -1,0 +1,17 @@
+id: ru.ifree.dcblibrary.dcb.library
+name: Direct Carrier Billing SDK
+category: billing
+components:
+  ru.ifree.dcblibrary.DCBPaymentSDK: null
+variants:
+  standard:
+    sources:
+      ru.ifree.dcblibrary:dcb-library:
+      - 2.2.27beta
+    allOf:
+    - class:ru.ifree.dcblibrary.SDKApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lru/ifree/dcblibrary/SDKApi;->initSDK(Landroidx/activity/ComponentActivity;Lru/ifree/dcblibrary/SDKApiOptions;)V
+    - route: explicit
+      entryPoint: method:Lru/ifree/dcblibrary/SDKApi;->initSDK(Landroidx/fragment/app/Fragment;Lru/ifree/dcblibrary/SDKApiOptions;)V

@@ -1,0 +1,27 @@
+id: com.dashx.dashx.android
+name: DashX Android SDK
+category: analytics
+components:
+  com.dashx.android.DashXFirebaseMessagingService: null
+  com.dashx.android.NotificationDismissedReceiver: null
+  com.dashx.android.NotificationReceiver: null
+  com.dashx.sdk.NotificationDismissedReceiver: null
+variants:
+  api-1a49b000bf:
+    sources:
+      com.dashx:dashx-android:
+      - 1.4.1
+    allOf:
+    - class:com.dashx.android.DashX
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dashx/android/DashX$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/coroutines/CoroutineDispatcher;)V
+  api-94a1cbae91:
+    sources:
+      com.dashx:dashx-android:
+      - 1.0.14
+    allOf:
+    - class:com.dashx.sdk.DashX
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dashx/sdk/DashX$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/dashx/sdk/data/LibraryInfo;)V

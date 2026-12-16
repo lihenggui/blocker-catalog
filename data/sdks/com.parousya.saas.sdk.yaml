@@ -1,0 +1,14 @@
+id: com.parousya.saas.sdk
+name: Parousya SaaS SDK
+category: beacon-marketing
+components:
+  com.parousya.android.sdk.PRSIntentService: null
+  com.parousya.android.sdk.PRSJobIntentService: null
+  com.parousya.android.sdk.SAASBootReceiver: null
+variants:
+  standard:
+    sources:
+      com.parousya.saas:sdk:
+      - 0.2.9
+    allOf:
+    - class:com.parousya.android.sdk.ParousyaSAASSDK

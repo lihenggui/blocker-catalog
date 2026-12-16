@@ -30,7 +30,6 @@
       "versions": {
         "5.10.0": "a992002341bae6c8e431a8a931d34d67cbccb0494058cfe14e2271e68b178826",
         "5.10.1": "f34033155e4745d7747d3c5abd56b0807d58e31f853d3b6d85db45e2fa2adff2",
-        "5.10.2": "c4141e783f0053ae99019d4c89ea3251dd21783fa747e4950ff3e49e0df37072",
         "5.9.3": "3492d5cbfbccb35aa3a4519d1af1441e93f7f40522b059f6c6d436d92704be7c",
         "5.9.4": "bc6ddc3d285184c7e73022ac4cfad282d9887778f2b2b6645d636c2cbb89fe73",
         "5.9.5": "10bf8f6cbfef0df3c0ccc21d443d80da8705c58930de63d62c319ae3c365a2d5",
@@ -38,6 +37,38 @@
         "5.9.7": "6f203ce9bc2b6179972ec75f55dba8cd2ee20ebff25cfbc1008c9983ad94a169",
         "5.9.8": "12330ff6f75dfd4075b4100f73453d03b52052b8a0731faab41d5077c2998b3c",
         "5.9.9": "ee650a38e162cd5baf5f56e9ce4373f3fa43caa872e6dee65cd61f329751f7f6"
+      }
+    },
+    {
+      "module": "com.onesignal:core",
+      "namespace": "com.onesignal.core",
+      "declarations": [
+        "class:com.onesignal.core.internal.application.impl.ActivityLifecycleInitializer",
+        "class:com.onesignal.core.internal.startup.IStartableService",
+        "initializer:com.onesignal.core.internal.application.impl.ActivityLifecycleInitializer",
+        "instance:Lcom/onesignal/IOneSignal;->initWithContext(Landroid/content/Context;Ljava/lang/String;)Z"
+      ],
+      "components": [
+        "component:activity:com.onesignal.core.activities.PermissionsActivity",
+        "component:service:com.onesignal.SyncJobService",
+        "component:service:com.onesignal.core.services.SyncJobService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.onesignal.session.internal.outcomes.impl.OutcomeEventsController": "d72c81fc416dfddfe5b3de34396818a741004b5cc24c2d20806afd6f7b7d6262"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/onesignal/session/internal/outcomes/impl/OutcomeEventsController;->requestMeasureOutcomeEvent(Lcom/onesignal/session/internal/outcomes/impl/OutcomeEventParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/onesignal/session/internal/outcomes/impl/IOutcomeEventsBackendService;->sendOutcomeEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lcom/onesignal/session/internal/outcomes/impl/OutcomeEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.10.2": "c4141e783f0053ae99019d4c89ea3251dd21783fa747e4950ff3e49e0df37072"
       }
     },
     {

@@ -1,0 +1,16 @@
+id: io.hypertrack.smart.scheduler
+name: HyperTrack Smart Scheduler
+category: background-work
+additionalPackages:
+- io.hypertrack.smart_scheduler
+components:
+  io.hypertrack.smart_scheduler.SmartSchedulerAlarmReceiver: null
+  io.hypertrack.smart_scheduler.SmartSchedulerAlarmReceiverService: null
+  io.hypertrack.smart_scheduler.SmartSchedulerPeriodicTaskService: null
+variants:
+  standard:
+    sources:
+      io.hypertrack:smart-scheduler:
+      - 0.0.9
+    allOf:
+    - class:io.hypertrack.smart_scheduler.SmartScheduler

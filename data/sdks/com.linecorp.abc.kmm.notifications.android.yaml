@@ -1,0 +1,14 @@
+id: com.linecorp.abc.kmm.notifications.android
+name: LINE ABC Notifications
+category: push-notifications
+components:
+  com.linecorp.abc.notifications.service.ABCFirebaseMessagingService: null
+variants:
+  standard:
+    sources:
+      com.linecorp.abc:kmm-notifications-android:
+      - 0.4.2
+      com.linecorp.abc:kmm-notifications-android-debug:
+      - 0.4.2
+    allOf:
+    - class:com.linecorp.abc.notifications.ABCNotifications

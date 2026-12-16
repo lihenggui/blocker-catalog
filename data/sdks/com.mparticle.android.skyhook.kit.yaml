@@ -1,0 +1,15 @@
+id: com.mparticle.android.skyhook.kit
+name: mParticle Skyhook Kit
+category: analytics
+additionalPackages:
+- com.mparticle.kits
+components:
+  com.mparticle.kits.SkyhookBootReceiver: null
+  com.mparticle.kits.SkyhookIntentService: null
+variants:
+  standard:
+    sources:
+      com.mparticle:android-skyhook-kit:
+      - 5.80.0
+    allOf:
+    - class:com.mparticle.kits.SkyhookKit

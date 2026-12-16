@@ -27,8 +27,7 @@
         "8.8.12-alpha": "3029b9ac59e8988f01ade96008956b28d73595bb0bcd64ec127472b9002216c0",
         "8.8.4": "a3bba1a8e14e2a0d5afde7c36c829a69a24ee27d3e18b92c60bcbd6d84bbf2db",
         "8.8.5-rakuten-rewards": "ee093a48457f2842463a955060ddcc81eef02be703e0f9ff217f48f0b40f6a33",
-        "8.8.7-alpha": "e8fe63fac7e9b4926ed648213729112ae4d687638fb79224e928eee9ed30f048",
-        "8.9.0": "e02dcf844f7d129ae77962aca0cb5fc3621ac3a98ca8ad231130465ed5f64bfe"
+        "8.8.7-alpha": "e8fe63fac7e9b4926ed648213729112ae4d687638fb79224e928eee9ed30f048"
       },
       "behaviorByVersion": {
         "8.7.0": {
@@ -296,21 +295,47 @@
               ]
             }
           ]
-        },
-        "8.9.0": {
-          "classes": {
-            "com.fillr.core.analytics.sdk.FillrFormApproveScreenAnalytics": "76d1090b62208cd8745b91017be230a65e7cad193f65e7b1f89e9cafdb7e44c8"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/fillr/core/analytics/sdk/FillrFormApproveScreenAnalytics;->trackSignUpFill()V",
-                "Lcom/fillr/analytics/FillrAnalyticsService;->sendEvent(Landroid/content/Context;Lcom/fillr/analytics/AnalyticsEvent;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.fillr:fillrcore-fillrembedded",
+      "namespace": "com.fillr.core",
+      "declarations": [
+        "class:com.fillr.core.FEFlow",
+        "instance:Lcom/fillr/FillrApplication;->init(Landroid/content/Context;)V",
+        "instance:Lcom/fillr/FillrApplication;->init(Landroid/content/Context;Z)V"
+      ],
+      "components": [
+        "component:activity:com.fillr.embedded.browsersdk.activity.FESDKMainActivity",
+        "component:activity:com.fillr.embedded.profile.FEMainActivity",
+        "component:service:com.fillr.service.AddressImportService",
+        "component:service:com.fillr.service.AddressMappingService",
+        "component:service:com.fillr.service.AffiliateLinkService",
+        "component:service:com.fillr.service.CaptureFieldsMappingService",
+        "component:service:com.fillr.service.DownloadSchemaService",
+        "component:service:com.fillr.service.FeatureFlagsService",
+        "component:service:com.fillr.service.HeadlessFillMappingService",
+        "component:service:com.fillr.service.PageEventService",
+        "component:service:com.fillr.service.PerformanceStatsService",
+        "component:service:com.fillr.service.UserRegistrationService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.fillr.core.analytics.sdk.FillrFormApproveScreenAnalytics": "76d1090b62208cd8745b91017be230a65e7cad193f65e7b1f89e9cafdb7e44c8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/fillr/core/analytics/sdk/FillrFormApproveScreenAnalytics;->trackSignUpFill()V",
+              "Lcom/fillr/analytics/FillrAnalyticsService;->sendEvent(Landroid/content/Context;Lcom/fillr/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.9.0": "e02dcf844f7d129ae77962aca0cb5fc3621ac3a98ca8ad231130465ed5f64bfe"
       }
     },
     {

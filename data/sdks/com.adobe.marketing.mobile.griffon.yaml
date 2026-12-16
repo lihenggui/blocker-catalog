@@ -1,7 +1,20 @@
 id: com.adobe.marketing.mobile.griffon
 name: Adobe Griffon
 category: analytics
+additionalPackages:
+- com.adobe.marketing.mobile
+components:
+  com.adobe.marketing.mobile.GriffonFullScreenTakeoverActivity: null
 variants:
+  api-3364736040:
+    sources:
+      com.adobe.marketing.mobile:griffon:
+      - 1.2.1
+    allOf:
+    - class:com.adobe.marketing.mobile.Griffon
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Griffon;->registerExtension()Z
   standard:
     sources:
       com.adobe.marketing.mobile:griffon:

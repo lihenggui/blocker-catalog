@@ -1,0 +1,19 @@
+id: io.github.kevenzxd.adsdk
+name: Kevenzxd Ads SDK
+category: advertising
+components:
+  com.adsdk.android.consent.ConsentActivity: null
+variants:
+  standard:
+    sources:
+      io.github.kevenzxd:adsdk:
+      - 2.0.2-Tools
+      io.github.kevenzxd:adsdk-game:
+      - 2.6.0
+      io.github.kevenzxd:adsdk-tools:
+      - 2.6.0
+    allOf:
+    - class:com.adsdk.android.AdSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adsdk/android/AdSdkManager;->initial(Landroid/app/Application;Ljava/lang/String;Lcom/adsdk/android/AdSdkInitSuccess;)V

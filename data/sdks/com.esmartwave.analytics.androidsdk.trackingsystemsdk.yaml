@@ -1,0 +1,15 @@
+id: com.esmartwave.analytics.androidsdk.trackingsystemsdk
+name: eSmartWave Tracking System SDK
+category: analytics
+components:
+  com.mdsoftware.trackingsystemsdk.data.TSContentProvider: null
+variants:
+  standard:
+    sources:
+      com.esmartwave.analytics.androidsdk:TrackingSystemSDK:
+      - 2.0.9
+    allOf:
+    - class:com.mdsoftware.trackingsystemsdk.TSAnalyticsSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mdsoftware/trackingsystemsdk/TSAnalyticsSDK;->startWithConfigOptions(Lcom/mdsoftware/trackingsystemsdk/TSConfOption;)V

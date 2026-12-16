@@ -1,12 +1,35 @@
 id: helpshift.sdkx
-name: Helpshift SDK X
+name: Helpshift Android SDK
 category: customer-support
 components:
+  com.helpshift.HSConversation: null
+  com.helpshift.HSFaqs: null
+  com.helpshift.HSQuestion: null
+  com.helpshift.HSQuestionsList: null
+  com.helpshift.HSRetryService: null
+  com.helpshift.HSReview: null
+  com.helpshift.HSSection: null
+  com.helpshift.HSService: null
+  com.helpshift.ScreenshotPreviewActivity: null
+  com.helpshift.SearchResultActivity: null
   com.helpshift.activities.HSDebugActivity: null
   com.helpshift.activities.HSMainActivity: null
   com.helpshift.chat.ui.HSChatViewActivity: null
   com.helpshift.proactive.HSProactiveNotificationActivity: null
 variants:
+  api-4d6725c49f:
+    sources:
+      com.helpshift:android-aar:
+      - 3.8.0
+      com.helpshift:android-en-aar:
+      - 3.8.0
+    allOf:
+    - class:com.helpshift.Helpshift
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Helpshift;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Helpshift;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/HashMap;)V
   standard:
     sources:
       com.helpshift:helpshift-sdkx:

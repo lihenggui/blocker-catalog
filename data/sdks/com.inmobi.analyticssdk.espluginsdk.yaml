@@ -1,0 +1,15 @@
+id: com.inmobi.analyticssdk.espluginsdk
+name: InMobi Event Sync Plugin
+category: analytics
+components:
+  com.swish.espluginsdk.schedule.ScheduleRetryJob: null
+variants:
+  standard:
+    sources:
+      com.inmobi.analyticssdk:esPluginSDK:
+      - 1.7.0
+    allOf:
+    - class:com.swish.espluginsdk.EventSyncPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/espluginsdk/EventSyncPlugin;->init()V

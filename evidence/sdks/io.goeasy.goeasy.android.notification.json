@@ -1,6 +1,25 @@
 {
   "groups": [
     {
+      "module": "io.goeasy:gn-uniapp-android",
+      "namespace": "io.goeasy",
+      "declarations": [
+        "class:io.goeasy.client.fcm.FcmFirebaseMessagingService",
+        "method:Lio/goeasy/GN;->register(Landroid/content/Context;Lio/goeasy/GoEasyListener;)V"
+      ],
+      "components": [
+        "component:receiver:io.goeasy.client.meizu.MeiZuPushReceiver",
+        "component:receiver:io.goeasy.client.mi.XiaomiPushReceiver",
+        "component:receiver:io.goeasy.client.vivo.VivoPushReceiver",
+        "component:service:io.goeasy.client.fcm.FcmFirebaseMessagingService",
+        "component:service:io.goeasy.client.honor.HonorPushService",
+        "component:service:io.goeasy.client.huawei.HuaWeiPushService"
+      ],
+      "versions": {
+        "1.0.28": "c0b2ad0b7e4128849a3eec43171b191b96354bad936d502bc6f5fd6e5d6cbc62"
+      }
+    },
+    {
       "module": "io.goeasy:goeasy-android-notification",
       "namespace": "io.goeasy",
       "declarations": [
@@ -10,7 +29,23 @@
         "1.0.12": "64565d6d3ab76c6c582a0fce0f76f2f5eb9d7087ecdcacfc49b0ab23259685ee",
         "1.0.13": "1b340aa1d52fd4da40935355c8beb61e7d7cfe924d6498cfc35f5262f9df00f5",
         "1.0.15": "29ec35d23e588a9eb3f95c1c19ac877301c1d481d1550421101ebeff7b7f7a4a",
-        "1.0.16": "a63522693011e2a2d55cb7743081527cc0a21909c4605cf536dd478960cbc99d",
+        "1.0.16": "a63522693011e2a2d55cb7743081527cc0a21909c4605cf536dd478960cbc99d"
+      }
+    },
+    {
+      "module": "io.goeasy:goeasy-android-notification",
+      "namespace": "io.goeasy",
+      "declarations": [
+        "class:io.goeasy.client.fcm.FcmFirebaseMessagingService"
+      ],
+      "components": [
+        "component:receiver:io.goeasy.client.meizu.MeiZuPushReceiver",
+        "component:receiver:io.goeasy.client.mi.XiaomiPushReceiver",
+        "component:receiver:io.goeasy.client.vivo.VivoPushReceiver",
+        "component:service:io.goeasy.client.fcm.FcmFirebaseMessagingService",
+        "component:service:io.goeasy.client.huawei.HuaWeiPushService"
+      ],
+      "versions": {
         "1.0.17": "9b19fcf9d9a89d23542cd8b00f38379d1a4282747f4f186ba54273db1782bf4a"
       }
     }

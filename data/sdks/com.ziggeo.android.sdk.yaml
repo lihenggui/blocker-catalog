@@ -1,6 +1,20 @@
 id: com.ziggeo.android.sdk
 name: Ziggeo Android SDK
 category: video
+components:
+  com.ziggeo.androidsdk.analytics.AnalyticsIntentService: null
+  com.ziggeo.androidsdk.crashtracking.CrashTrackingIntentService: null
+  com.ziggeo.androidsdk.fileselector.FileSelectorActivity: null
+  com.ziggeo.androidsdk.net.uploading.impl.UploadingService: null
+  com.ziggeo.androidsdk.recorder.ScreenRecordingService: null
+  com.ziggeo.androidsdk.ui.activities.AudioRecorderActivity: null
+  com.ziggeo.androidsdk.ui.activities.CameraRecorderActivity: null
+  com.ziggeo.androidsdk.ui.activities.ImageViewActivity: null
+  com.ziggeo.androidsdk.ui.activities.PlayerActivity: null
+  com.ziggeo.androidsdk.ui.activities.QrScannerActivity: null
+  com.ziggeo.androidsdk.ui.activities.ScreenRecorderActivity: null
+  com.ziggeo.androidsdk.ui.activities.UriParserActivity: null
+  com.ziggeo.androidsdk.videoeditor.VideoEditorActivity: null
 variants:
   api-1b7feb3205:
     sources:
@@ -53,6 +67,8 @@ variants:
       - 2.6.7.4
       - 2.6.7.5
       - 2.6.7.6
+      com.ziggeo:android-sdk-androidnativeeditor:
+      - 2.6.25
     allOf:
     - class:com.ziggeo.androidsdk.recorder.RecorderConfig
   standard:

@@ -1,7 +1,23 @@
 id: io.goeasy.goeasy.android.notification
 name: GoEasy Android Notification
 category: push-notifications
+components:
+  io.goeasy.client.fcm.FcmFirebaseMessagingService: null
+  io.goeasy.client.honor.HonorPushService: null
+  io.goeasy.client.huawei.HuaWeiPushService: null
+  io.goeasy.client.meizu.MeiZuPushReceiver: null
+  io.goeasy.client.mi.XiaomiPushReceiver: null
+  io.goeasy.client.vivo.VivoPushReceiver: null
 variants:
+  api-21b18172a4:
+    sources:
+      io.goeasy:gn-uniapp-android:
+      - 1.0.28
+    allOf:
+    - class:io.goeasy.client.fcm.FcmFirebaseMessagingService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/goeasy/GN;->register(Landroid/content/Context;Lio/goeasy/GoEasyListener;)V
   standard:
     sources:
       io.goeasy:goeasy-android-notification:

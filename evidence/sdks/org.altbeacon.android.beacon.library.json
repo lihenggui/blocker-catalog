@@ -7,7 +7,23 @@
         "class:org.altbeacon.beacon.BeaconManager"
       ],
       "versions": {
-        "2.20": "af4ed2608f629bb37fa69c29f7d1ed371f0a0d2fe89ce7ced026741181c0915e",
+        "2.20": "af4ed2608f629bb37fa69c29f7d1ed371f0a0d2fe89ce7ced026741181c0915e"
+      }
+    },
+    {
+      "module": "io.github.zahichemaly:android-beacon-library",
+      "namespace": "org.altbeacon.beacon",
+      "declarations": [
+        "class:org.altbeacon.beacon.BeaconManager"
+      ],
+      "components": [
+        "component:receiver:org.altbeacon.beacon.startup.StartupBroadcastReceiver",
+        "component:service:org.altbeacon.beacon.BeaconIntentProcessor",
+        "component:service:org.altbeacon.beacon.service.BeaconService",
+        "component:service:org.altbeacon.beacon.service.ScanJob",
+        "component:service:org.altbeacon.bluetooth.BluetoothTestJob"
+      ],
+      "versions": {
         "2.20.1": "24c1d24c2daf214426f1f38b691e66596e7116cff83e2b619145eb9b6e4357da"
       }
     },

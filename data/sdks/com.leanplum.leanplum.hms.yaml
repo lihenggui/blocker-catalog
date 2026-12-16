@@ -1,0 +1,14 @@
+id: com.leanplum.leanplum.hms
+name: Leanplum HMS Push
+category: push-notifications
+additionalPackages:
+- com.leanplum
+components:
+  com.leanplum.LeanplumHmsMessageService: null
+variants:
+  standard:
+    sources:
+      com.leanplum:leanplum-hms:
+      - 7.8.0
+    allOf:
+    - class:com.leanplum.LeanplumHmsProvider

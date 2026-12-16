@@ -1,0 +1,47 @@
+id: io.github.bxcf.ubilib
+name: UBM Location SDK
+category: location-tracking
+components:
+  com.haochezhu.ubm.api.UBMContextProvider: null
+  com.haochezhu.ubm.detectors.gms.BootReceiver: null
+  com.haochezhu.ubm.detectors.gms.activity.DetectedActivityReceiver: null
+  com.haochezhu.ubm.detectors.gms.geofence.GeofenceBroadcastReceiver: null
+  com.haochezhu.ubm.service.CollectDataService: null
+  com.haochezhu.ubm.service.UbmAlarmReceiver: null
+  com.haochezhu.ubm.ui.permission.PermissionWizardActivity: null
+  com.haochezhu.ubm.ui.permission.RequestPermissionsActivity: null
+  com.haochezhu.ubm.ui.tripdetails.TripResultDetailsActivity: null
+  com.haochezhu.ubm.ui.triphistory.UbmTripHistorySumActivity: null
+  com.haochezhu.ubm.ui.web.UbmWebActivity: null
+variants:
+  api-0a16a9ffa4:
+    sources:
+      io.github.yaoina:UbmLib:
+      - 3.3.1
+      - 7.0.6
+    allOf:
+    - class:com.haochezhu.ubm.api.UBITracking
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto()V
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto(Lkotlin/jvm/functions/Function0;)V
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip()V
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip(Lkotlin/jvm/functions/Function0;)V
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V
+  api-349ad63d1e:
+    sources:
+      io.github.bxcf:UbiLib:
+      - 0.0.1
+    allOf:
+    - class:com.haochezhu.ubm.api.UBITracking
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto()V
+    - route: explicit
+      entryPoint: method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip()V

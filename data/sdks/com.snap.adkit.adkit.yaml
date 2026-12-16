@@ -1,0 +1,18 @@
+id: com.snap.adkit.adkit
+name: Snap AdKit
+category: advertising
+additionalPackages:
+- com.snap.adkit.core
+- com.snap.adkit.external
+components:
+  com.snap.adkit.external.InterstitialAdsActivity: null
+variants:
+  standard:
+    sources:
+      com.snap.adkit:adkit:
+      - 2.3.4
+    allOf:
+    - class:com.snap.adkit.core.SnapAdKit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/snap/adkit/core/SnapAdKit;->initialize(Lcom/snap/adkit/external/NetworkInitSettings;)Z

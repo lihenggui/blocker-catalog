@@ -1,0 +1,13 @@
+id: io.github.tempo.platform.tempo.android.sdk
+name: Tempo Ads SDK
+category: advertising
+components:
+  com.tempoplatform.ads.InterstitialActivity: null
+  com.tempoplatform.ads.RewardedActivity: null
+variants:
+  standard:
+    sources:
+      io.github.tempo-platform:tempo-android-sdk:
+      - 1.7.2-rc.9
+    allOf:
+    - class:com.tempoplatform.ads.TempoAdListener

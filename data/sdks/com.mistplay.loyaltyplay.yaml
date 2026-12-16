@@ -3,7 +3,17 @@ name: Mistplay
 category: rewards
 additionalPackages:
 - com.mistplay.common.receivers
+- com.mistplay.common.scheduler.receiver.notification
+- com.mistplay.timetracking.receiver
+- com.mistplay.timetracking.scheduler.service
 - com.mistplay.timetracking.services
+sharedComponents:
+- com.mistplay.common.scheduler.receiver.notification.AlarmReceiver
+- com.mistplay.common.scheduler.receiver.notification.NotificationClickReceiver
+- com.mistplay.common.scheduler.receiver.notification.NotificationDismissReceiver
+- com.mistplay.timetracking.receiver.BootCompletedBroadcastReceiver
+- com.mistplay.timetracking.receiver.PackageAddedBroadcastReceiver
+- com.mistplay.timetracking.receiver.PackageRemovedBroadcastReceiver
 components:
   com.mistplay.common.receivers.AlarmReceiver: null
   com.mistplay.loyaltyplay.dailyplay.DailyPlayCompleteActivity: null
@@ -14,13 +24,39 @@ components:
   com.mistplay.loyaltyplay.main.MainActivity: null
   com.mistplay.loyaltyplay.mixlist.LoyaltyPlayWebActivity: null
   com.mistplay.loyaltyplay.mixlist.topbar.RewardLedgerActivity: null
+  com.mistplay.loyaltyplay.scheduler.receiver.notification.LoyaltyPlayAlarmReceiver: null
+  com.mistplay.loyaltyplay.scheduler.service.game.GameReadyService: null
+  com.mistplay.loyaltyplay.scheduler.service.game.InstallRedirectService: null
+  com.mistplay.loyaltyplay.scheduler.service.messenger.MessengerService: null
+  com.mistplay.loyaltyplay.scheduler.service.permission.OverlayService: null
+  com.mistplay.loyaltyplay.scheduler.service.permission.UsageAccessService: null
   com.mistplay.loyaltyplay.services.InstallRedirectService: null
   com.mistplay.loyaltyplay.services.MessengerService: null
   com.mistplay.loyaltyplay.services.OverlayService: null
   com.mistplay.loyaltyplay.services.UsageAccessService: null
+  com.mistplay.loyaltyplay.view.activity.dailyPlay.DailyPlayCompleteActivity: null
+  com.mistplay.loyaltyplay.view.activity.game.GameDetails: null
+  com.mistplay.loyaltyplay.view.activity.game.GameLevelUpActivity: null
+  com.mistplay.loyaltyplay.view.activity.game.GxpHistoryActivity: null
+  com.mistplay.loyaltyplay.view.activity.game.InstallActivity: null
+  com.mistplay.loyaltyplay.view.activity.game.SearchGamesActivity: null
+  com.mistplay.loyaltyplay.view.activity.game.installTips.InstallTipsActivity: null
+  com.mistplay.loyaltyplay.view.activity.ledger.RewardLedgerActivity: null
+  com.mistplay.loyaltyplay.view.activity.user.LoyaltyPlayWebActivity: null
+  com.mistplay.loyaltyplay.view.activity.user.MainActivity: null
+  com.mistplay.loyaltyplay.view.composable.views.game.GameDetailsActivity: null
+  com.mistplay.timetracking.scheduler.service.NotificationService: null
+  com.mistplay.timetracking.scheduler.service.TimeService: null
   com.mistplay.timetracking.services.NotificationService: null
   com.mistplay.timetracking.services.TimeService: null
 variants:
+  api-d5fe625197:
+    sources:
+      com.mistplay:loyaltyplay:
+      - 0.4.2
+      - 0.4.3
+    allOf:
+    - class:com.mistplay.loyaltyplay.app.LoyaltyPlay
   standard:
     sources:
       com.mistplay:loyaltyplay:

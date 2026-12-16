@@ -5,6 +5,12 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.google.firebase.messaging.MessagingAnalytics
+additionalPackages:
+- com.google.firebase.iid
+sharedComponents:
+- com.google.firebase.iid.FirebaseInstanceIdReceiver
+components:
+  com.google.firebase.messaging.FirebaseMessagingService: null
 variants:
   standard:
     sources:

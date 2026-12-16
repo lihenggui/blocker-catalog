@@ -1,0 +1,16 @@
+id: io.syrf.syrf.location
+name: SYRF Location SDK
+category: location-tracking
+components:
+  com.syrf.location.services.SYRFAcceleroTrackingService: null
+  com.syrf.location.services.SYRFGyroscopeTrackingService: null
+  com.syrf.location.services.SYRFLocationTrackingService: null
+  com.syrf.location.services.SYRFMagneticTrackingService: null
+  com.syrf.location.services.SYRFRotationTrackingService: null
+variants:
+  standard:
+    sources:
+      io.syrf:syrf-location:
+      - 1.0.8
+    allOf:
+    - class:com.syrf.location.interfaces.SYRFCore
