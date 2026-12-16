@@ -446,6 +446,89 @@ components:
             with self.subTest(package=package), self.assertRaisesRegex(RuleError, "outside SDK namespace"):
                 compile_rules(self.root, {10})
 
+    def test_namespace_change_accepts_anchored_class_identity_with_additional_package(self):
+        for renamed in ("sample:sdk@2.0", "sample:sdk@1.0"):
+            for ref, record in self.evidence.items():
+                record["namespace"] = "sample.renamed" if ref == renamed else "sample.sdk"
+            self.proof.write_text(self.evidence_text())
+            self.file.write_text(RULE + "additionalPackages: [sample.sdk]\n")
+            compiled = compile_rules(self.root, {10})
+            self.assertNotIn(b"additionalPackages", compiled.payload)
+
+        self.file.write_text(RULE)
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
+        for record in self.evidence.values():
+            record["namespace"] = "sample.renamed"
+        self.proof.write_text(self.evidence_text())
+        self.file.write_text(RULE + "additionalPackages: [sample.sdk]\n")
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
+    def test_namespace_change_rejects_different_coordinate_identity_or_mixed_allof(self):
+        self.file.write_text(
+            RULE.replace('{"sample:sdk": ["2.0", "1.0"]}', '{"sample:sdk": ["1.0"], "other:sdk": ["2.0"]}')
+            + "additionalPackages: [sample.sdk]\n"
+        )
+        self.evidence["other:sdk@2.0"] = dict(self.evidence.pop("sample:sdk@2.0"), namespace="other.sdk")
+        self.proof.write_text(self.evidence_text())
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
+        self.evidence = {
+            "sample:sdk@1.0": {"aarSha256": "1" * 64, "namespace": "sample.sdk", "declarations": [
+                "class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"]},
+            "sample:sdk@2.0": {"aarSha256": "2" * 64, "namespace": "sample.renamed", "declarations": [
+                "class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"]},
+        }
+        self.proof.write_text(self.evidence_text())
+        self.file.write_text(
+            RULE.replace('["class:sample.sdk.Api"]', '["class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"]')
+            + "additionalPackages: [sample.sdk]\n"
+        )
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
+        for v1_versions in ('["1.0"]', '["1.0", "2.0"]'):
+            self.evidence["sample:sdk@2.0"]["declarations"] = [
+                "class:sample.sdk.Api", "class:sample.sdk.Extra", "method:Lsample/sdk/Api;->init(I)V"
+            ]
+            self.proof.write_text(self.evidence_text())
+            self.file.write_text(f"""id: example.metrics
+name: Metrics
+category: analytics
+additionalPackages: [sample.sdk]
+variants:
+  v1:
+    sources: {{"sample:sdk": {v1_versions}}}
+    allOf: ["class:sample.sdk.Api"]
+    initialization:
+      - route: explicit
+        entryPoint: "method:Lsample/sdk/Api;->init(I)V"
+  v2:
+    sources: {{"sample:sdk": ["2.0"]}}
+    allOf: ["class:sample.sdk.Api", "class:sample.sdk.Extra"]
+    initialization:
+      - route: explicit
+        entryPoint: "method:Lsample/sdk/Api;->init(I)V"
+""")
+            with self.subTest(v1_versions=v1_versions), self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+                compile_rules(self.root, {10})
+
+    def test_manifest_namespace_allows_single_identifier_and_rejects_malformed_packages(self):
+        for record in self.evidence.values():
+            record["namespace"] = "sample"
+        self.proof.write_text(self.evidence_text())
+        self.assertIn(b"sample.sdk.Api", compile_rules(self.root, {10}).payload)
+
+        for bad in ("", ".sample", "sample.", "sample..sdk", "sample.1bad"):
+            for record in self.evidence.values():
+                record["namespace"] = bad
+            self.proof.write_text(self.evidence_text())
+            with self.subTest(namespace=bad), self.assertRaisesRegex(RuleError, "invalid AAR namespace"):
+                compile_rules(self.root, {10})
+
     def test_given_foreign_namespace_when_compiled_then_refuses_transitive_ownership(self):
         self.proof.write_text(self.proof.read_text().replace('"namespace": "sample.sdk"', '"namespace": "other.sdk"'))
         with self.assertRaisesRegex(RuleError, "outside SDK namespace"):

@@ -23,6 +23,7 @@ from rulelib import (
 )
 from sdk_rules import (
     CLASS,
+    PACKAGE,
     PLATFORM_PREFIXES,
     SHA256,
     call_markers,
@@ -263,7 +264,7 @@ class BehaviorVerifier:
         if not self.expected:
             return
         namespace = record["namespace"]
-        require(isinstance(namespace, str) and CLASS.fullmatch(namespace), f"{ref}: invalid AAR namespace")
+        require(isinstance(namespace, str) and PACKAGE.fullmatch(namespace), f"{ref}: invalid AAR namespace")
         cache_key = (digest, namespace, self.owner_key)
         inspected = self.cache.get(cache_key)
         if inspected is None:

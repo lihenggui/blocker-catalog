@@ -1,7 +1,30 @@
 id: com.explorestack.ogury.sdk
 name: Ogury
 category: advertising
+additionalPackages:
+- com.ogury.analytics.activity
+- com.ogury.analytics.receiver
+- com.ogury.analytics.service
+- com.ogury.cm
+- io.presage.common
+- io.presage.common.profig.schedule
+- io.presage.interstitial.ui
+- io.presage.mraid.browser
 components:
+  com.ogury.analytics.activity.SBActivity: null
+  com.ogury.analytics.receiver.AlarmReceiver: null
+  com.ogury.analytics.receiver.BluetoothReceiver: null
+  com.ogury.analytics.receiver.BootCompletedReceiver: null
+  com.ogury.analytics.receiver.CarrierConfigChangedReceiver: null
+  com.ogury.analytics.receiver.EventReminderReceiver: null
+  com.ogury.analytics.receiver.NextAlarmClockChangedReceiver: null
+  com.ogury.analytics.receiver.PackageFullyRemovedReceiver: null
+  com.ogury.analytics.receiver.TimeSetReceiver: null
+  com.ogury.analytics.receiver.UserPresentReceiver: null
+  com.ogury.analytics.service.SMJobService: null
+  com.ogury.analytics.service.SdkJobService: null
+  com.ogury.analytics.service.SdkService: null
+  com.ogury.cm.ConsentActivity: null
   io.presage.EulaActivity: null
   io.presage.PSD: null
   io.presage.common.profig.schedule.ProfigAlarmReceiver: null
@@ -41,6 +64,9 @@ variants:
       - 4.7.0
       - 4.7.2
       - 4.7.6
+      - 5.0.4
+      - 5.0.6
+      - 5.0.7
     allOf:
     - class:io.presage.common.PresageSdk
     initialization:

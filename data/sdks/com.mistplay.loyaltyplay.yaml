@@ -1,7 +1,11 @@
 id: com.mistplay.loyaltyplay
 name: Mistplay
 category: rewards
+additionalPackages:
+- com.mistplay.common.receivers
+- com.mistplay.timetracking.services
 components:
+  com.mistplay.common.receivers.AlarmReceiver: null
   com.mistplay.loyaltyplay.dailyplay.DailyPlayCompleteActivity: null
   com.mistplay.loyaltyplay.game.InstallActivity: null
   com.mistplay.loyaltyplay.gamedetails.GameDetails: null
@@ -14,10 +18,26 @@ components:
   com.mistplay.loyaltyplay.services.MessengerService: null
   com.mistplay.loyaltyplay.services.OverlayService: null
   com.mistplay.loyaltyplay.services.UsageAccessService: null
+  com.mistplay.timetracking.services.NotificationService: null
+  com.mistplay.timetracking.services.TimeService: null
 variants:
   standard:
     sources:
       com.mistplay:loyaltyplay:
       - 0.2.19
+      - 0.2.20
+      - 0.2.21
+      - 0.2.22
+      - 0.3.1
+      - 0.3.2
+      - 0.3.3
+      - 0.3.3-playcus01
+      - 0.3.4
+      - 0.3.4-alpha01
+      - 0.3.4-playcus01
+      - 0.3.4-playcus02
+      - 0.3.5
+      - 0.3.6
+      - 0.3.7
     allOf:
     - class:com.mistplay.loyaltyplay.LoyaltyPlay

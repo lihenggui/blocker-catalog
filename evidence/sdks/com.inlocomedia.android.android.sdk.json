@@ -2,6 +2,59 @@
   "groups": [
     {
       "module": "com.inlocomedia.android:android-sdk",
+      "namespace": "in.ubee.android",
+      "declarations": [
+        "class:in.ubee.android.view.AdvertisementView",
+        "method:Lin/ubee/api/Ubee;->init(Landroid/content/Context;Lin/ubee/api/UbeeOptions;)V"
+      ],
+      "components": [
+        "component:activity:in.ubee.api.ads.AdActivity",
+        "component:service:in.ubee.api.location.LocationService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inlocomedia.android.ads.AdView": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.10.5": "7bba4476b6a23b08b0293045dc5ab013bc3654db780725aecce924442d3eeeff",
+        "1.10.6": "1a8619c893a2c576fca0ec46f4c33b7f8cc9ca4fbe91a0820eafa923691c33d6",
+        "1.10.7": "56a2d5339c430243d91b69084bd9867229683b84bd3889e9a465235b156dbd8f",
+        "1.10.8": "1c53a634440bf0ec89691306c3444debd8abc81b167350e7ecedba37206c72dc",
+        "1.10.9": "84d5ea204e20761229ee300e67b5b17979eee05df1b5b8dbced82fa2c84acc7d"
+      }
+    },
+    {
+      "module": "com.inlocomedia.android:android-sdk",
+      "namespace": "in.ubee.android",
+      "declarations": [
+        "class:in.ubee.android.view.AdvertisementView",
+        "method:Lin/ubee/api/Ubee;->init(Landroid/content/Context;Lin/ubee/api/UbeeOptions;)V"
+      ],
+      "components": [
+        "component:activity:in.ubee.api.InLocoMediaActivity",
+        "component:activity:in.ubee.api.ads.AdActivity",
+        "component:service:in.ubee.api.location.LocationService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inlocomedia.android.ads.AdView": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.11.0": "5ae2c8a69a70954e5d45b9b30df7624a44aad3df7de672a10c8c0267caeab4e2",
+        "1.11.1": "822bc045a1b3baa1a1b1a99784e075b1a69428786c2a18caa8243d87e20c0835",
+        "1.11.2": "65287637322c4bf9973c150029a5f8fbcc2444aa3555b8fa656afab94fc17df8",
+        "1.11.3": "dead6c50f10efebe2af6c0321b2faa6a0e706be01086686c3698483c40db096d",
+        "1.11.4": "34a7eae2e935f4bd94844ac103ed677a4e3e4b239ca27ce2497962a8993d0357",
+        "1.11.5": "fec4080979e4ecf27eb99e134915a6b739350f235bb5e3da17c2b8582357dc00",
+        "1.11.6": "597d5dac9ca4900d5264129abe2cc62ecfe714e9a80bbc0784526e45c12e21f3"
+      }
+    },
+    {
+      "module": "com.inlocomedia.android:android-sdk",
       "namespace": "com.inlocomedia.android",
       "declarations": [
         "class:com.inlocomedia.android.InLocoMedia",
