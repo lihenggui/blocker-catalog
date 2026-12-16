@@ -12,6 +12,12 @@ variants:
   standard:
     sources:
       com.tradplusad:tradplus-adcolony:
+      - 4.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.adcolony.AdcolonyBanner
+  standard-4bac75303b:
+    sources:
+      com.tradplusad:tradplus-adcolony:
       - 4.15.2.0.1
       - 4.15.2.10.1
       - 4.15.2.20.1
@@ -31,6 +37,8 @@ variants:
       - 4.15.8.20.1
       - 4.15.9.0.1
       - 4.16.0.0.1
-      - 4.66.4.42.1.1.100
     allOf:
     - class:com.tradplus.ads.adcolony.AdcolonyBanner
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/adcolony/AdColonyInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

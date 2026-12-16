@@ -14,3 +14,6 @@ variants:
       - 4.3.50
     allOf:
     - class:com.ironsource.adapters.facebook.FacebookAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/facebook/FacebookAdapter;->initSDK(Ljava/lang/String;)V

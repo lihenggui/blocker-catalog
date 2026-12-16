@@ -61,7 +61,20 @@ variants:
       - 4.2.0
       - 4.2.1
       - 4.2.3
+    allOf:
+    - class:com.blueshift.Blueshift
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V
+  standard-a49a4ee4de:
+    sources:
+      com.blueshift:android-sdk-x:
       - 4.2.4
       - 4.2.5
     allOf:
     - class:com.blueshift.Blueshift
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V
+    - route: explicit
+      entryPoint: instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;Lcom/blueshift/Blueshift$BlueshiftCallback;)V

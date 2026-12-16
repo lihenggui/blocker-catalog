@@ -4,7 +4,10 @@
       "module": "com.unflow:unflow-ui",
       "namespace": "com.unflow.androidsdk",
       "declarations": [
-        "class:com.unflow.androidsdk.UnflowSdk"
+        "class:com.unflow.androidsdk.UnflowSdk",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;)Lcom/unflow/androidsdk/UnflowSdk;",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;)Lcom/unflow/androidsdk/UnflowSdk;",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;Lcom/unflow/androidsdk/ui/activity/ActivityProvider;)Lcom/unflow/androidsdk/UnflowSdk;"
       ],
       "components": [
         "component:activity:com.unflow.androidsdk.screen.ScreenActivity",
@@ -19,7 +22,6 @@
         "1.12.1": "22d85d9abef3ad2426c3068dfca48323c62a4efb011c985c3578eeb9293ce008",
         "1.13.0": "7869471dfdd7f08c0cb90a74eb568972519399735614e861d2c5647204aa8e57",
         "1.13.1": "fffcdaaa59d25dd1d5f6c818b8abd14146b41b9f7f4ce1b08f33a3e3be618052",
-        "1.6.2": "614355ea5506800f78e052364ba0fc55726393811a9fc84b0741f3e44a28264f",
         "1.6.3": "9f3fce2577d4d9872eff312a5d07fcf0a855629c6c58a297e5f433ed9e9172dd",
         "1.7.0": "09a1e270fcc789cf014ed9b7944496b4d6ea835881a52248d0e50f6f96e1f198",
         "1.7.1": "09a1e270fcc789cf014ed9b7944496b4d6ea835881a52248d0e50f6f96e1f198",
@@ -116,20 +118,6 @@
         "1.13.1": {
           "classes": {
             "com.unflow.androidsdk.ui.layout.visual.VisualMultiLayoutKt$VisualMultiPageLayout$3$2": "0d1d5b34b8eb3a0a11ced9f09fb398f4fc18a47c0f049c976f9b5a2ab6e2b6fc"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/unflow/androidsdk/ui/layout/visual/VisualMultiLayoutKt$VisualMultiPageLayout$3$2;->emit(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "Lcom/unflow/androidsdk/event/EventTracker;->trackAnalyticsEvent(Ljava/lang/String;Ljava/util/Map;)V"
-              ]
-            }
-          ]
-        },
-        "1.6.2": {
-          "classes": {
-            "com.unflow.androidsdk.ui.layout.visual.VisualMultiLayoutKt$VisualMultiPageLayout$3$2": "978d75ae30453d8a575b53264bb6b5368fc2fcd508935598ad5a5ef5d3b6f981"
           },
           "paths": [
             {
@@ -245,7 +233,10 @@
       "module": "com.unflow:unflow-ui",
       "namespace": "com.unflow.androidsdk",
       "declarations": [
-        "class:com.unflow.androidsdk.UnflowSdk"
+        "class:com.unflow.androidsdk.UnflowSdk",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;)Lcom/unflow/androidsdk/UnflowSdk;",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;)Lcom/unflow/androidsdk/UnflowSdk;",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;Lcom/unflow/androidsdk/ui/activity/ActivityProvider;)Lcom/unflow/androidsdk/UnflowSdk;"
       ],
       "components": [
         "component:activity:com.unflow.androidsdk.PushScreenActivity",
@@ -331,6 +322,36 @@
             }
           ]
         }
+      }
+    },
+    {
+      "module": "com.unflow:unflow-ui",
+      "namespace": "com.unflow.androidsdk",
+      "declarations": [
+        "class:com.unflow.androidsdk.UnflowSdk",
+        "instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;Lcom/unflow/androidsdk/ui/activity/ActivityProvider;)Lcom/unflow/androidsdk/UnflowSdk;"
+      ],
+      "components": [
+        "component:activity:com.unflow.androidsdk.screen.ScreenActivity",
+        "component:activity:com.unflow.androidsdk.screen.presentation.FullscreenActivity",
+        "component:activity:com.unflow.androidsdk.screen.presentation.ModalActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unflow.androidsdk.ui.layout.visual.VisualMultiLayoutKt$VisualMultiPageLayout$3$2": "978d75ae30453d8a575b53264bb6b5368fc2fcd508935598ad5a5ef5d3b6f981"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/unflow/androidsdk/ui/layout/visual/VisualMultiLayoutKt$VisualMultiPageLayout$3$2;->emit(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/unflow/androidsdk/event/EventTracker;->trackAnalyticsEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.2": "614355ea5506800f78e052364ba0fc55726393811a9fc84b0741f3e44a28264f"
       }
     }
   ]

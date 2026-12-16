@@ -4,10 +4,34 @@
       "module": "com.adobe.marketing.mobile:edge",
       "namespace": "com.adobe.marketing.mobile.edge",
       "declarations": [
+        "class:com.adobe.marketing.mobile.edge.Datastream",
+        "method:Lcom/adobe/marketing/mobile/Edge;->registerExtension()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.marketing.mobile.EdgeExtension": "027cdd56887a089f74878cfb715f82eb991ce8caa2ab8daf221a288e433d3ffe"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/marketing/mobile/EdgeExtension;->processAndQueueEvent(Lcom/adobe/marketing/mobile/Event;)V",
+              "Lcom/adobe/marketing/mobile/services/HitQueuing;->queue(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.4.0": "6e1353948c1d34e240ff103a581eba0881dcf54229f99e9788dc8e992ed1d2af"
+      }
+    },
+    {
+      "module": "com.adobe.marketing.mobile:edge",
+      "namespace": "com.adobe.marketing.mobile.edge",
+      "declarations": [
         "class:com.adobe.marketing.mobile.edge.Datastream"
       ],
       "versions": {
-        "2.4.0": "6e1353948c1d34e240ff103a581eba0881dcf54229f99e9788dc8e992ed1d2af",
         "3.0.0": "63ba15ceb2035fb335a0d5a3baecc443ce13ea151fae29229305921f23ad5117",
         "3.0.1": "b09d8fac8a6532cdd0233460be7b09b1df354e9c77caa350159223f9c427c23b",
         "3.0.2": "6802036a4982addf53fc047c2892851c7a1a9a429d85f4e14270011346a7fc0e",
@@ -15,20 +39,6 @@
         "3.2.0": "fd87328b20c483f4940ee780fa6b9596ae8a66d659739cad2c89a4edb93870e7"
       },
       "behaviorByVersion": {
-        "2.4.0": {
-          "classes": {
-            "com.adobe.marketing.mobile.EdgeExtension": "027cdd56887a089f74878cfb715f82eb991ce8caa2ab8daf221a288e433d3ffe"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/adobe/marketing/mobile/EdgeExtension;->processAndQueueEvent(Lcom/adobe/marketing/mobile/Event;)V",
-                "Lcom/adobe/marketing/mobile/services/HitQueuing;->queue(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
-              ]
-            }
-          ]
-        },
         "3.0.0": {
           "classes": {
             "com.adobe.marketing.mobile.EdgeExtension": "ed6a4b06f9cd3641a57a3348837628b07f922af45d0bb8e59f660c8626fc3c3b"

@@ -15,3 +15,8 @@ variants:
       - 1.1.0
     allOf:
     - class:com.google.ads.mediation.topon.TopOnInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/topon/TopOnBaseAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/topon/TopOnInitializer;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

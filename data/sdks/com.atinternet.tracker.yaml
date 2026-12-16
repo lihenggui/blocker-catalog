@@ -12,3 +12,8 @@ variants:
       - 2.21.3
     allOf:
     - class:com.atinternet.tracker.Hit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/atinternet/tracker/ATInternet;->getTracker(Landroid/content/Context;Ljava/lang/String;)Lcom/atinternet/tracker/Tracker;
+    - route: explicit
+      entryPoint: instance:Lcom/atinternet/tracker/ATInternet;->getTracker(Landroid/content/Context;Ljava/lang/String;Ljava/util/HashMap;)Lcom/atinternet/tracker/Tracker;

@@ -4,12 +4,27 @@
       "module": "com.yandex.games:partners-sdk",
       "namespace": "com.yandex.games.partners.sdk",
       "declarations": [
-        "class:com.yandex.games.partners.sdk.GameActivity"
+        "class:com.yandex.games.partners.sdk.GameActivity",
+        "instance:Lcom/yandex/games/partners/sdk/core/GamesPartnersKit$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:com.yandex.games.partners.sdk.GameActivity",
         "component:activity:com.yandex.games.partners.sdk.GamesActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.23": "83d2b25abe8430ba66cf6242ea324285e1b0a2bd53cfbbdc41f4c2d5f06c8d5d",
         "0.0.24": "3393456eae6166d01cdf106ddce4ddf01abc3bdc743f47c0a032fe32a8861b9c",
@@ -24,7 +39,21 @@
         "0.0.33": "c0a4c06559d34c3e0ba74de990697c96fd366a0ad27b868422a7af055ebfcce5",
         "0.0.34": "0ea44a6510565d02ed6f03226df9e50630d7301824f732a7b006d9bc23a47679",
         "0.0.35": "e2c13c5c74696067c39bc314630a080cde3a090280bd95070c8b81dc4ce53c5e",
-        "0.0.36": "e8480852c3cf7cfa4f9fdf3f2964bbca59928d1bdf530e0c86e24b3468e08dd7",
+        "0.0.36": "e8480852c3cf7cfa4f9fdf3f2964bbca59928d1bdf530e0c86e24b3468e08dd7"
+      }
+    },
+    {
+      "module": "com.yandex.games:partners-sdk",
+      "namespace": "com.yandex.games.partners.sdk",
+      "declarations": [
+        "class:com.yandex.games.partners.sdk.GameActivity",
+        "instance:Lcom/yandex/games/partners/sdk/core/GamesPartnersKit$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/yandex/games/partners/sdk/ads/AdvertConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.yandex.games.partners.sdk.GameActivity",
+        "component:activity:com.yandex.games.partners.sdk.GamesActivity"
+      ],
+      "versions": {
         "0.0.37": "13efccb5797721bb0b762569651a201b8d31e905ba3031032aa226c509662fc4",
         "0.0.38": "c1399c0b08e6835892a7e8f8a8a2656d95199b316d25d8bae8147ded4edab00e",
         "0.0.39": "9088bbcc916464cbe97f2ab3cd13acbd8599c50f3cbfe928c3ea038831e2e5d4",
@@ -33,202 +62,6 @@
         "0.0.42": "0e83ab01783d32870aac53820c0402157c1093af4f7a411fa3c5b16d7742d84a"
       },
       "behaviorByVersion": {
-        "0.0.23": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.24": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.25": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.26": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.27": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.28": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.29": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.30": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.31": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.32": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.33": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.34": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.35": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
-        "0.0.36": {
-          "classes": {
-            "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdControlAdvertKitJs;->showRewardedVideo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lcom/yandex/games/partners/sdk/ads/NativeAdController;->showRewardedAdv(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
-              ]
-            }
-          ]
-        },
         "0.0.37": {
           "classes": {
             "com.yandex.games.partners.sdk.ads.NativeAdControlAdvertKitJs": "1f3229a0de25d5c7d79c8d0499d73fca66ac42ad30ae00521fa2e23207dace15"

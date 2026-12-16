@@ -12,3 +12,8 @@ variants:
       - 3.7.1.51
     allOf:
     - class:com.google.ads.mediation.bidmachine.BidMachineAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/bidmachine/BidMachineAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/bidmachine/waterfall/BidMachineWaterfallAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

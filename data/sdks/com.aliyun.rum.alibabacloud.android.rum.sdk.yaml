@@ -43,3 +43,14 @@ variants:
       - 2.3.0-alpha.1
     allOf:
     - class:com.alibabacloud.rum.AlibabaCloudRum
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/alibabacloud/rum/AlibabaCloudRum;->start()Lcom/alibabacloud/rum/AlibabaCloudRum;
+    - route: explicit
+      entryPoint: instance:Lcom/alibabacloud/rum/AlibabaCloudRum;->start(Landroid/content/Context;)Lcom/alibabacloud/rum/AlibabaCloudRum;
+    - route: explicit
+      entryPoint: instance:Lcom/alibabacloud/rum/AlibabaCloudRum;->startSync()Lcom/alibabacloud/rum/AlibabaCloudRum;
+    - route: explicit
+      entryPoint: method:Lcom/alibabacloud/rum/android/sdk/AlibabaCloudRum;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/alibabacloud/rum/android/sdk/AlibabaCloudRum;->start(Ljava/lang/String;Ljava/lang/String;)V

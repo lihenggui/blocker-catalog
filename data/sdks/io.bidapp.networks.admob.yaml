@@ -18,3 +18,6 @@ variants:
       - 2.3.5
     allOf:
     - class:io.bidapp.networks.admob.BIDAdmobSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/admob/BIDAdmobSDK;->initializeSDK(Landroid/content/Context;)V

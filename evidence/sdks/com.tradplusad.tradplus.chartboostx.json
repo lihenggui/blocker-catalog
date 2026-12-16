@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-chartboostx",
       "namespace": "com.tradplus.ads.chartboostx",
       "declarations": [
-        "class:com.tradplus.ads.chartboostx.ChartboostInterstitial"
+        "class:com.tradplus.ads.chartboostx.ChartboostInterstitial",
+        "instance:Lcom/tradplus/ads/chartboostx/CBInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "15.15.9.0.1": "e1a849587575283f6423569c830da0110b4b377e07beaec51ec554291f8d3c4f",
@@ -25,8 +26,7 @@
         "15.16.8.20.1": "bb7b0fd74473b3f4f52d4aa910592627ffb086596b2e979e3125db30c1f4ef20",
         "15.16.8.30.1": "b91dea66e9b1c57e19fb5191cd7c3e5d3614db4758c14e899720d226a7690a14",
         "15.16.8.40.1": "b7b76917ce9ef6183f8258fd1174fc976fda3e03460b6388e18f5ff7432c18cf",
-        "15.16.9.0.1": "a8c3571c5449e378c2bf8136eb05f3fb2bb0ebfa71949a59ef6dbbc09e9c4c01",
-        "15.66.4.42.1.1.100": "b48872937a439ae801f325d8458a0f9c13f048a2e2b3ca96448e29b8cc644ea4"
+        "15.16.9.0.1": "a8c3571c5449e378c2bf8136eb05f3fb2bb0ebfa71949a59ef6dbbc09e9c4c01"
       },
       "behaviorByVersion": {
         "15.15.9.0.1": {
@@ -294,21 +294,31 @@
               ]
             }
           ]
-        },
-        "15.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.chartboostx.ChartboostInterstitial": "2d34ceb51bf97e714a912093dcacf1daed0b50026e552608a55e2030f5f1bc59"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/chartboostx/ChartboostInterstitial;->showAd()V",
-                "Lcom/chartboost/sdk/Chartboost;->showInterstitial(Ljava/lang/String;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-chartboostx",
+      "namespace": "com.tradplus.ads.chartboostx",
+      "declarations": [
+        "class:com.tradplus.ads.chartboostx.ChartboostInterstitial"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.chartboostx.ChartboostInterstitial": "2d34ceb51bf97e714a912093dcacf1daed0b50026e552608a55e2030f5f1bc59"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/chartboostx/ChartboostInterstitial;->showAd()V",
+              "Lcom/chartboost/sdk/Chartboost;->showInterstitial(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "15.66.4.42.1.1.100": "b48872937a439ae801f325d8458a0f9c13f048a2e2b3ca96448e29b8cc644ea4"
       }
     }
   ]

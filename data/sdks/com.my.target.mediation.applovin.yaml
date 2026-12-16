@@ -15,3 +15,6 @@ variants:
       - 11.2.2.0
     allOf:
     - class:com.my.target.mediation.applovin.AppLovinRewardedAdAdapter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/my/target/mediation/applovin/AppLovinMediationHelper;->initialize(Lcom/my/target/mediation/MediationAdConfig;Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V

@@ -18,3 +18,6 @@ variants:
       - 2.3.5
     allOf:
     - class:io.bidapp.networks.pangle.BIDPangleSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/pangle/BIDPangleSDK;->initializeSDK(Landroid/content/Context;)V

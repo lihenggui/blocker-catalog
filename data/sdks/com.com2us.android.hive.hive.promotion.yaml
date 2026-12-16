@@ -35,3 +35,6 @@ variants:
       - 26.7.0
     allOf:
     - class:com.hive.promotion.PromotionImpl
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.hive.promotion.PromotionInitializer

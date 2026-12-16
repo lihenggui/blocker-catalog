@@ -25,11 +25,30 @@ variants:
       - 2.8.3
       - 2.8.4
       - 2.8.5
+    allOf:
+    - class:com.storify.android_sdk.StorifyMe
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/storify/android_sdk/StorifyMe$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/storify/android_sdk/StorifyMeEnv;Ljava/lang/String;Ljava/util/List;)V
+  standard-65ac4259b2:
+    sources:
+      com.storifyme.sdk:android-sdk:
       - 3.0.0-beta.1
       - 3.0.0-beta.2
+    allOf:
+    - class:com.storify.android_sdk.StorifyMe
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/storify/android_sdk/StorifyMe$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/storify/android_sdk/StorifyMeEnv;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+  standard-855a19b1c7:
+    sources:
+      com.storifyme.sdk:android-sdk:
       - 3.0.0-beta.3
     allOf:
     - class:com.storify.android_sdk.StorifyMe
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/storify/android_sdk/StorifyMe;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/storify/android_sdk/b;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
   standard-storify-me-init:
     sources:
       com.storifyme.sdk:android-sdk:

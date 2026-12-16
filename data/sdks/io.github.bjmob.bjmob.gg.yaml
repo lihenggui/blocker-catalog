@@ -15,3 +15,8 @@ variants:
       - 0.0.12
     allOf:
     - class:com.bjmob.supplier.gg.GGUtils
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/bjmob/supplier/gg/GGNativeExpressAdapter;->initSDK()V
+    - route: explicit
+      entryPoint: instance:Lcom/bjmob/supplier/gg/GGRewardVideoAdapter;->initSDK()V

@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-tapjoy",
       "namespace": "com.tradplus.ads.tapjoy",
       "declarations": [
-        "class:com.tradplus.ads.tapjoy.TapJoyOfferWall"
+        "class:com.tradplus.ads.tapjoy.TapJoyOfferWall",
+        "instance:Lcom/tradplus/ads/tapjoy/TapjoyInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "6.15.9.0.1": "565695eaef86e5daeb91a4721a0f4dbe2af8eeb73035b2bd613d32db290e6768",
@@ -25,8 +26,7 @@
         "6.16.8.20.1": "55e1a163d2c20466ec5ca73effddca92215b5d9064771e09d80a1fd0c4ed48c3",
         "6.16.8.30.1": "fddb69453814d85a59344e2ecfec393d10de1a1477161710dc8bbd997b4e74f2",
         "6.16.8.40.1": "42f8caa6675c095cda00e3f34ee8ce684bf4009d6c33a7879adef05b8e85fe24",
-        "6.16.9.0.1": "d107667c846f179a09fb223901bbe91592be30a368c7e948ef0bcb6263b595de",
-        "6.66.4.42.1.1.100": "6f77147f6a9dd59a0dcf729bd4438bd232d0b6c66f2c51a4626947fad73e54d2"
+        "6.16.9.0.1": "d107667c846f179a09fb223901bbe91592be30a368c7e948ef0bcb6263b595de"
       },
       "behaviorByVersion": {
         "6.15.9.0.1": {
@@ -294,21 +294,31 @@
               ]
             }
           ]
-        },
-        "6.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.tapjoy.TapJoyOfferWall": "d9ab69cf662d22e719e4f2af225e6e9cb06363d690f1dde0c650375ee211a3de"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/tapjoy/TapJoyOfferWall;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
-                "Lcom/tapjoy/TJPlacement;->requestContent()V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-tapjoy",
+      "namespace": "com.tradplus.ads.tapjoy",
+      "declarations": [
+        "class:com.tradplus.ads.tapjoy.TapJoyOfferWall"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.tapjoy.TapJoyOfferWall": "d9ab69cf662d22e719e4f2af225e6e9cb06363d690f1dde0c650375ee211a3de"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/tapjoy/TapJoyOfferWall;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/tapjoy/TJPlacement;->requestContent()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.66.4.42.1.1.100": "6f77147f6a9dd59a0dcf729bd4438bd232d0b6c66f2c51a4626947fad73e54d2"
       }
     }
   ]

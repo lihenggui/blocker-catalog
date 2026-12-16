@@ -19,6 +19,9 @@ variants:
       - 2.0.0-beta07
     allOf:
     - class:com.machbird.library.MachBirdSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.machbird.library.MachBirdInitProvider
   standard:
     sources:
       com.machbird:machbird-account:
@@ -43,3 +46,6 @@ variants:
     - class:com.machbird.library.BaseMachBirdSDK
     - class:com.machbird.library.MachBirdSDK
     - class:com.machbird.library.MachbirdSDKJSAPI
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.machbird.library.MachBirdInitProvider

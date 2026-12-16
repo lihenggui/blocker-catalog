@@ -15,3 +15,6 @@ variants:
       - 2.4.5
     allOf:
     - class:io.bidapp.networks.inmobi.BIDInMobiSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/inmobi/BIDInMobiSDK;->initializeSDK(Landroid/content/Context;)V

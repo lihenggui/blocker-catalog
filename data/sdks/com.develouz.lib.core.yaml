@@ -18,6 +18,16 @@ variants:
     sources:
       com.develouz.lib:core:
       - 1.0.0
+    allOf:
+    - class:com.develouz.lib.Downloader
+  standard-7b925a7790:
+    sources:
+      com.develouz.lib:core:
       - 2.0.0
     allOf:
     - class:com.develouz.lib.Downloader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/develouz/ads/DevelouzAds;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/develouz/ads/DevelouzAds;->initialize(Landroid/content/Context;I)V

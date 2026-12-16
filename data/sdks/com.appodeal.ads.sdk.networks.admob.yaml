@@ -15,3 +15,6 @@ variants:
       - 3.0.1.1
     allOf:
     - class:com.appodeal.ads.adapters.admob.AdmobNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/admob/unified/UnifiedAdmobNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

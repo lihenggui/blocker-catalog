@@ -18,3 +18,6 @@ variants:
       - 2.3.0
     allOf:
     - class:io.bidapp.networks.bigoads.BIDBigoAdsSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/bigoads/BIDBigoAdsSDK;->initializeSDK(Landroid/content/Context;)V

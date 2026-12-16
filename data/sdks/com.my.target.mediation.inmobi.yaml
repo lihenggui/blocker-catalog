@@ -18,3 +18,6 @@ variants:
       - 9.1.9.1
     allOf:
     - class:com.my.target.mediation.inmobi.InMobiNativeAdAdapter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/my/target/mediation/inmobi/InMobiAdsHelper;->init(Landroid/content/Context;Lcom/my/target/mediation/MediationAdConfig;Lcom/inmobi/sdk/SdkInitializationListener;)V

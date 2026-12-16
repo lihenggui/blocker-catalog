@@ -16,9 +16,7 @@
       ],
       "versions": {
         "1.0.0-beta12": "7ccbcffec486e9172fed28ef8cdacd9c52855c676f72715bfb8e19853cf2b1b0",
-        "1.0.0-beta13": "0a06e7f0b52db88b4b0376dd5430fd26c4823cd01a3df414139371f2966576d5",
-        "1.0.0-beta14": "4357f48eb67b55374fa232436f90e4e15165945b0ad6acdf2e11782b60975f82",
-        "1.0.0-beta15": "157a61f8451980e76cc9fc4627a1047313936a1903b6a3c0232a3846271deff0"
+        "1.0.0-beta13": "0a06e7f0b52db88b4b0376dd5430fd26c4823cd01a3df414139371f2966576d5"
       },
       "behaviorByVersion": {
         "1.0.0-beta12": {
@@ -48,7 +46,30 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "io.github.wonderandroid:wonderad-cn-common",
+      "namespace": "com.wonder.cn.common",
+      "declarations": [
+        "class:com.wonder.cn.common.sdk.WonderCommonSdk",
+        "instance:Lcom/wonder/cn/common/WonderSDKImpl;->init()V",
+        "instance:Lcom/wonder/cn/common/WonderSDKImpl;->initAfterPrivacy()V"
+      ],
+      "components": [
+        "component:activity:com.wonder.cn.common.view.AuthActivity",
+        "component:activity:com.wonder.cn.common.view.BrowserActivity",
+        "component:activity:com.wonder.cn.common.view.MinorTipsActivity",
+        "component:activity:com.wonder.cn.common.view.NetErrorActivity",
+        "component:activity:com.wonder.cn.common.view.PrivacyActivity",
+        "component:activity:com.wonder.cn.common.view.PrivacyRetainActivity"
+      ],
+      "versions": {
+        "1.0.0-beta14": "4357f48eb67b55374fa232436f90e4e15165945b0ad6acdf2e11782b60975f82",
+        "1.0.0-beta15": "157a61f8451980e76cc9fc4627a1047313936a1903b6a3c0232a3846271deff0"
+      },
+      "behaviorByVersion": {
         "1.0.0-beta14": {
           "classes": {
             "com.wonder.cn.common.sdk.WonderCommonSdk": "02fb6b651c85e62f530a0385156384de773dce592ab32bb955a74ed7e171c520"
@@ -83,7 +104,9 @@
       "module": "io.github.wonderandroid:wonderad-cn-common",
       "namespace": "com.wonder.cn.common",
       "declarations": [
-        "class:com.wonder.cn.common.sdk.WonderCommonSdk"
+        "class:com.wonder.cn.common.sdk.WonderCommonSdk",
+        "instance:Lcom/wonder/cn/common/WonderSDKImpl;->init()V",
+        "instance:Lcom/wonder/cn/common/WonderSDKImpl;->initAfterPrivacy()V"
       ],
       "components": [
         "component:activity:com.wonder.cn.common.view.AuthActivity",
@@ -253,7 +276,9 @@
       "module": "io.github.wonderandroid:wonderad-cn-common",
       "namespace": "com.wonder.cn.common",
       "declarations": [
-        "class:com.wonder.cn.common.sdk.WonderCommonSdk"
+        "class:com.wonder.cn.common.sdk.WonderCommonSdk",
+        "instance:Lcom/wonder/cn/common/WonderSDKImpl;->init()V",
+        "instance:Lcom/wonder/cn/common/WonderSDKImpl;->initAfterPrivacy()V"
       ],
       "components": [
         "component:activity:com.wonder.cn.common.view.AuthActivity",

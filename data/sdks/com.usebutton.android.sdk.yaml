@@ -23,3 +23,8 @@ variants:
       - 7.2.0
     allOf:
     - class:com.usebutton.sdk.Button
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/usebutton/sdk/Button;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/usebutton/sdk/Button;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/usebutton/sdk/Button$OnConfigureListener;)V

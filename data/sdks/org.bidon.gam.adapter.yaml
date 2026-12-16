@@ -15,3 +15,6 @@ variants:
       - 25.5.0.0
     allOf:
     - class:org.bidon.gam.GamAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/gam/GamAdapter;->init(Landroid/content/Context;Lorg/bidon/gam/GamInitParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

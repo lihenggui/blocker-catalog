@@ -50,3 +50,8 @@ variants:
       - 23.25.0
     allOf:
     - class:com.stripe.android.Stripe
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/stripe/android/PaymentConfiguration;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/stripe/android/PaymentConfiguration;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

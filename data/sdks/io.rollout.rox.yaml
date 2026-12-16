@@ -15,7 +15,6 @@ variants:
   standard:
     sources:
       io.rollout.rox:rox-android:
-      - 4.6.0
       - 4.6.1
       - 4.6.2
       - 4.6.3
@@ -24,19 +23,62 @@ variants:
       - 4.8.1
       - 4.9.1
       - 5.0.1
-      - 5.0.12
-      - 5.0.13
       - 5.0.4
       - 5.0.5
       - 5.0.6
       - 5.0.7
       - 5.0.8
-      - 6.0.0
-      - 6.0.1
-      - 6.1.0
-      - 6.1.1
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/client/RoxOptions;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;Lio/rollout/android/client/RoxOptions;)V
+  standard-22784936a6:
+    sources:
+      io.rollout.rox:rox-android:
+      - 4.6.0
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/client/RoxOptions;)V
+  standard-73a4cfee84:
+    sources:
       io.rollout:rox:
       - 0.0.29
       - 0.0.31
     allOf:
     - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/SDKOptions;)V
+  standard-a6f2fa1a1d:
+    sources:
+      io.rollout.rox:rox-android:
+      - 5.0.12
+      - 5.0.13
+      - 6.0.0
+      - 6.0.1
+      - 6.1.0
+      - 6.1.1
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/client/RoxOptions;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;Lio/rollout/android/client/RoxOptions;)Ljava/util/concurrent/Future;

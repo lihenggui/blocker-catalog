@@ -37,3 +37,8 @@ variants:
       - 1.11.9
     allOf:
     - class:com.jetbeep.JetBeepSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/jetbeep/JetBeepSDK;->init(Landroid/app/Application;Ljava/lang/String;Lcom/jetbeep/OfflineConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/jetbeep/JetBeepSDK;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/jetbeep/JetBeepRegistrationType;Z)V

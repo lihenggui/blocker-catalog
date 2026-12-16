@@ -15,3 +15,6 @@ variants:
       - 4.4.0.0
     allOf:
     - class:com.azerion.bluestack.mediation.BlueStackAdMobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/azerion/bluestack/mediation/AdMobAdapterInitializer;->initialize(Landroid/content/Context;Lcom/mngads/config/AdapterInitConfig;)Lkotlinx/coroutines/flow/Flow;

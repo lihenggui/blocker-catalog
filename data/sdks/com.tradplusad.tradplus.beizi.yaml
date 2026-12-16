@@ -15,3 +15,6 @@ variants:
       - 58.14.0.0.1
     allOf:
     - class:com.tradplus.ads.beizi.BeiziInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/beizi/BeiziInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

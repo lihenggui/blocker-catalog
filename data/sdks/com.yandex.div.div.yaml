@@ -12,3 +12,8 @@ variants:
       - 32.6.0
     allOf:
     - class:com.yandex.div.core.DivKit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/div/core/DivKit$Companion;->configure(Lcom/yandex/div/core/DivKitConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/yandex/div/core/DivKit;->configure(Lcom/yandex/div/core/DivKitConfiguration;)V

@@ -37,6 +37,11 @@ variants:
       - 1.3.2
     allOf:
     - class:com.izooto.iZooto
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/izooto/iZooto$Builder;->build()V
+    - route: explicit
+      entryPoint: method:Lcom/izooto/iZooto;->initialize(Landroid/content/Context;)Lcom/izooto/iZooto$Builder;
   api-5dcd8c9079-lcom-izooto-i-zooto-initialize:
     sources:
       com.izooto:power-push:

@@ -12,3 +12,6 @@ variants:
       - 28.14.0.10.1
     allOf:
     - class:com.tradplus.startapp.StartAppInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/startapp/StartAppInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

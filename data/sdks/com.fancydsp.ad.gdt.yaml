@@ -39,3 +39,6 @@ variants:
       - 2.0.2-r
     allOf:
     - class:com.ptg.gdt.provider.GdtProvider
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ptg/gdt/provider/GdtProvider;->init(Landroid/content/Context;)V

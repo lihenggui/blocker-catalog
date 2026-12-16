@@ -13,6 +13,9 @@ variants:
       - v4.8.0-1.0
     allOf:
     - class:com.consoliads.mediation.adcolony.CAAdColonyManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/adcolony/CAAdColonyManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Z)V
   standard-initialize:
     sources:
       com.consoliads:adcolony-mediation:

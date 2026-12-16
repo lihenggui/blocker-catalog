@@ -13,6 +13,12 @@ variants:
   standard:
     sources:
       io.github.mediastream:mediastreamplatformsdkandroid:
+      - 9.4.16
+    allOf:
+    - class:am.mediastre.mediastreamplatformsdkandroid.MediastreamPlayer
+  standard-73140cd9b6:
+    sources:
+      io.github.mediastream:mediastreamplatformsdkandroid:
       - 11.3.0-dev.10
       - 11.3.0-dev.9
       - 11.4.0
@@ -33,6 +39,8 @@ variants:
       - 11.6.0-dev.16
       - 11.6.0-dev.17
       - 11.6.0-dev.20
-      - 9.4.16
     allOf:
     - class:am.mediastre.mediastreamplatformsdkandroid.MediastreamPlayer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lam/mediastre/mediastreamplatformsdkandroid/analytics/comscore/ComscoreAnalyticsManager;->initialize(Lam/mediastre/mediastreamplatformsdkandroid/model/config/Comscore;Ljava/util/HashMap;Lam/mediastre/mediastreamplatformsdkandroid/model/config/ConfigMain;Ljava/lang/String;)V

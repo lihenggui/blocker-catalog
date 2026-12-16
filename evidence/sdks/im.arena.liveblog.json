@@ -4,7 +4,8 @@
       "module": "im.arena:liveblog",
       "namespace": "im.arena.liveblog",
       "declarations": [
-        "class:im.arena.liveblog.LiveBlog"
+        "class:im.arena.liveblog.LiveBlog",
+        "instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;)V"
       ],
       "versions": {
         "1.12.0": "9949213a0d05cb95bef2d62d03e98da2b2c8606199361981bf49c9d0535e3ce2",
@@ -12,14 +13,7 @@
         "1.14.0": "cc8f504a6e6985b8d9c5bb4b842d8ade88720f48da1ac669802cde0fe6c061cd",
         "1.14.1": "2e1a9ef4d76ba0ba277328910a76142694dc731cc1220b41bf9fdec8044a4b92",
         "1.15.0": "f9695b7b38bec9fe2df1fccb36e2b60892e86c573c1497714446dce364c36ca7",
-        "1.16.0": "4c3e434a53c31ffaa3781374037aa400295c473ff8accbe067b2832ecf50ff64",
-        "1.17.0": "b94ffb3a8abe18edbba04bfef3f8abc7ad38a49061260494232bf1753f252144",
-        "1.18.0": "d59d27722bbe1f9b7b2c2876e062f09754afafe644af2fc81db009c28c0f9a85",
-        "1.19.0": "8db4ba4c902a922ccbc1ba09e5fa7048b49e34be4383654ee13de96c2c36336f",
-        "1.20.0": "30e13565ed4801faae4c12345d3522bf25fc7df87e8baa9f4b78d2d4879c739a",
-        "1.21.0": "efeca59b9f5c0b32094250985a6e33fde8324690bfcece3f16c86d994278ade6",
-        "1.22.0": "46a3a190fb7e70467415a0ed4bec4fb8d9206d6bd1549b4f04864489940388d9",
-        "1.23.0": "bd61d794898847f4fb16dcab00f7bf9cdf5ec6f820acb56ff35760a3327a50eb"
+        "1.16.0": "4c3e434a53c31ffaa3781374037aa400295c473ff8accbe067b2832ecf50ff64"
       },
       "behaviorByVersion": {
         "1.12.0": {
@@ -124,57 +118,28 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "im.arena:liveblog",
+      "namespace": "im.arena.liveblog",
+      "declarations": [
+        "class:im.arena.liveblog.LiveBlog",
+        "instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;Lim/arena/realtimedata/Environment;)V"
+      ],
+      "versions": {
+        "1.17.0": "b94ffb3a8abe18edbba04bfef3f8abc7ad38a49061260494232bf1753f252144",
+        "1.20.0": "30e13565ed4801faae4c12345d3522bf25fc7df87e8baa9f4b78d2d4879c739a",
+        "1.21.0": "efeca59b9f5c0b32094250985a6e33fde8324690bfcece3f16c86d994278ade6",
+        "1.22.0": "46a3a190fb7e70467415a0ed4bec4fb8d9206d6bd1549b4f04864489940388d9",
+        "1.23.0": "bd61d794898847f4fb16dcab00f7bf9cdf5ec6f820acb56ff35760a3327a50eb"
+      },
+      "behaviorByVersion": {
         "1.17.0": {
           "classes": {
             "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": null,
             "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": "2788190362ea60b6e62eba69e6f07d2ddca79e7cf2585d399b0b6923c0dd23cf",
-            "im.arena.liveblog.LiveBlogViewHolderPollCard": "e22785c0ef52a659f734c3881892b0e8fba5b4016c85dbfe877136e31777a0c3"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lim/arena/liveblog/LiveBlog$onItemClick$$inlined$let$lambda$1;->run()V",
-                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lim/arena/liveblog/LiveBlogViewHolderPollCard;->bind(Lim/arena/realtimedata/model/Posts;)V",
-                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            }
-          ]
-        },
-        "1.18.0": {
-          "classes": {
-            "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": null,
-            "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": "6b4e3205b8b0dfa32bdd0c48183a87b46338c1844eac636084bbcfe70b48d121",
-            "im.arena.liveblog.LiveBlogViewHolderPollCard": "e22785c0ef52a659f734c3881892b0e8fba5b4016c85dbfe877136e31777a0c3"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lim/arena/liveblog/LiveBlog$onItemClick$$inlined$let$lambda$1;->run()V",
-                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lim/arena/liveblog/LiveBlogViewHolderPollCard;->bind(Lim/arena/realtimedata/model/Posts;)V",
-                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            }
-          ]
-        },
-        "1.19.0": {
-          "classes": {
-            "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": null,
-            "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": "b7fb410da2848137e796ff31eef9cb3511edc136534c1e0838e4f4bf4a14b41f",
             "im.arena.liveblog.LiveBlogViewHolderPollCard": "e22785c0ef52a659f734c3881892b0e8fba5b4016c85dbfe877136e31777a0c3"
           },
           "paths": [
@@ -292,7 +257,68 @@
       "module": "im.arena:liveblog",
       "namespace": "im.arena.liveblog",
       "declarations": [
-        "class:im.arena.liveblog.LiveBlog"
+        "class:im.arena.liveblog.LiveBlog",
+        "instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;Lim/arena/commons/LogLevel;Lim/arena/realtimedata/Environment;)V"
+      ],
+      "versions": {
+        "1.18.0": "d59d27722bbe1f9b7b2c2876e062f09754afafe644af2fc81db009c28c0f9a85",
+        "1.19.0": "8db4ba4c902a922ccbc1ba09e5fa7048b49e34be4383654ee13de96c2c36336f"
+      },
+      "behaviorByVersion": {
+        "1.18.0": {
+          "classes": {
+            "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": null,
+            "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": "6b4e3205b8b0dfa32bdd0c48183a87b46338c1844eac636084bbcfe70b48d121",
+            "im.arena.liveblog.LiveBlogViewHolderPollCard": "e22785c0ef52a659f734c3881892b0e8fba5b4016c85dbfe877136e31777a0c3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lim/arena/liveblog/LiveBlog$onItemClick$$inlined$let$lambda$1;->run()V",
+                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lim/arena/liveblog/LiveBlogViewHolderPollCard;->bind(Lim/arena/realtimedata/model/Posts;)V",
+                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
+              ]
+            }
+          ]
+        },
+        "1.19.0": {
+          "classes": {
+            "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": null,
+            "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": "b7fb410da2848137e796ff31eef9cb3511edc136534c1e0838e4f4bf4a14b41f",
+            "im.arena.liveblog.LiveBlogViewHolderPollCard": "e22785c0ef52a659f734c3881892b0e8fba5b4016c85dbfe877136e31777a0c3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lim/arena/liveblog/LiveBlog$onItemClick$$inlined$let$lambda$1;->run()V",
+                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lim/arena/liveblog/LiveBlogViewHolderPollCard;->bind(Lim/arena/realtimedata/model/Posts;)V",
+                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "im.arena:liveblog",
+      "namespace": "im.arena.liveblog",
+      "declarations": [
+        "class:im.arena.liveblog.LiveBlog",
+        "instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:im.arena.liveblog.seeall.SeeAll"
@@ -301,9 +327,7 @@
         "1.24.0": "19597e525be7209295ac4b7c3e53d76e872f40fca0e2250dc37c406b69ac5126",
         "1.25.0": "e12c5141e2db519eeca2d78ceaac1fab86ebbb85a4bebad94355a9e4f17f4671",
         "1.26.0": "52c402ce873467c3449ce73a337ba27788c646ce9a6031cc0febdf2f94d2da9f",
-        "1.28.0": "c909d2095c99e4abd7b11ca99539278684d65d2a45c72090cad6b3fdb65b23c7",
-        "1.29.0": "98f44d2fa51b4b6a13a73a13f10b2b40acc2a057a81499b7b4a59990d22f4dc9",
-        "1.30.0": "156a0eeb8987f5c56c227b80e574d1bee842da9bd0c3501eda56a9b73728104e"
+        "1.28.0": "c909d2095c99e4abd7b11ca99539278684d65d2a45c72090cad6b3fdb65b23c7"
       },
       "behaviorByVersion": {
         "1.24.0": {
@@ -369,39 +393,38 @@
               ]
             }
           ]
-        },
-        "1.29.0": {
-          "classes": {
-            "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": "ea4df19e2d0ac2517ecfe9aaa67e82b914bb9ad5323445ba8b61b38be9af12ae",
-            "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": null,
-            "im.arena.liveblog.LiveBlogViewHolderPollCard": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lim/arena/liveblog/LiveBlog$observePlayerVote$$inlined$observe$1;->onChanged(Ljava/lang/Object;)V",
-                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            }
-          ]
-        },
-        "1.30.0": {
-          "classes": {
-            "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": "ea4df19e2d0ac2517ecfe9aaa67e82b914bb9ad5323445ba8b61b38be9af12ae",
-            "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": null,
-            "im.arena.liveblog.LiveBlogViewHolderPollCard": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lim/arena/liveblog/LiveBlog$observePlayerVote$$inlined$observe$1;->onChanged(Ljava/lang/Object;)V",
-                "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "im.arena:liveblog",
+      "namespace": "im.arena.liveblog",
+      "declarations": [
+        "class:im.arena.liveblog.LiveBlog",
+        "instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:im.arena.liveblog.seeall.SeeAll"
+      ],
+      "behavior": {
+        "classes": {
+          "im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1": "ea4df19e2d0ac2517ecfe9aaa67e82b914bb9ad5323445ba8b61b38be9af12ae",
+          "im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1": null,
+          "im.arena.liveblog.LiveBlogViewHolderPollCard": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lim/arena/liveblog/LiveBlog$observePlayerVote$$inlined$observe$1;->onChanged(Ljava/lang/Object;)V",
+              "Lim/arena/analytics/Analytics;->track(Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.29.0": "98f44d2fa51b4b6a13a73a13f10b2b40acc2a057a81499b7b4a59990d22f4dc9",
+        "1.30.0": "156a0eeb8987f5c56c227b80e574d1bee842da9bd0c3501eda56a9b73728104e"
       }
     }
   ]

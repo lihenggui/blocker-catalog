@@ -51,3 +51,8 @@ variants:
       - 4.8.1
     allOf:
     - class:com.selligent.sdk.SMManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/selligent/sdk/SMManager;->start(Lcom/selligent/sdk/SMSettings;)V
+    - route: explicit
+      entryPoint: instance:Lcom/selligent/sdk/SMManager;->start(Lcom/selligent/sdk/SMSettings;Landroid/app/Application;)V

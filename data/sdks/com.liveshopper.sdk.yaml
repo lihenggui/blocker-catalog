@@ -18,3 +18,8 @@ variants:
     allOf:
     - class:com.liveshopper.sdk.LiveShopperSDK
     - class:com.liveshopper.sdk.internal.services.TrackingService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/liveshopper/sdk/LiveShopper;->initialize(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/liveshopper/sdk/LiveShopperSDK;->initialize(Ljava/lang/String;)V

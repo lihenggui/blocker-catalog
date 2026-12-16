@@ -61,6 +61,9 @@ variants:
       - 3.3.0
     allOf:
     - class:spotIm.core.SpotImSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:LspotIm/core/SpotImSdkManager;->initSDK(Ljava/lang/String;)V
   standard-init:
     sources:
       io.github.spotim.rn:spotim-core:

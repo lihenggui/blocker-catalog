@@ -9,41 +9,53 @@
       "components": [
         "component:activity:com.develouz.lib.GoogleSpeech"
       ],
-      "versions": {
-        "1.0.0": "7265e94cc43c190c1da6228f5a733069e3773e204b80c21d3597e0be8027e40b",
-        "2.0.0": "4b6a5b91611eaff47440bd06e24658387c85ac5827bd7155d095d560c665a1df"
-      },
-      "behaviorByVersion": {
-        "1.0.0": {
-          "classes": {
-            "com.develouz.ad.b": "a0e55c26dc930af514620811a7abd273c6c7379d13606e07225dd5d0022f5131",
-            "com.develouz.ads.DevelouzAds": null
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/develouz/ad/b;->loadBanner()V",
-                "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
-              ]
-            }
-          ]
+      "behavior": {
+        "classes": {
+          "com.develouz.ad.b": "a0e55c26dc930af514620811a7abd273c6c7379d13606e07225dd5d0022f5131",
+          "com.develouz.ads.DevelouzAds": null
         },
-        "2.0.0": {
-          "classes": {
-            "com.develouz.ad.b": null,
-            "com.develouz.ads.DevelouzAds": "b2f044efb942a9177873d1f9ed9c68efd91fbbcb42885e0297e1d49c610d2b56"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/develouz/ads/DevelouzAds;->loadRewarded(Lcom/develouz/ads/AdCallback;)V",
-                "Lcom/develouz/ads/AdDesign;->loadRewarded(Lcom/develouz/ads/AdCallback;)V"
-              ]
-            }
-          ]
-        }
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/develouz/ad/b;->loadBanner()V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "7265e94cc43c190c1da6228f5a733069e3773e204b80c21d3597e0be8027e40b"
+      }
+    },
+    {
+      "module": "com.develouz.lib:core",
+      "namespace": "com.develouz.lib",
+      "declarations": [
+        "class:com.develouz.lib.Downloader",
+        "method:Lcom/develouz/ads/DevelouzAds;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/develouz/ads/DevelouzAds;->initialize(Landroid/content/Context;I)V"
+      ],
+      "components": [
+        "component:activity:com.develouz.lib.GoogleSpeech"
+      ],
+      "behavior": {
+        "classes": {
+          "com.develouz.ad.b": null,
+          "com.develouz.ads.DevelouzAds": "b2f044efb942a9177873d1f9ed9c68efd91fbbcb42885e0297e1d49c610d2b56"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/develouz/ads/DevelouzAds;->loadRewarded(Lcom/develouz/ads/AdCallback;)V",
+              "Lcom/develouz/ads/AdDesign;->loadRewarded(Lcom/develouz/ads/AdCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "4b6a5b91611eaff47440bd06e24658387c85ac5827bd7155d095d560c665a1df"
       }
     }
   ]

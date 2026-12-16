@@ -81,7 +81,8 @@
       "module": "com.storifyme.sdk:android-sdk",
       "namespace": "com.storify.android_sdk",
       "declarations": [
-        "class:com.storify.android_sdk.StorifyMe"
+        "class:com.storify.android_sdk.StorifyMe",
+        "instance:Lcom/storify/android_sdk/StorifyMe$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/storify/android_sdk/StorifyMeEnv;Ljava/lang/String;Ljava/util/List;)V"
       ],
       "components": [
         "component:activity:com.storify.android_sdk.ui.slider.StorifyMeHandlerActivity",
@@ -100,10 +101,7 @@
         "2.8.2": "7119cd90e3d23afd82adf0464eec95cc641f5ac865f3f107bf211120585fef29",
         "2.8.3": "1f621dcee59e0ea333c180bf384a0e6602386bb131dd48b703520fb29e2497d3",
         "2.8.4": "4bdba1dae7a646c5056c3b831f59ec6ae9573c229a743613f14246898b2e9844",
-        "2.8.5": "9bddaffb8a9d85110d31526b9de49d4bb7b12735b9749e75fb676b8209c43660",
-        "3.0.0-beta.1": "41e09b7aecb921bed4ac6eef63420384e1b9655a102869bff8b2e710564ae0a2",
-        "3.0.0-beta.2": "613f16e7d6787f11732a277083f507c00b5a802c87772592b3329affa9631d72",
-        "3.0.0-beta.3": "d89f7249102def79778fda135bb8b4de6b03dfaeab752a29b16becb3d99ba2b0"
+        "2.8.5": "9bddaffb8a9d85110d31526b9de49d4bb7b12735b9749e75fb676b8209c43660"
       },
       "behaviorByVersion": {
         "2.5.6": {
@@ -225,25 +223,52 @@
             "com.storify.android_sdk.repository.StoriesRepository": null
           },
           "paths": []
-        },
-        "3.0.0-beta.1": {
-          "classes": {
-            "com.storify.android_sdk.repository.StoriesRepository": null
-          },
-          "paths": []
-        },
-        "3.0.0-beta.2": {
-          "classes": {
-            "com.storify.android_sdk.repository.StoriesRepository": null
-          },
-          "paths": []
-        },
-        "3.0.0-beta.3": {
-          "classes": {
-            "com.storify.android_sdk.repository.StoriesRepository": null
-          },
-          "paths": []
         }
+      }
+    },
+    {
+      "module": "com.storifyme.sdk:android-sdk",
+      "namespace": "com.storify.android_sdk",
+      "declarations": [
+        "class:com.storify.android_sdk.StorifyMe",
+        "instance:Lcom/storify/android_sdk/StorifyMe$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/storify/android_sdk/StorifyMeEnv;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V"
+      ],
+      "components": [
+        "component:activity:com.storify.android_sdk.ui.slider.StorifyMeHandlerActivity",
+        "component:activity:com.storify.android_sdk.ui.slider.StoryViewerActivity",
+        "component:activity:com.storify.android_sdk.ui.view.WebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.storify.android_sdk.repository.StoriesRepository": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "3.0.0-beta.1": "41e09b7aecb921bed4ac6eef63420384e1b9655a102869bff8b2e710564ae0a2",
+        "3.0.0-beta.2": "613f16e7d6787f11732a277083f507c00b5a802c87772592b3329affa9631d72"
+      }
+    },
+    {
+      "module": "com.storifyme.sdk:android-sdk",
+      "namespace": "com.storify.android_sdk",
+      "declarations": [
+        "class:com.storify.android_sdk.StorifyMe",
+        "instance:Lcom/storify/android_sdk/StorifyMe;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/storify/android_sdk/b;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V"
+      ],
+      "components": [
+        "component:activity:com.storify.android_sdk.ui.slider.StorifyMeHandlerActivity",
+        "component:activity:com.storify.android_sdk.ui.slider.StoryViewerActivity",
+        "component:activity:com.storify.android_sdk.ui.view.WebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.storify.android_sdk.repository.StoriesRepository": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "3.0.0-beta.3": "d89f7249102def79778fda135bb8b4de6b03dfaeab752a29b16becb3d99ba2b0"
       }
     },
     {

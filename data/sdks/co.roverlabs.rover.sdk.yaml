@@ -22,10 +22,18 @@ variants:
       co.roverlabs:rover-sdk:
       - 0.1.0
       - 0.1.1
+    allOf:
+    - class:co.roverlabs.sdk.Rover
+  standard-084a0aaf08:
+    sources:
+      co.roverlabs:rover-sdk:
       - 0.2.3
       - 0.2.4
     allOf:
     - class:co.roverlabs.sdk.Rover
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/roverlabs/sdk/Rover;->setup(Landroid/content/Context;Lco/roverlabs/sdk/RoverConfig;)Lco/roverlabs/sdk/Rover;
   standard-setup:
     sources:
       co.roverlabs:rover-sdk:

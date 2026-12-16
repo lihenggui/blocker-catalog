@@ -45,3 +45,40 @@ variants:
       - 1.35.36
     allOf:
     - class:com.cleverpush.service.StoredNotificationsService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init()V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationOpenedListenerBase;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationReceivedListenerBase;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/SubscribedListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationOpenedListenerBase;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;ZLcom/cleverpush/listener/InitializeListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/SubscribedListener;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/SubscribedListener;)V

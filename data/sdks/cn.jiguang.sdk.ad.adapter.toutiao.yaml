@@ -21,9 +21,6 @@ variants:
   standard:
     sources:
       cn.jiguang.sdk.ad.adapter:toutiao:
-      - 6.4.1.6.09051
-      - 6.4.1.6.11111
-      - 6.5.0.2.11261
       - 6.6.0.5.12261
       - 6.6.0.7.12261
       - 6.6.0.7.12262
@@ -38,8 +35,32 @@ variants:
       - 7.4.0.7.02031
       - 7.4.0.7.03231
       - 7.5.1.0.04071
-      - 7.6.1.1.05201
       - 7.6.1.1.06021
       - 7.8.1.4.10131
     allOf:
     - class:cn.jiguang.jgssp.adapter.toutiao.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/toutiao/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V
+  standard-6ff2f6811e:
+    sources:
+      cn.jiguang.sdk.ad.adapter:toutiao:
+      - 6.4.1.6.09051
+      - 6.4.1.6.11111
+      - 6.5.0.2.11261
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.toutiao.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/toutiao/ADSuyiIniter;->init(Lcn/jiguang/jgssp/ad/data/ADSuyiPlatform;Lcn/jiguang/jgssp/ad/adapter/ADSuyiAdapterIniterExtParams;)V
+  standard-ec94b257ab:
+    sources:
+      cn.jiguang.sdk.ad.adapter:toutiao:
+      - 7.6.1.1.05201
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.toutiao.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/toutiao/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/toutiao/manager/TTAdInitManager;->start(Lcn/jiguang/jgssp/adapter/toutiao/listener/TTAdInitListener;)V

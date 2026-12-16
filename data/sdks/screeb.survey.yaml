@@ -16,6 +16,9 @@ variants:
       - 1.3.0
     allOf:
     - class:app.screeb.sdk.Screeb
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/screeb/sdk/Screeb;->init()V
   standard:
     sources:
       app.screeb.sdk:survey:

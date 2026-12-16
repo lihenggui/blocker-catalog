@@ -15,6 +15,12 @@ variants:
   standard:
     sources:
       com.tradplusad:tradplus-facebook:
+      - 1.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.facebook.FacebookNativeAd
+  standard-6bc2164d14:
+    sources:
+      com.tradplusad:tradplus-facebook:
       - 1.16.0.0.1
       - 1.16.1.0.1
       - 1.16.10.0.1
@@ -34,6 +40,8 @@ variants:
       - 1.16.8.40.1
       - 1.16.8.50.1
       - 1.16.9.0.1
-      - 1.66.4.42.1.1.100
     allOf:
     - class:com.tradplus.ads.facebook.FacebookNativeAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/facebook/FacebookInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

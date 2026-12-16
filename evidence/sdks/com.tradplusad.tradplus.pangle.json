@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-pangle",
       "namespace": "com.tradplus.ads.fpangolin",
       "declarations": [
-        "class:com.tradplus.ads.fpangolin.TouTiaoBanner"
+        "class:com.tradplus.ads.fpangolin.TouTiaoBanner",
+        "instance:Lcom/tradplus/ads/fpangolin/PangleInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "19.15.9.0.1": "b1fce58ac0d802ca6af2377c9fd861adea1bae74584a7cebcdcd0bbc42c2153e",
@@ -25,8 +26,7 @@
         "19.16.8.20.1": "cc117aa04e9487be96208e83a7394ba6f8db96e92ba75f694c5de8bdea102a88",
         "19.16.8.30.1": "92273c25de461a5f84ec75bc686e025cd806cad92fa165b29953dc1205076291",
         "19.16.8.40.1": "3e200bd52bca53efb4b67aa038e718b222830c5251783e9191087056a6eaeef8",
-        "19.16.9.0.1": "7eca248aa8aeee6af2212a8bb966bb7ffbe7a8b5e90dc72360de85d283ab9518",
-        "19.66.4.42.1.1.100": "e18f17b8cd7beae4e2bf2a4afa77d660568ddb145e58409f36bc165c89138875"
+        "19.16.9.0.1": "7eca248aa8aeee6af2212a8bb966bb7ffbe7a8b5e90dc72360de85d283ab9518"
       },
       "behaviorByVersion": {
         "19.15.9.0.1": {
@@ -446,29 +446,40 @@
               ]
             }
           ]
-        },
-        "19.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.fpangolin.TouTiaoBanner": "a5b38e7c69784168ab68eaa6344ad093e5bb130093993d596dee39dc51892605",
-            "com.tradplus.ads.fpangolin.ToutiaoRewardVideoAdapter": "1a61bdb9331b06d66fc3d2fbe543267a900c4ba5ea2137075ee97a6cdc3ccbaf"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/fpangolin/TouTiaoBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
-                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
-              ]
-            },
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/fpangolin/ToutiaoRewardVideoAdapter;->showAd()V",
-                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-pangle",
+      "namespace": "com.tradplus.ads.fpangolin",
+      "declarations": [
+        "class:com.tradplus.ads.fpangolin.TouTiaoBanner",
+        "method:Lcom/tradplus/ads/fpangolin/TDADManagerHolder;->init(Landroid/content/Context;Ljava/util/Map;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.fpangolin.TouTiaoBanner": "a5b38e7c69784168ab68eaa6344ad093e5bb130093993d596dee39dc51892605",
+          "com.tradplus.ads.fpangolin.ToutiaoRewardVideoAdapter": "1a61bdb9331b06d66fc3d2fbe543267a900c4ba5ea2137075ee97a6cdc3ccbaf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fpangolin/TouTiaoBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/fpangolin/ToutiaoRewardVideoAdapter;->showAd()V",
+              "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "19.66.4.42.1.1.100": "e18f17b8cd7beae4e2bf2a4afa77d660568ddb145e58409f36bc165c89138875"
       }
     }
   ]

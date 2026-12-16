@@ -15,3 +15,6 @@ variants:
       - 2.5.0
     allOf:
     - class:com.bidstack.adapter.BidstackAdapterImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/bidstack/adapter/BidstackAdapterImpl;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

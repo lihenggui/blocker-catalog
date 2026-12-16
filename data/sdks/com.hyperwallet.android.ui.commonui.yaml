@@ -12,3 +12,8 @@ variants:
       - 1.0.1
     allOf:
     - class:com.hyperwallet.android.ui.common.intent.HyperwalletIntent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hyperwallet/android/ui/common/insight/HyperwalletInsight;->initialize(Landroid/content/Context;Lcom/hyperwallet/android/Configuration;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hyperwallet/android/ui/common/insight/HyperwalletInsight;->initialize(Landroid/content/Context;Lcom/hyperwallet/android/HyperwalletAuthenticationTokenProvider;)V

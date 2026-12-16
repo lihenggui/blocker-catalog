@@ -33,24 +33,30 @@ variants:
       - 1.0.2
       - 1.0.3
       - 1.1.0
+    allOf:
+    - class:app.suprsend.SSApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  api-6ff7fda0fc-fba3831098:
+    sources:
+      com.suprsend:rn:
       - 1.2.0
       - 1.2.1
       - 1.2.3
       - 1.2.7
     allOf:
     - class:app.suprsend.SSApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.suprsend:native:
-      - 0.1.14
-      - 0.1.15
-      - 0.1.16
-      - 0.1.17
-      - 0.1.18
-      - 1.0.1
-      - 1.0.2
-      - 1.0.3
-      - 1.1.0
       - 1.2.0
       - 1.2.1
       - 1.2.2
@@ -58,9 +64,51 @@ variants:
       - 1.2.7
       - 1.2.8
       - 1.2.9
-      - 2.0.0
-      - 2.0.1
-      - 2.0.2
+    allOf:
+    - class:app.suprsend.notification.NotificationVo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  standard-398d98dd6f:
+    sources:
+      com.suprsend:native:
+      - 0.1.14
+      - 0.1.15
+      - 0.1.16
+      - 0.1.17
+      - 0.1.18
       - 2.0.3
     allOf:
     - class:app.suprsend.notification.NotificationVo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SuprSend$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SuprSend$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Lapp/suprsend/AppInfo;Lapp/suprsend/ClientInfo;Ljava/lang/String;)V
+  standard-69aa7546f4:
+    sources:
+      com.suprsend:native:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+    allOf:
+    - class:app.suprsend.notification.NotificationVo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SuprSend$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Lapp/suprsend/AppInfo;Lapp/suprsend/ClientInfo;Ljava/lang/String;)V
+  standard-71941424a4:
+    sources:
+      com.suprsend:native:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.1.0
+    allOf:
+    - class:app.suprsend.notification.NotificationVo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

@@ -12,3 +12,6 @@ variants:
       - 2.9.0
     allOf:
     - class:com.yandex.pay.widgets.badge.api.YPayBadges
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/pay/widgets/badge/api/YPayBadges;->init(Landroid/content/Context;Lcom/yandex/pay/widgets/badge/api/model/config/BadgesConfig;)V

@@ -34,3 +34,6 @@ variants:
       - 35.7.1.0.1.1.102
     allOf:
     - class:com.tradplus.joomob.JoomobInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/joomob/JoomobInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

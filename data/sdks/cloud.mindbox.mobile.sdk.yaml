@@ -33,3 +33,10 @@ variants:
       - 2.16.0-rc
     allOf:
     - class:cloud.mindbox.mobile_sdk.managers.MindboxEventManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mobile_sdk/Mindbox;->init(Landroid/app/Activity;Lcloud/mindbox/mobile_sdk/MindboxConfiguration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mobile_sdk/Mindbox;->init(Landroid/app/Application;Lcloud/mindbox/mobile_sdk/MindboxConfiguration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mobile_sdk/Mindbox;->init(Landroid/content/Context;Lcloud/mindbox/mobile_sdk/MindboxConfiguration;Ljava/util/List;)V

@@ -59,3 +59,6 @@ variants:
       - 1.0.1-beta04
     allOf:
     - class:ir.tapsell.mediation.adapter.adcolony.AdcolonyInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/adcolony/AdcolonyInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

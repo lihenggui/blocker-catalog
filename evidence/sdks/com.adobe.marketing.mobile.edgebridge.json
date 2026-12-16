@@ -4,14 +4,13 @@
       "module": "com.adobe.marketing.mobile:edgebridge",
       "namespace": "com.adobe.marketing.mobile.edge.bridge",
       "declarations": [
-        "class:com.adobe.marketing.mobile.edge.bridge.EdgeBridge"
+        "class:com.adobe.marketing.mobile.edge.bridge.EdgeBridge",
+        "method:Lcom/adobe/marketing/mobile/edge/bridge/EdgeBridge;->registerExtension()V"
       ],
       "versions": {
         "1.0.0": "5cc67ccf3efcd9d980a507c77637e8b6da17979523fa1c7632aef2b3299932ea",
         "2.0.0": "c0871c3759e7e5ccb8a36d21fb58d82c6d039418269b67c75c64087919022975",
-        "2.1.0": "5b3dc3c5157005d610d746b1720cfee6834c0550a4ab7c2ec209d101adc62617",
-        "3.0.0": "b0a91e61211ea71e7c58237b9999d12175a07952fac940527ee378cce51dc47a",
-        "3.0.1": "696a9bfb3424121e8ce4185e6a0c23b678fa63e80b6862d6545a053238f837ec"
+        "2.1.0": "5b3dc3c5157005d610d746b1720cfee6834c0550a4ab7c2ec209d101adc62617"
       },
       "behaviorByVersion": {
         "1.0.0": {
@@ -55,7 +54,20 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "com.adobe.marketing.mobile:edgebridge",
+      "namespace": "com.adobe.marketing.mobile.edge.bridge",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.edge.bridge.EdgeBridge"
+      ],
+      "versions": {
+        "3.0.0": "b0a91e61211ea71e7c58237b9999d12175a07952fac940527ee378cce51dc47a",
+        "3.0.1": "696a9bfb3424121e8ce4185e6a0c23b678fa63e80b6862d6545a053238f837ec"
+      },
+      "behaviorByVersion": {
         "3.0.0": {
           "classes": {
             "com.adobe.marketing.mobile.edge.bridge.EdgeBridgeExtension": "d9318f94333529bfa7e6cd70c819d15fb533bc862d68f74a58e000d3ee41474e"

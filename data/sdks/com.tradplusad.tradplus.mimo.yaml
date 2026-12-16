@@ -15,3 +15,6 @@ variants:
       - 46.14.0.0.1
     allOf:
     - class:com.tradplus.ads.mimo.MimoInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mimo/MimoInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

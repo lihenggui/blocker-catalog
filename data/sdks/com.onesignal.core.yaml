@@ -6,6 +6,7 @@ capabilities:
   allOf:
   - class:com.onesignal.session.internal.outcomes.impl.OutcomeEventsController
 additionalPackages:
+- com.onesignal
 - com.onesignal.session.internal.outcomes.impl
 components:
   com.onesignal.core.activities.PermissionsActivity: null
@@ -14,9 +15,6 @@ variants:
   standard:
     sources:
       com.onesignal:core:
-      - 5.10.0
-      - 5.10.1
-      - 5.10.2
       - 5.2.0-beta-04
       - 5.7.2
       - 5.7.3
@@ -28,6 +26,17 @@ variants:
       - 5.9.0
       - 5.9.1
       - 5.9.2
+    allOf:
+    - class:com.onesignal.core.internal.startup.IStartableService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/onesignal/IOneSignal;->initWithContext(Landroid/content/Context;Ljava/lang/String;)Z
+  standard-bb50ca7796:
+    sources:
+      com.onesignal:core:
+      - 5.10.0
+      - 5.10.1
+      - 5.10.2
       - 5.9.3
       - 5.9.4
       - 5.9.5
@@ -37,3 +46,8 @@ variants:
       - 5.9.9
     allOf:
     - class:com.onesignal.core.internal.startup.IStartableService
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.onesignal.core.internal.application.impl.ActivityLifecycleInitializer
+    - route: explicit
+      entryPoint: instance:Lcom/onesignal/IOneSignal;->initWithContext(Landroid/content/Context;Ljava/lang/String;)Z

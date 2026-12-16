@@ -12,3 +12,6 @@ variants:
       - 1.21.1
     allOf:
     - class:im.arena.analytics.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/analytics/Analytics$Companion;->configure(Landroid/app/Application;Ljava/lang/String;)V

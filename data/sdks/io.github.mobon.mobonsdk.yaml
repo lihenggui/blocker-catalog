@@ -5,6 +5,8 @@ capabilities:
 - kind: ad-serving
   allOf:
   - class:com.mobon.sdk.RectBannerView
+additionalPackages:
+- com.mobon.manager
 components:
   com.mobon.sdk.ShortcutActivity: null
 variants:
@@ -33,3 +35,6 @@ variants:
       - 1.0.0.66
     allOf:
     - class:com.mobon.sdk.MobonSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mobon/manager/MediationManager;->init(Lorg/json/JSONObject;)V

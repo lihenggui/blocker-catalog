@@ -12,3 +12,8 @@ variants:
       - 4.15.0
     allOf:
     - class:com.yodo1.mas.mediation.applovin.Yodo1MasAppLovinAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/mediation/applovin/Yodo1MasAppLovinAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/mediation/applovin/Yodo1MasAppLovinMaxAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V

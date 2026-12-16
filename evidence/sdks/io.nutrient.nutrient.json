@@ -26,7 +26,14 @@
       "module": "io.nutrient:nutrient",
       "namespace": "com.pspdfkit",
       "declarations": [
-        "class:com.pspdfkit.undo.UndoManager"
+        "class:com.pspdfkit.PSPDFKitInitializationProvider",
+        "class:com.pspdfkit.undo.UndoManager",
+        "component:provider:com.pspdfkit.PSPDFKitInitializationProvider",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;Ljava/util/List;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V"
       ],
       "versions": {
         "2024.1.0": "742fd37e9aac6cc9a3f43bb3f4049153c5cdd6227ae1f57513e06ddf02df076f",
@@ -74,7 +81,15 @@
       "module": "io.nutrient:nutrient",
       "namespace": "com.pspdfkit",
       "declarations": [
-        "class:com.pspdfkit.undo.UndoManager"
+        "class:com.pspdfkit.initialization.InitializationProvider",
+        "class:com.pspdfkit.undo.UndoManager",
+        "component:provider:com.pspdfkit.initialization.InitializationProvider",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Lcom/pspdfkit/initialization/InitializationOptions;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;Ljava/util/List;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)V",
+        "method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V"
       ],
       "components": [
         "component:provider:com.pspdfkit.initialization.InitializationProvider"

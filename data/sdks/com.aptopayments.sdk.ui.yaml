@@ -31,3 +31,8 @@ variants:
       - 3.9.1
     allOf:
     - class:com.aptopayments.sdk.core.platform.AptoUiSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/aptopayments/sdk/core/platform/AptoUiSdk;->initialize(Landroid/app/Application;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/aptopayments/sdk/core/platform/AptoUiSdk;->initializeWithApiKey(Landroid/app/Application;Ljava/lang/String;Lcom/aptopayments/mobile/platform/AptoSdkEnvironment;Ljava/util/List;)V

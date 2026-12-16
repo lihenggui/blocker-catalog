@@ -11,9 +11,17 @@ variants:
   standard:
     sources:
       com.adobe.marketing.mobile:media:
-      - 3.0.0
       - 3.1.0
       - 3.1.1
       - 3.1.2
     allOf:
     - class:com.adobe.marketing.mobile.media.internal.MediaExtension
+  standard-8ec0842ce3:
+    sources:
+      com.adobe.marketing.mobile:media:
+      - 3.0.0
+    allOf:
+    - class:com.adobe.marketing.mobile.media.internal.MediaExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Media;->registerExtension()V

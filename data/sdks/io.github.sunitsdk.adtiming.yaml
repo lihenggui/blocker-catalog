@@ -15,3 +15,14 @@ variants:
       - 6.6.3.1.8
     allOf:
     - class:com.sunit.mediation.loader.AdTimingAdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize()V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/content/Context;Lcom/sunit/mediation/helper/AdTimingHelper$AdTimingInitializationListener;)V

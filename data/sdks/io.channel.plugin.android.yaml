@@ -43,3 +43,12 @@ variants:
       - 13.5.5
     allOf:
     - class:com.zoyi.channel.plugin.android.ChannelIO
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->boot(Lcom/zoyi/channel/plugin/android/open/config/BootConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->boot(Lcom/zoyi/channel/plugin/android/open/config/BootConfig;Lcom/zoyi/channel/plugin/android/open/callback/BootCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->initialize(Landroid/app/Application;Z)V
