@@ -12,3 +12,6 @@ variants:
       - 3.8.0.0
     allOf:
     - class:org.bidon.bidmachine.BidMachineAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/bidmachine/BidMachineAdapter;->init(Landroid/content/Context;Lorg/bidon/bidmachine/BidMachineParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

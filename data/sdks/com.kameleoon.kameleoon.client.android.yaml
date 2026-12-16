@@ -12,3 +12,12 @@ variants:
       - 4.14.0
     allOf:
     - class:com.kameleoon.KameleoonClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Lcom/kameleoon/KameleoonClientConfig;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Ljava/lang/String;Lcom/kameleoon/KameleoonClientConfig;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;

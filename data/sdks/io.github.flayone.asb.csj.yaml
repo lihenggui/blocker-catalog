@@ -12,3 +12,6 @@ variants:
       - '1.0_5102'
     allOf:
     - class:com.asb.supplier.csj.CsjUtil
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/asb/supplier/csj/CsjUtil;->initCsj(Lcom/bayes/adserverbid/core/ASBBaseSupAdapter;Lcom/asb/supplier/csj/CsjUtil$InitListener;)V

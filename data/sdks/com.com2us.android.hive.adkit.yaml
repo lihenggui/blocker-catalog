@@ -16,7 +16,29 @@ variants:
     sources:
       com.com2us.android:hive-adkit:
       - 1.4.2
+    allOf:
+    - class:com.com2us.hive.adkit.AdKit
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithSetConsentState(Landroid/app/Activity;ZILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithSetHiveCountry(Landroid/app/Activity;ZLjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithShowGDPRConsent(Landroid/app/Activity;ZLjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithShowGDPRConsent(Landroid/app/Activity;ZLjava/lang/String;ZLjava/lang/String;)V
+  standard-25df34d3a7:
+    sources:
       com.com2us.android:hive-adkit-adop:
       - 1.5.1
     allOf:
     - class:com.com2us.hive.adkit.AdKit
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithSetConsentState(Landroid/app/Activity;ZILjava/lang/String;Lcom/com2us/hive/adkit/AdKit$OnAdKitInitializeListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithSetHiveCountry(Landroid/app/Activity;ZLjava/lang/String;Lcom/com2us/hive/adkit/AdKit$OnAdKitInitializeListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithShowGDPRConsent(Landroid/app/Activity;ZLjava/lang/String;Lcom/com2us/hive/adkit/AdKit$OnAdKitInitializeListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/com2us/hive/adkit/AdKit;->InitializeWithShowGDPRConsent(Landroid/app/Activity;ZLjava/lang/String;ZLjava/lang/String;Lcom/com2us/hive/adkit/AdKit$OnAdKitInitializeListener;)V

@@ -12,3 +12,6 @@ variants:
       - 11.11.3.0-beta2
     allOf:
     - class:ai.meson.mediation.adapters.applovin.ApplovinSDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/applovin/ApplovinSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

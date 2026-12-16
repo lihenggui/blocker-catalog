@@ -62,3 +62,8 @@ variants:
       - 9.1.0
     allOf:
     - class:org.infobip.mobile.messaging.MobileMessagingCore
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/infobip/mobile/messaging/MobileMessaging$Builder;->build()Lorg/infobip/mobile/messaging/MobileMessaging;
+    - route: explicit
+      entryPoint: instance:Lorg/infobip/mobile/messaging/MobileMessaging$Builder;->build(Lorg/infobip/mobile/messaging/MobileMessaging$InitListener;)Lorg/infobip/mobile/messaging/MobileMessaging;

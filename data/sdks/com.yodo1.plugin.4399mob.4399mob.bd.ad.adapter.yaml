@@ -15,3 +15,6 @@ variants:
       - '9.324'
     allOf:
     - class:com.windmill.baidu.BdNIAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/windmill/baidu/BdAdapterProxy;->initializeADN(Landroid/content/Context;Ljava/util/Map;)V

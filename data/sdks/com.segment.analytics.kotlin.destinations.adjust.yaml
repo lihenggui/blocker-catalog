@@ -12,3 +12,6 @@ variants:
       - 1.0.4
     allOf:
     - class:com.segment.analytics.kotlin.destinations.adjust.AdjustDestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/adjust/AdjustDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V

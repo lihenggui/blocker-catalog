@@ -12,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.segment.analytics.kotlin.destinations.quantcast.QuantcastDestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/quantcast/QuantcastDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V

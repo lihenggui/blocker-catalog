@@ -10,7 +10,14 @@ variants:
     sources:
       io.github.corca-ai:adcio_analytics:
       - 1.4.5
+    allOf:
+    - class:ai.corca.adcio_analytics.feature.AdcioAnalytics
+  standard-36b1a46a60:
+    sources:
       io.github.corca-ai:analytics:
       - 0.1.0
     allOf:
     - class:ai.corca.adcio_analytics.feature.AdcioAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/corca/adcio_analytics/feature/AdcioAnalytics;->init(Landroid/content/Context;Ljava/lang/String;)V

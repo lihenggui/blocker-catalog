@@ -16,3 +16,8 @@ variants:
       - 0.7.1
     allOf:
     - class:com.glance.gamecentersdk.GameCenterSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/glance/gamecentersdk/GameCenterSDK$Companion;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/glance/gamecentersdk/utils/StaticAsset;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/glance/gamecentersdk/GameCenterSDK$Companion;->initForIGC(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/glance/gamecentersdk/utils/StaticAsset;Z)V

@@ -5,6 +5,8 @@ capabilities:
 - kind: ad-mediation
   allOf:
   - class:com.cleveradssolutions.adapters.google.zu
+additionalPackages:
+- com.cleveradssolutions.adapters
 variants:
   standard:
     sources:
@@ -27,3 +29,6 @@ variants:
       - 25.5.0.0
     allOf:
     - class:com.cleveradssolutions.adapters.google.core.CASBridge
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleveradssolutions/adapters/AdMobAdapter;->initAds(Lcom/cleveradssolutions/mediation/core/MediationInitAdRequest;)V

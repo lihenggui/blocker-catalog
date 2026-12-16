@@ -54,6 +54,14 @@ variants:
       - 0.42.4
       - 0.42.5
       - 0.42.6
+    allOf:
+    - class:com.mapbox.services.android.navigation.v5.route.RouteFetcher
+  standard-9ee5e56f42:
+    sources:
+      com.mapbox.mapboxsdk:mapbox-android-navigation:
       - 0.43.0-alpha.1
     allOf:
     - class:com.mapbox.services.android.navigation.v5.route.RouteFetcher
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mapbox/services/android/navigation/v5/internal/navigation/NavigationTelemetry;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;)V

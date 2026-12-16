@@ -12,3 +12,6 @@ variants:
       - 2.6.0
     allOf:
     - class:app.cash.paykit.analytics.PayKitAnalytics
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lapp/cash/paykit/analytics/PayKitAnalytics;-><init>(Landroid/content/Context;Lapp/cash/paykit/analytics/AnalyticsOptions;Lapp/cash/paykit/logging/CashAppLogger;Lapp/cash/paykit/analytics/persistence/sqlite/AnalyticsSqLiteHelper;Lapp/cash/paykit/analytics/persistence/EntriesDataSource;Lapp/cash/paykit/analytics/AnalyticsLogger;[Lapp/cash/paykit/analytics/core/DeliveryHandler;)V

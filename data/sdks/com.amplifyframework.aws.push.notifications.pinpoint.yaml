@@ -36,3 +36,8 @@ variants:
     allOf:
     - class:com.amplifyframework.pushnotifications.pinpoint.AWSPinpointPushNotificationsPlugin
     - class:com.amplifyframework.pushnotifications.pinpoint.FCMPushNotificationService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplifyframework/pushnotifications/pinpoint/AWSPinpointPushNotificationsPlugin;->configure(Lcom/amplifyframework/core/configuration/AmplifyOutputsData;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amplifyframework/pushnotifications/pinpoint/AWSPinpointPushNotificationsPlugin;->configure(Lorg/json/JSONObject;Landroid/content/Context;)V

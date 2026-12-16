@@ -12,3 +12,6 @@ variants:
       - 5.51.2.0
     allOf:
     - class:org.bidon.vkads.VkAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/vkads/VkAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/vkads/VkAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

@@ -31,6 +31,9 @@ variants:
       - 4.2.3_5102_core
     allOf:
     - class:com.advance.supplier.csj.CSJSplashClickEyeManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/advance/supplier/csj/CsjUtil;->initCsj(Lcom/advance/BaseParallelAdapter;Lcom/advance/supplier/csj/CsjUtil$InitListener;)V
   standard:
     sources:
       io.github.bayescom:advance-csj:
@@ -56,3 +59,6 @@ variants:
       - 5.1.6_6840_core
     allOf:
     - class:com.advance.supplier.csj.AdvanceCsjManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/advance/supplier/csj/CsjUtil;->initCsj(Lcom/advance/BaseParallelAdapter;Lcom/advance/supplier/csj/CsjUtil$InitListener;)V

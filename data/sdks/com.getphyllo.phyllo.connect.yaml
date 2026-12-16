@@ -32,6 +32,11 @@ variants:
       - 0.1.9
       - 0.2.0
       - 0.3.0
+    allOf:
+    - class:com.getphyllo.PhylloConnect
+  standard-23a6ddbaae:
+    sources:
+      com.getphyllo:phyllo-connect:
       - 0.3.1
       - 0.3.2
       - 0.3.3
@@ -40,3 +45,6 @@ variants:
       - 0.3.6
     allOf:
     - class:com.getphyllo.PhylloConnect
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/getphyllo/analytics/compat/JavaAnalytics;-><init>(Lcom/getphyllo/analytics/Configuration;)V

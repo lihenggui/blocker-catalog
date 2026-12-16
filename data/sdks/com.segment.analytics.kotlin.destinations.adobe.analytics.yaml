@@ -12,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.segment.analytics.kotlin.destinations.adobeanalytics.AdobeAnalyticsDestination
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/adobeanalytics/DefaultAnalyticsClient;->initAdobeMobileCore(Ljava/lang/String;Landroid/app/Application;Z)V

@@ -12,3 +12,6 @@ variants:
       - 3.0.0
     allOf:
     - class:video.api.player.analytics.core.ApiVideoPlayerAnalyticsAgent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lvideo/api/player/analytics/core/ApiVideoPlayerAnalyticsAgent$Companion;->create(Ljava/lang/String;)Lvideo/api/player/analytics/core/ApiVideoPlayerAnalyticsAgent;
