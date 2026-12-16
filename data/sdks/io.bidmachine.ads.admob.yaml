@@ -12,3 +12,6 @@ variants:
       - 1.0.2
     allOf:
     - class:com.google.ads.mediation.bidmachine.BidMachineCustomEventBanner
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/google/ads/mediation/bidmachine/BidMachineMediationRewardedAdAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Ljava/lang/String;Lcom/google/android/gms/ads/reward/mediation/MediationRewardedVideoAdListener;Landroid/os/Bundle;Landroid/os/Bundle;)V

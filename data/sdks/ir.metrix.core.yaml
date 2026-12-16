@@ -77,9 +77,19 @@ variants:
       - 1.6.0
     allOf:
     - class:ir.metrix.MetrixApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->postInitialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->preInitialize(Landroid/content/Context;)V
   standard:
     sources:
       ir.metrix:cordova:
       - 1.2.0-beta3
     allOf:
     - class:ir.metrix.Metrix
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->postInitialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->preInitialize(Landroid/content/Context;)V

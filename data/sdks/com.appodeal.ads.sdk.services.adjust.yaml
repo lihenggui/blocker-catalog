@@ -13,3 +13,6 @@ variants:
       - 3.0.1.1
     allOf:
     - class:com.appodeal.ads.services.adjust.AdjustService
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/appodeal/ads/services/adjust/AdjustService;->a(Lcom/appodeal/ads/modules/common/internal/service/ServiceOptions$Adjust;)Ljava/lang/Object;

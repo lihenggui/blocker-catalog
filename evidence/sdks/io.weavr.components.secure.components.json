@@ -4,14 +4,46 @@
       "module": "io.weavr.components:secure-components",
       "namespace": "io.weavr.components",
       "declarations": [
-        "class:io.weavr.components.UXComponents"
+        "class:io.weavr.components.UXComponents",
+        "instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;)V",
+        "instance:Lio/weavr/components/okay/PsaApplicationComponents;->initialize(Landroid/content/Context;Lio/weavr/components/okay/core/PsaENV;Lio/weavr/components/okay/core/data/model/ExceptionLogger;)V"
+      ],
+      "components": [
+        "component:activity:io.weavr.components.sumsub.TermsConditionsActivity",
+        "component:activity:io.weavr.components.weavrbiometric.HostActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "io.weavr.components.analytics.WeavrAnalyticsTracker": "a1824924c7f89967991e42b130bf02a1b29dc0b0b71fca139ebafe65d35c1db5",
+          "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/weavr/components/analytics/WeavrAnalyticsTracker;->track(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.0-rc1": "26f2f369dba0e78348623f294ccc5956fcfce99465a51cde7c9ab62d079bd47b"
+      }
+    },
+    {
+      "module": "io.weavr.components:secure-components",
+      "namespace": "io.weavr.components",
+      "declarations": [
+        "class:io.weavr.components.UXComponents",
+        "instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lio/weavr/components/okay/PsaApplicationComponents;->initialize(Landroid/content/Context;Lio/weavr/components/okay/core/PsaENV;Lio/weavr/components/okay/core/data/model/ExceptionLogger;)V"
       ],
       "components": [
         "component:activity:io.weavr.components.sumsub.TermsConditionsActivity",
         "component:activity:io.weavr.components.weavrbiometric.HostActivity"
       ],
       "versions": {
-        "3.0.0-rc1": "26f2f369dba0e78348623f294ccc5956fcfce99465a51cde7c9ab62d079bd47b",
         "3.10.0": "c547c42d698f3adc7e9eb1507e19dd5cc55e29b4e1f1d179dd0dc0b81da1c333",
         "3.10.1": "26b37eddb251762797b38c46ba72d1a0fcdf2f0f4e88bfa24ee58707c8841df2",
         "3.10.2": "8949672e7b31c9fb048146278a0eaad08ea975c723feae935edddc0b7ae650c0",
@@ -21,7 +53,6 @@
         "3.12.0": "a0a04402ec83fdd70fc6fdaa64d440723dc14dbf90a85a7bf5f53321679bf871",
         "3.13.0": "40a956c9d314aee7a753460d821336322178a451ba9a35fe510b495f5ccb53c0",
         "3.13.1": "2ae2fbf4d1774224f1553704da82d5332498f2b65037fe33c5ca036755c2903a",
-        "3.14.0": "db27b6b098ff3e7293394f58c7e6a98b392f6f6d38ecf85758f042d512a3cb1e",
         "3.5.0": "001a492ecd775b10dd48cd1d2bc44b18a20c1534c6cc72916b1b9826c1772320",
         "3.5.1": "04362ec142270e6e86f7aa5c135e4a4ca29e2c98983abf1eec7de6240fcabca2",
         "3.6.0": "f51de7a83a305d30f018dd3c834f1d70e60660832d7d813935a43693260bf8cf",
@@ -31,21 +62,6 @@
         "3.9.0": "336438f876a479b0e4c39fe2bc301b6ea1dd01a613af8a555ff5393720ed0603"
       },
       "behaviorByVersion": {
-        "3.0.0-rc1": {
-          "classes": {
-            "io.weavr.components.analytics.WeavrAnalyticsTracker": "a1824924c7f89967991e42b130bf02a1b29dc0b0b71fca139ebafe65d35c1db5",
-            "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lio/weavr/components/analytics/WeavrAnalyticsTracker;->track(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
-              ]
-            }
-          ]
-        },
         "3.10.0": {
           "classes": {
             "io.weavr.components.analytics.WeavrAnalyticsTracker": "ab6c77cbe35f458ffbbac74442c7b0d25bded8733fa449efc239fce91889fde4",
@@ -181,21 +197,6 @@
             }
           ]
         },
-        "3.14.0": {
-          "classes": {
-            "io.weavr.components.analytics.WeavrAnalyticsTracker": "f39ef7c0ef683de0e151eb4107a9664f9567e3e8c8ef56853f4220719e80b021",
-            "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lio/weavr/components/analytics/WeavrAnalyticsTracker;->track(Lio/weavr/analytics/EventName;Lio/weavr/analytics/EventCategory;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
-              ]
-            }
-          ]
-        },
         "3.5.0": {
           "classes": {
             "io.weavr.components.analytics.WeavrAnalyticsTracker": "aea47480aaef890aa232e60fe64a3b80f894bf76cbd364a613936ae5d6ddcb44",
@@ -307,7 +308,40 @@
       "module": "io.weavr.components:secure-components",
       "namespace": "io.weavr.components",
       "declarations": [
-        "class:io.weavr.components.UXComponents"
+        "class:io.weavr.components.UXComponents",
+        "instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lio/weavr/components/UXComponents;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:io.weavr.components.sumsub.TermsConditionsActivity",
+        "component:activity:io.weavr.components.weavrbiometric.HostActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "io.weavr.components.analytics.WeavrAnalyticsTracker": "f39ef7c0ef683de0e151eb4107a9664f9567e3e8c8ef56853f4220719e80b021",
+          "io.weavr.components.internal.analytics.WeavrAnalyticsTracker": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/weavr/components/analytics/WeavrAnalyticsTracker;->track(Lio/weavr/analytics/EventName;Lio/weavr/analytics/EventCategory;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lio/weavr/analytics/Analytics;->trackEvent(Lio/weavr/analytics/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.14.0": "db27b6b098ff3e7293394f58c7e6a98b392f6f6d38ecf85758f042d512a3cb1e"
+      }
+    },
+    {
+      "module": "io.weavr.components:secure-components",
+      "namespace": "io.weavr.components",
+      "declarations": [
+        "class:io.weavr.components.UXComponents",
+        "instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lio/weavr/components/UXComponents;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:io.weavr.components.internal.sumsub.TermsConditionsActivity",

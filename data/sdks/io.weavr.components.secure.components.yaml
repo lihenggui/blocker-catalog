@@ -17,7 +17,6 @@ variants:
   standard:
     sources:
       io.weavr.components:secure-components:
-      - 3.0.0-rc1
       - 3.10.0
       - 3.10.1
       - 3.10.2
@@ -27,10 +26,6 @@ variants:
       - 3.12.0
       - 3.13.0
       - 3.13.1
-      - 3.14.0
-      - 3.15.0
-      - 3.15.1
-      - 3.15.2
       - 3.5.0
       - 3.5.1
       - 3.6.0
@@ -40,3 +35,33 @@ variants:
       - 3.9.0
     allOf:
     - class:io.weavr.components.UXComponents
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/weavr/components/okay/PsaApplicationComponents;->initialize(Landroid/content/Context;Lio/weavr/components/okay/core/PsaENV;Lio/weavr/components/okay/core/data/model/ExceptionLogger;)V
+  standard-3b4a314963:
+    sources:
+      io.weavr.components:secure-components:
+      - 3.14.0
+      - 3.15.0
+      - 3.15.1
+      - 3.15.2
+    allOf:
+    - class:io.weavr.components.UXComponents
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/weavr/components/UXComponents;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;Ljava/lang/String;)V
+  standard-e6f5e3491d:
+    sources:
+      io.weavr.components:secure-components:
+      - 3.0.0-rc1
+    allOf:
+    - class:io.weavr.components.UXComponents
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/weavr/components/UXComponents$Companion;->initialize(Landroid/content/Context;Lio/weavr/components/utils/ENV;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/weavr/components/okay/PsaApplicationComponents;->initialize(Landroid/content/Context;Lio/weavr/components/okay/core/PsaENV;Lio/weavr/components/okay/core/data/model/ExceptionLogger;)V
