@@ -91,7 +91,7 @@ def valid_signal(key):
             and KOTLIN_DEFAULT_MARKER not in match[2]
             and valid_descriptor(match[2], "V")
         )
-    match = METHOD.fullmatch(value) if kind in ("method", "instance") else None
+    match = METHOD.fullmatch(value) if kind in ("method", "instance", "protected") else None
     return bool(match and valid_descriptor(match[1], match[2]))
 
 
@@ -134,7 +134,12 @@ def validate_initialization(entry, label):
     require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
     require(isinstance(target, str) and valid_signal(target),
             f"{label}: invalid entry point")
-    kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:", "instance:", "constructor:")
+    if route == "automatic":
+        kinds = ("initializer:", "component:provider:")
+    elif route == "deferred":
+        kinds = ("method:", "instance:", "constructor:", "protected:")
+    else:
+        kinds = ("method:", "instance:", "constructor:")
     require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
     return {"route": route, "entryPoint": target}
 
@@ -408,7 +413,7 @@ def verify_evidence(module, records):
 
 
 def owner_class(fact):
-    if fact.startswith(("method:", "instance:", "constructor:")):
+    if fact.startswith(("method:", "instance:", "constructor:", "protected:")):
         return fact.partition(":L")[2].split(";->", 1)[0].replace("/", ".")
     return fact.rsplit(":", 1)[1]
 
@@ -541,7 +546,7 @@ def _project_variants(variants, unsupported):
 def client_rule(rule):
     """Several reviewed behaviors can project to the same client filter."""
     result = {k: v for k, v in rule.items() if k != "capabilities"}
-    result["variants"] = _project_variants(rule["variants"], ("constructor:",))
+    result["variants"] = _project_variants(rule["variants"], ("constructor:", "protected:"))
     filters = set()
     for item in rule.get("capabilities", []):
         group = CAPABILITY_FILTERS[item["kind"]]
@@ -559,5 +564,5 @@ def encode(rules):
 def legacy_rule(rule):
     """Keep the identities, owned components and startup paths that v1 understands."""
     result = {k: v for k, v in rule.items() if k not in ("capabilities", "sharedComponents")}
-    result["variants"] = _project_variants(rule["variants"], ("instance:", "constructor:"))
+    result["variants"] = _project_variants(rule["variants"], ("instance:", "constructor:", "protected:"))
     return result

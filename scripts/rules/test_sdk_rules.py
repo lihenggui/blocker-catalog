@@ -140,6 +140,59 @@ class RuleCompilationTest(unittest.TestCase):
         with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
             compile_rules(self.root, {10})
 
+    def test_protected_entries_are_omitted_from_both_projections(self):
+        previous = compile_rules(self.root, {10})
+        prot = "protected:Lsample/sdk/Plugin;->onRegistered()V"
+        self.file.write_text(RULE + f'      - route: deferred\n        entryPoint: "{prot}"\n')
+        for record in self.evidence.values():
+            record["declarations"] = sorted([*record["declarations"], prot])
+        write_text(self.proof, self.evidence_text())
+        with_prot = compile_rules(self.root, {10})
+        self.assertEqual(with_prot.payload, previous.payload)
+        self.assertEqual(with_prot.legacy_payload, previous.legacy_payload)
+        self.assertNotIn(b"protected:", with_prot.payload)
+        self.assertNotIn(b"protected:", with_prot.legacy_payload)
+
+        # When protected is the only startup entry, both projections retain identity and drop initialization.
+        self.file.write_text(
+            RULE.replace("route: explicit", "route: deferred").replace("method:Lsample/sdk/Api;->init(I)V", prot)
+        )
+        for record in self.evidence.values():
+            record["declarations"] = ["class:sample.sdk.Api", prot]
+        write_text(self.proof, self.evidence_text())
+        only_prot = compile_rules(self.root, {10})
+        for raw in (only_prot.payload, only_prot.legacy_payload):
+            rule = json.loads(raw)["rules"][0]
+            self.assertEqual(rule["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+
+    def test_protected_entries_enforce_route_identity_descriptor_and_evidence_integrity(self):
+        prot = "protected:Lsample/sdk/Plugin;->onRegistered()V"
+        deferred_rule = RULE.replace("route: explicit", "route: deferred")
+        for invalid in (
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", prot),  # explicit route rejected
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", prot).replace("explicit", "automatic"),
+            RULE.replace("class:sample.sdk.Api", prot),
+            RULE + f'capabilities:\n  - kind: behavior-analytics\n    allOf: ["{prot}"]\n',
+            deferred_rule.replace("method:Lsample/sdk/Api;->init(I)V", "protected:Lsample/sdk/Plugin;-><init>()V"),
+            deferred_rule.replace("method:Lsample/sdk/Api;->init(I)V", "protected:Lsample/sdk/Plugin;-><clinit>()V"),
+            deferred_rule.replace("method:Lsample/sdk/Api;->init(I)V", "protected:Lsample/sdk/Plugin;->onRegistered(V)V"),
+        ):
+            self.file.write_text(invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(RuleError):
+                read_module(self.file, {10})
+
+        # Evidence must match the declared protected callback and respect SDK namespace ownership.
+        self.file.write_text(deferred_rule.replace("method:Lsample/sdk/Api;->init(I)V", prot))
+        with self.assertRaisesRegex(RuleError, "recheck"):
+            compile_rules(self.root, {10})
+        foreign = "protected:Lother/pkg/Plugin;->onRegistered()V"
+        self.file.write_text(deferred_rule.replace("method:Lsample/sdk/Api;->init(I)V", foreign))
+        for record in self.evidence.values():
+            record["declarations"] = sorted(["class:sample.sdk.Api", foreign])
+        write_text(self.proof, self.evidence_text())
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
     def test_sources_keep_version_gaps_and_distinguish_modules_with_the_same_version(self):
         refs = ["sample:sdk@1.2", "other:sdk@1.0", "sample:sdk@1.0"]
         groups = group_sources(refs)

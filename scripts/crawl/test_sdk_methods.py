@@ -172,6 +172,154 @@ class SdkMethodTest(SdkFixture):
             with self.subTest(target=bad), self.assertRaises(ValueError):
                 inspect_aar(raw, {bad})
 
+    def test_protected_callbacks_discover_and_verify_exact_bytecode_and_owner_rules(self):
+        compiled = compile_classes({
+            "android/app/Activity.java": "package android.app; public class Activity { protected void onCreate() {} }",
+            "host/framework/BasePlugin.java": (
+                "package host.framework;"
+                "public abstract class BasePlugin<T> {"
+                "  protected void onRegistered() {}"
+                "  protected void registerPlugin() {}"
+                "  protected T createHandle() { return null; }"
+                "}"
+            ),
+            "sample/sdk/PublicPlugin.java": (
+                "package sample.sdk;"
+                "import host.framework.BasePlugin;"
+                "public class PublicPlugin extends BasePlugin<String> {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "  protected void registerPlugin() { active = true; }"
+                "  protected void onNetworkInitialize() { active = true; }"
+                "  protected void checkAndInitializeSdk() { active = true; }"
+                "  protected void onInitialize() { active = true; }"
+                "  protected void initializeNetwork() { active = true; }"
+                "  protected void emptyHook() {}"
+                "  @Override protected String createHandle() { active = true; return \"ok\"; }"
+                "  protected static void staticHook() { System.getProperty(\"sdk.active\"); }"
+                "  protected native void nativeHook();"
+                "  public void publicHook() { active = true; }"
+                "  void packageHook() { active = true; }"
+                "  private void privateHook() { active = true; }"
+                "}"
+            ),
+            "sample/sdk/PackagePlugin.java": (
+                "package sample.sdk;"
+                "import host.framework.BasePlugin;"
+                "class PackagePlugin extends BasePlugin<Object> {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "  protected void onNetworkInitialize() { active = true; }"
+                "}"
+            ),
+            "sample/sdk/AbstractPlugin.java": (
+                "package sample.sdk;"
+                "import host.framework.BasePlugin;"
+                "public abstract class AbstractPlugin extends BasePlugin<Object> {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "  protected abstract void abstractHook();"
+                "}"
+            ),
+            "sample/sdk/ObjectOwner.java": (
+                "package sample.sdk;"
+                "public class ObjectOwner {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "}"
+            ),
+            "sample/sdk/PlatformSub.java": (
+                "package sample.sdk;"
+                "import android.app.Activity;"
+                "public class PlatformSub extends Activity {"
+                "  private boolean active;"
+                "  protected void onCreate() { active = true; }"
+                "}"
+            ),
+            "android/app/PlatformOwner.java": (
+                "package android.app;"
+                "import host.framework.BasePlugin;"
+                "public class PlatformOwner extends BasePlugin<Object> {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "}"
+            ),
+            "bundled/pkg/BundledPlugin.java": (
+                "package bundled.pkg;"
+                "import host.framework.BasePlugin;"
+                "public class BundledPlugin extends BasePlugin<Object> {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "}"
+            ),
+            "sample/sdk/BundledSameNsPlugin.java": (
+                "package sample.sdk;"
+                "import host.framework.BasePlugin;"
+                "public class BundledSameNsPlugin extends BasePlugin<Object> {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "}"
+            ),
+        })
+        primary = {
+            k: v for k, v in compiled.items()
+            if k.startswith(("sample/", "android/app/PlatformOwner")) and not k.endswith("BundledSameNsPlugin.class")
+        }
+        bundled = archive({
+            k: v for k, v in compiled.items()
+            if k.startswith("bundled/") or k.endswith("BundledSameNsPlugin.class")
+        })
+        raw = archive({
+            "AndroidManifest.xml": '<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android"><application/></manifest>',
+            "classes.jar": archive(primary),
+            "libs/bundled.jar": bundled,
+        })
+        with patch("indexlib.sdk.MAX_IDENTITY_HINTS", 0):
+            discovered = inspect_aar(raw)["declarations"]
+        for expected in (
+            "protected:Lsample/sdk/PublicPlugin;->registerPlugin()V",
+            "protected:Lsample/sdk/PublicPlugin;->onRegistered()V",
+            "protected:Lsample/sdk/PublicPlugin;->onNetworkInitialize()V",
+            "protected:Lsample/sdk/PublicPlugin;->checkAndInitializeSdk()V",
+            "protected:Lsample/sdk/PublicPlugin;->onInitialize()V",
+            "protected:Lsample/sdk/PublicPlugin;->initializeNetwork()V",
+            "protected:Lsample/sdk/PackagePlugin;->onRegistered()V",
+            "protected:Lsample/sdk/PackagePlugin;->onNetworkInitialize()V",
+        ):
+            self.assertIn(expected, discovered)
+        self.assertNotIn("protected:Lsample/sdk/PlatformSub;->onCreate()V", discovered)
+        self.assertNotIn("protected:Lsample/sdk/BundledSameNsPlugin;->onRegistered()V", discovered)
+
+        valid = {
+            "protected:Lsample/sdk/PublicPlugin;->onRegistered()V",
+            "protected:Lsample/sdk/PublicPlugin;->registerPlugin()V",
+            "protected:Lsample/sdk/PublicPlugin;->createHandle()Ljava/lang/String;",
+            "protected:Lsample/sdk/PackagePlugin;->onRegistered()V",
+        }
+        self.assertEqual(inspect_aar(raw, valid)["declarations"], sorted(valid))
+
+        for bad in (
+            "protected:Lsample/sdk/PublicPlugin;->emptyHook()V",
+            "protected:Lsample/sdk/PublicPlugin;->createHandle()Ljava/lang/Object;",  # synthetic bridge
+            "protected:Lsample/sdk/PublicPlugin;->staticHook()V",
+            "protected:Lsample/sdk/PublicPlugin;->nativeHook()V",
+            "protected:Lsample/sdk/PublicPlugin;->publicHook()V",
+            "protected:Lsample/sdk/PublicPlugin;->packageHook()V",
+            "protected:Lsample/sdk/PublicPlugin;->privateHook()V",
+            "protected:Lsample/sdk/PublicPlugin;-><init>()V",
+            "protected:Lsample/sdk/PublicPlugin;-><clinit>()V",
+            "protected:Lsample/sdk/PublicPlugin;->onRegistered(I)V",
+            "protected:Lsample/sdk/AbstractPlugin;->onRegistered()V",
+            "protected:Lsample/sdk/AbstractPlugin;->abstractHook()V",
+            "protected:Lsample/sdk/ObjectOwner;->onRegistered()V",
+            "protected:Lsample/sdk/PlatformSub;->onCreate()V",
+            "protected:Landroid/app/PlatformOwner;->onRegistered()V",
+            "protected:Lbundled/pkg/BundledPlugin;->onRegistered()V",
+            "protected:Lsample/sdk/BundledSameNsPlugin;->onRegistered()V",
+        ):
+            with self.subTest(target=bad), self.assertRaises(ValueError):
+                inspect_aar(raw, {bad})
+
     def test_component_ownership_requires_a_shipped_class_in_the_same_release(self):
         xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
             <application><service android:name=".Events"/><service android:name=".Missing"/></application></manifest>"""

@@ -13,6 +13,22 @@ from zipfile import ZipFile
 
 from defusedxml import ElementTree as ET
 
+from .classfile import (
+    ACC_ABSTRACT,
+    ACC_ANNOTATION,
+    ACC_BRIDGE,
+    ACC_ENUM,
+    ACC_INTERFACE,
+    ACC_MODULE,
+    ACC_NATIVE,
+    ACC_PRIVATE,
+    ACC_PROTECTED,
+    ACC_PUBLIC,
+    ACC_STATIC,
+    ACC_SYNTHETIC,
+    read_class,
+    valid_internal_name as _valid_internal_name,
+)
 from .evidence import ANDROID, parse_manifest, qualified_component_name
 
 MAX_AAR = 50 * 1024 * 1024
@@ -20,10 +36,12 @@ MAX_CONTENT = 128 * 1024 * 1024
 MAX_IDENTITY_HINTS = 256
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 CANDIDATE = re.compile(
-    r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|start(?:[A-Z]\w*)?|"
+    r"(?:preInit|init(?:ialize|ialise)?(?:[A-Z_]\w*)?|checkAndInit(?:ialize|ialise)?(?:[A-Z_]\w*)?|"
+    r"start(?:[A-Z]\w*)?|"
     r"set[Uu]p|startup|configure(?:WithCallback)?|activate|launch|bootstrap|build|install|"
     r"sharedInstance|instanceWithConfig|get(?:OrCreate|Default)?(?:Client|Instance)|"
-    r"onCreate|create(?:Tracker)?|"
+    r"on(?:[A-Z]\w*)?(?:Init(?:ialize|ialise)?|Register(?:ed)?|Start(?:ed)?|Activate(?:d)?|Create(?:d)?)(?:[A-Z]\w*)?|"
+    r"create(?:Tracker)?|"
     r"register(?:[A-Z]\w*)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
 )
 METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
@@ -39,6 +57,10 @@ CONSTRUCTOR_HINT = re.compile(
     re.DOTALL,
 )
 KOTLIN_DEFAULT_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
+_PLATFORM_PREFIXES = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")
+_CLASS_REJECT = ACC_INTERFACE | ACC_ABSTRACT | ACC_SYNTHETIC | ACC_ANNOTATION | ACC_ENUM | ACC_MODULE
+_METHOD_PROTECTED = ACC_PROTECTED
+_METHOD_REJECT = ACC_PUBLIC | ACC_PRIVATE | ACC_STATIC | ACC_BRIDGE | ACC_NATIVE | ACC_ABSTRACT | ACC_SYNTHETIC
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,12 +148,6 @@ def _member(archive, entry, limit):
     return data
 
 
-def _valid_internal_name(name: str) -> bool:
-    if not name or "\\" in name or "\x00" in name:
-        return False
-    return all(part and "." not in part and ";" not in part and "[" not in part for part in name.split("/"))
-
-
 def _classes(archive, owners, *, namespace=None, primary_only=False):
     """Read classes shipped with the app. Skip build tools, lint checks and multi-release overlays."""
     remaining = MAX_CONTENT
@@ -172,7 +188,7 @@ def _classes(archive, owners, *, namespace=None, primary_only=False):
                 if owners is None or name in owners:
                     code = _member(jar, entry, min(remaining, 8 * 1024 * 1024))
                     remaining -= len(code)
-                    yield internal, name, code
+                    yield internal, name, code, primary
     if bundled_owners:
         raise ValueError(f"Claimed capability owner appears only in bundled libs: {sorted(bundled_owners)}")
 
@@ -252,11 +268,47 @@ def _methods(classes, temp, *, implementations=False):
         yield from _public_methods(batch, implementations=implementations)
 
 
+def _has_body_effect(code: bytes | None) -> bool:
+    """Reject empty bodies and trivial no-op or constant-only return stubs without effects."""
+    if not code:
+        return False
+    i = 0
+    while i < len(code) and code[i] == 0x00:  # nop
+        i += 1
+    rest = code[i:]
+    if not rest or rest == b"\xb1":  # bare return
+        return False
+    if len(rest) == 2 and 0x01 <= rest[0] <= 0x0F and 0xAC <= rest[1] <= 0xB0:
+        return False
+    return True
+
+
+def _protected_methods(internal, name, code):
+    """Return concrete protected instance methods with non-trivial bodies on a concrete non-platform owner."""
+    if name.startswith(_PLATFORM_PREFIXES):
+        return ()
+    parsed = read_class(internal, code)
+    if (parsed.flags & _CLASS_REJECT) or parsed.super_class is None:
+        return ()
+    if parsed.super_class.replace("/", ".").startswith(_PLATFORM_PREFIXES):
+        return ()
+    return [
+        (method.name, method.descriptor)
+        for method in parsed.methods
+        if (
+            _has_body_effect(method.code)
+            and (method.flags & _METHOD_PROTECTED)
+            and not (method.flags & _METHOD_REJECT)
+            and method.name not in ("<init>", "<clinit>")
+        )
+    ]
+
+
 def _verify_implementations(archive, temp, required):
     """Require a direct implementation of each abstract startup API in this AAR."""
     hints = [(owner.replace(".", "/").encode(), name.encode(), descriptor.encode())
              for owner, name, descriptor in required]
-    candidates = ((name, code) for _, name, code in _classes(archive, None)
+    candidates = ((name, code) for _, name, code, _ in _classes(archive, None)
                   if any(base in code and method in code and desc in code for base, method, desc in hints))
     for _, kind, name, descriptor, abstract, parents in _methods(candidates, temp, implementations=True):
         if kind == "instance" and not abstract:
@@ -293,10 +345,15 @@ def _manifest(raw, requested):
 def inspect_aar(raw, requested=None, component_names=()):
     """List classes and possible startup methods, or verify the requested declarations on import."""
     owners = None
+    protected_owners = set()
     if requested is not None:
         owners = {key[6:] for key in requested if key.startswith("class:")}
         owners.update(key.partition(":L")[2].split(";->")[0].replace("/", ".")
-                      for key in requested if key.startswith(("method:", "instance:", "constructor:")))
+                      for key in requested if key.startswith(("method:", "instance:", "constructor:", "protected:")))
+        protected_owners = {
+            key.partition(":L")[2].split(";->")[0].replace("/", ".")
+            for key in requested if key.startswith("protected:")
+        }
     facts = set()
     with open_aar(raw) as archive, tempfile.TemporaryDirectory() as temp:
         manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
@@ -310,16 +367,21 @@ def inspect_aar(raw, requested=None, component_names=()):
 
         def selected_classes():
             hints = 0
-            for _, name, code in _classes(archive, wanted, namespace=namespace):
+            for internal, name, code, primary in _classes(archive, wanted, namespace=namespace):
                 if name in component_names:
                     implemented.add(name)
-                if owners is None and not METHOD_HINT.search(code):
+                method_hint = owners is None and bool(METHOD_HINT.search(code))
+                if owners is None and not method_hint:
                     in_namespace = bool(namespace and name.startswith(namespace + "."))
                     if not (in_namespace and CONSTRUCTOR_HINT.search(code)):
                         # Classes without startup methods can still identify the SDK.
                         if hints >= MAX_IDENTITY_HINTS or not in_namespace or "$" in name:
                             continue
                         hints += 1
+                if primary and (method_hint or name in protected_owners):
+                    for method, signature in _protected_methods(internal, name, code):
+                        if requested is not None or CANDIDATE.fullmatch(method):
+                            facts.add(f"protected:L{internal};->{method}{signature}")
                 facts.add("class:" + name)
                 yield name, code
 
