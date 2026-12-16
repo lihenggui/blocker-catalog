@@ -493,6 +493,98 @@ class SdkStartupReviewTest(FixtureTest):
         self.assertEqual(after_compiled.payload, before_compiled.payload)
         self.assertEqual(after_compiled.legacy_payload, before_compiled.legacy_payload)
 
+    def test_protected_startup_apply_and_false_positives(self):
+        compiled = compile_classes({
+            "host/framework/BasePlugin.java": (
+                "package host.framework;"
+                "public abstract class BasePlugin { protected void onRegistered() {} }"
+            ),
+            "sample/sdk/Plugin.java": (
+                "package sample.sdk;"
+                "import host.framework.BasePlugin;"
+                "public class Plugin extends BasePlugin {"
+                "  private boolean active;"
+                "  protected void onRegistered() { active = true; }"
+                "  private void hidden() { active = true; }"
+                "  public static void init() {}"
+                "}"
+            ),
+            "sample/sdk/Plain.java": (
+                "package sample.sdk;"
+                "public class Plain { private boolean active; protected void onRegistered() { active = true; } }"
+            ),
+            "outside/pkg/Unowned.java": (
+                "package outside.pkg;"
+                "import host.framework.BasePlugin;"
+                "public class Unowned extends BasePlugin { private boolean active; protected void onRegistered() { active = true; } }"
+            ),
+            "bundled/pkg/Bundled.java": (
+                "package bundled.pkg;"
+                "import host.framework.BasePlugin;"
+                "public class Bundled extends BasePlugin { private boolean active; protected void onRegistered() { active = true; } }"
+            ),
+        })
+        primary = {k: v for k, v in compiled.items() if k.startswith(("sample/", "outside/"))}
+        bundled = archive({k: v for k, v in compiled.items() if k.startswith("bundled/")})
+        aar = make_aar("sample.sdk", primary, extra={"libs/bundled.jar": bundled})
+        src, ev = self.add_sdk(
+            "sample.prot",
+            variants={"standard": {
+                "sources": {"sample:sdk": ["1.0"]},
+                "allOf": ["class:sample.sdk.Plugin"],
+                "initialization": [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Plugin;->init()V"}],
+            }},
+            groups=[{
+                "module": "sample:sdk", "namespace": "sample.sdk",
+                "declarations": ["class:sample.sdk.Plugin", "method:Lsample/sdk/Plugin;->init()V"],
+                "versions": {"1.0": sha256(aar)},
+            }],
+        )
+        before = (src.read_bytes(), ev.read_bytes())
+        self.put_aar("sample:sdk@1.0", aar)
+        self.assertEqual(self.run_review("prepare", ["sample.prot"], offline=True, startup=True), 0, self.messages.getvalue())
+        startup_brief = next((self.work / "startup-jobs").rglob("brief.txt"))
+        self.assertIn("protected:Lsample/sdk/Plugin;->onRegistered()V", startup_brief.read_text(encoding="utf-8"))
+        self.assertEqual(self.run_review("prepare", ["sample.prot"], offline=True, startup=False), 0, self.messages.getvalue())
+        cap_brief = next((self.work / "jobs").rglob("brief.txt"))
+        self.assertNotIn("protected:", cap_brief.read_text(encoding="utf-8"))
+        resp = startup_brief.with_name("response.yaml")
+
+        s1 = {"sample:sdk": ["1.0"]}
+        for route, entry in (
+            ("explicit", "protected:Lsample/sdk/Plugin;->onRegistered()V"),
+            ("automatic", "protected:Lsample/sdk/Plugin;->onRegistered()V"),
+            ("deferred", "protected:Lsample/sdk/Plugin;->hidden()V"),
+            ("deferred", "protected:Lsample/sdk/Plain;->onRegistered()V"),
+            ("deferred", "protected:Loutside/pkg/Unowned;->onRegistered()V"),
+            ("deferred", "protected:Lbundled/pkg/Bundled;->onRegistered()V"),
+        ):
+            with self.subTest(route=route, entry=entry):
+                resp.write_text(init_yaml({"route": route, "entryPoint": entry, "sources": s1}), encoding="utf-8")
+                self.assertNotEqual(self.run_review("apply", ["sample.prot"], offline=True, startup=True), 0)
+                self.assertEqual((src.read_bytes(), ev.read_bytes()), before)
+
+        before_compiled = compile_rules(self.root, {1})
+        resp.write_text(
+            init_yaml({"route": "deferred", "entryPoint": "protected:Lsample/sdk/Plugin;->onRegistered()V", "sources": s1}),
+            encoding="utf-8",
+        )
+        self.assertEqual(self.run_review("apply", ["sample.prot"], offline=True, startup=True), 0, self.messages.getvalue())
+
+        saved = yaml.safe_load(src.read_text(encoding="utf-8"))["variants"]["standard"]
+        self.assertEqual(saved["initialization"], [
+            {"route": "explicit", "entryPoint": "method:Lsample/sdk/Plugin;->init()V"},
+            {"route": "deferred", "entryPoint": "protected:Lsample/sdk/Plugin;->onRegistered()V"},
+        ])
+        self.assertEqual(read_evidence(ev)["sample:sdk@1.0"]["declarations"], [
+            "class:sample.sdk.Plugin",
+            "method:Lsample/sdk/Plugin;->init()V",
+            "protected:Lsample/sdk/Plugin;->onRegistered()V",
+        ])
+        after_compiled = compile_rules(self.root, {1})
+        self.assertEqual(after_compiled.payload, before_compiled.payload)
+        self.assertEqual(after_compiled.legacy_payload, before_compiled.legacy_payload)
+
 
 if __name__ == "__main__":
     import unittest

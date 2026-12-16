@@ -81,7 +81,7 @@ def brief(root, files, state_dir=None):
     return prepare_analysis(Store(root, state_dir=state_dir), files)[0]
 
 
-def prepare_analysis(store, files, *, existing_ids=None):
+def prepare_analysis(store, files, *, existing_ids=None, include_protected=False):
     root = store.root
     result = {}
     aar_cache = {}
@@ -95,6 +95,8 @@ def prepare_analysis(store, files, *, existing_ids=None):
         base = aar_cache.get(digest)
         if base is None:
             base = inspect_aar(raw)
+            if not include_protected:
+                base["declarations"] = [d for d in base["declarations"] if not d.startswith("protected:")]
             base["catalogComponents"] = sorted(catalog_components(root, base["declarations"]))
             aar_cache[digest] = base
         report = dict(base)

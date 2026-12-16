@@ -287,7 +287,7 @@ def stage_archives(store, work, client, records):
 
 
 def build_prompt(store, sdk_id, files, records, *, startup=False):
-    base, digests = sdk_analysis.prepare_analysis(store, files, existing_ids=[sdk_id])
+    base, digests = sdk_analysis.prepare_analysis(store, files, existing_ids=[sdk_id], include_protected=startup)
     _, found, sections = base.partition(BRIEF_MARKER)
     require(bool(found), f"{sdk_id}: unexpected prepare_analysis output")
     require(digests == {ref: rec["aarSha256"] for ref, rec in records.items()}, f"{sdk_id}: inspected AAR digest mismatch")

@@ -56,11 +56,15 @@ Return `initialization: []` if no additional verified startup path applies.
 - Use `explicit` when the app calls a method to start the SDK, even if the work runs
   asynchronously. Use `deferred` when the SDK initializes on first use.
 - Give the exact JVM descriptor for each public static (`method:`), instance (`instance:`)
-  method, or public constructor (`constructor:`).
+  method, public constructor (`constructor:`), or protected host callback (`protected:`).
 - Use `constructor:Lcom/example/Tracker;-><init>(Landroid/content/Context;)V` when a public
   constructor on a concrete class starts the SDK. Trace a startup effect such as registering a
   lifecycle observer or starting tracking. Exclude data objects, dependency wiring, context
   storage, view construction and compiler-generated overloads.
+- Use `protected:Lcom/example/Plugin;->onRegistered()V` only with `route: deferred` for a
+  host-driven activation callback on a concrete SDK subclass. Verify the matching callback
+  declaration and host dispatch together with an actual SDK startup effect in that release.
+  Exclude helpers, UI callbacks and no-ops.
 - For abstract or interface methods, verify a direct concrete implementation in the same AAR.
 - Exclude feature APIs, stubs, no-ops, shared components and helpers, bundled dependencies
   and platform code. The SDK must own the class.
