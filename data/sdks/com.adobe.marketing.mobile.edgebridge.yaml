@@ -13,6 +13,9 @@ variants:
       - 3.0.1
     allOf:
     - class:com.adobe.marketing.mobile.edge.bridge.EdgeBridge
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/edge/bridge/EdgeBridgeExtension;->onRegistered()V
   standard-9a614fe53a:
     sources:
       com.adobe.marketing.mobile:edgebridge:

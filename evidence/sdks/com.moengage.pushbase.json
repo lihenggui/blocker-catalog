@@ -16,10 +16,7 @@
         "6.8.0": "7250bc09a47767ff4cb2e2dd4c11aa8c91c6c3e17d7481042829dcfe39a604da",
         "6.9.1": "2e1fe89266b48a215c32f0b6b27044990ef09f9053e56ead63a36446c2bf6eaa",
         "7.0.2": "c2db9862dae0d98aa8937362a831202fb85a14f9e80224f7abb9d05b9ae8b9dd",
-        "8.3.0": "96b8f3877ab48a7bfb131a77f0d42ead700247cd79c287b58181a1b189ddb432",
-        "8.3.2": "dc9ea33176b19af29e1353f0ade071e048acff6b48152f8da4d1fd75b94fd7b7",
-        "9.0.1": "d1f8d694dd85736837463fcc64934e944434bae83e59c51f1c5ea7ff7fb44134",
-        "9.7.0": "9e5fd23136f30a117409c3fb865947186216618e0ffdeb024479bc5fb3aab853"
+        "8.3.0": "96b8f3877ab48a7bfb131a77f0d42ead700247cd79c287b58181a1b189ddb432"
       },
       "behaviorByVersion": {
         "6.8.0": {
@@ -77,7 +74,27 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "co.moengage:pushbase",
+      "namespace": "com.moengage.pushbase",
+      "declarations": [
+        "class:com.moengage.pushbase.MoEPushHelper",
+        "instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.pushbase.activities.PushClickDialogTracker",
+        "component:activity:com.moengage.pushbase.internal.activity.PermissionActivity",
+        "component:receiver:com.moengage.pushbase.internal.MoEPushReceiver",
+        "component:service:com.moengage.pushbase.internal.MoEPushWorker"
+      ],
+      "versions": {
+        "8.3.2": "dc9ea33176b19af29e1353f0ade071e048acff6b48152f8da4d1fd75b94fd7b7",
+        "9.0.1": "d1f8d694dd85736837463fcc64934e944434bae83e59c51f1c5ea7ff7fb44134"
+      },
+      "behaviorByVersion": {
         "8.3.2": {
           "classes": {
             "com.moengage.pushbase.internal.action.ActionHandler": "85307f017959cac5c4d6c88b55acc4973c2c4d457233eb8e16348cbb32823b65"
@@ -105,28 +122,46 @@
               ]
             }
           ]
-        },
-        "9.7.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "a408dd610e13955f8bf247f36b88e02bfd7774ecb9f85dc7f33c329376b988ea"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "co.moengage:pushbase",
+      "namespace": "com.moengage.pushbase",
+      "declarations": [
+        "class:com.moengage.pushbase.MoEPushHelper",
+        "instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.pushbase.activities.PushClickDialogTracker",
+        "component:activity:com.moengage.pushbase.internal.activity.PermissionActivity",
+        "component:receiver:com.moengage.pushbase.internal.MoEPushReceiver",
+        "component:service:com.moengage.pushbase.internal.MoEPushWorker"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.pushbase.internal.action.ActionHandler": "a408dd610e13955f8bf247f36b88e02bfd7774ecb9f85dc7f33c329376b988ea"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.7.0": "9e5fd23136f30a117409c3fb865947186216618e0ffdeb024479bc5fb3aab853"
       }
     },
     {
       "module": "com.moengage:pushbase",
       "namespace": "com.moengage.pushbase",
       "declarations": [
-        "class:com.moengage.pushbase.MoEPushHelper"
+        "class:com.moengage.pushbase.MoEPushHelper",
+        "instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
       ],
       "components": [
         "component:activity:com.moengage.pushbase.activities.PushClickDialogTracker",
@@ -137,16 +172,6 @@
       "versions": {
         "10.0.0": "a292e71ccfaddb4254cdecdd94e48c6e10eab47f7ef3660c5bb4f0328d9ac33d",
         "10.0.1": "615726ca941d4c708df60089de7006c56b5c0c47cf593ed154b193f48cc97b28",
-        "8.3.2": "974ff8eda1d2d43f43de1a0bf876c4c859a8ce5abb8a1b455a1902ad55bd5fb3",
-        "9.0.1": "564d43e17896189707749e3ce0c65f3fdf9a555bf326d4f77888638049c4d040",
-        "9.1.0": "62454eb906ff15a907b807a4969773bd888fb2cdf6d92dfa0c83ebe77113634c",
-        "9.1.1": "271ebb0ac3c8ff5b1bdfdb8d8f8185d6bda789e4056470e30d3f666b1a26762f",
-        "9.2.0": "067bb4b39937f7d780bbec175f05a5e27e1f59189c638d5abd08cf6b3e6717a3",
-        "9.2.1": "ef387b48a336c283d9cf9ad5754561dbec237f455bdd1381b53e0cf5c931ed41",
-        "9.2.2": "3884ea02977250b10b0c60856c89058367a3f01eb55fbfbe75ed0a7f018d8bf8",
-        "9.3.0": "73c5bdea87c6e69334c8d649a1d9c6ddfd9b3b5286dd357bb58720bc8c724149",
-        "9.3.1": "4d066956ee98f9678276321c4f72ca9743871acd6d008ee88677aafa798e8ac3",
-        "9.3.2": "c1d11f5bdb2171e60eebf7222e31c8e5679160bcddf8b8d9bcf5cb06e7603d84",
         "9.4.0": "47d18494918bc4318cb651537f879c93023a3a60c732f377df3436580499fab2",
         "9.4.1": "b2a1fea34b6caf64088337442c22a8a452d6f2f4fdf93c9a4627c6ca8bfc4ed3",
         "9.5.0": "001543ac8fd8d76b5916115e4e97abf47392b08965a50b5b9e613caf6948a539",
@@ -183,6 +208,180 @@
             }
           ]
         },
+        "9.4.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "1d1428cc31b06f531f68c8e4868264e3a1ef459d44a23b0ea2a90503eca27de6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "9.4.1": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "20b16461b18ba4f4f5cacd1d99c93ccf9893098ec81dafc0fae87fcf69c889b5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "9.5.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "74481a1b176b3234272c6f3b941d67a61a0cc68b80126e306673cc226dc264e0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "9.5.1": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "7dcbf88455f219aff823b7e56a68bbb1ba92044546630cfdf535fd2698dfe310"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "9.6.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "73410c12622c885fe33b3fbccbfec089d4e4103ab0bed03f97b6801852b6db42"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "9.7.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "771191f83c53bc04faac56f9a3c17c9437aa7b6315e3c9e68e2cdbdd3476f8a7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.moengage:pushbase",
+      "namespace": "com.moengage.pushbase",
+      "declarations": [
+        "class:com.moengage.pushbase.MoEPushHelper",
+        "instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.pushbase.internal.activity.PermissionActivity",
+        "component:receiver:com.moengage.pushbase.internal.MoEPushReceiver",
+        "component:service:com.moengage.pushbase.internal.MoEPushWorker"
+      ],
+      "versions": {
+        "10.1.0": "18eaf33905ce6d28dd0260553d81ada7ceb81d136dc0be990d4720c4a0242b9e",
+        "10.2.0": "1abb6bd9df290695b816fba5a6c13271ceca9d1bde84a9047f4c183c1642bb32",
+        "10.3.0": "0e7a333e119a7e4a40aa41d857f06c1ccee6111920fb1605922bac14be1f3fb5"
+      },
+      "behaviorByVersion": {
+        "10.1.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "abed40b4b355da57f45c41707fd0b7e28439b1a309cc51a678a547fca9a08801"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
+              ]
+            }
+          ]
+        },
+        "10.2.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "dc23247885a0529b448e5cf8e8af09a1bba1c6ffb65362a55b91872d8decb16c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
+              ]
+            }
+          ]
+        },
+        "10.3.0": {
+          "classes": {
+            "com.moengage.pushbase.internal.action.ActionHandler": "105ae2266fc9078a5fe214ce66557052014b7f156c8749c511bd25d65c171e85"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.moengage:pushbase",
+      "namespace": "com.moengage.pushbase",
+      "declarations": [
+        "class:com.moengage.pushbase.MoEPushHelper",
+        "instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.pushbase.activities.PushClickDialogTracker",
+        "component:activity:com.moengage.pushbase.internal.activity.PermissionActivity",
+        "component:receiver:com.moengage.pushbase.internal.MoEPushReceiver",
+        "component:service:com.moengage.pushbase.internal.MoEPushWorker"
+      ],
+      "versions": {
+        "8.3.2": "974ff8eda1d2d43f43de1a0bf876c4c859a8ce5abb8a1b455a1902ad55bd5fb3",
+        "9.0.1": "564d43e17896189707749e3ce0c65f3fdf9a555bf326d4f77888638049c4d040",
+        "9.1.0": "62454eb906ff15a907b807a4969773bd888fb2cdf6d92dfa0c83ebe77113634c",
+        "9.1.1": "271ebb0ac3c8ff5b1bdfdb8d8f8185d6bda789e4056470e30d3f666b1a26762f",
+        "9.2.0": "067bb4b39937f7d780bbec175f05a5e27e1f59189c638d5abd08cf6b3e6717a3",
+        "9.2.1": "ef387b48a336c283d9cf9ad5754561dbec237f455bdd1381b53e0cf5c931ed41",
+        "9.2.2": "3884ea02977250b10b0c60856c89058367a3f01eb55fbfbe75ed0a7f018d8bf8",
+        "9.3.0": "73c5bdea87c6e69334c8d649a1d9c6ddfd9b3b5286dd357bb58720bc8c724149",
+        "9.3.1": "4d066956ee98f9678276321c4f72ca9743871acd6d008ee88677aafa798e8ac3",
+        "9.3.2": "c1d11f5bdb2171e60eebf7222e31c8e5679160bcddf8b8d9bcf5cb06e7603d84"
+      },
+      "behaviorByVersion": {
         "8.3.2": {
           "classes": {
             "com.moengage.pushbase.internal.action.ActionHandler": "3839e90788ef1ed1c7838d87194766506b7007355f9c9cea55f892e53d6bee8a"
@@ -319,151 +518,6 @@
               "path": [
                 "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
                 "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.4.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "1d1428cc31b06f531f68c8e4868264e3a1ef459d44a23b0ea2a90503eca27de6"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.4.1": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "20b16461b18ba4f4f5cacd1d99c93ccf9893098ec81dafc0fae87fcf69c889b5"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.5.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "74481a1b176b3234272c6f3b941d67a61a0cc68b80126e306673cc226dc264e0"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.5.1": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "7dcbf88455f219aff823b7e56a68bbb1ba92044546630cfdf535fd2698dfe310"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.6.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "73410c12622c885fe33b3fbccbfec089d4e4103ab0bed03f97b6801852b6db42"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.7.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "771191f83c53bc04faac56f9a3c17c9437aa7b6315e3c9e68e2cdbdd3476f8a7"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        }
-      }
-    },
-    {
-      "module": "com.moengage:pushbase",
-      "namespace": "com.moengage.pushbase",
-      "declarations": [
-        "class:com.moengage.pushbase.MoEPushHelper"
-      ],
-      "components": [
-        "component:activity:com.moengage.pushbase.internal.activity.PermissionActivity",
-        "component:receiver:com.moengage.pushbase.internal.MoEPushReceiver",
-        "component:service:com.moengage.pushbase.internal.MoEPushWorker"
-      ],
-      "versions": {
-        "10.1.0": "18eaf33905ce6d28dd0260553d81ada7ceb81d136dc0be990d4720c4a0242b9e",
-        "10.2.0": "1abb6bd9df290695b816fba5a6c13271ceca9d1bde84a9047f4c183c1642bb32",
-        "10.3.0": "0e7a333e119a7e4a40aa41d857f06c1ccee6111920fb1605922bac14be1f3fb5"
-      },
-      "behaviorByVersion": {
-        "10.1.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "abed40b4b355da57f45c41707fd0b7e28439b1a309cc51a678a547fca9a08801"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
-              ]
-            }
-          ]
-        },
-        "10.2.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "dc23247885a0529b448e5cf8e8af09a1bba1c6ffb65362a55b91872d8decb16c"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
-              ]
-            }
-          ]
-        },
-        "10.3.0": {
-          "classes": {
-            "com.moengage.pushbase.internal.action.ActionHandler": "105ae2266fc9078a5fe214ce66557052014b7f156c8749c511bd25d65c171e85"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/pushbase/internal/action/ActionHandler;->trackAction(Landroid/content/Context;Lcom/moengage/pushbase/model/action/Action;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
               ]
             }
           ]

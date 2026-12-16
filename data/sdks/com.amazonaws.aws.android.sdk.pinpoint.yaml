@@ -6,6 +6,7 @@ capabilities:
   allOf:
   - class:com.amazonaws.mobileconnectors.pinpoint.analytics.AnalyticsClient
 additionalPackages:
+- com.amazonaws.mobileconnectors.pinpoint
 - com.amazonaws.mobileconnectors.pinpoint.analytics
 - com.amazonaws.mobileconnectors.pinpoint.targeting.notification
 components:
@@ -36,3 +37,6 @@ variants:
       - 2.81.1
     allOf:
     - class:com.amazonaws.services.pinpoint.AmazonPinpoint
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/amazonaws/mobileconnectors/pinpoint/PinpointManager;-><init>(Lcom/amazonaws/mobileconnectors/pinpoint/PinpointConfiguration;)V

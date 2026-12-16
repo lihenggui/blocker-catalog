@@ -12,3 +12,6 @@ variants:
       - 21.0.0.0
     allOf:
     - class:io.bidmachine.mediation.adapter.admob.AdMobNetworkAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/mediation/adapter/admob/AdMobNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V

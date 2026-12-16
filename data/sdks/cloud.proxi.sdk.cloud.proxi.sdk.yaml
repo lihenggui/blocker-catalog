@@ -60,12 +60,22 @@ variants:
   api-38c844fb36:
     sources:
       cloud.proxi.sdk:cloud.proxi.sdk:
-      - 2.14.1
-      - 2.14.2
       - 3.0.4
       - 3.0.5
     allOf:
     - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+  api-38c844fb36-91f50b3005:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 2.14.1
+      - 2.14.2
+    allOf:
+    - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->create(Landroid/content/Context;Ljava/lang/String;)Lcloud/proxi/ProxiCloudSdk;
+    - route: deferred
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->getInstance()Lcloud/proxi/ProxiCloudSdk;
   api-54c3203405:
     sources:
       cloud.proxi.sdk:cloud.proxi.sdk:
@@ -95,3 +105,8 @@ variants:
       - 2.14.3
     allOf:
     - class:cloud.proxi.sdk.location.GeofenceManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->create(Landroid/content/Context;Ljava/lang/String;)Lcloud/proxi/ProxiCloudSdk;
+    - route: deferred
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->getInstance()Lcloud/proxi/ProxiCloudSdk;

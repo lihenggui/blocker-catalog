@@ -18,3 +18,6 @@ variants:
       - 1.9.5.11
     allOf:
     - class:io.bidmachine.ads.networks.facebook.FacebookConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/facebook/FacebookAdapter;->onInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;)Z

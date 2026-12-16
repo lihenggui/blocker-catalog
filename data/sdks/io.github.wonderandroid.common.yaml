@@ -20,7 +20,6 @@ variants:
   standard:
     sources:
       io.github.wonderandroid:common:
-      - 1.3.3.6
       - 1.3.3.7
       - 1.3.3.8
       - 1.3.3.9
@@ -35,6 +34,14 @@ variants:
       - 1.3.4.8
       - 1.3.4.9
       - 1.3.5.0
+    allOf:
+    - class:com.wonder.common.CommonSdk
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/wonder/common/OooO0OO;-><init>(Landroid/content/Context;)V
+  standard-17048b69eb:
+    sources:
+      io.github.wonderandroid:common:
       - 1.3.5.1
       - 1.3.5.2
       - 1.3.5.3
@@ -42,3 +49,15 @@ variants:
       - 1.3.5.5
     allOf:
     - class:com.wonder.common.CommonSdk
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/wonder/common/c;-><init>(Landroid/content/Context;)V
+  standard-b99ad58778:
+    sources:
+      io.github.wonderandroid:common:
+      - 1.3.3.6
+    allOf:
+    - class:com.wonder.common.CommonSdk
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/wonder/common/OooO0o;-><init>(Landroid/content/Context;)V

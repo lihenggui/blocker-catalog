@@ -20,15 +20,17 @@ variants:
   standard:
     sources:
       com.github.inspetor:inspetor:
-      - 0.0.1
-      - 0.0.2
-      - 0.0.3
       - 1.0.0
       - 1.0.2
       - 1.0.3
       - 1.2.0
     allOf:
     - class:com.inspetor.InspetorConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorClient;->collect(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorResource;->setContext(Landroid/content/Context;)V
   standard-45f8b674bf:
     sources:
       com.github.inspetor:inspetor:
@@ -38,3 +40,14 @@ variants:
     initialization:
     - route: explicit
       entryPoint: instance:Lcom/inspetor/InspetorClient;->setup(Ljava/lang/String;Ljava/lang/String;ZZ)V
+  standard-6c7ea0f00a:
+    sources:
+      com.github.inspetor:inspetor:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.3
+    allOf:
+    - class:com.inspetor.InspetorConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorResource;->setContext(Landroid/content/Context;)V

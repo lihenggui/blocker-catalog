@@ -4,13 +4,46 @@
       "module": "com.moengage:inapp",
       "namespace": "com.moengage.inapp",
       "declarations": [
-        "class:com.moengage.inapp.MoEInAppHelper"
+        "class:com.moengage.inapp.MoEInAppHelper",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setupOnAppForeground(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.inapp.internal.activity.MoEInAppActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "10.0.0": "5b89029c65162174dc576b11321204d2c2a745de5f315a2e47afa13b1eefba21",
+        "9.8.0": "8ad3aa2aee389617a65c002af0f3a69b4ef58d4507e88e54c5ddc27493534842",
+        "9.8.1": "22374c946a477e0c22a4ea4c2b6d4bf1387aee90e468512b9c7f02fb3c5d5416",
+        "9.9.0": "8a4b916e39f403734e05a28e31b7f661951cd7568a1c419e2bbc6ef2d1c6aa4d",
+        "9.9.1": "8a5c6af16b06b85f6ba6bdd809414799fd7ae0b2331ec5244b3a600da59c9d78"
+      }
+    },
+    {
+      "module": "com.moengage:inapp",
+      "namespace": "com.moengage.inapp",
+      "declarations": [
+        "class:com.moengage.inapp.MoEInAppHelper",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
       ],
       "components": [
         "component:activity:com.moengage.inapp.internal.activity.MoEInAppActivity"
       ],
       "versions": {
-        "10.0.0": "5b89029c65162174dc576b11321204d2c2a745de5f315a2e47afa13b1eefba21",
         "10.1.0": "5505e6e82d4e0145b333de613a9434bea2416fc9417bd4fc010c6cb84a74577a",
         "10.2.0": "b536c2e6b2987b9be36a817d6b2b9f239307d15723f8aea9788c4b7018b3422f",
         "10.2.1": "41da0ac415441dbc9d8b85404365fec307f4ead04a2aab1b7a631e8540067891",
@@ -20,33 +53,9 @@
         "11.2.0": "06073eb2db8fefd5dcbd8f7abd45735e4c144c1b4337f6210f261854381ecf28",
         "11.2.1": "3b1959e6d9f5caae9c1d0ad3e4ce6e7e6961df09771e373e0ad8ca0e69c34027",
         "11.2.2": "5de38976fd8ba31b372879c65d03b9ec890c392a4e33fc021748b2be36ac619f",
-        "11.2.3": "9c397d2ef609a13e7da4e5e40680f2eb89cca0b1137854c8439796ab9152ca9c",
-        "8.7.1": "967d241c91f947bccca77c4dbf13972fd96808d20f728b76eb3c7d0b97ec641d",
-        "9.4.0": "1f35a21cbd815fdc9266871bcccf0216dcdada7680851a3429db0d6d03bd1171",
-        "9.5.0": "97bc75a5c5ed336575b63c04ade4afd453645198b6370f3b58b9666f6a81ff8b",
-        "9.6.0": "ff3ca404fcbe533ced6d27d1819dbe963ef03630649947806ec6a7e19a346caa",
-        "9.6.1": "dcdf7dd846c0af176b6b9671f7c513620755bbaa20f371c8f5026d0a87e6d99b",
-        "9.7.0": "c7eeb0b23b0a8c6e642ae6506381c30d290ec0c32dbfc725a8c427c3d9ea3df1",
-        "9.8.0": "8ad3aa2aee389617a65c002af0f3a69b4ef58d4507e88e54c5ddc27493534842",
-        "9.8.1": "22374c946a477e0c22a4ea4c2b6d4bf1387aee90e468512b9c7f02fb3c5d5416",
-        "9.9.0": "8a4b916e39f403734e05a28e31b7f661951cd7568a1c419e2bbc6ef2d1c6aa4d",
-        "9.9.1": "8a5c6af16b06b85f6ba6bdd809414799fd7ae0b2331ec5244b3a600da59c9d78"
+        "11.2.3": "9c397d2ef609a13e7da4e5e40680f2eb89cca0b1137854c8439796ab9152ca9c"
       },
       "behaviorByVersion": {
-        "10.0.0": {
-          "classes": {
-            "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
         "10.1.0": {
           "classes": {
             "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
@@ -186,21 +195,57 @@
               ]
             }
           ]
+        }
+      }
+    },
+    {
+      "module": "com.moengage:inapp",
+      "namespace": "com.moengage.inapp",
+      "declarations": [
+        "class:com.moengage.inapp.MoEInAppHelper",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->initialiseModule(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.inapp.internal.activity.MoEInAppActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.inapp.internal.StatsTrackerKt": "8ca1dce17aafd5e27334aca48051cddabfb967e9d7aa956296849b7a97e7083e"
         },
-        "8.7.1": {
-          "classes": {
-            "com.moengage.inapp.internal.StatsTrackerKt": "8ca1dce17aafd5e27334aca48051cddabfb967e9d7aa956296849b7a97e7083e"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.7.1": "967d241c91f947bccca77c4dbf13972fd96808d20f728b76eb3c7d0b97ec641d"
+      }
+    },
+    {
+      "module": "com.moengage:inapp",
+      "namespace": "com.moengage.inapp",
+      "declarations": [
+        "class:com.moengage.inapp.MoEInAppHelper",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V",
+        "instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setupOnAppForeground(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.moengage.inapp.internal.activity.MoEInAppActivity"
+      ],
+      "versions": {
+        "9.4.0": "1f35a21cbd815fdc9266871bcccf0216dcdada7680851a3429db0d6d03bd1171",
+        "9.5.0": "97bc75a5c5ed336575b63c04ade4afd453645198b6370f3b58b9666f6a81ff8b",
+        "9.6.0": "ff3ca404fcbe533ced6d27d1819dbe963ef03630649947806ec6a7e19a346caa",
+        "9.6.1": "dcdf7dd846c0af176b6b9671f7c513620755bbaa20f371c8f5026d0a87e6d99b",
+        "9.7.0": "c7eeb0b23b0a8c6e642ae6506381c30d290ec0c32dbfc725a8c427c3d9ea3df1"
+      },
+      "behaviorByVersion": {
         "9.4.0": {
           "classes": {
             "com.moengage.inapp.internal.StatsTrackerKt": "25378f1e39810ea94b4379eb0ed96a21372a905722c8903f7237a7132e1e692c"
@@ -260,62 +305,6 @@
         "9.7.0": {
           "classes": {
             "com.moengage.inapp.internal.StatsTrackerKt": "c368e023f0f5fdbaf32ac58c5a6bf35593d4b6f0081391aafc7e5383dc8bbc29"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.8.0": {
-          "classes": {
-            "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.8.1": {
-          "classes": {
-            "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.9.0": {
-          "classes": {
-            "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/moengage/inapp/internal/StatsTrackerKt;->trackInAppClicked(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/inapp/model/CampaignData;Ljava/lang/Object;)V",
-                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
-        "9.9.1": {
-          "classes": {
-            "com.moengage.inapp.internal.StatsTrackerKt": "5946e8302e6c51890296be640fb5591de85c9d96ca5f77571501b7b5823f0abf"
           },
           "paths": [
             {

@@ -21,6 +21,9 @@ variants:
       - 1.0.0-beta13
     allOf:
     - class:com.wonder.cn.common.sdk.WonderCommonSdk
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/wonder/cn/common/stat/TAManager;->initTa()V
   standard-ae630c0978:
     sources:
       io.github.wonderandroid:wonderad-cn-common:

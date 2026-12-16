@@ -12,3 +12,6 @@ variants:
       - 0.0.3
     allOf:
     - class:com.easyads.supplier.baidu.BDBannerAdapter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/easyads/supplier/baidu/BDUtil;->initBDAccount(Lcom/easyads/core/EABaseSupplierAdapter;)V

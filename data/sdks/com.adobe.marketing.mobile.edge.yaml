@@ -18,6 +18,9 @@ variants:
       - 3.2.0
     allOf:
     - class:com.adobe.marketing.mobile.edge.Datastream
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/EdgeExtension;->onRegistered()V
   standard-38a3512eea:
     sources:
       com.adobe.marketing.mobile:edge:

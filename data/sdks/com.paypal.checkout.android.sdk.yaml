@@ -19,12 +19,9 @@ variants:
   standard:
     sources:
       com.paypal.checkout:android-sdk:
-      - 0.112.0
-      - 0.112.2
       - 0.7.3
       - 0.8.0
       - 0.8.1
-      - 0.8.14
       - 0.8.2
       - 0.8.3
       - 0.8.4
@@ -32,6 +29,17 @@ variants:
       - 0.8.6
       - 0.8.7
       - 0.8.8
+    allOf:
+    - class:com.paypal.pyplcheckout.flavorauth.ThirdPartyAuth
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/paypal/pyplcheckout/common/instrumentation/amplitude/logger/AmplitudeSdk;->initialize(Ljava/lang/String;)V
+  standard-770c1001ea:
+    sources:
+      com.paypal.checkout:android-sdk:
+      - 0.112.0
+      - 0.112.2
+      - 0.8.14
       - 1.0.0
       - 1.1.0
       - 1.2.0
@@ -41,3 +49,6 @@ variants:
       - 1.3.2
     allOf:
     - class:com.paypal.pyplcheckout.flavorauth.ThirdPartyAuth
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/paypal/pyplcheckout/instrumentation/amplitude/logger/AmplitudeSdk;->initialize(Ljava/lang/String;)V

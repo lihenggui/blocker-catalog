@@ -18,15 +18,14 @@ variants:
       - 6.9.1
       - 7.0.2
       - 8.3.0
+    allOf:
+    - class:com.moengage.pushbase.MoEPushHelper
+  standard-20089868db:
+    sources:
+      co.moengage:pushbase:
       - 8.3.2
       - 9.0.1
-      - 9.7.0
       com.moengage:pushbase:
-      - 10.0.0
-      - 10.0.1
-      - 10.1.0
-      - 10.2.0
-      - 10.3.0
       - 8.3.2
       - 9.0.1
       - 9.1.0
@@ -37,6 +36,21 @@ variants:
       - 9.3.0
       - 9.3.1
       - 9.3.2
+    allOf:
+    - class:com.moengage.pushbase.MoEPushHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+  standard-d5fab36b72:
+    sources:
+      co.moengage:pushbase:
+      - 9.7.0
+      com.moengage:pushbase:
+      - 10.0.0
+      - 10.0.1
+      - 10.1.0
+      - 10.2.0
+      - 10.3.0
       - 9.4.0
       - 9.4.1
       - 9.5.0
@@ -45,3 +59,6 @@ variants:
       - 9.7.0
     allOf:
     - class:com.moengage.pushbase.MoEPushHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V

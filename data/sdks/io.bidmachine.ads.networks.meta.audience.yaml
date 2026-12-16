@@ -18,3 +18,6 @@ variants:
       - 3.5.0.17
     allOf:
     - class:io.bidmachine.ads.networks.meta_audience.MetaAudienceConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/meta_audience/MetaAudienceAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V

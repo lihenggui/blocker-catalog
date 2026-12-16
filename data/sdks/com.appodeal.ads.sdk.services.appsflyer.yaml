@@ -13,3 +13,6 @@ variants:
       - 3.0.1.1
     allOf:
     - class:com.appodeal.ads.services.appsflyer.AppsflyerService
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/appodeal/ads/services/appsflyer/AppsflyerService;->a(Landroid/content/Context;Lcom/appsflyer/AppsFlyerLib;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

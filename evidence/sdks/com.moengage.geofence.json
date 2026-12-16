@@ -20,17 +20,7 @@
         "4.2.0": "68f67a515aa14ef4eda80a454122bf090c1a980f26afb555429e102ffdc70d41",
         "4.2.1": "973d895e91013387fb37d617d8da2b7b95a331d67c6e6c51453691c4c92c2f2a",
         "4.3.0": "275235e54240b5b645006c7bc80a6b70bbc99092b91e53289b5b08a6d6ebb9a3",
-        "5.0.0": "2b48ecd308afcb2cda50177edb645ce15ded1173204b63e6a4ca9800c42205b9",
-        "5.0.1": "7ec2b13f800d3545c112d1eb7f8e603611faae80ef5f9ea4c433f1b5e8829eef",
-        "5.0.2": "b86ccc7475e3c1a46b2991cb05bfff9272862cacef7e46d9ae8bcb0690f7af2d",
-        "5.0.3": "2230db55473fb252a3df9b6dd19d4b6a473d386902f054ae431e21ef98fa73fd",
-        "5.1.0": "d2b3221b0744862a54acaac34119e06d2197e92256d6c9c5237554b05c49753a",
-        "5.1.1": "e3757995ee59f90d22034beea54d42ca888e5f56f662a1f081c2b815a81650e1",
-        "5.2.0": "581bf5a49e9128ea47a1c67f60ae625681850b0cc26977e65bb382d4b0a3c25a",
-        "5.3.0": "b50e71580a5d88f41d11fc0f60337e05a07804f7bbb60f0d0c53c71609833c36",
-        "5.4.0": "9587310ffb9617d7b21e69c3029c75d4cb66cc33433658899e0f12011377a4c7",
-        "6.0.0": "be01b47ff3da87ffe8feb24dd35f89af0571ad77cfab89bd8988e51df9d910e6",
-        "6.1.0": "8b3d4fc8891a6be4d4b98e3e5d65311821e725ca787d0b6853c9d14ec68b8b98"
+        "5.0.0": "2b48ecd308afcb2cda50177edb645ce15ded1173204b63e6a4ca9800c42205b9"
       },
       "behaviorByVersion": {
         "3.3.2": {
@@ -172,7 +162,28 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "com.moengage:geofence",
+      "namespace": "com.moengage.geofence",
+      "declarations": [
+        "class:com.moengage.geofence.internal.GeofenceHandlerImpl",
+        "instance:Lcom/moengage/geofence/internal/GeofenceHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
+      ],
+      "components": [
+        "component:receiver:com.moengage.geofence.internal.GeoFenceBroadcastReceiver",
+        "component:service:com.moengage.geofence.internal.GeofenceJobIntentService"
+      ],
+      "versions": {
+        "5.0.1": "7ec2b13f800d3545c112d1eb7f8e603611faae80ef5f9ea4c433f1b5e8829eef",
+        "5.0.2": "b86ccc7475e3c1a46b2991cb05bfff9272862cacef7e46d9ae8bcb0690f7af2d",
+        "5.0.3": "2230db55473fb252a3df9b6dd19d4b6a473d386902f054ae431e21ef98fa73fd",
+        "5.1.0": "d2b3221b0744862a54acaac34119e06d2197e92256d6c9c5237554b05c49753a",
+        "5.1.1": "e3757995ee59f90d22034beea54d42ca888e5f56f662a1f081c2b815a81650e1"
+      },
+      "behaviorByVersion": {
         "5.0.1": {
           "classes": {
             "com.moengage.geofence.internal.GeofenceController": "8e37fe14d67884bdc8e615ce0c064efa68be925fe69aaf20b60a326f548c4dc6"
@@ -242,7 +253,28 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "com.moengage:geofence",
+      "namespace": "com.moengage.geofence",
+      "declarations": [
+        "class:com.moengage.geofence.internal.GeofenceHandlerImpl",
+        "instance:Lcom/moengage/geofence/internal/GeofenceHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V"
+      ],
+      "components": [
+        "component:receiver:com.moengage.geofence.internal.GeoFenceBroadcastReceiver",
+        "component:service:com.moengage.geofence.internal.GeofenceJobIntentService"
+      ],
+      "versions": {
+        "5.2.0": "581bf5a49e9128ea47a1c67f60ae625681850b0cc26977e65bb382d4b0a3c25a",
+        "5.3.0": "b50e71580a5d88f41d11fc0f60337e05a07804f7bbb60f0d0c53c71609833c36",
+        "5.4.0": "9587310ffb9617d7b21e69c3029c75d4cb66cc33433658899e0f12011377a4c7",
+        "6.0.0": "be01b47ff3da87ffe8feb24dd35f89af0571ad77cfab89bd8988e51df9d910e6",
+        "6.1.0": "8b3d4fc8891a6be4d4b98e3e5d65311821e725ca787d0b6853c9d14ec68b8b98"
+      },
+      "behaviorByVersion": {
         "5.2.0": {
           "classes": {
             "com.moengage.geofence.internal.GeofenceController": "f31aa8263619e06b9eea84b96dd7716e786c5f41f66af1de5139c37d76b42531"

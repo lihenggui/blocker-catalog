@@ -22,6 +22,9 @@ variants:
       - 3.1.4
     allOf:
     - class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/campaignclassic/internal/CampaignClassicExtension;->onRegistered()V
   standard-bb69d79339:
     sources:
       com.adobe.marketing.mobile:campaignclassic:

@@ -9,7 +9,6 @@ variants:
   standard:
     sources:
       io.streamlayer:androidsdk:
-      - 2.19.0-beta.29
       - 2.19.1-beta.3
       - 2.19.1-beta.3-kotlin1.9.23
       - 2.20.0-beta.11-kotlin1.9.23
@@ -32,3 +31,17 @@ variants:
       - 2.20.0.66
     allOf:
     - class:io.streamlayer.sdk.StreamLayerGameApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;Lio/streamlayer/sdk/StreamLayer$Configuration;)V
+  standard-acb93f8e5a:
+    sources:
+      io.streamlayer:androidsdk:
+      - 2.19.0-beta.29
+    allOf:
+    - class:io.streamlayer.sdk.StreamLayerGameApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;)V

@@ -4,7 +4,8 @@
       "module": "com.realtention:realtention",
       "namespace": "com.realtention",
       "declarations": [
-        "class:com.realtention.services.RealtentionMessagingService"
+        "class:com.realtention.services.RealtentionMessagingService",
+        "instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZ)Lcom/realtention/Realtention;"
       ],
       "versions": {
         "1.0.0": "5912c83c7a624ef95cdf24041c4ad43b7b9fd87f214437069b51123fed039094",
@@ -75,7 +76,8 @@
       "module": "com.realtention:realtention",
       "namespace": "com.realtention",
       "declarations": [
-        "class:com.realtention.services.RealtentionMessagingService"
+        "class:com.realtention.services.RealtentionMessagingService",
+        "instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZ)Lcom/realtention/Realtention;"
       ],
       "components": [
         "component:activity:com.realtention.PopupActivity"
@@ -85,8 +87,6 @@
         "1.0.11": "523f9f643a3089d545e9968dd3e0a8ae30cbe6d5ca8c034deb14c0402249aabd",
         "1.0.12": "6c3ebd190f3dc6cf0464e7c3d38cf32288c9bb84f9112574578b3d355d67e495",
         "1.0.13": "e53a5d6dec3580dcd9ca648490374e928f9aa55269aa8d3387e5f7ceb1d6e048",
-        "1.0.14": "7ef1888a30291e351c73e05686fcca7a98ac896a46b2ac937f37285c25f68c9e",
-        "1.0.15": "9a57e17529a9c8600ef087d16657d4e0c60e908e61746e923cb445c9cc49eada",
         "1.0.4": "3d5aa292d135f47780878585e793c4fa6ec84ed6246161e43c38dfd795b4dae4",
         "1.0.5": "aa3322b8c7f9b62a56591b3199ec15dae541bfec68f3bd310291d644ff286648",
         "1.0.6": "1e5f2312d2ba5223ee7184163ab5695c543f38d36c3d8697bf3358e64816d739",
@@ -140,34 +140,6 @@
         "1.0.13": {
           "classes": {
             "com.realtention.data.remote.RemoteRepository": "a7f976f30f7bb041a8c9165ca972b0f5e8523f752f8600cff6955dbf6cee2354"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/realtention/data/remote/RemoteRepository;->sendEvent(Lcom/realtention/models/Event;Landroid/content/Context;)V",
-                "Lcom/realtention/data/remote/RemoteService;->sendEvent(Lcom/realtention/models/Event;)Lio/reactivex/Flowable;"
-              ]
-            }
-          ]
-        },
-        "1.0.14": {
-          "classes": {
-            "com.realtention.data.remote.RemoteRepository": "87603134dd4b4b256842c7fdb408bde9c428a3c46960ea338bd2cbea25ca21fc"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/realtention/data/remote/RemoteRepository;->sendEvent(Lcom/realtention/models/Event;Landroid/content/Context;)V",
-                "Lcom/realtention/data/remote/RemoteService;->sendEvent(Lcom/realtention/models/Event;)Lio/reactivex/Flowable;"
-              ]
-            }
-          ]
-        },
-        "1.0.15": {
-          "classes": {
-            "com.realtention.data.remote.RemoteRepository": "bcfc6a25c74e365eb0f210c5533476fb86619930f414868363dbd89401daed21"
           },
           "paths": [
             {
@@ -263,6 +235,62 @@
             }
           ]
         }
+      }
+    },
+    {
+      "module": "com.realtention:realtention",
+      "namespace": "com.realtention",
+      "declarations": [
+        "class:com.realtention.services.RealtentionMessagingService",
+        "instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZLjava/lang/String;Ljava/lang/String;)Lcom/realtention/Realtention;"
+      ],
+      "components": [
+        "component:activity:com.realtention.PopupActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.realtention.data.remote.RemoteRepository": "87603134dd4b4b256842c7fdb408bde9c428a3c46960ea338bd2cbea25ca21fc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/realtention/data/remote/RemoteRepository;->sendEvent(Lcom/realtention/models/Event;Landroid/content/Context;)V",
+              "Lcom/realtention/data/remote/RemoteService;->sendEvent(Lcom/realtention/models/Event;)Lio/reactivex/Flowable;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.14": "7ef1888a30291e351c73e05686fcca7a98ac896a46b2ac937f37285c25f68c9e"
+      }
+    },
+    {
+      "module": "com.realtention:realtention",
+      "namespace": "com.realtention",
+      "declarations": [
+        "class:com.realtention.services.RealtentionMessagingService",
+        "instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/realtention/Realtention;"
+      ],
+      "components": [
+        "component:activity:com.realtention.PopupActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.realtention.data.remote.RemoteRepository": "bcfc6a25c74e365eb0f210c5533476fb86619930f414868363dbd89401daed21"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/realtention/data/remote/RemoteRepository;->sendEvent(Lcom/realtention/models/Event;Landroid/content/Context;)V",
+              "Lcom/realtention/data/remote/RemoteService;->sendEvent(Lcom/realtention/models/Event;)Lio/reactivex/Flowable;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.15": "9a57e17529a9c8600ef087d16657d4e0c60e908e61746e923cb445c9cc49eada"
       }
     }
   ]

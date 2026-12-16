@@ -12,3 +12,10 @@ variants:
       - 4.3.41
     allOf:
     - class:com.ironsource.adapters.mintegral.MintegralAdapter
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mintegral/MintegralAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mintegral/MintegralAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mintegral/MintegralAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

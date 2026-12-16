@@ -14,3 +14,6 @@ variants:
       - 6.15.0-rc4
     allOf:
     - class:com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/android/integrations/appsflyer/AppsflyerIntegration;->startAppsFlyer(Landroid/content/Context;)V

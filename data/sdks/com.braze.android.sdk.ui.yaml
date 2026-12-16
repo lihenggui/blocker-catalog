@@ -5,6 +5,8 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.braze.ui.widget.BaseCardView
+additionalPackages:
+- com.braze
 components:
   com.braze.ui.BrazeWebViewActivity: null
   com.braze.ui.activities.BrazeFeedActivity: null
@@ -36,3 +38,6 @@ variants:
       - 44.0.0
     allOf:
     - class:com.braze.ui.inappmessage.BrazeInAppMessageManager
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/braze/BrazeActivityLifecycleCallbackListener;->registerOnApplication(Landroid/content/Context;)V

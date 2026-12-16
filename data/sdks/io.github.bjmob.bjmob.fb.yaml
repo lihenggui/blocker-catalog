@@ -19,3 +19,8 @@ variants:
       - 0.0.5
     allOf:
     - class:com.bjmob.supplier.fb.FBBannerAdapter
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/bjmob/supplier/fb/FBInterstitialAdapter;-><init>(Ljava/lang/ref/SoftReference;Lcom/bjmob/core/inter/EAInterstitialSetting;)V
+    - route: deferred
+      entryPoint: constructor:Lcom/bjmob/supplier/fb/FBRewardVideoAdapter;-><init>(Ljava/lang/ref/SoftReference;Lcom/bjmob/core/reward/EARewardVideoSetting;)V
