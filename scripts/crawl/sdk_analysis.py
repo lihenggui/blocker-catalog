@@ -81,7 +81,8 @@ def brief(root, files, state_dir=None):
     return prepare_analysis(Store(root, state_dir=state_dir), files)[0]
 
 
-def prepare_analysis(store, files, *, existing_ids=None, include_startup=False):
+def prepare_analysis(store, files, *, existing_ids=None, include_startup=False,
+                     extra_instructions=None, extra_inputs=None):
     root = store.root
     result = {}
     aar_cache = {}
@@ -134,7 +135,15 @@ def prepare_analysis(store, files, *, existing_ids=None, include_startup=False):
         existing.append({k: v for k, v in unit.items() if k != "components"})
     inputs = group_releases(result)
     inputs["implementations"] = implementations
-    prompt = (instructions + "\n## Existing module keys and variants\n\n" + json_text(existing)
+    if extra_inputs is not None:
+        supplementary = extra_inputs(store, result, implementations)
+        if supplementary:
+            inputs.update(supplementary)
+    sections = [instructions.rstrip()]
+    if extra_instructions:
+        sections.append(extra_instructions.strip())
+    prompt = ("\n\n".join(sections)
+              + "\n\n## Existing module keys and variants\n\n" + json_text(existing)
               + "\n## Local analysis inputs\n\n" + json_text(inputs))
     return prompt, {ref: report["aarSha256"] for ref, report in result.items()}
 
