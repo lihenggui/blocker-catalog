@@ -10,13 +10,14 @@ from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from indexlib.sdk import PinnedAar, inspect_aar
-from sdk_analysis import analyze, artifact_files, brief, ingest
+from indexlib.sdk import PinnedAar, inspect_aar, inspect_identity_classes
+from sdk_analysis import analyze, artifact_files, brief, ingest, ingest_capabilities
+from sdk_startup import ingest_startup
 from test_sdk_capability_import import compile_classes
 from test_support import FixtureTest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
-from rulelib import render_v2_components
+from rulelib import RuleError, render_v2_components
 from sdk_rules import compile_rules, read_evidence, read_module
 
 
@@ -642,3 +643,314 @@ components:
         path.symlink_to(target)
         with self.assertRaises(OSError):
             inspect_aar(PinnedAar(path, big_digest, len(big_raw)))
+
+
+class ReviewedIdentityClassTest(FixtureTest):
+    @classmethod
+    def setUpClass(cls):
+        compiled = compile_classes({
+            "com/vendor/mobile/Analytics.java": (
+                "package com.vendor.mobile;"
+                "public class Analytics {"
+                "  private Analytics() {}"
+                "  public static void registerExtension() { System.getProperty(\"analytics\"); }"
+                "}"
+            ),
+            "com/vendor/mobile/AnalyticsV2.java": (
+                "package com.vendor.mobile;"
+                "public class AnalyticsV2 {"
+                "  public static void registerExtension() { System.getProperty(\"analytics.v2\"); }"
+                "}"
+            ),
+            "com/vendor/mobile/analytics/LocalApi.java": (
+                "package com.vendor.mobile.analytics;"
+                "public class LocalApi {"
+                "  public static void init() { System.getProperty(\"local\"); }"
+                "}"
+            ),
+            "com/vendor/mobile/PackageOnly.java": (
+                "package com.vendor.mobile;"
+                "class PackageOnly { public static void run() { System.getProperty(\"x\"); } }"
+            ),
+            "com/vendor/mobile/AbstractApi.java": (
+                "package com.vendor.mobile;"
+                "public abstract class AbstractApi { public static void run() { System.getProperty(\"x\"); } }"
+            ),
+            "com/vendor/mobile/IfaceApi.java": (
+                "package com.vendor.mobile;"
+                "public interface IfaceApi { void run(); }"
+            ),
+            "com/vendor/mobile/EnumApi.java": (
+                "package com.vendor.mobile;"
+                "public enum EnumApi { A; public void run() { System.getProperty(\"x\"); } }"
+            ),
+            "com/vendor/mobile/AnnoApi.java": (
+                "package com.vendor.mobile;"
+                "public @interface AnnoApi {}"
+            ),
+            "com/vendor/mobile/EmptyApi.java": (
+                "package com.vendor.mobile;"
+                "public class EmptyApi {}"
+            ),
+            "com/vendor/mobile/StubApi.java": (
+                "package com.vendor.mobile;"
+                "public class StubApi {"
+                "  public static void noop() {}"
+                "  public static boolean nope() { return false; }"
+                "  public static String ver() { return \"1.0\"; }"
+                "  public static int num() { return 42; }"
+                "  private static void hiddenWork() { System.getProperty(\"x\"); }"
+                "}"
+            ),
+            "com/vendor/mobile/BundledOnly.java": (
+                "package com.vendor.mobile;"
+                "public class BundledOnly { public static void run() { System.getProperty(\"x\"); } }"
+            ),
+        })
+        compiled_v2_alt = compile_classes({
+            "com/vendor/mobile/Analytics.java": (
+                "package com.vendor.mobile;"
+                "public class Analytics {"
+                "  private Analytics() {}"
+                "  public static void registerExtension() { System.getProperty(\"analytics.updated\"); }"
+                "}"
+            ),
+        })
+
+        manifest_ns1 = '<manifest package="com.vendor.mobile.analytics" xmlns:android="http://schemas.android.com/apk/res/android"><application/></manifest>'
+        other_manifest = '<manifest package="com.vendor.mobile" xmlns:android="http://schemas.android.com/apk/res/android"><application/></manifest>'
+        primary_entries = {k: v for k, v in compiled.items() if not k.endswith("BundledOnly.class")}
+        bundled_jar = archive({k: v for k, v in compiled.items() if k.endswith("BundledOnly.class")})
+
+        cls.aar_v1 = archive({
+            "AndroidManifest.xml": manifest_ns1,
+            "classes.jar": archive(primary_entries),
+            "libs/bundled.jar": bundled_jar,
+        })
+        cls.aar_v1_same_cls = archive({
+            "AndroidManifest.xml": manifest_ns1,
+            "classes.jar": archive(primary_entries),
+            "libs/bundled.jar": bundled_jar,
+            "R.txt": "int id a 0x1\n",
+        })
+        alt_primary = dict(primary_entries)
+        alt_primary["com/vendor/mobile/Analytics.class"] = compiled_v2_alt["com/vendor/mobile/Analytics.class"]
+        cls.aar_v2_diff_cls = archive({
+            "AndroidManifest.xml": manifest_ns1,
+            "classes.jar": archive(alt_primary),
+        })
+        cls.aar_wrong_internal = archive({
+            "AndroidManifest.xml": manifest_ns1,
+            "classes.jar": archive({
+                "com/vendor/mobile/Spoofed.class": compiled["com/vendor/mobile/Analytics.class"],
+            }),
+        })
+        cls.aar_dup_bundled = archive({
+            "AndroidManifest.xml": manifest_ns1,
+            "classes.jar": archive({"com/vendor/mobile/Analytics.class": compiled["com/vendor/mobile/Analytics.class"]}),
+            "libs/dup.jar": archive({"com/vendor/mobile/Analytics.class": compiled["com/vendor/mobile/Analytics.class"]}),
+        })
+        cls.aar_other = archive({
+            "AndroidManifest.xml": other_manifest,
+            "classes.jar": archive({
+                "com/vendor/mobile/Analytics.class": compiled["com/vendor/mobile/Analytics.class"],
+                "com/vendor/mobile/AnalyticsV2.class": compiled["com/vendor/mobile/AnalyticsV2.class"],
+            }),
+        })
+        cls.sha_v1 = hashlib.sha256(compiled["com/vendor/mobile/Analytics.class"]).hexdigest()
+        cls.sha_v2 = hashlib.sha256(compiled_v2_alt["com/vendor/mobile/Analytics.class"]).hexdigest()
+
+    @staticmethod
+    def make_answer(all_of="class:com.vendor.mobile.Analytics", *, sdk_id="vendor.analytics",
+                    variant_key="standard", extra_packages=None, init=None, extra_top=""):
+        lines = [f"id: {sdk_id}", "name: Vendor Analytics", "category: analytics"]
+        if extra_packages:
+            lines.append("additionalPackages: " + json.dumps(list(extra_packages)))
+        if extra_top:
+            lines.append(extra_top)
+        lines.append("variants:")
+        lines.append(f"  {variant_key}:")
+        lines.append(f"    allOf: [{json.dumps(all_of)}]")
+        if init:
+            lines.append("    initialization:")
+            for route, target in init:
+                lines.append(f"      - route: {route}")
+                lines.append(f"        entryPoint: {json.dumps(target)}")
+        return "\n".join(lines) + "\n"
+
+    def write_aars(self):
+        self.write_rule(1, ["com.vendor.mobile"])
+        paths = {}
+        for name, data in (
+            ("v1", self.aar_v1),
+            ("v1_same", self.aar_v1_same_cls),
+            ("v2_diff", self.aar_v2_diff_cls),
+            ("other", self.aar_other),
+        ):
+            path = self.root / f"{name}.aar"
+            path.write_bytes(data)
+            paths[name] = path
+        return paths
+
+    def test_identity_class_bytecode_inspection(self):
+        self.assertNotEqual(self.sha_v1, self.sha_v2)
+        self.assertEqual(
+            inspect_identity_classes(self.aar_v1, ("com.vendor.mobile.Analytics",)),
+            {"com.vendor.mobile.Analytics": self.sha_v1},
+        )
+        cases = (
+            (self.aar_v1, "com.vendor.mobile.BundledOnly", "bundled libs"),
+            (self.aar_v1, "com.vendor.mobile.Missing", "Missing primary identity class"),
+            (self.aar_v1, "com.vendor.mobile.PackageOnly", "public and concrete"),
+            (self.aar_v1, "com.vendor.mobile.AbstractApi", "public and concrete"),
+            (self.aar_v1, "com.vendor.mobile.IfaceApi", "public and concrete"),
+            (self.aar_v1, "com.vendor.mobile.EnumApi", "public and concrete"),
+            (self.aar_v1, "com.vendor.mobile.AnnoApi", "public and concrete"),
+            (self.aar_v1, "com.vendor.mobile.EmptyApi", "non-trivial public method"),
+            (self.aar_v1, "com.vendor.mobile.StubApi", "non-trivial public method"),
+            (self.aar_wrong_internal, "com.vendor.mobile.Spoofed", "JAR path"),
+            (self.aar_dup_bundled, "com.vendor.mobile.Analytics", "Duplicate SDK class"),
+        )
+        for aar, cls_name, pattern in cases:
+            with self.subTest(cls=cls_name, pattern=pattern), self.assertRaisesRegex(ValueError, pattern):
+                inspect_identity_classes(aar, (cls_name,))
+
+    def test_identity_class_ingest_rejections(self):
+        p_v1 = self.write_aars()["v1"]
+        bad_ingests = [
+            ("missing approval", self.make_answer(), (), RuleError, "outside SDK namespace"),
+            ("additionalPackages alone", self.make_answer(extra_packages=["com.vendor.mobile"]), (), RuleError, "outside SDK namespace"),
+            ("wrong arg type str", self.make_answer(), "com.vendor.mobile.Analytics", RuleError, "expected reviewed identity class names"),
+            ("duplicate approval", self.make_answer(), ("com.vendor.mobile.Analytics", "com.vendor.mobile.Analytics"), RuleError, "duplicate reviewed identity class"),
+            ("extra unused approval", self.make_answer(), ("com.vendor.mobile.Analytics", "com.vendor.mobile.AnalyticsV2"), RuleError, "unused reviewed identity classes"),
+            ("in-namespace approval", self.make_answer("class:com.vendor.mobile.analytics.LocalApi"), ("com.vendor.mobile.analytics.LocalApi",), RuleError, "unused reviewed identity classes"),
+            ("bundled only", self.make_answer("class:com.vendor.mobile.BundledOnly"), ("com.vendor.mobile.BundledOnly",), ValueError, "Missing AAR declarations|bundled libs"),
+            ("platform class", self.make_answer("class:androidx.vendor.PlatformApi"), ("androidx.vendor.PlatformApi",), RuleError, "invalid reviewed identity class"),
+            ("nonpublic class", self.make_answer("class:com.vendor.mobile.PackageOnly"), ("com.vendor.mobile.PackageOnly",), ValueError, "public and concrete"),
+            ("stub class", self.make_answer("class:com.vendor.mobile.StubApi"), ("com.vendor.mobile.StubApi",), ValueError, "non-trivial public method"),
+            ("generated BuildConfig", self.make_answer("class:com.vendor.mobile.BuildConfig"), ("com.vendor.mobile.BuildConfig",), RuleError, "invalid reviewed identity class"),
+            ("generated R$id", self.make_answer("class:com.vendor.mobile.R$id"), ("com.vendor.mobile.R$id",), RuleError, "invalid reviewed identity class"),
+            ("generated databinding", self.make_answer("class:com.vendor.mobile.databinding.MainBinding"), ("com.vendor.mobile.databinding.MainBinding",), RuleError, "invalid reviewed identity class"),
+            ("anonymous class", self.make_answer("class:com.vendor.mobile.AnonHost$1"), ("com.vendor.mobile.AnonHost$1",), RuleError, "invalid reviewed identity class"),
+            ("YAML cannot supply identityClasses", self.make_answer(extra_top='identityClasses: {"com.vendor.mobile.Analytics": "' + self.sha_v1 + '"}'), ("com.vendor.mobile.Analytics",), RuleError, "unexpected"),
+            ("startup still needs additionalPackages", self.make_answer(init=[("explicit", "method:Lcom/vendor/mobile/Analytics;->registerExtension()V")]), ("com.vendor.mobile.Analytics",), RuleError, "outside SDK namespace"),
+            ("unused additionalPackages with identity alone", self.make_answer(extra_packages=["com.vendor.mobile"]), ("com.vendor.mobile.Analytics",), RuleError, "unused additional packages"),
+        ]
+        for label, ans, approved, exc_type, pattern in bad_ingests:
+            with self.subTest(case=label), self.assertRaisesRegex(exc_type, pattern):
+                ingest(self.root, ans, {"com.vendor:analytics@1.0": p_v1}, reviewed_identity_classes=approved)
+            self.assertFalse((self.root / "data/sdks/vendor.analytics.yaml").exists())
+            self.assertFalse((self.root / "evidence/sdks/vendor.analytics.json").exists())
+
+    def test_identity_class_ingest_round_trip_and_reingest(self):
+        aars = self.write_aars()
+        p_v1, p_v1_same, p_v2_diff, p_other = aars["v1"], aars["v1_same"], aars["v2_diff"], aars["other"]
+
+        # Happy path: reviewed identity alone without additionalPackages.
+        source, proof = ingest(
+            self.root,
+            self.make_answer(),
+            {"com.vendor:analytics@1.0": p_v1},
+            reviewed_identity_classes=("com.vendor.mobile.Analytics",),
+        )
+        saved_mod = read_module(self.root / source, {1})
+        self.assertNotIn("additionalPackages", saved_mod)
+        recs = read_evidence(self.root / proof)
+        self.assertEqual(recs["com.vendor:analytics@1.0"]["identityClasses"], {"com.vendor.mobile.Analytics": self.sha_v1})
+        compiled_v1 = compile_rules(self.root, {1})
+        self.assertNotIn(b"identityClasses", compiled_v1.payload)
+        self.assertNotIn(b"identityClasses", compiled_v1.legacy_payload)
+        self.assertEqual(
+            json.loads(compiled_v1.payload),
+            {"rules": [{
+                "id": "vendor.analytics",
+                "name": "Vendor Analytics",
+                "category": "analytics",
+                "variants": {"standard": {"allOf": ["class:com.vendor.mobile.Analytics"]}},
+            }]},
+        )
+
+        # Unreviewed new release is NOT auto-authorized, even with identical AAR bytes.
+        before_snap = (self.root / source).read_bytes(), (self.root / proof).read_bytes()
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            ingest(self.root, self.make_answer(), {"com.vendor:analytics@1.1": p_v1})
+        self.assertEqual(((self.root / source).read_bytes(), (self.root / proof).read_bytes()), before_snap)
+
+        # Explicitly reviewed new releases keep prior evidence and group naturally by identityClasses hash.
+        ingest(
+            self.root,
+            self.make_answer(),
+            {"com.vendor:analytics@1.1": p_v1_same, "com.vendor:analytics@2.0": p_v2_diff},
+            reviewed_identity_classes=("com.vendor.mobile.Analytics",),
+        )
+        groups = json.loads((self.root / proof).read_text())["groups"]
+        self.assertEqual([sorted(g["versions"]) for g in groups], [["1.0", "1.1"], ["2.0"]])
+        self.assertEqual(groups[0]["identityClasses"], {"com.vendor.mobile.Analytics": self.sha_v1})
+        self.assertEqual(groups[1]["identityClasses"], {"com.vendor.mobile.Analytics": self.sha_v2})
+
+        # Updating with an in-namespace new release retains and verifies prior exceptional evidence without needing new approval.
+        ingest(
+            self.root,
+            self.make_answer("class:com.vendor.mobile.analytics.LocalApi", variant_key="modern"),
+            {"com.vendor:analytics@3.0": p_v1},
+        )
+        recs = read_evidence(self.root / proof)
+        self.assertEqual(recs["com.vendor:analytics@1.0"]["identityClasses"], {"com.vendor.mobile.Analytics": self.sha_v1})
+        self.assertNotIn("identityClasses", recs["com.vendor:analytics@3.0"])
+
+        # Capability and startup backfill preserve prior identityClasses and still require exact additionalPackages for outside facts.
+        all_files = {
+            "com.vendor:analytics@1.0": p_v1,
+            "com.vendor:analytics@1.1": p_v1_same,
+            "com.vendor:analytics@2.0": p_v2_diff,
+            "com.vendor:analytics@3.0": p_v1,
+        }
+        outside_cap = [{
+            "kind": "behavior-analytics",
+            "allOf": ["class:com.vendor.mobile.Analytics"],
+            "paths": [[
+                "Lcom/vendor/mobile/Analytics;->registerExtension()V",
+                "Ljava/lang/System;->getProperty(Ljava/lang/String;)Ljava/lang/String;",
+            ]],
+        }]
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            ingest_capabilities(self.root, "vendor.analytics", outside_cap, all_files)
+        ingest_capabilities(
+            self.root, "vendor.analytics", outside_cap, all_files,
+            approved_packages=("com.vendor.mobile",),
+        )
+        ingest_startup(
+            self.root,
+            "vendor.analytics",
+            [{
+                "route": "explicit",
+                "entryPoint": "method:Lcom/vendor/mobile/Analytics;->registerExtension()V",
+                "sources": {"com.vendor:analytics": ["1.0"]},
+            }],
+            all_files,
+        )
+        recs = read_evidence(self.root / proof)
+        self.assertEqual(recs["com.vendor:analytics@1.0"]["identityClasses"], {"com.vendor.mobile.Analytics": self.sha_v1})
+        compile_rules(self.root, {1})
+
+        # Another SDK cannot claim the exceptional identity class during ingest.
+        other_ans = (
+            "id: vendor.peer\nname: Peer\ncategory: analytics\nvariants:\n  standard:\n"
+            "    allOf: ['class:com.vendor.mobile.Analytics', 'class:com.vendor.mobile.AnalyticsV2']\n"
+        )
+        with self.assertRaisesRegex(RuleError, "shared identity class"):
+            ingest(self.root, other_ans, {"com.vendor:peer@1.0": p_other})
+        self.assertFalse((self.root / "data/sdks/vendor.peer.yaml").exists())
+
+        # Tampered prior identityClasses hash is rejected on re-ingest of that release.
+        tampered_text = (self.root / proof).read_text().replace(self.sha_v1, "f" * 64)
+        (self.root / proof).write_text(tampered_text)
+        with self.assertRaisesRegex(RuleError, "Changed identity class digest"):
+            ingest(
+                self.root,
+                self.make_answer(
+                    extra_packages=["com.vendor.mobile"],
+                    init=[("explicit", "method:Lcom/vendor/mobile/Analytics;->registerExtension()V")],
+                ),
+                {"com.vendor:analytics@1.0": p_v1},
+            )

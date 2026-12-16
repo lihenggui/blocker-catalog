@@ -186,3 +186,29 @@ components:
             "sample:metrics@1": self.write_aar("metrics-1-bad.aar", changed),
             "sample:metrics@2": self.write_aar("metrics-2.aar"),
         })
+
+    def test_identity_classes_exception_is_not_auto_reused_for_new_releases(self):
+        from test_sdk_capability_import import compile_classes
+
+        compiled = compile_classes({
+            "other/pkg/PublicApi.java": (
+                "package other.pkg;"
+                "public class PublicApi { public static void run() { System.getProperty(\"x\"); } }"
+            ),
+        })
+        aar = archive({
+            "AndroidManifest.xml": '<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android"><application/></manifest>',
+            "classes.jar": archive(compiled),
+        })
+        p1, d1 = self.write_aar("exc-1.aar", aar)
+        p2, d2 = self.write_aar("exc-2.aar", aar)
+        ans = """id: sample.metrics
+name: Metrics
+category: analytics
+variants:
+  default:
+    allOf: ['class:other.pkg.PublicApi']
+"""
+        ingest(self.root, ans, {"sample:metrics@1": p1}, reviewed_identity_classes=("other.pkg.PublicApi",))
+        self.record_crawl({v: {"sha256": d1, "dependencies": []} for v in ("1", "2")})
+        self.assert_no_reuse({"sample:metrics@2": (p2, d2)})

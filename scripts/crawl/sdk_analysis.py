@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from indexlib.sdk import MAX_AAR, inspect_aar
+from indexlib.sdk import MAX_AAR, inspect_aar, inspect_identity_classes
 from indexlib.storage import Store
 from sdk_capabilities import (
     BehaviorVerifier,
@@ -48,6 +48,7 @@ from sdk_rules import (
     slug,
     source_refs,
     strings,
+    valid_identity_class_name,
     verify_sdk,
 )
 
@@ -169,6 +170,14 @@ def merge_history(root, module, records, rule_ids):
         for field in ("declarations", "components"):
             if field in record:
                 updated[field] = sorted(set(record[field]) | set(updated.get(field, [])))
+        if "identityClasses" in record:
+            merged_ids = dict(updated.get("identityClasses", {}))
+            for cls_name, cls_sha in record["identityClasses"].items():
+                if cls_name in merged_ids:
+                    require(merged_ids[cls_name] == cls_sha, f"Changed identity class digest for {ref}: {cls_name}")
+                else:
+                    merged_ids[cls_name] = cls_sha
+            updated["identityClasses"] = dict(sorted(merged_ids.items()))
     for key, before in prior["variants"].items():
         current = module["variants"].setdefault(key, before)
         for field in ("allOf", "initialization"):
@@ -187,11 +196,34 @@ def merge_history(root, module, records, rule_ids):
         module["components"] = module.get("components", {}) | prior["components"]
 
 
-def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None):
+def _parse_reviewed_identity_classes(classes, label):
+    require(isinstance(classes, (list, tuple, set, frozenset)),
+            f"{label}: expected reviewed identity class names")
+    seen = set()
+    for item in classes:
+        require(isinstance(item, str) and valid_identity_class_name(item),
+                f"{label}: invalid reviewed identity class: {item!r}")
+        require(item not in seen, f"{label}: duplicate reviewed identity class: {item}")
+        seen.add(item)
+    return frozenset(seen)
+
+
+def _release_identities(module):
+    result = {}
+    for item in module["variants"].values():
+        owners = {owner_class(fact) for fact in item["allOf"]}
+        for ref in source_refs(item["sources"]):
+            result.setdefault(ref, set()).update(owners)
+    return result
+
+
+def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None,
+           reviewed_identity_classes=()):
     require(answer.strip(), "Empty SDK response")
     doc = yaml.load(answer, Loader=UniqueKeyLoader)
     require(isinstance(doc, dict), "Expected a single SDK document")
     name = slug(doc.get("id"), "module")
+    reviewed = _parse_reviewed_identity_classes(reviewed_identity_classes, name)
     source = Path("data/sdks") / (name + ".yaml")
     proof = Path("evidence/sdks") / (name + ".json")
     if expected_id is not None:
@@ -220,6 +252,7 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
     rule_ids, verified = catalog if catalog is not None else import_context(root)
     module = parse_module(doc, rule_ids, source)
     required = requirements(module)
+    release_identities = _release_identities(module)
     require(files.keys() == required.keys(), "Supply exactly the AARs referenced by this answer")
     components = component_names(module)
     if name in verified:
@@ -240,6 +273,8 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         require(expected_digests.keys() == required.keys(), f"{name}: AAR changed during analysis")
 
     inspect_cache = {}
+    identity_cache = {}
+    used_reviewed = set()
     component_key = frozenset(components)
     records = {}
     verifier = BehaviorVerifier(
@@ -253,17 +288,45 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         raw, digest = read_aar(files[ref])
         if expected_digests is not None:
             require(digest == expected_digests[ref], f"{name}: AAR changed during analysis")
+        prior_id_classes = {}
         if ref in old_records:
             require(digest == old_records[ref]["aarSha256"], f"Changed AAR digest for {ref}")
+            if "identityClasses" in old_records[ref]:
+                prior_raw = old_records[ref]["identityClasses"]
+                require(isinstance(prior_raw, dict), f"{ref}: invalid prior identityClasses")
+                prior_id_classes = prior_raw
         cache_key = (digest, frozenset(facts), component_key)
         cached = inspect_cache.get(cache_key)
         if cached is None:
             cached = inspect_aar(raw, facts, components)
             inspect_cache[cache_key] = cached
         record = dict(cached)
+        namespace = record["namespace"]
+        require(isinstance(namespace, str) and CLASS.fullmatch(namespace), f"{ref}: invalid AAR namespace")
+        outside = {cls for cls in release_identities[ref] if not cls.startswith(namespace + ".")}
+        unapproved = sorted(outside - (reviewed | prior_id_classes.keys()))
+        if unapproved:
+            raise RuleError(f"{ref}: declaration outside SDK namespace: {unapproved[0]}")
+        to_verify = frozenset(outside | prior_id_classes.keys())
+        if to_verify:
+            for cls_name in sorted(to_verify):
+                require(valid_identity_class_name(cls_name), f"{ref}: invalid identity class: {cls_name}")
+            id_key = (digest, to_verify)
+            verified_ids = identity_cache.get(id_key)
+            if verified_ids is None:
+                verified_ids = inspect_identity_classes(raw, to_verify)
+                identity_cache[id_key] = verified_ids
+            for cls_name, old_sha in prior_id_classes.items():
+                require(verified_ids.get(cls_name) == old_sha,
+                        f"Changed identity class digest for {ref}: {cls_name}")
+            if outside:
+                record["identityClasses"] = {cls: verified_ids[cls] for cls in sorted(outside)}
+        used_reviewed.update(outside & reviewed)
         verifier.verify_release(ref, record, raw, digest)
         records[ref] = record
     verifier.finish()
+    unused_reviewed = sorted(reviewed - used_reviewed)
+    require(not unused_reviewed, f"{name}: unused reviewed identity classes: {unused_reviewed}")
     merge_history(root, module, records, rule_ids)
     if "components" in module:
         module["components"] = {

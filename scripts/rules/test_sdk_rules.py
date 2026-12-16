@@ -510,3 +510,288 @@ components:
         write_text(self.proof.with_name("other.metrics.json"), self.evidence_text().replace("class:sample.sdk.Api", "class:sample.sdk.Other"))
         with self.assertRaisesRegex(RuleError, "shared entry point"):
             compile_rules(self.root, {10})
+
+    def test_reviewed_identity_classes_validate_group_and_preserve_client_payload(self):
+        adobe_rule = """id: example.metrics
+name: Metrics
+category: analytics
+v2RuleId: 10
+variants:
+  standard:
+    sources: {"sample:sdk": ["1.0", "2.0", "3.0"]}
+    allOf: ["class:com.vendor.mobile.Analytics"]
+"""
+        self.file.write_text(adobe_rule)
+        sha_a, sha_b = "a" * 64, "b" * 64
+        self.evidence = {
+            "sample:sdk@1.0": {
+                "aarSha256": "1" * 64,
+                "namespace": "com.vendor.mobile.analytics",
+                "declarations": ["class:com.vendor.mobile.Analytics"],
+                "identityClasses": {"com.vendor.mobile.Analytics": sha_a},
+            },
+            "sample:sdk@2.0": {
+                "aarSha256": "2" * 64,
+                "namespace": "com.vendor.mobile.analytics",
+                "declarations": ["class:com.vendor.mobile.Analytics"],
+                "identityClasses": {"com.vendor.mobile.Analytics": sha_a},
+            },
+            "sample:sdk@3.0": {
+                "aarSha256": "3" * 64,
+                "namespace": "com.vendor.mobile.analytics",
+                "declarations": ["class:com.vendor.mobile.Analytics"],
+                "identityClasses": {"com.vendor.mobile.Analytics": sha_b},
+            },
+        }
+        write_text(self.proof, self.evidence_text())
+        groups = json.loads(self.proof.read_text())["groups"]
+        self.assertEqual([list(g["versions"]) for g in groups], [["1.0", "2.0"], ["3.0"]])
+        self.assertEqual(read_evidence(self.proof), self.evidence)
+
+        # Verified outside-namespace identity works with no additionalPackages and no client payload changes.
+        compiled = compile_rules(self.root, {10})
+        self.assertNotIn(b"identityClasses", compiled.payload)
+        self.assertNotIn(b"identityClasses", compiled.legacy_payload)
+        self.assertEqual(compiled.payload, compiled.legacy_payload)
+        self.assertEqual(
+            json.loads(compiled.payload),
+            {"rules": [{
+                "id": "example.metrics",
+                "name": "Metrics",
+                "category": "analytics",
+                "v2RuleId": 10,
+                "variants": {"standard": {"allOf": ["class:com.vendor.mobile.Analytics"]}},
+            }]},
+        )
+
+        # Unused additionalPackages is rejected when only identity is outside namespace.
+        self.file.write_text(adobe_rule + "additionalPackages: [com.vendor.mobile]\n")
+        with self.assertRaisesRegex(RuleError, "unused additional packages"):
+            compile_rules(self.root, {10})
+
+        # Other outside facts (startup, capability, component) still require exact additionalPackages.
+        with_startup = adobe_rule + (
+            '    initialization:\n'
+            '      - route: explicit\n'
+            '        entryPoint: "method:Lcom/vendor/mobile/Analytics;->registerExtension()V"\n'
+        )
+        for rec in self.evidence.values():
+            rec["declarations"] = sorted([
+                "class:com.vendor.mobile.Analytics",
+                "method:Lcom/vendor/mobile/Analytics;->registerExtension()V",
+            ])
+        write_text(self.proof, self.evidence_text())
+        self.file.write_text(with_startup)
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
+        self.file.write_text(with_startup + "additionalPackages: [com.vendor.mobile]\n")
+        with_startup_compiled = compile_rules(self.root, {10})
+        self.assertNotIn(b"identityClasses", with_startup_compiled.payload)
+        self.assertNotIn(b"additionalPackages", with_startup_compiled.payload)
+
+        # Even when the exact same method fact is both identity and startup, startup still needs additionalPackages.
+        same_fact_rule = with_startup.replace(
+            'allOf: ["class:com.vendor.mobile.Analytics"]',
+            'allOf: ["method:Lcom/vendor/mobile/Analytics;->registerExtension()V"]',
+        )
+        for rec in self.evidence.values():
+            rec["declarations"] = ["method:Lcom/vendor/mobile/Analytics;->registerExtension()V"]
+        write_text(self.proof, self.evidence_text())
+        self.file.write_text(same_fact_rule)
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+        self.file.write_text(same_fact_rule + "additionalPackages: [com.vendor.mobile]\n")
+        compile_rules(self.root, {10})
+
+    def test_identity_classes_evidence_rejects_bad_hashes_extra_missing_generated_anonymous_and_platform(self):
+        # Unexpected identityClasses when identity is already inside namespace.
+        for extra in ({}, {"sample.sdk.Api": "a" * 64}):
+            for rec in self.evidence.values():
+                rec["identityClasses"] = extra
+            write_text(self.proof, self.evidence_text())
+            with self.subTest(extra=extra), self.assertRaisesRegex(RuleError, "unexpected identityClasses"):
+                compile_rules(self.root, {10})
+
+        def check_outside(cls_name, id_classes, pattern, *, extra_yaml=""):
+            rule_text = f"""id: example.metrics
+name: Metrics
+category: analytics
+v2RuleId: 10
+{extra_yaml}variants:
+  standard:
+    sources: {{"sample:sdk": ["1.0"]}}
+    allOf: ["class:{cls_name}"]
+"""
+            self.file.write_text(rule_text)
+            record = {
+                "aarSha256": "1" * 64,
+                "namespace": "sample.sdk",
+                "declarations": [f"class:{cls_name}"],
+            }
+            if id_classes is not None:
+                record["identityClasses"] = id_classes
+            write_text(self.proof, json_text(group_releases({"sample:sdk@1.0": record})))
+            with self.assertRaisesRegex(RuleError, pattern):
+                compile_rules(self.root, {10})
+
+        good_sha = "a" * 64
+        cases = [
+            ("missing identityClasses", "other.pkg.Api", None, "outside SDK namespace", ""),
+            ("additionalPackages alone", "other.pkg.Api", None, "outside SDK namespace", "additionalPackages: [other.pkg]\n"),
+            ("empty dict", "other.pkg.Api", {}, "missing", ""),
+            ("non-dict list", "other.pkg.Api", ["other.pkg.Api"], "expected a mapping", ""),
+            ("extra class", "other.pkg.Api", {"other.pkg.Api": good_sha, "other.pkg.Extra": good_sha}, "unexpected", ""),
+            ("in-ns extra class", "other.pkg.Api", {"other.pkg.Api": good_sha, "sample.sdk.Api": good_sha}, "unexpected", ""),
+            ("uppercase hash", "other.pkg.Api", {"other.pkg.Api": "A" * 64}, "invalid identity class digest", ""),
+            ("short hash", "other.pkg.Api", {"other.pkg.Api": "a" * 63}, "invalid identity class digest", ""),
+            ("non-hex hash", "other.pkg.Api", {"other.pkg.Api": "z" * 64}, "invalid identity class digest", ""),
+            ("null hash", "other.pkg.Api", {"other.pkg.Api": None}, "invalid identity class digest", ""),
+            ("platform class", "android.app.Activity", {"android.app.Activity": good_sha}, "outside SDK namespace", ""),
+            ("androidx class", "androidx.core.Api", {"androidx.core.Api": good_sha}, "outside SDK namespace", ""),
+            ("kotlin class", "kotlin.jvm.Api", {"kotlin.jvm.Api": good_sha}, "outside SDK namespace", ""),
+            ("BuildConfig", "other.pkg.BuildConfig", {"other.pkg.BuildConfig": good_sha}, "invalid identity class", ""),
+            ("R class", "other.pkg.R", {"other.pkg.R": good_sha}, "invalid identity class", ""),
+            ("R$id class", "other.pkg.R$id", {"other.pkg.R$id": good_sha}, "invalid identity class", ""),
+            ("BR class", "other.pkg.BR", {"other.pkg.BR": good_sha}, "invalid identity class", ""),
+            ("DataBinderMapperImpl", "other.pkg.DataBinderMapperImpl", {"other.pkg.DataBinderMapperImpl": good_sha}, "invalid identity class", ""),
+            ("databinding pkg", "other.pkg.databinding.MainBinding", {"other.pkg.databinding.MainBinding": good_sha}, "invalid identity class", ""),
+            ("viewbinding pkg", "other.pkg.viewbinding.BannerBinding", {"other.pkg.viewbinding.BannerBinding": good_sha}, "invalid identity class", ""),
+            ("anonymous class", "other.pkg.Api$1", {"other.pkg.Api$1": good_sha}, "invalid identity class", ""),
+            ("local class", "other.pkg.Api$1Local", {"other.pkg.Api$1Local": good_sha}, "invalid identity class", ""),
+            ("double dollar", "other.pkg.Api$$Lambda", {"other.pkg.Api$$Lambda": good_sha}, "invalid identity class", ""),
+            ("DefaultImpls", "other.pkg.Api$DefaultImpls", {"other.pkg.Api$DefaultImpls": good_sha}, "invalid identity class", ""),
+        ]
+        for label, cls_name, id_classes, pattern, extra_yaml in cases:
+            with self.subTest(case=label):
+                check_outside(cls_name, id_classes, pattern, extra_yaml=extra_yaml)
+
+        # YAML cannot declare identityClasses directly.
+        self.file.write_text(RULE + 'identityClasses: {"other.pkg.Api": "' + good_sha + '"}\n')
+        with self.assertRaisesRegex(RuleError, "unexpected"):
+            read_module(self.file, {10})
+
+    def test_compile_catalog_rejects_cross_sdk_collisions_with_exceptional_identity_class(self):
+        exc_cls = "other.pkg.Api"
+        sha = "a" * 64
+        self.file.write_text(f"""id: example.metrics
+name: Metrics
+category: analytics
+variants:
+  standard:
+    sources: {{"sample:sdk": ["1.0"]}}
+    allOf: ["class:{exc_cls}", "class:sample.sdk.UniqueA"]
+""")
+        write_text(self.proof, json_text(group_releases({
+            "sample:sdk@1.0": {
+                "aarSha256": "1" * 64,
+                "namespace": "sample.sdk",
+                "declarations": sorted([f"class:{exc_cls}", "class:sample.sdk.UniqueA"]),
+                "identityClasses": {exc_cls: sha},
+            }
+        })))
+        compile_rules(self.root, {10})
+
+        peer_yaml = self.file.with_name("other.metrics.yaml")
+        peer_json = self.proof.with_name("other.metrics.json")
+
+        def write_peer(yaml_body, record):
+            write_text(peer_yaml, yaml_body)
+            write_text(peer_json, json_text(group_releases({"other:sdk@1.0": record})))
+
+        # Single-peer collisions across identity class/method, startup, capability, and owned component.
+        peer_cases = [
+            ("identity class", "", f'allOf: ["class:{exc_cls}", "class:other.pkg.UniqueB"]', "",
+             {"declarations": sorted([f"class:{exc_cls}", "class:other.pkg.UniqueB"])}, "shared identity class"),
+            ("identity method", "", 'allOf: ["method:Lother/pkg/Api;->init()V"]', "",
+             {"declarations": ["method:Lother/pkg/Api;->init()V"]}, "shared identity class"),
+            ("startup", "", 'allOf: ["class:other.pkg.UniqueB"]',
+             '    initialization:\n      - route: explicit\n        entryPoint: "method:Lother/pkg/Api;->init()V"\n',
+             {"declarations": ["class:other.pkg.UniqueB", "method:Lother/pkg/Api;->init()V"]}, "shared (identity class|entry point)"),
+            ("capability", f'capabilities:\n  - kind: behavior-analytics\n    allOf: ["class:{exc_cls}"]\n',
+             'allOf: ["class:other.pkg.UniqueB"]', "",
+             {"declarations": ["class:other.pkg.UniqueB"],
+              "behavior": {"classes": {exc_cls: sha}, "paths": [
+                  {"kind": "behavior-analytics", "path": ["Lother/pkg/Api;->track()V", "Ljava/net/URL;-><init>(Ljava/lang/String;)V"]}
+              ]}}, "shared (identity class|capability marker)"),
+            ("owned component", f"components:\n  {exc_cls}:\n    recommendToBlock: false\n    i18n: {{en: {{description: Service}}}}\n",
+             'allOf: ["class:other.pkg.UniqueB"]', "",
+             {"declarations": ["class:other.pkg.UniqueB"], "components": [f"component:service:{exc_cls}"]},
+             "shared identity class|Shared SDK component"),
+        ]
+        for label, extra_top, all_of_line, init_block, extra_rec, pattern in peer_cases:
+            write_peer(
+                f"id: other.metrics\nname: Other\ncategory: analytics\n{extra_top}variants:\n  standard:\n"
+                f'    sources: {{"other:sdk": ["1.0"]}}\n    {all_of_line}\n{init_block}',
+                {"aarSha256": "2" * 64, "namespace": "other.pkg", **extra_rec},
+            )
+            with self.subTest(collision=label), self.assertRaisesRegex(RuleError, pattern):
+                compile_rules(self.root, {10})
+
+        # 6. Shared component collision (even with two other SDKs sharing it).
+        write_text(self.root / "data/components/other/pkg/Api.yaml", "i18n: {en: {description: Shared}}")
+        third_yaml = self.file.with_name("third.metrics.yaml")
+        third_json = self.proof.with_name("third.metrics.json")
+        for slug_id, coord, uniq, ypath, jpath, h in (
+            ("other.metrics", "other:sdk", "UniqueB", peer_yaml, peer_json, "2"),
+            ("third.metrics", "third:sdk", "UniqueC", third_yaml, third_json, "3"),
+        ):
+            write_text(ypath, f"""id: {slug_id}
+name: {slug_id}
+category: analytics
+sharedComponents: [{exc_cls}]
+variants:
+  standard:
+    sources: {{"{coord}": ["1.0"]}}
+    allOf: ["class:other.pkg.{uniq}"]
+""")
+            write_text(jpath, json_text(group_releases({
+                f"{coord}@1.0": {
+                    "aarSha256": h * 64,
+                    "namespace": "other.pkg",
+                    "declarations": [f"class:other.pkg.{uniq}"],
+                    "components": [f"component:service:{exc_cls}"],
+                }
+            })))
+        with self.assertRaisesRegex(RuleError, "shared identity class|Shared component"):
+            compile_rules(self.root, {10})
+
+    def test_verify_capabilities_requires_matching_digest_for_identity_class(self):
+        cls_name = "com.vendor.mobile.Analytics"
+        sha_a, sha_b = "a" * 64, "b" * 64
+        self.file.write_text(f"""id: example.metrics
+name: Metrics
+category: analytics
+v2RuleId: 10
+additionalPackages: [com.vendor.mobile]
+capabilities:
+  - kind: behavior-analytics
+    allOf: ["class:{cls_name}"]
+variants:
+  standard:
+    sources: {{"sample:sdk": ["1.0"]}}
+    allOf: ["class:{cls_name}"]
+""")
+        record = {
+            "aarSha256": "1" * 64,
+            "namespace": "com.vendor.mobile.analytics",
+            "declarations": [f"class:{cls_name}"],
+            "identityClasses": {cls_name: sha_a},
+            "behavior": {
+                "classes": {cls_name: sha_a},
+                "paths": [{
+                    "kind": "behavior-analytics",
+                    "path": [
+                        "Lcom/vendor/mobile/Analytics;->track()V",
+                        "Ljava/net/URL;-><init>(Ljava/lang/String;)V",
+                    ],
+                }],
+            },
+        }
+        write_text(self.proof, json_text(group_releases({"sample:sdk@1.0": record})))
+        compile_rules(self.root, {10})
+
+        record["behavior"]["classes"][cls_name] = sha_b
+        write_text(self.proof, json_text(group_releases({"sample:sdk@1.0": record})))
+        with self.assertRaisesRegex(RuleError, "contradictory class evidence"):
+            compile_rules(self.root, {10})

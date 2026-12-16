@@ -63,6 +63,7 @@ _CLASS_REJECT = ACC_INTERFACE | ACC_ABSTRACT | ACC_SYNTHETIC | ACC_ANNOTATION | 
 _METHOD_PROTECTED = ACC_PROTECTED
 _METHOD_REJECT = ACC_PUBLIC | ACC_PRIVATE | ACC_STATIC | ACC_BRIDGE | ACC_NATIVE | ACC_ABSTRACT | ACC_SYNTHETIC
 _REGISTRAR_METHOD_REJECT = ACC_STATIC | ACC_ABSTRACT | ACC_SYNTHETIC | ACC_BRIDGE | ACC_NATIVE
+_IDENTITY_METHOD_REJECT = ACC_ABSTRACT | ACC_SYNTHETIC | ACC_BRIDGE | ACC_NATIVE
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,7 +151,7 @@ def _member(archive, entry, limit):
     return data
 
 
-def _classes(archive, owners, *, namespace=None, primary_only=False):
+def _classes(archive, owners, *, namespace=None, primary_only=False, bundled_label="capability owner"):
     """Read classes shipped with the app. Skip build tools, lint checks and multi-release overlays."""
     remaining = MAX_CONTENT
     jars, seen, bundled_owners = set(), set(), set()
@@ -192,7 +193,7 @@ def _classes(archive, owners, *, namespace=None, primary_only=False):
                     remaining -= len(code)
                     yield internal, name, code, primary
     if bundled_owners:
-        raise ValueError(f"Claimed capability owner appears only in bundled libs: {sorted(bundled_owners)}")
+        raise ValueError(f"Claimed {bundled_label} appears only in bundled libs: {sorted(bundled_owners)}")
 
 
 def _parents(header):
@@ -270,7 +271,7 @@ def _methods(classes, temp, *, implementations=False):
         yield from _public_methods(batch, implementations=implementations)
 
 
-def _has_body_effect(code: bytes | None) -> bool:
+def _has_body_effect(code: bytes | None, *, reject_const_load: bool = False) -> bool:
     """Reject empty bodies and trivial no-op or constant-only return stubs without effects."""
     if not code:
         return False
@@ -282,7 +283,48 @@ def _has_body_effect(code: bytes | None) -> bool:
         return False
     if len(rest) == 2 and 0x01 <= rest[0] <= 0x0F and 0xAC <= rest[1] <= 0xB0:
         return False
+    if reject_const_load:
+        if len(rest) == 3 and rest[0] in (0x10, 0x12) and 0xAC <= rest[2] <= 0xB0:
+            return False
+        if len(rest) == 4 and rest[0] in (0x11, 0x13, 0x14) and 0xAC <= rest[3] <= 0xB0:
+            return False
     return True
+
+
+def _read_manifest_xml(archive):
+    manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
+    if len(manifests) != 1 or manifests[0].file_size > 4 * 1024 * 1024:
+        raise ValueError("Expected one AndroidManifest.xml file of at most 4 MiB")
+    return _member(archive, manifests[0], 4 * 1024 * 1024)
+
+
+def inspect_identity_classes(raw, owners):
+    """Validate reviewed primary identity classes and return their exact class-file SHA-256 digests."""
+    targets = set(owners)
+    if not targets:
+        return {}
+    digests = {}
+    with open_aar(raw) as archive:
+        for internal, name, code, _ in _classes(
+            archive, targets, primary_only=True, bundled_label="identity class"
+        ):
+            parsed = read_class(internal, code)
+            if not (parsed.flags & ACC_PUBLIC) or (parsed.flags & _CLASS_REJECT) or parsed.super_class is None:
+                raise ValueError(f"Identity class must be public and concrete: {name}")
+            has_method = any(
+                method.name not in ("<init>", "<clinit>")
+                and (method.flags & ACC_PUBLIC)
+                and not (method.flags & _IDENTITY_METHOD_REJECT)
+                and _has_body_effect(method.code, reject_const_load=True)
+                for method in parsed.methods
+            )
+            if not has_method:
+                raise ValueError(f"Identity class must define a non-trivial public method: {name}")
+            digests[name] = hashlib.sha256(code).hexdigest()
+    missing = sorted(targets - digests.keys())
+    if missing:
+        raise ValueError(f"Missing primary identity class in classes.jar: {missing}")
+    return dict(sorted(digests.items()))
 
 
 def _protected_methods(internal, name, code):
@@ -436,10 +478,7 @@ def inspect_aar(raw, requested=None, component_names=()):
         }
     facts = set()
     with open_aar(raw) as archive, tempfile.TemporaryDirectory() as temp:
-        manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
-        if len(manifests) != 1 or manifests[0].file_size > 4 * 1024 * 1024:
-            raise ValueError("Expected one AndroidManifest.xml file of at most 4 MiB")
-        xml = _member(archive, manifests[0], 4 * 1024 * 1024)
+        xml = _read_manifest_xml(archive)
         namespace = ET.fromstring(xml, forbid_dtd=True).get("package")
         manifest_facts, registrar_candidates = _manifest(xml, requested)
         facts.update(manifest_facts)

@@ -45,6 +45,8 @@ def _eligible_matches(coordinate, crawl, old_records, memberships):
         hist_coordinate, hist_version = ref.split("@")
         if hist_coordinate != coordinate:
             continue
+        if "identityClasses" in record:
+            continue
         deps = _dependencies(crawl, hist_version)
         vkeys = memberships.get(ref)
         if deps is None or not vkeys:

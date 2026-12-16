@@ -25,6 +25,14 @@ CALL = re.compile(rf"L{NAME}(?:/{NAME})+;->({NAME}|<init>|<clinit>)\(([^()]*)\)(
 KOTLIN_DEFAULT_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PLATFORM_PREFIXES = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")
+GENERATED_CLASS_NAMES = frozenset({
+    "R",
+    "BuildConfig",
+    "BR",
+    "DataBinderMapperImpl",
+    "DataBindingTriggerClass",
+})
+GENERATED_PACKAGE_SEGMENTS = frozenset({"databinding", "viewbinding"})
 COMPONENTS = {"activity", "service", "receiver", "provider"}
 ROUTES = {"automatic", "deferred", "explicit"}
 CAPABILITY_FILTERS = {
@@ -108,6 +116,26 @@ def valid_call(descriptor, *, allow_clinit=False):
     if name == "<init>":
         return returns == "V" and valid_descriptor(params, returns)
     return valid_descriptor(params, returns)
+
+
+def valid_identity_class_name(name):
+    if not isinstance(name, str) or not CLASS.fullmatch(name):
+        return False
+    if name.startswith(PLATFORM_PREFIXES):
+        return False
+    package, _, simple = name.rpartition(".")
+    if any(seg in GENERATED_PACKAGE_SEGMENTS for seg in package.split(".")):
+        return False
+    parts = simple.split("$")
+    if any(not part for part in parts):
+        return False
+    if parts[0] in GENERATED_CLASS_NAMES:
+        return False
+    if any(part[0].isdigit() for part in parts[1:]):
+        return False
+    if any(part in ("DefaultImpls", "WhenMappings") for part in parts[1:]):
+        return False
+    return True
 
 
 def group_sources(refs):
@@ -221,6 +249,7 @@ def verify_capabilities(module, records):
         declared = {owner_class(fact) for fact in record["declarations"]} | {
             owner_class(fact) for fact in record.get("components", [])
         }
+        identity_classes = record.get("identityClasses", {})
         for name, digest in classes.items():
             require(not name.startswith(PLATFORM_PREFIXES), f"{ref}: capability outside SDK namespace")
             if digest is not None:
@@ -229,6 +258,8 @@ def verify_capabilities(module, records):
                     require(package in packages, f"{ref}: capability outside SDK namespace")
                     used.add(package)
                 require(isinstance(digest, str) and SHA256.fullmatch(digest), f"{ref}: invalid class digest")
+                if name in identity_classes:
+                    require(digest == identity_classes[name], f"{ref}: contradictory class evidence")
             else:
                 require(name not in declared, f"{ref}: contradictory class evidence")
         matching = {key for key in expected if all(classes[m[6:]] is not None for m in key[1])}
@@ -292,15 +323,19 @@ def component_names(module):
     return set(module.get("components", {})).union(module.get("sharedComponents", []))
 
 
-def declarations(item):
-    """Collect the declarations the AAR must contain, including optional startup paths."""
-    facts = set(item["allOf"])
+def initialization_declarations(item):
+    facts = set()
     for entry in item.get("initialization", []):
         target = entry["entryPoint"]
         facts.add(target)
         if entry["route"] == "automatic":
             facts.add("class:" + owner_class(target))
     return facts
+
+
+def declarations(item):
+    """Collect the declarations the AAR must contain, including optional startup paths."""
+    return set(item["allOf"]) | initialization_declarations(item)
 
 
 def requirements(module):
@@ -318,6 +353,8 @@ def group_releases(records):
     for ref, record in sorted(records.items()):
         module, version = ref.split("@")
         fields = {k: v for k, v in record.items() if k not in ("aarSha256", "behavior")}
+        if isinstance(fields.get("identityClasses"), dict):
+            fields["identityClasses"] = dict(sorted(fields["identityClasses"].items()))
         key = (module, json.dumps(fields, sort_keys=True))
         group, behaviors = groups.setdefault(key, ({"module": module, **fields, "versions": {}}, {}))
         group["versions"][version] = record["aarSha256"]
@@ -347,7 +384,7 @@ def read_evidence(path):
         mapping(
             group,
             {"module", "namespace", "declarations", "versions"},
-            {"components", "behavior", "behaviorByVersion"},
+            {"components", "identityClasses", "behavior", "behaviorByVersion"},
             path.name,
         )
         require(not ("behavior" in group and "behaviorByVersion" in group),
@@ -368,6 +405,8 @@ def read_evidence(path):
             require(SOURCE.fullmatch(ref), f"{path.name}: invalid artifact reference {ref}")
             require(ref not in records, f"{path.name}: duplicate release {ref}")
             record = {"aarSha256": digest, **fields}
+            if isinstance(record.get("identityClasses"), dict):
+                record["identityClasses"] = dict(record["identityClasses"])
             if by_version is not None and version in by_version:
                 record["behavior"] = by_version[version]
             records[ref] = record
@@ -378,15 +417,23 @@ def verify_evidence(module, records):
     """Check the saved declarations without downloading the original AARs."""
     requested = requirements(module)
     identities = {}
+    non_identity = {}
     for item in module["variants"].values():
+        startup_facts = initialization_declarations(item)
         for ref in source_refs(item["sources"]):
             identities.setdefault(ref, set()).update(item["allOf"])
+            non_identity.setdefault(ref, set()).update(startup_facts)
     packages = set(module.get("additionalPackages", []))
     used = set()
     mapping(records, requested.keys(), set(), module["id"] + ".json")
     for ref, facts in requested.items():
         record = records[ref]
-        mapping(record, {"aarSha256", "namespace", "declarations"}, {"components", "behavior"}, ref)
+        mapping(
+            record,
+            {"aarSha256", "namespace", "declarations"},
+            {"components", "identityClasses", "behavior"},
+            ref,
+        )
         namespace = record["namespace"]
         require(isinstance(namespace, str) and CLASS.fullmatch(namespace), f"{ref}: invalid AAR namespace")
         digest = record["aarSha256"]
@@ -397,13 +444,31 @@ def verify_evidence(module, records):
         for fact in components:
             require(isinstance(fact, str) and fact.startswith("component:") and valid_signal(fact),
                     f"{ref}: invalid component")
-        for fact in facts | set(components):
+        outside_identities = set()
+        for fact in sorted(identities[ref]):
+            name = owner_class(fact)
+            require(not name.startswith(PLATFORM_PREFIXES),
+                    f"{ref}: declaration outside SDK namespace: {name}")
+            if not name.startswith(namespace + "."):
+                outside_identities.add(name)
+        if not outside_identities:
+            require("identityClasses" not in record, f"{ref}: unexpected identityClasses")
+        else:
+            require("identityClasses" in record,
+                    f"{ref}: declaration outside SDK namespace: {sorted(outside_identities)[0]}")
+            id_classes = record["identityClasses"]
+            mapping(id_classes, outside_identities, set(), f"{ref}.identityClasses")
+            for name, class_digest in id_classes.items():
+                require(valid_identity_class_name(name), f"{ref}: invalid identity class: {name}")
+                require(isinstance(class_digest, str) and SHA256.fullmatch(class_digest),
+                        f"{ref}: invalid identity class digest: {name}")
+        for fact in sorted(non_identity[ref] | set(components)):
             name = owner_class(fact)
             require(not name.startswith(PLATFORM_PREFIXES),
                     f"{ref}: declaration outside SDK namespace: {name}")
             if not name.startswith(namespace + "."):
                 package = name.rpartition(".")[0]
-                require(fact not in identities[ref] and package in packages,
+                require(package in packages,
                         f"{ref}: declaration outside SDK namespace: {name}")
                 used.add(package)
         require(components == sorted(set(components)), f"{ref}: expected sorted distinct components")
@@ -448,6 +513,7 @@ class VerifiedSdk:
     rule: dict
     components: dict
     coordinates: set
+    identity_classes: frozenset = frozenset()
 
 
 def verify_sdk(root, module, records):
@@ -468,7 +534,10 @@ def verify_sdk(root, module, records):
         key: {k: v for k, v in variant.items() if k != "sources"}
         for key, variant in module["variants"].items()
     }
-    return VerifiedSdk(rule, metadata, {ref.split("@")[0] for ref in records})
+    identity_classes = frozenset(
+        name for record in records.values() for name in record.get("identityClasses", ())
+    )
+    return VerifiedSdk(rule, metadata, {ref.split("@")[0] for ref in records}, identity_classes)
 
 
 def load_sdks(root, rule_ids):
@@ -491,7 +560,8 @@ def compile_catalog(catalog):
     modules = []
     owners, classes = {}, {}
     links, descriptions, shared = {}, {}, {}
-    for key, sdk in sorted(catalog.items()):
+    sdks = [sdk for _, sdk in sorted(catalog.items())]
+    for sdk in sdks:
         module = sdk.rule
         for item in module.get("capabilities", []):
             for fact in item["allOf"]:
@@ -509,8 +579,14 @@ def compile_catalog(catalog):
             for fact in declarations(item):
                 owners.setdefault(fact, set()).add(module["id"])
                 classes.setdefault(owner_class(fact), set()).add(module["id"])
+        for name in sdk.identity_classes:
+            classes.setdefault(name, set()).add(module["id"])
         modules.append(module)
-    for rule in modules:
+    for sdk in sdks:
+        rule = sdk.rule
+        for name in sorted(sdk.identity_classes):
+            require(classes.get(name) == {rule["id"]} and name not in shared,
+                    f"{rule['id']}: shared identity class: {name}")
         for item in rule.get("capabilities", []):
             for fact in item["allOf"]:
                 require(classes[owner_class(fact)] == {rule["id"]}, f"{rule['id']}: shared capability marker")
