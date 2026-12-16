@@ -20,6 +20,11 @@ variants:
       - 2.4.3
     allOf:
     - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lsberid/sdk/auth/analytics/SberIDAnalyticsPlugin;->initPlugin(Landroid/content/Context;)V
+    - route: deferred
+      entryPoint: instance:Lsberid/sdk/auth/analytics/YandexMetricPlugin;->initPlugin(Landroid/content/Context;)V
   standard-000f9d388b:
     sources:
       io.github.sberid:SberIdSDK:

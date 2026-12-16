@@ -12,3 +12,6 @@ variants:
       - 3.5.0.14
     allOf:
     - class:io.bidmachine.ads.networks.mintegral.MintegralConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/mintegral/MintegralAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V

@@ -34,3 +34,8 @@ variants:
       - 21.1.0
     allOf:
     - class:com.urbanairship.automation.InAppAutomation
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/urbanairship/automation/engine/AutomationEngine;->start()V
+    - route: deferred
+      entryPoint: instance:Lcom/urbanairship/automation/engine/AutomationEngineInterface;->start()V

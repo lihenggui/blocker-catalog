@@ -12,3 +12,8 @@ variants:
       - 2.3.2
     allOf:
     - class:com.moengage.cards.core.model.Card
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/cards/core/internal/CardHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/cards/core/internal/CardHandlerImpl;->initialiseModule(Landroid/content/Context;)V

@@ -33,3 +33,6 @@ variants:
       - 3.5.1.18
     allOf:
     - class:io.bidmachine.ads.networks.amazon.AmazonConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/amazon/AmazonAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V

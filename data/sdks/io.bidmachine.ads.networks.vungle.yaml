@@ -15,3 +15,6 @@ variants:
       - 3.5.0.9
     allOf:
     - class:io.bidmachine.ads.networks.vungle.VungleConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/vungle/VungleAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V

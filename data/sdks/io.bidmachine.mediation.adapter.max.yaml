@@ -15,3 +15,6 @@ variants:
       - 11.4.3.0
     allOf:
     - class:io.bidmachine.mediation.adapter.max.MaxNetworkAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/mediation/adapter/max/MaxNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V

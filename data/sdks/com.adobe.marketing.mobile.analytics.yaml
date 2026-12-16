@@ -16,6 +16,9 @@ variants:
       - 3.0.2
     allOf:
     - class:com.adobe.marketing.mobile.analytics.internal.AnalyticsExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsExtension;->onRegistered()V
   standard-register-extension:
     sources:
       com.adobe.marketing.mobile:analytics:

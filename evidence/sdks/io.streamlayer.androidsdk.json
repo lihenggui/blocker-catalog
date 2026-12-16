@@ -4,10 +4,28 @@
       "module": "io.streamlayer:androidsdk",
       "namespace": "io.streamlayer.sdk",
       "declarations": [
-        "class:io.streamlayer.sdk.StreamLayerGameApi"
+        "class:io.streamlayer.sdk.StreamLayerGameApi",
+        "instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.streamlayer.sdk.ad.ssai.domain.SsaiBeaconCoordinator": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "2.19.0-beta.29": "1ab9f9d2e7dfbbc75269d2afa72c2c2296d9a26ab4594b85bd52ece874af23cc"
+      }
+    },
+    {
+      "module": "io.streamlayer:androidsdk",
+      "namespace": "io.streamlayer.sdk",
+      "declarations": [
+        "class:io.streamlayer.sdk.StreamLayerGameApi",
+        "instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;Lio/streamlayer/sdk/StreamLayer$Configuration;)V"
       ],
       "versions": {
-        "2.19.0-beta.29": "1ab9f9d2e7dfbbc75269d2afa72c2c2296d9a26ab4594b85bd52ece874af23cc",
         "2.19.1-beta.3": "511a4e459e8852c5250702115ad625060d1f6d41065f768beed3fe12afe6b521",
         "2.19.1-beta.3-kotlin1.9.23": "c1a78253025abbd19b15803eaf7082280dab12d4b2a6d75ccb330d9aad4f62c6",
         "2.20.0-beta.11-kotlin1.9.23": "6945d2d9e7291b6b60287a2d48514e85c1345f6ed858c6bed48c776c8682915a",
@@ -30,12 +48,6 @@
         "2.20.0.66": "df0724293dbd2c116d649959096de2ab626d2c2f125f92e2d5ea7feb97549f95"
       },
       "behaviorByVersion": {
-        "2.19.0-beta.29": {
-          "classes": {
-            "io.streamlayer.sdk.ad.ssai.domain.SsaiBeaconCoordinator": null
-          },
-          "paths": []
-        },
         "2.19.1-beta.3": {
           "classes": {
             "io.streamlayer.sdk.ad.ssai.domain.SsaiBeaconCoordinator": null

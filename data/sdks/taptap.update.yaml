@@ -32,8 +32,21 @@ variants:
       - 4.11.0-beta.1
       - 4.11.0-beta.2
       - 4.11.0-beta.3
+    allOf:
+    - class:com.taptap.sdk.update.TapTapUpdate
+    - class:com.taptap.sdk.update.dialog.TapUpdateDialogManager
+    - class:com.taptap.sdk.update.internal.TapUpdateApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/taptap/sdk/update/internal/TapUpdateInternal;->init(Lcom/taptap/sdk/initializer/api/option/TapTapSdkOptions;)V
+  standard-b03c909bfe:
+    sources:
+      com.taptap.sdk:tap-update:
       - 4.7.0-beta.2
     allOf:
     - class:com.taptap.sdk.update.TapTapUpdate
     - class:com.taptap.sdk.update.dialog.TapUpdateDialogManager
     - class:com.taptap.sdk.update.internal.TapUpdateApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/taptap/sdk/update/internal/TapUpdateInternal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/taptap/sdk/initializer/api/model/RegionType;)V

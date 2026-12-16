@@ -16,6 +16,9 @@ variants:
       - 3.0.2
     allOf:
     - class:com.adobe.marketing.mobile.lifecycle.LifecycleExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/lifecycle/LifecycleExtension;->onRegistered()V
   standard-c6d8f08f19:
     sources:
       com.adobe.marketing.mobile:lifecycle:

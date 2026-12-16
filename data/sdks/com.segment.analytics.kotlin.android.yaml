@@ -12,3 +12,8 @@ variants:
       - 1.20.0
     allOf:
     - class:com.segment.analytics.kotlin.android.plugins.AndroidContextPlugin
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/kotlin/android/AndroidAnalyticsKt;->Analytics(Ljava/lang/String;Landroid/content/Context;)Lcom/segment/analytics/kotlin/core/Analytics;
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/kotlin/android/AndroidAnalyticsKt;->Analytics(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/segment/analytics/kotlin/core/Analytics;

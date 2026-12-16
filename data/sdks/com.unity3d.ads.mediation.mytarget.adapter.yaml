@@ -12,3 +12,12 @@ variants:
       - 4.3.0
     allOf:
     - class:com.ironsource.adapters.mytarget.MyTargetAdapter
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

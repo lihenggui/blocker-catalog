@@ -15,6 +15,9 @@ variants:
       - 3.0.1
     allOf:
     - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/userprofile/UserProfileExtension;->onRegistered()V
   standard-ab4f381a63:
     sources:
       com.adobe.marketing.mobile:userprofile:

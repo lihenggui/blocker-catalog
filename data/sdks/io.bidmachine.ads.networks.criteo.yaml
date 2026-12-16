@@ -14,3 +14,6 @@ variants:
       - 3.5.1.13
     allOf:
     - class:io.bidmachine.ads.networks.criteo.CriteoConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/criteo/CriteoAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V
