@@ -35,3 +35,8 @@ variants:
       - 9.0.0
     allOf:
     - class:com.sdk.growthbook.GrowthBookSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sdk/growthbook/GBSDKBuilder;->initialize()Lcom/sdk/growthbook/GrowthBookSDK;
+    - route: explicit
+      entryPoint: instance:Lcom/sdk/growthbook/GBSDKBuilder;->initialize(Lkotlin/jvm/functions/Function1;)V

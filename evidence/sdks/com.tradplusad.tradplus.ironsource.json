@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-ironsource",
       "namespace": "com.tradplus.ads.ironsource",
       "declarations": [
-        "class:com.tradplus.ads.ironsource.IronSourceInterstitial"
+        "class:com.tradplus.ads.ironsource.IronSourceInterstitial",
+        "instance:Lcom/tradplus/ads/ironsource/IronSourceInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "10.15.9.0.1": "dd7017fd2513e29e4bfa8065af0d46d4be228710e7358e8f9adcacfac7d5a2be",
@@ -25,8 +26,7 @@
         "10.16.8.20.1": "ef8c2105b5d7144d5fa4d8ce9243a066f6f37806e2aea618e692d935cd384ffb",
         "10.16.8.30.1": "89c4b46e82c740c84e5ec0c630e823a868b10230f6fe2dc46aab82e494aa7222",
         "10.16.8.40.1": "1c7ca36b7f16055397c8efe2bdb3693b4520a4135938888ed77e72ccf3880ec4",
-        "10.16.9.0.1": "824a0628acb96196054cc54b00cefb688be981b3a88490885cd370cd9601eaa9",
-        "10.66.4.42.1.1.100": "1dcfe28f33baed6bc5c6092a716742e59070efdbb0176b1d03548dee9f622437"
+        "10.16.9.0.1": "824a0628acb96196054cc54b00cefb688be981b3a88490885cd370cd9601eaa9"
       },
       "behaviorByVersion": {
         "10.15.9.0.1": {
@@ -446,22 +446,32 @@
               ]
             }
           ]
-        },
-        "10.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.ironsource.IronSourceBanner": null,
-            "com.tradplus.ads.ironsource.IronSourceInterstitial": "742ba55c004585b703ef44b3fa3119ade0ae49cb94487fc799bbd8c36ab98674"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/ironsource/IronSourceInterstitial;->showAd()V",
-                "Lcom/ironsource/mediationsdk/IronSource;->showISDemandOnlyInterstitial(Ljava/lang/String;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-ironsource",
+      "namespace": "com.tradplus.ads.ironsource",
+      "declarations": [
+        "class:com.tradplus.ads.ironsource.IronSourceInterstitial"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.ironsource.IronSourceBanner": null,
+          "com.tradplus.ads.ironsource.IronSourceInterstitial": "742ba55c004585b703ef44b3fa3119ade0ae49cb94487fc799bbd8c36ab98674"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/ironsource/IronSourceInterstitial;->showAd()V",
+              "Lcom/ironsource/mediationsdk/IronSource;->showISDemandOnlyInterstitial(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "10.66.4.42.1.1.100": "1dcfe28f33baed6bc5c6092a716742e59070efdbb0176b1d03548dee9f622437"
       }
     }
   ]

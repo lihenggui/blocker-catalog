@@ -12,3 +12,6 @@ variants:
       - 3.8.0.15
     allOf:
     - class:com.ironsource.adapters.custom.bmwf.BMWFCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/bmwf/BMWFCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

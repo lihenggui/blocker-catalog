@@ -73,3 +73,8 @@ variants:
     - class:ly.warp.sdk.Warply
     - class:ly.warp.sdk.utils.managers.WarplyManager
     - class:ly.warp.sdk.utils.managers.WarplySessionManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V
+    - route: explicit
+      entryPoint: instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V

@@ -18,3 +18,6 @@ variants:
       - 10.6.7.0-beta1
     allOf:
     - class:ai.meson.mediation.adapters.inmobi.InMobiSDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/inmobi/InMobiSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

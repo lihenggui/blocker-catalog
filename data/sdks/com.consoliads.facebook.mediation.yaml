@@ -22,3 +22,6 @@ variants:
       - v6.8.0-1.1
     allOf:
     - class:com.consoliads.mediation.facebook.CAFacebook
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/facebook/CAFacebook;->initialize(Landroid/app/Activity;Z)V

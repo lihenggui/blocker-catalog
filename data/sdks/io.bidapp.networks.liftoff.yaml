@@ -15,3 +15,6 @@ variants:
       - 2.4.1
     allOf:
     - class:io.bidapp.networks.liftoff.BIDLiftoffSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/liftoff/BIDLiftoffSDK;->initializeSDK(Landroid/content/Context;)V

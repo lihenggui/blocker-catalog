@@ -4,7 +4,9 @@
       "module": "com.apusapps:machbird",
       "namespace": "com.machbird.library",
       "declarations": [
-        "class:com.machbird.library.MachBirdSDK"
+        "class:com.machbird.library.MachBirdInitProvider",
+        "class:com.machbird.library.MachBirdSDK",
+        "component:provider:com.machbird.library.MachBirdInitProvider"
       ],
       "components": [
         "component:provider:com.machbird.library.MachBirdInitProvider"
@@ -94,8 +96,10 @@
       "namespace": "com.machbird.library",
       "declarations": [
         "class:com.machbird.library.BaseMachBirdSDK",
+        "class:com.machbird.library.MachBirdInitProvider",
         "class:com.machbird.library.MachBirdSDK",
-        "class:com.machbird.library.MachbirdSDKJSAPI"
+        "class:com.machbird.library.MachbirdSDKJSAPI",
+        "component:provider:com.machbird.library.MachBirdInitProvider"
       ],
       "components": [
         "component:activity:com.machbird.library.MachBirdWebActivity",

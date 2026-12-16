@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-txadnet",
       "namespace": "com.tradplus.ads.txadnet",
       "declarations": [
-        "class:com.tradplus.ads.txadnet.TxAdnetBanner"
+        "class:com.tradplus.ads.txadnet.TxAdnetBanner",
+        "instance:Lcom/tradplus/ads/txadnet/TencentInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "16.15.9.0.1": "1f085f67abc4f0d216f3d98d226e8c28b775dc8d84d2a624885749fd9fc08578",
@@ -25,8 +26,7 @@
         "16.16.8.20.1": "89cf27d9171766a2ba0b058da6abf12761236430672a0c0cbd650be8938f4120",
         "16.16.8.30.1": "f8dc3920ed29a81af7cbf908c3601a6891daa77aba75d9567ea0b7ce5c532c6d",
         "16.16.8.40.1": "efad334760a1624f17c9f13a7d96eb1d591814d2ddb66f6ff046f539727cd45d",
-        "16.16.9.0.1": "e0c9b65922338b94ece9d6efed6c2de35aca4f6c4c310a946df910fc525bd0b8",
-        "16.66.4.42.1.1.100": "93c36cbb3f6421f31b0858e020fc8cbdb381042875ab421a184f82c501670df6"
+        "16.16.9.0.1": "e0c9b65922338b94ece9d6efed6c2de35aca4f6c4c310a946df910fc525bd0b8"
       },
       "behaviorByVersion": {
         "16.15.9.0.1": {
@@ -294,21 +294,31 @@
               ]
             }
           ]
-        },
-        "16.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.txadnet.TxAdnetBanner": "a6166f60a6b8ad49f160820a5c1b597deefa62e3d240518497cf5373f3b3e2a5"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/txadnet/TxAdnetBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
-                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-txadnet",
+      "namespace": "com.tradplus.ads.txadnet",
+      "declarations": [
+        "class:com.tradplus.ads.txadnet.TxAdnetBanner"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.txadnet.TxAdnetBanner": "a6166f60a6b8ad49f160820a5c1b597deefa62e3d240518497cf5373f3b3e2a5"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/txadnet/TxAdnetBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "16.66.4.42.1.1.100": "93c36cbb3f6421f31b0858e020fc8cbdb381042875ab421a184f82c501670df6"
       }
     }
   ]

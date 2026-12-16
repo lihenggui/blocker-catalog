@@ -8,6 +8,8 @@ capabilities:
 - kind: ad-mediation
   allOf:
   - class:com.moloco.sdk.adapter.applovin.ApplovinFullscreenAdAdapter
+additionalPackages:
+- com.applovin.mediation.adapters.moloco
 variants:
   standard:
     sources:
@@ -15,3 +17,6 @@ variants:
       - 3.7.2.0
     allOf:
     - class:com.moloco.sdk.adapter.applovin.ApplovinBannerAdAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/mediation/adapters/moloco/MolocoMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

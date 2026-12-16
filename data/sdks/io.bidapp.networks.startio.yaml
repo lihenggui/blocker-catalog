@@ -27,3 +27,6 @@ variants:
       - 2.3.5
     allOf:
     - class:io.bidapp.networks.startIo.BIDStartIoSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/startIo/BIDStartIoSDK;->initializeSDK(Landroid/content/Context;)V

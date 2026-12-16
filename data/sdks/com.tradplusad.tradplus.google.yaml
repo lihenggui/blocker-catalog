@@ -37,3 +37,8 @@ variants:
       - 2.9.9.10
     allOf:
     - class:com.tradplus.ads.google.GoogleInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/google/GoogleInitManager;->initSDK(Landroid/content/Context;Lcom/google/android/gms/ads/AdRequest;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/google/GoogleInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

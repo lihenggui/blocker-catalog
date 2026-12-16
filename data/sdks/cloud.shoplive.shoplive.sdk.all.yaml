@@ -70,6 +70,11 @@ variants:
       - 1.8.9
     allOf:
     - class:cloud.shoplive.sdk.ShopLive
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/shoplive/sdk/ShopLive;->configure(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcloud/shoplive/sdk/ShopLive;->init(Landroid/app/Application;)V
   standard:
     sources:
       cloud.shoplive:shoplive-sdk-all:
@@ -95,3 +100,8 @@ variants:
       - 1.7.1.1
     allOf:
     - class:cloud.shoplive.sdk.ShopLivePlayerCampaignConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/shoplive/sdk/ShopLive;->configure(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcloud/shoplive/sdk/ShopLive;->init(Landroid/app/Application;)V

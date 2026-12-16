@@ -16,7 +16,6 @@ variants:
   standard:
     sources:
       io.purchasely:core:
-      - 5.2.3
       - 5.4.0
       - 5.4.1-beta.1
       - 5.5.0
@@ -28,6 +27,35 @@ variants:
       - 5.7.3
       - 5.7.4
       - 5.7.5
+    allOf:
+    - class:io.purchasely.managers.PLYEventManager
+    - class:io.purchasely.managers.PLYManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->init(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start()V
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function2;)V
+  standard-0175920c44:
+    sources:
+      io.purchasely:core:
+      - 5.2.3
+    allOf:
+    - class:io.purchasely.managers.PLYEventManager
+    - class:io.purchasely.managers.PLYManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start()V
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function2;)V
+  standard-46344f21cf:
+    sources:
+      io.purchasely:core:
       - 6.0.0
       - 6.0.0-rc.1
       - 6.0.0-rc.2
@@ -40,3 +68,12 @@ variants:
     allOf:
     - class:io.purchasely.managers.PLYEventManager
     - class:io.purchasely.managers.PLYManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->init(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start()V
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function1;)V

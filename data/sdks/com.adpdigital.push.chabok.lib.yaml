@@ -25,3 +25,6 @@ variants:
       - 3.7.3
     allOf:
     - class:com.adpdigital.push.AdpPushClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adpdigital/push/AdpPushClient;->init(Landroid/content/Context;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adpdigital/push/AdpPushClient;

@@ -12,6 +12,12 @@ variants:
   standard:
     sources:
       com.tradplusad:tradplus-ironsource:
+      - 10.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.ironsource.IronSourceInterstitial
+  standard-9e50f50f86:
+    sources:
+      com.tradplusad:tradplus-ironsource:
       - 10.15.9.0.1
       - 10.16.0.0.1
       - 10.16.1.0.1
@@ -31,6 +37,8 @@ variants:
       - 10.16.8.30.1
       - 10.16.8.40.1
       - 10.16.9.0.1
-      - 10.66.4.42.1.1.100
     allOf:
     - class:com.tradplus.ads.ironsource.IronSourceInterstitial
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/ironsource/IronSourceInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

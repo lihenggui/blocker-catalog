@@ -34,3 +34,8 @@ variants:
       - 44.0.0
     allOf:
     - class:com.braze.Braze
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/braze/Braze$Companion;->configure(Landroid/content/Context;Lcom/braze/configuration/BrazeConfig;)Z
+    - route: explicit
+      entryPoint: method:Lcom/braze/Braze;->configure(Landroid/content/Context;Lcom/braze/configuration/BrazeConfig;)Z

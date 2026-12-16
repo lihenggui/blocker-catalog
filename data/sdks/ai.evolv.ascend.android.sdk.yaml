@@ -12,3 +12,8 @@ variants:
       - 0.6.1
     allOf:
     - class:ai.evolv.AscendClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lai/evolv/AscendClientFactory;->init(Lai/evolv/AscendConfig;)Lai/evolv/AscendClient;
+    - route: explicit
+      entryPoint: method:Lai/evolv/AscendClientFactory;->init(Lai/evolv/AscendConfig;Lai/evolv/AscendParticipant;)Lai/evolv/AscendClient;

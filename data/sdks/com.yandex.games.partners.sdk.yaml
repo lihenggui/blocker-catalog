@@ -26,6 +26,14 @@ variants:
       - 0.0.34
       - 0.0.35
       - 0.0.36
+    allOf:
+    - class:com.yandex.games.partners.sdk.GameActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/games/partners/sdk/core/GamesPartnersKit$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  standard-98dd33ed48:
+    sources:
+      com.yandex.games:partners-sdk:
       - 0.0.37
       - 0.0.38
       - 0.0.39
@@ -34,3 +42,6 @@ variants:
       - 0.0.42
     allOf:
     - class:com.yandex.games.partners.sdk.GameActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/games/partners/sdk/core/GamesPartnersKit$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/yandex/games/partners/sdk/ads/AdvertConfig;)V

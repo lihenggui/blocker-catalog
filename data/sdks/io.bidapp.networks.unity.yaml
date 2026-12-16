@@ -15,3 +15,6 @@ variants:
       - 2.4.0
     allOf:
     - class:io.bidapp.networks.unity.BIDUnitySDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/unity/BIDUnitySDK;->initializeSDK(Landroid/content/Context;)V

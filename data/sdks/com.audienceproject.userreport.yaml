@@ -12,3 +12,12 @@ variants:
       - 1.0.0.11
     allOf:
     - class:com.audienceproject.userreport.UserReport
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/audienceproject/userreport/UserReport;
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/audienceproject/userreport/models/User;Lcom/audienceproject/userreport/models/Settings;Lcom/audienceproject/userreport/interfaces/SurveyInvoker;)Lcom/audienceproject/userreport/UserReport;
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/audienceproject/userreport/models/User;Lcom/audienceproject/userreport/models/Settings;Lcom/audienceproject/userreport/interfaces/SurveyInvoker;Ljava/lang/Boolean;)Lcom/audienceproject/userreport/UserReport;
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/audienceproject/userreport/UserReport;

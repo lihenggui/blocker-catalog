@@ -35,3 +35,6 @@ variants:
     - class:com.liveperson.infra.ForegroundService
     - class:com.liveperson.infra.Infra
     - class:com.liveperson.infra.otel.LPTelemetryManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/liveperson/infra/Infra;->init(Landroid/content/Context;Lcom/liveperson/infra/sdkstatemachine/init/InfraInitData;Lcom/liveperson/infra/statemachine/InitProcess;)V

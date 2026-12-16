@@ -15,3 +15,6 @@ variants:
       - 61.9.4.50.1
     allOf:
     - class:com.tradplus.ads.appic.cn.AppicInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/appic/cn/AppicInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

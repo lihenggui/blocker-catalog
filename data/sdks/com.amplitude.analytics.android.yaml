@@ -12,3 +12,6 @@ variants:
       - 1.21.3
     allOf:
     - class:com.amplitude.android.migration.MigrationManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/android/AmplitudeKt;->Amplitude(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/amplitude/android/Amplitude;

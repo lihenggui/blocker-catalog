@@ -12,3 +12,6 @@ variants:
       - 1.1.2
     allOf:
     - class:com.sensorsdata.abtest.SensorsABTest
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sensorsdata/abtest/core/SensorsABTestHelper;->init(Landroid/content/Context;Lcom/sensorsdata/abtest/SensorsABTestConfigOptions;)V

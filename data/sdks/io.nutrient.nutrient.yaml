@@ -11,9 +11,6 @@ variants:
   api-6be1ab06d6:
     sources:
       io.nutrient:nutrient:
-      - 2024.1.0
-      - 2024.1.1
-      - 2024.1.2
       - 2024.2.0
       - 2024.2.1
       - 2024.3.0
@@ -31,6 +28,42 @@ variants:
       - 2024.9.2
     allOf:
     - class:com.pspdfkit.undo.UndoManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pspdfkit.initialization.InitializationProvider
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Lcom/pspdfkit/initialization/InitializationOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+  api-6be1ab06d6-fbf506361f:
+    sources:
+      io.nutrient:nutrient:
+      - 2024.1.0
+      - 2024.1.1
+      - 2024.1.2
+    allOf:
+    - class:com.pspdfkit.undo.UndoManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pspdfkit.PSPDFKitInitializationProvider
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/pspdfkit/configuration/policy/ApplicationPolicy;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lcom/pspdfkit/PSPDFKit;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
   api-e8c06cdd83:
     sources:
       io.nutrient:nutrient:

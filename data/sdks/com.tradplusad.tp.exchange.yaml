@@ -37,3 +37,6 @@ variants:
       - 40.16.9.0.1
     allOf:
     - class:com.tp.adx.open.TPInnerNative
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tp/ads/adx/InnerInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

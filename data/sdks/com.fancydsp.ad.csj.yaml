@@ -31,3 +31,6 @@ variants:
       - 2.0.2-r
     allOf:
     - class:com.ptg.tt.config.TTAdManagerHolder
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ptg/tt/provider/TTProvider;->init(Landroid/content/Context;)V

@@ -12,3 +12,6 @@ variants:
       - 2.4.41
     allOf:
     - class:com.coralogix.android.sdk.internal.manager.SDKManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/coralogix/android/sdk/CoralogixRum;->initialize(Landroid/app/Application;Lcom/coralogix/android/sdk/model/CoralogixOptions;Lcom/coralogix/android/sdk/model/Framework;)V

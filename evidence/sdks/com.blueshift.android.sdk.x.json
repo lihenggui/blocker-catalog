@@ -4,7 +4,8 @@
       "module": "com.blueshift:android-sdk-x",
       "namespace": "com.blueshift",
       "declarations": [
-        "class:com.blueshift.Blueshift"
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
       ],
       "components": [
         "component:activity:com.blueshift.BlueshiftPermissionsActivity",
@@ -46,7 +47,8 @@
       "module": "com.blueshift:android-sdk-x",
       "namespace": "com.blueshift",
       "declarations": [
-        "class:com.blueshift.Blueshift"
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
       ],
       "components": [
         "component:activity:com.blueshift.BlueshiftPermissionsActivity",
@@ -298,7 +300,8 @@
       "module": "com.blueshift:android-sdk-x",
       "namespace": "com.blueshift",
       "declarations": [
-        "class:com.blueshift.Blueshift"
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
       ],
       "components": [
         "component:activity:com.blueshift.BlueshiftPermissionsActivity",
@@ -316,9 +319,7 @@
         "4.1.0": "771be35f1429002befd418aa05c92c904f3d62470856fd0fe9ef7eb061577bf4",
         "4.2.0": "8af0b29837bf90387fd0038e1d073c115ba81594a8c5a19a3fb3c7db5b667a4b",
         "4.2.1": "9131cfa5909629ab05f54b86ab6e01a98390d72a59b5bcafb1dbf1ed67bd4459",
-        "4.2.3": "e22baa3295d97d042de838190a23cd1cb5a347b97c633c69d063319721cf01c6",
-        "4.2.4": "9ad5bcd92b7de33b6ef5d7019960a0d57a49a078e04cfbb4812764f1ec09d321",
-        "4.2.5": "fcbbd06f11722f401f866aa99a8dd2152c1be65c84828ef84261507f2b4a012c"
+        "4.2.3": "e22baa3295d97d042de838190a23cd1cb5a347b97c633c69d063319721cf01c6"
       },
       "behaviorByVersion": {
         "4.0.0": {
@@ -474,7 +475,31 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk-x",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;Lcom/blueshift/Blueshift$BlueshiftCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.inbox.BlueshiftInboxActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.core.schedule.network.BlueshiftNetworkChangeJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "4.2.4": "9ad5bcd92b7de33b6ef5d7019960a0d57a49a078e04cfbb4812764f1ec09d321",
+        "4.2.5": "fcbbd06f11722f401f866aa99a8dd2152c1be65c84828ef84261507f2b4a012c"
+      },
+      "behaviorByVersion": {
         "4.2.4": {
           "classes": {
             "com.blueshift.Blueshift": "1a544bf6280be5166c8f474d53f0ce12df5b67cae9bf03acd5bd3f6116c18124",
@@ -525,7 +550,8 @@
       "module": "com.blueshift:android-sdk",
       "namespace": "com.blueshift",
       "declarations": [
-        "class:com.blueshift.Blueshift"
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
       ],
       "components": [
         "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
@@ -661,7 +687,8 @@
       "module": "com.blueshift:android-sdk",
       "namespace": "com.blueshift",
       "declarations": [
-        "class:com.blueshift.Blueshift"
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
       ],
       "components": [
         "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
@@ -865,7 +892,8 @@
       "module": "com.blueshift:android-sdk",
       "namespace": "com.blueshift",
       "declarations": [
-        "class:com.blueshift.Blueshift"
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
       ],
       "components": [
         "component:activity:com.blueshift.BlueshiftPermissionsActivity",

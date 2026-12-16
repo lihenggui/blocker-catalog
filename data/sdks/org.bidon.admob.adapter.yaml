@@ -15,3 +15,6 @@ variants:
       - 25.5.0.0
     allOf:
     - class:org.bidon.admob.AdmobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/admob/AdmobAdapter;->init(Landroid/content/Context;Lorg/bidon/admob/AdmobInitParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

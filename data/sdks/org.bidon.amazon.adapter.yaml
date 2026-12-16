@@ -34,3 +34,6 @@ variants:
       - 12.0.3.0
     allOf:
     - class:org.bidon.amazon.AmazonAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/amazon/AmazonAdapter;->init(Landroid/content/Context;Lorg/bidon/amazon/AmazonParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

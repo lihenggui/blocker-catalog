@@ -21,11 +21,6 @@ variants:
   standard:
     sources:
       cn.jiguang.sdk.ad.adapter:gdt:
-      - 4.602.1472.06033
-      - 4.602.1472.06034
-      - 4.602.1472.09061
-      - 4.602.1472.11111
-      - 4.610.1480.12021
       - 4.611.1481.12261
       - 4.611.1481.12262
       - 4.640.1510.05131
@@ -42,6 +37,25 @@ variants:
       - 4.701.1571.10131
       - 4.710.1580.10141
       cn.jiguang.sdk.ad.adapter:gdt-without:
+      - 4.611.1481.12261
+      - 4.611.1481.12262
+      - 4.640.1510.05131
+      - 4.690.1560.06021
+      - 4.701.1571.10131
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.gdt.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/gdt/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V
+  standard-fb76605bde:
+    sources:
+      cn.jiguang.sdk.ad.adapter:gdt:
+      - 4.602.1472.06033
+      - 4.602.1472.06034
+      - 4.602.1472.09061
+      - 4.602.1472.11111
+      - 4.610.1480.12021
+      cn.jiguang.sdk.ad.adapter:gdt-without:
       - 4.471.1341.06271
       - 4.482.1352.07281
       - 4.482.1352.08171
@@ -57,10 +71,8 @@ variants:
       - 4.562.1432.01171
       - 4.562.1432.01261
       - 4.610.1480.12021
-      - 4.611.1481.12261
-      - 4.611.1481.12262
-      - 4.640.1510.05131
-      - 4.690.1560.06021
-      - 4.701.1571.10131
     allOf:
     - class:cn.jiguang.jgssp.adapter.gdt.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/gdt/ADSuyiIniter;->init(Lcn/jiguang/jgssp/ad/data/ADSuyiPlatform;Lcn/jiguang/jgssp/ad/adapter/ADSuyiAdapterIniterExtParams;)V

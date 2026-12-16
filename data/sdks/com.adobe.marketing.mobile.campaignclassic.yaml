@@ -5,11 +5,24 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager
+additionalPackages:
+- com.adobe.marketing.mobile
 components:
   com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushBroadcastReceiver: null
   com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushTrackerActivity: null
 variants:
   standard:
+    sources:
+      com.adobe.marketing.mobile:campaignclassic:
+      - 3.0.0
+      - 3.1.0
+      - 3.1.1
+      - 3.1.2
+      - 3.1.3
+      - 3.1.4
+    allOf:
+    - class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension
+  standard-bb69d79339:
     sources:
       com.adobe.marketing.mobile:campaignclassic:
       - 2.0.0
@@ -23,11 +36,8 @@ variants:
       - 2.1.6
       - 2.1.7
       - 2.1.8
-      - 3.0.0
-      - 3.1.0
-      - 3.1.1
-      - 3.1.2
-      - 3.1.3
-      - 3.1.4
     allOf:
     - class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/CampaignClassic;->registerExtension()V

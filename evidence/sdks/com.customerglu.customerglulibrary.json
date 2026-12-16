@@ -4,7 +4,8 @@
       "module": "com.customerglu.sdk:CustomerGluLibrary",
       "namespace": "com.customerglu.sdk",
       "declarations": [
-        "class:com.customerglu.sdk.CustomerGlu"
+        "class:com.customerglu.sdk.CustomerGlu",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V"
       ],
       "components": [
         "component:activity:com.customerglu.sdk.clienttesting.ClientTestingPage",
@@ -36,7 +37,8 @@
       "module": "com.customerglu:CustomerGluLibrary",
       "namespace": "com.customerglu.sdk",
       "declarations": [
-        "class:com.customerglu.sdk.CustomerGlu"
+        "class:com.customerglu.sdk.CustomerGlu",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V"
       ],
       "components": [
         "component:activity:com.customerglu.sdk.clienttesting.ClientTestingPage",
@@ -145,7 +147,44 @@
       "module": "com.customerglu:CustomerGluLibrary",
       "namespace": "com.customerglu.sdk",
       "declarations": [
-        "class:com.customerglu.sdk.CustomerGlu"
+        "class:com.customerglu.sdk.CustomerGlu",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.customerglu.sdk.clienttesting.ClientTestingPage",
+        "component:activity:com.customerglu.sdk.entrypoints.CGPiPFullScreenActivity",
+        "component:activity:com.customerglu.sdk.notification.BottomDialog",
+        "component:activity:com.customerglu.sdk.notification.BottomSheet",
+        "component:activity:com.customerglu.sdk.notification.MiddleDialog",
+        "component:activity:com.customerglu.sdk.notification.NotificationWeb",
+        "component:activity:com.customerglu.sdk.notification.TransparentToolTip"
+      ],
+      "behavior": {
+        "classes": {
+          "com.customerglu.sdk.CustomerGlu": "7edc7cb0f855ab7c7635995be5f042e3a13b5bb9f706df00a9da8385635f102a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.3": "947e29608485bfb8b970edbd566583e89b01f2bcc0a855783eef1a3010071bf3",
+        "3.0.4": "74bc754ed041664da8502829b192e8b4d8632ec1850e9e774b5f5d654ce3ff0d"
+      }
+    },
+    {
+      "module": "com.customerglu:CustomerGluLibrary",
+      "namespace": "com.customerglu.sdk",
+      "declarations": [
+        "class:com.customerglu.sdk.CustomerGlu",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:com.customerglu.sdk.clienttesting.ClientTestingPage",
@@ -157,8 +196,6 @@
         "component:activity:com.customerglu.sdk.notification.TransparentToolTip"
       ],
       "versions": {
-        "3.0.3": "947e29608485bfb8b970edbd566583e89b01f2bcc0a855783eef1a3010071bf3",
-        "3.0.4": "74bc754ed041664da8502829b192e8b4d8632ec1850e9e774b5f5d654ce3ff0d",
         "3.0.5": "b44442f0e0cd0de9b9a327e6f14d23c865ead14e3e4f29d47f6b946abe2afe6a",
         "3.0.6": "cc55a6f7ebd86dc17f580ac6053f036f8434d18f8bae9bcf8c13078f305369f4",
         "3.0.7": "19df0a6bd3ece72e16adfbffd034922475117e261163fb296e66e937ceb8f666",
@@ -168,34 +205,6 @@
         "3.1.0": "0a07df8ab584d5f0961f1ecc26794c86e97e189b26f6c0ba7355a4cf97b3d2a2"
       },
       "behaviorByVersion": {
-        "3.0.3": {
-          "classes": {
-            "com.customerglu.sdk.CustomerGlu": "7edc7cb0f855ab7c7635995be5f042e3a13b5bb9f706df00a9da8385635f102a"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
-                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
-              ]
-            }
-          ]
-        },
-        "3.0.4": {
-          "classes": {
-            "com.customerglu.sdk.CustomerGlu": "7edc7cb0f855ab7c7635995be5f042e3a13b5bb9f706df00a9da8385635f102a"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/customerglu/sdk/CustomerGlu;->sendEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
-                "Lcom/customerglu/sdk/ApiServices/ApiInterface;->sendEvents(Lcom/customerglu/sdk/Modal/EventData;)Lretrofit2/Call;"
-              ]
-            }
-          ]
-        },
         "3.0.5": {
           "classes": {
             "com.customerglu.sdk.CustomerGlu": "77d812875eaf5f06d7b5305266e86b62ed11f36ab73ce9cfb940a5fd095c4195"
@@ -300,7 +309,9 @@
       "module": "com.customerglu:CustomerGluLibrary",
       "namespace": "com.customerglu.sdk",
       "declarations": [
-        "class:com.customerglu.sdk.CustomerGlu"
+        "class:com.customerglu.sdk.CustomerGlu",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V",
+        "instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;Ljava/lang/String;)V"
       ],
       "components": [
         "component:activity:com.customerglu.sdk.clienttesting.ClientTestingPage",

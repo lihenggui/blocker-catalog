@@ -12,3 +12,6 @@ variants:
       - 4.0.2.0
     allOf:
     - class:com.anythink.bigoads.adapter.BigoAdsManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/anythink/bigoads/adapter/BigoAdsManager;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Landroid/webkit/ValueCallback;)V

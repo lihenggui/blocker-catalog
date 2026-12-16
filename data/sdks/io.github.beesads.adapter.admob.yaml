@@ -11,6 +11,8 @@ capabilities:
 - kind: ad-mediation
   allOf:
   - class:com.beesads.mediation.adapters.admob.internal.zzh
+additionalPackages:
+- com.beesads.admobsdk
 variants:
   standard:
     sources:
@@ -18,3 +20,8 @@ variants:
       - 1.1.2
     allOf:
     - class:com.beesads.mediation.adapters.admob.AdmobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/beesads/admobsdk/AdmobCustomEventManager;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/beesads/mediation/adapters/admob/AdmobAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

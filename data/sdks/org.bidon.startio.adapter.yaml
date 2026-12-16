@@ -21,3 +21,6 @@ variants:
       - 5.3.2.0
     allOf:
     - class:org.bidon.startio.StartIoAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/startio/StartIoAdapter;->init(Landroid/content/Context;Lorg/bidon/startio/StartIoParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

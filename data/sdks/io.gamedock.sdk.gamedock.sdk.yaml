@@ -45,3 +45,12 @@ variants:
       - 5.3.3
     allOf:
     - class:io.gamedock.sdk.GamedockSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/gamedock/sdk/GamedockSDK;->init(Landroid/app/Activity;Lio/gamedock/sdk/initialization/InitializationOptions;)V
+    - route: explicit
+      entryPoint: instance:Lio/gamedock/sdk/GamedockSDK;->init(ZZ)V
+    - route: explicit
+      entryPoint: instance:Lio/gamedock/sdk/GamedockSDK;->init(ZZLjava/util/HashMap;)V
+    - route: explicit
+      entryPoint: method:Lio/gamedock/sdk/initialization/InitializationManager;->initializeSDK(Landroid/content/Context;)V

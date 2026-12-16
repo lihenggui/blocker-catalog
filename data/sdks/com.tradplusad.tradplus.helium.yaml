@@ -15,6 +15,11 @@ variants:
       - 30.66.4.42.1.1.100
     allOf:
     - class:com.tradplus.ads.helium_ads.InitMediation
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/helium_ads/HeliumInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/helium_ads/HeliumInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Lcom/tradplus/ads/helium_ads/HeliumInitManager$InitCallback;)V
   api-8d51075969:
     sources:
       com.tradplusad:tradplus-helium:
@@ -39,3 +44,6 @@ variants:
       - 30.16.9.0.1
     allOf:
     - class:com.tradplus.ads.helium.HeliumInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/helium/HeliumInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

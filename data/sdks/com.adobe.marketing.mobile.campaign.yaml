@@ -5,8 +5,19 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.adobe.marketing.mobile.campaign.CampaignExtension
+additionalPackages:
+- com.adobe.marketing.mobile
 variants:
   standard:
+    sources:
+      com.adobe.marketing.mobile:campaign:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+    allOf:
+    - class:com.adobe.marketing.mobile.campaign.CampaignExtension
+  standard-cbe3c8f503:
     sources:
       com.adobe.marketing.mobile:campaign:
       - 2.0.0
@@ -16,9 +27,8 @@ variants:
       - 2.0.4
       - 2.0.5
       - 2.0.6
-      - 3.0.0
-      - 3.0.1
-      - 3.0.2
-      - 3.0.3
     allOf:
     - class:com.adobe.marketing.mobile.campaign.CampaignExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Campaign;->registerExtension()V

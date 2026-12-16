@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-facebook",
       "namespace": "com.tradplus.ads.facebook",
       "declarations": [
-        "class:com.tradplus.ads.facebook.FacebookNativeAd"
+        "class:com.tradplus.ads.facebook.FacebookNativeAd",
+        "instance:Lcom/tradplus/ads/facebook/FacebookInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "1.16.0.0.1": "5c73b54a56343cc8d126e00d996df66da32eeaa121cae38e2a17a8c51f53d669",
@@ -25,8 +26,7 @@
         "1.16.8.30.1": "1ca814eb08f91accd2309f884af3f827e10a24c62fb62863bab234d33f444563",
         "1.16.8.40.1": "7ba0ed99df71de34deaca51456f3413099d2f0b28618d4645968f98284d6aa19",
         "1.16.8.50.1": "3c06372b42a31ff0484d5078b9a5e9149ae0cc9d7aba80ae7afd0cd00254a246",
-        "1.16.9.0.1": "abea8a86641a6ec9b1b4495875269cf637015a0c36f7fb37cc4d12a29982dad4",
-        "1.66.4.42.1.1.100": "4114f7e8cfe4fd88e4a07bb3be78ca45060dd91f4928ea88872600e13d5a6709"
+        "1.16.9.0.1": "abea8a86641a6ec9b1b4495875269cf637015a0c36f7fb37cc4d12a29982dad4"
       },
       "behaviorByVersion": {
         "1.16.0.0.1": {
@@ -598,37 +598,47 @@
               ]
             }
           ]
-        },
-        "1.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.facebook.FacebookBanner": "94ca52c69959fab5f8a85b439eee71c029d95f525fcea8f1eca99c79ce406176",
-            "com.tradplus.ads.facebook.FacebookInterstitial": "91e02066adf87eb7ff4159a3384f2bf862c3b4f137adfbad61ac7fa657a7d92c",
-            "com.tradplus.ads.facebook.FacebookInterstitialVideo": "6d69f5d3bd971ebe4e69820d239e0c81f6d9fc8b7947da83872522956a7efe0a"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/facebook/FacebookBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
-                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
-              ]
-            },
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/facebook/FacebookInterstitial;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
-                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
-              ]
-            },
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/facebook/FacebookInterstitialVideo;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
-                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-facebook",
+      "namespace": "com.tradplus.ads.facebook",
+      "declarations": [
+        "class:com.tradplus.ads.facebook.FacebookNativeAd"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.facebook.FacebookBanner": "94ca52c69959fab5f8a85b439eee71c029d95f525fcea8f1eca99c79ce406176",
+          "com.tradplus.ads.facebook.FacebookInterstitial": "91e02066adf87eb7ff4159a3384f2bf862c3b4f137adfbad61ac7fa657a7d92c",
+          "com.tradplus.ads.facebook.FacebookInterstitialVideo": "6d69f5d3bd971ebe4e69820d239e0c81f6d9fc8b7947da83872522956a7efe0a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/facebook/FacebookBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/facebook/FacebookInterstitial;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/facebook/FacebookInterstitialVideo;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.66.4.42.1.1.100": "4114f7e8cfe4fd88e4a07bb3be78ca45060dd91f4928ea88872600e13d5a6709"
       }
     }
   ]

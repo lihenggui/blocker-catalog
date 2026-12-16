@@ -5,19 +5,15 @@
       "namespace": "com.stepleaderdigital.reveal",
       "declarations": [
         "class:com.stepleaderdigital.reveal.Reveal",
-        "class:com.stepleaderdigital.reveal.RevealBeaconService"
+        "class:com.stepleaderdigital.reveal.RevealBeaconService",
+        "instance:Lcom/stepleaderdigital/reveal/Reveal;->start(Landroid/content/Context;)V"
       ],
       "versions": {
         "1.3.13": "abbaf8e16420cf95ef8fca3f5af9fb79c678de42f2dbe53d19e6bb6f40cc13db",
         "1.3.14": "29496397cf8b6a0b5de2c68566204cb0e7ac9fd26d9ab15ff9ab738c3d151584",
         "1.3.19": "4e552bfb01209e891d6db7aa7158230d9a9674a9863639cc34fdfa3e1af4c2c6",
         "1.3.21": "4e16035c32ad4af01be0c249982a7df8be85dc8e2e870cd1989ee70337533d87",
-        "1.3.22": "ba007a8271fe64a46c0b4d573c944d653e2614eac0132a9fd790d1884f152cc4",
-        "1.3.25": "ec606c184b867ab7eb7c346ecf95376356438e53fce4d85dad77d7d6918cf6a9",
-        "1.3.26": "f3ff17cab1daa7113c5a94821474d69b5a420ec81271e62d2389c54681ce8032",
-        "1.3.29": "b90c096094bbbe2ac18e71e43531bec39569d174d110d62be156618173fc1d98",
-        "1.3.31": "e156492ab24bde9a80cbf123ffc2f5c3c457e0a0b92b8cb0cd8f6cca94f32380",
-        "1.3.33": "ca4cfca0b159e1737c359233cfbcc4c75df44a2255b3f2e808530dbf86fbba79"
+        "1.3.22": "ba007a8271fe64a46c0b4d573c944d653e2614eac0132a9fd790d1884f152cc4"
       },
       "behaviorByVersion": {
         "1.3.13": {
@@ -89,7 +85,25 @@
               ]
             }
           ]
-        },
+        }
+      }
+    },
+    {
+      "module": "com.stepleaderdigital.reveal:reveal",
+      "namespace": "com.stepleaderdigital.reveal",
+      "declarations": [
+        "class:com.stepleaderdigital.reveal.Reveal",
+        "class:com.stepleaderdigital.reveal.RevealBeaconService",
+        "instance:Lcom/stepleaderdigital/reveal/Reveal;->start(Landroid/app/Application;)V"
+      ],
+      "versions": {
+        "1.3.25": "ec606c184b867ab7eb7c346ecf95376356438e53fce4d85dad77d7d6918cf6a9",
+        "1.3.26": "f3ff17cab1daa7113c5a94821474d69b5a420ec81271e62d2389c54681ce8032",
+        "1.3.29": "b90c096094bbbe2ac18e71e43531bec39569d174d110d62be156618173fc1d98",
+        "1.3.31": "e156492ab24bde9a80cbf123ffc2f5c3c457e0a0b92b8cb0cd8f6cca94f32380",
+        "1.3.33": "ca4cfca0b159e1737c359233cfbcc4c75df44a2255b3f2e808530dbf86fbba79"
+      },
+      "behaviorByVersion": {
         "1.3.25": {
           "classes": {
             "com.stepleaderdigital.reveal.Reveal": "8c9f56d6a3c35fe13106ae5c3051cc7b0c3369c9c1083e4238a31f8c7ee2f1b0"
@@ -167,7 +181,8 @@
       "namespace": "com.stepleaderdigital.reveal",
       "declarations": [
         "class:com.stepleaderdigital.reveal.Reveal",
-        "class:com.stepleaderdigital.reveal.RevealBeaconService"
+        "class:com.stepleaderdigital.reveal.RevealBeaconService",
+        "instance:Lcom/stepleaderdigital/reveal/Reveal;->start(Landroid/app/Application;)V"
       ],
       "components": [
         "component:receiver:com.stepleaderdigital.reveal.StartupBroadcastReceiver",
@@ -319,7 +334,8 @@
       "namespace": "com.stepleaderdigital.reveal",
       "declarations": [
         "class:com.stepleaderdigital.reveal.Reveal",
-        "class:com.stepleaderdigital.reveal.RevealBeaconService"
+        "class:com.stepleaderdigital.reveal.RevealBeaconService",
+        "instance:Lcom/stepleaderdigital/reveal/Reveal;->start(Landroid/app/Application;)V"
       ],
       "components": [
         "component:receiver:com.stepleaderdigital.reveal.DozeModeReceiver",

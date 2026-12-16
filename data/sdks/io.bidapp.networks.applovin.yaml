@@ -15,3 +15,6 @@ variants:
       - 2.3.5
     allOf:
     - class:io.bidapp.networks.applovin.BIDApplovinSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/applovin/BIDApplovinSDK;->initializeSDK(Landroid/content/Context;)V

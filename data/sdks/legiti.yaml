@@ -15,6 +15,18 @@ variants:
       - 0.0.2
       - 0.0.3
       - 1.1.1
+    allOf:
+    - class:com.legiti.LegitiClient
+    - class:com.legiti.LegitiConfig
+    - class:com.legiti.services.LegitiService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/legiti/LegitiClient;->setup(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/legiti/LegitiClient;->setup(Ljava/lang/String;Z)V
+  standard-fb24eb57ff:
+    sources:
+      com.legiti:legiti:
       - 1.2.0
       - 1.2.1
       - 1.2.1-beta
@@ -22,3 +34,6 @@ variants:
     - class:com.legiti.LegitiClient
     - class:com.legiti.LegitiConfig
     - class:com.legiti.services.LegitiService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/legiti/LegitiClient;->setup(Ljava/lang/String;)V

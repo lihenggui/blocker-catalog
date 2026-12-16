@@ -12,3 +12,6 @@ variants:
       - 2.6.8
     allOf:
     - class:com.genexus.android.ads.google.GoogleMobileAdsModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/genexus/android/ads/google/GoogleMobileAdsModule;->initialize(Landroid/content/Context;)V

@@ -37,3 +37,6 @@ variants:
       - 2.9.1
     allOf:
     - class:io.karte.android.notifications.Notifications
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/notifications/Notifications;->configure(Lio/karte/android/KarteApp;)V

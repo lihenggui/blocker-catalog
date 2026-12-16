@@ -13,3 +13,14 @@ variants:
     allOf:
     - class:com.zftlive.android.library.tencent.bugly.BuglyReport
     - class:com.zftlive.android.library.tencent.mta.MTAStatService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;J)V

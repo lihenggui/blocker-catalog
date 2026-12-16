@@ -15,3 +15,6 @@ variants:
       - 4.9.2.0-beta1
     allOf:
     - class:ai.meson.mediation.adapters.unity.UnitySDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/unity/UnitySDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

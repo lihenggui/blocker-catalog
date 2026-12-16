@@ -18,3 +18,6 @@ variants:
       - 16.5.81.0-beta1
     allOf:
     - class:ai.meson.mediation.adapters.mintegral.MintegralSDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/mintegral/MintegralSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

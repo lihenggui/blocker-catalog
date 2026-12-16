@@ -18,3 +18,6 @@ variants:
       - 76.14.0.0.1
     allOf:
     - class:com.tradplus.ads.columbus.ColumbusInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/columbus/ColumbusInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

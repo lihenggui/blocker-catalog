@@ -15,3 +15,6 @@ variants:
       - 2.0.2-r
     allOf:
     - class:com.ptg.jd.provider.JdProvider
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ptg/jd/provider/JdProvider;->init(Landroid/content/Context;)V

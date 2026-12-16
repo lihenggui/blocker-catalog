@@ -15,3 +15,8 @@ variants:
       - 1.0.9
     allOf:
     - class:com.maticoo.sdk.mediation.admob.AdmobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/maticoo/sdk/mediation/admob/AdmobAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/maticoo/sdk/mediation/admob/ZMaticooInitManager;->init(Landroid/content/Context;Lcom/maticoo/sdk/core/InitCallback;)V

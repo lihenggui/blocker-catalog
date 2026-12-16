@@ -28,3 +28,6 @@ variants:
       - 2.0.2-r
     allOf:
     - class:com.ptg.ks.provider.KsProvider
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ptg/ks/provider/KsProvider;->init(Landroid/content/Context;)V

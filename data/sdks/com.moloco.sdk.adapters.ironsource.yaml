@@ -5,6 +5,8 @@ capabilities:
 - kind: ad-mediation
   allOf:
   - class:com.moloco.sdk.adapter.ironsource.IronsourceBannerAdapter$loadAd$1
+additionalPackages:
+- com.ironsource.adapters.custom.moloco
 variants:
   standard:
     sources:
@@ -12,3 +14,6 @@ variants:
       - 3.7.2.0
     allOf:
     - class:com.moloco.sdk.adapter.ironsource.IronsourceCallbacks
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/moloco/MolocoCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

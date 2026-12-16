@@ -12,3 +12,6 @@ variants:
       - 16.5.21.0
     allOf:
     - class:com.my.target.mediation.mintegral.MintegralNativeAdAdapter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/my/target/mediation/mintegral/MintegralAdsHelper;->init(Landroid/content/Context;Lcom/my/target/mediation/MediationAdConfig;)Z

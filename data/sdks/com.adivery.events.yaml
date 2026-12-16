@@ -12,3 +12,6 @@ variants:
       - 1.1.0
     allOf:
     - class:com.adivery.events.AdiveryUserEvents
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adivery/events/AdiveryUserEvents;->configure(Landroid/app/Application;Ljava/lang/String;)V

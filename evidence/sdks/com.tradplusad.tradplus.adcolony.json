@@ -4,7 +4,8 @@
       "module": "com.tradplusad:tradplus-adcolony",
       "namespace": "com.tradplus.ads.adcolony",
       "declarations": [
-        "class:com.tradplus.ads.adcolony.AdcolonyBanner"
+        "class:com.tradplus.ads.adcolony.AdcolonyBanner",
+        "instance:Lcom/tradplus/ads/adcolony/AdColonyInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
       ],
       "versions": {
         "4.15.2.0.1": "2ecc5168de38ab7996e0b52b0630ad502c5c490db2d5498eae70690b4c0d4456",
@@ -25,8 +26,7 @@
         "4.15.8.10.1": "558dd7ca832ff1b81bb16250db384b3247c9f7ac6abcec90a3e88de81eb1b203",
         "4.15.8.20.1": "df14a973fe7cfb5bc42b4fc06ec56c471687576ab83f8a3b8b33af3f1973bc8a",
         "4.15.9.0.1": "a2f71b99fa5155a82bcf4c3ad34eac2f0d36c6c853955f8f4ee635a30ed553af",
-        "4.16.0.0.1": "de0bd46e806d33fa5b3ef53a3fc11b93826c23d424f1e59095ed401f67e4b86d",
-        "4.66.4.42.1.1.100": "a9a60e1dcdb09d29a8a3cbb2249b9ad8b96a8f1fa28e26dc2065f3a460041e6e"
+        "4.16.0.0.1": "de0bd46e806d33fa5b3ef53a3fc11b93826c23d424f1e59095ed401f67e4b86d"
       },
       "behaviorByVersion": {
         "4.15.2.0.1": {
@@ -446,29 +446,39 @@
               ]
             }
           ]
-        },
-        "4.66.4.42.1.1.100": {
-          "classes": {
-            "com.tradplus.ads.adcolony.AdcolonyInterstitial": "7f21d939f9f99b84128d161262e3432406113543e91094f49719206900b51193",
-            "com.tradplus.ads.adcolony.AdcolonyInterstitialVideo": "03de399dc1ac051a9265763c3da294c43c8dfd79d87e94ac70b900081789f66f"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/adcolony/AdcolonyInterstitial;->showAd()V",
-                "Lcom/adcolony/sdk/AdColonyInterstitial;->show()Z"
-              ]
-            },
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "Lcom/tradplus/ads/adcolony/AdcolonyInterstitialVideo;->showAd()V",
-                "Lcom/adcolony/sdk/AdColonyInterstitial;->show()Z"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.tradplusad:tradplus-adcolony",
+      "namespace": "com.tradplus.ads.adcolony",
+      "declarations": [
+        "class:com.tradplus.ads.adcolony.AdcolonyBanner"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.adcolony.AdcolonyInterstitial": "7f21d939f9f99b84128d161262e3432406113543e91094f49719206900b51193",
+          "com.tradplus.ads.adcolony.AdcolonyInterstitialVideo": "03de399dc1ac051a9265763c3da294c43c8dfd79d87e94ac70b900081789f66f"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/adcolony/AdcolonyInterstitial;->showAd()V",
+              "Lcom/adcolony/sdk/AdColonyInterstitial;->show()Z"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/adcolony/AdcolonyInterstitialVideo;->showAd()V",
+              "Lcom/adcolony/sdk/AdColonyInterstitial;->show()Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.66.4.42.1.1.100": "a9a60e1dcdb09d29a8a3cbb2249b9ad8b96a8f1fa28e26dc2065f3a460041e6e"
       }
     }
   ]

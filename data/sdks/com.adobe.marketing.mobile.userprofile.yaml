@@ -5,13 +5,23 @@ capabilities:
 - kind: audience-profiling
   allOf:
   - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+additionalPackages:
+- com.adobe.marketing.mobile
 variants:
   standard:
     sources:
       com.adobe.marketing.mobile:userprofile:
-      - 2.0.0
-      - 2.0.1
       - 3.0.0
       - 3.0.1
     allOf:
     - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+  standard-ab4f381a63:
+    sources:
+      com.adobe.marketing.mobile:userprofile:
+      - 2.0.0
+      - 2.0.1
+    allOf:
+    - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/UserProfile;->registerExtension()V

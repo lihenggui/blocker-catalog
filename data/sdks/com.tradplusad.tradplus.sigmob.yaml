@@ -12,6 +12,12 @@ variants:
   standard:
     sources:
       com.tradplusad:tradplus-sigmob:
+      - 21.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.sigmob.SigmobRewardVideo
+  standard-b0f93a6229:
+    sources:
+      com.tradplusad:tradplus-sigmob:
       - 21.15.9.0.1
       - 21.16.0.0.1
       - 21.16.1.0.1
@@ -31,6 +37,8 @@ variants:
       - 21.16.8.30.1
       - 21.16.8.40.1
       - 21.16.9.0.1
-      - 21.66.4.42.1.1.100
     allOf:
     - class:com.tradplus.ads.sigmob.SigmobRewardVideo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/sigmob/SigmobInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

@@ -21,6 +21,9 @@ variants:
       - 3.0.2
     allOf:
     - class:cloud.proxi.sdkv3.api.UserAgent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/proxi/sdkv3/PCShared;->init(Lcloud/proxi/sdkv3/database/DriverFactory;Lcloud/proxi/sdkv3/database/SettingsManager;Lcloud/proxi/sdkv3/api/UserAgent;Lcloud/proxi/sdkv3/logger/Logger;)V
   standard:
     sources:
       cloud.proxi.sdkv3:cloud.proxi.sharedv3:
