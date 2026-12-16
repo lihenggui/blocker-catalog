@@ -32,6 +32,13 @@ variants:
       - 0.42.5
     allOf:
     - class:com.mapbox.services.android.navigation.v5.navigation.NavigationService
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;Lcom/mapbox/android/core/location/LocationEngine;)V
   standard:
     sources:
       com.mapbox.mapboxsdk:mapbox-android-navigation:
@@ -56,6 +63,13 @@ variants:
       - 0.42.6
     allOf:
     - class:com.mapbox.services.android.navigation.v5.route.RouteFetcher
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;Lcom/mapbox/android/core/location/LocationEngine;)V
   standard-9ee5e56f42:
     sources:
       com.mapbox.mapboxsdk:mapbox-android-navigation:

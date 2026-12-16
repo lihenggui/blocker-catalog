@@ -58,9 +58,11 @@ CONSTRUCTOR_HINT = re.compile(
 )
 KOTLIN_DEFAULT_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
 _PLATFORM_PREFIXES = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")
+_FQCN = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)+")
 _CLASS_REJECT = ACC_INTERFACE | ACC_ABSTRACT | ACC_SYNTHETIC | ACC_ANNOTATION | ACC_ENUM | ACC_MODULE
 _METHOD_PROTECTED = ACC_PROTECTED
 _METHOD_REJECT = ACC_PUBLIC | ACC_PRIVATE | ACC_STATIC | ACC_BRIDGE | ACC_NATIVE | ACC_ABSTRACT | ACC_SYNTHETIC
+_REGISTRAR_METHOD_REJECT = ACC_STATIC | ACC_ABSTRACT | ACC_SYNTHETIC | ACC_BRIDGE | ACC_NATIVE
 
 
 @dataclass(frozen=True, slots=True)
@@ -318,6 +320,81 @@ def _verify_implementations(archive, temp, required):
         raise ValueError(f"Missing AAR implementation for abstract method: {sorted(required)}")
 
 
+def _matching_registrars(internal, name, code, candidates):
+    """Return registrar signals whose interface is directly implemented by a public concrete owner."""
+    if name.startswith(_PLATFORM_PREFIXES):
+        return ()
+    parsed = read_class(internal, code)
+    if not (parsed.flags & ACC_PUBLIC) or (parsed.flags & _CLASS_REJECT):
+        return ()
+    has_ctor = any(
+        method.name == "<init>"
+        and method.descriptor == "()V"
+        and (method.flags & ACC_PUBLIC)
+        and not (method.flags & _REGISTRAR_METHOD_REJECT)
+        and method.code is not None
+        for method in parsed.methods
+    )
+    if not has_ctor:
+        return ()
+    has_method = any(
+        method.name not in ("<init>", "<clinit>")
+        and (method.flags & ACC_PUBLIC)
+        and not (method.flags & _REGISTRAR_METHOD_REJECT)
+        and _has_body_effect(method.code)
+        for method in parsed.methods
+    )
+    if not has_method:
+        return ()
+    interfaces = set(parsed.interfaces)
+    return [signal for iface, signal in candidates if iface.replace(".", "/") in interfaces]
+
+
+def _manifest_registrars(root):
+    """Return unambiguous enabled application service metadata registrar candidates by owner class."""
+    package = root.get("package")
+    disabled_services = set()
+    entries = {}
+    for application in root.findall("application"):
+        app_enabled = application.get(ANDROID + "enabled", "true") == "true"
+        for service in application.findall("service"):
+            raw_name = service.get(ANDROID + "name")
+            if not raw_name:
+                continue
+            service_name = qualified_component_name(package, raw_name)
+            if not _FQCN.fullmatch(service_name):
+                continue
+            if not app_enabled or service.get(ANDROID + "enabled", "true") != "true":
+                disabled_services.add(service_name)
+                continue
+            for meta in service.findall("meta-data"):
+                meta_name = meta.get(ANDROID + "name")
+                if not meta_name:
+                    continue
+                parts = meta_name.split(":")
+                if len(parts) not in (1, 2) or not all(_FQCN.fullmatch(part) for part in parts):
+                    continue
+                if parts[-1].startswith(_PLATFORM_PREFIXES):
+                    continue
+                meta_value = meta.get(ANDROID + "value")
+                valid_value = (
+                    meta_value
+                    if meta_value and meta.get(ANDROID + "resource") is None and _FQCN.fullmatch(meta_value)
+                    else None
+                )
+                entries.setdefault((service_name, meta_name), set()).add(valid_value)
+    candidates = {}
+    for (service_name, meta_name), values in entries.items():
+        if service_name in disabled_services or len(values) != 1:
+            continue
+        iface = next(iter(values))
+        if iface is None:
+            continue
+        impl = meta_name.rsplit(":", 1)[-1]
+        candidates.setdefault(impl, []).append((iface, f"registrar:{service_name}:{iface}:{meta_name}"))
+    return candidates
+
+
 def _manifest(raw, requested):
     root = ET.fromstring(raw, forbid_dtd=True)
     node = "{http://schemas.android.com/tools}node"
@@ -325,6 +402,7 @@ def _manifest(raw, requested):
         for child in list(parent):
             if child.get(node) in {"remove", "removeAll"}:
                 parent.remove(child)
+    facts = []
     for provider in root.findall("application/provider"):
         name = provider.get(ANDROID + "name")
         if requested and name and provider.get(ANDROID + "enabled") == "false":
@@ -337,9 +415,10 @@ def _manifest(raw, requested):
             for meta in provider.findall("meta-data"):
                 name = meta.get(ANDROID + "name")
                 if name and meta.get(ANDROID + "value") in {"androidx.startup", "@string/androidx_startup"}:
-                    yield "initializer:" + name
+                    facts.append("initializer:" + name)
     for item in parse_manifest(ET.tostring(root)):
-        yield f"component:{item['type']}:{item['name']}"
+        facts.append(f"component:{item['type']}:{item['name']}")
+    return facts, _manifest_registrars(root)
 
 
 def inspect_aar(raw, requested=None, component_names=()):
@@ -350,6 +429,7 @@ def inspect_aar(raw, requested=None, component_names=()):
         owners = {key[6:] for key in requested if key.startswith("class:")}
         owners.update(key.partition(":L")[2].split(";->")[0].replace("/", ".")
                       for key in requested if key.startswith(("method:", "instance:", "constructor:", "protected:")))
+        owners.update(key.rsplit(":", 1)[1] for key in requested if key.startswith("registrar:"))
         protected_owners = {
             key.partition(":L")[2].split(";->")[0].replace("/", ".")
             for key in requested if key.startswith("protected:")
@@ -361,7 +441,8 @@ def inspect_aar(raw, requested=None, component_names=()):
             raise ValueError("Expected one AndroidManifest.xml file of at most 4 MiB")
         xml = _member(archive, manifests[0], 4 * 1024 * 1024)
         namespace = ET.fromstring(xml, forbid_dtd=True).get("package")
-        facts.update(_manifest(xml, requested))
+        manifest_facts, registrar_candidates = _manifest(xml, requested)
+        facts.update(manifest_facts)
         implemented = set()
         wanted = None if owners is None else owners.union(component_names)
 
@@ -370,6 +451,11 @@ def inspect_aar(raw, requested=None, component_names=()):
             for internal, name, code, primary in _classes(archive, wanted, namespace=namespace):
                 if name in component_names:
                     implemented.add(name)
+                if primary and name in registrar_candidates:
+                    matched = _matching_registrars(internal, name, code, registrar_candidates[name])
+                    if matched:
+                        facts.update(matched)
+                        facts.add("class:" + name)
                 method_hint = owners is None and bool(METHOD_HINT.search(code))
                 if owners is None and not method_hint:
                     in_namespace = bool(namespace and name.startswith(namespace + "."))

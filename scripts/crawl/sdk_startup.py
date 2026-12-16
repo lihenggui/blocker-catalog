@@ -51,8 +51,11 @@ initialization:
 Return `initialization: []` if no additional verified startup path applies.
 
 - Trace initialization in the supplied code and `implementations` for every release you list.
-- Use `automatic` for an enabled, dedicated manifest `component:provider:<class>` or an
-  AndroidX Startup `initializer:<class>`. Never target the shared `androidx.startup.InitializationProvider`.
+- Use `automatic` for an enabled, dedicated manifest `component:provider:<class>`, an
+  AndroidX Startup `initializer:<class>`, or a manifest-declared registrar
+  `registrar:<service>:<interface>:<key>`. Never target `androidx.startup.InitializationProvider`
+  or a shared registrar host `component:service:<class>` directly (the shared service name
+  appears only as `<service>` inside the `registrar:` signal).
 - Use `explicit` when the app calls a method to start the SDK, even if the work runs
   asynchronously. Use `deferred` when the SDK initializes on first use.
 - Give the exact JVM descriptor for each public static (`method:`), instance (`instance:`)
@@ -61,6 +64,13 @@ Return `initialization: []` if no additional verified startup path applies.
   constructor on a concrete class starts the SDK. Trace a startup effect such as registering a
   lifecycle observer or starting tracking. Exclude data objects, dependency wiring, context
   storage, view construction and compiler-generated overloads.
+- Use `registrar:<service>:<interface>:<key>` only with `route: automatic` when an
+  enabled manifest service metadata entry binds a concrete SDK implementation class
+  (`registrar:<service>:<interface>:<impl>` or `registrar:<service>:<interface>:<prefix>:<impl>`).
+  Metadata alone does not prove eager startup: distinguish eager from lazy by verifying that
+  the host instantiates and dispatches the registrar during app startup (for example, an
+  eagerly initialized component) to produce an SDK startup effect in every listed release,
+  rather than only registering lazy factories, dependency bindings, or version metadata.
 - Use `protected:Lcom/example/Plugin;->onRegistered()V` only with `route: deferred` for a
   host-driven activation callback on a concrete SDK subclass. Verify the matching callback
   declaration and host dispatch together with an actual SDK startup effect in that release.

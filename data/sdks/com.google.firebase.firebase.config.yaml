@@ -31,3 +31,6 @@ variants:
       - 24.0.1
     allOf:
     - class:com.google.firebase.remoteconfig.FirebaseRemoteConfig
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.remoteconfig.RemoteConfigRegistrar

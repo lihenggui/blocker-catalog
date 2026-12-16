@@ -12,3 +12,10 @@ variants:
       - 2.23.0
     allOf:
     - class:com.datadog.android.webview.WebViewTracking
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;F)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;FLcom/datadog/android/api/SdkCore;)V

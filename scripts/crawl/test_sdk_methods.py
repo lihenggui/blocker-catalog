@@ -320,6 +320,94 @@ class SdkMethodTest(SdkFixture):
             with self.subTest(target=bad), self.assertRaises(ValueError):
                 inspect_aar(raw, {bad})
 
+    def test_registrar_discovery_and_verification_enforces_manifest_and_class_rules(self):
+        def reg_src(pkg, cls, iface="Registrar", mod="", ctor=None, body="private int n; public Object get() { n += 1; return this; }"):
+            c = f"public {cls}() {{}}" if ctor is None else ctor
+            return f"package {pkg}; import host.pkg.{iface}; public {mod} class {cls} implements {iface} {{ {c} {body} }}"
+
+        compiled = compile_classes({
+            "host/pkg/Registrar.java": "package host.pkg; public interface Registrar { Object get(); }",
+            "host/pkg/OtherIface.java": "package host.pkg; public interface OtherIface { Object get(); }",
+            "sample/sdk/DirectReg.java": reg_src("sample.sdk", "DirectReg"),
+            "sample/sdk/PrefixedReg.java": reg_src("sample.sdk", "PrefixedReg"),
+            "sample/sdk/TrivialReg.java": reg_src("sample.sdk", "TrivialReg", body="public Object get() { return null; }"),
+            "sample/sdk/NoZeroArgReg.java": reg_src("sample.sdk", "NoZeroArgReg", ctor="public NoZeroArgReg(int x) {}"),
+            "sample/sdk/AbstractReg.java": reg_src("sample.sdk", "AbstractReg", mod="abstract"),
+            "sample/sdk/WrongIfaceReg.java": reg_src("sample.sdk", "WrongIfaceReg", iface="OtherIface"),
+            "sample/sdk/IndirectReg.java": "package sample.sdk; public class IndirectReg extends DirectReg {}",
+            "sample/sdk/UnlistedReg.java": reg_src("sample.sdk", "UnlistedReg"),
+            "sample/sdk/BundledReg.java": reg_src("sample.sdk", "BundledReg"),
+            "android/app/PlatformReg.java": reg_src("android.app", "PlatformReg"),
+        })
+        primary = {
+            k: v for k, v in compiled.items()
+            if k.startswith(("sample/", "android/app/PlatformReg")) and not k.endswith("BundledReg.class")
+        }
+        bundled = archive({k: v for k, v in compiled.items() if k.endswith("BundledReg.class")})
+        reg_meta = "".join(
+            f'<meta-data android:name="host.pkg.reg:{cls}" android:value="host.pkg.Registrar"/>'
+            for cls in (
+                "sample.sdk.PrefixedReg", "sample.sdk.TrivialReg", "sample.sdk.NoZeroArgReg",
+                "sample.sdk.AbstractReg", "sample.sdk.WrongIfaceReg", "sample.sdk.IndirectReg",
+                "sample.sdk.MissingReg", "sample.sdk.BundledReg", "android.app.PlatformReg",
+            )
+        )
+        manifest = f"""<manifest package="sample.sdk"
+            xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:tools="http://schemas.android.com/tools">
+          <application>
+            <service android:name=".LocalHostService">
+              <meta-data android:name="sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+            </service>
+            <service android:name="host.pkg.RegistryService">
+              {reg_meta}
+              <meta-data android:name="host.pkg.reg:sample.sdk.DirectReg" android:value="host.pkg.Registrar" tools:node="remove"/>
+              <meta-data android:name="host.pkg.ambig:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+              <meta-data android:name="host.pkg.ambig:sample.sdk.DirectReg" android:value="host.pkg.OtherIface"/>
+              <meta-data android:name="host.pkg.missing:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+              <meta-data android:name="host.pkg.missing:sample.sdk.DirectReg"/>
+              <meta-data android:name="host.pkg.res:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+              <meta-data android:name="host.pkg.res:sample.sdk.DirectReg" android:resource="@string/r"/>
+              <meta-data android:name="host.pkg.both:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+              <meta-data android:name="host.pkg.both:sample.sdk.DirectReg" android:value="host.pkg.Registrar" android:resource="@string/r"/>
+              <meta-data android:name="host.pkg.onlyboth:sample.sdk.DirectReg" android:value="host.pkg.Registrar" android:resource="@string/r"/>
+            </service>
+            <service android:name="host.pkg.DisabledService" android:enabled="false">
+              <meta-data android:name="host.pkg.reg:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+            </service>
+            <service android:name="host.pkg.RemovedService" tools:node="remove">
+              <meta-data android:name="host.pkg.reg:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+            </service>
+          </application>
+          <application android:enabled="false">
+            <service android:name="host.pkg.DisabledAppService">
+              <meta-data android:name="host.pkg.reg:sample.sdk.DirectReg" android:value="host.pkg.Registrar"/>
+            </service>
+          </application>
+        </manifest>"""
+        raw = archive({"AndroidManifest.xml": manifest, "classes.jar": archive(primary), "libs/bundled.jar": bundled})
+        direct_sig = "registrar:sample.sdk.LocalHostService:host.pkg.Registrar:sample.sdk.DirectReg"
+        prefixed_sig = "registrar:host.pkg.RegistryService:host.pkg.Registrar:host.pkg.reg:sample.sdk.PrefixedReg"
+        with patch("indexlib.sdk.MAX_IDENTITY_HINTS", 0):
+            discovered = [d for d in inspect_aar(raw)["declarations"] if d.startswith("registrar:")]
+        self.assertEqual(discovered, sorted([direct_sig, prefixed_sig]))
+        self.assertEqual(inspect_aar(raw, {direct_sig, prefixed_sig})["declarations"], sorted([direct_sig, prefixed_sig]))
+        svc = "registrar:host.pkg.RegistryService:host.pkg.Registrar:"
+        for bad in (
+            *(svc + f"host.pkg.reg:{cls}" for cls in (
+                "sample.sdk.UnlistedReg", "sample.sdk.MissingReg", "sample.sdk.TrivialReg",
+                "sample.sdk.NoZeroArgReg", "sample.sdk.AbstractReg", "sample.sdk.WrongIfaceReg",
+                "sample.sdk.IndirectReg", "sample.sdk.BundledReg", "android.app.PlatformReg",
+                "sample.sdk.DirectReg",
+            )),
+            *(svc + f"host.pkg.{k}:sample.sdk.DirectReg" for k in ("ambig", "missing", "res", "both", "onlyboth")),
+            "registrar:host.pkg.DisabledService:host.pkg.Registrar:host.pkg.reg:sample.sdk.DirectReg",
+            "registrar:host.pkg.RemovedService:host.pkg.Registrar:host.pkg.reg:sample.sdk.DirectReg",
+            "registrar:host.pkg.DisabledAppService:host.pkg.Registrar:host.pkg.reg:sample.sdk.DirectReg",
+        ):
+            with self.subTest(target=bad), self.assertRaises(ValueError):
+                inspect_aar(raw, {bad})
+
     def test_component_ownership_requires_a_shipped_class_in_the_same_release(self):
         xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">
             <application><service android:name=".Events"/><service android:name=".Missing"/></application></manifest>"""
