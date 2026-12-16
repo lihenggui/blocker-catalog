@@ -1,15 +1,17 @@
 """Fixture-only tests for extracting AAR invocation edges from JVM bytecode."""
 import hashlib
+import os
 import struct
 import subprocess
 import tempfile
 import warnings
 from io import BytesIO
 from pathlib import Path
-from zipfile import ZipFile
+from unittest.mock import patch
+from zipfile import BadZipFile, ZipFile
 
 from indexlib.behavior import inspect_behavior
-from indexlib.sdk import MAX_AAR, inspect_aar
+from indexlib.sdk import MAX_AAR, PinnedAar, inspect_aar
 from test_support import FixtureTest
 
 
@@ -284,3 +286,42 @@ class BehaviorTest(FixtureTest):
             inspect_behavior(truncated)
         with self.assertRaisesRegex(ValueError, "Oversized AAR"):
             inspect_behavior(b"x" * (MAX_AAR + 1))
+
+    def test_pinned_aar_inspects_behavior_over_size_threshold_and_rejects_tampering(self):
+        big_raw = aar(self.entries, {"jni/arm64-v8a/libnative.so": b"ELF" + bytes(range(256)) * 16})
+        big_digest = hashlib.sha256(big_raw).hexdigest()
+        expected = inspect_behavior(self.raw)
+        path = self.root / "behavior-big.aar"
+        path.write_bytes(big_raw)
+        st = os.stat(path)
+        pinned = PinnedAar(path, big_digest, len(big_raw), st.st_dev, st.st_ino)
+        threshold = len(self.raw) + 64
+        self.assertGreater(len(big_raw), threshold)
+
+        with patch("indexlib.sdk.MAX_AAR", threshold):
+            with self.assertRaisesRegex(ValueError, "Oversized AAR"):
+                inspect_behavior(big_raw)
+            with self.assertRaises(TypeError):
+                inspect_behavior(path)
+            self.assertEqual(inspect_behavior(pinned), expected)
+            self.assertEqual(
+                list(inspect_behavior(pinned, {"sample.behavior.Behavior$Helper"}, namespace="sample.behavior")),
+                ["sample.behavior.Behavior$Helper"],
+            )
+            self.assertEqual(inspect_behavior(self.raw), expected)
+
+        # In-place mutation is caught before zip parsing.
+        mutated = bytearray(big_raw)
+        mutated[-1] ^= 0x01
+        path.write_bytes(bytes(mutated))
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            inspect_behavior(pinned)
+
+        # Corrupt pinned non-zip archive fails safely after digest verification.
+        corrupt = b"not a zip archive" * 200
+        corrupt_path = self.root / "corrupt.aar"
+        corrupt_path.write_bytes(corrupt)
+        corrupt_st = os.stat(corrupt_path)
+        corrupt_pinned = PinnedAar(corrupt_path, hashlib.sha256(corrupt).hexdigest(), len(corrupt), corrupt_st.st_dev, corrupt_st.st_ino)
+        with self.assertRaises(BadZipFile):
+            inspect_behavior(corrupt_pinned)

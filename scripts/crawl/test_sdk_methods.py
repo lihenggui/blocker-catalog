@@ -1,14 +1,16 @@
 """Exercise the same class reader as the production index with a tiny local Android library."""
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
-from indexlib.sdk import inspect_aar
+from indexlib.sdk import PinnedAar, inspect_aar
 from sdk_analysis import analyze, artifact_files, brief, ingest
 from test_support import FixtureTest
 
@@ -271,3 +273,71 @@ components:
         raw = archive({"AndroidManifest.xml": "<manifest/>", "classes.jar": self.jar, "libs/again.jar": self.jar})
         with self.assertRaisesRegex(ValueError, "Duplicate SDK class"):
             inspect_aar(raw)
+
+    def test_pinned_aar_inspects_oversized_archive_and_enforces_verification_and_limits(self):
+        with ZipFile(BytesIO(self.aar)) as aar:
+            big_raw = archive({
+                "AndroidManifest.xml": aar.read("AndroidManifest.xml"),
+                "classes.jar": aar.read("classes.jar"),
+                "jni/arm64-v8a/libnative.so": b"ELF" + bytes(range(256)) * 16,
+            })
+        big_digest = hashlib.sha256(big_raw).hexdigest()
+        expected = inspect_aar(big_raw, {"class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"}, {"sample.sdk.Events"})
+        path = self.root / "oversized.aar"
+        path.write_bytes(big_raw)
+        st = os.stat(path)
+        pinned = PinnedAar(path, big_digest, len(big_raw), st.st_dev, st.st_ino)
+        threshold = len(self.aar) + 64
+        self.assertGreater(len(big_raw), threshold)
+
+        with patch("indexlib.sdk.MAX_AAR", threshold):
+            with self.assertRaisesRegex(ValueError, "Oversized AAR"):
+                inspect_aar(big_raw)
+            with self.assertRaises(TypeError):
+                inspect_aar(path)
+            self.assertEqual(
+                inspect_aar(pinned, {"class:sample.sdk.Api", "method:Lsample/sdk/Api;->init(I)V"}, {"sample.sdk.Events"}),
+                expected,
+            )
+            self.assertEqual(inspect_aar(self.aar)["aarSha256"], self.digest)
+
+        with patch("indexlib.sdk.MAX_CONTENT", 16):
+            with self.assertRaisesRegex(ValueError, "exceeds size limit"):
+                inspect_aar(pinned)
+
+        for bad_args in (
+            (Path("relative.aar"), big_digest, len(big_raw)),
+            (self.root / ".." / "oversized.aar", big_digest, len(big_raw)),
+            (path, "not-a-sha256", len(big_raw)),
+            (path, big_digest, -1),
+            (path, big_digest, len(big_raw), st.st_dev, None),
+        ):
+            with self.assertRaises(ValueError):
+                PinnedAar(*bad_args)
+
+        # In-place same-size byte mutation fails digest verification.
+        mutated = bytearray(big_raw)
+        mutated[-1] ^= 0xFF
+        path.write_bytes(bytes(mutated))
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            inspect_aar(pinned)
+
+        # Size change fails before reading zip contents.
+        path.write_bytes(big_raw + b"x")
+        with self.assertRaisesRegex(ValueError, "size changed"):
+            inspect_aar(pinned)
+
+        # Replacing the file with a new inode fails even when bytes match.
+        replacement = self.root / "replacement.aar"
+        replacement.write_bytes(big_raw)
+        replacement.replace(path)
+        with self.assertRaisesRegex(ValueError, "replaced"):
+            inspect_aar(pinned)
+
+        # Symlink swap is refused via O_NOFOLLOW.
+        target = self.root / "target.aar"
+        target.write_bytes(big_raw)
+        path.unlink()
+        path.symlink_to(target)
+        with self.assertRaises(OSError):
+            inspect_aar(PinnedAar(path, big_digest, len(big_raw)))
