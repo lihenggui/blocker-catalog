@@ -19,6 +19,12 @@ variants:
   standard:
     sources:
       io.github.gamepubcorp:pubsdk:
+      - 2.1.2
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+  standard-40dbdfddae:
+    sources:
+      io.github.gamepubcorp:pubsdk:
       - 1.1.25
       - 1.1.26
       - 1.1.27
@@ -29,15 +35,41 @@ variants:
       - 1.2.1
       - 1.2.2
       - 1.3.1
-      - 2.1.10
-      - 2.1.11
-      - 2.1.2
       - 2.1.3
       - 2.1.4
       - 2.1.5-test
       - 2.1.6
-      - 2.1.7
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Lio/github/gamepubcorp/PubCallback;)V
+  standard-965618fa75:
+    sources:
+      io.github.gamepubcorp:pubsdk:
       - 2.1.8
       - 2.1.9
     allOf:
     - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Landroid/content/Context;Lio/github/gamepubcorp/utils/PubCallback;)V
+  standard-9ee35ebfe4:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 2.1.7
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Lio/github/gamepubcorp/utils/PubCallback;)V
+  standard-fa23493cb8:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 2.1.10
+      - 2.1.11
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Lio/github/gamepubcorp/api/model/PubCallback;)V

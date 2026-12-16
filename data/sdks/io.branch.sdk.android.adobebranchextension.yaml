@@ -12,3 +12,8 @@ variants:
       - 3.0.2
     allOf:
     - class:io.branch.adobe.extension.AdobeBranch
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/branch/adobe/extension/AdobeBranch;->initSession(Lio/branch/referral/Branch$BranchReferralInitListener;Landroid/net/Uri;Landroid/app/Activity;)Z
+    - route: explicit
+      entryPoint: method:Lio/branch/adobe/extension/AdobeBranch;->initSession(Lio/branch/referral/Branch$BranchReferralInitListener;Landroid/net/Uri;Landroid/app/Activity;I)Z

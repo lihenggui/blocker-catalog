@@ -12,3 +12,6 @@ variants:
       - 1.0.1
     allOf:
     - class:com.segment.analytics.android.integrations.optimizely.OptimizelyIntegration
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/android/integrations/optimizely/OptimizelyIntegration;->createFactory(Landroid/app/Application;Ljava/lang/String;)Lcom/segment/analytics/integrations/Integration$Factory;

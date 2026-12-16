@@ -35,3 +35,6 @@ variants:
     - class:com.ironsource.adapters.custom.yandex.YandexCustomAdapter
     - class:com.ironsource.adapters.custom.yandex.YandexCustomBanner
     - class:com.ironsource.adapters.custom.yandex.YandexCustomInterstitial
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/yandex/YandexCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

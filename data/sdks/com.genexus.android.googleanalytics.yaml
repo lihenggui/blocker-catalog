@@ -32,3 +32,6 @@ variants:
       - 2.9.0
     allOf:
     - class:com.genexus.android.analytics.google.GoogleAnalyticsModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/genexus/android/analytics/google/GoogleAnalyticsModule;->initialize(Landroid/content/Context;)V

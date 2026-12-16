@@ -12,3 +12,6 @@ variants:
       - 6.0.0.0
     allOf:
     - class:com.cleversolutions.adapters.amazonad.AmazonAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleversolutions/adapters/amazonad/AmazonAdapter;->initMain()V

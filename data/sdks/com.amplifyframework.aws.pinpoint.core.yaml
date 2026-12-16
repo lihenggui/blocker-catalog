@@ -12,3 +12,6 @@ variants:
       - 2.27.4
     allOf:
     - class:com.amplifyframework.pinpoint.core.AnalyticsClient
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/amplifyframework/pinpoint/core/AnalyticsClient;-><init>(Landroid/content/Context;JZLaws/sdk/kotlin/services/pinpoint/PinpointClient;Lcom/amplifyframework/pinpoint/core/TargetingClient;Lcom/amplifyframework/pinpoint/core/database/PinpointDatabase;Ljava/lang/String;Lcom/amplifyframework/pinpoint/core/data/AndroidAppDetails;Lcom/amplifyframework/pinpoint/core/data/AndroidDeviceDetails;Lcom/amplifyframework/pinpoint/core/SessionClient;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/amplifyframework/pinpoint/core/models/SDKInfo;Lcom/amplifyframework/pinpoint/core/EventRecorder;)V

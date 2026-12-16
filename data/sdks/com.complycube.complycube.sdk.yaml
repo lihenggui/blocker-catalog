@@ -52,6 +52,14 @@ variants:
       - 1.8.1
       com.complycube:sdk:
       - 1.1.5
+    allOf:
+    - class:com.complycube.sdk.ComplyCubeSdk
+  standard-486ddd41cd:
+    sources:
+      com.complycube:sdk:
       - 1.1.5-debug
     allOf:
     - class:com.complycube.sdk.ComplyCubeSdk
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/complycube/sdk/analytics/SegmentKt;->initAnalytics(Landroid/content/Context;)Lcom/segment/analytics/Analytics;

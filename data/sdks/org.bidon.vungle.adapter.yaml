@@ -12,3 +12,6 @@ variants:
       - 7.7.9.0
     allOf:
     - class:org.bidon.vungle.VungleAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/vungle/VungleAdapter;->init(Landroid/content/Context;Lorg/bidon/vungle/VungleParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

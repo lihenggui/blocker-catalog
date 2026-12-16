@@ -12,3 +12,6 @@ variants:
       - 9.6.0.0
     allOf:
     - class:org.bidon.ironsource.IronSourceAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/ironsource/IronSourceAdapter;->init(Landroid/content/Context;Lorg/bidon/ironsource/IronSourceParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

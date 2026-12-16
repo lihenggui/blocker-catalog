@@ -8,9 +8,21 @@ capabilities:
 variants:
   standard:
     sources:
-      com.ironsource.adapters:unityadsadapter:
-      - 5.2.0
       com.unity3d.ads-mediation:unityads-adapter:
       - 4.3.55
     allOf:
     - class:com.ironsource.adapters.unityads.UnityAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/unityads/UnityAdsAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/unityads/UnityAdsAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+  standard-5e8cd1eb33:
+    sources:
+      com.ironsource.adapters:unityadsadapter:
+      - 5.2.0
+    allOf:
+    - class:com.ironsource.adapters.unityads.UnityAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/unityads/UnityAdsAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V

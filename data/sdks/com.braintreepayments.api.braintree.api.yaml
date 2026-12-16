@@ -17,3 +17,6 @@ variants:
       - 1.7.9
     allOf:
     - class:com.braintreepayments.api.BraintreeApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/braintreepayments/api/Braintree;->setup(Landroid/content/Context;Ljava/lang/String;Lcom/braintreepayments/api/Braintree$BraintreeSetupFinishedListener;)V

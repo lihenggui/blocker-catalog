@@ -15,3 +15,6 @@ variants:
     allOf:
     - class:com.growingio.android.sdk.gpush.core.GPushManager
     - class:com.growingio.android.sdk.gpush.core.GrowingPush
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/growingio/android/sdk/gpush/core/GrowingPush;->initPush(Landroid/content/Context;Lcom/growingio/android/sdk/gpush/core/config/GPushConfig;)V

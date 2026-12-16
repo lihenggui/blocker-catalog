@@ -12,3 +12,6 @@ variants:
       - 1.1.0
     allOf:
     - class:com.analytiks.addon.mixpanel.MixpanelAnalyticsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analytiks/addon/mixpanel/MixpanelAnalyticsClient;->initialize(Landroid/content/Context;)V

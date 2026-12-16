@@ -12,3 +12,6 @@ variants:
       - 1.1.3
     allOf:
     - class:com.vilynx.dagda.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vilynx/dagda/Analytics;->initSendEventsSchedule()V

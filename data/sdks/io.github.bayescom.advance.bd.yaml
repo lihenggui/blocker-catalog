@@ -12,3 +12,6 @@ variants:
       - 5.1.6_9391_core
     allOf:
     - class:com.advance.supplier.baidu.AdvanceBDManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/advance/supplier/baidu/BDUtil;->initBDAccount(Lcom/advance/BaseParallelAdapter;)V

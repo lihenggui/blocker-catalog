@@ -14,6 +14,9 @@ variants:
       - 1.0.1
     allOf:
     - class:com.inspetor.InspetorClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorClient;->setup(Ljava/lang/String;Z)V
   standard:
     sources:
       com.github.inspetor:inspetor:
@@ -24,6 +27,14 @@ variants:
       - 1.0.2
       - 1.0.3
       - 1.2.0
+    allOf:
+    - class:com.inspetor.InspetorConfig
+  standard-45f8b674bf:
+    sources:
+      com.github.inspetor:inspetor:
       - 1.4.6-beta
     allOf:
     - class:com.inspetor.InspetorConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorClient;->setup(Ljava/lang/String;Ljava/lang/String;ZZ)V

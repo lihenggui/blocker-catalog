@@ -12,3 +12,6 @@ variants:
       - 5.1.6_3376_core
     allOf:
     - class:com.advance.supplier.ks.AdvanceKSManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/advance/supplier/ks/KSUtil;->initAD(Lcom/advance/BaseParallelAdapter;Lcom/advance/itf/AdvanceADNInitResult;)V

@@ -47,6 +47,9 @@ variants:
       - 1.6.3
     allOf:
     - class:com.streethawk.library.StreetHawk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/StreetHawk;->init(Landroid/app/Application;)V
   api-9e1d88c1f1:
     sources:
       com.streethawk:library:
@@ -58,3 +61,6 @@ variants:
       - 1.4.1
     allOf:
     - class:com.streethawk.library.base.StreetHawk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/base/StreetHawk;->init(Landroid/app/Application;)V

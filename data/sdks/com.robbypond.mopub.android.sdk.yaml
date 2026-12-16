@@ -8,6 +8,8 @@ capabilities:
 - kind: ad-mediation
   allOf:
   - class:com.mopub.mobileads.CustomEventInterstitialAdapter
+additionalPackages:
+- com.mopub.common
 variants:
   standard:
     sources:
@@ -15,3 +17,6 @@ variants:
       - 3.9.0
     allOf:
     - class:com.mopub.mobileads.MoPubView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mopub/common/MoPub;->initializeRewardedVideo(Landroid/app/Activity;[Lcom/mopub/common/MediationSettings;)V

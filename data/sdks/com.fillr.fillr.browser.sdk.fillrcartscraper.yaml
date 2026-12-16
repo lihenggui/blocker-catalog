@@ -14,3 +14,8 @@ variants:
       - 8.9.0
     allOf:
     - class:com.fillr.browsersdk.Fillr
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;)V
+    - route: explicit
+      entryPoint: instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;Lcom/fillr/browsersdk/model/FillrBrowserProperties;)V

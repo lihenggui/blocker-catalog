@@ -12,3 +12,6 @@ variants:
       - 0.0.4
     allOf:
     - class:com.bjmob.supplier.ks.EasyKSManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/bjmob/supplier/ks/KSUtil;->initAD(Lcom/bjmob/core/EABaseSupplierAdapter;)Z

@@ -12,3 +12,6 @@ variants:
       - 4.3.2
     allOf:
     - class:com.ironsource.adapters.ogury.OguryAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/ogury/OguryAdapter;->initSdk(Lorg/json/JSONObject;)V

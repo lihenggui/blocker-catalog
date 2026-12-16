@@ -393,53 +393,65 @@
         "component:activity:com.complycube.sdk.presentation.MainSdkActivity",
         "component:provider:com.complycube.sdk.SdkInitializer"
       ],
-      "versions": {
-        "1.1.5": "11a42a7f9fa867ca1eb5ebf58720b4eb56b463b7e890d60f03f0270f58f6e3ac",
-        "1.1.5-debug": "f00eb46a8e0a336a9df264e54ed87eac817e0a151f0fcc77f5fa07a21d5002fb"
-      },
-      "behaviorByVersion": {
-        "1.1.5": {
-          "classes": {
-            "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
-            "com.complycube.sdk.presentation.common.D": null,
-            "com.complycube.sdk.presentation.common.E": null,
-            "com.complycube.sdk.presentation.common.K": null,
-            "com.complycube.sdk.presentation.document.g2": null,
-            "com.complycube.sdk.presentation.eid.g": null,
-            "com.complycube.sdk.presentation.proofofaddress.t1": null,
-            "com.complycube.sdk.w0": "7b7ead845b245c863b3f78e99e002c386d59be148f2a630e7a9138fe0fcff31d"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/complycube/sdk/w0;->a(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
-                "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
-              ]
-            }
-          ]
+      "behavior": {
+        "classes": {
+          "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
+          "com.complycube.sdk.presentation.common.D": null,
+          "com.complycube.sdk.presentation.common.E": null,
+          "com.complycube.sdk.presentation.common.K": null,
+          "com.complycube.sdk.presentation.document.g2": null,
+          "com.complycube.sdk.presentation.eid.g": null,
+          "com.complycube.sdk.presentation.proofofaddress.t1": null,
+          "com.complycube.sdk.w0": "7b7ead845b245c863b3f78e99e002c386d59be148f2a630e7a9138fe0fcff31d"
         },
-        "1.1.5-debug": {
-          "classes": {
-            "com.complycube.sdk.presentation.common.BaseSdkViewModel": "c49156396bbd830830a268c20fb175aaef9572cff90641c717d277d609d7eb40",
-            "com.complycube.sdk.presentation.common.D": null,
-            "com.complycube.sdk.presentation.common.E": null,
-            "com.complycube.sdk.presentation.common.K": null,
-            "com.complycube.sdk.presentation.document.g2": null,
-            "com.complycube.sdk.presentation.eid.g": null,
-            "com.complycube.sdk.presentation.proofofaddress.t1": null,
-            "com.complycube.sdk.w0": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/complycube/sdk/presentation/common/BaseSdkViewModel;->trackEvent(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
-                "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        }
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/complycube/sdk/w0;->a(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
+              "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.5": "11a42a7f9fa867ca1eb5ebf58720b4eb56b463b7e890d60f03f0270f58f6e3ac"
+      }
+    },
+    {
+      "module": "com.complycube:sdk",
+      "namespace": "com.complycube.sdk",
+      "declarations": [
+        "class:com.complycube.sdk.ComplyCubeSdk",
+        "method:Lcom/complycube/sdk/analytics/SegmentKt;->initAnalytics(Landroid/content/Context;)Lcom/segment/analytics/Analytics;"
+      ],
+      "components": [
+        "component:activity:com.complycube.sdk.presentation.MainSdkActivity",
+        "component:provider:com.complycube.sdk.SdkInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.complycube.sdk.presentation.common.BaseSdkViewModel": "c49156396bbd830830a268c20fb175aaef9572cff90641c717d277d609d7eb40",
+          "com.complycube.sdk.presentation.common.D": null,
+          "com.complycube.sdk.presentation.common.E": null,
+          "com.complycube.sdk.presentation.common.K": null,
+          "com.complycube.sdk.presentation.document.g2": null,
+          "com.complycube.sdk.presentation.eid.g": null,
+          "com.complycube.sdk.presentation.proofofaddress.t1": null,
+          "com.complycube.sdk.w0": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/complycube/sdk/presentation/common/BaseSdkViewModel;->trackEvent(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
+              "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.5-debug": "f00eb46a8e0a336a9df264e54ed87eac817e0a151f0fcc77f5fa07a21d5002fb"
       }
     }
   ]

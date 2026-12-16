@@ -41,3 +41,6 @@ variants:
       - 2.6.1
     allOf:
     - class:com.cashfree.pg.core.api.CFCorePaymentGatewayService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V

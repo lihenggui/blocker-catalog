@@ -12,3 +12,8 @@ variants:
       - '0.17'
     allOf:
     - class:com.metalitix.analytics.logger.Metalitix
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/metalitix/analytics/logger/Metalitix$Companion;->getLogger(Landroid/content/Context;Ljava/lang/String;)Lcom/metalitix/analytics/logger/api/MetalitixLogger;
+    - route: explicit
+      entryPoint: instance:Lcom/metalitix/analytics/logger/Metalitix$Companion;->getLogger(Landroid/content/Context;Ljava/lang/String;Lcom/metalitix/analytics/logger/api/implementation/MetalitixLoggerOptions;)Lcom/metalitix/analytics/logger/api/MetalitixLogger;

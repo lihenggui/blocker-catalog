@@ -15,3 +15,6 @@ variants:
       - 0.1.8
     allOf:
     - class:com.coilads.base.network.RequestManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/coilads/base/repository/Repository$Companion;->init(Landroid/content/Context;)V
