@@ -27,8 +27,8 @@ from sdk_capabilities import aar_digest
 _RULES = Path(__file__).resolve().parents[1] / "rules"
 if _RULES.is_dir() and str(_RULES) not in sys.path:
     sys.path.insert(0, str(_RULES))
-from rulelib import UniqueKeyLoader
-from sdk_rules import SHA256, SOURCE, mapping, read_evidence, slug
+from rulelib import UniqueKeyLoader, load_ignored, load_snapshot, signatures
+from sdk_rules import CLASS, SHA256, SOURCE, mapping, owner_class, read_evidence, slug
 
 YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 TOKEN_SPLIT = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|\b)|[A-Z]?[a-z]+|\d+")
@@ -76,6 +76,29 @@ def has_clue(texts):
     return any(text and ({m.group(0).lower() for m in TOKEN_SPLIT.finditer(text)} & CLUE_TERMS) for text in texts)
 
 
+def exodus_prefixes(root):
+    """Return normalized Exodus package/class prefixes for review priority ordering only."""
+    ignored = load_ignored(root)
+    prefixes = set()
+    for tracker_id, tracker in load_snapshot(root).items():
+        if tracker_id in ignored:
+            continue
+        for token in signatures(tracker["code_signature"]):
+            cleaned = token.replace(r"\.", ".").removesuffix(".")
+            if CLASS.fullmatch(cleaned):
+                prefixes.add(cleaned)
+    return frozenset(prefixes)
+
+
+def has_exodus_match(names, prefixes):
+    for name in names:
+        while name:
+            if name in prefixes:
+                return True
+            name = name.rpartition(".")[0]
+    return False
+
+
 def discover_sdks(store, selectors=()):
     """Load existing SDKs and order all of them by independent generic clues with stable ID tie-break."""
     root = store.root
@@ -87,6 +110,7 @@ def discover_sdks(store, selectors=()):
         require(src_ids == ev_ids, f"SDK catalog mismatch: missing {sorted(src_ids - ev_ids)[:5]}, orphan {sorted(ev_ids - src_ids)[:5]}")
         sdk_ids = sorted(src_ids)
 
+    prefixes = exodus_prefixes(root)
     has_state, dep_cache, coord_owner, rows = store.artifacts_dir.is_dir(), {}, {}, []
     for sdk_id in sdk_ids:
         source, evidence = root / "data/sdks" / f"{sdk_id}.yaml", root / "evidence/sdks" / f"{sdk_id}.json"
@@ -107,17 +131,25 @@ def discover_sdks(store, selectors=()):
                     }))
                 deps.update(dep_cache[coord])
         decls = {f for rec in records.values() for f in rec.get("declarations", ())}
-        comps = set(doc.get("components") or {}) | set(doc.get("sharedComponents") or ()) | {
-            f.rsplit(":", 1)[-1] for rec in records.values() for f in rec.get("components", ())
-        }
+        record_comps = {owner_class(f) for rec in records.values() for f in rec.get("components", ())}
+        shared = set(doc.get("sharedComponents") or ())
+        comps = set(doc.get("components") or ()) | shared | record_comps
         clues = {k for k, vals in (
             ("name", (sdk_id, doc.get("name", ""))), ("category", (doc.get("category", ""),)),
             ("coordinate", coords), ("declaration", decls), ("component", comps), ("dependency", deps),
         ) if has_clue(vals)}
+        if prefixes:
+            exodus_targets = (
+                {rec.get("namespace", "") for rec in records.values()}
+                | {owner_class(f) for f in decls}
+                | comps
+            ) - shared
+            if has_exodus_match(exodus_targets, prefixes):
+                clues.add("exodus")
         rows.append((sdk_id, clues, deps, doc, records))
 
     if not selectors:
-        clue_sdks = {sdk_id for sdk_id, clues, _, _, _ in rows if clues}
+        clue_sdks = {sdk_id for sdk_id, clues, _, _, _ in rows if clues - {"exodus"}}
         for _, clues, deps, _, _ in rows:
             if "dependency" not in clues and any(coord_owner.get(dep) in clue_sdks for dep in deps):
                 clues.add("dependency")

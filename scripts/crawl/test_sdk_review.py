@@ -20,6 +20,7 @@ if str(_HERE) not in sys.path:
 
 from indexlib.storage import write_json
 import sdk_review
+from rulelib import trim_trackers
 from sdk_review import aar_relpath, discover_sdks, job_dir, main, prompt_instructions, review
 from sdk_rules import read_evidence
 from test_support import FixtureClient, FixtureTest, response
@@ -89,7 +90,7 @@ class SdkReviewTest(FixtureTest):
         self.work = self.root / ".local/sdk-review"
         self.messages = io.StringIO()
 
-    def add_sdk(self, sdk_id, *, name="Sample SDK", category="utilities", groups=None, components=None):
+    def add_sdk(self, sdk_id, *, name="Sample SDK", category="utilities", groups=None, components=None, shared_components=None):
         if groups is None:
             groups = [{
                 "module": "sample:tracker",
@@ -112,6 +113,8 @@ class SdkReviewTest(FixtureTest):
         }
         if components:
             doc["components"] = components
+        if shared_components:
+            doc["sharedComponents"] = shared_components
         src = self.root / "data/sdks" / f"{sdk_id}.yaml"
         ev = self.root / "evidence/sdks" / f"{sdk_id}.json"
         src.parent.mkdir(parents=True, exist_ok=True)
@@ -119,6 +122,16 @@ class SdkReviewTest(FixtureTest):
         src.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
         ev.write_text(json.dumps({"groups": groups}, indent=2) + "\n", encoding="utf-8")
         return src, ev
+
+    def write_exodus(self, trackers, ignored=None):
+        exodus_dir = self.root / "upstream/exodus"
+        exodus_dir.mkdir(parents=True, exist_ok=True)
+        entries = {str(tid): {"code_signature": sig} for tid, sig in trackers.items()}
+        (exodus_dir / "trackers.json").write_text(
+            json.dumps(trim_trackers({"trackers": entries}), indent=2) + "\n", encoding="utf-8"
+        )
+        if ignored is not None:
+            (exodus_dir / "ignore.yaml").write_text(yaml.safe_dump(ignored, sort_keys=False), encoding="utf-8")
 
     def add_crawl_state(self, coordinate, *, repository="https://repo1.maven.org/maven2", versions=None):
         write_json(self.store.evidence_path(coordinate), {
@@ -475,6 +488,102 @@ class SdkReviewTest(FixtureTest):
             with redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit):
                     main(["list", "--limit", "1"])
+
+    def test_exodus_matches_namespace_declaration_and_owned_component(self):
+        self.add_sdk("z.ns", name="Alpha", category="utilities", groups=[{
+            "module": "org.plain:alpha", "namespace": "com.alpha.sdk",
+            "declarations": ["class:com.alpha.sdk.Core"], "versions": {"1.0": self.util_sha},
+        }])
+        self.add_sdk("y.decl", name="Beta", category="utilities", groups=[{
+            "module": "org.plain:beta", "namespace": "org.plain.beta",
+            "declarations": ["method:Lcom/beta/Core;->run(Ljava/lang/String;)V"],
+            "versions": {"1.0": self.util_sha},
+        }])
+        self.add_sdk("x.comp", name="Gamma", category="utilities", groups=[{
+            "module": "org.plain:gamma", "namespace": "org.plain.gamma",
+            "declarations": ["class:org.plain.gamma.Util"],
+            "components": ["component:service:com.gamma.Svc"],
+            "versions": {"1.0": self.util_sha},
+        }])
+        self.add_sdk("a.plain", name="Plain", category="utilities", groups=[{
+            "module": "org.plain:plain", "namespace": "org.plain.util",
+            "declarations": ["class:org.plain.util.Util"], "versions": {"1.0": self.util_sha},
+        }])
+        self.write_exodus({
+            1: "com.alpha.|com.alpha.sdk",
+            2: r"com\.beta\.|com.gamma.Svc",
+        })
+
+        entries = discover_sdks(self.store)
+        self.assertEqual([e.sdk_id for e in entries], ["x.comp", "y.decl", "z.ns", "a.plain"])
+        self.assertEqual({e.sdk_id: e.clues for e in entries}, {
+            "x.comp": frozenset({"exodus"}),
+            "y.decl": frozenset({"exodus"}),
+            "z.ns": frozenset({"exodus"}),
+            "a.plain": frozenset(),
+        })
+
+    def test_exodus_ignores_non_boundary_case_invalid_signatures_and_ignored_trackers(self):
+        self.add_sdk("a.fp", name="Plain", category="utilities", groups=[{
+            "module": "org.plain:fp", "namespace": "com.alpha2.sdk",
+            "declarations": [
+                "class:com.Alpha.sdk.Core",
+                "class:org.com.alpha.Core",
+                "class:com.re.RegexMatch",
+                "class:com.ignored.Core",
+                "method:Lorg/plain/Util;->call(Lcom/alpha/Param;)V",
+            ],
+            "versions": {"1.0": self.util_sha},
+        }])
+        self.write_exodus({
+            1: "com.alpha.",
+            2: "com.|.alpha.|com.re.*|^com.re.|com.alpha..",
+            3: "com.ignored.",
+        }, ignored=[{"id": 3, "reason": "ignored in test"}])
+
+        entry, = discover_sdks(self.store)
+        self.assertEqual(entry.clues, frozenset())
+
+    def test_exodus_excludes_shared_components_from_record_evidence(self):
+        self.add_sdk("a.shared", name="Plain", category="utilities", groups=[{
+            "module": "org.plain:shared", "namespace": "org.plain.shared",
+            "declarations": ["class:org.plain.shared.Util", "class:com.alpha.SharedProvider"],
+            "components": ["component:provider:com.alpha.SharedProvider"],
+            "versions": {"1.0": self.util_sha},
+        }], shared_components=["com.alpha.SharedProvider"])
+        self.write_exodus({1: "com.alpha."})
+
+        entry, = discover_sdks(self.store)
+        self.assertEqual(entry.clues, frozenset())
+
+    def test_exodus_does_not_propagate_over_dependencies_and_preserves_selector_order_and_hashes(self):
+        self.add_sdk("z.ns", name="Alpha", category="utilities", groups=[{
+            "module": "org.plain:alpha", "namespace": "com.alpha.sdk",
+            "declarations": ["class:com.alpha.sdk.Core"], "versions": {"1.0": self.util_sha},
+        }])
+        self.add_sdk("a.dep", name="Plain", category="utilities", groups=[{
+            "module": "org.plain:dep", "namespace": "org.plain.dep",
+            "declarations": ["class:org.plain.dep.Util"], "versions": {"1.0": self.util_sha},
+        }])
+        self.add_crawl_state("org.plain:dep", versions={
+            "1.0": {"sha256": self.util_sha, "dependencies": ["org.plain:alpha", "com.alpha:transitive"]},
+        })
+
+        prompt_sha = hashlib.sha256(prompt_instructions().encode("utf-8")).hexdigest()
+        before = discover_sdks(self.store)
+        self.assertEqual([e.sdk_id for e in before], ["a.dep", "z.ns"])
+        self.assertTrue(all(e.clues == frozenset() for e in before))
+        hashes_before = {e.sdk_id: job_dir(self.work, e, prompt_sha) for e in before}
+
+        self.write_exodus({1: "com.alpha."})
+        after = discover_sdks(self.store)
+        self.assertEqual([e.sdk_id for e in after], ["z.ns", "a.dep"])
+        self.assertEqual({e.sdk_id: e.clues for e in after}, {
+            "z.ns": frozenset({"exodus"}),
+            "a.dep": frozenset(),
+        })
+        self.assertEqual([e.sdk_id for e in discover_sdks(self.store, ["a.dep", "z.ns"])], ["a.dep", "z.ns"])
+        self.assertEqual({e.sdk_id: job_dir(self.work, e, prompt_sha) for e in after}, hashes_before)
 
 
 if __name__ == "__main__":
