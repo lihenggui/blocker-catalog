@@ -193,6 +193,63 @@ class RuleCompilationTest(unittest.TestCase):
         with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
             compile_rules(self.root, {10})
 
+    def test_registrar_entries_validate_and_omit_from_projections(self):
+        previous = compile_rules(self.root, {10})
+        direct = "registrar:host.pkg.RegistryService:host.pkg.Registrar:sample.sdk.Reg"
+        prefixed = "registrar:host.pkg.RegistryService:host.pkg.Registrar:host.pkg.reg:sample.sdk.PrefixedReg"
+        self.file.write_text(
+            RULE + f'      - route: automatic\n        entryPoint: "{direct}"\n'
+            + f'      - route: automatic\n        entryPoint: "{prefixed}"\n'
+        )
+        for record in self.evidence.values():
+            record["declarations"] = sorted([*record["declarations"], "class:sample.sdk.PrefixedReg", "class:sample.sdk.Reg", direct, prefixed])
+        write_text(self.proof, self.evidence_text())
+        with_reg = compile_rules(self.root, {10})
+        self.assertEqual((with_reg.payload, with_reg.legacy_payload), (previous.payload, previous.legacy_payload))
+
+        auto_rule = RULE.replace("route: explicit", "route: automatic")
+        self.file.write_text(auto_rule.replace("method:Lsample/sdk/Api;->init(I)V", prefixed))
+        for record in self.evidence.values():
+            record["declarations"] = sorted(["class:sample.sdk.Api", "class:sample.sdk.PrefixedReg", prefixed])
+        write_text(self.proof, self.evidence_text())
+        only_reg = compile_rules(self.root, {10})
+        for raw in (only_reg.payload, only_reg.legacy_payload):
+            self.assertEqual(json.loads(raw)["rules"][0]["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+
+        for invalid in (
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", prefixed),
+            RULE.replace("route: explicit", "route: deferred").replace("method:Lsample/sdk/Api;->init(I)V", prefixed),
+            RULE.replace("class:sample.sdk.Api", prefixed),
+            RULE + f'capabilities:\n  - kind: behavior-analytics\n    allOf: ["{prefixed}"]\n',
+            *(auto_rule.replace("method:Lsample/sdk/Api;->init(I)V", bad) for bad in (
+                "registrar:host.pkg.Svc:sample.sdk.Reg",
+                "registrar:host.pkg.Svc:host.pkg.Iface:a.b:c.d:sample.sdk.Reg",
+                "registrar:Svc:host.pkg.Iface:sample.sdk.Reg",
+                "registrar:host.pkg.Svc:host.pkg.Iface:bad:sample.sdk.Reg",
+            )),
+        ):
+            self.file.write_text(invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(RuleError):
+                read_module(self.file, {10})
+
+        self.file.write_text(auto_rule.replace("method:Lsample/sdk/Api;->init(I)V", prefixed))
+        for record in self.evidence.values():
+            record["declarations"] = sorted(["class:sample.sdk.Api", prefixed])
+        write_text(self.proof, self.evidence_text())
+        with self.assertRaisesRegex(RuleError, "recheck"):
+            compile_rules(self.root, {10})
+
+        for bad_owner in (
+            "registrar:host.pkg.RegistryService:host.pkg.Registrar:android.app.Reg",
+            "registrar:host.pkg.RegistryService:host.pkg.Registrar:host.pkg.reg:other.pkg.Reg",
+        ):
+            self.file.write_text(auto_rule.replace("method:Lsample/sdk/Api;->init(I)V", bad_owner))
+            for record in self.evidence.values():
+                record["declarations"] = sorted(["class:sample.sdk.Api", "class:" + bad_owner.rsplit(":", 1)[1], bad_owner])
+            write_text(self.proof, self.evidence_text())
+            with self.subTest(bad_owner=bad_owner), self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+                compile_rules(self.root, {10})
+
     def test_sources_keep_version_gaps_and_distinguish_modules_with_the_same_version(self):
         refs = ["sample:sdk@1.2", "other:sdk@1.0", "sample:sdk@1.0"]
         groups = group_sources(refs)

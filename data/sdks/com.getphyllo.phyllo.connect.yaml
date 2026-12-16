@@ -18,10 +18,6 @@ variants:
   standard:
     sources:
       com.getphyllo:phyllo-connect:
-      - 0.1.18
-      - 0.1.19
-      - 0.1.20
-      - 0.2.0
       - 0.3.0
     allOf:
     - class:com.getphyllo.PhylloConnect
@@ -39,6 +35,18 @@ variants:
     initialization:
     - route: explicit
       entryPoint: constructor:Lcom/getphyllo/analytics/compat/JavaAnalytics;-><init>(Lcom/getphyllo/analytics/Configuration;)V
+  standard-a6ce313928:
+    sources:
+      com.getphyllo:phyllo-connect:
+      - 0.1.18
+      - 0.1.19
+      - 0.1.20
+      - 0.2.0
+    allOf:
+    - class:com.getphyllo.PhylloConnect
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/getphyllo/PhylloConnect;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/getphyllo/PhylloConnect$ENVIRONMENT;Ljava/lang/String;Lcom/getphyllo/ConnectCallback;)V
   standard-fbeef9418b:
     sources:
       com.getphyllo:phyllo-connect:

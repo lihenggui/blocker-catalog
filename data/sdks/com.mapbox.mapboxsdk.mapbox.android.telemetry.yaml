@@ -52,3 +52,6 @@ variants:
       - 4.3.0
     allOf:
     - class:com.mapbox.android.telemetry.MapboxTelemetry
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/mapbox/android/telemetry/MapboxTelemetry;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

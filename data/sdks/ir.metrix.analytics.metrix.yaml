@@ -22,3 +22,8 @@ variants:
       - 2.0.0.beta8
     allOf:
     - class:ir.metrix.analytics.MetrixAnalytics
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lir/metrix/analytics/AnalyticsInitializer;->postInitialize(Landroid/content/Context;)V
+    - route: deferred
+      entryPoint: instance:Lir/metrix/analytics/AnalyticsInitializer;->preInitialize(Landroid/content/Context;)V

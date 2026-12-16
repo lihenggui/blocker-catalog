@@ -4,10 +4,37 @@
       "module": "app.cash.paykit:core",
       "namespace": "app.cash.paykit.core",
       "declarations": [
-        "class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher"
+        "class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher",
+        "instance:Lapp/cash/paykit/core/CashAppPayKitFactory;->create(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPayKit;",
+        "instance:Lapp/cash/paykit/core/CashAppPayKitFactory;->createSandbox(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPayKit;"
+      ],
+      "behavior": {
+        "classes": {
+          "app.cash.paykit.core.impl.NetworkManagerImpl": "f8d82656847d482c1071ca7b366a0e8809696925cc91b7039186a58b158fb8a1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lapp/cash/paykit/core/impl/NetworkManagerImpl;->uploadAnalyticsEvents(Ljava/util/List;)Lapp/cash/paykit/core/models/common/NetworkResult;",
+              "Lokhttp3/Call;->execute()Lokhttp3/Response;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.6": "253c6d0d070e2a3917bce01bf65171b42aeba3d246c45c0735fea575a2b1451f"
+      }
+    },
+    {
+      "module": "app.cash.paykit:core",
+      "namespace": "app.cash.paykit.core",
+      "declarations": [
+        "class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher",
+        "instance:Lapp/cash/paykit/core/CashAppPayFactory;->create(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;",
+        "instance:Lapp/cash/paykit/core/CashAppPayFactory;->createSandbox(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;"
       ],
       "versions": {
-        "1.0.6": "253c6d0d070e2a3917bce01bf65171b42aeba3d246c45c0735fea575a2b1451f",
         "1.0.7": "a9c17a5c56d9e62b957a8b52f8d504abf68ec1c690055e6d2b272a9315141226",
         "1.0.8": "a0a06b86651f10f41a575af5851301e2e2c917bf760b6339a9e8b4016f2a3b5c",
         "2.0.0": "e45ed12e21b075763e8cad6af7fac756f7633765304a5fb1162646a04eb04bc3",
@@ -17,26 +44,9 @@
         "2.3.0": "b7989c12305d4f5b17a90d6ba0d31a45cf97e7e03089fc0587d89546189fc9eb",
         "2.4.0": "c48446ea49158753895f4862ff8431595235e24dd59c1353b353f37432927ee9",
         "2.5.0": "d4a2b112d79ee72517a4d4a614bfc0eb7f3b28d7de4a05e4eb2cd5098812aa6c",
-        "2.6.0": "fb353093846986612556cfea56b76ab4403aefba045a06ba170f18559b3020fe",
-        "3.0.0": "5dfe66906c6a014511fa760281b62dd22b8432b1096dae550bcca316841f9eca",
-        "3.1.0": "5c967e17b861b67dcbfb54de2fe855c4364aa1768a9b18439edef882e22de3a8",
-        "3.2.0": "7b6ddcf6cc881c80282c7d95c0abf3d24856b95c5e12e09bf6b046b97b473165"
+        "2.6.0": "fb353093846986612556cfea56b76ab4403aefba045a06ba170f18559b3020fe"
       },
       "behaviorByVersion": {
-        "1.0.6": {
-          "classes": {
-            "app.cash.paykit.core.impl.NetworkManagerImpl": "f8d82656847d482c1071ca7b366a0e8809696925cc91b7039186a58b158fb8a1"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lapp/cash/paykit/core/impl/NetworkManagerImpl;->uploadAnalyticsEvents(Ljava/util/List;)Lapp/cash/paykit/core/models/common/NetworkResult;",
-                "Lokhttp3/Call;->execute()Lokhttp3/Response;"
-              ]
-            }
-          ]
-        },
         "1.0.7": {
           "classes": {
             "app.cash.paykit.core.impl.NetworkManagerImpl": "3df459606aa72845124f06659a3a3a74ef9d9490ababfaebf7a7f78e65d662cd"
@@ -176,49 +186,36 @@
               ]
             }
           ]
-        },
-        "3.0.0": {
-          "classes": {
-            "app.cash.paykit.core.impl.NetworkManagerImpl": "35e044c156d47d4f1cd54daf42a1737ae7eb3aad406802cf76f64d61a461b38d"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lapp/cash/paykit/core/impl/NetworkManagerImpl;->uploadAnalyticsEvents(Ljava/util/List;)Lapp/cash/paykit/core/models/common/NetworkResult;",
-                "Lokhttp3/Call;->execute()Lokhttp3/Response;"
-              ]
-            }
-          ]
-        },
-        "3.1.0": {
-          "classes": {
-            "app.cash.paykit.core.impl.NetworkManagerImpl": "35e044c156d47d4f1cd54daf42a1737ae7eb3aad406802cf76f64d61a461b38d"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lapp/cash/paykit/core/impl/NetworkManagerImpl;->uploadAnalyticsEvents(Ljava/util/List;)Lapp/cash/paykit/core/models/common/NetworkResult;",
-                "Lokhttp3/Call;->execute()Lokhttp3/Response;"
-              ]
-            }
-          ]
-        },
-        "3.2.0": {
-          "classes": {
-            "app.cash.paykit.core.impl.NetworkManagerImpl": "35e044c156d47d4f1cd54daf42a1737ae7eb3aad406802cf76f64d61a461b38d"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lapp/cash/paykit/core/impl/NetworkManagerImpl;->uploadAnalyticsEvents(Ljava/util/List;)Lapp/cash/paykit/core/models/common/NetworkResult;",
-                "Lokhttp3/Call;->execute()Lokhttp3/Response;"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "app.cash.paykit:core",
+      "namespace": "app.cash.paykit.core",
+      "declarations": [
+        "class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher",
+        "instance:Lapp/cash/paykit/core/CashAppPayFactory;->create(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;",
+        "instance:Lapp/cash/paykit/core/CashAppPayFactory;->create(Ljava/lang/String;Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;",
+        "instance:Lapp/cash/paykit/core/CashAppPayFactory;->createSandbox(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;"
+      ],
+      "behavior": {
+        "classes": {
+          "app.cash.paykit.core.impl.NetworkManagerImpl": "35e044c156d47d4f1cd54daf42a1737ae7eb3aad406802cf76f64d61a461b38d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lapp/cash/paykit/core/impl/NetworkManagerImpl;->uploadAnalyticsEvents(Ljava/util/List;)Lapp/cash/paykit/core/models/common/NetworkResult;",
+              "Lokhttp3/Call;->execute()Lokhttp3/Response;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.0": "5dfe66906c6a014511fa760281b62dd22b8432b1096dae550bcca316841f9eca",
+        "3.1.0": "5c967e17b861b67dcbfb54de2fe855c4364aa1768a9b18439edef882e22de3a8",
+        "3.2.0": "7b6ddcf6cc881c80282c7d95c0abf3d24856b95c5e12e09bf6b046b97b473165"
       }
     }
   ]

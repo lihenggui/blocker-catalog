@@ -81,13 +81,14 @@ def brief(root, files, state_dir=None):
     return prepare_analysis(Store(root, state_dir=state_dir), files)[0]
 
 
-def prepare_analysis(store, files, *, existing_ids=None, include_protected=False):
+def prepare_analysis(store, files, *, existing_ids=None, include_startup=False):
     root = store.root
     result = {}
     aar_cache = {}
     behavior_cache = {}
     implementations = {}
     impl_ids = {}
+    excluded = () if include_startup else ("protected:", "registrar:")
     for ref in sorted(files):
         path = files[ref]
         coordinate, version = ref.split("@")
@@ -95,8 +96,8 @@ def prepare_analysis(store, files, *, existing_ids=None, include_protected=False
         base = aar_cache.get(digest)
         if base is None:
             base = inspect_aar(raw)
-            if not include_protected:
-                base["declarations"] = [d for d in base["declarations"] if not d.startswith("protected:")]
+            if excluded:
+                base["declarations"] = [d for d in base["declarations"] if not d.startswith(excluded)]
             base["catalogComponents"] = sorted(catalog_components(root, base["declarations"]))
             aar_cache[digest] = base
         report = dict(base)

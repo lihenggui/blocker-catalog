@@ -31,3 +31,6 @@ variants:
       - 23.0.0
     allOf:
     - class:com.google.firebase.inappmessaging.internal.InAppMessageStreamManager
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.inappmessaging.FirebaseInAppMessagingRegistrar

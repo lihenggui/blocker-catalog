@@ -36,6 +36,7 @@ class ClassFile:
     super_class: str | None
     pool: list
     methods: tuple[MethodInfo, ...]
+    interfaces: tuple[str, ...]
 
 
 class _Reader:
@@ -188,7 +189,7 @@ def read_class(expected_internal: str, data: bytes) -> ClassFile:
         raise ValueError("Class name does not match its JAR path")
     super_index = reader.u2()
     super_class = cp_class(pool, super_index) if super_index != 0 else None
-    reader.skip(reader.u2() * 2)  # interfaces
+    interfaces = tuple(cp_class(pool, reader.u2()) for _ in range(reader.u2()))
 
     for _ in range(reader.u2()):  # fields
         reader.skip(6)
@@ -231,4 +232,4 @@ def read_class(expected_internal: str, data: bytes) -> ClassFile:
         reader.skip(2)
         reader.skip(reader.u4())
 
-    return ClassFile(this_class, class_flags, super_class, pool, tuple(methods))
+    return ClassFile(this_class, class_flags, super_class, pool, tuple(methods), interfaces)

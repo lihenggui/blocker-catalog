@@ -32,3 +32,6 @@ variants:
       - 26.0.2
     allOf:
     - class:com.google.firebase.messaging.SendException
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar

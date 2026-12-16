@@ -149,7 +149,8 @@
       "module": "com.getphyllo:phyllo-connect",
       "namespace": "com.getphyllo",
       "declarations": [
-        "class:com.getphyllo.PhylloConnect"
+        "class:com.getphyllo.PhylloConnect",
+        "instance:Lcom/getphyllo/PhylloConnect;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/getphyllo/PhylloConnect$ENVIRONMENT;Ljava/lang/String;Lcom/getphyllo/ConnectCallback;)V"
       ],
       "components": [
         "component:activity:com.getphyllo.activities.ChromeTabActivity",
@@ -197,7 +198,8 @@
       "module": "com.getphyllo:phyllo-connect",
       "namespace": "com.getphyllo",
       "declarations": [
-        "class:com.getphyllo.PhylloConnect"
+        "class:com.getphyllo.PhylloConnect",
+        "instance:Lcom/getphyllo/PhylloConnect;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/getphyllo/PhylloConnect$ENVIRONMENT;Ljava/lang/String;Lcom/getphyllo/ConnectCallback;)V"
       ],
       "components": [
         "component:activity:com.getphyllo.activities.ChromeTabActForWeb",
@@ -205,8 +207,7 @@
       ],
       "versions": {
         "0.1.20": "cc5106115ab006d9f6a84aca410dad50878736f27272af91d58a8a4ae5fc6f9d",
-        "0.2.0": "d2a83b84f1d6349fbca3757d7c1856a0c9c52ce58e6cd724c9078954cc0c34ff",
-        "0.3.0": "dacc4b9e9a632a1701d6389035df2476bdbdc437454baa2e24d8fedc587a6a1d"
+        "0.2.0": "d2a83b84f1d6349fbca3757d7c1856a0c9c52ce58e6cd724c9078954cc0c34ff"
       },
       "behaviorByVersion": {
         "0.1.20": {
@@ -227,21 +228,6 @@
         "0.2.0": {
           "classes": {
             "com.getphyllo.PhylloConnect": "223476f3c9b4829090bc935f22f2aaede18b28a222b2389b6bd8d345666a369a",
-            "com.getphyllo.analytics.platform.plugins.SegmentDestination": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/getphyllo/PhylloConnect;->open()V",
-                "Lcom/getphyllo/PhylloConnect;->trackEvent(Lcom/getphyllo/PhylloConnect$EVENT;)V"
-              ]
-            }
-          ]
-        },
-        "0.3.0": {
-          "classes": {
-            "com.getphyllo.PhylloConnect": "45d553117a843323f6c5fa6c699348e4e8f347c5d293cbaae0f96196ea9ada75",
             "com.getphyllo.analytics.platform.plugins.SegmentDestination": null
           },
           "paths": [
@@ -284,6 +270,35 @@
       },
       "versions": {
         "0.1.9": "0250ca1e3e6928eda2a9d0a7a3ec255330ef6db37cd69fa16148fc088b7f7b50"
+      }
+    },
+    {
+      "module": "com.getphyllo:phyllo-connect",
+      "namespace": "com.getphyllo",
+      "declarations": [
+        "class:com.getphyllo.PhylloConnect"
+      ],
+      "components": [
+        "component:activity:com.getphyllo.activities.ChromeTabActForWeb",
+        "component:activity:com.getphyllo.activities.ConnectWebActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.getphyllo.PhylloConnect": "45d553117a843323f6c5fa6c699348e4e8f347c5d293cbaae0f96196ea9ada75",
+          "com.getphyllo.analytics.platform.plugins.SegmentDestination": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/getphyllo/PhylloConnect;->open()V",
+              "Lcom/getphyllo/PhylloConnect;->trackEvent(Lcom/getphyllo/PhylloConnect$EVENT;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.3.0": "dacc4b9e9a632a1701d6389035df2476bdbdc437454baa2e24d8fedc587a6a1d"
       }
     },
     {

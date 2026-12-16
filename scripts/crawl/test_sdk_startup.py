@@ -585,6 +585,80 @@ class SdkStartupReviewTest(FixtureTest):
         self.assertEqual(after_compiled.payload, before_compiled.payload)
         self.assertEqual(after_compiled.legacy_payload, before_compiled.legacy_payload)
 
+    def test_registrar_startup_review_and_proposal_import(self):
+        def reg(pkg, cls):
+            return (
+                f"package {pkg}; import host.pkg.Registrar; public class {cls} implements Registrar"
+                f" {{ private int n; public {cls}() {{}} public Object get() {{ n += 1; return this; }} }}"
+            )
+
+        compiled = compile_classes({
+            "host/pkg/Registrar.java": "package host.pkg; public interface Registrar { Object get(); }",
+            "sample/sdk/Api.java": "package sample.sdk; public class Api { public static void init() {} }",
+            "sample/sdk/SdkRegistrar.java": reg("sample.sdk", "SdkRegistrar"),
+            "sample/sdk/BundledRegistrar.java": reg("sample.sdk", "BundledRegistrar"),
+            "outside/pkg/ForeignRegistrar.java": reg("outside.pkg", "ForeignRegistrar"),
+        })
+        primary = {
+            k: v for k, v in compiled.items()
+            if k.startswith(("sample/", "outside/")) and not k.endswith("BundledRegistrar.class")
+        }
+        meta = "".join(
+            f'<meta-data android:name="host.pkg.reg:{c}" android:value="host.pkg.Registrar"/>'
+            for c in ("sample.sdk.SdkRegistrar", "sample.sdk.BundledRegistrar", "outside.pkg.ForeignRegistrar")
+        )
+        manifest = f'<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android"><application><service android:name="host.pkg.RegistryService">{meta}</service></application></manifest>'
+        aar = archive({
+            "AndroidManifest.xml": manifest,
+            "classes.jar": archive(primary),
+            "libs/bundled.jar": archive({k: v for k, v in compiled.items() if k.endswith("BundledRegistrar.class")}),
+        })
+        src, ev = self.add_sdk(
+            "sample.reg",
+            variants={"standard": {
+                "sources": {"sample:sdk": ["1.0"]}, "allOf": ["class:sample.sdk.Api"],
+                "initialization": [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init()V"}],
+            }},
+            groups=[{"module": "sample:sdk", "namespace": "sample.sdk",
+                     "declarations": ["class:sample.sdk.Api", "method:Lsample/sdk/Api;->init()V"],
+                     "versions": {"1.0": sha256(aar)}}],
+        )
+        before = (src.read_bytes(), ev.read_bytes())
+        self.put_aar("sample:sdk@1.0", aar)
+        prefix = "registrar:host.pkg.RegistryService:host.pkg.Registrar:host.pkg.reg:"
+        reg_sig = prefix + "sample.sdk.SdkRegistrar"
+
+        self.assertEqual(self.run_review("prepare", ["sample.reg"], offline=True, startup=True), 0, self.messages.getvalue())
+        startup_brief = next((self.work / "startup-jobs").rglob("brief.txt"))
+        self.assertIn(reg_sig, startup_brief.read_text(encoding="utf-8"))
+        self.assertEqual(self.run_review("prepare", ["sample.reg"], offline=True, startup=False), 0, self.messages.getvalue())
+        self.assertNotIn("registrar:", next((self.work / "jobs").rglob("brief.txt")).read_text(encoding="utf-8"))
+
+        resp = startup_brief.with_name("response.yaml")
+        s1 = {"sample:sdk": ["1.0"]}
+        for route, entry in (
+            ("explicit", reg_sig), ("deferred", reg_sig),
+            ("automatic", prefix + "sample.sdk.BundledRegistrar"),
+            ("automatic", prefix + "outside.pkg.ForeignRegistrar"),
+        ):
+            with self.subTest(route=route, entry=entry):
+                resp.write_text(init_yaml({"route": route, "entryPoint": entry, "sources": s1}), encoding="utf-8")
+                self.assertNotEqual(self.run_review("apply", ["sample.reg"], offline=True, startup=True), 0)
+                self.assertEqual((src.read_bytes(), ev.read_bytes()), before)
+
+        before_compiled = compile_rules(self.root, {1})
+        resp.write_text(init_yaml({"route": "automatic", "entryPoint": reg_sig, "sources": s1}), encoding="utf-8")
+        self.assertEqual(self.run_review("apply", ["sample.reg"], offline=True, startup=True), 0, self.messages.getvalue())
+        self.assertEqual(yaml.safe_load(src.read_text(encoding="utf-8"))["variants"]["standard"]["initialization"], [
+            {"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init()V"},
+            {"route": "automatic", "entryPoint": reg_sig},
+        ])
+        self.assertEqual(read_evidence(ev)["sample:sdk@1.0"]["declarations"], [
+            "class:sample.sdk.Api", "class:sample.sdk.SdkRegistrar", "method:Lsample/sdk/Api;->init()V", reg_sig,
+        ])
+        after_compiled = compile_rules(self.root, {1})
+        self.assertEqual((after_compiled.payload, after_compiled.legacy_payload), (before_compiled.payload, before_compiled.legacy_payload))
+
 
 if __name__ == "__main__":
     import unittest

@@ -82,6 +82,9 @@ def valid_signal(key):
     if kind == "component":
         component, _, name = value.partition(":")
         return bool(component in COMPONENTS and CLASS.fullmatch(name))
+    if kind == "registrar":
+        parts = value.split(":")
+        return len(parts) in (3, 4) and all(CLASS.fullmatch(part) for part in parts)
     if kind == "constructor":
         match = CALL.fullmatch(value)
         return bool(
@@ -135,7 +138,7 @@ def validate_initialization(entry, label):
     require(isinstance(target, str) and valid_signal(target),
             f"{label}: invalid entry point")
     if route == "automatic":
-        kinds = ("initializer:", "component:provider:")
+        kinds = ("initializer:", "component:provider:", "registrar:")
     elif route == "deferred":
         kinds = ("method:", "instance:", "constructor:", "protected:")
     else:
@@ -543,10 +546,13 @@ def _project_variants(variants, unsupported):
     return projected
 
 
+SOURCE_ONLY_SIGNALS = ("constructor:", "protected:", "registrar:")
+
+
 def client_rule(rule):
     """Several reviewed behaviors can project to the same client filter."""
     result = {k: v for k, v in rule.items() if k != "capabilities"}
-    result["variants"] = _project_variants(rule["variants"], ("constructor:", "protected:"))
+    result["variants"] = _project_variants(rule["variants"], SOURCE_ONLY_SIGNALS)
     filters = set()
     for item in rule.get("capabilities", []):
         group = CAPABILITY_FILTERS[item["kind"]]
@@ -564,5 +570,5 @@ def encode(rules):
 def legacy_rule(rule):
     """Keep the identities, owned components and startup paths that v1 understands."""
     result = {k: v for k, v in rule.items() if k not in ("capabilities", "sharedComponents")}
-    result["variants"] = _project_variants(rule["variants"], ("instance:", "constructor:", "protected:"))
+    result["variants"] = _project_variants(rule["variants"], ("instance:", *SOURCE_ONLY_SIGNALS))
     return result
