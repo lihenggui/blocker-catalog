@@ -1,0 +1,20 @@
+id: com.flurry.android.analytics
+name: Flurry Analytics SDK
+category: analytics
+additionalPackages:
+- com.flurry.android
+- com.flurry.android.agent
+components:
+  com.flurry.android.agent.FlurryContentProvider: null
+variants:
+  standard:
+    sources:
+      com.flurry.android:analytics:
+      - 14.4.0
+    allOf:
+    - class:com.flurry.android.FlurryAgent
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.flurry.android.agent.FlurryContentProvider
+    - route: explicit
+      entryPoint: instance:Lcom/flurry/android/FlurryAgent$Builder;->build(Landroid/content/Context;Ljava/lang/String;)V

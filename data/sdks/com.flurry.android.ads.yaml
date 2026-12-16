@@ -1,0 +1,16 @@
+id: com.flurry.android.ads
+name: Flurry Ads SDK
+category: advertising
+additionalPackages:
+- com.flurry.android
+components:
+  com.flurry.android.FlurryBrowserActivity: null
+  com.flurry.android.FlurryFullscreenTakeoverActivity: null
+  com.flurry.android.FlurryTileAdActivity: null
+variants:
+  standard:
+    sources:
+      com.flurry.android:ads:
+      - 12.9.0
+    allOf:
+    - class:com.flurry.android.FlurryAdModule

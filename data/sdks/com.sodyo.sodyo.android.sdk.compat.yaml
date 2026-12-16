@@ -1,9 +1,23 @@
 id: com.sodyo.sodyo.android.sdk.compat
 name: Sodyo SDK
 category: engagement
+additionalPackages:
+- com.sodyo.sdk
+components:
+  com.sodyo.app_sdk.activities.ChatBotActivity: null
+  com.sodyo.app_sdk.activities.ColorMatrixSettingsActivity: null
+  com.sodyo.app_sdk.activities.FileScanActivity: null
+  com.sodyo.app_sdk.activities.SettingsActivity: null
+  com.sodyo.app_sdk.activities.SodyoAdActivity: null
+  com.sodyo.app_sdk.activities.TroubleshootInfoActivity: null
+  com.sodyo.app_sdk.activities.TroubleshootScreenshotActivity: null
+  com.sodyo.app_sdk.activities.WebViewActivity: null
+  com.sodyo.sdk.SodyoScannerActivity: null
 variants:
   standard:
     sources:
+      com.sodyo:sodyo-android-sdk:
+      - 3.70.00
       com.sodyo:sodyo-android-sdk-compat:
       - 3.54.20
       - 3.54.21

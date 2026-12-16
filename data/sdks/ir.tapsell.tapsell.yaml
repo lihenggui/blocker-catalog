@@ -1,0 +1,21 @@
+id: ir.tapsell.tapsell
+name: Tapsell Billboard SDK
+category: ad-mediation
+components:
+  ir.tapsell.mediation.billboard.ad.FullScreenAdActivity: null
+variants:
+  standard:
+    sources:
+      ir.tapsell:tapsell:
+      - 1.4.0-alpha02
+      ir.tapsell:tapsell-flutter:
+      - 1.4.0-alpha02
+      ir.tapsell:tapsell-reactnative:
+      - 1.4.0-alpha02
+      ir.tapsell:tapsell-unity:
+      - 1.4.0-alpha02
+    allOf:
+    - class:ir.tapsell.mediation.billboard.AbstractBillboardInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/billboard/AbstractBillboardInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

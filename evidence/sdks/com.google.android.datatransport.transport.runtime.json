@@ -25,7 +25,21 @@
         "3.3.0": "15f9c14fc07a8c92402b2e0656e8e94292b245e8d6395d2c096d10920d93cba0",
         "4.0.0": "64986ac6893080f1529db74ed73d18ac89fea22d5fe121387a72d88518daa2e5",
         "4.1.0": "492128b3cb68fb0cb68c6d01763967e57c176291e4b4965bd927d50dd67ab3fe",
-        "4.1.1": "8b0e100f761c841f75aa7ccf3a088e9006f67e10445a59c5a506aa1d8302d824",
+        "4.1.1": "8b0e100f761c841f75aa7ccf3a088e9006f67e10445a59c5a506aa1d8302d824"
+      }
+    },
+    {
+      "module": "com.google.android.datatransport:transport-runtime",
+      "namespace": "com.google.android.datatransport.runtime",
+      "declarations": [
+        "class:com.google.android.datatransport.runtime.TransportRuntime"
+      ],
+      "components": [
+        "component:receiver:com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+        "component:service:com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+        "component:service:com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+      ],
+      "versions": {
         "5.0.0": "88f7db549974ddb062d039c909d60955ae8f39c3b54d0fa97021274a948dad1c"
       }
     }

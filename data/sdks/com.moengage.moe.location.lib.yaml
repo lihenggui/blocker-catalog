@@ -1,9 +1,21 @@
 id: com.moengage.moe.location.lib
 name: MoEngage Location
 category: location
+additionalPackages:
+- com.moengage.geofence
+- com.moengage.geofence.internal
 components:
+  com.moengage.geofence.internal.CampaignSyncAlarm: null
+  com.moengage.geofence.internal.CampaignSyncJob: null
+  com.moengage.geofence.internal.LocationIntentService: null
   com.moengage.locationlibrary.GeofenceIntentService: null
 variants:
+  api-8ef1c6ee4c:
+    sources:
+      com.moengage:moe-location-lib:
+      - 6.2.01
+    allOf:
+    - class:com.moengage.geofence.MoEGeofenceHelper
   standard:
     sources:
       com.moengage:moe-location-lib:

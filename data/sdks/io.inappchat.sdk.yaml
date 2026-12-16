@@ -1,0 +1,15 @@
+id: io.inappchat.sdk
+name: InAppChat SDK
+category: in-app-messaging
+components:
+  io.inappchat.sdk.InAppChatActivity: null
+variants:
+  standard:
+    sources:
+      io.inappchat:sdk:
+      - 1.0.1
+    allOf:
+    - class:io.inappchat.sdk.InAppChat
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/inappchat/sdk/InAppChat;->setup(Landroid/content/Context;Ljava/lang/String;Z)V

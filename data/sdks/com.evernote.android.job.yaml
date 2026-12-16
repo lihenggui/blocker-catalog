@@ -1,6 +1,14 @@
 id: com.evernote.android.job
 name: Android Job (Evernote)
 category: background-jobs
+components:
+  com.evernote.android.job.JobBootReceiver: null
+  com.evernote.android.job.JobRescheduleService: null
+  com.evernote.android.job.gcm.PlatformGcmService: null
+  com.evernote.android.job.v14.PlatformAlarmReceiver: null
+  com.evernote.android.job.v14.PlatformAlarmService: null
+  com.evernote.android.job.v14.PlatformAlarmServiceExact: null
+  com.evernote.android.job.v21.PlatformJobService: null
 variants:
   standard:
     sources:

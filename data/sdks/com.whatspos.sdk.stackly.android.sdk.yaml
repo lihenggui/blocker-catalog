@@ -1,0 +1,58 @@
+id: com.whatspos.sdk.stackly.android.sdk
+name: Stackly SDK
+category: analytics
+components:
+  com.pax.vas.stackly.NativeWatchService: null
+  com.pax.vas.stackly.common.service.AlarmJobService: null
+  com.pax.vas.stackly.common.service.AlarmService: null
+  com.pax.vas.stackly.event.receiver.EventReceiver: null
+  com.pax.vas.stackly.event.service.AlarmService: null
+  com.pax.vas.stackly.event.service.EventJobService: null
+  com.pax.vas.stackly.event.service.EventService: null
+  com.pax.vas.stackly.exception.service.NativeHideNotificationService: null
+  com.pax.vas.stackly.exception.service.NativeWatchService: null
+  com.pax.vas.stackly.exception.service.SenderJobService: null
+  com.pax.vas.stackly.exception.service.SenderService: null
+  com.pax.vas.stackly.exception.view.CrashReportDialog: null
+  com.pax.vas.stackly.profile.service.ProfileService: null
+  com.pax.vas.stackly.reporter.NativeHideNotificationService: null
+  com.pax.vas.stackly.reporter.NativeWatchService: null
+  com.pax.vas.stackly.useranalysis.receiver.UserAnalysisReceiver: null
+  com.pax.vas.stackly.useranalysis.service.DeviceInfoService: null
+  com.pax.vas.stackly.useranalysis.service.StartInfoService: null
+  com.pax.vas.stackly.useranalysis.service.UsageAlarmService: null
+  com.pax.vas.stackly.useranalysis.service.UsageJobService: null
+  com.pax.vas.stackly.useranalysis.service.UsageService: null
+  com.pax.vas.stacklytics.NativeWatchService: null
+  com.pax.vas.stacklytics.event.receiver.EventReceiver: null
+  com.pax.vas.stacklytics.event.service.AlarmService: null
+  com.pax.vas.stacklytics.event.service.EventService: null
+variants:
+  api-0ab9d056e2:
+    sources:
+      com.whatspos.sdk:stackly-android-sdk:
+      - '1.3'
+    allOf:
+    - class:com.pax.vas.stacklytics.reporter.Stacklytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pax/vas/stacklytics/reporter/Stacklytics;->init()V
+  api-132a010fa5:
+    sources:
+      com.whatspos.sdk:stackly-android-sdk:
+      - 1.6.0
+      - 1.7.0
+    allOf:
+    - class:com.pax.vas.stackly.reporter.Stackly
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pax/vas/stackly/reporter/Stackly;->init()V
+  api-c914e293a5:
+    sources:
+      com.whatspos.sdk:stackly-android-sdk:
+      - 1.9.0
+    allOf:
+    - class:com.pax.vas.stackly.Stackly
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pax/vas/stackly/Stackly;->init()V

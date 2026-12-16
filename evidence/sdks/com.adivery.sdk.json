@@ -1,0 +1,67 @@
+{
+  "groups": [
+    {
+      "module": "com.adivery:sdk-apptimize",
+      "namespace": "com.adivery.sdk",
+      "declarations": [
+        "class:com.adivery.sdk.Adivery",
+        "method:Lcom/adivery/sdk/Adivery;->configure(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.adivery.sdk.networks.adivery.AdActivity",
+        "component:receiver:com.adivery.sdk.core.UninstallReceiver"
+      ],
+      "versions": {
+        "4.7.6": "b90f09f5e1a43036736d3fc2d280a3a881140005986100a146fab8c168026aa0"
+      }
+    },
+    {
+      "module": "com.adivery:sdk-plus",
+      "namespace": "com.adivery.sdk",
+      "declarations": [
+        "class:com.adivery.sdk.Adivery",
+        "method:Lcom/adivery/sdk/Adivery;->configure(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.adivery.sdk.networks.adivery.AdActivity",
+        "component:receiver:com.adivery.sdk.core.UninstallReceiver"
+      ],
+      "versions": {
+        "4.7.3": "30089163f9932adbe881064c20510e62a90f724a847c88a2a1deb0deaa2201d8"
+      }
+    },
+    {
+      "module": "com.adivery:sdk",
+      "namespace": "com.adivery.sdk",
+      "declarations": [
+        "class:com.adivery.sdk.Adivery",
+        "method:Lcom/adivery/sdk/Adivery;->configure(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.adivery.sdk.networks.adivery.AdActivity",
+        "component:receiver:com.adivery.sdk.core.UninstallReceiver",
+        "component:service:com.adivery.data.location.LocationJobService"
+      ],
+      "versions": {
+        "4.8.3-beta3": "397b43aab76af989cbf92b52f2c4700ac3196d64f258dc40a6506222dece9207"
+      }
+    },
+    {
+      "module": "com.adivery:sdk",
+      "namespace": "com.adivery.sdk",
+      "declarations": [
+        "class:com.adivery.sdk.Adivery",
+        "method:Lcom/adivery/sdk/Adivery;->configure(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.adivery.sdk.networks.adivery.AdActivity",
+        "component:activity:com.adivery.sdk.networks.adivery.DeepLinkActivity",
+        "component:receiver:com.adivery.sdk.core.UninstallReceiver",
+        "component:service:com.adivery.data.location.LocationJobService"
+      ],
+      "versions": {
+        "4.9.0": "8a46a7351b60c105e35ed73038b3999752e2563f36783d7e046ebe25d44f71e2"
+      }
+    }
+  ]
+}

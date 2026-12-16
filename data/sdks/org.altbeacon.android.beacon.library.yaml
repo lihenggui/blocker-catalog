@@ -1,6 +1,14 @@
 id: org.altbeacon.android.beacon.library
 name: Android Beacon Library
 category: beacons
+additionalPackages:
+- org.altbeacon.bluetooth
+components:
+  org.altbeacon.beacon.BeaconIntentProcessor: null
+  org.altbeacon.beacon.service.BeaconService: null
+  org.altbeacon.beacon.service.ScanJob: null
+  org.altbeacon.beacon.startup.StartupBroadcastReceiver: null
+  org.altbeacon.bluetooth.BluetoothTestJob: null
 variants:
   standard:
     sources:

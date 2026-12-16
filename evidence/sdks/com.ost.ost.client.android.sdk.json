@@ -1,0 +1,23 @@
+{
+  "groups": [
+    {
+      "module": "com.ost:ost-client-android-sdk",
+      "namespace": "com.ost.mobilesdk",
+      "declarations": [
+        "class:com.ost.mobilesdk.OstSdk",
+        "method:Lcom/ost/mobilesdk/OstSdk;->init(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.ost.mobilesdk.biometric.FingerprintAuthenticationDialogActivity",
+        "component:service:com.ost.mobilesdk.workflows.services.OstDevicePollingService",
+        "component:service:com.ost.mobilesdk.workflows.services.OstRecoveryPollingService",
+        "component:service:com.ost.mobilesdk.workflows.services.OstSessionPollingService",
+        "component:service:com.ost.mobilesdk.workflows.services.OstTransactionPollingService",
+        "component:service:com.ost.mobilesdk.workflows.services.OstUserPollingService"
+      ],
+      "versions": {
+        "0.1.0.beta.9": "50e3c9266dedec856f5818cd29597e2fea77d5cee8aa68c00fc1d4dcb5572b14"
+      }
+    }
+  ]
+}

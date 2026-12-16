@@ -1,0 +1,15 @@
+id: com.dataseat.dataseatsdk
+name: Dataseat SDK
+category: advertising
+components:
+  com.dataseat.sdk.DSInterstitialActivity: null
+variants:
+  standard:
+    sources:
+      com.dataseat:dataseatSdk:
+      - 1.0.7
+    allOf:
+    - class:com.dataseat.sdk.Dataseat
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dataseat/sdk/Dataseat;->initializeSDK()V

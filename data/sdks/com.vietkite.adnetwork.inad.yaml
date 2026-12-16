@@ -1,0 +1,44 @@
+id: com.vietkite.adnetwork.inad
+name: InAd Network
+category: advertising
+components:
+  io.inad.activity.OfferwallActivity: null
+  io.inad.receiver.OfferwallReceiver: null
+  io.inad.receiver.PackageAddedReceiver: null
+  io.inad.receiver.PackageRemovedReceiver: null
+  io.inad.service.CheckInstalledAppService: null
+  vk.adnetwork.activity.OfferwallActivity: null
+  vk.adnetwork.receiver.OfferwallReceiver: null
+  vk.adnetwork.receiver.PackageAddedReceiver: null
+  vk.adnetwork.receiver.PackageRemovedReceiver: null
+  vk.adnetwork.service.CheckInstalledAppService: null
+variants:
+  api-968b5e7de8:
+    sources:
+      io.inad.sdk:inad:
+      - 1.2.1
+    allOf:
+    - class:io.inad.InAdNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/inad/InAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;)V
+  api-e8e66a44f7:
+    sources:
+      com.vietkite.adnetwork:inad:
+      - 1.0.12
+    allOf:
+    - class:vk.adnetwork.VKAdNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lvk/adnetwork/VKAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+  api-f3ce1f0871:
+    sources:
+      io.inad.sdk:inad:
+      - 1.1.1
+    allOf:
+    - class:vk.adnetwork.VKAdNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lvk/adnetwork/VKAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lvk/adnetwork/VKAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)V

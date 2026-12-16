@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "module": "com.vietkite.adnetwork:inad",
+      "namespace": "vk.adnetwork",
+      "declarations": [
+        "class:vk.adnetwork.VKAdNetwork",
+        "instance:Lvk/adnetwork/VKAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:vk.adnetwork.activity.OfferwallActivity",
+        "component:receiver:vk.adnetwork.receiver.OfferwallReceiver",
+        "component:receiver:vk.adnetwork.receiver.PackageAddedReceiver",
+        "component:receiver:vk.adnetwork.receiver.PackageRemovedReceiver",
+        "component:service:vk.adnetwork.service.CheckInstalledAppService"
+      ],
+      "versions": {
+        "1.0.12": "5db64622e4e0fbb657defa6b762a864570686b18e9450ed7ddb7d0f6122fa180"
+      }
+    },
+    {
+      "module": "io.inad.sdk:inad",
+      "namespace": "vk.adnetwork",
+      "declarations": [
+        "class:vk.adnetwork.VKAdNetwork",
+        "instance:Lvk/adnetwork/VKAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lvk/adnetwork/VKAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:activity:vk.adnetwork.activity.OfferwallActivity",
+        "component:receiver:vk.adnetwork.receiver.OfferwallReceiver",
+        "component:receiver:vk.adnetwork.receiver.PackageAddedReceiver",
+        "component:receiver:vk.adnetwork.receiver.PackageRemovedReceiver",
+        "component:service:vk.adnetwork.service.CheckInstalledAppService"
+      ],
+      "versions": {
+        "1.1.1": "8676ba73b206618bbe4f417a2db5332c6ce2a02e661126d03d97af5b1f645297"
+      }
+    },
+    {
+      "module": "io.inad.sdk:inad",
+      "namespace": "io.inad",
+      "declarations": [
+        "class:io.inad.InAdNetwork",
+        "instance:Lio/inad/InAdNetwork;->initOfferwall(Landroid/app/Activity;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:io.inad.activity.OfferwallActivity",
+        "component:receiver:io.inad.receiver.OfferwallReceiver",
+        "component:receiver:io.inad.receiver.PackageAddedReceiver",
+        "component:receiver:io.inad.receiver.PackageRemovedReceiver",
+        "component:service:io.inad.service.CheckInstalledAppService"
+      ],
+      "versions": {
+        "1.2.1": "4aa74db87f544007f8702f2ad8965df4279fdc8e5dd032585fdb317bba690820"
+      }
+    }
+  ]
+}

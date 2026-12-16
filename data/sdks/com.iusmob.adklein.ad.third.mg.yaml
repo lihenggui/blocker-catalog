@@ -1,0 +1,16 @@
+id: com.iusmob.adklein.ad.third.mg
+name: MG Ads SDK
+category: advertising
+components:
+  com.mgmi.notification.NotificationReceiver: null
+  com.mgmi.notification.NotificationTempActivity: null
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad.third:mg:
+      - 2.1.0
+    allOf:
+    - class:com.mgmi.ssp.MGTVAdFactory
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mgmi/ssp/MGTVAdFactory;->init(Landroid/app/Application;Ljava/lang/String;)V

@@ -1,0 +1,22 @@
+id: com.myadsget.incentive.sdk
+name: Incentive SDK
+category: advertising
+components:
+  com.incentive.common.CPIAliveActivity: null
+  com.incentive.common.CPIOnePixelActivity: null
+  com.incentive.cpi.receiver.CPIReceiver: null
+  com.incentive.download.service.DownloadService: null
+  com.incentive.install.AdAppOperator: null
+variants:
+  standard:
+    sources:
+      com.myadsget:incentive-sdk:
+      - 1.0.0.1
+      - 1.1.0.1
+    allOf:
+    - class:com.incentive.api.IncentiveSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;Lcom/incentive/base/SdkCommonSettings;)V

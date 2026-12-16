@@ -28,8 +28,7 @@
         "25.1.2": "3966fd25ead2790b9d0bcbbf2a9a9be7a76a28c4847700f7071cedaecf5f18f6",
         "25.1.3": "cabf7ad0610e41777b1e79f1c0b76073f1a1b372aa9ff83007627860cb8dcf15",
         "26.0.0": "6677d405b84c38729bbca87059a4ae4b1ae1913ad8e6c5dc6d549aefbd526cac",
-        "26.0.1": "2f9b97a0f5646d428d53fef82e4ec9568af6bbe3f7c3e4299f399a8751dbef44",
-        "26.0.2": "5d5e60fe3415614efa85054c5216d31918102d54d6e98b2707a0a86b9a451497"
+        "26.0.1": "2f9b97a0f5646d428d53fef82e4ec9568af6bbe3f7c3e4299f399a8751dbef44"
       },
       "behaviorByVersion": {
         "23.3.0": {
@@ -311,21 +310,37 @@
               ]
             }
           ]
-        },
-        "26.0.2": {
-          "classes": {
-            "com.google.firebase.messaging.MessagingAnalytics": "6be3a09391744c3416adc457e7741e43fb727c729ffbac3920030cf0c6b5cd88"
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/google/firebase/messaging/MessagingAnalytics;->logToScion(Ljava/lang/String;Landroid/os/Bundle;)V",
-                "Lcom/google/firebase/analytics/connector/AnalyticsConnector;->logEvent(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "com.google.firebase:firebase-messaging",
+      "namespace": "com.google.firebase.messaging",
+      "declarations": [
+        "class:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+        "class:com.google.firebase.messaging.SendException",
+        "registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+      ],
+      "components": [
+        "component:receiver:com.google.firebase.iid.FirebaseInstanceIdReceiver",
+        "component:service:com.google.firebase.messaging.FirebaseMessagingService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.firebase.messaging.MessagingAnalytics": "6be3a09391744c3416adc457e7741e43fb727c729ffbac3920030cf0c6b5cd88"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/google/firebase/messaging/MessagingAnalytics;->logToScion(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/google/firebase/analytics/connector/AnalyticsConnector;->logEvent(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "26.0.2": "5d5e60fe3415614efa85054c5216d31918102d54d6e98b2707a0a86b9a451497"
       }
     }
   ]

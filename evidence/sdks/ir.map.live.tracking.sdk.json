@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "module": "ir.map:live-tracking-sdk",
+      "namespace": "ir.map.tracker",
+      "declarations": [
+        "class:ir.map.tracker.Publisher",
+        "instance:Lir/map/tracker/Publisher;->start()V",
+        "instance:Lir/map/tracker/Publisher;->start(I)V"
+      ],
+      "components": [
+        "component:receiver:ir.map.tracker.Publisher$LiveBroadcastReceiver",
+        "component:service:ir.map.tracker.PublisherService"
+      ],
+      "versions": {
+        "1.0.2": "2c79371950b3ad641dceea98deb691d7b5134396d64354b35d193365ba16397a"
+      }
+    }
+  ]
+}

@@ -26,6 +26,9 @@ CALL = re.compile(rf"L{NAME}(?:/{NAME})+;->({NAME}|<init>|<clinit>)\(([^()]*)\)(
 KOTLIN_DEFAULT_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PLATFORM_PREFIXES = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")
+GENERIC_GROUPS = {
+    "com.github", "io.github", "com.gitlab", "io.gitlab", "com.bitbucket", "io.bitbucket", "net.sf",
+}
 COMPONENTS = {"activity", "service", "receiver", "provider"}
 ROUTES = {"automatic", "deferred", "explicit"}
 CAPABILITY_FILTERS = {
@@ -375,6 +378,26 @@ def read_evidence(path):
     return records
 
 
+def _group_anchored(module, ref, record, all_of):
+    if not all(fact.startswith("class:") for fact in all_of):
+        return False
+    group = ref.split(":", 1)[0]
+    if not CLASS.fullmatch(group) or group in GENERIC_GROUPS or (group + ".").startswith(PLATFORM_PREFIXES):
+        return False
+    prefix = group + "."
+    namespace = record["namespace"]
+    if namespace != group and not namespace.startswith(prefix):
+        return False
+    markers = {owner_class(fact) for fact in all_of}
+    if not all(name.startswith(prefix) for name in markers):
+        return False
+    exclusive = module.get("components", {})
+    return any(
+        (name := owner_class(fact)) in exclusive and name not in markers and name.startswith(prefix)
+        for fact in record.get("components", [])
+    )
+
+
 def verify_evidence(module, records):
     """Check the saved declarations without downloading the original AARs."""
     requested = requirements(module)
@@ -407,7 +430,7 @@ def verify_evidence(module, records):
     for item in module["variants"].values():
         all_of = tuple(item["allOf"])
         for ref in source_refs(item["sources"]):
-            if (ref.split("@", 1)[0], all_of) not in anchored:
+            if (ref.split("@", 1)[0], all_of) not in anchored and not _group_anchored(module, ref, records[ref], all_of):
                 identities.setdefault(ref, set()).update(all_of)
     for ref, facts in requested.items():
         record = records[ref]

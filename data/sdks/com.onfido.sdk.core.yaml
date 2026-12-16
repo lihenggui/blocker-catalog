@@ -1,0 +1,16 @@
+id: com.onfido.sdk.core
+name: Onfido Core SDK
+category: identity-verification
+additionalPackages:
+- com.onfido.sdk
+- com.onfido.sdk.api
+components:
+  com.onfido.sdk.OnfidoChannelService: null
+  com.onfido.sdk.SdkActivity: null
+variants:
+  standard:
+    sources:
+      com.onfido.sdk:core:
+      - 0.1.3-beta1
+    allOf:
+    - class:com.onfido.sdk.api.OnfidoApi

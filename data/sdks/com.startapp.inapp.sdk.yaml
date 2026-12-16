@@ -1,0 +1,45 @@
+id: com.startapp.inapp.sdk
+name: Start.io Ads
+category: advertising
+additionalPackages:
+- com.startapp.sdk.ads.interstitials
+- com.startapp.sdk.ads.list3d
+- com.startapp.sdk.adsbase
+- com.startapp.sdk.adsbase.consent
+- com.startapp.sdk.adsbase.remoteconfig
+- com.startapp.sdk.cachedservice
+- com.startapp.sdk.jobs
+components:
+  com.startapp.sdk.ads.interstitials.OverlayActivity: null
+  com.startapp.sdk.ads.list3d.List3DActivity: null
+  com.startapp.sdk.adsbase.StartAppInitProvider: null
+  com.startapp.sdk.adsbase.consent.ConsentActivity: null
+  com.startapp.sdk.adsbase.remoteconfig.BootCompleteListener: null
+  com.startapp.sdk.cachedservice.BackgroundService: null
+  com.startapp.sdk.jobs.SchedulerService: null
+variants:
+  standard:
+    sources:
+      com.startapp:inapp-sdk:
+      - 5.4.0
+    allOf:
+    - class:com.startapp.sdk.adsbase.StartAppSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.startapp.sdk.adsbase.StartAppInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Z)V

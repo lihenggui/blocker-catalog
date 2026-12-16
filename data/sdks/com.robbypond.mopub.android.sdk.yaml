@@ -10,7 +10,40 @@ capabilities:
   - class:com.mopub.mobileads.CustomEventInterstitialAdapter
 additionalPackages:
 - com.mopub.common
+- com.mopub.common.privacy
+- com.mopub.mobileads
+components:
+  com.mopub.common.MoPubBrowser: null
+  com.mopub.common.privacy.ConsentDialogActivity: null
+  com.mopub.mobileads.MoPubActivity: null
+  com.mopub.mobileads.MoPubFullscreenActivity: null
+  com.mopub.mobileads.MraidActivity: null
+  com.mopub.mobileads.MraidVideoPlayerActivity: null
+  com.mopub.mobileads.RewardedMraidActivity: null
 variants:
+  api-3935046ed6:
+    sources:
+      com.mopub:mopub-sdk-base:
+      - 5.15.0
+    allOf:
+    - class:com.mopub.mobileads.MoPubView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mopub/common/MoPub;->initializeSdk(Landroid/content/Context;Lcom/mopub/common/SdkConfiguration;Lcom/mopub/common/SdkInitializationListener;)V
+  interstitial:
+    sources:
+      com.mopub:mopub-sdk-fullscreen:
+      - 5.18.0
+      com.mopub:mopub-sdk-interstitial:
+      - 5.12.0
+    allOf:
+    - class:com.mopub.mobileads.MoPubInterstitial
+  rewarded:
+    sources:
+      com.mopub:mopub-sdk-rewardedvideo:
+      - 5.12.0
+    allOf:
+    - class:com.mopub.mobileads.MoPubRewardedVideo
   standard:
     sources:
       com.robbypond:mopub-android-sdk:

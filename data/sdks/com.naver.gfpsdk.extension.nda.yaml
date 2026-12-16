@@ -1,0 +1,23 @@
+id: com.naver.gfpsdk.extension.nda
+name: Naver NDA Extension
+category: advertising
+additionalPackages:
+- com.naver.gfpsdk.internal.provider.fullscreen
+- com.naver.gfpsdk.provider
+- com.naver.gfpsdk.provider.mraid
+components:
+  com.naver.gfpsdk.internal.provider.fullscreen.FullScreenActivity: null
+  com.naver.gfpsdk.provider.mraid.NdaMraidActivity: null
+variants:
+  api-dd7c60962f:
+    sources:
+      com.naver.gfpsdk:nam-nda:
+      - 7.9.0
+    allOf:
+    - class:com.naver.gfpsdk.provider.NdaNativeNormalApi
+  api-f078cca7fd:
+    sources:
+      com.naver.gfpsdk:extension-nda:
+      - 4.3.0-beta.1
+    allOf:
+    - class:com.naver.gfpsdk.provider.NdaNativeApi

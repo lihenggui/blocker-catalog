@@ -28,7 +28,27 @@
         "0.1.186-huawei-notify-support-v181-sdk-26": "c14c8ec0ce7119c9cfe2830308cbc04389b3a9b403b9cd748d07c09271532471",
         "0.1.186-huawei-notify-support-v182-sdk-26": "3b238511045834ba304646503800bdf30f261d680ea95aa1efec717c21c33984",
         "0.1.186-huawei-notify-support-v184-sdk-26": "1f55506450dbf8be2a71e9927f4e56a07b0ccbf6cca545c8a9e08645742f9f2e",
-        "0.1.186-huawei-notify-support-v185-sdk-26": "484b8e7a8d9030d3fc6f1af09e3f47293289566900a0841175149fd11516e2f2",
+        "0.1.186-huawei-notify-support-v185-sdk-26": "484b8e7a8d9030d3fc6f1af09e3f47293289566900a0841175149fd11516e2f2"
+      }
+    },
+    {
+      "module": "ru.mail:notify-core",
+      "namespace": "ru.mail.notify.core",
+      "declarations": [
+        "class:ru.mail.notify.core.api.ApiManager"
+      ],
+      "components": [
+        "component:receiver:ru.mail.notify.core.utils.AlarmReceiver",
+        "component:receiver:ru.mail.notify.core.utils.TimeChangeReceiver",
+        "component:receiver:ru.mail.notify.core.utils.network.NetworkStateReceiver",
+        "component:service:ru.mail.notify.core.gcm.GcmProcessService",
+        "component:service:ru.mail.notify.core.gcm.HcmMessageHandlerService",
+        "component:service:ru.mail.notify.core.utils.IntentProcessJobService",
+        "component:service:ru.mail.notify.core.utils.IntentProcessService",
+        "component:service:ru.mail.notify.core.utils.VerificationJobService",
+        "component:service:ru.mail.notify.core.utils.VerificationService"
+      ],
+      "versions": {
         "0.1.186-huawei-notify-support-v188-sdk-26": "d7442f32fc4cf20daeed5fe4ca56021727a6de7d2a083b6b2a97462335ad97e3"
       }
     }

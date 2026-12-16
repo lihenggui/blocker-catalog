@@ -1,0 +1,18 @@
+id: ir.map.live.tracking.sdk
+name: IR Map Live Tracking SDK
+category: location-tracking
+components:
+  ir.map.tracker.Publisher$LiveBroadcastReceiver: null
+  ir.map.tracker.PublisherService: null
+variants:
+  standard:
+    sources:
+      ir.map:live-tracking-sdk:
+      - 1.0.2
+    allOf:
+    - class:ir.map.tracker.Publisher
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/map/tracker/Publisher;->start()V
+    - route: explicit
+      entryPoint: instance:Lir/map/tracker/Publisher;->start(I)V

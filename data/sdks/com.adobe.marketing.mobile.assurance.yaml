@@ -1,7 +1,11 @@
 id: com.adobe.marketing.mobile.assurance
 name: Adobe Assurance
 category: analytics
+additionalPackages:
+- com.adobe.marketing.mobile
 components:
+  com.adobe.marketing.mobile.AssuranceErrorDisplayActivity: null
+  com.adobe.marketing.mobile.AssuranceFullScreenTakeoverActivity: null
   com.adobe.marketing.mobile.assurance.AssuranceErrorDisplayActivity: null
   com.adobe.marketing.mobile.assurance.AssuranceFullScreenTakeoverActivity: null
   com.adobe.marketing.mobile.assurance.AssuranceQuickConnectActivity: null
@@ -19,6 +23,15 @@ variants:
       - 2.2.2
     allOf:
     - class:com.adobe.marketing.mobile.assurance.AssuranceExtension
+  api-56a0ef072c:
+    sources:
+      com.adobe.marketing.mobile:assurance:
+      - 1.0.4
+    allOf:
+    - class:com.adobe.marketing.mobile.Assurance
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Assurance;->registerExtension()Z
   api-69a73c3511:
     sources:
       com.adobe.marketing.mobile:assurance:

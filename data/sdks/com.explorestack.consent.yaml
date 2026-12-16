@@ -1,0 +1,15 @@
+id: com.explorestack.consent
+name: ExploreStack Consent SDK
+category: consent-management
+additionalPackages:
+- com.explorestack.consent
+- com.explorestack.consent.activity
+components:
+  com.explorestack.consent.activity.ConsentFormActivity: null
+variants:
+  standard:
+    sources:
+      com.explorestack:consent:
+      - 1.0.5
+    allOf:
+    - class:com.explorestack.consent.ConsentManager

@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "module": "com.myadsget:incentive-sdk",
+      "namespace": "com.incentive",
+      "declarations": [
+        "class:com.incentive.api.IncentiveSDK",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;Lcom/incentive/base/SdkCommonSettings;)V"
+      ],
+      "components": [
+        "component:activity:com.incentive.common.CPIAliveActivity",
+        "component:activity:com.incentive.install.AdAppOperator",
+        "component:receiver:com.incentive.cpi.receiver.CPIReceiver",
+        "component:service:com.incentive.download.service.DownloadService"
+      ],
+      "versions": {
+        "1.0.0.1": "d8a0736bc15aaee540a6f442cb1d0475ed97745e57682ee9120ce31a912207bd"
+      }
+    },
+    {
+      "module": "com.myadsget:incentive-sdk",
+      "namespace": "com.incentive",
+      "declarations": [
+        "class:com.incentive.api.IncentiveSDK",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;Lcom/incentive/base/SdkCommonSettings;)V"
+      ],
+      "components": [
+        "component:activity:com.incentive.common.CPIOnePixelActivity",
+        "component:activity:com.incentive.install.AdAppOperator",
+        "component:receiver:com.incentive.cpi.receiver.CPIReceiver",
+        "component:service:com.incentive.download.service.DownloadService"
+      ],
+      "versions": {
+        "1.1.0.1": "d37a8d0766d9a3054f19e94f10e8a489886594b9c3f50605819bd3adde72355f"
+      }
+    }
+  ]
+}

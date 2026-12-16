@@ -1,0 +1,14 @@
+id: com.leanplum.leanplum.mipush
+name: Leanplum Mi Push
+category: push-notifications
+additionalPackages:
+- com.leanplum
+components:
+  com.leanplum.LeanplumMiPushMessageReceiver: null
+variants:
+  standard:
+    sources:
+      com.leanplum:leanplum-mipush:
+      - 7.4.1
+    allOf:
+    - class:com.leanplum.LeanplumMiPushProvider
