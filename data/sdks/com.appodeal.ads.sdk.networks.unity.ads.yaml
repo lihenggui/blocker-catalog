@@ -1,6 +1,16 @@
 id: com.appodeal.ads.sdk.networks.unity.ads
 name: Unity Ads Adapter (Appodeal)
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.unityads.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.unityads.rewarded_video.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.unityads.video.a
 variants:
   standard:
     sources:

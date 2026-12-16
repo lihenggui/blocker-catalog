@@ -1,6 +1,12 @@
 id: com.tradplusad.sigmob.ads
 name: Sigmob
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.sigmob.windad.newInterstitial.WindNewInterstitialAd
+additionalPackages:
+- com.sigmob.windad.newInterstitial
 components:
   com.sigmob.sdk.SigmobFileProvider: null
   com.sigmob.sdk.base.PrivacyQueryActivity: null

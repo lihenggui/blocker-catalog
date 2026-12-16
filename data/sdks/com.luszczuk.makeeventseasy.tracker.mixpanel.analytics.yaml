@@ -1,6 +1,10 @@
 id: com.luszczuk.makeeventseasy.tracker.mixpanel.analytics
 name: Make Events Easy Mixpanel Analytics Tracker
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.luszczuk.makeeventseasy.mixpanel.MixpanelAnalyticsEventTracker
 variants:
   standard:
     sources:

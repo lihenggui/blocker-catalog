@@ -1,6 +1,10 @@
 id: screeb.survey
 name: Screeb Survey
 category: surveys
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:app.screeb.sdk.Screeb
 components:
   app.screeb.sdk.ScreebFilePickerActivity: null
   app.screeb.sdk.ScreebInitProvider: null

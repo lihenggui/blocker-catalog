@@ -1,6 +1,13 @@
 id: com.paltabrain.analytics
 name: Palta Analytics
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.paltabrain.PaltaAnalytics
+- kind: behavior-analytics
+  allOf:
+  - class:com.paltabrain.PaltaAnalytics
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.batch.android.google.analytics.dispatcher
 name: Batch Google Analytics Dispatcher
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.googleanalytics.GoogleAnalyticsDispatcher
 variants:
   standard:
     sources:

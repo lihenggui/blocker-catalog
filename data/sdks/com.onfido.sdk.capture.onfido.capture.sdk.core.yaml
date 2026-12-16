@@ -1,11 +1,21 @@
 id: com.onfido.sdk.capture.onfido.capture.sdk.core
 name: Onfido SDK
 category: identity
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl
 components:
   com.onfido.android.sdk.capture.core.CoreActivity: null
+  com.onfido.android.sdk.capture.ui.CrashHandlerService: null
+  com.onfido.android.sdk.capture.ui.MainProcessStarterService: null
   com.onfido.android.sdk.capture.ui.OnfidoActivity: null
   com.onfido.android.sdk.capture.ui.OnfidoSplashActivity: null
+  com.onfido.android.sdk.capture.ui.OnfidoStarterService: null
   com.onfido.android.sdk.capture.ui.camera.CaptureActivity: null
+  com.onfido.android.sdk.capture.utils.OnfidoProcessMlKitProvider: null
+  com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider: null
+  com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal: null
 variants:
   standard:
     sources:

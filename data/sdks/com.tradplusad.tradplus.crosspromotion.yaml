@@ -1,6 +1,12 @@
 id: com.tradplusad.tradplus.crosspromotion
 name: TradPlus Cross Promotion
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.network.CPADInterstitialAdapter
+additionalPackages:
+- com.tradplus.ads.network
 components:
   com.tradplus.crosspro.ui.ApkConfirmDialogActivity: null
   com.tradplus.crosspro.ui.ApkConfirmDialogCNActivity: null

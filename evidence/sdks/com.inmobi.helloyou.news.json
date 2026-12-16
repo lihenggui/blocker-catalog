@@ -4,7 +4,14 @@
       "module": "com.inmobi.helloyou:news",
       "namespace": "com.inmobi.helloyou",
       "declarations": [
-        "class:com.inmobi.helloyou.SwishNewsSDK"
+        "class:com.inmobi.helloyou.SwishNewsSDK",
+        "instance:Lcom/inmobi/helloyou/SwishNewsSDK;->init(Landroid/app/Application;Ljava/lang/String;Lcom/inmobi/analytics/moengage/MoEngageNotification;Ljava/lang/String;Lcom/inmobi/contractinterfaces/HelloYouCallback;Lcom/inmobi/contractinterfaces/PrivacyDialogListener;Lcom/inmobi/contractinterfaces/CountryCallback;Lcom/inmobi/contractinterfaces/WidgetCallbacks;Z)V"
+      ],
+      "components": [
+        "component:activity:com.inmobi.helloyou.news.NewsBingeActivity",
+        "component:activity:com.inmobi.helloyou.news.NewsListActivity",
+        "component:activity:com.inmobi.helloyou.news.ReadActivity",
+        "component:receiver:com.inmobi.helloyou.widget.HelloYouWidgetProvider"
       ],
       "behavior": {
         "classes": {

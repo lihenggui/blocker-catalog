@@ -1,6 +1,12 @@
 id: com.urbanairship.android.urbanairship.automation
 name: Airship Automation
 category: marketing-automation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.urbanairship.iam.analytics.InAppMessageAnalytics
+additionalPackages:
+- com.urbanairship.iam.analytics
 variants:
   standard:
     sources:

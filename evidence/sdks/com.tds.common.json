@@ -9,6 +9,23 @@
         "class:com.tds.common.bridge.IBridgeService",
         "method:Lcom/tds/common/TapCommon;->init(Lcom/tds/common/entities/TapConfig;)V"
       ],
+      "components": [
+        "component:provider:com.tds.common.provider.CurrentConfigProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tds.common.tracker.TdsTrackerManager": "34ff0e6c759bf993b0157e73447a77a693fa13141b275682bbb360a663edd8e8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tds/common/tracker/TdsTrackerManager;->track()V",
+              "Lcom/tds/common/tracker/TdsTracker;->track(Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.28.3": "425cb1bae06dfabcd01e87591ceb6265fbc2aa0224d7926933ab87a67cff092e"
       }

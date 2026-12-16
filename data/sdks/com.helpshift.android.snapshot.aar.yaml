@@ -9,13 +9,23 @@ capabilities:
   allOf:
   - class:com.helpshift.support.fragments.SupportFragment
 components:
+  com.helpshift.campaigns.activities.NotificationActivity: null
+  com.helpshift.campaigns.activities.ParentActivity: null
+  com.helpshift.campaigns.services.NotificationService: null
   com.helpshift.support.HSConversation: null
   com.helpshift.support.HSFaqs: null
   com.helpshift.support.HSQuestion: null
   com.helpshift.support.HSQuestionsList: null
+  com.helpshift.support.HSRetryService: null
+  com.helpshift.support.HSReview: null
   com.helpshift.support.HSSection: null
+  com.helpshift.support.HSService: null
   com.helpshift.support.ScreenshotPreviewActivity: null
   com.helpshift.support.SearchResultActivity: null
+  com.helpshift.support.activities.ParentActivity: null
+  com.helpshift.support.providers.HelpshiftFileProvider: null
+  com.helpshift.supportCampaigns.NotificationActivity: null
+  com.helpshift.supportCampaigns.util.NotificationService: null
 variants:
   api-83490015bc:
     sources:
@@ -25,12 +35,18 @@ variants:
       - 7.6.3-java7
     allOf:
     - class:com.helpshift.faq.FaqCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Core;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
   api-99410e2c57:
     sources:
       com.helpshift:android-helpshift-withCampaigns-aar-java7:
       - 7.6.3-withCampaigns-java7
     allOf:
     - class:com.helpshift.CoreApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Core;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
   api-d27b383fec:
     sources:
       com.helpshift:android-helpshift-aar:
@@ -111,6 +127,9 @@ variants:
       - 7.9.2-withCampaigns
     allOf:
     - class:com.helpshift.Core
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Core;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.helpshift:android-snapshot-aar:
@@ -119,3 +138,6 @@ variants:
       - 4.2.0
     allOf:
     - class:com.helpshift.support.HSService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Core;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,6 +1,10 @@
 id: com.cashfree.pg.ui
 name: Cashfree PG UI
 category: payments
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cashfree.pg.ui.hidden.checkout.CashfreeNativeCheckoutActivity
 components:
   com.cashfree.pg.ui.hidden.checkout.CashfreeNativeCheckoutActivity: null
   com.cashfree.pg.ui.hidden.seamless.CFDropSeamlessActivity: null
@@ -31,3 +35,6 @@ variants:
     allOf:
     - class:com.cashfree.pg.ui.api.CFNativePaymentService
     - class:com.cashfree.pg.ui.api.CFPaymentComponent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/cashfree/pg/ui/api/CFNativePaymentService;->initialize(Landroid/content/Context;)V

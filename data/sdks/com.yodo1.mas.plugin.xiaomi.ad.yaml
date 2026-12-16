@@ -1,6 +1,16 @@
 id: com.yodo1.mas.plugin.xiaomi.ad
 name: MiMo Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.xiaomi.ad.mediation.jingdong.JingdongAdBannerNewAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.xiaomi.ad.mediation.toutiao.ToutiaoAdSplashAdapter
+additionalPackages:
+- com.xiaomi.ad.mediation.jingdong
+- com.xiaomi.ad.mediation.toutiao
 variants:
   standard:
     sources:

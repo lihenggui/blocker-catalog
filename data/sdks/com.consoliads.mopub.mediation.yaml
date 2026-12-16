@@ -16,3 +16,6 @@ variants:
       - v5.18.0-1.0
     allOf:
     - class:com.consoliads.mediation.mopub.CAMopubManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/mopub/CAMopubManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

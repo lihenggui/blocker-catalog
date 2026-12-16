@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.adjust
 name: Segment Adjust Destination
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.adjust.AdjustDestination
 variants:
   standard:
     sources:

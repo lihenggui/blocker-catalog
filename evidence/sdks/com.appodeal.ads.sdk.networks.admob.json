@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.appodeal.ads.adapters.admob.AdmobNetwork"
       ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.admob.banner.UnifiedAdmobBanner": "3dfb234660772058af73c572d7e8f09afbc4d885944a9077a4028c81d1e53a17",
+          "com.appodeal.ads.adapters.admob.native_ad.UnifiedAdmobNative": "d1f41724fb522a7891add7e534cee14acfef02c090b3fc13143d06c96f71f1f9"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/admob/banner/UnifiedAdmobBanner;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedBannerParams;Lcom/appodeal/ads/adapters/admob/unified/UnifiedAdmobRequestParams;Lcom/appodeal/ads/unified/UnifiedBannerCallback;)V",
+              "Lcom/google/android/gms/ads/BaseAdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/admob/native_ad/UnifiedAdmobNative;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedNativeParams;Lcom/appodeal/ads/adapters/admob/unified/UnifiedAdmobRequestParams;Lcom/appodeal/ads/unified/UnifiedNativeCallback;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.1.1": "bf86cd6bd41c3386448b87470322d64536637ddb3fa29dc5e4027f213e62c33c"
       }

@@ -5,6 +5,10 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.inmobi.games.utils.AnalyticsHelperKt
+components:
+  com.inmobi.games.GamesMainActivity: null
+  com.inmobi.games.view.gameplay.GamePlayActivity: null
+  com.inmobi.games.view.storyfullscreen.GamesStoriesDisplayActivity: null
 variants:
   standard:
     sources:
@@ -12,3 +16,6 @@ variants:
       - 9.0.1
     allOf:
     - class:com.inmobi.games.SwishGamesSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/games/SwishGamesSDK;->init(Landroid/app/Application;Ljava/lang/String;Lcom/inmobi/analytics/moengage/MoEngageNotification;Ljava/lang/String;Lcom/inmobi/contractinterfaces/HelloYouCallback;Lcom/inmobi/contractinterfaces/PrivacyDialogListener;Z)V

@@ -5,6 +5,9 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:org.bidon.inmobi.impl.InmobiBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.inmobi.impl.InmobiBannerImpl
 variants:
   standard:
     sources:
@@ -12,3 +15,6 @@ variants:
       - 11.4.1.0
     allOf:
     - class:org.bidon.inmobi.InmobiAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/inmobi/InmobiAdapter;->init(Landroid/content/Context;Lorg/bidon/inmobi/InmobiParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

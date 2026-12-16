@@ -1,6 +1,10 @@
 id: org.bidon.bigoads.adapter
 name: Bidon Bigo Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.bigoads.impl.BigoAdsBannerImpl
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 6.1.0.0
     allOf:
     - class:org.bidon.bigoads.BigoAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/bigoads/BigoAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/bigoads/BigoAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

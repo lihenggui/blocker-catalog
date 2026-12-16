@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.batch.android.dispatcher.googleanalytics.GoogleAnalyticsDispatcher"
       ],
+      "behavior": {
+        "classes": {
+          "com.batch.android.dispatcher.googleanalytics.GoogleAnalyticsDispatcher": "39fa5755cb5b135539492f224938856413f1e5c1da28839723039d1c1a70f005"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/batch/android/dispatcher/googleanalytics/GoogleAnalyticsDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+              "Lcom/google/android/gms/analytics/Tracker;->send(Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "6c4779bd7961b2a8c5f78380b7c691574c0ba82cde743de5a6a9fbda8639fc42"
       }

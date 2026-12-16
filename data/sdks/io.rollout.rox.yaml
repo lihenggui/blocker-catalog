@@ -1,6 +1,16 @@
 id: io.rollout.rox
 name: Rox
 category: feature-flags
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.rollout.analytics.AnalyticsReporting$2
+additionalPackages:
+- io.rollout.analytics
+components:
+  io.rollout.android.activities.FlagsListActivity: null
+  io.rollout.android.activities.TargetGroupDialogActivity: null
+  io.rollout.android.activities.TestDeviceDialogActivity: null
 variants:
   standard:
     sources:

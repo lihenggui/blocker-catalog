@@ -6,8 +6,48 @@
       "declarations": [
         "class:com.complycube.sdk.ComplyCubeSdk"
       ],
+      "components": [
+        "component:activity:com.complycube.sdk.presentation.MainSdkActivity",
+        "component:provider:com.complycube.sdk.SdkInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
+          "com.complycube.sdk.presentation.common.D": "59c92884c8594db6dbed68298ed2bb0980941c923a93939abf5f813dfecf40b2",
+          "com.complycube.sdk.presentation.common.E": "459b380cc5374a1cd21da961c62fe00b72b2b4df4ef837f230870861bf0eb37a",
+          "com.complycube.sdk.presentation.common.K": null,
+          "com.complycube.sdk.presentation.document.g2": null,
+          "com.complycube.sdk.presentation.eid.g": "b8b688e888baf14615533263cd09d7d5f316f984138c934e5446d6dfff71c45f",
+          "com.complycube.sdk.presentation.proofofaddress.t1": "42b9ac0ba36930585e6891edb2bc8ff02aa7fe6267f9f478abd291237ab3b385",
+          "com.complycube.sdk.w0": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/complycube/sdk/presentation/eid/g;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/complycube/sdk/presentation/common/D;->a(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
+              "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
-        "1.4.11": "c437288eed8f5de8e025bc4773001fa486208408cc539c3da7f0ff01200ba8f2",
+        "1.4.11": "c437288eed8f5de8e025bc4773001fa486208408cc539c3da7f0ff01200ba8f2"
+      }
+    },
+    {
+      "module": "com.complycube:complycube-sdk",
+      "namespace": "com.complycube.sdk",
+      "declarations": [
+        "class:com.complycube.sdk.ComplyCubeSdk"
+      ],
+      "components": [
+        "component:activity:com.complycube.sdk.presentation.MainSdkActivity",
+        "component:activity:com.complycube.sdk.presentation.eid.EidAuthActivity",
+        "component:provider:com.complycube.sdk.SdkInitializer"
+      ],
+      "versions": {
         "1.4.23": "dc73473422e96bb30cea7f8d423ce48d60190e33d4faadc8fa50d6c0e59da477",
         "1.4.24": "fbaefbb023a4f695a42d5dd4975fe18838ac3af35606ff3c128a7edfaa5dde55",
         "1.4.25": "c257a33f0de2ca19c780061256fd179d24e38e9904f4411202ad09a9dee4c6e7",
@@ -26,32 +66,9 @@
         "1.7.0": "4aebae8f11b495463644af90737fc92b422c87625eda9c2628bcf46eb20a3ee3",
         "1.7.1": "11297d4fbb5d852c7450745ba0a4f4f9581efc6a6d416a2c795feed042d8adb0",
         "1.7.2": "d96a8f8f627f5bdf8cbc07420ec6386cb5c64c53691a569aa30128d1f1867bbb",
-        "1.8.0": "06f01375314a640eaca66198abb7c5e98a5f1f8d8f98bb4007bc0608a06ced9d",
-        "1.8.1": "1b791cf3696d0e13bded838665b9f72c5489f0057155969bc59acff64c5eaea0"
+        "1.8.0": "06f01375314a640eaca66198abb7c5e98a5f1f8d8f98bb4007bc0608a06ced9d"
       },
       "behaviorByVersion": {
-        "1.4.11": {
-          "classes": {
-            "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
-            "com.complycube.sdk.presentation.common.D": "59c92884c8594db6dbed68298ed2bb0980941c923a93939abf5f813dfecf40b2",
-            "com.complycube.sdk.presentation.common.E": "459b380cc5374a1cd21da961c62fe00b72b2b4df4ef837f230870861bf0eb37a",
-            "com.complycube.sdk.presentation.common.K": null,
-            "com.complycube.sdk.presentation.document.g2": null,
-            "com.complycube.sdk.presentation.eid.g": "b8b688e888baf14615533263cd09d7d5f316f984138c934e5446d6dfff71c45f",
-            "com.complycube.sdk.presentation.proofofaddress.t1": "42b9ac0ba36930585e6891edb2bc8ff02aa7fe6267f9f478abd291237ab3b385",
-            "com.complycube.sdk.w0": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/complycube/sdk/presentation/eid/g;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-                "Lcom/complycube/sdk/presentation/common/D;->a(Lcom/complycube/sdk/analytics/AnalyticsEvent;)V",
-                "Lcom/segment/analytics/Analytics;->track(Ljava/lang/String;)V"
-              ]
-            }
-          ]
-        },
         "1.4.23": {
           "classes": {
             "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
@@ -334,20 +351,36 @@
             "com.complycube.sdk.w0": null
           },
           "paths": []
-        },
-        "1.8.1": {
-          "classes": {
-            "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
-            "com.complycube.sdk.presentation.common.D": "9291a228b34f2eb3e85e779d17ab0e666966a46c106a4649fc37031ff6e4083a",
-            "com.complycube.sdk.presentation.common.E": "34781494a4c0c72dd24f897bd963163cb4f0209721785bac3f9230417e3dca40",
-            "com.complycube.sdk.presentation.common.K": "d16e04c07b717f3ebf6e030e9492d8430a29ca689b2edccc32f95135f45078da",
-            "com.complycube.sdk.presentation.document.g2": null,
-            "com.complycube.sdk.presentation.eid.g": null,
-            "com.complycube.sdk.presentation.proofofaddress.t1": null,
-            "com.complycube.sdk.w0": null
-          },
-          "paths": []
         }
+      }
+    },
+    {
+      "module": "com.complycube:complycube-sdk",
+      "namespace": "com.complycube.sdk",
+      "declarations": [
+        "class:com.complycube.sdk.ComplyCubeSdk"
+      ],
+      "components": [
+        "component:activity:com.complycube.sdk.presentation.MainSdkActivity",
+        "component:activity:com.complycube.sdk.presentation.eid.EidAuthActivity",
+        "component:activity:com.complycube.sdk.presentation.eid.EidRedirectReceiverActivity",
+        "component:provider:com.complycube.sdk.SdkInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.complycube.sdk.presentation.common.BaseSdkViewModel": null,
+          "com.complycube.sdk.presentation.common.D": "9291a228b34f2eb3e85e779d17ab0e666966a46c106a4649fc37031ff6e4083a",
+          "com.complycube.sdk.presentation.common.E": "34781494a4c0c72dd24f897bd963163cb4f0209721785bac3f9230417e3dca40",
+          "com.complycube.sdk.presentation.common.K": "d16e04c07b717f3ebf6e030e9492d8430a29ca689b2edccc32f95135f45078da",
+          "com.complycube.sdk.presentation.document.g2": null,
+          "com.complycube.sdk.presentation.eid.g": null,
+          "com.complycube.sdk.presentation.proofofaddress.t1": null,
+          "com.complycube.sdk.w0": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.8.1": "1b791cf3696d0e13bded838665b9f72c5489f0057155969bc59acff64c5eaea0"
       }
     },
     {
@@ -355,6 +388,10 @@
       "namespace": "com.complycube.sdk",
       "declarations": [
         "class:com.complycube.sdk.ComplyCubeSdk"
+      ],
+      "components": [
+        "component:activity:com.complycube.sdk.presentation.MainSdkActivity",
+        "component:provider:com.complycube.sdk.SdkInitializer"
       ],
       "versions": {
         "1.1.5": "11a42a7f9fa867ca1eb5ebf58720b4eb56b463b7e890d60f03f0270f58f6e3ac",

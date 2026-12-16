@@ -17,3 +17,6 @@ variants:
       - v6.12.0-1.0
     allOf:
     - class:com.consoliads.mediation.vungle.CAVungleManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/vungle/CAVungleManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

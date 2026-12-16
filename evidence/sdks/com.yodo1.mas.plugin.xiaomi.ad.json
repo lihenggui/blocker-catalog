@@ -7,6 +7,28 @@
         "class:com.xiaomi.ad.mediation.mimonew.MiMoNewSdk",
         "method:Lcom/xiaomi/ad/mediation/mimonew/MiMoNewSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/ad/mediation/mimonew/MIMOAdSdkConfig;Lcom/xiaomi/ad/mediation/internal/config/IMediationConfigInitListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.xiaomi.ad.mediation.jingdong.JingdongAdBannerNewAdapter": "9fffd153090e704402cd272dc550449f46ca7cbcb0f2118f62ce4b758dd48c2d",
+          "com.xiaomi.ad.mediation.toutiao.ToutiaoAdSplashAdapter": "ffc93e6859e125d24ecafdc48a2deac57e4be1a9a6dda44fd8f1923b9031fcb5"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/xiaomi/ad/mediation/jingdong/JingdongAdBannerNewAdapter;->loadBannerAd(Lcom/xiaomi/ad/mediation/internal/loader/AdInternalConfig;)V",
+              "Lcom/jd/ad/sdk/banner/JADBanner;->loadAd(Lcom/jd/ad/sdk/banner/JADBannerListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/xiaomi/ad/mediation/toutiao/ToutiaoAdSplashAdapter;->loadSplashAd(Lcom/xiaomi/ad/mediation/internal/loader/AdInternalConfig;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$SplashAdListener;I)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.9.0": "dc22e7390ae3641b624b741634b8cfc8b5952d11915e7efaf239e3c30d785db4"
       }

@@ -14,3 +14,8 @@ variants:
       - 6.0.2
     allOf:
     - class:com.tjek.sdk.TjekSDK
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.tjek.sdk.TjekSDKInitializer
+    - route: explicit
+      entryPoint: instance:Lcom/tjek/sdk/TjekSDK;->initialize(Landroid/content/Context;)Lcom/tjek/sdk/TjekSDK;

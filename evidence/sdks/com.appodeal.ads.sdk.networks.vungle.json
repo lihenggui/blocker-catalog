@@ -6,6 +6,44 @@
       "declarations": [
         "class:com.appodeal.ads.adapters.vungle.VungleNetwork"
       ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.vungle.banner.a": "195d2fdfc9ee9a7a9d5b20c1699a43c519eba812514fc786a19ea24e561065fa",
+          "com.appodeal.ads.adapters.vungle.mrec.a": "75c92926914372eae1c641e316bb985d60778f3253fcd28ca5083c6f89d447df",
+          "com.appodeal.ads.adapters.vungle.rewarded_video.a": "09fbd60691be2dc1ed59b4b86c75b2f15869aa68e9462da0d0b8d552460517aa",
+          "com.appodeal.ads.adapters.vungle.video.a": "cacd5e4334b9cb6fbb9f6c2e2505fd6433021afbeafd81d1787f64449e1cc583"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/vungle/banner/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/vungle/warren/Banners;->loadBanner(Ljava/lang/String;Lcom/vungle/warren/BannerAdConfig;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/vungle/mrec/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/vungle/warren/Banners;->loadBanner(Ljava/lang/String;Lcom/vungle/warren/BannerAdConfig;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/vungle/rewarded_video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/vungle/warren/Vungle;->loadAd(Ljava/lang/String;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/vungle/video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/vungle/warren/Vungle;->loadAd(Ljava/lang/String;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.1.0": "2580801541901345f33cb5f0290cc524ec13e7609409afee9bb5cf22a4766855"
       }

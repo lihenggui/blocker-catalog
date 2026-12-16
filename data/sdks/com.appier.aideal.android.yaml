@@ -5,6 +5,8 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.appier.aideal.CampaignPlayer
+additionalPackages:
+- com.appier
 components:
   com.appier.aideal.console.ConsoleActivity: null
 variants:
@@ -35,3 +37,6 @@ variants:
       - 3.6.1
     allOf:
     - class:com.appier.aideal.CampaignManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appier/AiDeal;->configure(Landroid/app/Application;Ljava/lang/String;)V

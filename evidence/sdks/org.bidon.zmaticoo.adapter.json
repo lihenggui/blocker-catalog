@@ -4,7 +4,8 @@
       "module": "org.bidon:zmaticoo-adapter",
       "namespace": "org.bidon.zmaticoo",
       "declarations": [
-        "class:org.bidon.zmaticoo.ZmaticooAdapter"
+        "class:org.bidon.zmaticoo.ZmaticooAdapter",
+        "instance:Lorg/bidon/zmaticoo/ZmaticooAdapter;->init(Landroid/content/Context;Lorg/bidon/zmaticoo/ZmaticooParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
       ],
       "behavior": {
         "classes": {
@@ -16,6 +17,13 @@
             "path": [
               "Lorg/bidon/zmaticoo/impl/ZmaticooBannerImpl;->sendShowImpression()V",
               "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/zmaticoo/impl/ZmaticooBannerImpl;->load(Lorg/bidon/zmaticoo/impl/ZmaticooBannerAuctionParams;)V",
+              "Lcom/maticoo/sdk/ad/banner/BannerAd;->loadAd(Ljava/lang/String;)V"
             ]
           }
         ]

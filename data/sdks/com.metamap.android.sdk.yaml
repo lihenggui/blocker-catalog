@@ -1,6 +1,14 @@
 id: com.metamap.android.sdk
 name: MetaMap Identity Verification SDK
 category: identity-verification
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.metamap.sdk_components.common.managers.socket.SocketManager
+additionalPackages:
+- com.metamap.sdk_components.common.managers.socket
+components:
+  com.metamap.metamap_sdk.SdkStartUpProvider: null
 variants:
   standard:
     sources:
@@ -28,3 +36,6 @@ variants:
       - 3.42.9
     allOf:
     - class:com.metamap.metamap_sdk.MetamapSdk
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.metamap.metamap_sdk.SdkStartUpProvider

@@ -4,7 +4,9 @@
       "module": "com.kaltura.player:tvplayer",
       "namespace": "com.kaltura.tvplayer",
       "declarations": [
-        "class:com.kaltura.tvplayer.KalturaPlayer"
+        "class:com.kaltura.tvplayer.KalturaPlayer",
+        "method:Lcom/kaltura/tvplayer/KalturaOttPlayer;->initialize(Landroid/content/Context;ILjava/lang/String;)V",
+        "method:Lcom/kaltura/tvplayer/KalturaOvpPlayer;->initialize(Landroid/content/Context;ILjava/lang/String;)V"
       ],
       "components": [
         "component:service:com.kaltura.tvplayer.offline.exo.ExoDownloadService"
@@ -30,6 +32,288 @@
         "5.0.5-rc1-simid": "c6e7869289caed7630d78bab6dbd7f09d1fb14cbdc8e133a87734699953b5893",
         "5.0.6-rc1": "a66ec4a5f467f885b568a2ce4cbed68fabf260f022b8a844628c3d381c72d869",
         "5.0.6-rc2": "93dba3ec9a3cad53bd64fd74a105e98eece6fe46a2d85213f950496a882aff79"
+      },
+      "behaviorByVersion": {
+        "4.31.1-rc5": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "2320f06cab1466c3536c162fb4e60661646c16f2f6379e814b015c35c58203e7"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "4.31.1-rc6": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "2e4dda11399377079edc38ee454218802025a41f878ee92e4013feda3edd4963"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "4.31.1-rc7": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "2e4dda11399377079edc38ee454218802025a41f878ee92e4013feda3edd4963"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "4.31.1-rc8": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "10cd4b3f81955e18ec47e8a8577b74935a4835f9f82d87e246b2754c4f8df7a5"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.0": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "10cd4b3f81955e18ec47e8a8577b74935a4835f9f82d87e246b2754c4f8df7a5"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.1": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.2": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.2-rc3-simid": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.2-rc4-simid": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "f96cdea06fc72bf0aefe45aa11e86a3ebedfe657e39a386535320434b5276949"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3-rc2": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3-rc3": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3-rc4": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3-rc5": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "d34468e9a2b8dcc57f3dd313e496260694eea59bcec30e97dce0b2bcbd520bb6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.4-rc1": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "e7262c4414a15ede907cf26374c81f1c755b7dfe686b75201328d6614826c6a6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.5": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "e7262c4414a15ede907cf26374c81f1c755b7dfe686b75201328d6614826c6a6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.5-rc1": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "e7262c4414a15ede907cf26374c81f1c755b7dfe686b75201328d6614826c6a6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.5-rc1-simid": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "9716a7d849ad3fd4952961d678bc4f6d639999231566d42abf97d1f4cc403db1"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.6-rc1": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "75c963eeffb4bf8804a42f59b62dd95584b3c1d3d056e48af75e22f084198394"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.6-rc2": {
+          "classes": {
+            "com.kaltura.tvplayer.KalturaPlayer": "471ac2e4bdb34d00945960728cacbed75f55d93943c69c923e9d1d4730dce261"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/kaltura/tvplayer/KalturaPlayer;->prepare()V",
+                "Lcom/kaltura/playkit/ads/PKAdvertisingController;->loadAdvertising(Ljava/lang/Long;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

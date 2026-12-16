@@ -4,41 +4,49 @@
       "module": "com.dastanapps.dastanlib:dAds",
       "namespace": "com.dastanapps.dastanlib.ads",
       "declarations": [
+        "class:com.dastanapps.dastanlib.ads.AdsBase",
+        "instance:Lcom/dastanapps/dastanlib/ads/network/StartAppAds;->init()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.dastanapps.dastanlib.ads.DastanAds": "a9f0c831842ac8f0de1ef6902e031a0f6366afb39e9eaabb7953f50c9eb1659d"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/dastanapps/dastanlib/ads/DastanAds;->showInterstialAds(Ljava/lang/String;Landroid/app/Activity;)V",
+              "Lcom/dastanapps/dastanlib/ads/DastanAds;->loadInterstialAds(Landroid/content/Context;Ljava/lang/String;)Lcom/dastanapps/dastanlib/ads/DastanAds;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0": "7109876ee892509cf1157b08f39ce2839d065a06d802fcac53e8473030cf527d"
+      }
+    },
+    {
+      "module": "com.dastanapps.dastanlib:dAds",
+      "namespace": "com.dastanapps.dastanlib.ads",
+      "declarations": [
         "class:com.dastanapps.dastanlib.ads.AdsBase"
       ],
-      "versions": {
-        "1.0": "7109876ee892509cf1157b08f39ce2839d065a06d802fcac53e8473030cf527d",
-        "1.0.1": "509b2f167d10ee6608c1d2ebe6aba15b9e4db6d5e72324c485c45d195b199d65"
-      },
-      "behaviorByVersion": {
-        "1.0": {
-          "classes": {
-            "com.dastanapps.dastanlib.ads.DastanAds": "a9f0c831842ac8f0de1ef6902e031a0f6366afb39e9eaabb7953f50c9eb1659d"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/dastanapps/dastanlib/ads/DastanAds;->showInterstialAds(Ljava/lang/String;Landroid/app/Activity;)V",
-                "Lcom/dastanapps/dastanlib/ads/DastanAds;->loadInterstialAds(Landroid/content/Context;Ljava/lang/String;)Lcom/dastanapps/dastanlib/ads/DastanAds;"
-              ]
-            }
-          ]
+      "behavior": {
+        "classes": {
+          "com.dastanapps.dastanlib.ads.DastanAds": "f2ffa51334e942a4dce465f306228b8906501deb0e8aad8a9dd65974a68b46ad"
         },
-        "1.0.1": {
-          "classes": {
-            "com.dastanapps.dastanlib.ads.DastanAds": "f2ffa51334e942a4dce465f306228b8906501deb0e8aad8a9dd65974a68b46ad"
-          },
-          "paths": [
-            {
-              "kind": "ad-serving",
-              "path": [
-                "Lcom/dastanapps/dastanlib/ads/DastanAds;->showInterstialAds(Ljava/lang/String;Landroid/app/Activity;)V",
-                "Lcom/dastanapps/dastanlib/ads/DastanAds;->loadInterstialAds(Landroid/content/Context;Ljava/lang/String;)Lcom/dastanapps/dastanlib/ads/DastanAds;"
-              ]
-            }
-          ]
-        }
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/dastanapps/dastanlib/ads/DastanAds;->showInterstialAds(Ljava/lang/String;Landroid/app/Activity;)V",
+              "Lcom/dastanapps/dastanlib/ads/DastanAds;->loadInterstialAds(Landroid/content/Context;Ljava/lang/String;)Lcom/dastanapps/dastanlib/ads/DastanAds;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "509b2f167d10ee6608c1d2ebe6aba15b9e4db6d5e72324c485c45d195b199d65"
       }
     }
   ]

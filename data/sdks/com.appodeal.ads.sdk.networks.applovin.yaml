@@ -1,6 +1,19 @@
 id: com.appodeal.ads.sdk.networks.applovin
 name: AppLovin Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.mrec.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.video.a
 variants:
   standard:
     sources:

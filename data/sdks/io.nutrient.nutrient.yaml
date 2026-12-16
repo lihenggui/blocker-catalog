@@ -1,6 +1,12 @@
 id: io.nutrient.nutrient
 name: Nutrient SDK
 category: document-processing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.pspdfkit.internal.analytics.AnalyticsDispatcher$EventBuilder
+components:
+  com.pspdfkit.initialization.InitializationProvider: null
 variants:
   api-6be1ab06d6:
     sources:

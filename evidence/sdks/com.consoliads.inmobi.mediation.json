@@ -4,8 +4,23 @@
       "module": "com.consoliads:InMobiSDK-mediation",
       "namespace": "com.consoliads.mediation.inmobi",
       "declarations": [
-        "class:com.consoliads.mediation.inmobi.CAInmobi"
+        "class:com.consoliads.mediation.inmobi.CAInmobi",
+        "instance:Lcom/consoliads/mediation/inmobi/CAInmobi;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;Lcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.inmobi.CAInmobiBannerAd$1": "6a9fb6a562884d62e2aead79364ce10cbfec9fd3b8a898196bb83a198b21e652"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd$1;->onAdLoadSucceeded(Lcom/inmobi/ads/InMobiBanner;Lcom/inmobi/ads/AdMetaInfo;)V",
+              "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd;->showBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "v9.2.1": "4b5bb7bf2359a4b6d78d880af916c63164864a1a65b3232c4999c8aa7984fe7d"
       }
@@ -14,13 +29,72 @@
       "module": "com.consoliads:inmobi-mediation",
       "namespace": "com.consoliads.mediation.inmobi",
       "declarations": [
-        "class:com.consoliads.mediation.inmobi.CAInmobi"
+        "class:com.consoliads.mediation.inmobi.CAInmobi",
+        "instance:Lcom/consoliads/mediation/inmobi/CAInmobi;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;Lcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
       ],
       "versions": {
         "10.0.8_v13_1.0": "b128170f6400a0197cf42ac62f631deccc63183ab573f08845da743d281c1c16",
         "v10.0.8-1.0": "9d81e47438cf755700af6d72b05ee0b8dc05aa68bc0468c64257d04b666544fd",
         "v9.2.1-1.0": "7c0672849a56541bfacaeaf84441b1f32d6ee41b6cff8566c51741d39451a9be",
         "v9.2.1-1.1": "7ce305687e62a9c2b5a3bfdcf803adea684d75fecbe01168a89f57547da25ca0"
+      },
+      "behaviorByVersion": {
+        "10.0.8_v13_1.0": {
+          "classes": {
+            "com.consoliads.mediation.inmobi.CAInmobiBannerAd$1": "9211b1541cef6bdba8eb498a67723e13c5009b56191e9d34ddef9143b6dd8807"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd$1;->onAdLoadSucceeded(Lcom/inmobi/ads/InMobiBanner;Lcom/inmobi/ads/AdMetaInfo;)V",
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd;->showBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;)Z"
+              ]
+            }
+          ]
+        },
+        "v10.0.8-1.0": {
+          "classes": {
+            "com.consoliads.mediation.inmobi.CAInmobiBannerAd$1": "67aab73bb283b1bbd508f8fe63459532ad5f787782cca3c6413d55b7efe66697"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd$1;->onAdLoadSucceeded(Lcom/inmobi/ads/InMobiBanner;Lcom/inmobi/ads/AdMetaInfo;)V",
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd;->showBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;)Z"
+              ]
+            }
+          ]
+        },
+        "v9.2.1-1.0": {
+          "classes": {
+            "com.consoliads.mediation.inmobi.CAInmobiBannerAd$1": "6a9fb6a562884d62e2aead79364ce10cbfec9fd3b8a898196bb83a198b21e652"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd$1;->onAdLoadSucceeded(Lcom/inmobi/ads/InMobiBanner;Lcom/inmobi/ads/AdMetaInfo;)V",
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd;->showBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;)Z"
+              ]
+            }
+          ]
+        },
+        "v9.2.1-1.1": {
+          "classes": {
+            "com.consoliads.mediation.inmobi.CAInmobiBannerAd$1": "67aab73bb283b1bbd508f8fe63459532ad5f787782cca3c6413d55b7efe66697"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd$1;->onAdLoadSucceeded(Lcom/inmobi/ads/InMobiBanner;Lcom/inmobi/ads/AdMetaInfo;)V",
+                "Lcom/consoliads/mediation/inmobi/CAInmobiBannerAd;->showBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;)Z"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

@@ -1,6 +1,18 @@
 id: com.deepleaper.tblibs8
 name: Alibaba Account SDK
 category: authentication
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ali.auth.third.login.LoginComponent
+additionalPackages:
+- com.ali.auth.third.login
+components:
+  com.ali.auth.third.ui.LoginActivity: null
+  com.ali.auth.third.ui.LoginWebViewActivity: null
+  com.ali.auth.third.ui.QrLoginActivity: null
+  com.ali.auth.third.ui.QrLoginConfirmActivity: null
+  com.ali.auth.third.ui.webview.BaseWebViewActivity: null
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: ir.tapsell.mediation.adapter.wortise
 name: Wortise Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.wortise.j$a
 variants:
   standard:
     sources:
@@ -16,3 +20,6 @@ variants:
       - 1.0.2-beta08
     allOf:
     - class:ir.tapsell.mediation.adapter.wortise.WortiseInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/wortise/AbstractWortiseInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

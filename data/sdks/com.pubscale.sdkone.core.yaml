@@ -5,6 +5,9 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:com.greedygame.core.network.model.responses.Ad
+- kind: ad-serving
+  allOf:
+  - class:com.greedygame.core.adview.general.GGAdview
 components:
   com.greedygame.core.reporting.crash.CrashReporterService: null
   com.greedygame.core.reporting.crash.SupportCrashReporterService: null

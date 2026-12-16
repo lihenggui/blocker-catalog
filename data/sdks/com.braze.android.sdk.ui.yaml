@@ -1,6 +1,14 @@
 id: com.braze.android.sdk.ui
 name: Braze UI
 category: engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braze.ui.widget.BaseCardView
+components:
+  com.braze.ui.BrazeWebViewActivity: null
+  com.braze.ui.activities.BrazeFeedActivity: null
+  com.braze.ui.activities.ContentCardsActivity: null
 variants:
   standard:
     sources:

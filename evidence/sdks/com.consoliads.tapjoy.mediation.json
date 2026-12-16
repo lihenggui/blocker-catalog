@@ -4,7 +4,8 @@
       "module": "com.consoliads:tapjoy-mediation",
       "namespace": "com.consoliads.mediation.tapjoy",
       "declarations": [
-        "class:com.consoliads.mediation.tapjoy.CATapJoyManager"
+        "class:com.consoliads.mediation.tapjoy.CATapJoyManager",
+        "instance:Lcom/consoliads/mediation/tapjoy/CATapJoyManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
       ],
       "versions": {
         "12.10.0_v13_1.0": "6c28f1833e2f1c445562d7f0945a66992de5c15be321538fe9d53ecaf2c10896",
@@ -12,6 +13,78 @@
         "v12.8.1": "8dac961dfc65a3a0eb1e165a6c59d65644f5285d36178ade027be7af668e9998",
         "v12.8.1-1.0": "0e0d2ad7af5b9b159c7258e72adb1af1c2082c212f0eba600b310b4cf10148d0",
         "v12.8.1-1.1": "2bdee60d89708bc0168f25bfa717a0618652315370d2bc62dff026318cbf46a2"
+      },
+      "behaviorByVersion": {
+        "12.10.0_v13_1.0": {
+          "classes": {
+            "com.consoliads.mediation.tapjoy.CATapJoyRewarded": "aeb56c4e5b8e05c2fdd20505d75551cd1075168e44365924dfa859a75ba998a6"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->onAdNetworkInitialized(Z)V",
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V"
+              ]
+            }
+          ]
+        },
+        "v12.10.0-1.0": {
+          "classes": {
+            "com.consoliads.mediation.tapjoy.CATapJoyRewarded": "7a8a6b8b9ca24e6848771c4acd06da863507c05786a5a19330f86b254efa861e"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->onAdNetworkInitialized(Z)V",
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V"
+              ]
+            }
+          ]
+        },
+        "v12.8.1": {
+          "classes": {
+            "com.consoliads.mediation.tapjoy.CATapJoyRewarded": "98a521efa11f3cde6df1700b602025555ded8d9870bd7b0ff5c0c125dedf7373"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->onAdNetworkInitialized(Z)V",
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V"
+              ]
+            }
+          ]
+        },
+        "v12.8.1-1.0": {
+          "classes": {
+            "com.consoliads.mediation.tapjoy.CATapJoyRewarded": "98a521efa11f3cde6df1700b602025555ded8d9870bd7b0ff5c0c125dedf7373"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->onAdNetworkInitialized(Z)V",
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V"
+              ]
+            }
+          ]
+        },
+        "v12.8.1-1.1": {
+          "classes": {
+            "com.consoliads.mediation.tapjoy.CATapJoyRewarded": "7a8a6b8b9ca24e6848771c4acd06da863507c05786a5a19330f86b254efa861e"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->onAdNetworkInitialized(Z)V",
+                "Lcom/consoliads/mediation/tapjoy/CATapJoyRewarded;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

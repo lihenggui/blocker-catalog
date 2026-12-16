@@ -1,6 +1,14 @@
 id: com.theoplayer.theoplayer.sdk.android.core
 name: THEOplayer
 category: media
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.theoplayer.android.api.ads.LinearAdPlayer
+components:
+  com.theoplayer.android.api.fullscreen.FullScreenActivity: null
+  com.theoplayer.android.internal.cache.CacheService: null
+  com.theoplayer.android.internal.pip.PiPActivity: null
 variants:
   standard:
     sources:

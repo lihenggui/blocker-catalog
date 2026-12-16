@@ -6,6 +6,7 @@ capabilities:
   allOf:
   - class:com.google.ads.mediation.vungle.renderers.VungleInterstitialAd$render$1
 additionalPackages:
+- com.google.ads.mediation.vungle
 - com.google.ads.mediation.vungle.renderers
 variants:
   standard:
@@ -16,3 +17,6 @@ variants:
       - 7.8.1.0
     allOf:
     - class:com.vungle.mediation.VungleAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/vungle/VungleInitializer;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/google/ads/mediation/vungle/VungleInitializer$VungleInitializationListener;)V

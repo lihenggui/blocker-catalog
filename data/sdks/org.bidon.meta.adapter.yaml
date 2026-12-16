@@ -5,6 +5,9 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:org.bidon.meta.impl.MetaBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.meta.impl.MetaBannerImpl
 variants:
   standard:
     sources:
@@ -12,3 +15,6 @@ variants:
       - 6.22.0.0
     allOf:
     - class:org.bidon.meta.MetaAudienceAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/meta/MetaAudienceAdapter;->init(Landroid/content/Context;Lorg/bidon/meta/impl/MetaParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

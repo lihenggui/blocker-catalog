@@ -6,6 +6,17 @@
       "declarations": [
         "class:io.rollout.android.Rox"
       ],
+      "components": [
+        "component:activity:io.rollout.android.activities.FlagsListActivity",
+        "component:activity:io.rollout.android.activities.TargetGroupDialogActivity",
+        "component:activity:io.rollout.android.activities.TestDeviceDialogActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "io.rollout.analytics.AnalyticsReporting$2": null
+        },
+        "paths": []
+      },
       "versions": {
         "4.6.0": "8bbb4cb2dbedb0afb269d87d54314328413e0491d03c2297954ac00ac62600c0",
         "4.6.1": "c64398a9c189feb163b6a931e6e1e768c14059691e9a9ea877469aacfb550b50",
@@ -35,6 +46,25 @@
       "declarations": [
         "class:io.rollout.android.Rox"
       ],
+      "components": [
+        "component:activity:io.rollout.android.activities.FlagsListActivity",
+        "component:activity:io.rollout.android.activities.TargetGroupDialogActivity",
+        "component:activity:io.rollout.android.activities.TestDeviceDialogActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "io.rollout.analytics.AnalyticsReporting$2": "a73cb2784471f214d98f1d2ed91763d9aad54bf80651d9295d27d03beac4aab0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/rollout/analytics/AnalyticsReporting$2;->run()V",
+              "Lio/rollout/analytics/AnalyticsMutableReport;->addEvent(Lio/rollout/analytics/events/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.29": "c3781f6b6dfea85cc617be57e4d06eb96679a7019a0b73b8a27daf3125fab2fc",
         "0.0.31": "133d096847495d4cf773bae89d7f58c2d54c35be28993818e04551e34fdf0876"

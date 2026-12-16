@@ -7,7 +7,12 @@
         "class:org.infobip.mobile.messaging.MobileMessagingCore"
       ],
       "components": [
-        "component:service:org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService"
+        "component:activity:org.infobip.mobile.messaging.NotificationTapReceiverActivity",
+        "component:activity:org.infobip.mobile.messaging.view.WebViewActivity",
+        "component:receiver:org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver",
+        "component:receiver:org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver",
+        "component:service:org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService",
+        "component:service:org.infobip.mobile.messaging.platform.MobileMessagingJobService"
       ],
       "versions": {
         "13.22.0": "dcfc0a06513721f9e324a3d1bf55268cc8399345d921492cae2089a009c0b3a0",
@@ -336,7 +341,12 @@
         "class:org.infobip.mobile.messaging.MobileMessagingCore"
       ],
       "components": [
-        "component:service:org.infobip.mobile.messaging.cloud.hms.MobileMessagingHmsService"
+        "component:activity:org.infobip.mobile.messaging.NotificationTapReceiverActivity",
+        "component:activity:org.infobip.mobile.messaging.view.WebViewActivity",
+        "component:receiver:org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver",
+        "component:receiver:org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver",
+        "component:service:org.infobip.mobile.messaging.cloud.hms.MobileMessagingHmsService",
+        "component:service:org.infobip.mobile.messaging.platform.MobileMessagingJobService"
       ],
       "versions": {
         "7.11.0": "f1f34b941d7bdb00cd76346250998b217ab93c103e98cdb0a4404d280929109c",

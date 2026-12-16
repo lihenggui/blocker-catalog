@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.braze
 name: Segment Braze Destination
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.braze.BrazeDestination
 variants:
   standard:
     sources:

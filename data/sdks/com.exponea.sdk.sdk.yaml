@@ -40,3 +40,6 @@ variants:
       - 5.4.0
     allOf:
     - class:com.exponea.sdk.manager.InAppMessageManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/exponea/sdk/Exponea;->init(Landroid/content/Context;Lcom/exponea/sdk/models/ExponeaConfiguration;)V

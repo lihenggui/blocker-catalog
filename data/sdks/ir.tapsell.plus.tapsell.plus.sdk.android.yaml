@@ -1,6 +1,13 @@
 id: ir.tapsell.plus.tapsell.plus.sdk.android
 name: Tapsell Plus
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.plus.adNetworks.tapsell.TapsellNativeVideo
+- kind: ad-serving
+  allOf:
+  - class:ir.tapsell.plus.adNetworks.tapsell.TapsellRewardedVideoAd
 variants:
   api-3db59cdd9e:
     sources:

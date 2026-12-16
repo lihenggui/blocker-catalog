@@ -12,3 +12,6 @@ variants:
       - 5.0.1
     allOf:
     - class:com.optimizely.ab.android.sdk.OptimizelyClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/optimizely/ab/android/sdk/OptimizelyManager;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/optimizely/ab/android/sdk/OptimizelyClient;

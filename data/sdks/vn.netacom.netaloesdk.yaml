@@ -5,6 +5,8 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.esdk.android.facebook.FacebookEventLogger
+components:
+  com.esdk.android.internal.receiver.ESDKReceiver: null
 variants:
   standard:
     sources:
@@ -21,3 +23,8 @@ variants:
       - 1.5.62
     allOf:
     - class:com.esdk.android.ESdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/esdk/android/ESdk;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/esdk/android/ESdk;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

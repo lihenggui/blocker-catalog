@@ -1,6 +1,13 @@
 id: com.dataseat.dataseatironsourceadapters
 name: Dataseat ironSource Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.dataseat.DataseatCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.dataseat.DataseatCustomRewardedVideo
 variants:
   standard:
     sources:
@@ -8,3 +15,6 @@ variants:
       - 1.0.14.3
     allOf:
     - class:com.ironsource.adapters.custom.dataseat.DataseatCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/dataseat/DataseatCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

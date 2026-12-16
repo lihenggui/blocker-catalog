@@ -5,6 +5,12 @@ capabilities:
 - kind: ad-measurement
   allOf:
   - class:io.display.sdk.ads.supers.NativeAd
+- kind: ad-serving
+  allOf:
+  - class:io.display.sdk.AdProvider
+- kind: ad-serving
+  allOf:
+  - class:io.display.sdk.ads.Interstitial$InterstitialVast
 components:
   io.display.sdk.DioActivity: null
   io.display.sdk.DioTranslucentActivity: null

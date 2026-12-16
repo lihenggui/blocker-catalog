@@ -12,3 +12,6 @@ variants:
       - 3.0.1.0
     allOf:
     - class:com.appodeal.ads.adapters.adcolony.AdcolonyNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/adcolony/AdcolonyNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

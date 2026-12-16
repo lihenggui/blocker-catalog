@@ -1,6 +1,10 @@
 id: com.growingio.android.ads
 name: GrowingIO Ads
 category: advertising
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.ads.AdsActivateDataLoader$ActivateDataFetcher
 variants:
   standard:
     sources:

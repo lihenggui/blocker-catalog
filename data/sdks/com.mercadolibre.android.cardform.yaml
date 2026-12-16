@@ -5,6 +5,25 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.mercadolibre.android.cardform.tracks.CardFormTracker
+components:
+  com.mercadolibre.android.cardform.presentation.ui.CardFormActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows Mercado Pago's card form for users to enter their payment card details.
+        disableEffect: Users may not be able to enter card details in the Mercado Pago form.
+      zh-CN:
+        description: 显示 Mercado Pago 银行卡表单，供用户填写支付卡信息。
+        disableEffect: 用户可能无法在 Mercado Pago 表单中填写银行卡信息。
+  com.mercadolibre.android.cardform.presentation.ui.CardFormWebActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Displays Mercado Pago's card form in a web page and manages its form state.
+        disableEffect: Users may not be able to complete the web-based Mercado Pago card form.
+      zh-CN:
+        description: 在网页中显示 Mercado Pago 银行卡表单，并处理表单状态。
+        disableEffect: 用户可能无法完成网页中的 Mercado Pago 银行卡表单。
 variants:
   standard:
     sources:

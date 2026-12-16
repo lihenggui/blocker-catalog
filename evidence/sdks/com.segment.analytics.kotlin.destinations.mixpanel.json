@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.segment.analytics.kotlin.destinations.mixpanel.MixpanelDestination"
       ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.destinations.mixpanel.MixpanelDestination": "d7908a20ca4189078257446e78233916f6affbd3001fd52d9b51033d4c88eed6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/kotlin/destinations/mixpanel/MixpanelDestination;->trackEvent(Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V",
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.0": "37e4931c4a8e12432e6cbab974582221b7face6d13db9e6b9c9e3e7f599f6b8f"
       }

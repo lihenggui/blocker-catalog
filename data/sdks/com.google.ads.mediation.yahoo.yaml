@@ -12,3 +12,6 @@ variants:
       - 1.4.1.1
     allOf:
     - class:com.google.ads.mediation.yahoo.YahooMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/yahoo/YahooMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

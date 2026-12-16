@@ -4,8 +4,31 @@
       "module": "com.dataseat:dataseatIronsourceAdapters",
       "namespace": "com.ironsource.adapters.custom.dataseat",
       "declarations": [
-        "class:com.ironsource.adapters.custom.dataseat.DataseatCustomAdapter"
+        "class:com.ironsource.adapters.custom.dataseat.DataseatCustomAdapter",
+        "instance:Lcom/ironsource/adapters/custom/dataseat/DataseatCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.dataseat.DataseatCustomInterstitial": "2d2a5ee4ef99fd6a2e173d112503e515e4d709fa1bda8698f195c9ac9f4bd198",
+          "com.ironsource.adapters.custom.dataseat.DataseatCustomRewardedVideo": "ed79b8a06f0a50098f90b638402246024e406924be78b9c13c8237b00f3cd3b4"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/dataseat/DataseatCustomInterstitial;->showAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Lcom/ironsource/mediationsdk/adunit/adapter/listener/InterstitialAdListener;)V",
+              "Lcom/dataseat/sdk/Dataseat;->showInterstitialAd(Lcom/dataseat/sdk/AdvertListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/dataseat/DataseatCustomRewardedVideo;->showAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Lcom/ironsource/mediationsdk/adunit/adapter/listener/RewardedVideoAdListener;)V",
+              "Lcom/dataseat/sdk/Dataseat;->showRewardedAd(Lcom/dataseat/sdk/AdvertListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.14.3": "b1490025977ce416d9185b833a7bad175f4faa38e2efa3698f7dc451c221b241"
       }

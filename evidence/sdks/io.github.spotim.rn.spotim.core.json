@@ -4,8 +4,41 @@
       "module": "io.github.spotim.rn:spotim-core",
       "namespace": "spotIm.core",
       "declarations": [
-        "class:spotIm.core.SpotImSdkManager"
+        "class:spotIm.core.SpotImSdkManager",
+        "instance:LspotIm/core/SpotImSdkManager;->init(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V"
       ],
+      "components": [
+        "component:activity:spotIm.core.presentation.flow.comment.CommentCreationActivity",
+        "component:activity:spotIm.core.presentation.flow.login.LoginActivity",
+        "component:activity:spotIm.core.presentation.flow.profile.ProfileActivity",
+        "component:activity:spotIm.core.presentation.flow.reportreasons.ReportReasonsActivity",
+        "component:activity:spotIm.core.presentation.navigation.NavigationActivity",
+        "component:provider:spotIm.core.OWFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "spotIm.core.analytics.AnalyticsUploadWorker": null,
+          "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
+          "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
+          "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
+              "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.22.2": "c546c9435c7630d55ffcf4b5c22afd2f9d6a9c4de4e1ccfff94e3aef8afda976",
         "1.22.3": "e58cee42e5000576951d0f9e467b47b219e4fd7532e4e5b052467987309c9d7f",
@@ -13,7 +46,23 @@
         "1.22.5": "3b2bac4ba03fb458de53d9802504fc00f715a985f31b1a62acd420ebeb6bf8d5",
         "1.22.6": "a25cf33cf548d8e8f0fd4fecb77b78c9659d1bfe96f624835fbb4eb856b73259",
         "1.22.7": "3a89e32d91f4ace863060aa92cc1443d277f3f4dc1a7e9a7db33d7bbcde54a25",
-        "1.22.8": "36e2c3b5385f9d427e54b96889a97a3b21c79dfe28d703dcac52c482b42f9fcd",
+        "1.22.8": "36e2c3b5385f9d427e54b96889a97a3b21c79dfe28d703dcac52c482b42f9fcd"
+      }
+    },
+    {
+      "module": "io.github.spotim.rn:spotim-core",
+      "namespace": "spotIm.core",
+      "declarations": [
+        "class:spotIm.core.SpotImSdkManager"
+      ],
+      "components": [
+        "component:activity:spotIm.core.presentation.flow.login.LoginActivity",
+        "component:activity:spotIm.core.presentation.flow.zoom.FullScreenImageActivity",
+        "component:activity:spotIm.core.presentation.navigation.NavigationActivity",
+        "component:provider:spotIm.core.OWFileProvider",
+        "component:provider:spotIm.core.android.OWInitializationProvider"
+      ],
+      "versions": {
         "2.4.0": "966b71c3014a708a1f2d519ee805e2b24fd7194bbcc132705490d8047930c097",
         "2.4.1": "1ee73bb7ae6d2556623dc8dcbcd217f8d1f2afb8b9b2cf0cbbef7ac853dbab23",
         "2.4.2": "ca4a712b3f2d49bbdebcef25ebda32c654c09bfc1a16e1587a4e284cce99cd70",
@@ -29,174 +78,6 @@
         "3.3.0": "7fa7eb9446d53e30625c0f217ef664640ae866e67a125aba49816eeb8dc3d9f1"
       },
       "behaviorByVersion": {
-        "1.22.2": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
-        "1.22.3": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
-        "1.22.4": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
-        "1.22.5": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
-        "1.22.6": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
-        "1.22.7": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
-        "1.22.8": {
-          "classes": {
-            "spotIm.core.analytics.AnalyticsUploadWorker": null,
-            "spotIm.core.data.repository.AnalyticsRepository": "26ccbcf6dc656214e68ff091933c64f9af6c24d6648c253d4097dce041532614",
-            "spotIm.core.domain.usecase.SendEventUseCase": "ece4b579fea0714505d13e42778957d58c700375da8debacd6f9c76d7b990f49",
-            "spotIm.core.presentation.flow.ads.AdvertisementManager": "8a287d2d1a2d45b31d751ae4d61b6f31a3da299420e32121e89da4b1a3652fa4"
-          },
-          "paths": [
-            {
-              "kind": "ad-mediation",
-              "path": [
-                "LspotIm/core/presentation/flow/ads/AdvertisementManager;->loadGoogleInterstitialAdIfNeed(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
-                "LspotIm/common/ads/SPGoogleAdsProvider;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;LspotIm/common/ads/SPGoogleAdsInterstitialListener;)V"
-              ]
-            },
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "LspotIm/core/domain/usecase/SendEventUseCase;->sendEvent(LspotIm/common/analytics/AnalyticsEventType;LspotIm/core/domain/usecase/SendEventUseCase$InParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-                "LspotIm/core/data/repository/AnalyticsRepository;->sendEvent(Ljava/lang/String;LspotIm/common/model/Event;LspotIm/common/analytics/AnalyticsEventType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
-              ]
-            }
-          ]
-        },
         "2.4.0": {
           "classes": {
             "spotIm.core.analytics.AnalyticsUploadWorker": "c3c51d024c0af63fc70a5c968304c1aa3154ec33b38cb026443e0e63863fcc53",
@@ -438,6 +319,13 @@
       "namespace": "spotIm.core",
       "declarations": [
         "class:spotIm.core.SpotImSdkManager"
+      ],
+      "components": [
+        "component:activity:spotIm.core.presentation.flow.login.LoginActivity",
+        "component:activity:spotIm.core.presentation.flow.zoom.FullScreenImageActivity",
+        "component:activity:spotIm.core.presentation.navigation.NavigationActivity",
+        "component:provider:spotIm.core.OWFileProvider",
+        "component:provider:spotIm.core.android.OWInitializationProvider"
       ],
       "versions": {
         "2.1.1": "e114345db544b8e6dec910faaef4c51b37b8918406acb178f78db4571c1386c4",

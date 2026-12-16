@@ -5,6 +5,22 @@ capabilities:
 - kind: behavior-analytics
   allOf:
   - class:com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel
+components:
+  com.likeminds.likemindschat.chatroom.detail.view.CollabcardDetailActivity: null
+  com.likeminds.likemindschat.chatroom.detail.view.PollResultsActivity: null
+  com.likeminds.likemindschat.chatroom.detail.view.ViewParticipantsActivity: null
+  com.likeminds.likemindschat.chatroom.explore.view.CollabcardExploreActivity: null
+  com.likeminds.likemindschat.editprofile.view.EditMemberProfileActivity: null
+  com.likeminds.likemindschat.editprofile.view.SelectOptionsActivity: null
+  com.likeminds.likemindschat.media.util.MediaAudioForegroundService: null
+  com.likeminds.likemindschat.media.view.MediaActivity: null
+  com.likeminds.likemindschat.media.view.MediaPickerActivity: null
+  com.likeminds.likemindschat.moderation.view.MembersModerationActivity: null
+  com.likeminds.likemindschat.moderation.view.ReportActivity: null
+  com.likeminds.likemindschat.onboardingflow.view.OnBoardingActivity: null
+  com.likeminds.likemindschat.profile.view.ProfileActivity: null
+  com.likeminds.likemindschat.search.view.SearchActivity: null
+  com.likeminds.likemindschat.utils.notification.NotificationActionBroadcastReceiver: null
 variants:
   standard:
     sources:
@@ -25,3 +41,6 @@ variants:
       - 1.17.2
     allOf:
     - class:com.likeminds.likemindschat.LikeMinds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/likeminds/likemindschat/LikeMinds;->initiateLikeMinds(Lcom/likeminds/likemindschat/InitiateLikeMindsExtra;)V

@@ -10,6 +10,7 @@
         "component:activity:com.wonder.common.activity.AuthDialogActivity",
         "component:activity:com.wonder.common.activity.BrowserActivity",
         "component:activity:com.wonder.common.activity.PrivacyActivity",
+        "component:activity:com.wonder.common.activity.RequestActivity",
         "component:activity:com.wonder.common.activity.SplashActivity"
       ],
       "versions": {
@@ -28,8 +29,7 @@
         "1.3.4.8": "c8939eee2b8335b2a1126bc631ab946e4449b159148f3949b80651c9b12cf6ae",
         "1.3.4.9": "a8f86fbe98717426bb470a4ee413048d9fc2e22e1933cdcba9f7370512c9c7b1",
         "1.3.5.0": "98f4edbb797aa4302bb63a16f29e8270164f52b619958ac6a697a8c696431f63",
-        "1.3.5.1": "270fec5b4c6e401bf9fbda9d61661600cd7eeaa4c39bd375ced801ae4fa23a1f",
-        "1.3.5.2": "fc67eb54b57208538c58c447d013a53047d3fbf34fd1d88742b32f5ab2dcf40a"
+        "1.3.5.1": "270fec5b4c6e401bf9fbda9d61661600cd7eeaa4c39bd375ced801ae4fa23a1f"
       },
       "behaviorByVersion": {
         "1.3.3.6": {
@@ -278,22 +278,38 @@
               ]
             }
           ]
-        },
-        "1.3.5.2": {
-          "classes": {
-            "com.wonder.common.CommonSdk": "a5d4dc89e554fed02ba9354cba0eb369fca5a2516150f1b64cd40f0794509156",
-            "com.wonder.common.utils.Oooo0": null
-          },
-          "paths": [
-            {
-              "kind": "behavior-analytics",
-              "path": [
-                "Lcom/wonder/common/CommonSdk;->umengEvent(Ljava/lang/String;Ljava/util/LinkedHashMap;)V",
-                "Lcom/wonder/common/CommonSdk;->TATrack(Ljava/lang/String;Ljava/lang/String;)V"
-              ]
-            }
-          ]
         }
+      }
+    },
+    {
+      "module": "io.github.wonderandroid:common",
+      "namespace": "com.wonder.common",
+      "declarations": [
+        "class:com.wonder.common.CommonSdk"
+      ],
+      "components": [
+        "component:activity:com.wonder.common.activity.AuthDialogActivity",
+        "component:activity:com.wonder.common.activity.BrowserActivity",
+        "component:activity:com.wonder.common.activity.PrivacyActivity",
+        "component:activity:com.wonder.common.activity.SplashActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.wonder.common.CommonSdk": "a5d4dc89e554fed02ba9354cba0eb369fca5a2516150f1b64cd40f0794509156",
+          "com.wonder.common.utils.Oooo0": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/wonder/common/CommonSdk;->umengEvent(Ljava/lang/String;Ljava/util/LinkedHashMap;)V",
+              "Lcom/wonder/common/CommonSdk;->TATrack(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.3.5.2": "fc67eb54b57208538c58c447d013a53047d3fbf34fd1d88742b32f5ab2dcf40a"
       }
     },
     {

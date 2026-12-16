@@ -6,8 +6,13 @@ capabilities:
   allOf:
   - class:org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer
 components:
+  org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver: null
+  org.infobip.mobile.messaging.NotificationTapReceiverActivity: null
   org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService: null
   org.infobip.mobile.messaging.cloud.hms.MobileMessagingHmsService: null
+  org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver: null
+  org.infobip.mobile.messaging.platform.MobileMessagingJobService: null
+  org.infobip.mobile.messaging.view.WebViewActivity: null
 variants:
   standard:
     sources:

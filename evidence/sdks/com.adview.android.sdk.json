@@ -9,7 +9,8 @@
       ],
       "behavior": {
         "classes": {
-          "com.advg.adbid.AdNativeBIDView": "1b90f0548f77bcf7dccfb14356f7790780fcce047c4448cb04e25a2ecfeefafd"
+          "com.advg.adbid.AdNativeBIDView": "1b90f0548f77bcf7dccfb14356f7790780fcce047c4448cb04e25a2ecfeefafd",
+          "com.advg.video.AdVASTView": "7303607373e7322e01501f570e411bc88da7d231884ce4104549292aef1ebeb2"
         },
         "paths": [
           {
@@ -17,6 +18,13 @@
             "path": [
               "Lcom/advg/adbid/AdNativeBIDView;->reportImpression(Landroid/view/View;Ljava/lang/String;)V",
               "Lcom/advg/adbid/AdAdapterManager;->reportNativeImpression([Ljava/lang/Object;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/advg/video/AdVASTView;->parseVastXml(Landroid/content/Context;Ljava/lang/String;)V",
+              "Lcom/advg/video/vast/VASTPlayer;->loadVideoWithData(Ljava/lang/String;)V"
             ]
           }
         ]

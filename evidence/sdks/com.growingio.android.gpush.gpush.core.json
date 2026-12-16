@@ -7,6 +7,20 @@
         "class:com.growingio.android.sdk.gpush.core.GPushManager",
         "class:com.growingio.android.sdk.gpush.core.GrowingPush"
       ],
+      "behavior": {
+        "classes": {
+          "com.growingio.android.sdk.gtouch.adapter.bury.saas.EventUploader": "d0249fec4b4c9b78a9aadf6e375f1f669a58887745637ec8cda465105a682224"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/growingio/android/sdk/gtouch/adapter/bury/saas/EventUploader;->backupCustomEvent(Lcom/growingio/android/sdk/gtouch/adapter/bury/saas/event/TrackEvent;)V",
+              "Lcom/growingio/android/sdk/collection/GrowingIO;->track(Ljava/lang/String;Lorg/json/JSONObject;)Lcom/growingio/android/sdk/collection/GrowingIO;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.5.5": "17bdb54e59ff725beb167046073ad0bc019ead82a4212af88cbff0a9455e5f1a"
       }

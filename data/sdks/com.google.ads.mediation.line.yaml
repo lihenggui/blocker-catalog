@@ -14,3 +14,6 @@ variants:
       - 3.2.0.1
     allOf:
     - class:com.google.ads.mediation.line.LineMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/line/LineInitializer;->initialize(Landroid/content/Context;Ljava/lang/String;)V
