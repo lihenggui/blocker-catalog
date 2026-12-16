@@ -71,6 +71,75 @@ class RuleCompilationTest(unittest.TestCase):
             with self.assertRaises(RuleError):
                 read_module(self.file, {10})
 
+    def test_constructor_entries_are_omitted_from_both_projections(self):
+        previous = compile_rules(self.root, {10})
+        ctor = "constructor:Lsample/sdk/Api;-><init>(Landroid/content/Context;)V"
+        self.file.write_text(RULE + f'      - route: explicit\n        entryPoint: "{ctor}"\n')
+        for record in self.evidence.values():
+            record["declarations"] = sorted([*record["declarations"], ctor])
+        write_text(self.proof, self.evidence_text())
+        with_ctor = compile_rules(self.root, {10})
+        self.assertEqual(with_ctor.payload, previous.payload)
+        self.assertEqual(with_ctor.legacy_payload, previous.legacy_payload)
+
+        inst = "instance:Lsample/sdk/Api;->start()V"
+        self.file.write_text(
+            RULE
+            + f'      - route: deferred\n        entryPoint: "{ctor}"\n'
+            + f'      - route: deferred\n        entryPoint: "{inst}"\n'
+        )
+        for record in self.evidence.values():
+            record["declarations"] = sorted([*record["declarations"], inst])
+        write_text(self.proof, self.evidence_text())
+        compiled = compile_rules(self.root, {10})
+        self.assertEqual(compiled.legacy_payload, previous.legacy_payload)
+        self.assertNotIn(b"constructor:", compiled.payload)
+        self.assertNotIn(b"constructor:", compiled.legacy_payload)
+        self.assertIn(inst.encode(), compiled.payload)
+        self.assertIn(b"method:Lsample/sdk/Api;->init(I)V", compiled.payload)
+
+        # When constructor is the only startup entry, both projections retain identity and drop initialization.
+        self.file.write_text(RULE.replace("method:Lsample/sdk/Api;->init(I)V", ctor))
+        for record in self.evidence.values():
+            record["declarations"] = ["class:sample.sdk.Api", ctor]
+        write_text(self.proof, self.evidence_text())
+        only_ctor = compile_rules(self.root, {10})
+        for raw in (only_ctor.payload, only_ctor.legacy_payload):
+            rule = json.loads(raw)["rules"][0]
+            self.assertEqual(rule["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+
+    def test_constructor_entries_enforce_route_identity_descriptor_and_evidence_integrity(self):
+        ctor = "constructor:Lsample/sdk/Api;-><init>(Landroid/content/Context;)V"
+        for invalid in (
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", ctor).replace("explicit", "automatic"),
+            RULE.replace("class:sample.sdk.Api", ctor),
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", "constructor:Lsample/sdk/Api;-><clinit>()V"),
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", "method:Lsample/sdk/Api;-><init>()V"),
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", "instance:Lsample/sdk/Api;-><init>()V"),
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", "constructor:Lsample/sdk/Api;->init()V"),
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", "constructor:Lsample/sdk/Api;-><init>()I"),
+            RULE.replace("method:Lsample/sdk/Api;->init(I)V", "constructor:Lsample/sdk/Api;-><init>()Lsample/sdk/Api;"),
+            RULE.replace(
+                "method:Lsample/sdk/Api;->init(I)V",
+                "constructor:Lsample/sdk/Api;-><init>(Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+            ),
+        ):
+            self.file.write_text(invalid)
+            with self.subTest(invalid=invalid), self.assertRaises(RuleError):
+                read_module(self.file, {10})
+
+        # Evidence must match the declared constructor and respect SDK namespace ownership.
+        self.file.write_text(RULE.replace("method:Lsample/sdk/Api;->init(I)V", ctor))
+        with self.assertRaisesRegex(RuleError, "recheck"):
+            compile_rules(self.root, {10})
+        foreign = "constructor:Lother/pkg/Tracker;-><init>(Landroid/content/Context;)V"
+        self.file.write_text(RULE.replace("method:Lsample/sdk/Api;->init(I)V", foreign))
+        for record in self.evidence.values():
+            record["declarations"] = sorted(["class:sample.sdk.Api", foreign])
+        write_text(self.proof, self.evidence_text())
+        with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
+            compile_rules(self.root, {10})
+
     def test_sources_keep_version_gaps_and_distinguish_modules_with_the_same_version(self):
         refs = ["sample:sdk@1.2", "other:sdk@1.0", "sample:sdk@1.0"]
         groups = group_sources(refs)

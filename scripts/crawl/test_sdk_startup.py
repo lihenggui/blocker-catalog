@@ -422,6 +422,77 @@ class SdkStartupReviewTest(FixtureTest):
                     self.assertEqual((args[1], args[2], args[3]), (self.work, mode, sdks))
                     self.assertEqual(kwargs, {"agent": agent, "offline": True, "startup": True})
 
+    def test_constructor_startup_apply_and_false_positives(self):
+        compiled = compile_classes({
+            "sample/sdk/Tracker.java": (
+                "package sample.sdk;"
+                "public class Tracker {"
+                "  public Tracker(String key) {}"
+                "  public Tracker(int id) {}"
+                "  private Tracker(boolean flag) {}"
+                "  public static void init() {}"
+                "}"
+            ),
+            "outside/pkg/Unowned.java": "package outside.pkg; public class Unowned { public Unowned() {} }",
+            "bundled/pkg/Bundled.java": "package bundled.pkg; public class Bundled { public Bundled() {} }",
+        })
+        primary = {k: v for k, v in compiled.items() if not k.startswith("bundled/")}
+        bundled = archive({k: v for k, v in compiled.items() if k.startswith("bundled/")})
+        aar = make_aar("sample.sdk", primary, extra={"libs/bundled.jar": bundled})
+        src, ev = self.add_sdk(
+            "sample.ctor",
+            variants={"standard": {
+                "sources": {"sample:sdk": ["1.0"]},
+                "allOf": ["class:sample.sdk.Tracker"],
+                "initialization": [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Tracker;->init()V"}],
+            }},
+            groups=[{
+                "module": "sample:sdk", "namespace": "sample.sdk",
+                "declarations": ["class:sample.sdk.Tracker", "method:Lsample/sdk/Tracker;->init()V"],
+                "versions": {"1.0": sha256(aar)},
+            }],
+        )
+        before = (src.read_bytes(), ev.read_bytes())
+        self.put_aar("sample:sdk@1.0", aar)
+        self.assertEqual(self.run_review("prepare", ["sample.ctor"], offline=True, startup=True), 0, self.messages.getvalue())
+        resp = next((self.work / "startup-jobs").rglob("brief.txt")).with_name("response.yaml")
+
+        s1 = {"sample:sdk": ["1.0"]}
+        for entry in (
+            "constructor:Lsample/sdk/Tracker;-><init>(Z)V",
+            "constructor:Lsample/sdk/Tracker;-><init>()V",
+            "constructor:Loutside/pkg/Unowned;-><init>()V",
+            "constructor:Lbundled/pkg/Bundled;-><init>()V",
+        ):
+            with self.subTest(entry=entry):
+                resp.write_text(init_yaml({"route": "explicit", "entryPoint": entry, "sources": s1}), encoding="utf-8")
+                self.assertNotEqual(self.run_review("apply", ["sample.ctor"], offline=True, startup=True), 0)
+                self.assertEqual((src.read_bytes(), ev.read_bytes()), before)
+
+        before_compiled = compile_rules(self.root, {1})
+        proposals = [
+            {"route": "explicit", "entryPoint": "constructor:Lsample/sdk/Tracker;-><init>(Ljava/lang/String;)V", "sources": s1},
+            {"route": "deferred", "entryPoint": "constructor:Lsample/sdk/Tracker;-><init>(I)V", "sources": s1},
+        ]
+        resp.write_text(init_yaml(*proposals), encoding="utf-8")
+        self.assertEqual(self.run_review("apply", ["sample.ctor"], offline=True, startup=True), 0, self.messages.getvalue())
+
+        saved = yaml.safe_load(src.read_text(encoding="utf-8"))["variants"]["standard"]
+        self.assertEqual(saved["initialization"], [
+            {"route": "deferred", "entryPoint": "constructor:Lsample/sdk/Tracker;-><init>(I)V"},
+            {"route": "explicit", "entryPoint": "constructor:Lsample/sdk/Tracker;-><init>(Ljava/lang/String;)V"},
+            {"route": "explicit", "entryPoint": "method:Lsample/sdk/Tracker;->init()V"},
+        ])
+        self.assertEqual(read_evidence(ev)["sample:sdk@1.0"]["declarations"], [
+            "class:sample.sdk.Tracker",
+            "constructor:Lsample/sdk/Tracker;-><init>(I)V",
+            "constructor:Lsample/sdk/Tracker;-><init>(Ljava/lang/String;)V",
+            "method:Lsample/sdk/Tracker;->init()V",
+        ])
+        after_compiled = compile_rules(self.root, {1})
+        self.assertEqual(after_compiled.payload, before_compiled.payload)
+        self.assertEqual(after_compiled.legacy_payload, before_compiled.legacy_payload)
+
 
 if __name__ == "__main__":
     import unittest
