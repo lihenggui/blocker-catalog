@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 from indexlib.sdk import PinnedAar, inspect_aar
 from sdk_analysis import analyze, artifact_files, brief, ingest
+from test_sdk_capability_import import compile_classes
 from test_support import FixtureTest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
@@ -106,6 +107,70 @@ class SdkMethodTest(SdkFixture):
             self.assertIn(target, inspect_aar(raw)["declarations"])
             with self.assertRaisesRegex(ValueError, "Missing AAR implementation"):
                 inspect_aar(raw, {target})
+
+    def test_public_constructors_discover_and_verify_exact_visibility_owner_overloads_and_synthetic_defaults(self):
+        compiled = compile_classes({
+            "android/content/Context.java": "package android.content; public class Context {}",
+            "kotlin/jvm/internal/DefaultConstructorMarker.java": (
+                "package kotlin.jvm.internal; public final class DefaultConstructorMarker {}"
+            ),
+            "sample/sdk/Api.java": """package sample.sdk;
+                import android.content.Context;
+                import kotlin.jvm.internal.DefaultConstructorMarker;
+                public class Api {
+                    public static class Tracker {
+                        public Tracker() {}
+                        public Tracker(Context context) {}
+                        public <T> Tracker(T token, int id) {}
+                        protected Tracker(boolean flag) {}
+                        Tracker(long id) {}
+                        private Tracker(double score) {}
+                        public Tracker(String key, int mask, DefaultConstructorMarker marker) {}
+                    }
+                    public abstract static class AbstractTracker {
+                        public AbstractTracker(String key) {}
+                    }
+                    public static class ConcreteTracker extends AbstractTracker {
+                        public ConcreteTracker(String key) { super(key); }
+                    }
+                }
+                class HiddenTracker { public HiddenTracker(String key) {} }
+            """,
+        })
+        jar = archive({k: v for k, v in compiled.items() if k.startswith("sample/")})
+        raw = archive({
+            "AndroidManifest.xml": '<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android"><application/></manifest>',
+            "classes.jar": jar,
+        })
+        with patch("indexlib.sdk.MAX_IDENTITY_HINTS", 0):
+            discovered = inspect_aar(raw)["declarations"]
+        self.assertIn("constructor:Lsample/sdk/Api$Tracker;-><init>(Landroid/content/Context;)V", discovered)
+        self.assertNotIn("constructor:Lsample/sdk/Api$Tracker;-><init>()V", discovered)
+        self.assertNotIn(
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+            discovered,
+        )
+        valid = {
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Landroid/content/Context;)V",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Ljava/lang/Object;I)V",
+            "constructor:Lsample/sdk/Api$ConcreteTracker;-><init>(Ljava/lang/String;)V",
+        }
+        self.assertEqual(inspect_aar(raw, valid)["declarations"], sorted(valid))
+        for bad in (
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Z)V",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(J)V",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(D)V",
+            "constructor:Lsample/sdk/HiddenTracker;-><init>(Ljava/lang/String;)V",
+            "constructor:Lsample/sdk/Api$AbstractTracker;-><init>(Ljava/lang/String;)V",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Ljava/lang/String;I)V",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Landroid/content/Context;)I",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Landroid/content/Context;)Lsample/sdk/Api$Tracker;",
+            "method:Lsample/sdk/Api$Tracker;-><init>(Landroid/content/Context;)V",
+            "instance:Lsample/sdk/Api$Tracker;-><init>(Landroid/content/Context;)V",
+            "constructor:Lsample/sdk/Api$Tracker;-><init>(Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+        ):
+            with self.subTest(target=bad), self.assertRaises(ValueError):
+                inspect_aar(raw, {bad})
 
     def test_component_ownership_requires_a_shipped_class_in_the_same_release(self):
         xml = """<manifest package="sample.sdk" xmlns:android="http://schemas.android.com/apk/res/android">

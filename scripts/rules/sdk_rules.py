@@ -22,6 +22,7 @@ OWNER = rf"L{NAME}(?:/{NAME})*;"
 TYPE = re.compile(rf"\[{{0,255}}(?:[BCDFIJSZ]|{OWNER})")
 METHOD = re.compile(rf"L{NAME}(?:/{NAME})+;->{NAME}\(([^()]*)\)(.+)")
 CALL = re.compile(rf"L{NAME}(?:/{NAME})+;->({NAME}|<init>|<clinit>)\(([^()]*)\)(.+)")
+KOTLIN_DEFAULT_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PLATFORM_PREFIXES = ("android.", "androidx.", "java.", "javax.", "kotlin.", "kotlinx.")
 COMPONENTS = {"activity", "service", "receiver", "provider"}
@@ -81,6 +82,15 @@ def valid_signal(key):
     if kind == "component":
         component, _, name = value.partition(":")
         return bool(component in COMPONENTS and CLASS.fullmatch(name))
+    if kind == "constructor":
+        match = CALL.fullmatch(value)
+        return bool(
+            match
+            and match[1] == "<init>"
+            and match[3] == "V"
+            and KOTLIN_DEFAULT_MARKER not in match[2]
+            and valid_descriptor(match[2], "V")
+        )
     match = METHOD.fullmatch(value) if kind in ("method", "instance") else None
     return bool(match and valid_descriptor(match[1], match[2]))
 
@@ -124,7 +134,7 @@ def validate_initialization(entry, label):
     require(isinstance(route, str) and route in ROUTES, f"{label}: invalid startup route")
     require(isinstance(target, str) and valid_signal(target),
             f"{label}: invalid entry point")
-    kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:", "instance:")
+    kinds = ("initializer:", "component:provider:") if route == "automatic" else ("method:", "instance:", "constructor:")
     require(target.startswith(kinds), f"{label}: unsupported entry point for {route}")
     return {"route": route, "entryPoint": target}
 
@@ -398,7 +408,7 @@ def verify_evidence(module, records):
 
 
 def owner_class(fact):
-    if fact.startswith(("method:", "instance:")):
+    if fact.startswith(("method:", "instance:", "constructor:")):
         return fact.partition(":L")[2].split(";->", 1)[0].replace("/", ".")
     return fact.rsplit(":", 1)[1]
 
@@ -517,9 +527,21 @@ def compile_catalog(catalog):
                         encode([legacy_rule(rule) for rule in modules]), descriptions, links)
 
 
+def _project_variants(variants, unsupported):
+    projected = {}
+    for key, item in variants.items():
+        entries = [entry for entry in item.get("initialization", [])
+                   if not entry["entryPoint"].startswith(unsupported)]
+        projected[key] = {"allOf": item["allOf"]}
+        if entries:
+            projected[key]["initialization"] = entries
+    return projected
+
+
 def client_rule(rule):
     """Several reviewed behaviors can project to the same client filter."""
     result = {k: v for k, v in rule.items() if k != "capabilities"}
+    result["variants"] = _project_variants(rule["variants"], ("constructor:",))
     filters = set()
     for item in rule.get("capabilities", []):
         group = CAPABILITY_FILTERS[item["kind"]]
@@ -536,14 +558,6 @@ def encode(rules):
 
 def legacy_rule(rule):
     """Keep the identities, owned components and startup paths that v1 understands."""
-    rule = dict(rule)
-    rule.pop("capabilities", None)
-    rule.pop("sharedComponents", None)
-    variants = {}
-    for key, variant in rule["variants"].items():
-        entries = [entry for entry in variant.get("initialization", [])
-                   if not entry["entryPoint"].startswith("instance:")]
-        variants[key] = {"allOf": variant["allOf"]}
-        if entries:
-            variants[key]["initialization"] = entries
-    return {**rule, "variants": variants}
+    result = {k: v for k, v in rule.items() if k not in ("capabilities", "sharedComponents")}
+    result["variants"] = _project_variants(rule["variants"], ("instance:", "constructor:"))
+    return result

@@ -27,6 +27,18 @@ CANDIDATE = re.compile(
     r"register(?:[A-Z]\w*)?|enable(?:AutoTrack|Tracking)|trackAppLaunch)"
 )
 METHOD_HINT = re.compile(rb"\x01.." + CANDIDATE.pattern.encode("ascii"), re.DOTALL)
+CONSTRUCTOR_PARAMS = (
+    "Landroid/content/Context;",
+    "Landroid/app/Application;",
+    "Landroid/app/Activity;",
+)
+CONSTRUCTOR_HINT = re.compile(
+    rb"\x01..\([^()]*(?:"
+    + b"|".join(re.escape(param.encode("ascii")) for param in CONSTRUCTOR_PARAMS)
+    + rb")[^()]*\)V",
+    re.DOTALL,
+)
+KOTLIN_DEFAULT_MARKER = "Lkotlin/jvm/internal/DefaultConstructorMarker;"
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,29 +184,55 @@ def _parents(header):
     return set(re.split(r"[, ]+", header)) - {"extends", "implements", "{", ""}
 
 
+def _is_constructor_line(line, owner):
+    prefix, sep, _ = line.partition("(")
+    return bool(sep and prefix.endswith(" " + owner))
+
+
 def _public_methods(files, *, implementations=False):
     # Pass generated local paths to javap so the archive cannot choose the classpath.
     text = subprocess.run(["javap", "-J-Xmx256m", "-public", "-s", *files], check=True,
                           capture_output=True, text=True, timeout=60).stdout
     declarations = iter(files.values())
     owner = None
+    instantiable = False
     method = None
     for line in text.splitlines():
         if line.endswith("{"):
             method = None
-            match = re.search(r"\b(?:class|interface) ([\w.$]+)", line)
-            if not match or match[1] != next(declarations, None):
+            match = re.search(r"\b(class|interface) ([\w.$]+)", line)
+            if not match or match[2] != next(declarations, None):
                 raise ValueError("Class name does not match its JAR path")
-            owner = match[1] if implementations or line.startswith("public ") else None
+            owner = match[2] if implementations or line.startswith("public ") else None
+            instantiable = bool(
+                owner
+                and line.startswith("public ")
+                and match[1] == "class"
+                and not re.search(r"\babstract\b", line[:match.start()])
+            )
             parents = _parents(line[match.end():]) if implementations else set()
         elif owner and line.startswith("  public "):
-            match = re.search(r" ([A-Za-z_$][A-Za-z0-9_$]*)\(", line)
-            method = match[1] if match else None
-            kind = "method" if line.startswith("  public static ") else "instance"
-            abstract = line.startswith("  public abstract ")
+            if _is_constructor_line(line, owner):
+                if instantiable:
+                    method = "<init>"
+                    kind = "constructor"
+                    abstract = False
+                else:
+                    method = None
+            else:
+                match = re.search(r" ([A-Za-z_$][A-Za-z0-9_$]*)\(", line)
+                method = match[1] if match else None
+                kind = "method" if line.startswith("  public static ") else "instance"
+                abstract = line.startswith("  public abstract ")
         elif line.strip().startswith("descriptor:"):
             if owner and method:
-                yield owner, kind, method, line.split()[-1], abstract, parents
+                descriptor = line.split()[-1]
+                if kind == "constructor" and (
+                    not descriptor.endswith(")V") or KOTLIN_DEFAULT_MARKER in descriptor
+                ):
+                    method = None
+                    continue
+                yield owner, kind, method, descriptor, abstract, parents
             method = None
 
     if next(declarations, None) is not None:
@@ -258,7 +296,7 @@ def inspect_aar(raw, requested=None, component_names=()):
     if requested is not None:
         owners = {key[6:] for key in requested if key.startswith("class:")}
         owners.update(key.partition(":L")[2].split(";->")[0].replace("/", ".")
-                      for key in requested if key.startswith(("method:", "instance:")))
+                      for key in requested if key.startswith(("method:", "instance:", "constructor:")))
     facts = set()
     with open_aar(raw) as archive, tempfile.TemporaryDirectory() as temp:
         manifests = [item for item in archive.infolist() if item.filename == "AndroidManifest.xml"]
@@ -276,17 +314,23 @@ def inspect_aar(raw, requested=None, component_names=()):
                 if name in component_names:
                     implemented.add(name)
                 if owners is None and not METHOD_HINT.search(code):
-                    # Classes without startup methods can still identify the SDK.
-                    if hints >= MAX_IDENTITY_HINTS or not namespace or not name.startswith(namespace + ".") or "$" in name:
-                        continue
-                    hints += 1
+                    in_namespace = bool(namespace and name.startswith(namespace + "."))
+                    if not (in_namespace and CONSTRUCTOR_HINT.search(code)):
+                        # Classes without startup methods can still identify the SDK.
+                        if hints >= MAX_IDENTITY_HINTS or not in_namespace or "$" in name:
+                            continue
+                        hints += 1
                 facts.add("class:" + name)
                 yield name, code
 
         contracts = set()
         for cls, kind, method, signature, abstract, _ in _methods(selected_classes(), temp):
             signal = f"{kind}:L{cls.replace('.', '/')};->{method}{signature}"
-            if requested is not None or CANDIDATE.fullmatch(method):
+            if (
+                requested is not None
+                or CANDIDATE.fullmatch(method)
+                or (kind == "constructor" and any(param in signature for param in CONSTRUCTOR_PARAMS))
+            ):
                 facts.add(signal)
             if abstract and requested and signal in requested:
                 contracts.add((cls, method, signature))
