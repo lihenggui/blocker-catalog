@@ -1,6 +1,14 @@
 id: com.yodo1.mas.plugin.mmy.ad
 name: VGame Ads
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.ss.union.game.sdk.v.ad.c.b
+  - class:com.ss.union.game.sdk.v.ad.service.d$1
+- kind: ad-serving
+  allOf:
+  - class:com.ss.union.game.sdk.v.ad.service.d
 additionalPackages:
 - com.ss.union.game.sdk.v.vad.ad.banner.detail
 - com.ss.union.game.sdk.v.vad.ad.interstitial.show

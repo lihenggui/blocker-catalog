@@ -1,6 +1,16 @@
 id: io.dfinery.abx.common.rm
 name: AdBrix Remastered
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.igaworks.v2.core.j
+- kind: audience-profiling
+  allOf:
+  - class:com.igaworks.v2.core.AdBrixRm
+- kind: behavior-analytics
+  allOf:
+  - class:com.igaworks.v2.core.AdBrixRm
 variants:
   standard:
     sources:
@@ -8,3 +18,8 @@ variants:
       - 1.1.2301
     allOf:
     - class:com.igaworks.v2.core.AdBrixRm
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/v2/core/application/AbxActivityHelper;->initializeSdk(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/v2/core/application/AbxActivityHelper;->initializeSdk(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/igaworks/v2/core/AdBrixRm$InitializeSdkListener;)V

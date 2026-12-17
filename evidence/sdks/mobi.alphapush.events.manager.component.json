@@ -4,8 +4,23 @@
       "module": "mobi.alphapush:events-manager-component",
       "namespace": "com.appspress.component.events",
       "declarations": [
-        "class:com.appspress.component.events.manager.EventsManager"
+        "class:com.appspress.component.events.manager.EventsManager",
+        "instance:Lcom/appspress/component/events/DaggerEventsComponent$Builder;->build()Lcom/appspress/component/events/EventsComponent;"
       ],
+      "behavior": {
+        "classes": {
+          "com.appspress.component.events.manager.EventsManager$sendEvents$1": "c9c2072f9ca2030649366ddab8a1290d998086cd67aba956eb036d414d4cac18"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appspress/component/events/manager/EventsManager$sendEvents$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/appspress/component/events/IEventsApi;->sendEvents(Ljava/util/List;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.0.2": "a9b0aa34e1a0b71849201a9f63fcd92eb42bd27f4c1f71b8287da7ce8e876a0c"
       }

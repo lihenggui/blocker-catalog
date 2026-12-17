@@ -4,8 +4,25 @@
       "module": "com.sumup:base-analytics",
       "namespace": "com.sumup.base.analytics",
       "declarations": [
-        "class:com.sumup.base.analytics.util.AnalyticsEvent"
+        "class:com.sumup.base.analytics.util.AnalyticsEvent",
+        "constructor:Lcom/sumup/base/analytics/tracking/FirebaseTracker;-><init>(Landroid/content/Context;Lcom/sumup/core/system/config/ConfigProvider;)V",
+        "constructor:Lcom/sumup/base/analytics/tracking/InvoicingMixpanelTracker;-><init>(Ljava/lang/String;Landroid/content/Context;)V",
+        "instance:Lcom/sumup/base/analytics/observability/ObservabilityWrapperImpl;->initLightweightSync()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.sumup.base.analytics.tracking.FirebaseTracker": "980ae16a0c49f8428acadaf0a579e0ec68260228d55ad9e319174c4230f962b3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sumup/base/analytics/tracking/FirebaseTracker;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/sumup/analyticskit/FirebaseAnalytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "7.1.0": "1b6aa422aba4f6414aac43a4d46748240c4b7cf6da1291a532de6c553760cd01"
       }

@@ -12,3 +12,8 @@ variants:
       - 0.1.2
     allOf:
     - class:co.userwatch.android.UserwatchClient
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lco/userwatch/android/UserwatchClient;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: constructor:Lco/userwatch/android/UserwatchClient;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V

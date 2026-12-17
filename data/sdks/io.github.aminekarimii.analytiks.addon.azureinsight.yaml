@@ -1,6 +1,10 @@
 id: io.github.aminekarimii.analytiks.addon.azureinsight
 name: Analytiks Azure Insights Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analityks.addon.azureinsight.AzureInsightAnalyticsClient
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.1.0
     allOf:
     - class:com.analityks.addon.azureinsight.AzureInsightAnalyticsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analityks/addon/azureinsight/AzureInsightAnalyticsClient;->initialize(Landroid/content/Context;)V

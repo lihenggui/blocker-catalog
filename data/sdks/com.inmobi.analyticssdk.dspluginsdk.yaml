@@ -1,6 +1,12 @@
 id: com.inmobi.analyticssdk.dspluginsdk
 name: InMobi Data Store Plugin
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.dspluginsdk.DataStorePlugin
+  - class:com.swish.dspluginsdk.DataStoreSync
+  - class:com.swish.dspluginsdk.network.DataStoreRequestManager
 components:
   com.swish.dspluginsdk.schedule.DsScheduleRetryJob: null
 variants:

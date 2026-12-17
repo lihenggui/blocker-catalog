@@ -1,6 +1,11 @@
 id: io.appinfra.appsferry.analytics
 name: Appsferry Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appsferry.analytics.AfAnalytics
+  - class:com.appsferry.analytics.reporter.Reporter
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.customerio
 name: RudderStack Customer.io Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.kroger.telemetry.firebase
 name: Kroger Telemetry Firebase
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kroger.telemetry.firebase.FirebaseAnalyticsRelay$special$$inlined$buildTypedRelay$1
 variants:
   standard:
     sources:

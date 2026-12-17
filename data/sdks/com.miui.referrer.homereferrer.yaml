@@ -1,6 +1,10 @@
 id: com.miui.referrer.homereferrer
 name: GetApps Referrer
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.miui.referrer.api.GetAppsReferrerClientImpl
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.0.0.7
     allOf:
     - class:com.miui.referrer.api.GetAppsReferrerDetails
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/miui/referrer/api/GetAppsReferrerClientImpl;->startConnection(Lcom/miui/referrer/api/GetAppsReferrerStateListener;)V

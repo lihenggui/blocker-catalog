@@ -1,6 +1,10 @@
 id: is.hth.wakatimeclient
 name: WakaTime Client
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:is.hth.wakatimeclient.wakatime.data.api.WakatimeRemoteDataSourceImpl$sendHeartbeat$2
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:is.hth.wakatimeclient.WakatimeClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lis/hth/wakatimeclient/WakatimeClient$Builder;->build(Landroid/content/Context;Lis/hth/wakatimeclient/core/data/auth/AuthStorage;)Lis/hth/wakatimeclient/WakatimeClient;

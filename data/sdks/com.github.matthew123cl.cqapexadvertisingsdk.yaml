@@ -1,6 +1,16 @@
 id: com.github.matthew123cl.cqapexadvertisingsdk
 name: Chinapex Apex Advertising SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.chinapex.android.advertising.view.ApexPopupViewManage$2
+- kind: ad-serving
+  allOf:
+  - class:com.chinapex.android.advertising.view.ApexPopupViewManage
+- kind: behavior-analytics
+  allOf:
+  - class:com.chinapex.android.advertising.executor.runnable.PopupEvent
 components:
   com.chinapex.android.advertising.activity.ApexWebView: null
 variants:

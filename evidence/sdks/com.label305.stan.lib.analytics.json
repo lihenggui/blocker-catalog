@@ -4,8 +4,23 @@
       "module": "com.label305.stan:lib-analytics",
       "namespace": "com.label305.stan.analytics",
       "declarations": [
-        "class:com.label305.stan.analytics.Analytics"
+        "class:com.label305.stan.analytics.Analytics",
+        "method:Lcom/label305/stan/analytics/Analytics;->init(Landroid/content/Context;Z)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.label305.stan.analytics.Analytics": "f341b8af9ddf8beb6bf6becacd6e8f3df5d78df82ea195613677c99bbb71d3f1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/label305/stan/analytics/Analytics;->sendEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)V",
+              "Lcom/google/android/gms/analytics/Tracker;->send(Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.4.0": "a70b91da952c93879a69be5858ebe6ba80725ffeb8a4e534b3a6231fc10b7ae5"
       }

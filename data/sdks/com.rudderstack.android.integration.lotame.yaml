@@ -8,3 +8,6 @@ variants:
       - 1.0.4
     allOf:
     - class:com.rudderstack.android.integrations.lotame.sdk.LotameIntegration
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/rudderstack/android/integrations/lotame/sdk/LotameIntegration;->getInstance(Landroid/app/Application;Ljava/util/Map;ILjava/lang/String;)Lcom/rudderstack/android/integrations/lotame/sdk/LotameIntegration;

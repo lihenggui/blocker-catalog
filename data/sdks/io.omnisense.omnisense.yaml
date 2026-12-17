@@ -1,6 +1,21 @@
 id: io.omnisense.omnisense
 name: Omnisense
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.omnisense.datasource.remote.RemoteRepository
+- kind: audience-profiling
+  allOf:
+  - class:io.omnisense.Omnisense
+  - class:io.omnisense.datasource.remote.RemoteRepository
+- kind: behavior-analytics
+  allOf:
+  - class:io.omnisense.Omnisense
+  - class:io.omnisense.datasource.remote.RemoteRepository
+- kind: device-fingerprinting
+  allOf:
+  - class:io.omnisense.datasource.remote.RemoteRepository
 variants:
   standard:
     sources:

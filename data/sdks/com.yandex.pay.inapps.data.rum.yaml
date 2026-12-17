@@ -1,6 +1,11 @@
 id: com.yandex.pay.inapps.data.rum
 name: Yandex Pay in-app RUM reporting
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.inapps.data.rum.RumReporterImpl
+  - class:com.yandex.pay.inapps.data.rum.RumReporterImpl$sendEvent$2
 variants:
   standard:
     sources:

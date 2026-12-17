@@ -1,6 +1,10 @@
 id: com.tradplusad.tradplus.okspin
 name: TradPlus OK Spin Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.okspin.OkSpinInteractive
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 59.9.7.30.1
     allOf:
     - class:com.tradplus.ads.okspin.OkSpinInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/okspin/OkSpinInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

@@ -1,6 +1,13 @@
 id: at.bluesource.choicesdk.choicesdk.analytics
 name: Choice SDK Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:at.bluesource.choicesdk.analytics.gms.FirebaseAnalytics
+- kind: behavior-analytics
+  allOf:
+  - class:at.bluesource.choicesdk.analytics.hms.HuaweiAnalytics
 variants:
   standard:
     sources:
@@ -8,3 +15,8 @@ variants:
       - 0.3.0
     allOf:
     - class:at.bluesource.choicesdk.analytics.common.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics$Companion;->getInstance(Landroid/content/Context;)Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics;
+    - route: explicit
+      entryPoint: instance:Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics$Companion;->getInstance(Landroid/content/Context;)Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics;

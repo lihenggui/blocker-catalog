@@ -1,6 +1,15 @@
 id: io.github.dinesh.scaletech.upaxis
 name: UpAxis Analytics SDK
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.scaletech.hsanalytic.UpAxis
+  - class:com.scaletech.hsanalytic.UpAxisConfig$setUpReferrerClient$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.scaletech.hsanalytic.UpAxis
+  - class:com.scaletech.hsanalytic.service.TrackingService
 components:
   com.scaletech.hsanalytic.service.TrackingService: null
 variants:

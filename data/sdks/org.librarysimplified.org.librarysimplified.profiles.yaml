@@ -12,3 +12,6 @@ variants:
       - 7.0.2
     allOf:
     - class:org.nypl.simplified.profiles.Profile
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lorg/nypl/simplified/profiles/ProfilesDatabase;-><init>(Lorg/nypl/simplified/accounts/api/AccountBundledCredentialsType;Lio/reactivex/subjects/Subject;Lorg/nypl/simplified/accounts/registry/api/AccountProviderRegistryType;Lorg/nypl/simplified/accounts/api/AccountAuthenticationCredentialsStoreType;Lorg/nypl/simplified/accounts/database/api/AccountsDatabaseFactoryType;Lorg/nypl/simplified/books/formats/api/BookFormatSupportType;Lorg/nypl/simplified/analytics/api/AnalyticsType;Lorg/nypl/simplified/profiles/api/ProfilesDatabaseType$AnonymousProfileEnabled;Landroid/content/Context;Ljava/io/File;Ljava/util/concurrent/ConcurrentSkipListMap;)V

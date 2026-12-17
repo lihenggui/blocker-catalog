@@ -1,6 +1,10 @@
 id: io.github.adgocompany.hailiang
 name: Hailiang
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.hailiang.advlib.topon.QMBannerAdapter
 components:
   com.hailiang.advlib.core.CPCFileProvider: null
   com.hailiang.advlib.ui.front.ADBrowser: null

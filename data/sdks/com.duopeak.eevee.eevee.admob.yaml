@@ -1,6 +1,10 @@
 id: com.duopeak.eevee.eevee.admob
 name: Eevee AdMob
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.duopeak.eevee.admob.AdmobAppOpenAd
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.3.9
     allOf:
     - class:com.duopeak.eevee.admob.EeveeAdmob
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/duopeak/eevee/admob/EeveeAdmob;->getInstance(Lcom/duopeak/eevee/EeveeApp;)Lcom/duopeak/eevee/admob/EeveeAdmob;

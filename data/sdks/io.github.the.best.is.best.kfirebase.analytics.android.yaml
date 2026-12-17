@@ -1,6 +1,13 @@
 id: io.github.the.best.is.best.kfirebase.analytics.android
 name: KFirebase Analytics
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:io.github.kfirebase_analytics.KFirebaseAnalytics
+- kind: behavior-analytics
+  allOf:
+  - class:io.github.kfirebase_analytics.KFirebaseAnalytics
 variants:
   standard:
     sources:

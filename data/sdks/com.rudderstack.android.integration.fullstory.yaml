@@ -1,6 +1,10 @@
 id: com.rudderstack.android.integration.fullstory
 name: RudderStack FullStory Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.fullstory.FullStoryIntegrationFactory
 variants:
   standard:
     sources:

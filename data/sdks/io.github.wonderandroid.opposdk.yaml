@@ -1,6 +1,13 @@
 id: io.github.wonderandroid.opposdk
 name: Wonder Oppo SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.wonder.oppo.activity.LandSplashActivity
+- kind: ad-serving
+  allOf:
+  - class:com.wonder.oppo.activity.SplashActivity
 components:
   com.wonder.oppo.activity.LandSplashActivity: null
   com.wonder.oppo.activity.SplashActivity: null
@@ -30,3 +37,6 @@ variants:
       - 1.2.5.7
     allOf:
     - class:com.wonder.oppo.OppoSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/wonder/oppo/OppoSdk;->init()V

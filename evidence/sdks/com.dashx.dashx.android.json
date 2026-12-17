@@ -10,6 +10,12 @@
       "components": [
         "component:receiver:com.dashx.sdk.NotificationDismissedReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "com.dashx.android.DashX$Companion": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.14": "d44ca8c0a36e234a55a4e5b47e6cc048b5a671f872c8f5214fee5fdb155d80d1"
       }
@@ -26,6 +32,29 @@
         "component:receiver:com.dashx.android.NotificationDismissedReceiver",
         "component:service:com.dashx.android.DashXFirebaseMessagingService"
       ],
+      "behavior": {
+        "classes": {
+          "com.dashx.android.DashX$Companion": "6634cea05cae1f445cc0c9c04db89026d2306cbc9778289867a0f2e884a33175"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/dashx/android/DashX$Companion;->identify(Ljava/util/HashMap;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/dashx/android/DashX$Companion;->identifyJob$dashx_release(Ljava/util/HashMap;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/Job;",
+              "Lcom/dashx/android/graphql/generated/type/IdentifyAccountInput;-><init>(Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;Lcom/apollographql/apollo/api/Optional;ILkotlin/jvm/internal/DefaultConstructorMarker;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/dashx/android/DashX$Companion;->track(Ljava/lang/String;Ljava/util/HashMap;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/dashx/android/DashX$Companion;->trackJob$dashx_release(Ljava/lang/String;Ljava/util/HashMap;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/Job;",
+              "Lcom/dashx/android/graphql/generated/TrackEventMutation;-><init>(Lcom/dashx/android/graphql/generated/type/TrackEventInput;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.4.1": "d11be38760582edd331682af1197924ad2df62d773a3390b18a02d89fc49ec19"
       }

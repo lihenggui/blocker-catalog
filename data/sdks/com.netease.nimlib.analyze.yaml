@@ -1,6 +1,13 @@
 id: com.netease.nimlib.analyze
 name: Netease NIM Analyze
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.netease.nimlib.analyze.b.a
+  - class:com.netease.nimlib.analyze.common.b.b
+  - class:com.netease.nimlib.analyze.common.d.b
+  - class:com.netease.nimlib.analyze.protocol.a
 variants:
   standard:
     sources:

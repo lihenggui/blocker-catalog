@@ -7,6 +7,20 @@
         "class:com.mapbox.navigation.metrics.MapboxMetricsReporter",
         "method:Lcom/mapbox/navigation/metrics/MapboxMetricsReporter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.mapbox.navigation.metrics.MapboxMetricsReporter": "34b95887482031b5f84b4443e618338d011befb6a4a80b5be1c39aca330bbfa6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mapbox/navigation/metrics/MapboxMetricsReporter;->addEvent(Lcom/mapbox/navigation/base/metrics/MetricEvent;)V",
+              "Lcom/mapbox/android/telemetry/MapboxTelemetry;->push(Lcom/mapbox/android/telemetry/Event;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0-beta.1": "b8805b902a3c13d08f85c1dab7093f7a813fef49cd7ad8c5f6879664e2a5cd08"
       }

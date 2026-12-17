@@ -1,6 +1,10 @@
 id: com.toast.android.toast.push.analytics
 name: TOAST Push Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.toast.android.push.analytics.ToastPushAnalytics
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.8.2
     allOf:
     - class:com.toast.android.push.analytics.ToastPushAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/toast/android/push/analytics/ToastPushAnalytics;->initialize(Landroid/content/Context;)V

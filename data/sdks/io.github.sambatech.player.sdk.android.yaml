@@ -17,3 +17,6 @@ variants:
       - 0.15.0
     allOf:
     - class:com.sambatech.player.SambaApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sambatech/player/offline/SambaDownloadManager;->init(Landroid/app/Application;)V

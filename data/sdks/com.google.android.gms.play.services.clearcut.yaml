@@ -1,6 +1,10 @@
 id: com.google.android.gms.play.services.clearcut
 name: Google Clearcut
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.google.android.gms.clearcut.ClearcutLogger$LogEventBuilder
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 17.0.0
     allOf:
     - class:com.google.android.gms.clearcut.ClearcutLogger
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/google/android/gms/clearcut/ClearcutLogger;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

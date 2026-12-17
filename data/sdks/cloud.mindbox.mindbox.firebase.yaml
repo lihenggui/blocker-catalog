@@ -8,3 +8,6 @@ variants:
       - 2.13.4
     allOf:
     - class:cloud.mindbox.mindbox_firebase.MindboxFirebase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mindbox_firebase/FirebaseServiceHandler;->initService(Landroid/content/Context;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

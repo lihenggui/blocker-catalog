@@ -1,6 +1,11 @@
 id: com.paltabrain.attribution
 name: Palta Attribution
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.paltabrain.attribution.PaltaAppsflyerAdapter
+  - class:com.paltabrain.attribution.PaltaAttribution
 variants:
   standard:
     sources:
@@ -8,3 +13,10 @@ variants:
       - 1.0.1
     allOf:
     - class:com.paltabrain.attribution.PaltaAttribution
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/paltabrain/attribution/PaltaAppsflyerAdapter;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/paltabrain/attribution/PaltaAppsflyerAdapter;->start(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/paltabrain/attribution/PaltaAttribution;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V

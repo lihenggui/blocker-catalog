@@ -1,6 +1,10 @@
 id: ir.tapsell.mediation.adapter.liftoff
 name: Liftoff Monetize Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.liftoff.a$d
 variants:
   standard:
     sources:
@@ -14,3 +18,6 @@ variants:
       - 1.0.2-beta08
     allOf:
     - class:ir.tapsell.mediation.adapter.liftoff.LiftoffInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/liftoff/AbstractLiftoffInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

@@ -7,6 +7,28 @@
         "class:com.kraftful.analytics.kotlin.KraftfulAnalytics",
         "instance:Lcom/kraftful/analytics/kotlin/KraftfulAnalytics$Singleton;->initialize(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function0;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.kraftful.analytics.kotlin.AndroidRecordScreenPlugin": "1074f79b72bbe5dcc1e49d1d19d2889e428c2658e2a606e06382d711ea2a5135",
+          "com.kraftful.analytics.kotlin.KraftfulAnalytics": "3794e21416eb1085ccdfa5f802ddd25f4ed7bc735ac959af8e08579b6c64034a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kraftful/analytics/kotlin/AndroidRecordScreenPlugin;->onActivityStarted(Landroid/app/Activity;)V",
+              "Lcom/segment/analytics/kotlin/core/Analytics;->screen$default(Lcom/segment/analytics/kotlin/core/Analytics;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kraftful/analytics/kotlin/KraftfulAnalytics;->trackFeatureUse(Ljava/lang/String;)V",
+              "Lcom/segment/analytics/kotlin/core/Analytics;->track$default(Lcom/segment/analytics/kotlin/core/Analytics;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.0": "3fc4299f841262bddedcd317f9e66c7c26ebea3cd33efcad6a03356e163ca6f0"
       }

@@ -1,6 +1,10 @@
 id: com.greedygame.sdkx.attribution
 name: GreedyGame Attribution
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.greedygame.attribution.client.GGAttribution
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.0.2
     allOf:
     - class:com.greedygame.attribution.client.GGAttribution
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/greedygame/attribution/client/GGAttribution;-><init>(Landroid/content/Context;Lcom/greedygame/attribution/client/AttributionEventListener;)V

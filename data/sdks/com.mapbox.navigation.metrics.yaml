@@ -1,6 +1,10 @@
 id: com.mapbox.navigation.metrics
 name: Mapbox Navigation Metrics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mapbox.navigation.metrics.MapboxMetricsReporter
 variants:
   standard:
     sources:

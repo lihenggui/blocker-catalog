@@ -1,6 +1,11 @@
 id: io.github.eryingzhangstrike.ads.library
 name: Dudu Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.dudu.ads.lib.AdsManager
+  - class:com.dudu.ads.lib.data.DataManager
 components:
   com.dudu.ads.lib.activity.BaseWebActivity: null
 variants:

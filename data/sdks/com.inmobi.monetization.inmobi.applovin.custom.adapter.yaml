@@ -1,6 +1,10 @@
 id: com.inmobi.monetization.inmobi.applovin.custom.adapter
 name: InMobi AppLovin Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.inmobi.adapters.applovin.ALInMobiCustomMediationAdapter
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 10.8.0.0
     allOf:
     - class:com.inmobi.adapters.applovin.ALInMobiCustomMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/adapters/applovin/ALInMobiCustomMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

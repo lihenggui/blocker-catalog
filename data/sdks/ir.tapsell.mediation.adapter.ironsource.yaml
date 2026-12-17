@@ -1,6 +1,10 @@
 id: ir.tapsell.mediation.adapter.ironsource
 name: IronSource Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.ironsource.internal.tpslk
 variants:
   standard:
     sources:
@@ -90,3 +94,6 @@ variants:
       - 1.4.0-alpha04
     allOf:
     - class:ir.tapsell.mediation.adapter.ironsource.IronSourceInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/ironsource/IronSourceInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

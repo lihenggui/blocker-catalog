@@ -1,6 +1,13 @@
 id: com.google.ads.interactivemedia.v3.interactivemedia
 name: Google Interactive Media Ads
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.google.ads.interactivemedia.v3.impl.zzcn
+- kind: ad-serving
+  allOf:
+  - class:com.google.ads.interactivemedia.v3.impl.zzcp
 variants:
   standard:
     sources:

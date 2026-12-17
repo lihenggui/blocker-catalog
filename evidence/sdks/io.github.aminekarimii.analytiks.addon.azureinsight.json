@@ -4,8 +4,23 @@
       "module": "io.github.aminekarimii:analytiks-addon-azureinsight",
       "namespace": "com.analityks.addon.azureinsight",
       "declarations": [
-        "class:com.analityks.addon.azureinsight.AzureInsightAnalyticsClient"
+        "class:com.analityks.addon.azureinsight.AzureInsightAnalyticsClient",
+        "instance:Lcom/analityks/addon/azureinsight/AzureInsightAnalyticsClient;->initialize(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.analityks.addon.azureinsight.AzureInsightAnalyticsClient": "33f534f2e5ab2d1ec5ce69e729d6b4a89d13b6010b8995e076955fa4b08c7bc8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/analityks/addon/azureinsight/AzureInsightAnalyticsClient;->logEvent(Ljava/lang/String;)V",
+              "Lcom/microsoft/applicationinsights/library/TelemetryClient;->trackEvent(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.0": "835335a93513dea46a265b2ad827c29b708e681e5d51de659aef88e94c11196d"
       }

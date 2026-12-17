@@ -7,6 +7,45 @@
         "class:io.omnisense.Omnisense",
         "instance:Lio/omnisense/Omnisense;->initialize()V"
       ],
+      "behavior": {
+        "classes": {
+          "io.omnisense.Omnisense": "23253991c4b8144dfc0ffcaacc2f994d109b508212dfd2d7b011e9c9dad473bb",
+          "io.omnisense.datasource.remote.RemoteRepository": "54d10ecd9c137ec8826c7767ad00e469ae7ba138d5ccf3360d8283f4adb576a3"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/omnisense/datasource/remote/RemoteRepository;->checkFingerprinting()V",
+              "Lio/omnisense/datasource/remote/RemoteRepository;->startFingerprinting(Lio/omnisense/models/requests/TrackingData;Lio/omnisense/OnOmnisenseFingerprintListener;)V",
+              "Lio/omnisense/datasource/remote/RemoteService;->startFingerprinting(Lio/omnisense/models/requests/TrackingData;)Lio/reactivex/Flowable;"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lio/omnisense/Omnisense;->saveUser(Lio/omnisense/models/OmnisenseUser$Callback;)V",
+              "Lio/omnisense/datasource/remote/RemoteRepository;->syncUser(Lio/omnisense/models/requests/UserData;Lio/omnisense/models/OmnisenseUser$Callback;)V",
+              "Lio/omnisense/datasource/remote/RemoteService;->syncUser(Lio/omnisense/models/requests/UserData;)Lio/reactivex/Flowable;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/omnisense/Omnisense;->recordEvent(Ljava/lang/String;Lio/omnisense/models/Segment;)V",
+              "Lio/omnisense/datasource/remote/RemoteRepository;->sendSegment(Lio/omnisense/models/requests/EventData;)V",
+              "Lio/omnisense/datasource/remote/RemoteService;->sendSegment(Lio/omnisense/models/requests/EventData;)Lio/reactivex/Flowable;"
+            ]
+          },
+          {
+            "kind": "device-fingerprinting",
+            "path": [
+              "Lio/omnisense/datasource/remote/RemoteRepository;->checkFingerprinting()V",
+              "Lio/omnisense/models/requests/TrackingData;-><init>(Lio/omnisense/OmnisenseData;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.15": "0f79e3020e81e4939bdbd1b275c35ae0a3d746e3433a98af61a95cf42ed15083"
       }

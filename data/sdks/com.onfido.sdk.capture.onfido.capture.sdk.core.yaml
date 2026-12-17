@@ -42,3 +42,10 @@ variants:
       - 23.9.0
     allOf:
     - class:com.onfido.android.sdk.capture.document.DocumentConfigurationManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider
+    - route: automatic
+      entryPoint: component:provider:com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal
+    - route: deferred
+      entryPoint: protected:Lcom/onfido/android/sdk/capture/ui/OnfidoActivity;->onCreate(Landroid/os/Bundle;)V

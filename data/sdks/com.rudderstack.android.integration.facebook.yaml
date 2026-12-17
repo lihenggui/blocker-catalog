@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.facebook
 name: RudderStack Facebook Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory
 variants:
   standard:
     sources:

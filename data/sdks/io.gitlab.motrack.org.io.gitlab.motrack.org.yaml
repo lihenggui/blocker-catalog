@@ -1,6 +1,13 @@
 id: io.gitlab.motrack.org.io.gitlab.motrack.org
 name: MoTrack
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.motrack.sdk.AttributionHandler
+- kind: behavior-analytics
+  allOf:
+  - class:com.motrack.sdk.ActivityHandler
 variants:
   standard:
     sources:

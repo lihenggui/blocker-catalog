@@ -7,6 +7,48 @@
         "class:com.walinns.walinnsapi.WAProfile",
         "instance:Lcom/walinns/walinnsapi/WalinnsAPIClient;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/walinns/walinnsapi/WalinnsAPIClient;"
       ],
+      "behavior": {
+        "classes": {
+          "com.walinns.walinnsapi.APIClient": "7d6170df743363cb0bc499ee5eab10349843dc94c27129e6401abc4043ba2ec0",
+          "com.walinns.walinnsapi.WAGesture$ExcuteThread": "ca3e710623b60cad3fdcd4fab306dc8a0cef92554a4b4ef60d9af07c284fe4fe",
+          "com.walinns.walinnsapi.WalinnsAPIClient": "ca86f462dea1bd86e506250a0c6dda14155dbf262fc7c7f3ebbb2af82fd5668d"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/walinns/walinnsapi/WalinnsAPIClient;->install_refferer()V",
+              "Lcom/walinns/walinnsapi/APIClient;-><init>(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;)V",
+              "Lcom/walinns/walinnsapi/APIClient;->Connection()V"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/walinns/walinnsapi/WalinnsAPIClient;->pushUserProfile(Lorg/json/JSONObject;)V",
+              "Lcom/walinns/walinnsapi/WalinnsAPIClient;->deviceCall(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/walinns/walinnsapi/WalinnsAPIClient;->runOnLogThread(Ljava/lang/Runnable;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/walinns/walinnsapi/WalinnsAPIClient;->logEvent(Ljava/lang/String;Ljava/lang/String;J)V",
+              "Lcom/walinns/walinnsapi/APIClient;-><init>(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;)V",
+              "Lcom/walinns/walinnsapi/APIClient;->Connection()V"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/walinns/walinnsapi/WAGesture$ExcuteThread;->doInBackground([Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/walinns/walinnsapi/WAGesture$ExcuteThread;->doInBackground([Ljava/lang/Void;)Ljava/lang/Void;",
+              "Lcom/walinns/walinnsapi/APIClient;-><init>(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;)V",
+              "Lcom/walinns/walinnsapi/APIClient;->Connection()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.2": "6fb4a30cc05ef4e879c2e5dd25da1d10879eaf77744c5c4952f98a2f6e3df96a"
       }

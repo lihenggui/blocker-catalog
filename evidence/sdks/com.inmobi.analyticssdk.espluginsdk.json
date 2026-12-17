@@ -10,6 +10,26 @@
       "components": [
         "component:service:com.swish.espluginsdk.schedule.ScheduleRetryJob"
       ],
+      "behavior": {
+        "classes": {
+          "com.swish.espluginsdk.EventSync": "f0a4bfca183a56553c0ce2ae9d29f6226a7d58e0a1dfe51177fecd51edd28d54",
+          "com.swish.espluginsdk.EventSyncPlugin": "7f6a70f0b8fd234c30ac473dc5c9d28d1d06d6c196903a7e0994bc8bb22f2b37",
+          "com.swish.espluginsdk.network.EventSyncRequestManager": "251e68860567640eb25bbc5c3c6ae75d0dd843f59406067099598bead2cf026b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/swish/espluginsdk/EventSyncPlugin;->trackCustomEvents(Lcom/swish/basepluginsdk/util/Event;Lcom/swish/basepluginsdk/util/Priority;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/swish/espluginsdk/EventSync;->log(Lcom/swish/basepluginsdk/util/Event;)V",
+              "Lcom/swish/espluginsdk/EventSync;->logInternal(Lcom/swish/basepluginsdk/util/Event;)V",
+              "Lcom/swish/espluginsdk/EventSync;->sendEventsToSync(Lcom/swish/espluginsdk/util/EventsFile;)V",
+              "Lcom/swish/espluginsdk/network/EventSyncRequestManager;->sendEvents(Ljava/util/List;Lcom/swish/espluginsdk/network/EventSyncRequestManager$SendEventsListener;)V",
+              "Lcom/swish/espluginsdk/network/EventSyncAPI;->sendEvent(Lcom/swish/espluginsdk/model/EventSyncEvent;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.0": "ef1caadd0f55135ae98083f126b55cd0cb99d3340e238733e868bc2e4cf639db"
       }

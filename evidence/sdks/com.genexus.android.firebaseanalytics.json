@@ -4,8 +4,23 @@
       "module": "com.genexus.android:FirebaseAnalytics",
       "namespace": "com.genexus.android.analytics.firebase",
       "declarations": [
-        "class:com.genexus.android.analytics.firebase.FirebaseAnalyticsModule"
+        "class:com.genexus.android.analytics.firebase.FirebaseAnalyticsModule",
+        "instance:Lcom/genexus/android/analytics/firebase/FirebaseAnalyticsModule;->initialize(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.genexus.android.analytics.firebase.FirebaseAnalyticsProvider": "2e3d10281fdedccee0c44a67ce8fd767b440228979ffdeb014539b133349abe2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/genexus/android/analytics/firebase/FirebaseAnalyticsProvider;->setCurrentScreen(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.6.8": "aeb2baac31f1d8831332f9f5a26a22ae720ff36a2b0c955cf31cb6cb7bac92e9"
       }

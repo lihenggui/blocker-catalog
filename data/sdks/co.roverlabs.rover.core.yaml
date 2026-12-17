@@ -30,3 +30,6 @@ variants:
       - 3.2.2
     allOf:
     - class:co.roverlabs.core.RoverService
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lco/roverlabs/core/RoverService;->onStartCommand(Landroid/content/Intent;II)I

@@ -1,6 +1,10 @@
 id: com.onliquid.liquid.mixpanel
 name: Liquid Mixpanel
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:onliquid.com.liquidmixpanel.Interceptor
 variants:
   standard:
     sources:

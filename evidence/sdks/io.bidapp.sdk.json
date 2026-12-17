@@ -7,6 +7,36 @@
         "class:io.bidapp.sdk.BidappAds",
         "method:Lio/bidapp/sdk/BidappAds;->start(Ljava/lang/String;Lio/bidapp/sdk/BIDConfiguration;Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.sdk.adapters.c": "c9b3a5c14c8c77709797a7df06f297f819e7ed3c06a6da21c8c52b0e5f271f22",
+          "io.bidapp.sdk.analytics.e$a$a": "b18f981a4de876404435b9430d86612d66433a4c4a736091d18a3119a66a66bd",
+          "io.bidapp.sdk.l": "57bd9906d22662d59b36f586f8e2bf20b245de4cdc75f7c292d7602f66466dc9"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/sdk/adapters/c;->b(Landroid/app/Activity;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lio/bidapp/sdk/protocols/BIDFullscreenAdapterDelegateProtocol;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/bidapp/sdk/l;->a()V",
+              "Lio/bidapp/sdk/bid/b;->a(Ljava/util/List;Lio/bidapp/sdk/AdFormat;Lkotlin/jvm/functions/Function2;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/bidapp/sdk/analytics/e$a$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lorg/json/JSONArray;-><init>(Ljava/util/Collection;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.6.0": "aa9bf8a4fc8c12ee063e3ef31d6231f8b3d8a98188a51217aca21b0eb5e4a79f"
       }

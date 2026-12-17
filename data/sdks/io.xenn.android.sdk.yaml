@@ -1,6 +1,13 @@
 id: io.xenn.android.sdk
 name: Xennio Android SDK
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.xenn.android.event.SDKEventProcessorHandler
+- kind: behavior-analytics
+  allOf:
+  - class:io.xenn.android.event.EventProcessorHandler
 variants:
   standard:
     sources:

@@ -4,8 +4,23 @@
       "module": "io.streamlayer:android-googlepal",
       "namespace": "io.streamlayer.sdk.googlepal",
       "declarations": [
-        "class:io.streamlayer.sdk.googlepal.StreamLayerGooglePal"
+        "class:io.streamlayer.sdk.googlepal.StreamLayerGooglePal",
+        "instance:Lio/streamlayer/sdk/googlepal/StreamLayerGooglePal$Companion;->initSdk(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.streamlayer.sdk.googlepal.StreamLayerGooglePal": "76f532a925ab14f8c769c2467cb6cec41de279765d15fb15758cecd0e94300af"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lio/streamlayer/sdk/googlepal/StreamLayerGooglePal;->sendPlaybackStart()V",
+              "Lcom/google/ads/interactivemedia/pal/NonceManager;->sendPlaybackStart()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.19.0-beta.4": "c72f7cc3fe63320067fe7bb73b862127e0bd0d567bea340f05a86e161e39fec3"
       }

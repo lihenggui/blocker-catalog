@@ -14,3 +14,6 @@ variants:
       - 0.4.0
     allOf:
     - class:com.fsryan.tools.logging.android.urbanairship.FSUrbanAirshipUtil
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/fsryan/tools/logging/android/urbanairship/UrbanAirshipEventLogger;->initialize(Landroid/content/Context;)V

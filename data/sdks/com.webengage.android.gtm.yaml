@@ -1,6 +1,13 @@
 id: com.webengage.android.gtm
 name: WebEngage Google Tag Manager Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.webengage.sdk.android.integrations.gtm.SetUserAttributeTag
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.sdk.android.integrations.gtm.EventTag
 variants:
   standard:
     sources:

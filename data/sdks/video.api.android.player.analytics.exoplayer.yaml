@@ -1,6 +1,10 @@
 id: video.api.android.player.analytics.exoplayer
 name: api.video ExoPlayer Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:video.api.analytics.exoplayer.ApiVideoAnalyticsListener
 variants:
   standard:
     sources:

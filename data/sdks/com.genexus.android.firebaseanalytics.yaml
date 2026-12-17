@@ -1,6 +1,10 @@
 id: com.genexus.android.firebaseanalytics
 name: GeneXus Firebase Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.genexus.android.analytics.firebase.FirebaseAnalyticsProvider
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.6.8
     allOf:
     - class:com.genexus.android.analytics.firebase.FirebaseAnalyticsModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/genexus/android/analytics/firebase/FirebaseAnalyticsModule;->initialize(Landroid/content/Context;)V

@@ -14,6 +14,13 @@
         "component:receiver:vk.adnetwork.receiver.PackageRemovedReceiver",
         "component:service:vk.adnetwork.service.CheckInstalledAppService"
       ],
+      "behavior": {
+        "classes": {
+          "io.inad.InAdRequest": null,
+          "io.inad.activity.OfferwallActivity$5": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.12": "5db64622e4e0fbb657defa6b762a864570686b18e9450ed7ddb7d0f6122fa180"
       }
@@ -33,6 +40,13 @@
         "component:receiver:vk.adnetwork.receiver.PackageRemovedReceiver",
         "component:service:vk.adnetwork.service.CheckInstalledAppService"
       ],
+      "behavior": {
+        "classes": {
+          "io.inad.InAdRequest": null,
+          "io.inad.activity.OfferwallActivity$5": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.1": "8676ba73b206618bbe4f417a2db5332c6ce2a02e661126d03d97af5b1f645297"
       }
@@ -51,6 +65,22 @@
         "component:receiver:io.inad.receiver.PackageRemovedReceiver",
         "component:service:io.inad.service.CheckInstalledAppService"
       ],
+      "behavior": {
+        "classes": {
+          "io.inad.InAdRequest": "99f9112737158cee2854bcbc53b991bcbd05768051db01e2c6f0701075c4cf23",
+          "io.inad.activity.OfferwallActivity$5": "bf927cd338e6e90fe1ba4374e5ea608bf658d7363cb866a47e27ef3aa36b8c6c"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/inad/activity/OfferwallActivity$5;->run()V",
+              "Lio/inad/InAdRequest;->requestAds(Landroid/content/Context;Ljava/lang/String;Lio/inad/model/ClientInfo;ZZLio/inad/InAdRequest$RequestAdsListener;)V",
+              "Lio/inad/InAdRequest$4;->executeOnExecutor(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)Lio/inad/asyns/RequestTask;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.1": "4aa74db87f544007f8702f2ad8965df4279fdc8e5dd032585fdb317bba690820"
       }

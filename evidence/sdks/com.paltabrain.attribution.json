@@ -4,8 +4,27 @@
       "module": "com.paltabrain:attribution",
       "namespace": "com.paltabrain.attribution",
       "declarations": [
-        "class:com.paltabrain.attribution.PaltaAttribution"
+        "class:com.paltabrain.attribution.PaltaAttribution",
+        "instance:Lcom/paltabrain/attribution/PaltaAppsflyerAdapter;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)V",
+        "instance:Lcom/paltabrain/attribution/PaltaAppsflyerAdapter;->start(Landroid/content/Context;)V",
+        "instance:Lcom/paltabrain/attribution/PaltaAttribution;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.paltabrain.attribution.PaltaAppsflyerAdapter": "ba732ec690b7003cb050551502a723c37027e1d534f0f2d924aa819904e70e7a",
+          "com.paltabrain.attribution.PaltaAttribution": "ecb44c757ad04889ca6d45ac05680c16b6472f46830a41dacdbfa7e53401dd67"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/paltabrain/attribution/PaltaAttribution;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V",
+              "Lcom/paltabrain/attribution/PaltaAppsflyerAdapter;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.1": "d33137ada6ed0c40482b3ee9da8c30358da5267814a66923766d10c85f1c0886"
       }

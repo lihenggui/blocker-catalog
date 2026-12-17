@@ -1,6 +1,10 @@
 id: com.mercadopago.sdktracking
 name: Mercado Pago Tracking
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.mptracker.trackers.GATracker
 variants:
   standard:
     sources:

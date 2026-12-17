@@ -1,6 +1,10 @@
 id: com.datadoghq.dd.sdk.kotlin.multiplatform.rum.android
 name: Datadog Kotlin Multiplatform RUM
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.kmp.rum.internal.RumMonitorAdapter
 variants:
   standard:
     sources:

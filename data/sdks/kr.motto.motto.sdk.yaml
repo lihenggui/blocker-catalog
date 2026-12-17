@@ -1,6 +1,13 @@
 id: kr.motto.motto.sdk
 name: Motto SDK
 category: marketing
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:kr.motto.mottolib.refactor.module.campaign.ads.adunit.AdUnitManager$loadAd$1
+- kind: ad-serving
+  allOf:
+  - class:kr.motto.mottolib.refactor.module.campaign.ads.adunit.AdUnitAdmob
 components:
   kr.motto.mottolib.AdMissionActivity: null
   kr.motto.mottolib.MLWebPageActivity: null

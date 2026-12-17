@@ -4,8 +4,23 @@
       "module": "com.google.android.gms:play-services-clearcut",
       "namespace": "com.google.android.gms.clearcut",
       "declarations": [
-        "class:com.google.android.gms.clearcut.ClearcutLogger"
+        "class:com.google.android.gms.clearcut.ClearcutLogger",
+        "constructor:Lcom/google/android/gms/clearcut/ClearcutLogger;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.google.android.gms.clearcut.ClearcutLogger$LogEventBuilder": "1dd3992ab31e8ae2da0a3a64a59086af3625b4fe60c390c5f83e7a20dda7b522"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/google/android/gms/clearcut/ClearcutLogger$LogEventBuilder;->log()V",
+              "Lcom/google/android/gms/clearcut/zzb;->zzb(Lcom/google/android/gms/clearcut/zze;)Lcom/google/android/gms/common/api/PendingResult;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "17.0.0": "cce72073c269c2b4cff301304751f2faa2cd1b0344fef581a59da63665f9a4b4"
       }

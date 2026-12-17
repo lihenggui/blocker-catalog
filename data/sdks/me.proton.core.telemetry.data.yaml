@@ -1,6 +1,10 @@
 id: me.proton.core.telemetry.data
 name: Proton Telemetry
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:me.proton.core.telemetry.data.repository.TelemetryRemoteDataSourceImpl$sendEvents$2
 variants:
   standard:
     sources:

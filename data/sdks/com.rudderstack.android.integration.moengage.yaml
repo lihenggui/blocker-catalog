@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.moengage
 name: RudderStack MoEngage Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory
 variants:
   standard:
     sources:

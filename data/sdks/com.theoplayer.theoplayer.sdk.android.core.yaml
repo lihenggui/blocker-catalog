@@ -41,3 +41,10 @@ variants:
       - 11.9.1
     allOf:
     - class:com.theoplayer.android.api.THEOplayerView
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/theoplayer/android/api/THEOplayerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/theoplayer/android/api/THEOplayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/theoplayer/android/api/THEOplayerView;-><init>(Landroid/content/Context;Lcom/theoplayer/android/api/THEOplayerConfig;)V

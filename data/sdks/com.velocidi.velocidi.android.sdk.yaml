@@ -1,6 +1,11 @@
 id: com.velocidi.velocidi.android.sdk
 name: Velocidi Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.velocidi.HttpClient
+  - class:com.velocidi.Velocidi
 variants:
   standard:
     sources:

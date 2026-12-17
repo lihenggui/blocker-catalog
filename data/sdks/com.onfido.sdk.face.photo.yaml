@@ -15,3 +15,6 @@ variants:
       - 0.1.3-beta1
     allOf:
     - class:com.onfido.sdk.module.face.photo.FacePhotoModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/onfido/sdk/module/face/photo/initializer/FacePhotoModuleInitializer;->create(Landroid/content/Context;)V

@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory": "5ac4662a02db84be0d4f749235a4b98b709c4f6eba28059a3ba606d581104107"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderlabs/android/integration/facebook/FacebookIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/facebook/appevents/AppEventsLogger;->setUserData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderlabs/android/integration/facebook/FacebookIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/facebook/appevents/AppEventsLogger;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.0": "2097c76ce8469a731bf8401831fa1b151be53cd6f67b11aab654477c5267454f"
       }

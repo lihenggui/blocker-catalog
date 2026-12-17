@@ -1,6 +1,10 @@
 id: com.appodeal.ads.sdk.networks.appodeal
 name: Appodeal Native Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.appodeal.native_ad.a
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 3.0.1.0
     allOf:
     - class:com.appodeal.ads.adapters.appodeal.AppodealNativeNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/appodeal/AppodealNativeNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

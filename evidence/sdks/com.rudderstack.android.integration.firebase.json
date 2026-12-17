@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory": "b6c3cd099ce545c4141b408f7f39e12f65fb113711424c3d63c8a4eaa207ecf9"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integration/firebase/FirebaseIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->setUserProperty(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integration/firebase/FirebaseIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.3.0": "0d9fdf74e22808c892a81b55238b9e3b72c3b18b2af109368687b0e51f632cf2"
       }

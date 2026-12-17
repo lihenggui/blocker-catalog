@@ -4,7 +4,8 @@
       "module": "com.smartmeapp.sdk:monitor",
       "namespace": "com.smartme.analytics.monitor",
       "declarations": [
-        "class:com.smartme.analytics.monitor.Monitor"
+        "class:com.smartme.analytics.monitor.Monitor",
+        "instance:Lcom/smartme/analytics/monitor/Monitor;->initialize([Lcom/smartme/analytics/monitor/classes/MonitorRequest;)V"
       ],
       "components": [
         "component:receiver:com.smartme.analytics.monitor.components.receivers.BootReceiver",
@@ -13,6 +14,28 @@
         "component:service:com.smartme.analytics.monitor.components.services.LocationUpdatesService",
         "component:service:com.smartme.analytics.monitor.components.services.RegisterReceiverService"
       ],
+      "behavior": {
+        "classes": {
+          "com.smartme.analytics.monitor.domain.audio.AudioRepositoryImp$sendLogsAudio$2": "292e537b79282f7a333591b20ec9f261f65a5086181a6cf8796bb70ce2951339",
+          "com.smartme.analytics.monitor.domain.usage.AppUsageRepositoryImp$sendLogsApps$2": "1f594ff94393871e003154f71eb8a89697dca05921061a4db7339867d32979bc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/smartme/analytics/monitor/domain/audio/AudioRepositoryImp$sendLogsAudio$2;->subscribe(Lio/reactivex/ObservableEmitter;)V",
+              "Lcom/smartme/analytics/monitor/data/remote/api/ActivityLog;->sendAudioMatch(Ljava/lang/String;Lcom/smartme/analytics/monitor/data/remote/model/dto/AudioMatchDTO$Request;)Lretrofit2/Call;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/smartme/analytics/monitor/domain/usage/AppUsageRepositoryImp$sendLogsApps$2;->subscribe(Lio/reactivex/ObservableEmitter;)V",
+              "Lcom/smartme/analytics/monitor/data/remote/api/ActivityLog;->addLogs(Ljava/lang/String;Lcom/smartme/analytics/monitor/data/remote/model/dto/ForegroundAppLogDTO$Request;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.0": "b8193c2fb8680c66988e344b6b308523bef3230a504d94be24126e13319d5a1b"
       }

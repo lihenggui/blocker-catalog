@@ -11,6 +11,22 @@
         "component:activity:com.adivery.sdk.networks.adivery.AdActivity",
         "component:receiver:com.adivery.sdk.core.UninstallReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "com.adivery.sdk.AdiveryBannerAdViewBase": "72ae9fd88c250650ce88610a9735faff1f214f44c54ba4484281d6df5dc91178",
+          "com.adivery.sdk.networks.adivery.f$a": null,
+          "com.adivery.sdk.networks.mbridge.MBridgeAdapter$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adivery/sdk/AdiveryBannerAdViewBase;->loadAd()V",
+              "Lcom/adivery/sdk/Adivery;->requestBannerAd(Landroid/content/Context;Ljava/lang/String;Lcom/adivery/sdk/BannerSize;Lcom/adivery/sdk/AdiveryBannerCallback;Z)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.7.6": "b90f09f5e1a43036736d3fc2d280a3a881140005986100a146fab8c168026aa0"
       }
@@ -26,6 +42,22 @@
         "component:activity:com.adivery.sdk.networks.adivery.AdActivity",
         "component:receiver:com.adivery.sdk.core.UninstallReceiver"
       ],
+      "behavior": {
+        "classes": {
+          "com.adivery.sdk.AdiveryBannerAdViewBase": "73d799c88f3251062ef238ca0a511ed754e94ee9c9040685d8cc68064c5888d7",
+          "com.adivery.sdk.networks.adivery.f$a": null,
+          "com.adivery.sdk.networks.mbridge.MBridgeAdapter$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adivery/sdk/AdiveryBannerAdViewBase;->loadAd()V",
+              "Lcom/adivery/sdk/Adivery;->requestBannerAd(Landroid/content/Context;Ljava/lang/String;Lcom/adivery/sdk/BannerSize;Lcom/adivery/sdk/AdiveryBannerCallback;Z)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.7.3": "30089163f9932adbe881064c20510e62a90f724a847c88a2a1deb0deaa2201d8"
       }
@@ -42,6 +74,22 @@
         "component:receiver:com.adivery.sdk.core.UninstallReceiver",
         "component:service:com.adivery.data.location.LocationJobService"
       ],
+      "behavior": {
+        "classes": {
+          "com.adivery.sdk.AdiveryBannerAdViewBase": "d74d789746feea7c219a4cbd0bc45327cc9487a156f93797e24833a2fc5f44e1",
+          "com.adivery.sdk.networks.adivery.f$a": null,
+          "com.adivery.sdk.networks.mbridge.MBridgeAdapter$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adivery/sdk/AdiveryBannerAdViewBase;->loadAd()V",
+              "Lcom/adivery/sdk/Adivery;->requestBannerAd(Landroid/content/Context;Ljava/lang/String;Lcom/adivery/sdk/BannerSize;Lcom/adivery/sdk/AdiveryBannerCallback;Z)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.8.3-beta3": "397b43aab76af989cbf92b52f2c4700ac3196d64f258dc40a6506222dece9207"
       }
@@ -59,6 +107,36 @@
         "component:receiver:com.adivery.sdk.core.UninstallReceiver",
         "component:service:com.adivery.data.location.LocationJobService"
       ],
+      "behavior": {
+        "classes": {
+          "com.adivery.sdk.AdiveryBannerAdViewBase": "d81b690b316b7b3b67d0cded8b63d833b681aaf12af7977eef6a12aee9726927",
+          "com.adivery.sdk.networks.adivery.f$a": "344c389d476c829ad3b38ed3c6b0bee3746b9e477c65efd219bdf029147b82d1",
+          "com.adivery.sdk.networks.mbridge.MBridgeAdapter$a": "9fc6a0ebbb28da636cb59a2eac902df82c08c204f1815a7233e3ad4535aaff52"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/adivery/sdk/networks/adivery/f$a;->d()V",
+              "Lcom/adivery/sdk/c1;->a(Landroid/view/View;F)Z"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/adivery/sdk/networks/mbridge/MBridgeAdapter$a;->b(Landroid/content/Context;Lorg/json/JSONObject;Lcom/adivery/sdk/AdiveryBannerCallback;Ljava/lang/Long;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adivery/sdk/AdiveryBannerAdViewBase;->loadAd()V",
+              "Lcom/adivery/sdk/Adivery;->requestBannerAd(Landroid/content/Context;Ljava/lang/String;Lcom/adivery/sdk/BannerSize;Lcom/adivery/sdk/AdiveryBannerCallback;Z)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.9.0": "8a46a7351b60c105e35ed73038b3999752e2563f36783d7e046ebe25d44f71e2"
       }

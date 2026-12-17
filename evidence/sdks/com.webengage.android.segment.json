@@ -4,8 +4,30 @@
       "module": "com.webengage:android-segment",
       "namespace": "com.webengage.sdk.android.integrations.segment",
       "declarations": [
-        "class:com.webengage.sdk.android.integrations.segment.WebEngageFactory"
+        "class:com.webengage.sdk.android.integrations.segment.WebEngageFactory",
+        "instance:Lcom/webengage/sdk/android/integrations/segment/WebEngageFactory;->create(Lcom/segment/analytics/ValueMap;Lcom/segment/analytics/Analytics;)Lcom/segment/analytics/integrations/Integration;"
       ],
+      "behavior": {
+        "classes": {
+          "com.webengage.sdk.android.integrations.segment.WebEngageIntegration": "0b8db8d2b0d7c1cf4e86e656799e534ebe0383a066725254cb269110d57cd34e"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/webengage/sdk/android/integrations/segment/WebEngageIntegration;->identify(Lcom/segment/analytics/integrations/IdentifyPayload;)V",
+              "Lcom/webengage/sdk/android/User;->setAttributes(Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/webengage/sdk/android/integrations/segment/WebEngageIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/webengage/sdk/android/Analytics;->track(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.2.0": "965e582cdc3ecaa5574d9a65f2af2d7c3651f64cfac1d2aa3a68b9d2d7218c72"
       }

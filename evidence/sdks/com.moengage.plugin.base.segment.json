@@ -4,8 +4,23 @@
       "module": "com.moengage:plugin-base-segment",
       "namespace": "com.moengage.plugin.base.segment",
       "declarations": [
-        "class:com.moengage.plugin.base.segment.SegmentPluginHelper"
+        "class:com.moengage.plugin.base.segment.SegmentPluginHelper",
+        "instance:Lcom/moengage/plugin/base/segment/SegmentPluginHelper;->initializeIntegrationHelperIfRequired(Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.moengage.plugin.base.segment.SegmentPluginHelper": "b481c515ef74141736477f0130ad50fb06eeb555fa5f82ab1ec0f160e9112980"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/plugin/base/segment/SegmentPluginHelper;->trackEvent(Ljava/lang/String;)V",
+              "Lcom/moengage/core/internal/integrations/MoEIntegrationHelper;->trackEvent(Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.0": "76fa8250563e490634175bdaea4c883431ba4587ab601aecb20bf62dcb5f579e"
       }

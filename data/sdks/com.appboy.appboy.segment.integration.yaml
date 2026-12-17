@@ -10,3 +10,6 @@ variants:
       - 16.0.0
     allOf:
     - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/android/integrations/appboy/AppboyIntegration;->onActivityStarted(Landroid/app/Activity;)V

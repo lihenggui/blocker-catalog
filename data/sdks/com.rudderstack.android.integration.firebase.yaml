@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.firebase
 name: RudderStack Firebase Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory
 variants:
   standard:
     sources:

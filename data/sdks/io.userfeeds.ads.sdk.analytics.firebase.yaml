@@ -1,6 +1,10 @@
 id: io.userfeeds.ads.sdk.analytics.firebase
 name: Userfeeds Firebase Analytics
 category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.userfeeds.ads.sdk.analytics.firebase.FirebaseAnalyticsEventLogger
 variants:
   standard:
     sources:

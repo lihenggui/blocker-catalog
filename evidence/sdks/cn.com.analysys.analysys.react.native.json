@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.analysys.rn.RNAnalysysAgentModule"
       ],
+      "behavior": {
+        "classes": {
+          "com.analysys.rn.RNAnalysysAgentModule": "3dcb7a2dfe072472257c2e39145518e857c5ce2fe351d311e7e8a932e46e285d"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/analysys/rn/RNAnalysysAgentModule;->trackCampaign(Ljava/lang/String;Ljava/lang/Boolean;Lcom/facebook/react/bridge/Callback;)V",
+              "Lcom/analysys/AnalysysAgent;->trackCampaign(Landroid/content/Context;Ljava/lang/String;ZLcom/analysys/push/PushListener;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/analysys/rn/RNAnalysysAgentModule;->track(Ljava/lang/String;)V",
+              "Lcom/analysys/AnalysysAgent;->track(Landroid/content/Context;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.5.18": "4c70cfbabe88c9ec76bcef52da5e5ad4b5eff29af61477862a8bdd5a9cf68d13"
       }

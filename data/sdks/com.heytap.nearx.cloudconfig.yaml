@@ -12,3 +12,6 @@ variants:
       - 2.3.7
     allOf:
     - class:com.heytap.nearx.cloudconfig.CloudConfigCtrl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/nearx/cloudconfig/CloudConfigCtrl$Builder;->build(Landroid/content/Context;)Lcom/heytap/nearx/cloudconfig/CloudConfigCtrl;

@@ -1,6 +1,10 @@
 id: com.github.microsoft.telemetry.client.for.android.androidcll
 name: Microsoft Telemetry Client for Android
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.cll.android.EventQueueWriter
 variants:
   standard:
     sources:

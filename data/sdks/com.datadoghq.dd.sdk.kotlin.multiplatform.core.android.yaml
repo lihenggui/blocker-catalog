@@ -8,3 +8,6 @@ variants:
       - 1.2.0
     allOf:
     - class:com.datadog.kmp.Datadog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/datadog/kmp/Datadog;->initialize(Ljava/lang/Object;Lcom/datadog/kmp/core/configuration/Configuration;Lcom/datadog/kmp/privacy/TrackingConsent;)V

@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory": "16fd81c2b65451704579b0da1227796b378ce109fa46e3fc2fd5464dfd85dc00"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integrations/moengage/MoengageIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->setUserAttribute(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integrations/moengage/MoengageIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.1": "d7bd0ef953961d92ee578f3048099aebf962f94e6635888b5d62b65d6b909993"
       }

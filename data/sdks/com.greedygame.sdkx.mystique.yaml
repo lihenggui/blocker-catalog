@@ -1,6 +1,10 @@
 id: com.greedygame.sdkx.mystique
 name: GreedyGame Mystique
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.greedygame.mystique.a
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.1.0
     allOf:
     - class:com.greedygame.mystique.Mystique
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/greedygame/mystique/Mystique$Builder;->build()Lcom/greedygame/mystique/Mystique;

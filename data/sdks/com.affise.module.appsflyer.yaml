@@ -1,6 +1,10 @@
 id: com.affise.module.appsflyer
 name: AppsFlyer Attribution Integration for Affise
 category: attribution
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.affise.attribution.module.appsflyer.usecase.AppsFlyerUseCaseImpl
 variants:
   standard:
     sources:

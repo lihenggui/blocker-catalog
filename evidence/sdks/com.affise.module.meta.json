@@ -4,8 +4,23 @@
       "module": "com.affise:module-meta",
       "namespace": "com.affise.attribution.module.meta",
       "declarations": [
-        "class:com.affise.attribution.module.meta.usecase.MetaReferrerUseCase"
+        "class:com.affise.attribution.module.meta.usecase.MetaReferrerUseCase",
+        "instance:Lcom/affise/attribution/module/meta/MetaModule;->start()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.affise.attribution.module.meta.usecase.MetaReferrerUseCaseImpl": "868733f276e730f995dc87cc6b2c718691ad0ce8eca8357c637353e10fb85988"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/affise/attribution/module/meta/usecase/MetaReferrerUseCaseImpl;->processReferrerDetails()Ljava/util/Map;",
+              "Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.6.59": "a0a19a4853a9fc6d381667f238f2a84e1b34e702b596d3dde85939572cf31d8a"
       }

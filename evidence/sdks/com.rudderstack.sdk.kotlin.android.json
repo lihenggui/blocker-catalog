@@ -6,6 +6,29 @@
       "declarations": [
         "class:com.rudderstack.sdk.kotlin.android.Analytics"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.sdk.kotlin.android.plugins.AndroidLifecyclePlugin": "8505e5497df1911608ca03b293cbcda1ad8003435c5fa9cac0e9c97141b38e5b",
+          "com.rudderstack.sdk.kotlin.android.plugins.DeeplinkPlugin": "e248ecfec4279298b03aae5e2a685d22cb14b1cc0f7bcd9a0d59f2185981cb45"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/rudderstack/sdk/kotlin/android/plugins/DeeplinkPlugin;->trackDeepLink(Landroid/app/Activity;)V",
+              "Lcom/rudderstack/sdk/kotlin/android/plugins/DeeplinkPlugin;->getReferrerString(Landroid/app/Activity;)Ljava/lang/String;",
+              "Landroid/app/Activity;->getReferrer()Landroid/net/Uri;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/sdk/kotlin/android/plugins/AndroidLifecyclePlugin;->onStart(Landroidx/lifecycle/LifecycleOwner;)V",
+              "Lcom/rudderstack/sdk/kotlin/core/Analytics;->track(Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lcom/rudderstack/sdk/kotlin/core/internals/models/RudderOption;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "577cfa8f52d5214657c107453db4a3dda13b478d15c2a260f25aef63a358c74d"
       }

@@ -1,6 +1,10 @@
 id: io.bidmachine.mediation.adapter.bidmachine
 name: BidMachine mediation adapter
 category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.bidmachine.BidMachineBannerAdObject
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.9.5.0
     allOf:
     - class:io.bidmachine.mediation.adapter.bidmachine.BidMachineNetworkAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/mediation/adapter/bidmachine/BidMachineNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V

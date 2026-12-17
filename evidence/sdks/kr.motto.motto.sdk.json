@@ -17,6 +17,13 @@
         "component:activity:kr.motto.mottolib.refactor.module.main.HallFameActivity",
         "component:activity:kr.motto.mottolib.standalone.MissionListActivity"
       ],
+      "behavior": {
+        "classes": {
+          "kr.motto.mottolib.refactor.module.campaign.ads.adunit.AdUnitAdmob": null,
+          "kr.motto.mottolib.refactor.module.campaign.ads.adunit.AdUnitManager$loadAd$1": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.5": "94bf3bd9074ea49bf3a471a731180edab0522e71db164ce7c15d17788d03a5fd"
       }
@@ -44,6 +51,28 @@
         "component:activity:kr.motto.mottolib.refactor.module.main.HallFameActivity",
         "component:activity:kr.motto.mottolib.standalone.MissionListActivity"
       ],
+      "behavior": {
+        "classes": {
+          "kr.motto.mottolib.refactor.module.campaign.ads.adunit.AdUnitAdmob": "41521114177f34adcb8f5270b83ee82da2f06581785bf5e411041f73e460b7e5",
+          "kr.motto.mottolib.refactor.module.campaign.ads.adunit.AdUnitManager$loadAd$1": "1fc6690a87375a407ba1c7f60e96d553f0ab8a7f69d330dc1543a0a9225861df"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lkr/motto/mottolib/refactor/module/campaign/ads/adunit/AdUnitManager$loadAd$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lkr/motto/mottolib/refactor/module/campaign/ads/adunit/AdUnitBase;->loadAd(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lkr/motto/mottolib/refactor/module/campaign/ads/adunit/AdUnitAdmob;->loadAd(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.1": "2037c8bd2305b4141ae0edaff602378c0b2e6a460b2e847c67ff50a6a26b4ef2"
       }

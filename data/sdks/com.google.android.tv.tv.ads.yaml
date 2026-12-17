@@ -1,6 +1,10 @@
 id: com.google.android.tv.tv.ads
 name: Google TV Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.google.android.tv.ads.AdsControlsManager
 components:
   com.google.android.tv.ads.controls.FallbackImageActivity: null
 variants:

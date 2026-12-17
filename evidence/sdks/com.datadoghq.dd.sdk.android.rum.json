@@ -4,11 +4,28 @@
       "module": "com.datadoghq:dd-sdk-android-rum",
       "namespace": "com.datadog.android.rum",
       "declarations": [
-        "class:com.datadog.android.rum.Rum"
+        "class:com.datadog.android.rum.DdRumContentProvider",
+        "class:com.datadog.android.rum.Rum",
+        "component:provider:com.datadog.android.rum.DdRumContentProvider"
       ],
       "components": [
         "component:provider:com.datadog.android.rum.DdRumContentProvider"
       ],
+      "behavior": {
+        "classes": {
+          "com.datadog.android.rum.internal.domain.scope.RumActionScope": "4665b4a1d45869be5256fb2f1b67b54d6b2df96ecea565caf3ef227dd4e0158b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/datadog/android/rum/internal/domain/scope/RumActionScope;->handleEvent(Lcom/datadog/android/rum/internal/domain/scope/RumRawEvent;Lcom/datadog/android/api/storage/DataWriter;)Lcom/datadog/android/rum/internal/domain/scope/RumScope;",
+              "Lcom/datadog/android/rum/internal/domain/scope/RumActionScope;->sendAction(JLcom/datadog/android/api/storage/DataWriter;)V",
+              "Lcom/datadog/android/rum/internal/utils/WriteOperation;->submit()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.23.0": "8c0aa1228d9df1b3d3794fb5e97cd1f77200ef51bd69dec7b3bde11000b5957c"
       }

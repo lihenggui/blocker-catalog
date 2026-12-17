@@ -7,6 +7,28 @@
         "class:com.divx.analytic_sdk.AnalyticSDK",
         "instance:Lcom/divx/analytic_sdk/AnalyticSDK$Companion;->getInstance(Lcom/divx/analytic_sdk/models/Config;)Lcom/divx/analytic_sdk/AnalyticSDK;"
       ],
+      "behavior": {
+        "classes": {
+          "com.divx.analytic_sdk.AnalyticSDK": "9e331a6cf11bba5d94a567175ebfdac7abf167982e6795f2ef7b39f9ef332222"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/divx/analytic_sdk/AnalyticSDK;->setUserAge(I)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->setUserProperty(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/divx/analytic_sdk/AnalyticSDK;->loginEvent(Landroid/os/Bundle;)V",
+              "Lcom/divx/analytic_sdk/AnalyticSDK;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "dc9bca58881d97b9eeafa3fbd853a2d724be6fc68b3a6606f265e899508f9718"
       }

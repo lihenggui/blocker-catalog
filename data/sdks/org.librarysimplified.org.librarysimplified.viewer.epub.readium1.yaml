@@ -12,3 +12,6 @@ variants:
       - 6.6.3
     allOf:
     - class:org.nypl.simplified.viewer.epub.readium1.ReaderViewerR1
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/nypl/simplified/viewer/epub/readium1/ReaderActivity;->startActivity(Landroid/app/Activity;Lorg/nypl/simplified/books/api/BookID;Ljava/io/File;Lorg/nypl/simplified/feeds/api/FeedEntry$FeedEntryOPDS;)V

@@ -1,6 +1,10 @@
 id: com.affise.module.meta
 name: Meta Referrer
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.meta.usecase.MetaReferrerUseCaseImpl
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.6.59
     allOf:
     - class:com.affise.attribution.module.meta.usecase.MetaReferrerUseCase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/meta/MetaModule;->start()V

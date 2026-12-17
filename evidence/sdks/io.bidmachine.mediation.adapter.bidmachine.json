@@ -4,8 +4,23 @@
       "module": "io.bidmachine.mediation:adapter.bidmachine",
       "namespace": "io.bidmachine.mediation.adapter.bidmachine",
       "declarations": [
-        "class:io.bidmachine.mediation.adapter.bidmachine.BidMachineNetworkAdapter"
+        "class:io.bidmachine.mediation.adapter.bidmachine.BidMachineNetworkAdapter",
+        "protected:Lio/bidmachine/mediation/adapter/bidmachine/BidMachineNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.mediation.adapter.bidmachine.BidMachineBannerAdObject": "b57fede1f7eb0efe225ec73468f303ad620b9e4073a783655592cd1e51b80e8d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/mediation/adapter/bidmachine/BidMachineBannerAdObject;->load(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/adobject/AdObjectParameters;Lio/bidmachine/mediation/core/adobject/BannerAdObjectListener;)V",
+              "Lio/bidmachine/banner/BannerView;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/AdView;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.9.5.0": "b9e979b7eaa4c490c55686ae333163f8328d035b8bbb3197f20d8219d9c157b5"
       }

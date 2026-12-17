@@ -1,6 +1,10 @@
 id: io.streamlayer.android.googlepal
 name: StreamLayer Google PAL
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.streamlayer.sdk.googlepal.StreamLayerGooglePal
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.19.0-beta.4
     allOf:
     - class:io.streamlayer.sdk.googlepal.StreamLayerGooglePal
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/googlepal/StreamLayerGooglePal$Companion;->initSdk(Landroid/content/Context;)V

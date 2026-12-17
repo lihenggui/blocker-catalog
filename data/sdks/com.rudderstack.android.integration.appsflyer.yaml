@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.appsflyer
 name: RudderStack AppsFlyer Integration
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.rudderstack.android.integrations.appsflyer.AppsFlyerIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.appsflyer.AppsFlyerIntegrationFactory
 variants:
   standard:
     sources:

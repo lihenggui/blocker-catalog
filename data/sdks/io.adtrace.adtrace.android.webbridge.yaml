@@ -1,6 +1,11 @@
 id: io.adtrace.adtrace.android.webbridge
 name: AdTrace Web Bridge
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.webbridge.AdTraceBridgeInstance
+  - class:io.adtrace.sdk.webbridge.AdTraceBridgeUtil
 variants:
   standard:
     sources:
@@ -10,3 +15,6 @@ variants:
       - 2.6.1
     allOf:
     - class:io.adtrace.sdk.webbridge.AdTraceBridge
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/adtrace/sdk/webbridge/AdTraceBridgeInstance;->onCreate(Ljava/lang/String;)V

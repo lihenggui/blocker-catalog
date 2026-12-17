@@ -1,6 +1,10 @@
 id: io.github.aminekarimii.analytiks.addon.segment
 name: Analytiks Segment Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analytiks.segment.SegmentAnalyticsClient
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.1.0
     allOf:
     - class:com.analytiks.segment.SegmentAnalyticsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analytiks/segment/SegmentAnalyticsClient;->initialize(Landroid/content/Context;)V

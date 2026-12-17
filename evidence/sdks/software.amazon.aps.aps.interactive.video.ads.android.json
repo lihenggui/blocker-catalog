@@ -4,8 +4,38 @@
       "module": "software.amazon.aps:aps-interactive-video-ads-android",
       "namespace": "com.amazon.aps.iva",
       "declarations": [
-        "class:com.amazon.aps.iva.ApsIvaSdk"
+        "class:com.amazon.aps.iva.ApsIvaSdk",
+        "constructor:Lcom/amazon/aps/iva/ApsIvaFwEmtAdapter;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Lcom/amazon/aps/iva/ApsIvaListener;Lcom/amazon/aps/iva/types/EnvironmentData;Lcom/amazon/aps/iva/util/LogUtils$LOG_LEVEL;Ljava/util/List;)V",
+        "constructor:Lcom/amazon/aps/iva/ApsIvaImaAdapter;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Lcom/amazon/aps/iva/ApsIvaListener;Lcom/amazon/aps/iva/types/EnvironmentData;Ljava/util/List;Lcom/amazon/aps/iva/util/LogUtils$LOG_LEVEL;)V",
+        "constructor:Lcom/amazon/aps/iva/ApsIvaSdkImpl;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Ljava/util/List;Lcom/amazon/aps/iva/ApsIvaListener;Lcom/amazon/aps/iva/types/EnvironmentData;Lcom/amazon/aps/iva/util/LogUtils$LOG_LEVEL;)V",
+        "instance:Lcom/amazon/aps/iva/ApsIvaFwEmtAdapter$ApsIvaFwEmtAdapterBuilder;->build()Lcom/amazon/aps/iva/ApsIvaFwEmtAdapter;",
+        "instance:Lcom/amazon/aps/iva/ApsIvaImaAdapter$ApsIvaImaAdapterBuilder;->build()Lcom/amazon/aps/iva/ApsIvaImaAdapter;",
+        "instance:Lcom/amazon/aps/iva/ApsIvaSdkImpl$ApsIvaSdkImplBuilder;->build()Lcom/amazon/aps/iva/ApsIvaSdkImpl;"
       ],
+      "behavior": {
+        "classes": {
+          "com.amazon.aps.iva.e.a": "f183ff6701d808e1407813552236a5347d5ff06deb693b54803d5424dec6ec0b",
+          "com.amazon.aps.iva.e.j": "f93cd02a307b9b48f22efaec4716ca6d67d13a4db143c477818911e23b45c141",
+          "com.amazon.aps.iva.e.k": "0f315921124e3b673240a64b6fa1a35d84f1f5fbb5ce7ab1a98ef89b2ef42008"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/amazon/aps/iva/e/j;->reportTracking(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+              "Lcom/amazon/aps/iva/e/k;->b(Ljava/util/List;)V",
+              "Ljava/util/concurrent/ScheduledExecutorService;->execute(Ljava/lang/Runnable;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/amazon/aps/iva/e/a;->e()V",
+              "Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.173": "64fc787ec1dfe01a6bf154d55d4049d70be952a29039888266a18747148ce75b"
       }

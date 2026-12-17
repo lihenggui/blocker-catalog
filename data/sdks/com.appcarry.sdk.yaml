@@ -1,6 +1,13 @@
 id: com.appcarry.sdk
 name: Appcarry
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.appcarry.sdk.AppcarryCore$i
+- kind: behavior-analytics
+  allOf:
+  - class:com.appcarry.sdk.AppcarryCore
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.moengage.plugin.base.segment
 name: MoEngage Segment Plugin
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.plugin.base.segment.SegmentPluginHelper
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.1.0
     allOf:
     - class:com.moengage.plugin.base.segment.SegmentPluginHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/plugin/base/segment/SegmentPluginHelper;->initializeIntegrationHelperIfRequired(Ljava/lang/String;)V

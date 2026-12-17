@@ -8,3 +8,6 @@ variants:
       - 1.0.8
     allOf:
     - class:io.journify.analytics.aaidplugin.AndroidAdvertisingIdPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/journify/analytics/aaidplugin/AndroidAdvertisingIdPlugin;->setup(Lio/journify/analytics/kotlin/core/Journify;)V

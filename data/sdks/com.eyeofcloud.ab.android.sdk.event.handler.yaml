@@ -14,3 +14,6 @@ variants:
       - 3.13.4
     allOf:
     - class:com.eyeofcloud.ab.android.event_handler.DefaultEventHandler
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/eyeofcloud/ab/android/event_handler/DefaultEventHandler;->getInstance(Landroid/content/Context;)Lcom/eyeofcloud/ab/android/event_handler/DefaultEventHandler;

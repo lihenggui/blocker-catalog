@@ -1,6 +1,14 @@
 id: com.adobe.marketing.mobile.griffon
 name: Adobe Griffon
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.GriffonExtension
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.GriffonSession
+  - class:com.adobe.marketing.mobile.GriffonSession$OutboundEventWorker
 additionalPackages:
 - com.adobe.marketing.mobile
 components:

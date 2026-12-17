@@ -1,6 +1,10 @@
 id: com.sumup.base.analytics
 name: SumUp Base Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sumup.base.analytics.tracking.FirebaseTracker
 variants:
   standard:
     sources:
@@ -8,3 +12,10 @@ variants:
       - 7.1.0
     allOf:
     - class:com.sumup.base.analytics.util.AnalyticsEvent
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/sumup/base/analytics/tracking/FirebaseTracker;-><init>(Landroid/content/Context;Lcom/sumup/core/system/config/ConfigProvider;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/sumup/base/analytics/tracking/InvoicingMixpanelTracker;-><init>(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/sumup/base/analytics/observability/ObservabilityWrapperImpl;->initLightweightSync()V

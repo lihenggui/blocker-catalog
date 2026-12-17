@@ -1,6 +1,10 @@
 id: com.affise.module.rustore
 name: RuStore Referrer
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.rustore.referrer.RuStoreReferrerUseCase
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.6.59
     allOf:
     - class:com.affise.attribution.module.rustore.referrer.RuStoreReferrerUseCase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/rustore/RuStoreModule;->start()V

@@ -1,6 +1,13 @@
 id: com.yodo1.suit.analytics.adjust
 name: Yodo1 Adjust Analytics Adapter
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.yodo1.plugin.dmp.adjust.Yodo1AnalyticsForAdjust
+- kind: behavior-analytics
+  allOf:
+  - class:com.yodo1.plugin.dmp.adjust.Yodo1AnalyticsForAdjust
 variants:
   standard:
     sources:
@@ -14,3 +21,6 @@ variants:
       - 4.33.5.0
     allOf:
     - class:com.yodo1.plugin.dmp.adjust.Yodo1AnalyticsForAdjust
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/adjust/Yodo1AnalyticsForAdjust;->onApplicationCreate(Landroid/app/Application;)V

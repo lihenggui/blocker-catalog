@@ -6,6 +6,27 @@
       "declarations": [
         "class:io.journify.analytics.clevertap.ClevertapPlugin"
       ],
+      "behavior": {
+        "classes": {
+          "io.journify.analytics.clevertap.ClevertapPlugin": "f3bfa0a30483e19df3b918f455d887c6db59aa341a005bfce5850b3ca9c46626"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lio/journify/analytics/clevertap/ClevertapPlugin;->identify(Lio/journify/analytics/kotlin/core/IdentifyEvent;)Lio/journify/analytics/kotlin/core/BaseEvent;",
+              "Lcom/clevertap/android/sdk/CleverTapAPI;->onUserLogin(Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/journify/analytics/clevertap/ClevertapPlugin;->track(Lio/journify/analytics/kotlin/core/TrackEvent;)Lio/journify/analytics/kotlin/core/BaseEvent;",
+              "Lcom/clevertap/android/sdk/CleverTapAPI;->pushEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.3": "d772ad97a4c9d7189b794d0113d5da3676c8fb04ec4684d19cb1370718eb4eb5"
       }

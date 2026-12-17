@@ -4,8 +4,25 @@
       "module": "com.moengage:unity-wrapper",
       "namespace": "com.moengage.unity.wrapper",
       "declarations": [
-        "class:com.moengage.unity.wrapper.MoEAndroidWrapper"
+        "class:com.moengage.unity.wrapper.MoEAndroidWrapper",
+        "instance:Lcom/moengage/unity/wrapper/MoEAndroidWrapper;->initialize(Ljava/lang/String;)V",
+        "instance:Lcom/moengage/unity/wrapper/MoEInitializer;->initialiseDefaultInstance(Landroid/content/Context;Lcom/moengage/core/MoEngage$Builder;)V",
+        "instance:Lcom/moengage/unity/wrapper/MoEInitializer;->initialiseDefaultInstance(Landroid/content/Context;Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/SdkState;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.moengage.unity.wrapper.MoEAndroidWrapper": "d10aa32e9151c2635f6faa9022f7c577a62faa32b3a116362b4a8bc640d56770"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/unity/wrapper/MoEAndroidWrapper;->trackEvent(Ljava/lang/String;)V",
+              "Lcom/moengage/plugin/base/internal/PluginHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.2.0": "091a648e4bd6116079b31caae5e21fa686611c208797330f05b3de59a7e4f235"
       }

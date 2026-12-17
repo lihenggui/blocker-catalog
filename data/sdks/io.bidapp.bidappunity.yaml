@@ -1,6 +1,11 @@
 id: io.bidapp.bidappunity
 name: Bidapp Unity
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidapp.bidappUnity.BidappUnity
+  - class:io.bidapp.bidappUnity.InterstitialWrapper
 variants:
   standard:
     sources:
@@ -8,3 +13,6 @@ variants:
       - 2.4.5
     allOf:
     - class:io.bidapp.bidappUnity.BidappUnity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bidapp/bidappUnity/BidappUnity;->start(Ljava/lang/String;Ljava/lang/String;)V

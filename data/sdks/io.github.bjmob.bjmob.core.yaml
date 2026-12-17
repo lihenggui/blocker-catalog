@@ -1,6 +1,14 @@
 id: io.github.bjmob.bjmob.core
 name: BJMob Core
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.bjmob.core.BJBaseSupplierAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.core.BJAdBaseAdspot
+  - class:com.bjmob.core.BJBaseSupplierAdapter
 additionalPackages:
 - com.bjmob
 variants:

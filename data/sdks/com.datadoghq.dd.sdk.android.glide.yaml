@@ -8,3 +8,6 @@ variants:
       - 2.23.0
     allOf:
     - class:com.datadog.android.glide.DatadogGlideModule
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/datadog/android/glide/DatadogGlideModule;->registerComponents(Landroid/content/Context;Lcom/bumptech/glide/Glide;Lcom/bumptech/glide/Registry;)V

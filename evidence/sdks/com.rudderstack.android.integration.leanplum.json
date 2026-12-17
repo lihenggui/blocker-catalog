@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.rudderstack.android.integrations.leanplum.LeanPlumIntegrationFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integrations.leanplum.LeanPlumIntegrationFactory": "2fbcf48c8b18892bd20c090a3b5b3c9cadbc5b79e8d49d732ac7005a6ee4e6e0"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integrations/leanplum/LeanPlumIntegrationFactory;->processEvents(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/leanplum/Leanplum;->setUserAttributes(Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integrations/leanplum/LeanPlumIntegrationFactory;->processEvents(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/leanplum/Leanplum;->track(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2": "6f2e4693ebba560a5c0d6a3b456e900e0e293be214fa3af891e69bdb05dc13af"
       }

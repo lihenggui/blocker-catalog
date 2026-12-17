@@ -1,6 +1,11 @@
 id: io.adtrace.adtrace.android.xiaomi.referrer
 name: AdTrace Xiaomi Referrer Plugin
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.xiaomi.Util
+  - class:io.adtrace.sdk.xiaomi.XiaomiReferrerClient
 variants:
   standard:
     sources:

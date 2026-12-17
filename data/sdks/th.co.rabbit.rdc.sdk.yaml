@@ -1,6 +1,11 @@
 id: th.co.rabbit.rdc.sdk
 name: Rabbit Data Collection SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:th.co.rabbit.RabbitData$addEvent$1
+  - class:th.co.rabbit.connector.RDCClient
 components:
   th.co.rabbit.service.ClosingService: null
 variants:
@@ -10,3 +15,6 @@ variants:
       - 0.0.9
     allOf:
     - class:th.co.rabbit.RabbitData
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lth/co/rabbit/RabbitData$Companion;->initializeInstance(Landroid/content/Context;)Lth/co/rabbit/RabbitData;

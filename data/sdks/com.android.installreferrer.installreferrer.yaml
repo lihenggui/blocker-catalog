@@ -1,6 +1,10 @@
 id: com.android.installreferrer.installreferrer
 name: Google Play Install Referrer
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.android.installreferrer.api.InstallReferrerClientImpl
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - '2.2'
     allOf:
     - class:com.android.installreferrer.api.InstallReferrerClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/android/installreferrer/api/InstallReferrerClient;->startConnection(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V

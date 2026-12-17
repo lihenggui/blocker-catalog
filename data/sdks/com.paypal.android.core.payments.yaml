@@ -12,3 +12,8 @@ variants:
       - 2.0.0
     allOf:
     - class:com.paypal.android.corepayments.CoreConfig
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/paypal/android/corepayments/analytics/AnalyticsService;-><init>(Landroid/content/Context;Lcom/paypal/android/corepayments/CoreConfig;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/paypal/android/corepayments/analytics/AnalyticsService;-><init>(Landroid/content/Context;Lcom/paypal/android/corepayments/CoreConfig;Lkotlinx/coroutines/CoroutineDispatcher;)V

@@ -7,6 +7,21 @@
         "class:com.microsoft.cll.android.Cll",
         "method:Lcom/microsoft/cll/android/AndroidCll;->initialize(Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;)Lcom/microsoft/telemetry/IChannel;"
       ],
+      "behavior": {
+        "classes": {
+          "com.microsoft.cll.android.EventQueueWriter": "b5decc537c9338d07b219dd7b2bd00dd24301757dec98fe51a112f9f1e1dfd0b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/microsoft/cll/android/EventQueueWriter;->send()V",
+              "Lcom/microsoft/cll/android/EventQueueWriter;->sendBatch(Ljava/lang/String;Lcom/microsoft/cll/android/IStorage;)Z",
+              "Lcom/microsoft/cll/android/EventSender;->sendEvent([BZ)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.3": "549c7330cee8d82aaf7d519645fc94279cf159db229dc364eb93d70b814c135d"
       }

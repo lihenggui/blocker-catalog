@@ -1,6 +1,10 @@
 id: com.adpushup.apmobilesdk.apclarity
 name: AP Clarity
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.adpushup.apmobilesdk.clarity.a
 variants:
   standard:
     sources:
@@ -10,3 +14,6 @@ variants:
       - 1.8.8
     allOf:
     - class:com.adpushup.apmobilesdk.clarity.ApClarity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adpushup/apmobilesdk/clarity/ApClarity;->init(Landroid/content/Context;)V

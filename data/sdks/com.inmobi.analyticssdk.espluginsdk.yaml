@@ -1,6 +1,12 @@
 id: com.inmobi.analyticssdk.espluginsdk
 name: InMobi Event Sync Plugin
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.espluginsdk.EventSync
+  - class:com.swish.espluginsdk.EventSyncPlugin
+  - class:com.swish.espluginsdk.network.EventSyncRequestManager
 components:
   com.swish.espluginsdk.schedule.ScheduleRetryJob: null
 variants:

@@ -12,3 +12,8 @@ variants:
       - 1.0.0
     allOf:
     - class:com.amplitude.analytics.connector.AnalyticsConnector
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/amplitude/analytics/connector/AnalyticsConnector$Companion;->getInstance(Ljava/lang/String;)Lcom/amplitude/analytics/connector/AnalyticsConnector;
+    - route: deferred
+      entryPoint: method:Lcom/amplitude/analytics/connector/AnalyticsConnector;->getInstance(Ljava/lang/String;)Lcom/amplitude/analytics/connector/AnalyticsConnector;

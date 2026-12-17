@@ -1,6 +1,10 @@
 id: io.apisense.sdk.apisense.android.sdk
 name: ApiSense SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.apisense.sdk.core.record.RecordManager
 components:
   com.apisense.sdk.core.sting.FormSting$FormResultReceiver: null
   com.apisense.sdk.core.sting.form.APSFormActivity: null

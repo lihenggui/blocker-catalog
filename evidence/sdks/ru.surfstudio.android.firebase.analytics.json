@@ -6,6 +6,28 @@
       "declarations": [
         "class:ru.surfstudio.android.firebaseanalytics.api.FirebaseApi"
       ],
+      "behavior": {
+        "classes": {
+          "ru.surfstudio.android.firebaseanalytics.api.FirebaseAnalyticEventSender": "90c1bbbef38853aee306d68bfe4a615a19a92bef8edad4db63767a4476383c4f",
+          "ru.surfstudio.android.firebaseanalytics.api.FirebaseApi": "74c520187ae43c6e0e567382dc1b58d5539d368b2386bde3376ba932be8306ca"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lru/surfstudio/android/firebaseanalytics/api/FirebaseAnalyticEventSender;->perform(Lru/surfstudio/android/firebaseanalytics/api/FirebaseAnalyticEvent;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lru/surfstudio/android/firebaseanalytics/api/FirebaseApi;->sendEvent(Ljava/lang/String;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.5.0": "b4fe6613d872f7527b323e2807cccd178cad129136a9a4fb7d74d0ccfec1bc17"
       }

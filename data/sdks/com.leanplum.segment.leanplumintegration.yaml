@@ -1,6 +1,13 @@
 id: com.leanplum.segment.leanplumintegration
 name: Leanplum Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.leanplum.segment.LeanplumIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.leanplum.segment.LeanplumIntegration
 variants:
   standard:
     sources:
@@ -8,3 +15,6 @@ variants:
       - 1.2.0
     allOf:
     - class:com.leanplum.segment.LeanplumIntegration
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/leanplum/segment/LeanplumIntegration;-><init>(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;Ljava/lang/Boolean;)V

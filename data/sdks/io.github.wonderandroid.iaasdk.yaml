@@ -1,6 +1,11 @@
 id: io.github.wonderandroid.iaasdk
 name: WonderAndroid IAA SDK
 category: advertising
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.wonder.sdk.iaa.tool.BmsReportHelper
+  - class:com.wonder.sdk.iaa.tool.RetrofitHelper
 components:
   com.wonder.sdk.iaa.FrontActivity: null
   com.wonder.sdk.iaa.PrivacyActivity: null
@@ -31,3 +36,6 @@ variants:
       - 1.0.4.1
     allOf:
     - class:com.wonder.sdk.iaa.WonderIaaSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wonder/sdk/iaa/WonderIaaSdk;->init(Landroid/app/Activity;Lcom/wonder/lib/common/api/ICallBack;)V

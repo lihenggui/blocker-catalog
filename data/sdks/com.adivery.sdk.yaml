@@ -1,6 +1,16 @@
 id: com.adivery.sdk
 name: Adivery SDK
 category: ad-mediation
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.adivery.sdk.networks.adivery.f$a
+- kind: ad-mediation
+  allOf:
+  - class:com.adivery.sdk.networks.mbridge.MBridgeAdapter$a
+- kind: ad-serving
+  allOf:
+  - class:com.adivery.sdk.AdiveryBannerAdViewBase
 additionalPackages:
 - com.adivery.data.location
 components:

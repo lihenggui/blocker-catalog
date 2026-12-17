@@ -12,3 +12,6 @@ variants:
       - 3.7.0
     allOf:
     - class:net.gini.android.bank.api.GiniBankAPI
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/gini/android/bank/api/GiniBankAPIBuilder;->build()Lnet/gini/android/bank/api/GiniBankAPI;

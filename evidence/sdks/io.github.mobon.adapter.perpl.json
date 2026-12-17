@@ -4,8 +4,23 @@
       "module": "io.github.mobon:adapter-perpl",
       "namespace": "com.mobon.perpl_sdk",
       "declarations": [
-        "class:com.mobon.perpl_sdk.PerplAdapter"
+        "class:com.mobon.perpl_sdk.PerplAdapter",
+        "instance:Lcom/mobon/perpl_sdk/PerplAdapter;->init(Ljava/lang/String;Ljava/lang/String;I)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.mobon.perpl_sdk.PerplAdapter": "c9ba0113e9508b1139a31c6f34e5b634cc129f8907810e2ed10f10ca9f3dfa6c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mobon/perpl_sdk/PerplAdapter;->loadAd()V",
+              "Lcom/crossmedia/perpl/view/PerplVideoAdView;->initPerpl(Landroid/content/ContentValues;Lcom/crossmedia/perpl/view/PerplVideoAdView$PerplAdListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "b332bcaf1f282f5c3083c14ab1e44207a8ec52a7bced120517fdc40ca1a8b69c"
       }

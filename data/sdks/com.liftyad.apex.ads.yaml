@@ -1,6 +1,11 @@
 id: com.liftyad.apex.ads
 name: Apex Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.apex.ad.sdk.ApexAdSdk
+  - class:com.apex.ad.sdk.controller.loader.AbstractAdLoader
 components:
   com.apex.ad.sdk.api.AdActivity: null
   com.apex.ad.sdk.controller.provider.ApexAdsProvider: null

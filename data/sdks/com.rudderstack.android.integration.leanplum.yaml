@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.leanplum
 name: RudderStack Leanplum Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integrations.leanplum.LeanPlumIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.leanplum.LeanPlumIntegrationFactory
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: com.toast.android.toast.dfp
 name: Toast DFP Adapter
 category: advertising
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.toast.android.dfp.ttdb.ttdb$ttda
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.24.4
     allOf:
     - class:com.toast.android.dfp.ToastDfp
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/toast/android/dfp/ToastDfp;->startService()Z

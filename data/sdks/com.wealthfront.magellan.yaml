@@ -12,3 +12,8 @@ variants:
       - 1.1.0
     allOf:
     - class:com.wealthfront.magellan.Screen
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wealthfront/magellan/Navigator$Builder;->build()Lcom/wealthfront/magellan/Navigator;
+    - route: explicit
+      entryPoint: instance:Lcom/wealthfront/magellan/Navigator;->onCreate(Landroid/app/Activity;Landroid/os/Bundle;)V
