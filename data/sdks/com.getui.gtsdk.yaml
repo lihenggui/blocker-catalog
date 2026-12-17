@@ -1,0 +1,64 @@
+id: com.getui.gtsdk
+name: Getui Push SDK
+category: push-messaging
+v2RuleId: 14
+additionalPackages:
+- com.igexin.sdk
+components:
+  com.igexin.sdk.GService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles Getui SDK service lifecycle requests.
+        disableEffect: Requests routed through this SDK service may not be handled.
+      zh-CN:
+        description: 处理个推 SDK 服务生命周期请求。
+        disableEffect: 通过此 SDK 服务转发的请求可能无法处理。
+  com.igexin.sdk.GTIntentService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Dispatches push intents to message callback methods.
+        disableEffect: Push message callbacks may not reach the app.
+      zh-CN:
+        description: 将推送 Intent 分发到消息回调方法。
+        disableEffect: 推送消息回调可能无法传递到应用。
+  com.igexin.sdk.GetuiActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Hosts activity flows managed by the Getui push SDK.
+        disableEffect: Some SDK activity flows may fail to open.
+      zh-CN:
+        description: 承载个推推送 SDK 管理的界面流程。
+        disableEffect: 部分 SDK 界面流程可能无法打开。
+  com.igexin.sdk.PopupActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Hosts the SDK popup message interface.
+        disableEffect: Popup message interfaces may not open.
+      zh-CN:
+        description: 承载 SDK 弹窗消息界面。
+        disableEffect: 弹窗消息界面可能无法打开。
+  com.igexin.sdk.PushService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles Getui push service lifecycle requests.
+        disableEffect: Getui push service operations may stop.
+      zh-CN:
+        description: 处理个推推送服务的生命周期请求。
+        disableEffect: 个推推送服务可能停止运行。
+variants:
+  standard:
+    sources:
+      com.getui:gtsdk:
+      - 3.3.17.0
+    allOf:
+    - class:com.igexin.push.core.ServiceManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/igexin/sdk/PushManager;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/igexin/sdk/PushManager;->initialize(Landroid/content/Context;Ljava/lang/Class;)V
