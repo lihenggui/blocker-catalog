@@ -1,6 +1,13 @@
 id: com.myadsget.incentive.sdk
 name: Incentive SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.incentive.api.IncentiveSDK
+- kind: attribution
+  allOf:
+  - class:com.incentive.cpi.receiver.CPIReceiver$e
 components:
   com.incentive.common.CPIAliveActivity: null
   com.incentive.common.CPIOnePixelActivity: null

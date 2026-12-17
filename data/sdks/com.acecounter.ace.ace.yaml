@@ -1,6 +1,13 @@
 id: com.acecounter.ace.ace
 name: ACE
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.acecounter.ace.ACSDK
+- kind: behavior-analytics
+  allOf:
+  - class:com.acecounter.ace.ACSDK
 variants:
   standard:
     sources:

@@ -1,6 +1,13 @@
 id: com.chartboost.helium.chartboost
 name: Chartboost Helium Adapter
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.chartboost_helium.sdk.Chartboost
+- kind: behavior-analytics
+  allOf:
+  - class:com.chartboost_helium.sdk.Tracking.CBAnalytics
 components:
   com.chartboost_helium.sdk.CBImpressionActivity: null
 variants:

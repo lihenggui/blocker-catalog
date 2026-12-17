@@ -1,6 +1,14 @@
 id: com.tappx.sdk.android.omsdk
 name: Tappx Open Measurement SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.tappx.adsession.AdEvents
+  - class:com.iab.omid.library.tappx.adsession.a
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.tappx.adsession.media.MediaEvents
 variants:
   standard:
     sources:

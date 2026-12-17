@@ -1,6 +1,13 @@
 id: com.cursorinsight.trap
 name: Cursor Insight Trap
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cursorinsight.trap.transport.TrapReporter$start$1
+- kind: session-replay
+  allOf:
+  - class:com.cursorinsight.trap.datasource.gesture.TrapGestureCollector
 components:
   com.cursorinsight.trap.util.TrapPermissionActivity: null
 variants:

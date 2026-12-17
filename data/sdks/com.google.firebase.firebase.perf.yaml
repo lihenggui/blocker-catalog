@@ -27,3 +27,6 @@ variants:
       - 23.0.1
     allOf:
     - class:com.google.firebase.perf.FirebasePerformance
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.perf.FirebasePerfRegistrar

@@ -7,6 +7,30 @@
         "class:com.iab.omid.library.tappx.adsession.JavaScriptSessionService",
         "method:Lcom/iab/omid/library/tappx/Omid;->activate(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.iab.omid.library.tappx.adsession.AdEvents": "1ad8a4e61d9eca483aab9b76c22b4dc9f8dc95c717e87b16cb32da0168d8b386",
+          "com.iab.omid.library.tappx.adsession.a": "de837d89edecba84c6df7e490262288cb72818b4959089613a27f902efdc388e",
+          "com.iab.omid.library.tappx.adsession.media.MediaEvents": "e9fc137068c648ca80dffa434ef07ba06bfbb52c59cacc4ab3acc844b4914bb4"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/iab/omid/library/tappx/adsession/AdEvents;->impressionOccurred()V",
+              "Lcom/iab/omid/library/tappx/adsession/a;->m()V",
+              "Lcom/iab/omid/library/tappx/publisher/AdSessionStatePublisher;->g()V"
+            ]
+          },
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/iab/omid/library/tappx/adsession/media/MediaEvents;->adUserInteraction(Lcom/iab/omid/library/tappx/adsession/media/InteractionType;)V",
+              "Lcom/iab/omid/library/tappx/publisher/AdSessionStatePublisher;->a(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.5.5": "4784f6cf598b392907ebf83609762f6851ef353a3b7b7bd60509fb429774c9c0"
       }

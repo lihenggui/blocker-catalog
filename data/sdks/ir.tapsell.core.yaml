@@ -1,6 +1,10 @@
 id: ir.tapsell.core
 name: Tapsell Core
 category: advertising
+capabilities:
+- kind: device-fingerprinting
+  allOf:
+  - class:ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider
 components:
   ir.tapsell.core.internal.init.Initializer: null
   ir.tapsell.internal.init.Initializer: null

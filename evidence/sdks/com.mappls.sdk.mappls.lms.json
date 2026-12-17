@@ -11,6 +11,72 @@
       "versions": {
         "1.0.10": "74a444672501a6234281e4ff99c4aef304a44eb5c266133c986b0ab36c2fae38",
         "1.0.9": "8b75213c3528ebf965347273a7f30317eba0cf246ebd362fabccb540f204a885"
+      },
+      "behaviorByVersion": {
+        "1.0.10": {
+          "classes": {
+            "com.mappls.android.lms.LMSMessages$Worker$AnalyticsMessageHandler": "54c81cb0612b510bdcd4d08675245b1b3476e7275b64208b8d5ff3ef2c0be07f",
+            "com.mappls.android.lms.MapplsLMSAPI": "02ba89a0497d822a8614d71fd86f9056159f2a113ea2c322eb39ec8612acfdf2",
+            "com.mappls.android.lms.MapplsLMSAPI$PeopleImpl": "9f519747bd6c69fe7c2cd09e69494604f032ae1955beaf9f8ed023ba936176fd",
+            "com.mappls.android.lms.PersistentIdentity": "7f43798775beb627c29b7ebdf980d4d5bf92302e48f485c203072e7e39c7c9fd"
+          },
+          "paths": [
+            {
+              "kind": "attribution",
+              "path": [
+                "Lcom/mappls/android/lms/MapplsLMSAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;Z)V",
+                "Lcom/mappls/android/lms/PersistentIdentity;->getReferrerProperties()Ljava/util/Map;",
+                "Lcom/mappls/android/lms/PersistentIdentity;->readReferrerProperties()V"
+              ]
+            },
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/mappls/android/lms/MapplsLMSAPI$PeopleImpl;->set(Ljava/lang/String;Ljava/lang/Object;)V",
+                "Lcom/mappls/android/lms/MapplsLMSAPI$PeopleImpl;->set(Lorg/json/JSONObject;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mappls/android/lms/LMSMessages$Worker$AnalyticsMessageHandler;->handleMessage(Landroid/os/Message;)V",
+                "Lcom/mappls/android/lms/LMSMessages$Worker$AnalyticsMessageHandler;->prepareEventObject(Lcom/mappls/android/lms/LMSMessages$EventDescription;)Lorg/json/JSONObject;"
+              ]
+            }
+          ]
+        },
+        "1.0.9": {
+          "classes": {
+            "com.mappls.android.lms.LMSMessages$Worker$AnalyticsMessageHandler": "398ede4754db68f20bd3d43dd25d63949475c7ed3141b5db6943fc19139445c9",
+            "com.mappls.android.lms.MapplsLMSAPI": "04426c7fb91d158ebcc1d853fd0eaa01972de46c6c72a9b6edd5387598c15e4b",
+            "com.mappls.android.lms.MapplsLMSAPI$PeopleImpl": "1d41b71486f18de9ae5e7e0fb8b7ca186611549f4b5511e809d7fec37b3fc7d2",
+            "com.mappls.android.lms.PersistentIdentity": "93513b280064d05f368da3a78eb00a72e03bf0ea1098a281a3dd46e4720b0be6"
+          },
+          "paths": [
+            {
+              "kind": "attribution",
+              "path": [
+                "Lcom/mappls/android/lms/MapplsLMSAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;Z)V",
+                "Lcom/mappls/android/lms/PersistentIdentity;->getReferrerProperties()Ljava/util/Map;",
+                "Lcom/mappls/android/lms/PersistentIdentity;->readReferrerProperties()V"
+              ]
+            },
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/mappls/android/lms/MapplsLMSAPI$PeopleImpl;->set(Ljava/lang/String;Ljava/lang/Object;)V",
+                "Lcom/mappls/android/lms/MapplsLMSAPI$PeopleImpl;->set(Lorg/json/JSONObject;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mappls/android/lms/LMSMessages$Worker$AnalyticsMessageHandler;->handleMessage(Landroid/os/Message;)V",
+                "Lcom/mappls/android/lms/LMSMessages$Worker$AnalyticsMessageHandler;->prepareEventObject(Lcom/mappls/android/lms/LMSMessages$EventDescription;)Lorg/json/JSONObject;"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

@@ -36,3 +36,10 @@ variants:
       - 1.1.1
     allOf:
     - class:kr.motto.mottolib.Motto
+    initialization:
+    - route: explicit
+      entryPoint: method:Lkr/motto/mottolib/Motto;->create(Landroid/content/Context;)Lkr/motto/mottolib/MottoFragment;
+    - route: explicit
+      entryPoint: method:Lkr/motto/mottolib/Motto;->create(Landroid/content/Context;Z)Lkr/motto/mottolib/MottoFragment;
+    - route: explicit
+      entryPoint: method:Lkr/motto/mottolib/Motto;->create(Landroid/content/Context;ZLjava/lang/String;)Lkr/motto/mottolib/MottoFragment;

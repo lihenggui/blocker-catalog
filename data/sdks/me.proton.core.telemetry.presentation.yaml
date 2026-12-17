@@ -12,3 +12,6 @@ variants:
       - 33.0.0
     allOf:
     - class:me.proton.core.telemetry.presentation.ProductMetricsDelegate
+    initialization:
+    - route: deferred
+      entryPoint: method:Lme/proton/core/telemetry/presentation/UiComponentProductMetricsDelegateOwner$DefaultImpls;->onUiComponentCreated(Lme/proton/core/telemetry/presentation/UiComponentProductMetricsDelegateOwner;Landroidx/lifecycle/LifecycleOwner;Landroidx/activity/OnBackPressedDispatcherOwner;Landroidx/savedstate/SavedStateRegistryOwner;Lme/proton/core/presentation/utils/UiComponent;)V

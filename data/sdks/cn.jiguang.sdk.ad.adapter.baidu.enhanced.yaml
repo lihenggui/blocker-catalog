@@ -1,6 +1,13 @@
 id: cn.jiguang.sdk.ad.adapter.baidu.enhanced
 name: Jiguang Baidu Ads Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.baidu.BannerAdLoader
+- kind: ad-serving
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.baidu.BannerAdLoader
 variants:
   standard:
     sources:

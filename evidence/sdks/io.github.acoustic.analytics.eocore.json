@@ -7,6 +7,28 @@
         "class:com.ibm.eo.EOCore",
         "method:Lcom/ibm/eo/EOCore;->enable(Landroid/app/Application;)Z"
       ],
+      "behavior": {
+        "classes": {
+          "com.ibm.eo.service.QueueService": "85bf31d4ff1b9a6e94fb146de72694897bb5a4ed4934be93dabfb413e3637482",
+          "com.ibm.eo.util.ImageUtil": "6ddd95cb3596d695a7fdadd49bd92c8717fdd0224f98dedf9858998556196968"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/ibm/eo/service/QueueService;->a(Lcom/ibm/eo/service/QueueService;)Ljava/lang/Boolean;",
+              "Lcom/ibm/eo/util/HTTPUtil;->sendHttpPost(Ljava/lang/String;Ljava/lang/String;ZLjava/util/Map;Ljava/lang/String;Lcom/ibm/eo/EOLifecycleObject;)Z"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/ibm/eo/util/ImageUtil;->getBitmapByteArray(Landroid/graphics/drawable/Drawable;Landroid/view/View;Landroid/graphics/Bitmap$CompressFormat;I)[B",
+              "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.344": "a5bf17e6ac11de7555177a8299940189ad032cd2866653927b0cf1acbef958ad"
       }
@@ -18,6 +40,28 @@
         "class:com.ibm.eo.EOCore",
         "method:Lcom/ibm/eo/EOCore;->enable(Landroid/app/Application;)Z"
       ],
+      "behavior": {
+        "classes": {
+          "com.ibm.eo.service.QueueService": "3745e7b6bd0c98d740060aa8fb925ce838202a438976522052fc22027e3c38f5",
+          "com.ibm.eo.util.ImageUtil": "97e4ea59ec2db82ccbc8b3592872830114af6b975e5731d880ebd50bda816374"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/ibm/eo/service/QueueService;->c()Ljava/lang/Boolean;",
+              "Lcom/ibm/eo/util/HTTPUtil;->sendHttpPost(Ljava/lang/String;Ljava/lang/String;ZLjava/util/Map;Ljava/lang/String;Lcom/ibm/eo/EOLifecycleObject;)Z"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/ibm/eo/util/ImageUtil;->getBitmapByteArray(Landroid/graphics/drawable/Drawable;Landroid/view/View;Landroid/graphics/Bitmap$CompressFormat;I)[B",
+              "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.16": "a8dc80a2237c80cce526497bb2478b8e833176d079f1626afc2a30f00d9c9f90"
       }

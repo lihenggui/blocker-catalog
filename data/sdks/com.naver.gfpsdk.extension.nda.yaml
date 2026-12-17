@@ -1,6 +1,10 @@
 id: com.naver.gfpsdk.extension.nda
 name: Naver NDA Extension
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.naver.gfpsdk.provider.NdaRewardedAdapter
 additionalPackages:
 - com.naver.gfpsdk.internal.provider.fullscreen
 - com.naver.gfpsdk.provider

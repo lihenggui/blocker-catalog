@@ -1,6 +1,11 @@
 id: com.bugsee.bugsee.android
 name: Bugsee
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.bugsee.library.capture.providers.screen.o
+  - class:com.bugsee.library.capture.providers.screen.o$c
 components:
   com.bugsee.library.BugseeInitProvider: null
   com.bugsee.library.activity.EditScreenshotActivity: null
