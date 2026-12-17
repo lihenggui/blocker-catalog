@@ -1,6 +1,13 @@
 id: io.github.nandanurseptama.analytic.sdk
 name: DivX Analytic SDK
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.divx.analytic_sdk.AnalyticSDK
+- kind: behavior-analytics
+  allOf:
+  - class:com.divx.analytic_sdk.AnalyticSDK
 variants:
   standard:
     sources:

@@ -1,6 +1,10 @@
 id: mobi.alphapush.events.manager.component
 name: Appspress Events Manager
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appspress.component.events.manager.EventsManager$sendEvents$1
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.0.2
     allOf:
     - class:com.appspress.component.events.manager.EventsManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appspress/component/events/DaggerEventsComponent$Builder;->build()Lcom/appspress/component/events/EventsComponent;

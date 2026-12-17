@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.kochava
 name: RudderStack Kochava Integration
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.rudderstack.android.integrations.kochava.KochavaIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.kochava.KochavaIntegrationFactory
 variants:
   standard:
     sources:

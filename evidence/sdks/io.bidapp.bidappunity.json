@@ -4,8 +4,25 @@
       "module": "io.bidapp:bidappUnity",
       "namespace": "io.bidapp.bidappUnity",
       "declarations": [
-        "class:io.bidapp.bidappUnity.BidappUnity"
+        "class:io.bidapp.bidappUnity.BidappUnity",
+        "method:Lio/bidapp/bidappUnity/BidappUnity;->start(Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.bidappUnity.BidappUnity": "f7523548783aae6d7aa73e33ea56620d4351fa164abf678a19dc446fa3f7585b",
+          "io.bidapp.bidappUnity.InterstitialWrapper": "fea852ed43345d6dfc591e5a37b1d31276f82fcf22c7f94a32b192f7aff784a5"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/bidapp/bidappUnity/BidappUnity;->loadInterstitial(Ljava/lang/String;)V",
+              "Lio/bidapp/bidappUnity/InterstitialWrapper;->load()V",
+              "Lio/bidapp/sdk/Interstitial;->load()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.5": "341b9c7529afdc271c1c64717cb38f02b6c7691a1dccfeb686e7693a2d0e4c12"
       }

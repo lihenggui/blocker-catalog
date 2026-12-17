@@ -1,6 +1,10 @@
 id: com.yodo1.suit.analytics.umeng
 name: Umeng Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng
 variants:
   standard:
     sources:
@@ -10,3 +14,8 @@ variants:
       - 9.5.0.0
     allOf:
     - class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onActivityCreate(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onApplicationCreate(Landroid/app/Application;)V

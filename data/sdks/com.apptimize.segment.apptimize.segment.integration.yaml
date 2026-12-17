@@ -1,6 +1,13 @@
 id: com.apptimize.segment.apptimize.segment.integration
 name: Apptimize Segment Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.apptimize.segment.ApptimizeIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.apptimize.segment.ApptimizeIntegration
 variants:
   standard:
     sources:

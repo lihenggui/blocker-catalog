@@ -1,6 +1,10 @@
 id: com.bytedanceapi.ttapplog
 name: ByteDance AppLog
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.pandora.applog.AppLogEngine
 variants:
   standard:
     sources:

@@ -8,6 +8,29 @@
         "instance:Lcom/tencent/beacon/event/open/BeaconReport;->start(Landroid/content/Context;Ljava/lang/String;Lcom/tencent/beacon/event/open/BeaconConfig;)V",
         "instance:Lcom/tencent/beacon/qimei/QimeiSDK;->init(Landroid/content/Context;)Lcom/tencent/beacon/qimei/QimeiSDK;"
       ],
+      "behavior": {
+        "classes": {
+          "com.tencent.beacon.event.e": "cba80de73f39554d2472e5089c7639881ccb847b3b4d5c2b002327d3650b0d89",
+          "com.tencent.beacon.qimei.a": "5feab379a115f05967691019ac840a291eba1f7be4f5170f4354a341b158ec4b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tencent/beacon/event/e;->run()V",
+              "Lcom/tencent/beacon/event/e;->b()Ljava/util/List;",
+              "Lcom/tencent/beacon/event/a/a;->a(Ljava/lang/String;Ljava/lang/String;I)Ljava/util/List;"
+            ]
+          },
+          {
+            "kind": "device-fingerprinting",
+            "path": [
+              "Lcom/tencent/beacon/qimei/a;->c()Lcom/tencent/beacon/pack/QimeiPackage;",
+              "Lcom/tencent/beacon/a/c/e;->c()Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.1.22.11": "1cd1ec8adec03a7d4fb15e261002948047decba59291c40ab6cd9727266e62cc"
       }

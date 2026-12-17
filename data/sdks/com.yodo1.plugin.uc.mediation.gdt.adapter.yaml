@@ -1,6 +1,28 @@
 id: com.yodo1.plugin.uc.mediation.gdt.adapter
 name: Tencent GDT Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtBannerLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtDrawLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtFullVideoLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtInterstitialLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtNativeLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtRewardLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtSplashLoader
 variants:
   standard:
     sources:

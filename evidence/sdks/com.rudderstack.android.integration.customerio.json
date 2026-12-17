@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory": "d2850c5704430d0280c424fdbf78c02b5950a2faace87b99045bdd6fcdb7493c"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integration/customerio/CustomerIOIntegrationFactory;->processIdentifyEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lio/customer/sdk/CustomerIO;->identify(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integration/customerio/CustomerIOIntegrationFactory;->processTrackEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lio/customer/sdk/CustomerIO;->track(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.0": "7390f31371cddbecc44bc783f53bcc2ecd348763ffe3221d8b7ff3a780eee2c2"
       }

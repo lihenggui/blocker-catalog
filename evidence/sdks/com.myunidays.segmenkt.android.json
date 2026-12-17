@@ -7,6 +7,20 @@
         "class:com.myunidays.segmenkt.Analytics",
         "instance:Lcom/myunidays/segmenkt/Analytics$Companion;->setup(Lcom/myunidays/segmenkt/Configuration;)Lcom/myunidays/segmenkt/Analytics;"
       ],
+      "behavior": {
+        "classes": {
+          "com.myunidays.segmenkt.AndroidFirebaseIntegration": "21944c880a68bcb031c6b941347aab3b9421ce6f2b9f3f5a30b79e8912a04798"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/myunidays/segmenkt/AndroidFirebaseIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.3.4": "696de5ccf7001b7b5ee87a286bf462dbe35d0ad98751898233d0ee7212799949"
       }

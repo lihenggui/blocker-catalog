@@ -1,6 +1,11 @@
 id: io.adtrace.adtrace.android.samsung.referrer
 name: AdTrace Samsung Referrer Plugin
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.samsung.SamsungReferrerClient
+  - class:io.adtrace.sdk.samsung.Util
 variants:
   standard:
     sources:

@@ -8,3 +8,6 @@ variants:
       - 4.1.0
     allOf:
     - class:com.yoti.mobile.android.analytics.core.AnalyticsTracker
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yoti/mobile/android/analytics/core/AnalyticsTrackerFactory;->create()Lcom/yoti/mobile/android/analytics/core/AnalyticsTracker;

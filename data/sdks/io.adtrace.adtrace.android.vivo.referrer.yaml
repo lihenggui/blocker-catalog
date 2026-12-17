@@ -1,6 +1,11 @@
 id: io.adtrace.adtrace.android.vivo.referrer
 name: AdTrace Vivo Referrer Plugin
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.vivo.Util
+  - class:io.adtrace.sdk.vivo.VivoReferrerClient
 variants:
   standard:
     sources:

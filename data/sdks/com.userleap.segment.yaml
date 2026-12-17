@@ -1,6 +1,10 @@
 id: com.userleap.segment
 name: Sprig Segment Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.userleap.segment.SprigIntegration
 variants:
   standard:
     sources:
@@ -10,3 +14,6 @@ variants:
       - 2.7.1
     allOf:
     - class:com.userleap.segment.SprigIntegration
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/userleap/segment/SprigIntegration;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;)V

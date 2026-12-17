@@ -1,6 +1,11 @@
 id: com.esmartwave.analytics.androidsdk.trackingsystemsdk
 name: eSmartWave Tracking System SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mdsoftware.trackingsystemsdk.SwitchBackgroundCallbacks
+  - class:com.mdsoftware.trackingsystemsdk.TSAnalyticsSDK
 components:
   com.mdsoftware.trackingsystemsdk.data.TSContentProvider: null
 variants:

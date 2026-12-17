@@ -1,6 +1,14 @@
 id: io.github.runcomm.touchadsdk
 name: TouchAd SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:kr.co.touchad.sdk.net.DataInterface
+  - class:kr.co.touchad.sdk.ui.activity.advertise.AdvertisePresenter
+- kind: attribution
+  allOf:
+  - class:kr.co.touchad.sdk.ui.service.TouchAdService
 components:
   kr.co.touchad.sdk.ui.activity.advertise.AdFullActivity: null
   kr.co.touchad.sdk.ui.activity.card.CardRegisterActivity: null

@@ -12,3 +12,6 @@ variants:
       - 5.12.0
     allOf:
     - class:com.adyen.checkout.bacs.BacsDirectDebitComponent
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/adyen/checkout/bacs/internal/ui/DefaultBacsDirectDebitDelegate;->initialize(Lkotlinx/coroutines/CoroutineScope;)V

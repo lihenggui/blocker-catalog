@@ -10,6 +10,22 @@
       "components": [
         "component:activity:com.dudu.ads.lib.activity.BaseWebActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.dudu.ads.lib.AdsManager": "54ee635aa663ac1ea8ee62185eef8d4f5a5bce357813ab58cd7c3e6ed98e967d",
+          "com.dudu.ads.lib.data.DataManager": "d69d4fdb4bf2bdcee2b1a259ba4837c588cf94d53a10f24205433c3b4cd9ce03"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/dudu/ads/lib/AdsManager;->showPopAd(Landroid/content/Context;)V",
+              "Lcom/dudu/ads/lib/data/DataManager;->requestAdList(Lcom/dudu/ads/lib/data/factory/DataCallback;)V",
+              "Lcom/dudu/ads/lib/data/DataRequest;->request(Lcom/dudu/ads/lib/data/factory/DataCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.9.2": "8ebd8ee23e045540ed5ae99c8dd892fbd081669983a1f43421107e721d55326b"
       }

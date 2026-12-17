@@ -1,6 +1,13 @@
 id: com.appsflyer.appsflyer.adobe.aep.sdk.extension
 name: AppsFlyer Adobe Extension (AEP)
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.appsflyer.adobeextension.AppsflyerAdobeExtensionConversionListener
+- kind: behavior-analytics
+  allOf:
+  - class:com.appsflyer.adobeextension.AppsflyerAdobeExtensionImpl
 variants:
   standard:
     sources:

@@ -12,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.segment.analytics.android.integrations.kahuna.KahunaIntegration
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/segment/analytics/android/integrations/kahuna/KahunaIntegration;-><init>(Lcom/kahuna/sdk/IKahuna;Lcom/segment/analytics/integrations/Logger;Landroid/content/Context;ZLjava/lang/String;Ljava/lang/String;)V

@@ -6,6 +6,32 @@
       "declarations": [
         "class:com.adjust.adobeextension.AdjustAdobeExtensionConfig"
       ],
+      "behavior": {
+        "classes": {
+          "com.adjust.adobeextension.AdjustAdobeExtensionInternal": "c565a7d66aed95bc7bc568e177cce1b5a95ca92fdf6caa2f03b279f9cfb33f4e",
+          "com.adjust.adobeextension.AdjustSdkApiHandler": "b3bca00cddf393018e5ceedbbc794613cd12f01a211d73912a338ff19f765aff",
+          "com.adjust.adobeextension.AdjustSdkApiHandler$1": "8f60eaee7d612a84a04da16c5e43c6c2051327b91f97bd1ca1208c948b83d95d"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/adjust/adobeextension/AdjustSdkApiHandler$1;->onAttributionChanged(Lcom/adjust/sdk/AdjustAttribution;)V",
+              "Lcom/adobe/marketing/mobile/MobileCore;->trackAction(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adjust/adobeextension/AdjustAdobeExtensionInternal;->handleGenericTrackEventAsync(Lcom/adobe/marketing/mobile/Event;)V",
+              "Lcom/adjust/adobeextension/AdjustAdobeExtensionInternal;->processQueuedEvents()V",
+              "Lcom/adjust/adobeextension/AdjustSdkApiHandler;->processEvent(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/adjust/adobeextension/AdjustSdkApiHandler;->trackEvent(Ljava/util/Map;)V",
+              "Lcom/adjust/sdk/Adjust;->trackEvent(Lcom/adjust/sdk/AdjustEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.0": "28fb6b2aaa4e83274ea4c48c24ed3feb2e400582c8da3098365a9e89a2c7c9cd"
       }

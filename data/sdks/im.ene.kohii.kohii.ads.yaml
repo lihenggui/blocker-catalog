@@ -1,6 +1,10 @@
 id: im.ene.kohii.kohii.ads
 name: Kohii Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:kohii.v1.ads.exoplayer.PlayerViewImaBridge
 variants:
   standard:
     sources:
@@ -8,3 +12,10 @@ variants:
       - 1.4.0.2017001
     allOf:
     - class:kohii.v1.ads.exoplayer.PlayerViewImaBridge
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lkohii/v1/ads/Manilo;-><init>(Landroid/content/Context;Lkohii/v1/core/PlayerPool;Lcom/google/android/exoplayer2/ext/ima/ImaAdsLoader$Builder;Lkotlin/jvm/functions/Function0;)V
+    - route: explicit
+      entryPoint: constructor:Lkohii/v1/ads/Manilo;-><init>(Landroid/content/Context;Lkohii/v1/exoplayer/ExoPlayerConfig;Lcom/google/android/exoplayer2/ext/ima/ImaAdsLoader$Builder;Lkotlin/jvm/functions/Function0;)V
+    - route: explicit
+      entryPoint: constructor:Lkohii/v1/ads/Manilo;-><init>(Landroid/content/Context;Lkotlin/jvm/functions/Function1;Lcom/google/android/exoplayer2/ext/ima/ImaAdsLoader$Builder;Lkotlin/jvm/functions/Function0;)V

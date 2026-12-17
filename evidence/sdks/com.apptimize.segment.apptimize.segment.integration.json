@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.apptimize.segment.ApptimizeIntegration"
       ],
+      "behavior": {
+        "classes": {
+          "com.apptimize.segment.ApptimizeIntegration": "58f21407067b46eb09f046b307996cb36fcb301843d8ea2810c3a7c650f11184"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/apptimize/segment/ApptimizeIntegration;->identify(Lcom/segment/analytics/integrations/IdentifyPayload;)V",
+              "Lcom/apptimize/Apptimize;->setUserAttribute(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/apptimize/segment/ApptimizeIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/apptimize/Apptimize;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.12.2": "b8484227f9097177346475870a425543718d2db55adb319086ffc1063f5ad3f9"
       }

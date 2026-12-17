@@ -4,8 +4,23 @@
       "module": "com.genexus.android:AdsLib",
       "namespace": "com.genexus.android.ads",
       "declarations": [
-        "class:com.genexus.android.ads.AdsAPI"
+        "class:com.genexus.android.ads.AdsAPI",
+        "instance:Lcom/genexus/android/ads/AdsModule;->initialize(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.genexus.android.ads.AdsImpl": "c978f96b6aadbdfce046bce90140dc83b0a30b1b46138f0398a45a7ea714edf3"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/genexus/android/ads/AdsImpl;->requestInterstitial(Ljava/lang/String;)V",
+              "Lcom/genexus/android/core/controls/ads/IAdsInterstitialController;->requestInterstitial(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.6.8": "0223f47580ef9b66e32514d607e2406457a1d1d5fa92483fbfd9faac63d6add7"
       }

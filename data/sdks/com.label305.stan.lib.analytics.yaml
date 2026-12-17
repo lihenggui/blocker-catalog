@@ -1,6 +1,10 @@
 id: com.label305.stan.lib.analytics
 name: Stan Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.label305.stan.analytics.Analytics
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.4.0
     allOf:
     - class:com.label305.stan.analytics.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/label305/stan/analytics/Analytics;->init(Landroid/content/Context;Z)V

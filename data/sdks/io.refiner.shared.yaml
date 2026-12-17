@@ -12,3 +12,6 @@ variants:
       - 1.5.3-alpha01
     allOf:
     - class:io.refiner.shared.api.RefinerApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/refiner/shared/KoinKt;->initShared(Lorg/koin/core/module/Module;Lkotlin/jvm/functions/Function0;)Lorg/koin/core/KoinApplication;

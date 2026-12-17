@@ -1,6 +1,13 @@
 id: com.mjdy.ad.sigmob
 name: Sigmob Wind Ads
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.sigmob.windad.base.WindAdRequestController$5
+- kind: ad-serving
+  allOf:
+  - class:com.sigmob.windad.rewardedVideo.WindRewardedVideoAd
 variants:
   standard:
     sources:

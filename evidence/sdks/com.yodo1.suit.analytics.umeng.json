@@ -4,8 +4,24 @@
       "module": "com.yodo1.suit.analytics:umeng-google",
       "namespace": "com.yodo1.plugin.dmp.umeng",
       "declarations": [
-        "class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng"
+        "class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng",
+        "instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onActivityCreate(Landroid/app/Activity;)V",
+        "instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onApplicationCreate(Landroid/app/Application;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng": "11cfd19d05725787d3bbd1ca9487a3ce3e6bd84c60ed421a55fca2eb8cb1902e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onEvent(Landroid/content/Context;Ljava/lang/String;)V",
+              "Lcom/umeng/analytics/MobclickAgent;->onEvent(Landroid/content/Context;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "9.5.0.0": "bb9ec17c97a88fbd3d545479a9f32d935812181bc531c683cddd3d83eb3209df"
       }
@@ -14,8 +30,24 @@
       "module": "com.yodo1.suit.analytics:umeng",
       "namespace": "com.yodo1.plugin.dmp.umeng",
       "declarations": [
-        "class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng"
+        "class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng",
+        "instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onActivityCreate(Landroid/app/Activity;)V",
+        "instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onApplicationCreate(Landroid/app/Application;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng": "09e70bbc7b4e7eef7fb72641b35165b00f2dc8e7eaacc5a9c5544873547e6145"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onEvent(Landroid/content/Context;Ljava/lang/String;)V",
+              "Lcom/umeng/analytics/MobclickAgent;->onEvent(Landroid/content/Context;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "9.5.2.1": "02bb38376d4ddcd8715641935c37275fe90e09a66f90025abc9705f7d666e06e"
       }

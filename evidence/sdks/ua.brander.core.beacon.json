@@ -4,8 +4,43 @@
       "module": "ua.brander.core:beacon",
       "namespace": "ua.brander.beacon",
       "declarations": [
-        "class:ua.brander.beacon.BeaconScanner"
+        "class:ua.brander.beacon.BeaconScanner",
+        "constructor:Lua/brander/beacon/BeaconAnalysis;-><init>(Landroid/content/Context;Lua/brander/beacon/Config;)V",
+        "instance:Lua/brander/beacon/BeaconAnalysis;->start(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
       ],
+      "behavior": {
+        "classes": {
+          "ua.brander.beacon.data.repository.CustomerRepository": "e1c5dbddf24d1901bf5c059e316d249b23cbd0d36288a71e24a250af917dcd9e",
+          "ua.brander.beacon.data.repository.MetricRepository": "bd2d6566d2e67723df9f879133db757ec1f96609402cbb6719f5a8a16d3a6c91",
+          "ua.brander.beacon.metricsAnalysis.ComePassAnalyzer": "16592ac051d013cd9abc37e53e46de96198e81272861c9048e152b7f55e00fe6",
+          "ua.brander.beacon.metricsAnalysis.SpecialBeaconsAnalyzer": "ff7ccb133ac79fafcff51226a439211ae76c84d93a703b47ed25e238826edf2d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lua/brander/beacon/metricsAnalysis/ComePassAnalyzer;->analyze(Ljava/util/List;Lua/brander/beacon/GyroscopeDataModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lua/brander/beacon/data/repository/CustomerRepository;->customerCame(Lua/brander/beacon/BeaconModel;Lua/brander/beacon/GyroscopeDataModel;Lua/brander/beacon/data/remote/model/CustomerNetworkModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lua/brander/beacon/data/remote/api/BranderBeaconApiService;->customerCame(Lua/brander/beacon/data/remote/model/CustomerNotificationRequestModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lua/brander/beacon/metricsAnalysis/SpecialBeaconsAnalyzer;->analyze(Ljava/util/List;Lua/brander/beacon/GyroscopeDataModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lua/brander/beacon/data/repository/CustomerRepository;->customerClose(Lua/brander/beacon/BeaconModel;Lua/brander/beacon/GyroscopeDataModel;Lua/brander/beacon/data/remote/model/CustomerNetworkModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lua/brander/beacon/data/remote/api/BranderBeaconApiService;->customerClose(Lua/brander/beacon/data/remote/model/CustomerNotificationRequestModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lua/brander/beacon/data/repository/MetricRepository;->storeLocal(Ljava/util/List;Lua/brander/beacon/GyroscopeDataModel;Ljava/lang/Double;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lua/brander/beacon/data/local/database/MetricDao;->insertAll(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.5": "e72b7d56a14e5943df0d89b987c0c701a9b1ce67186ec84fadd5b5e074024017"
       }

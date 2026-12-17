@@ -12,6 +12,31 @@
         "component:activity:kr.co.touchad.sdk.ui.activity.webview.WebViewActivity",
         "component:service:kr.co.touchad.sdk.ui.service.TouchAdService"
       ],
+      "behavior": {
+        "classes": {
+          "kr.co.touchad.sdk.net.DataInterface": "26dac6a84c611b6151a04fb71bbfae2b4d814509adc41300662f64ecada98c66",
+          "kr.co.touchad.sdk.ui.activity.advertise.AdvertisePresenter": "d3aad1b6d89141a45b40d66a9d2d93c180f638fc937f1be78b4758fcda229fe6",
+          "kr.co.touchad.sdk.ui.service.TouchAdService": "82dd904455669b6a29284f6645caa2f16a44eb6290007fb726ef9b11e5380d95"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lkr/co/touchad/sdk/ui/activity/advertise/AdvertisePresenter;->getAdvertiseList(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lkr/co/touchad/sdk/net/DataInterface;->getAdList(Landroid/content/Context;Ljava/util/HashMap;Lkr/co/touchad/sdk/net/BasicDataInterface$ResponseCallback;)V",
+              "Lkr/co/touchad/sdk/net/service/HttpService;->getAdList(Ljava/util/Map;)Lretrofit2/Call;"
+            ]
+          },
+          {
+            "kind": "attribution",
+            "path": [
+              "Lkr/co/touchad/sdk/ui/service/TouchAdService;->installCheck(Lkr/co/touchad/sdk/net/models/AdvertiseVO;)V",
+              "Lkr/co/touchad/sdk/ui/service/TouchAdService;->caulyProcess3(Lkr/co/touchad/sdk/net/models/AdvertiseVO;)V",
+              "Lkr/co/touchad/sdk/net/DataInterface;->caulyProcess3(Landroid/content/Context;Lkr/co/touchad/sdk/net/models/AdvertiseVO;Lkr/co/touchad/sdk/net/BasicDataInterface$ResponseCallback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0": "3285f29af0243deede2ff99cc20df15dc84e97715cb0e4fa2ca22963cac1e6e2"
       }

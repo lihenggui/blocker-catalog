@@ -4,8 +4,23 @@
       "module": "com.yandex.pay:core-analytics",
       "namespace": "com.yandex.pay.core.analytics",
       "declarations": [
-        "class:com.yandex.pay.core.analytics.api.MetricaReporter"
+        "class:com.yandex.pay.core.analytics.api.MetricaReporter",
+        "instance:Lcom/yandex/pay/core/analytics/api/crashmetrica/CrashHandlerInitializer;->init()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.yandex.pay.core.analytics.MetricaReporterImpl": "a6cb6c6a382885ff0e6d1bd64cfeaf1673d5c1c88af5c5da1a9b1de0aa26c050"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yandex/pay/core/analytics/MetricaReporterImpl;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V",
+              "Lio/appmetrica/analytics/IReporter;->reportEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.9.0": "0133d9eac1506ad7a807c7aed4853bbee7d20c0b7f5ed5417a1f793807809145"
       }

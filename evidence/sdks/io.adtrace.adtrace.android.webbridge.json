@@ -4,8 +4,25 @@
       "module": "io.adtrace:adtrace-android-webbridge",
       "namespace": "io.adtrace.sdk.webbridge",
       "declarations": [
-        "class:io.adtrace.sdk.webbridge.AdTraceBridge"
+        "class:io.adtrace.sdk.webbridge.AdTraceBridge",
+        "instance:Lio/adtrace/sdk/webbridge/AdTraceBridgeInstance;->onCreate(Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.webbridge.AdTraceBridgeInstance": "a570c59868644a2bfb802c0039beb034354ab9de9c61fd665edefd0b51eb2d84",
+          "io.adtrace.sdk.webbridge.AdTraceBridgeUtil": "4542fd57a7d6378c9afddb22548785fcfe65d7fa18d099fe940b7e54906c6766"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/webbridge/AdTraceBridgeInstance;->getAttribution(Ljava/lang/String;)V",
+              "Lio/adtrace/sdk/webbridge/AdTraceBridgeUtil;->execAttributionCallbackCommand(Landroid/webkit/WebView;Ljava/lang/String;Lio/adtrace/sdk/AdTraceAttribution;)V",
+              "Landroid/webkit/WebView;->post(Ljava/lang/Runnable;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.5.0": "fb06958dee3813e0218bd552b09267786e09d1a8815862fb0415efe44baead6f"
       }
@@ -14,8 +31,25 @@
       "module": "io.adtrace:android-sdk-plugin-webbridge",
       "namespace": "io.adtrace.sdk.webbridge",
       "declarations": [
-        "class:io.adtrace.sdk.webbridge.AdTraceBridge"
+        "class:io.adtrace.sdk.webbridge.AdTraceBridge",
+        "instance:Lio/adtrace/sdk/webbridge/AdTraceBridgeInstance;->onCreate(Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.webbridge.AdTraceBridgeInstance": "d76686850b80d41e105fc2b9edb86e511b4218b7d0924027b8a4e7f8eef65b00",
+          "io.adtrace.sdk.webbridge.AdTraceBridgeUtil": "4542fd57a7d6378c9afddb22548785fcfe65d7fa18d099fe940b7e54906c6766"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/webbridge/AdTraceBridgeInstance;->getAttribution(Ljava/lang/String;)V",
+              "Lio/adtrace/sdk/webbridge/AdTraceBridgeUtil;->execAttributionCallbackCommand(Landroid/webkit/WebView;Ljava/lang/String;Lio/adtrace/sdk/AdTraceAttribution;)V",
+              "Landroid/webkit/WebView;->post(Ljava/lang/Runnable;)Z"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.6.1": "d5dec87d06391b63dc5645160ff95d48860d54cfb1c0596f8deda446b5c85507"
       }

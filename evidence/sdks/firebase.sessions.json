@@ -4,7 +4,9 @@
       "module": "com.google.firebase:firebase-sessions",
       "namespace": "com.google.firebase.sessions",
       "declarations": [
-        "class:com.google.firebase.sessions.FirebaseSessions"
+        "class:com.google.firebase.sessions.FirebaseSessions",
+        "class:com.google.firebase.sessions.FirebaseSessionsRegistrar",
+        "registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar"
       ],
       "components": [
         "component:service:com.google.firebase.sessions.SessionLifecycleService"
@@ -27,14 +29,270 @@
         "4.0.0": "4fa47b502df8a52eae18da1854b2b6813dd39a8344d887344b6fddbaf887a336",
         "4.0.1": "c90ae481f64b5f03dab64674c5d411103f86f217dcda6572bd8d0dc686c1f3d7",
         "4.0.2": "98bf17467fdef2bc49aeecaa0a5eb948e4556b054a9ea661a3388390cdeb9867"
+      },
+      "behaviorByVersion": {
+        "2.0.4": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "e1676e00f6c06fe8697a1fc63272da3999d21d626835fc4606ae652cbf5f1f5c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.5": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "e1676e00f6c06fe8697a1fc63272da3999d21d626835fc4606ae652cbf5f1f5c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.6": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "e1676e00f6c06fe8697a1fc63272da3999d21d626835fc4606ae652cbf5f1f5c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.7": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "bb3a36de1fc41d1e29fbe7d06f3907be0ce5e7d6577a18e511128ac77266c3ff"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.8": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "bb3a36de1fc41d1e29fbe7d06f3907be0ce5e7d6577a18e511128ac77266c3ff"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.9": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "bb3a36de1fc41d1e29fbe7d06f3907be0ce5e7d6577a18e511128ac77266c3ff"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.0": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "750525214241b12e783ac264c80e62b178d928f5ccc4daf838545436c83336c1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.1": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "750525214241b12e783ac264c80e62b178d928f5ccc4daf838545436c83336c1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.2": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "750525214241b12e783ac264c80e62b178d928f5ccc4daf838545436c83336c1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.4": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "361445149b6332811107ccf9ebd290faf80d89745f48c57737ea8f8d6eca9302"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.5": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "361445149b6332811107ccf9ebd290faf80d89745f48c57737ea8f8d6eca9302"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.6": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "71af6ee554f2a9d3ab86fce31bddc4e6ebea5ffca70c0965552b3042c6fbbbb6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.7": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "71af6ee554f2a9d3ab86fce31bddc4e6ebea5ffca70c0965552b3042c6fbbbb6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.8": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "71af6ee554f2a9d3ab86fce31bddc4e6ebea5ffca70c0965552b3042c6fbbbb6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.0": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "82e8aeb6497d931bf0e2adff8f9eeff81f14895595b6983e4a0fd0a109e2729b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.1": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "82e8aeb6497d931bf0e2adff8f9eeff81f14895595b6983e4a0fd0a109e2729b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.2": {
+          "classes": {
+            "com.google.firebase.sessions.SessionFirelogPublisherImpl": "82e8aeb6497d931bf0e2adff8f9eeff81f14895595b6983e4a0fd0a109e2729b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+                "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+              ]
+            }
+          ]
+        }
       }
     },
     {
       "module": "com.google.firebase:firebase-sessions",
       "namespace": "com.google.firebase.sessions",
       "declarations": [
-        "class:com.google.firebase.sessions.FirebaseSessions"
+        "class:com.google.firebase.sessions.FirebaseSessions",
+        "class:com.google.firebase.sessions.FirebaseSessionsRegistrar",
+        "registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar"
       ],
+      "behavior": {
+        "classes": {
+          "com.google.firebase.sessions.SessionFirelogPublisherImpl": "361445149b6332811107ccf9ebd290faf80d89745f48c57737ea8f8d6eca9302"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;->attemptLoggingSessionEvent(Lcom/google/firebase/sessions/SessionEvent;)V",
+              "Lcom/google/firebase/sessions/EventGDTLoggerInterface;->log(Lcom/google/firebase/sessions/SessionEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.0.0": "76f3d5dac3f66b7f1cde229123aedb05d01e8cd03f3ff1f75a0c47387ef96a4f",
         "3.0.1": "3669137fca0ee03d8566d4b4165ef2072c7543e6fb0ffca80b21ca879144b827",

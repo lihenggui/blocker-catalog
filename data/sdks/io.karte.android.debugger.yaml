@@ -1,6 +1,10 @@
 id: io.karte.android.debugger
 name: Karte Debugger
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.debugger.Debugger
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:io.karte.android.debugger.Debugger
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/debugger/Debugger;->configure(Lio/karte/android/KarteApp;)V

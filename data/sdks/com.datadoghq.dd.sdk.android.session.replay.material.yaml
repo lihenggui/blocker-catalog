@@ -1,6 +1,10 @@
 id: com.datadoghq.dd.sdk.android.session.replay.material
 name: Datadog Session Replay Material
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.datadog.android.sessionreplay.material.internal.CardWireframeMapper
 variants:
   standard:
     sources:

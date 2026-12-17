@@ -8,3 +8,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.checkout.components.insight.factory.InsightFactory
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/checkout/components/insight/LoggerManager;-><init>(Ljava/lang/String;Ljava/lang/String;Lcom/checkout/components/interfaces/insight/PaymentSessionDetails;Landroid/content/Context;Lcom/checkout/components/insight/usecase/SendLogsUseCase;Ljava/text/SimpleDateFormat;Lkotlinx/coroutines/CoroutineScope;)V

@@ -1,6 +1,10 @@
 id: com.datadoghq.dd.sdk.android.rum
 name: Datadog Android RUM
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.android.rum.internal.domain.scope.RumActionScope
 components:
   com.datadog.android.rum.DdRumContentProvider: null
 variants:
@@ -10,3 +14,6 @@ variants:
       - 2.23.0
     allOf:
     - class:com.datadog.android.rum.Rum
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.datadog.android.rum.DdRumContentProvider

@@ -1,6 +1,10 @@
 id: no.nordicsemi.android.common.analytics
 name: Nordic Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:no.nordicsemi.android.common.analytics.NordicAnalytics$logEvent$1
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.4.0
     allOf:
     - class:no.nordicsemi.android.common.analytics.NordicAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lno/nordicsemi/android/common/analytics/NordicAnalytics;-><init>(Landroid/content/Context;Lno/nordicsemi/android/common/analytics/repository/AnalyticsPermissionRepository;)V

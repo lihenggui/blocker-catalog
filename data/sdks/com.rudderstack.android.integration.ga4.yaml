@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.ga4
 name: RudderStack GA4 Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integration.ga4.GA4IntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.ga4.GA4IntegrationFactory
 variants:
   standard:
     sources:

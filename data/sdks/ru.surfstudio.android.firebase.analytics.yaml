@@ -1,6 +1,13 @@
 id: ru.surfstudio.android.firebase.analytics
 name: Surf Android Firebase Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ru.surfstudio.android.firebaseanalytics.api.FirebaseAnalyticEventSender
+- kind: behavior-analytics
+  allOf:
+  - class:ru.surfstudio.android.firebaseanalytics.api.FirebaseApi
 variants:
   standard:
     sources:

@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.rudderstack.android.integration.ga4.GA4IntegrationFactory"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integration.ga4.GA4IntegrationFactory": "6932488a9a64350c8ce5388405c5bada45a10d65d16378de5e6b7a41bb1989e5"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integration/ga4/GA4IntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->setUserProperty(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integration/ga4/GA4IntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.0.0": "4b600db48dfdb0cc016c71f3b241d2f52a808e8a9f734aad4749abbb595e818f"
       }

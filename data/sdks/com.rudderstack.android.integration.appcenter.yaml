@@ -1,6 +1,10 @@
 id: com.rudderstack.android.integration.appcenter
 name: RudderStack App Center Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.appcenter.AppcenterIntegrationFactory
 variants:
   standard:
     sources:

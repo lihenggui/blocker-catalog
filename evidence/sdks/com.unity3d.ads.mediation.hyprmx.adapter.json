@@ -4,8 +4,28 @@
       "module": "com.unity3d.ads-mediation:hyprmx-adapter",
       "namespace": "com.ironsource.adapters.hyprmx",
       "declarations": [
-        "class:com.ironsource.adapters.hyprmx.HyprMXAdapter"
+        "class:com.ironsource.adapters.hyprmx.HyprMXAdapter",
+        "instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initAndLoadRewardedVideo(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initBanners(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.hyprmx.HyprMXAdapter": "a79d383d738c2aa02aa23edfafe0395d18e97bd12c547f73ac3000a6f9713a4d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->loadInterstitialInternal(Ljava/lang/String;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lcom/hyprmx/android/sdk/placement/Placement;->loadAd(Lcom/hyprmx/android/sdk/placement/HyprMXLoadAdListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.3.13": "bfda66e43b8179f4d8de344769d7ca81a4505b1293da87803bff03c19b6836ce"
       }

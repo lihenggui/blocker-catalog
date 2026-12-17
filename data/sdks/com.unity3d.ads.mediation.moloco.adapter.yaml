@@ -1,6 +1,10 @@
 id: com.unity3d.ads.mediation.moloco.adapter
 name: IronSource Moloco Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.moloco.interstitial.MolocoInterstitialAdapter$loadInterstitialForBidding$1
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 4.3.17
     allOf:
     - class:com.ironsource.adapters.moloco.MolocoAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/moloco/MolocoAdapter;->initSdk(Ljava/lang/String;)V

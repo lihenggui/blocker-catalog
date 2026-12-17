@@ -12,3 +12,8 @@ variants:
       - 10.8.2.0
     allOf:
     - class:com.inmobi.adapters.prebid.InMobiMediationConfiguration
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/inmobi/adapters/prebid/InMobiRenderer$Companion;->getInstance(Landroid/content/Context;Lcom/inmobi/adapters/prebid/InMobiMediationConfiguration;)Lcom/inmobi/adapters/prebid/InMobiRenderer;
+    - route: deferred
+      entryPoint: method:Lcom/inmobi/adapters/prebid/InMobiRenderer;->getInstance(Landroid/content/Context;Lcom/inmobi/adapters/prebid/InMobiMediationConfiguration;)Lcom/inmobi/adapters/prebid/InMobiRenderer;

@@ -4,8 +4,23 @@
       "module": "com.toast.android:toast-push-analytics",
       "namespace": "com.toast.android.push.analytics",
       "declarations": [
-        "class:com.toast.android.push.analytics.ToastPushAnalytics"
+        "class:com.toast.android.push.analytics.ToastPushAnalytics",
+        "method:Lcom/toast/android/push/analytics/ToastPushAnalytics;->initialize(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.toast.android.push.analytics.ToastPushAnalytics": "dabce2b6d7200de8a272bf826b94a3da7c78376372259ee3a93da40c684cd450"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/toast/android/push/analytics/ToastPushAnalytics;->sendEvent(Landroid/content/Context;Lcom/toast/android/push/analytics/AnalyticsEvent;)V",
+              "Lcom/nhncloud/android/push/analytics/NhnCloudPushAnalytics;->sendEvent(Landroid/content/Context;Lcom/nhncloud/android/push/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.8.2": "57a9428d6e33456a77dc38248a7490158857887b9d681d6f55b6f30d42a12f65"
       }

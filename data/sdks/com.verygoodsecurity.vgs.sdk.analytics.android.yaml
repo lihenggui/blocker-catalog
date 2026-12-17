@@ -1,6 +1,10 @@
 id: com.verygoodsecurity.vgs.sdk.analytics.android
 name: VGS Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.verygoodsecurity.sdk.analytics.VGSSharedAnalyticsManager$capture$1
 variants:
   standard:
     sources:

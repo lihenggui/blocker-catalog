@@ -1,6 +1,11 @@
 id: com.webengage.we.personalization
 name: WebEngage Personalization
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.personalization.data.WECampaignData
+  - class:com.webengage.personalization.g
 variants:
   standard:
     sources:
@@ -8,3 +13,6 @@ variants:
       - 1.3.0
     allOf:
     - class:com.webengage.personalization.WEPersonalization
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/webengage/personalization/WEPersonalization;->init()V

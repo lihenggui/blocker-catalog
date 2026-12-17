@@ -1,6 +1,10 @@
 id: com.datadoghq.dd.sdk.android.session.replay.compose
 name: Datadog Session Replay Compose
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.datadog.android.sessionreplay.compose.internal.mappers.semantics.ComposeViewMapper
 variants:
   standard:
     sources:

@@ -12,3 +12,6 @@ variants:
       - 5.12.0
     allOf:
     - class:com.adyen.checkout.sepa.SepaComponent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adyen/checkout/sepa/internal/ui/DefaultSepaDelegate;->initialize(Lkotlinx/coroutines/CoroutineScope;)V

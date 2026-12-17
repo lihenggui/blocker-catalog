@@ -1,6 +1,10 @@
 id: io.catappult.appcoins.ads
 name: AppCoins Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.asf.appcoins.sdk.ads.repository.AppcoinsAdvertisementRepository
 components:
   com.asf.appcoins.sdk.ads.poa.SDKPoAService: null
 variants:

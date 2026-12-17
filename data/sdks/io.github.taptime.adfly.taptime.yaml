@@ -1,6 +1,10 @@
 id: io.github.taptime.adfly.taptime
 name: Adfly Taptime
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.taptime.TaptimeWebActivity
 components:
   com.adfly.taptime.TaptimeWebActivity: null
   com.adfly.taptime.WebActivity: null

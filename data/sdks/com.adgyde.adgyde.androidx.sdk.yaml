@@ -1,6 +1,15 @@
 id: com.adgyde.adgyde.androidx.sdk
 name: AdGyde
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adgyde.android.agi$aga
+  - class:com.adgyde.android.agq
+- kind: behavior-analytics
+  allOf:
+  - class:com.adgyde.android.AdGyde
+  - class:com.adgyde.android.age
 variants:
   standard:
     sources:

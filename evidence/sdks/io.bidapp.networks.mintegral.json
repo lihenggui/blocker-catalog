@@ -4,8 +4,24 @@
       "module": "io.bidapp.networks:mintegral",
       "namespace": "io.bidapp.networks.mintegral",
       "declarations": [
-        "class:io.bidapp.networks.mintegral.BIDMintegralSDK"
+        "class:io.bidapp.networks.mintegral.BIDMintegralSDK",
+        "instance:Lio/bidapp/networks/mintegral/BIDMintegralSDK;->initializeSDK(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.mintegral.BIDMintegralBanner": "af52ae0e80b46b6e9f005b1143e56cff9edbd5b335264acdad29651cc8a43360"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/mintegral/BIDMintegralBanner;->load(Ljava/lang/Object;)V",
+              "Lio/bidapp/networks/mintegral/BIDMintegralBanner;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->load()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.5": "d8162ce242b562f8ad7d4db252b8da9b16a109961c2a322194981aed0792541c"
       }

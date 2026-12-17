@@ -1,6 +1,13 @@
 id: kr.motivi.santa.ads
 name: Santa Ads
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:kr.motivi.santa.ads.view.SantaAdView
+- kind: ad-serving
+  allOf:
+  - class:kr.motivi.santa.ads.SantaInterstitialAd
 variants:
   standard:
     sources:

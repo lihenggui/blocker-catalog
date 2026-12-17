@@ -4,8 +4,23 @@
       "module": "no.nordicsemi.android.common:analytics",
       "namespace": "no.nordicsemi.android.common.analytics",
       "declarations": [
-        "class:no.nordicsemi.android.common.analytics.NordicAnalytics"
+        "class:no.nordicsemi.android.common.analytics.NordicAnalytics",
+        "constructor:Lno/nordicsemi/android/common/analytics/NordicAnalytics;-><init>(Landroid/content/Context;Lno/nordicsemi/android/common/analytics/repository/AnalyticsPermissionRepository;)V"
       ],
+      "behavior": {
+        "classes": {
+          "no.nordicsemi.android.common.analytics.NordicAnalytics$logEvent$1": "d034701654cef36e3d65911ac1c65bf8f252cf3c05d234a0a92b6ee998e04ad9"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lno/nordicsemi/android/common/analytics/NordicAnalytics$logEvent$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.4.0": "2a7afd536e72735735da562aaf1395d4aa8c22cf968531d45a21a9c9f71e8efa"
       }

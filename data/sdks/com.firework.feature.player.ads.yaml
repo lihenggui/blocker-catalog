@@ -1,6 +1,13 @@
 id: com.firework.feature.player.ads
 name: Firework Ads Player
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.firework.ads.player.fwai.FwaiVideoPlayerFragment$subscribeToActions$1$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.ads.player.fwai.FwaiVideoPlayerFragment$subscribeToSharedViewModelActions$1$1
 variants:
   standard:
     sources:

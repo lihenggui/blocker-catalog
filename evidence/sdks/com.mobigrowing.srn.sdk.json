@@ -9,6 +9,30 @@
         "initializer:com.mobigrowing.srn.MobiSRNSDKAutoInit",
         "instance:Lcom/mobigrowing/srn/MobiSRNSDK;->init(Landroid/content/Context;Lcom/mobigrowing/srn/IUsageRecorder;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.mobigrowing.srn.e": "0ad8e020e56dc448c62cb681440cee7da4b3fe8d7b2acd961f56a7b99c72a004",
+          "com.mobigrowing.srn.f$b": "091d3c166aafd52bbeab19d2258ce45793ef76731da9c0a76b19500823e5a62d",
+          "com.mobigrowing.srn.m": "4001eea3ec82de4575f39bb9d36ca62a92b6e8ac7be01f304af13f6fe3747ca4"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/mobigrowing/srn/e;->onInstallReferrerSetupFinished(I)V",
+              "Lcom/android/installreferrer/api/ReferrerDetails;->getInstallReferrer()Ljava/lang/String;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mobigrowing/srn/f$b;->invoke(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/mobigrowing/srn/m;->a(Ljava/util/Map;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)V",
+              "Lokhttp3/Call;->enqueue(Lokhttp3/Callback;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "23a093c0994d2bd412c3d6808af92b15195b4f497746fec0b68e07056b8ce27a"
       }

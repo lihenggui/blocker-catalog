@@ -1,6 +1,10 @@
 id: io.customer.android.datapipelines
 name: Customer.io Data Pipelines
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.customer.datapipelines.plugins.CustomerIODestination
 variants:
   standard:
     sources:

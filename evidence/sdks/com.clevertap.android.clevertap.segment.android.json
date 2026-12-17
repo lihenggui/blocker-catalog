@@ -6,6 +6,27 @@
       "declarations": [
         "class:com.segment.analytics.android.integrations.clevertap.CleverTapIntegration"
       ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.clevertap.CleverTapIntegration": "abb4ec2b8f1479915b481c732628bf111e53ae2f201d2e505368093d3ed655c2"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/clevertap/CleverTapIntegration;->identify(Lcom/segment/analytics/integrations/IdentifyPayload;)V",
+              "Lcom/clevertap/android/sdk/CleverTapAPI;->onUserLogin(Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/clevertap/CleverTapIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/clevertap/android/sdk/CleverTapAPI;->pushEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.0": "b1f713c2dbd2887521cc7e66c3931687eb4e8655ce18c8bc156a9beae08ba9f7"
       }

@@ -1,6 +1,14 @@
 id: com.iusmob.adklein.ad.third.mg
 name: MG Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mgmi.ads.api.a.e
+- kind: attribution
+  allOf:
+  - class:com.mgmi.reporter.a
+  - class:com.mgmi.reporter.a$1
 components:
   com.mgmi.notification.NotificationReceiver: null
   com.mgmi.notification.NotificationTempActivity: null

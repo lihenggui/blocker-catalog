@@ -9,6 +9,12 @@
       "components": [
         "component:activity:mobi.pocketmedia.nativeadslib.WebViewActivity"
       ],
+      "behavior": {
+        "classes": {
+          "mobi.pocketmedia.nativeadslib.core.networking.NativeAdAsyncRequestTask": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.2.3": "b1b66b005a97c6a84cda10694acb581f99182d7d666a8366d2d1123d804ff583"
       }
@@ -22,6 +28,20 @@
       "components": [
         "component:activity:mobi.pocketmedia.nativeadslib.core.openers.webview.NativeAdWebViewActivity"
       ],
+      "behavior": {
+        "classes": {
+          "mobi.pocketmedia.nativeadslib.core.networking.NativeAdAsyncRequestTask": "0a38b93c04404d9f90732ab1dd0a4b031c6e679a6743a063a3561dd93f7e9e31"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lmobi/pocketmedia/nativeadslib/core/networking/NativeAdAsyncRequestTask;->doInBackground([Ljava/lang/Object;)Lmobi/pocketmedia/nativeadslib/util/Tuple;",
+              "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.3.1": "6e691074134e4be3dc8b5cb62a1bd53b919f43ee86d44780100c0d2b3e6cf149"
       }

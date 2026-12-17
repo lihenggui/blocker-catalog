@@ -4,7 +4,12 @@
       "module": "com.onfido.sdk.capture:onfido-capture-sdk-core",
       "namespace": "com.onfido.android.sdk.capture",
       "declarations": [
-        "class:com.onfido.android.sdk.capture.document.DocumentConfigurationManager"
+        "class:com.onfido.android.sdk.capture.document.DocumentConfigurationManager",
+        "class:com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider",
+        "class:com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal",
+        "component:provider:com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider",
+        "component:provider:com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal",
+        "protected:Lcom/onfido/android/sdk/capture/ui/OnfidoActivity;->onCreate(Landroid/os/Bundle;)V"
       ],
       "components": [
         "component:activity:com.onfido.android.sdk.capture.core.CoreActivity",

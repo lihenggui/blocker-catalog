@@ -4,8 +4,33 @@
       "module": "com.inmobi.analyticssdk:moePluginSDK",
       "namespace": "com.swish.moepluginsdk",
       "declarations": [
-        "class:com.swish.moepluginsdk.MoEngagePlugin"
+        "class:com.swish.moepluginsdk.MoEngagePlugin",
+        "instance:Lcom/swish/moepluginsdk/MoEngagePlugin;->init()V"
       ],
+      "behavior": {
+        "classes": {
+          "com.swish.moepluginsdk.MoEngagePlugin": "81d42282109fa4d31e87725474fd2856df0f8519ffe56982f2bb6daba2ca2555",
+          "com.swish.moepluginsdk.util.MoEngageEvent": "1ae7daf6a95f35ab6fc939c3985a1f95bcfde759264ea84933db0ac1aac61427"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/swish/moepluginsdk/MoEngagePlugin;->setUserAttribute(Ljava/util/HashMap;Lcom/swish/basepluginsdk/util/Priority;)V",
+              "Lcom/swish/moepluginsdk/util/MoEngageEvent;->setUserAttributes(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->setUserAttribute(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/swish/moepluginsdk/MoEngagePlugin;->trackEvent(Lcom/swish/basepluginsdk/util/Event;Lcom/swish/basepluginsdk/util/Priority;)V",
+              "Lcom/swish/moepluginsdk/util/MoEngageEvent;->trackCustomEvents(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;)V",
+              "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.0": "38fdcec74ec7f3903e2e75e3520a2e7dc5ab7a599614006aea56b3d7228fe184"
       }

@@ -6,6 +6,12 @@
       "declarations": [
         "class:com.memfault.bort.reporting.Reporting"
       ],
+      "behavior": {
+        "classes": {
+          "com.memfault.bort.reporting.RemoteMetricsService": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.3": "de33e135abd74e393c5aacdea456462865d856accf978b78a3dbef2d500b686f"
       }
@@ -23,6 +29,50 @@
         "1.4": "079fe1b059edbad92dc2105a9601467f3537d671016709d8e172bbfc90ac86da",
         "1.5": "b074ccca16e920d2c3002e7f2dbfa48986336ed42b75cc4a38da7f7dd8d8f727",
         "1.6.0": "d96d8a739c0344720ff1fcd818c2d0ccabf4b0aa16437c77c1e46f85c1f4336e"
+      },
+      "behaviorByVersion": {
+        "1.4": {
+          "classes": {
+            "com.memfault.bort.reporting.RemoteMetricsService": "6f9fac73c0f3175f501bea39ba1471aac72adf3dd771101b206f0131fba96d56"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/memfault/bort/reporting/RemoteMetricsService;->recordToBort(Lcom/memfault/bort/reporting/MetricValue;)V",
+                "Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;"
+              ]
+            }
+          ]
+        },
+        "1.5": {
+          "classes": {
+            "com.memfault.bort.reporting.RemoteMetricsService": "480302c9ce52e1a66a01131d9aa75c56cf1e0b837ee2fe2a93af936537f75d3a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/memfault/bort/reporting/RemoteMetricsService;->recordToBort(Lcom/memfault/bort/reporting/MetricValue;)Z",
+                "Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;"
+              ]
+            }
+          ]
+        },
+        "1.6.0": {
+          "classes": {
+            "com.memfault.bort.reporting.RemoteMetricsService": "30a5c6535cd2bb1131a524cdc5acb4f11f60d56a3759f0c390ccd4974f981b1c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/memfault/bort/reporting/RemoteMetricsService;->recordToBort(Lcom/memfault/bort/reporting/MetricValue;)Z",
+                "Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

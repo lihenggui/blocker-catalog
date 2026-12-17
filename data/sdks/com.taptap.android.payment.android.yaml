@@ -1,6 +1,10 @@
 id: com.taptap.android.payment.android
 name: TapTap Payment Tracking
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.payment.track.BaseAndroidTracker
 variants:
   standard:
     sources:
@@ -10,3 +14,6 @@ variants:
       - 1.0.6
     allOf:
     - class:com.taptap.payment.track.TrackManager
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/taptap/payment/track/tds/TapTdsTracker;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

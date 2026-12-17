@@ -8,6 +8,35 @@
         "instance:Lcom/userleap/Sprig;->configure(Landroid/content/Context;Ljava/lang/String;)V",
         "instance:Lcom/userleap/Sprig;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Landroidx/fragment/app/FragmentActivity;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.userleap.UserLeap": "132a98b7bf5ae72265c4a9f15f117fd75ca128472fc67b5eaf414d88319779cc",
+          "com.userleap.internal.sessionreplay.ReplayEncoderWorker": "b64a58784cfb59c9c949dfdbd0e6f8666df012ee3ba5f4111b189971e55092c1"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/userleap/UserLeap;->setVisitorAttributes(Ljava/util/Map;)V",
+              "Lsprig/c/g;->setVisitorAttributes(Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/userleap/UserLeap;->track(Lcom/userleap/EventPayload;)V",
+              "Lsprig/c/g;->track(Lcom/userleap/EventPayload;)V"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/userleap/internal/sessionreplay/ReplayEncoderWorker;->doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lsprig/e/r;->a(Ljava/lang/String;Ljava/util/List;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.18.1": "6abd8c68366644c5f7fe92973ac9fb0e544938baf20c1888582eb4d7b822ad92"
       }

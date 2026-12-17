@@ -1,6 +1,10 @@
 id: cn.com.analysys.analysys.mpaas
 name: Analysys Mpaas
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analysys.mpaas.a
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 4.5.18
     allOf:
     - class:com.analysys.mpaas.AnalysysMpaas
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/mpaas/AnalysysMpaas;->init()V

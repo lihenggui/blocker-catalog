@@ -1,6 +1,10 @@
 id: com.rudderstack.android.snowplow.adapter
 name: RudderStack Snowplow Adapter
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.snowplow.adapter.RSTracker
 variants:
   standard:
     sources:
@@ -8,3 +12,10 @@ variants:
       - 1.0.0.beta.1
     allOf:
     - class:com.rudderstack.android.snowplow.adapter.RSTracker
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/snowplow/adapter/configuration/NetworkConfiguration;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/snowplow/adapter/configuration/NetworkConfiguration;[Lcom/rudderstack/android/snowplow/adapter/configuration/Configuration;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;

@@ -1,6 +1,11 @@
 id: com.tradplusad.sigmob.ads.common
 name: Sigmob Ads
 category: advertising
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.czhj.sdk.common.mta.BuriedPointManager
+  - class:com.czhj.sdk.common.network.BuriedPointRequest
 variants:
   standard:
     sources:
@@ -8,3 +13,8 @@ variants:
       - 1.7.9
     allOf:
     - class:com.czhj.sdk.common.ClientMetadata
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/czhj/sdk/common/ClientMetadata;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/czhj/sdk/common/network/Networking;->initialize(Landroid/content/Context;)V

@@ -12,3 +12,6 @@ variants:
       - 5.12.0
     allOf:
     - class:com.adyen.checkout.boleto.BoletoComponent
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/adyen/checkout/boleto/internal/ui/DefaultBoletoDelegate;->initialize(Lkotlinx/coroutines/CoroutineScope;)V

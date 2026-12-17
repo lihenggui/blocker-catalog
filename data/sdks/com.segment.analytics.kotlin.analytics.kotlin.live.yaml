@@ -8,3 +8,6 @@ variants:
       - 1.2.0
     allOf:
     - class:com.segment.analytics.liveplugins.kotlin.LivePlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/liveplugins/kotlin/LivePlugins;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

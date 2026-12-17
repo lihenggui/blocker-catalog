@@ -1,6 +1,13 @@
 id: com.dashx.dashx.android
 name: DashX Android SDK
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.dashx.android.DashX$Companion
+- kind: behavior-analytics
+  allOf:
+  - class:com.dashx.android.DashX$Companion
 components:
   com.dashx.android.DashXFirebaseMessagingService: null
   com.dashx.android.NotificationDismissedReceiver: null

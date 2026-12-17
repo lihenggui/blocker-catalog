@@ -1,6 +1,13 @@
 id: com.rudderstack.sdk.kotlin.android
 name: RudderStack Kotlin SDK
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.rudderstack.sdk.kotlin.android.plugins.DeeplinkPlugin
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.sdk.kotlin.android.plugins.AndroidLifecyclePlugin
 variants:
   standard:
     sources:

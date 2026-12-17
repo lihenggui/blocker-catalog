@@ -1,6 +1,10 @@
 id: com.affise.module.huawei
 name: Huawei OAID
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.huawei.referrer.HuaweiReferrerUseCase
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.6.59
     allOf:
     - class:com.affise.attribution.module.huawei.oaid.OaidManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/huawei/HuaweiModule;->start()V

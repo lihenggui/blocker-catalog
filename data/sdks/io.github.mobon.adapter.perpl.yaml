@@ -1,6 +1,10 @@
 id: io.github.mobon.adapter.perpl
 name: Perpl Mediation Adapter
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mobon.perpl_sdk.PerplAdapter
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.mobon.perpl_sdk.PerplAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mobon/perpl_sdk/PerplAdapter;->init(Ljava/lang/String;Ljava/lang/String;I)V

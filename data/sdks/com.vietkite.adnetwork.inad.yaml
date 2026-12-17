@@ -1,6 +1,11 @@
 id: com.vietkite.adnetwork.inad
 name: InAd Network
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.inad.InAdRequest
+  - class:io.inad.activity.OfferwallActivity$5
 components:
   io.inad.activity.OfferwallActivity: null
   io.inad.receiver.OfferwallReceiver: null

@@ -1,6 +1,10 @@
 id: com.affise.module.status
 name: Affise Status Attribution Module
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.status.usecase.ReferrerUseCaseImpl
 variants:
   standard:
     sources:

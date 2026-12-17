@@ -1,6 +1,10 @@
 id: firebase.sessions
 name: Firebase Sessions
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.google.firebase.sessions.SessionFirelogPublisherImpl
 components:
   com.google.firebase.sessions.SessionLifecycleService: null
 variants:
@@ -30,3 +34,6 @@ variants:
       - 4.0.2
     allOf:
     - class:com.google.firebase.sessions.FirebaseSessions
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.google.firebase.components.ComponentDiscoveryService:com.google.firebase.components.ComponentRegistrar:com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar

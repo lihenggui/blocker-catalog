@@ -1,6 +1,16 @@
 id: io.bidapp.sdk
 name: Bidapp
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.sdk.adapters.c
+- kind: ad-serving
+  allOf:
+  - class:io.bidapp.sdk.l
+- kind: behavior-analytics
+  allOf:
+  - class:io.bidapp.sdk.analytics.e$a$a
 variants:
   standard:
     sources:

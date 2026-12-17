@@ -1,6 +1,14 @@
 id: com.adjust.adobeextension.adobeextension
 name: Adjust Adobe Extension
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adjust.adobeextension.AdjustSdkApiHandler$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.adjust.adobeextension.AdjustAdobeExtensionInternal
+  - class:com.adjust.adobeextension.AdjustSdkApiHandler
 variants:
   standard:
     sources:

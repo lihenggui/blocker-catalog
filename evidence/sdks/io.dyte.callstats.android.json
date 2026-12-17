@@ -6,6 +6,20 @@
       "declarations": [
         "class:io.dyte.callstats.CallStats"
       ],
+      "behavior": {
+        "classes": {
+          "io.dyte.callstats.datasinks.HTTPDataSink": "d732fd35c98982989978f93acfdb881a250cb44e5b560028bdf9f12606c51b5b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/dyte/callstats/datasinks/HTTPDataSink;->sendChunk(Lio/dyte/callstats/events/EventChunk;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lio/dyte/callstats/api/CollectorApiService;->sendCallStats(Lio/dyte/callstats/models/SQSPacketStructure;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.10": "6ac74eb7f624a6114d2e77bd3258f258fb3fe89df5b2d0ce61b7b4b969a642c1"
       }
@@ -16,6 +30,20 @@
       "declarations": [
         "class:io.dyte.callstats.CallStats"
       ],
+      "behavior": {
+        "classes": {
+          "io.dyte.callstats.datasinks.HTTPDataSink": "1b7a492141d0a046bc0bd69a2ea4452f040ab918c4aff2f17a6c1df283448f5c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/dyte/callstats/datasinks/HTTPDataSink;->sendChunk(Lio/dyte/callstats/events/EventChunk;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lio/dyte/callstats/api/CollectorApiService;->sendCallStats(Lio/dyte/callstats/models/SQSPacketStructure;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.10": "e3241b033da61cd479cd66e55c99b106e1356cc7591b78dfdabbe226058b1b7d"
       }

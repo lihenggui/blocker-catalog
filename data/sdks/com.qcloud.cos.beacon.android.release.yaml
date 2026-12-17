@@ -1,6 +1,13 @@
 id: com.qcloud.cos.beacon.android.release
 name: Tencent Beacon
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tencent.beacon.event.e
+- kind: device-fingerprinting
+  allOf:
+  - class:com.tencent.beacon.qimei.a
 variants:
   standard:
     sources:

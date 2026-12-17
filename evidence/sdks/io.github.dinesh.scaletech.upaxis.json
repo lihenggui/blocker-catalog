@@ -10,6 +10,31 @@
       "components": [
         "component:service:com.scaletech.hsanalytic.service.TrackingService"
       ],
+      "behavior": {
+        "classes": {
+          "com.scaletech.hsanalytic.UpAxis": "c19748b1c9c3462a7f200fb0925cf1b7475ce16db040b89555f665c27675507a",
+          "com.scaletech.hsanalytic.UpAxisConfig$setUpReferrerClient$1": "7e7ceae2db7fd9d874b4ad6a788778103502798610976bfe975cba3073fb9ac1",
+          "com.scaletech.hsanalytic.service.TrackingService": "9333abdddf79b1522958c04393b86a9d9b7a5c5a5993c695e54bd6b8c06f25b9"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/scaletech/hsanalytic/UpAxisConfig$setUpReferrerClient$1;->onInstallReferrerSetupFinished(I)V",
+              "Lcom/scaletech/hsanalytic/UpAxis;->postInstallEvent(Lcom/scaletech/hsanalytic/apiservice/UpAxisCallBack;)V",
+              "Lcom/scaletech/hsanalytic/apiservice/ApiInterface;->postEvent(Ljava/util/HashMap;)Lretrofit2/Call;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/scaletech/hsanalytic/service/TrackingService;->updateServer()V",
+              "Lcom/scaletech/hsanalytic/UpAxis;->postUserTrackEvent(Ljava/lang/String;Lcom/scaletech/hsanalytic/apiservice/UpAxisCallBack;)V",
+              "Lcom/scaletech/hsanalytic/apiservice/ApiInterface;->postEvent(Ljava/util/HashMap;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.3": "46833f7dfb3e34c929c7bd29f62fe3bff9614b4c0fc76a4d0b9f95d1d3a7241b"
       }

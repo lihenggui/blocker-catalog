@@ -1,6 +1,13 @@
 id: com.kraftful.analytics.kotlin.kraftful.analytics
 name: Kraftful Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kraftful.analytics.kotlin.AndroidRecordScreenPlugin
+- kind: behavior-analytics
+  allOf:
+  - class:com.kraftful.analytics.kotlin.KraftfulAnalytics
 variants:
   standard:
     sources:

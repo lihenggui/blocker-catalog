@@ -1,6 +1,16 @@
 id: com.userleap.userleap.android.sdk
 name: Sprig
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.userleap.UserLeap
+- kind: behavior-analytics
+  allOf:
+  - class:com.userleap.UserLeap
+- kind: session-replay
+  allOf:
+  - class:com.userleap.internal.sessionreplay.ReplayEncoderWorker
 variants:
   standard:
     sources:

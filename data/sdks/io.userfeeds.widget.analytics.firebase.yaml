@@ -1,6 +1,10 @@
 id: io.userfeeds.widget.analytics.firebase
 name: Userfeeds Widget Firebase Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.userfeeds.widget.analytics.firebase.FirebaseAnalyticsEventLogger
 variants:
   standard:
     sources:

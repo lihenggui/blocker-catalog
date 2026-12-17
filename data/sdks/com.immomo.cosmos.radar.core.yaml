@@ -1,6 +1,11 @@
 id: com.immomo.cosmos.radar.core
 name: Cosmos Radar
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cosmos.radar.core.api.RadarAPI
+  - class:com.cosmos.radar.core.log.RadarLogManager$2$1
 additionalPackages:
 - com.cosmos.radar.memory.leak
 - com.cosmos.radar.memory.leak.view
@@ -17,3 +22,6 @@ variants:
       - 2.7.8
     allOf:
     - class:com.cosmos.radar.core.Radar
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cosmos/radar/core/Kit;->start()V

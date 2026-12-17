@@ -1,6 +1,11 @@
 id: in.payu.payuanalytics
 name: PayU Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.payu.payuanalytics.analytics.manager.a
+  - class:com.payu.payuanalytics.analytics.network.a
 variants:
   standard:
     sources:
@@ -8,3 +13,16 @@ variants:
       - 1.5.3
     allOf:
     - class:com.payu.payuanalytics.analytics.factory.AnalyticsFactory
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/payu/payuanalytics/analytics/model/PayUAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: instance:Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics;
+    - route: explicit
+      entryPoint: instance:Lcom/payu/payuanalytics/analytics/model/PayUAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/PayUAnalytics;
+    - route: explicit
+      entryPoint: instance:Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics;

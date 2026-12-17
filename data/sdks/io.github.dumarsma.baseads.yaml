@@ -1,6 +1,10 @@
 id: io.github.dumarsma.baseads
 name: OneKey Ads Base
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.onekeyads.base.view.nativead.NativeAdView$load$1
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.1.2
     allOf:
     - class:com.onekeyads.base.AdsConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/onekeyads/base/AdsFactory;->init(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V

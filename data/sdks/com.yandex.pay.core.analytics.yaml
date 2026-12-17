@@ -1,6 +1,10 @@
 id: com.yandex.pay.core.analytics
 name: Yandex Pay analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.core.analytics.MetricaReporterImpl
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.9.0
     allOf:
     - class:com.yandex.pay.core.analytics.api.MetricaReporter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/pay/core/analytics/api/crashmetrica/CrashHandlerInitializer;->init()V

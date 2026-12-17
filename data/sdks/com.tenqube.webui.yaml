@@ -12,3 +12,6 @@ variants:
       - 1.0.5
     allOf:
     - class:com.tenqube.webui.UIService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tenqube/webui/UIServiceBuilder;->build()Lcom/tenqube/webui/UIService;

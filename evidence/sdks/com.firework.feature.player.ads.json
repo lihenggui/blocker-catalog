@@ -6,6 +6,28 @@
       "declarations": [
         "class:com.firework.ads.player.fwai.FwaiVideoPlayerFragment"
       ],
+      "behavior": {
+        "classes": {
+          "com.firework.ads.player.fwai.FwaiVideoPlayerFragment$subscribeToActions$1$1": "6b3f0a73a24213468904b128c66d0d1370deaf64b8ae3bf2bb2d43c76103f9c5",
+          "com.firework.ads.player.fwai.FwaiVideoPlayerFragment$subscribeToSharedViewModelActions$1$1": "8dbebee0ef9f6d0751526eea75bb34f149433a42bccea31738c035b8659b5aef"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/firework/ads/player/fwai/FwaiVideoPlayerFragment$subscribeToActions$1$1;->emit(Lcom/firework/ads/player/fwai/internal/g;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/firework/player/common/videoPlayer/VideoPlayerView;->prepare(Lcom/firework/player/common/Playable;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/firework/ads/player/fwai/FwaiVideoPlayerFragment$subscribeToSharedViewModelActions$1$1;->emit(Lcom/firework/player/common/PlayerSharedViewModel$Action;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/firework/datatracking/EventTracker;->track(Lcom/firework/datatracking/TrackingEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "6.14.0": "9c63a4c00137d6f31f5a7187e1169a43914a055656ec94ba3767abe4e797f766"
       }

@@ -15,3 +15,6 @@ variants:
       - 7.1.5.1.0
     allOf:
     - class:com.my.target.mediation.ironsource.IronSourceMediationHelper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/my/target/mediation/ironsource/IronSourceMediationHelper;->initialize(Lcom/my/target/mediation/MediationAdConfig;Landroid/app/Activity;)V

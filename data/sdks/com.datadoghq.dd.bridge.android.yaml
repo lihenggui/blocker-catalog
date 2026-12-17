@@ -1,6 +1,10 @@
 id: com.datadoghq.dd.bridge.android
 name: Datadog Android Bridge
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.android.bridge.internal.BridgeRum
 variants:
   standard:
     sources:

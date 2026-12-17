@@ -1,6 +1,10 @@
 id: com.yandex.pay.inapps.core.analytics
 name: Yandex Pay Core Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.inapps.core.analytics.MetricaReporterImpl
 variants:
   standard:
     sources:

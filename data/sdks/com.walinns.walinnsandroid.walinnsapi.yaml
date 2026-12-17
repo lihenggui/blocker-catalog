@@ -1,6 +1,22 @@
 id: com.walinns.walinnsandroid.walinnsapi
 name: Walinns API
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.walinns.walinnsapi.APIClient
+  - class:com.walinns.walinnsapi.WalinnsAPIClient
+- kind: audience-profiling
+  allOf:
+  - class:com.walinns.walinnsapi.WalinnsAPIClient
+- kind: behavior-analytics
+  allOf:
+  - class:com.walinns.walinnsapi.APIClient
+  - class:com.walinns.walinnsapi.WalinnsAPIClient
+- kind: session-replay
+  allOf:
+  - class:com.walinns.walinnsapi.APIClient
+  - class:com.walinns.walinnsapi.WAGesture$ExcuteThread
 variants:
   standard:
     sources:

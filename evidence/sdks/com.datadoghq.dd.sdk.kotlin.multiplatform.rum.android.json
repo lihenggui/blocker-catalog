@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.datadog.kmp.rum.Rum"
       ],
+      "behavior": {
+        "classes": {
+          "com.datadog.kmp.rum.internal.RumMonitorAdapter": "0a730e2e086959936103ec50ec502fbfea6c138087b4f5ee49a387b700431cd0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/datadog/kmp/rum/internal/RumMonitorAdapter;->addAction(Lcom/datadog/kmp/rum/RumActionType;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/datadog/android/rum/RumMonitor;->addAction(Lcom/datadog/android/rum/RumActionType;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.0": "7b0af2c25cc03c35b0e74b16119dad9e3688aa08dbad50d9bb8c9537e5d342b2"
       }

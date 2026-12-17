@@ -4,8 +4,30 @@
       "module": "com.leanplum.segment:LeanplumIntegration",
       "namespace": "com.leanplum.segment",
       "declarations": [
-        "class:com.leanplum.segment.LeanplumIntegration"
+        "class:com.leanplum.segment.LeanplumIntegration",
+        "constructor:Lcom/leanplum/segment/LeanplumIntegration;-><init>(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;Ljava/lang/Boolean;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.leanplum.segment.LeanplumIntegration": "e1bf6c6d2e4d1ff757e227742bff5587d25a8eec6f24d13789af077a5ba32a0c"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/leanplum/segment/LeanplumIntegration;->identify(Lcom/segment/analytics/integrations/IdentifyPayload;)V",
+              "Lcom/leanplum/Leanplum;->setUserAttributes(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/leanplum/segment/LeanplumIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/leanplum/Leanplum;->track(Ljava/lang/String;DLjava/util/Map;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.2.0": "be6170514269a5b44f360c549f508ee36270527f62670b97b2ec6e9dd62227d9"
       }

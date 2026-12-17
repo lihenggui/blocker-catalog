@@ -12,3 +12,6 @@ variants:
       - 4.1.0
     allOf:
     - class:com.yoti.mobile.android.documentcapture.view.DocumentScreen
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/yoti/mobile/android/documentcapture/di/DocumentCaptureCoreSession;-><init>(Landroid/content/Context;Lcom/yoti/mobile/android/documentcapture/di/IDocumentSelectionDependenciesProvider;Lcom/yoti/mobile/android/documentcapture/di/IDocumentScanDependenciesProvider;Lcom/yoti/mobile/android/documentcapture/di/IDocumentUploadDependenciesProvider;Lcom/yoti/mobile/android/yotisdkcore/core/view/DocumentCaptureConfiguration;)V

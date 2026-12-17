@@ -12,3 +12,6 @@ variants:
       - 5.7.0
     allOf:
     - class:com.kochava.tracker.events.EventsApi
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/kochava/tracker/events/Events;->startModule(Landroid/content/Context;)V

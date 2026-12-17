@@ -1,6 +1,10 @@
 id: com.vizury.mobile.vizurysdk
 name: Vizury SDK
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.vizury.mobile.AnalyzeCaching
 components:
   com.vizury.mobile.AlertDialogue: null
   com.vizury.mobile.InApp.MessageBuilder: null
@@ -18,3 +22,6 @@ variants:
       - 6.3.2-huawei-test
     allOf:
     - class:com.vizury.mobile.VizuryHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vizury/mobile/VizuryHelper;->init()V

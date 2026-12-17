@@ -1,6 +1,10 @@
 id: com.memfault.bort.reporting.lib
 name: Memfault Bort Reporting
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.memfault.bort.reporting.RemoteMetricsService
 components:
   com.memfault.bort.reporting.MetricsInitProvider: null
 variants:

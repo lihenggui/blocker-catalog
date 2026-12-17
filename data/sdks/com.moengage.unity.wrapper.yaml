@@ -1,6 +1,10 @@
 id: com.moengage.unity.wrapper
 name: MoEngage Unity Wrapper
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.unity.wrapper.MoEAndroidWrapper
 variants:
   standard:
     sources:
@@ -8,3 +12,10 @@ variants:
       - 3.2.0
     allOf:
     - class:com.moengage.unity.wrapper.MoEAndroidWrapper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/unity/wrapper/MoEAndroidWrapper;->initialize(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/unity/wrapper/MoEInitializer;->initialiseDefaultInstance(Landroid/content/Context;Lcom/moengage/core/MoEngage$Builder;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/unity/wrapper/MoEInitializer;->initialiseDefaultInstance(Landroid/content/Context;Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/SdkState;)V

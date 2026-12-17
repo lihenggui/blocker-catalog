@@ -1,6 +1,10 @@
 id: mobi.pocketmedia.nativeadslib
 name: PocketMedia Native Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:mobi.pocketmedia.nativeadslib.core.networking.NativeAdAsyncRequestTask
 components:
   mobi.pocketmedia.nativeadslib.WebViewActivity: null
   mobi.pocketmedia.nativeadslib.core.openers.webview.NativeAdWebViewActivity: null

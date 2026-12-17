@@ -1,6 +1,10 @@
 id: com.pubscale.sdkone.mystique2
 name: PubScale Mystique
 category: ads
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.pubscale.sdkone.mystique2.MystiqueView
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.04-rc3
     allOf:
     - class:com.pubscale.sdkone.mystique2.MystiqueV2
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pubscale/sdkone/mystique2/MystiqueV2$Builder;->build()Lcom/pubscale/sdkone/mystique2/MystiqueV2;

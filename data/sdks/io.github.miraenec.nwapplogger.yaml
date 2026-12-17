@@ -1,6 +1,16 @@
 id: io.github.miraenec.nwapplogger
 name: NW App Logger
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.nextweb.nwapplogger.NWAppLogger
+- kind: behavior-analytics
+  allOf:
+  - class:com.nextweb.nwapplogger.NWAppLogger
+- kind: device-fingerprinting
+  allOf:
+  - class:com.nextweb.nwapplogger.utils.DeviceInfoUtil
 variants:
   standard:
     sources:

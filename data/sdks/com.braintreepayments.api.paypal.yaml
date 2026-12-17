@@ -12,3 +12,6 @@ variants:
       - 5.13.0
     allOf:
     - class:com.braintreepayments.api.paypal.PayPalClient
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/braintreepayments/api/paypal/PayPalClient;-><init>(Landroid/content/Context;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;)V

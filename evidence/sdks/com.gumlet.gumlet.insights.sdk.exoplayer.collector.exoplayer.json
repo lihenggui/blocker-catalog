@@ -4,8 +4,23 @@
       "module": "com.gumlet.gumlet-insights-sdk-exoplayer:collector-exoplayer",
       "namespace": "com.gumlet.insights.exoplayer",
       "declarations": [
-        "class:com.gumlet.insights.exoplayer.ExoPlayerCollector"
+        "class:com.gumlet.insights.exoplayer.ExoPlayerCollector",
+        "constructor:Lcom/gumlet/insights/exoplayer/ExoPlayerCollector;-><init>(Lcom/gumlet/insights/GumletInsightsConfig;Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.gumlet.insights.exoplayer.ExoPlayerAdapter": "e004e0cc64b88b3756e4864d23f95a5edde5d186b29a0ff1290330b9eaa13962"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/gumlet/insights/exoplayer/ExoPlayerAdapter;->createAndCallSessionEvent(Ljava/lang/String;Lcom/google/android/exoplayer2/analytics/AnalyticsListener$EventTime;)V",
+              "Lcom/gumlet/insights/calls/presenter/ViewerSessionEventPresenter;->sessionEvent(Lcom/gumlet/insights/ViewerSessionEvent;Lcom/gumlet/insights/calls/events/SessionEvents;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.3": "210464fa5409f82f1a9f28afcd55aff191cd8079c3c84e78e095cab0a99d9337"
       }

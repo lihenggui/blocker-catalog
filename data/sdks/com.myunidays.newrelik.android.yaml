@@ -1,6 +1,10 @@
 id: com.myunidays.newrelik.android
 name: New Relic Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.myunidays.newrelik.NewRelic
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.0.1
     allOf:
     - class:com.myunidays.newrelik.NewRelic
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/myunidays/newrelik/NewRelic;->start(Lcom/myunidays/newrelik/Context;)V

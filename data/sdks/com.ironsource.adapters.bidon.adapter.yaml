@@ -1,6 +1,11 @@
 id: com.ironsource.adapters.bidon.adapter
 name: IronSource Bidon Adapter
 category: ads-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bidon.BidonCustomInterstitial
+  - class:com.ironsource.adapters.custom.bidon.interstitial.InterstitialAdInstance
 variants:
   standard:
     sources:
@@ -8,3 +13,6 @@ variants:
       - 0.16.0.0
     allOf:
     - class:com.ironsource.adapters.custom.bidon.BidonCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/bidon/BidonCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

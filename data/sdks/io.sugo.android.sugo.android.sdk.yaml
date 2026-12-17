@@ -1,6 +1,17 @@
 id: io.sugo.android.sugo.android.sdk
 name: Sugo Analytics
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.sugo.android.http.SGHttpUtil
+- kind: behavior-analytics
+  allOf:
+  - class:io.sugo.android.data.AnalyticsMessageHandler
+- kind: session-replay
+  allOf:
+  - class:io.sugo.android.socket.sockethandle.SocketEventHandle
+  - class:io.sugo.android.viewcrawler.snapshot.ViewSnapshot2
 components:
   io.sugo.android.initialize.lifecycle.SugoContentProvider: null
 variants:

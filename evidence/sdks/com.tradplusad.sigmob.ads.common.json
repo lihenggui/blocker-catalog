@@ -4,8 +4,27 @@
       "module": "com.tradplusad:sigmob-ads-common",
       "namespace": "com.czhj.sdk.common",
       "declarations": [
-        "class:com.czhj.sdk.common.ClientMetadata"
+        "class:com.czhj.sdk.common.ClientMetadata",
+        "instance:Lcom/czhj/sdk/common/ClientMetadata;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/czhj/sdk/common/network/Networking;->initialize(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.czhj.sdk.common.mta.BuriedPointManager": "0914fd5de67759cf77033b06e54eaaf7b2f4b7e7d0df604b6abea0ef4dde308b",
+          "com.czhj.sdk.common.network.BuriedPointRequest": "c741efc4df75eb60fa21ee70320a5acc19a8190deb44525596c7ba2dd6e570d2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/czhj/sdk/common/mta/BuriedPointManager;->sendPoint()Ljava/lang/String;",
+              "Lcom/czhj/sdk/common/mta/BuriedPointManager;->a(Ljava/lang/String;Z)V",
+              "Lcom/czhj/sdk/common/network/BuriedPointRequest;->BuriedPointSend(Ljava/lang/String;Lcom/czhj/sdk/common/network/BuriedPointRequest$RequestListener;)V",
+              "Lcom/czhj/sdk/common/network/SigmobRequestQueue;->add(Lcom/czhj/volley/Request;)Lcom/czhj/volley/Request;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.7.9": "14d03a240a2fc3b1ddd557c863ca96842aac98af954764deaa89be3a697c0bed"
       }

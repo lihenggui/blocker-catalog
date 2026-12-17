@@ -1,6 +1,13 @@
 id: com.rudderstack.integration.kotlin.facebook
 name: RudderStack Facebook Integration
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration
 variants:
   standard:
     sources:
@@ -8,3 +15,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/integration/kotlin/facebook/FacebookIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V

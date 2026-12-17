@@ -7,6 +7,34 @@
         "class:id.unify.sdk.behaviorprint.BehaviorPrintCollectionService",
         "method:Lid/unify/sdk/behaviorprint/BehaviorPrint;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lid/unify/sdk/behaviorprint/BehaviorPrint;"
       ],
+      "behavior": {
+        "classes": {
+          "id.unify.sdk.behaviorprint.BehaviorPrint": "f285a6730a58979555ac91b9eb6bd245b0f3a0de176f9042c7cb2625e031f711",
+          "id.unify.sdk.behaviorprint.Collector": "0e8a9bc2189d9c1e09101e9b15c67c002db89dbfaa9e235c730357f82dae1a97",
+          "id.unify.sdk.behaviorprint.Networking": "1834419e577f4ed25463803d705fabbb0a42110b4063ad51e24b2b46f0c82dd7",
+          "id.unify.sdk.behaviorprint.UploadWorker": "fd952083c30578f5c20374f97e1d48c0ed8f5b41531ab0427f6478e141a94172",
+          "id.unify.sdk.behaviorprint.buffer.DataFramesBuffer": "34b07af2bf697689815812b3e36d731d75043289da90e7b0b3c9ed4aed34c59e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lid/unify/sdk/behaviorprint/BehaviorPrint;->track(Lid/unify/sdk/behaviorprint/Event;)V",
+              "Lid/unify/sdk/behaviorprint/Collector;->onNewSensorData(Ljava/lang/Object;)V",
+              "Lid/unify/sdk/behaviorprint/buffer/DataFramesBuffer;->add(Ljava/lang/Object;)V",
+              "Ljava/util/concurrent/ScheduledExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lid/unify/sdk/behaviorprint/UploadWorker;->uploadDataFrames(Lid/unify/sdk/behaviorprint/Networking;Ljava/io/File;Lid/unify/sdk/core/UnifyIDConfig;Ljava/lang/String;)V",
+              "Lid/unify/sdk/behaviorprint/Networking;->ingestFeaturesUpload(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[B)V",
+              "Lid/unify/sdk/behaviorprint/NetworkingInterface;->ingestFeaturesUpload(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lokhttp3/RequestBody;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.1.4": "78386a24eabd51dcb3b9127a71773ceda3f4e9639af99ace531ddd7726197a73"
       }

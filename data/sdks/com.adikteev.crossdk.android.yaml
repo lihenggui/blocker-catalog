@@ -1,6 +1,11 @@
 id: com.adikteev.crossdk.android
 name: CrossDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adikteev.crossdk.controller.CrossDKController
+  - class:com.adikteev.crossdk.network.api.CrossDKApi
 variants:
   standard:
     sources:

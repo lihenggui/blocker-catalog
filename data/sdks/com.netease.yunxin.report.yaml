@@ -1,6 +1,11 @@
 id: com.netease.yunxin.report
 name: 网易云信数据上报
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.netease.yunxin.report.extra.ReportHttpStack
+  - class:com.netease.yunxin.report.sdk.report.AbsEventReport
 variants:
   standard:
     sources:

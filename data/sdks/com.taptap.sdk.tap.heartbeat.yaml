@@ -8,3 +8,6 @@ variants:
       - 4.4.0
     allOf:
     - class:com.taptap.sdk.heartbeat.internal.TapHeartbeatSdk
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/taptap/sdk/heartbeat/internal/service/TapHeartbeatService;->init(Landroid/content/Context;Lcom/taptap/sdk/kit/TapTapSdkBaseOptions;Lcom/taptap/sdk/kit/ITapTapOptionsInternal;)Z

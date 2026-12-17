@@ -8,6 +8,29 @@
         "method:Lcom/bjmob/BJAds;->init(Landroid/app/Application;Ljava/lang/String;)V",
         "method:Lcom/bjmob/BJAds;->init(Landroid/app/Application;Ljava/lang/String;Lcom/bjmob/bjutils/callback/InitCallBack;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.bjmob.core.BJAdBaseAdspot": "c685a37bb9f40aa2bbd01baa7b05ef2a637f39a92d748d33c1de3eb62999fe6b",
+          "com.bjmob.core.BJBaseSupplierAdapter": "91d2473e83a31904cb6c9ce5204c8c4fad156b635fe8f3d2dff974680e1787a1"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/bjmob/core/BJBaseSupplierAdapter;->handleExposure()V",
+              "Lcom/bjmob/bjutils/apm/BJAdsLoadReporter;->reportAdsLoadState(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/core/BJAdBaseAdspot;->runOrderSuppliers()V",
+              "Lcom/bjmob/core/BJBaseSupplierAdapter;->loadAndShow()V",
+              "Lcom/bjmob/core/BJBaseSupplierAdapter;->startAdapterADLoad()V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.2": "54be0b5fd16d779a6e0906981a134a28a4424680f590052bfe1cbe41465ff4dd"
       }

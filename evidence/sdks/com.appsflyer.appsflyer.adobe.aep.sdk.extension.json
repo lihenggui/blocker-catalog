@@ -6,6 +6,30 @@
       "declarations": [
         "class:com.appsflyer.adobeextension.AppsflyerAdobeExtension"
       ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.adobeextension.AppsflyerAdobeExtensionConversionListener": "68da45ead535121486e59bb45262ce52d0b6d9f14b2c3f9a660c3f5bfcb09617",
+          "com.appsflyer.adobeextension.AppsflyerAdobeExtensionImpl": "8059c9930a0626129128e0174d3411672d522e53081b7f8e056a0b88ec49c237"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionConversionListener;->onConversionDataSuccess(Ljava/util/Map;)V",
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionConversionListener;->sendDataToAdobe(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionConversionListener;->sendAdobeAnalyticsAction(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/adobe/marketing/mobile/MobileCore;->trackAction(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionImpl;->sendAdobeAnalyticsEventToAppsflyer(Lcom/adobe/marketing/mobile/Event;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/appsflyer/attribution/AppsFlyerRequestListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "6.16.2-rc1": "a7bea74bb5cb9777ba20edac6f7dfaba91ff3094ccf9f0a057516d36914677b3"
       }
@@ -16,6 +40,30 @@
       "declarations": [
         "class:com.appsflyer.adobeextension.AppsflyerAdobeExtension"
       ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.adobeextension.AppsflyerAdobeExtensionConversionListener": "68da45ead535121486e59bb45262ce52d0b6d9f14b2c3f9a660c3f5bfcb09617",
+          "com.appsflyer.adobeextension.AppsflyerAdobeExtensionImpl": "b8c15b5fcba2b05ad166877a500cbf72091a7c56ff162143c496612384368456"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionConversionListener;->onConversionDataSuccess(Ljava/util/Map;)V",
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionConversionListener;->sendDataToAdobe(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionConversionListener;->sendAdobeAnalyticsAction(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/adobe/marketing/mobile/MobileCore;->trackAction(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appsflyer/adobeextension/AppsflyerAdobeExtensionImpl;->sendAdobeAnalyticsEventToAppsflyer(Lcom/adobe/marketing/mobile/Event;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/appsflyer/attribution/AppsFlyerRequestListener;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "6.16.2": "6be3ad5c5c66cc9d022a335115999653280e69ec30738f782b426a857b0947a0"
       }

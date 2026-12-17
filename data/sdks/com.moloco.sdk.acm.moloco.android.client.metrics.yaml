@@ -1,6 +1,13 @@
 id: com.moloco.sdk.acm.moloco.android.client.metrics
 name: Moloco Client Metrics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moloco.sdk.acm.AndroidClientMetrics
+- kind: behavior-analytics
+  allOf:
+  - class:com.moloco.sdk.acm.eventprocessing.k
 variants:
   standard:
     sources:

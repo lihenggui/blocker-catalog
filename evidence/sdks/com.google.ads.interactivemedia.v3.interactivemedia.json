@@ -7,6 +7,28 @@
         "class:com.google.ads.interactivemedia.v3.api.AdsManager",
         "instance:Lcom/google/ads/interactivemedia/v3/api/ImaSdkFactory;->initialize(Landroid/content/Context;Lcom/google/ads/interactivemedia/v3/api/ImaSdkSettings;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.interactivemedia.v3.impl.zzcn": "586d811d5fd91dde8deb208e8ecd24508e8d019d42f885970ff4edc6b804740a",
+          "com.google.ads.interactivemedia.v3.impl.zzcp": "7d904cad6833c2c7b8e8b312200cfc5b59cbd698c4f9ff9a95014adf2582412b"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/google/ads/interactivemedia/v3/impl/zzcn;->onAdEvent(Lcom/google/ads/interactivemedia/v3/api/AdEvent;)V",
+              "Lcom/google/ads/interactivemedia/omid/library/adsession/zza;->zzf(Lcom/google/ads/interactivemedia/omid/library/adsession/zzb;Lcom/google/ads/interactivemedia/omid/library/adsession/zzc;)Lcom/google/ads/interactivemedia/omid/library/adsession/zza;"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/google/ads/interactivemedia/v3/impl/zzcp;->zzd(Lcom/google/ads/interactivemedia/v3/impl/JavaScriptMessage;)V",
+              "Lcom/google/ads/interactivemedia/v3/api/player/VideoAdPlayer;->loadAd(Lcom/google/ads/interactivemedia/v3/api/player/AdMediaInfo;Lcom/google/ads/interactivemedia/v3/api/AdPodInfo;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.40.0": "66873ffdbd432749d1105be8b17e702e27741e6fe27e0952c6399e27f161169c"
       }

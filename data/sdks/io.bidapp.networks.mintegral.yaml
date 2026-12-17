@@ -1,6 +1,10 @@
 id: io.bidapp.networks.mintegral
 name: Mintegral
 category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.mintegral.BIDMintegralBanner
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 2.4.5
     allOf:
     - class:io.bidapp.networks.mintegral.BIDMintegralSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/mintegral/BIDMintegralSDK;->initializeSDK(Landroid/content/Context;)V

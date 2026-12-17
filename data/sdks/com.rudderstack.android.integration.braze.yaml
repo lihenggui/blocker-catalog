@@ -1,6 +1,16 @@
 id: com.rudderstack.android.integration.braze
 name: RudderStack Braze Integration
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.rudderstack.android.integration.braze.BrazeIntegrationFactory
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integration.braze.BrazeIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.braze.BrazeIntegrationFactory
 variants:
   standard:
     sources:

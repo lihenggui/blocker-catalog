@@ -1,6 +1,10 @@
 id: com.unity3d.ads.mediation.hyprmx.adapter
 name: IronSource HyprMX Adapter
 category: ad-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.hyprmx.HyprMXAdapter
 variants:
   standard:
     sources:
@@ -8,3 +12,16 @@ variants:
       - 4.3.13
     allOf:
     - class:com.ironsource.adapters.hyprmx.HyprMXAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initAndLoadRewardedVideo(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initBanners(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/hyprmx/HyprMXAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

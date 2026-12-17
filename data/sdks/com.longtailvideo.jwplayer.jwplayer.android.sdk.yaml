@@ -12,3 +12,18 @@ variants:
       - 2.5.3+164
     allOf:
     - class:com.longtailvideo.jwplayer.JWPlayerView
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/longtailvideo/jwplayer/JWPlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/longtailvideo/jwplayer/JWPlayerView;-><init>(Landroid/content/Context;Lcom/longtailvideo/jwplayer/configuration/PlayerConfig;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerFragment;->onActivityCreated(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerFragment;->onCreate(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerSupportFragment;->onActivityCreated(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerSupportFragment;->onCreate(Landroid/os/Bundle;)V
+    - route: explicit
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerView;->setup(Lcom/longtailvideo/jwplayer/configuration/PlayerConfig;)V

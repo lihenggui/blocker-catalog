@@ -1,6 +1,13 @@
 id: com.rudderstack.android.integration.adobe
 name: RudderStack Adobe Integration
 category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.rudderstack.android.integrations.adobe.VideoAnalytics
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.adobe.AdobeIntegrationFactory
 variants:
   standard:
     sources:

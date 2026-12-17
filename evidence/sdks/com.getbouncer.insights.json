@@ -6,6 +6,20 @@
       "declarations": [
         "class:com.getbouncer.insights.instrumentation.BouncerUserInstrumentation"
       ],
+      "behavior": {
+        "classes": {
+          "com.getbouncer.insights.a.a": "ab92153aa9731d1606e7a654be9158f5dcbcc37b535148d895eeea4ff8368454"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/getbouncer/insights/a/a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/getbouncer/scan/framework/api/Network;->postData(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Lkotlinx/serialization/KSerializer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.0023": "17dd8c483e2e0a7d64da3b6bbd5f6a8ba4c88904e4b0c8a8a6bc88d1193fe407"
       }

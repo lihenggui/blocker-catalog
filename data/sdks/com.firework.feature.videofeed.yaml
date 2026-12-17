@@ -12,3 +12,10 @@ variants:
       - 6.21.0
     allOf:
     - class:com.firework.videofeed.FwVideoFeedView
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/firework/videofeed/FwLifecycleAwareVideoFeedView;->init(Lcom/firework/viewoptions/ViewOptions;Landroidx/lifecycle/Lifecycle;)V
+    - route: explicit
+      entryPoint: instance:Lcom/firework/videofeed/FwVideoFeedView;->init()V
+    - route: explicit
+      entryPoint: instance:Lcom/firework/videofeed/FwVideoFeedView;->init(Lcom/firework/viewoptions/ViewOptions;)V

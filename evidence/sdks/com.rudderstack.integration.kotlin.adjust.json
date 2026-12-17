@@ -4,8 +4,23 @@
       "module": "com.rudderstack.integration.kotlin:adjust",
       "namespace": "com.rudderstack.integration.kotlin.adjust",
       "declarations": [
-        "class:com.rudderstack.integration.kotlin.adjust.AdjustIntegration"
+        "class:com.rudderstack.integration.kotlin.adjust.AdjustIntegration",
+        "instance:Lcom/rudderstack/integration/kotlin/adjust/AdjustIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.integration.kotlin.adjust.AdjustIntegration": "65cfcbb2029d2a5989f1b0fd06b3886d603d8d746d60a5db504cd57387cb8fee"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/adjust/AdjustIntegration;->track(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/adjust/sdk/Adjust;->trackEvent(Lcom/adjust/sdk/AdjustEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.0": "68372cb9101d9ee1bd74925d806881c3d95340c6428f63ab5f3c25b917dd7a82"
       }

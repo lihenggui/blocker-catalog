@@ -11,6 +11,12 @@
         "method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V",
         "method:Lcom/umeng/commonsdk/UMConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.umeng.commonsdk.vchannel.Sender": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.6.1.P": "d99f302d2074253236df3ad130bf567f8cce90f0ad9b38d33fb0907d36074205"
       }
@@ -24,6 +30,20 @@
         "method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V",
         "method:Lcom/umeng/commonsdk/UMConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.umeng.commonsdk.vchannel.Sender": "0ca9f9654add21da6063832f92a9ea0a7aa8f730169f062ae9c7fac55d67d480"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/umeng/commonsdk/vchannel/Sender;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/umeng/commonsdk/framework/UMWorkDispatch;->sendEvent(Landroid/content/Context;ILcom/umeng/commonsdk/framework/UMLogDataProtocol;Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "9.8.5": "0ff6b5e38e062acde3a7925f9edffc54e4a8e5b98057b89e2ca7d5f753ac88d9"
       }
@@ -39,6 +59,12 @@
         "method:Lcom/umeng/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V",
         "method:Lcom/umeng/commonsdk/UMConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.umeng.commonsdk.vchannel.Sender": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.4.8.P": "ccd3a4b8c48a193e57b4b45a5adf5e31292a4f572d1bb2ad406b4a8cddda14ac"
       }

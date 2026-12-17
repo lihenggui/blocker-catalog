@@ -8,3 +8,6 @@ variants:
       - 4.6.3
     allOf:
     - class:io.customer.tracking.migration.MigrationAssistant
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/customer/tracking/migration/MigrationAssistant$Companion;->start(Lio/customer/tracking/migration/MigrationProcessor;Ljava/lang/String;)Lio/customer/tracking/migration/MigrationAssistant;

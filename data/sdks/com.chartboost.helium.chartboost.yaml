@@ -21,3 +21,8 @@ variants:
       - 2.8.0.0
     allOf:
     - class:com.chartboost_helium.sdk.Chartboost
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/chartboost_helium/sdk/Chartboost;->startWithAppId(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/chartboost_helium/sdk/Chartboost;->startWithAppId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

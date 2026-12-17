@@ -1,6 +1,10 @@
 id: com.rudderstack.integration.kotlin.adjust
 name: RudderStack Adjust Integration
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.rudderstack.integration.kotlin.adjust.AdjustIntegration
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.rudderstack.integration.kotlin.adjust.AdjustIntegration
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/integration/kotlin/adjust/AdjustIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V

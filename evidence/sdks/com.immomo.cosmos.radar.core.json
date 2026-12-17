@@ -4,7 +4,8 @@
       "module": "com.immomo.cosmos.radar:core",
       "namespace": "com.cosmos.radar.core",
       "declarations": [
-        "class:com.cosmos.radar.core.Radar"
+        "class:com.cosmos.radar.core.Radar",
+        "instance:Lcom/cosmos/radar/core/Kit;->start()V"
       ],
       "components": [
         "component:activity:com.cosmos.radar.memory.leak.view.LeakDetailActivity",
@@ -12,6 +13,22 @@
         "component:receiver:com.cosmos.radar.memory.leak.view.LeakNotificationBroadcastReceiver",
         "component:service:com.cosmos.radar.memory.leak.LeakAnalyzerService"
       ],
+      "behavior": {
+        "classes": {
+          "com.cosmos.radar.core.api.RadarAPI": "6e3ba20fe493987a593128cc185f8b3a3e0a1c7fe478df92d3160dfcfa6ab8cb",
+          "com.cosmos.radar.core.log.RadarLogManager$2$1": "d599033efd6ea25e6032f97e8fca684bc40925267db00e2f3d92890d43ff1e51"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cosmos/radar/core/log/RadarLogManager$2$1;->run()V",
+              "Lcom/cosmos/radar/core/api/RadarAPI;->reportPageRecords([Ljava/lang/String;)V",
+              "Lcom/cosmos/radar/core/api/HttpUtil;->sendRequest(Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.7.7": "201368fff25d81c4896ff5e934ea736db36e96a004c24d0952ee84c56ef9e7fd",
         "2.7.8": "201368fff25d81c4896ff5e934ea736db36e96a004c24d0952ee84c56ef9e7fd"

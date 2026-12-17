@@ -1,6 +1,10 @@
 id: com.yandex.varioqub.appmetrica.adapter
 name: Varioqub AppMetrica Adapter
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.varioqub.appmetricaadapter.impl.c
 variants:
   standard:
     sources:
@@ -8,3 +12,6 @@ variants:
       - 0.7.0
     allOf:
     - class:com.yandex.varioqub.appmetricaadapter.AppMetricaAdapter
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/yandex/varioqub/appmetricaadapter/AppMetricaAdapter;-><init>(Landroid/content/Context;)V

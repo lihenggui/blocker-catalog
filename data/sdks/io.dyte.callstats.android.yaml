@@ -1,6 +1,10 @@
 id: io.dyte.callstats.android
 name: CallStats
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.dyte.callstats.datasinks.HTTPDataSink
 variants:
   standard:
     sources:

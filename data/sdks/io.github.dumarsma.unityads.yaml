@@ -1,6 +1,13 @@
 id: io.github.dumarsma.unityads
 name: Unity Ads
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.onekeyads.unity.UnityRewardedAds
+- kind: ad-serving
+  allOf:
+  - class:com.onekeyads.unity.UnitySplashAds
 variants:
   standard:
     sources:

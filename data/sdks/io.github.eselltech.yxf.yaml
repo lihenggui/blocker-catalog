@@ -1,6 +1,17 @@
 id: io.github.eselltech.yxf
 name: YXF Ads SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.esell.yxf.SupportTrackReportListener
+- kind: ad-serving
+  allOf:
+  - class:com.esell.yxf.Yxf
+- kind: device-fingerprinting
+  allOf:
+  - class:com.esell.yxf.Utils
+  - class:com.esell.yxf.Yxf
 components:
   com.esell.yxf.Yxf$CheckNonArrivalAdReceiver: null
 variants:

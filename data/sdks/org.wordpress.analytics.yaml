@@ -1,6 +1,19 @@
 id: org.wordpress.analytics
 name: WordPress Analytics
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:org.wordpress.android.analytics.AnalyticsTrackerMixpanel
+- kind: audience-profiling
+  allOf:
+  - class:org.wordpress.android.analytics.AnalyticsTrackerNosara
+- kind: behavior-analytics
+  allOf:
+  - class:org.wordpress.android.analytics.AnalyticsTrackerMixpanel
+- kind: behavior-analytics
+  allOf:
+  - class:org.wordpress.android.analytics.AnalyticsTrackerNosara
 variants:
   standard:
     sources:
@@ -8,3 +21,10 @@ variants:
       - 1.2.0
     allOf:
     - class:org.wordpress.android.analytics.AnalyticsTracker
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lorg/wordpress/android/analytics/AnalyticsTrackerMixpanel;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: constructor:Lorg/wordpress/android/analytics/AnalyticsTrackerNosara;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lorg/wordpress/android/analytics/AnalyticsTracker;->init(Landroid/content/Context;)V

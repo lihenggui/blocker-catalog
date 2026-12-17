@@ -1,6 +1,13 @@
 id: io.journify.analytics.clevertap.journify
 name: CleverTap Journify Plugin
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:io.journify.analytics.clevertap.ClevertapPlugin
+- kind: behavior-analytics
+  allOf:
+  - class:io.journify.analytics.clevertap.ClevertapPlugin
 variants:
   standard:
     sources:

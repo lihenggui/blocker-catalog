@@ -1,6 +1,13 @@
 id: io.relevantbox.android.sdk
 name: RelevantBox Android SDK
 category: marketing
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.relevantbox.android.event.SDKEventProcessorHandler
+- kind: behavior-analytics
+  allOf:
+  - class:io.relevantbox.android.event.EventProcessorHandler
 variants:
   standard:
     sources:

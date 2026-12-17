@@ -1,6 +1,15 @@
 id: com.inmobi.analyticssdk.moepluginsdk
 name: MoEngage Plugin SDK
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.swish.moepluginsdk.MoEngagePlugin
+  - class:com.swish.moepluginsdk.util.MoEngageEvent
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.moepluginsdk.MoEngagePlugin
+  - class:com.swish.moepluginsdk.util.MoEngageEvent
 variants:
   standard:
     sources:
@@ -8,3 +17,6 @@ variants:
       - 1.7.0
     allOf:
     - class:com.swish.moepluginsdk.MoEngagePlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/moepluginsdk/MoEngagePlugin;->init()V

@@ -10,6 +10,29 @@
         "instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;Ljava/lang/String;)V",
         "instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;Ljava/lang/String;Lcom/appcarry/sdk/interfaces/AppcarryRequestListener;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.appcarry.sdk.AppcarryCore": "80f57bdb511939557447cf63909fca540e4ef6d76701fed0071900c800b980d5",
+          "com.appcarry.sdk.AppcarryCore$i": "3b1dc20c2956b82606cf881d39fde9136c948dfb69f969fcc5e334f7c6480461"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/appcarry/sdk/AppcarryCore$i;->run()V",
+              "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appcarry/sdk/AppcarryCore;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/appcarry/sdk/AppcarryCore;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/appcarry/sdk/interfaces/AppcarryRequestListener;)V",
+              "Lcom/appcarry/sdk/AppcarryCore;->sendInAppEvent(Lb/b;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.9": "a466c3b2bb2127463e06bda5976039cfaa405c2dfe3d7b0d0ab2a10d3d5aff27"
       }
