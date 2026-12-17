@@ -1,6 +1,10 @@
 id: com.adobe.marketing.mobile.audience
 name: Adobe Audience Manager
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.adobe.marketing.mobile.audience.AudienceExtension
 v2RuleId: 247
 variants:
   standard:
@@ -11,3 +15,6 @@ variants:
       - 3.0.1
     allOf:
     - class:com.adobe.marketing.mobile.audience.AudienceExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/audience/AudienceExtension;->onRegistered()V

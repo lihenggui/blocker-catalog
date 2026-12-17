@@ -31,3 +31,6 @@ variants:
       - 18.3.0
     allOf:
     - class:com.google.android.gms.tagmanager.CustomTagProvider
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/android/gms/tagmanager/TagManagerService;->initialize(Landroid/content/Context;)V

@@ -6,6 +6,22 @@
       "declarations": [
         "class:com.conviva.instrumentation.tracker.ViewInstrumentation"
       ],
+      "behavior": {
+        "classes": {
+          "com.conviva.instrumentation.tracker.EventBroadcaster": "24758cfa6515254be5a65cf67326e28a99c91043f62ab466d1373f1bc3ea785f",
+          "com.conviva.instrumentation.tracker.ViewInstrumentation$Companion": "acbd3879471a800977809f2a276315a4c1ebe53a943b99d46a00838d51463469"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/conviva/instrumentation/tracker/ViewInstrumentation$Companion;->onClick(Landroid/view/View;)V",
+              "Lcom/conviva/instrumentation/tracker/EventBroadcaster;->sendBroadCast(Ljava/lang/String;Ljava/util/HashMap;)V",
+              "Lcom/conviva/instrumentation/tracker/EventBroadcaster$Callback;->onEvent(Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.2.9": "5e2b1ecaa9afb7aa1901948dbe7e48805eb539c027fa470263d6243e5a7b88ff"
       }

@@ -13,3 +13,6 @@ variants:
       - 0.7.0
     allOf:
     - class:com.segment.analytics.kotlin.signals.navigation.SignalsActivityTrackingPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/signals/navigation/SignalsActivityTrackingPlugin;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

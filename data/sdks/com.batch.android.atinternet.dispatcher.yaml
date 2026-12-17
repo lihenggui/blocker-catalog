@@ -13,3 +13,6 @@ variants:
       - 3.0.1
     allOf:
     - class:com.batch.android.dispatcher.atinternet.AtInternetDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.atinternet.AtInternetRegistrar

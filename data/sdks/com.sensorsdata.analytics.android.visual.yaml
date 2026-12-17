@@ -1,6 +1,10 @@
 id: com.sensorsdata.analytics.android.visual
 name: Sensors Analytics Visual Tracking
 category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot
 v2RuleId: 4
 variants:
   standard:
@@ -13,3 +17,6 @@ variants:
     - class:com.sensorsdata.analytics.android.sdk.visual.NodesProcess
     - class:com.sensorsdata.analytics.android.sdk.visual.VTrack
     - class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sensorsdata/analytics/android/sdk/visual/impl/SAVisualProtocolAPI;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V

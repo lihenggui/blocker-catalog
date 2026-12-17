@@ -1,6 +1,15 @@
 id: com.adobe.marketing.mobile.assurance
 name: Adobe Assurance
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.assurance.internal.AssuranceExtension
+  - class:com.adobe.marketing.mobile.assurance.internal.AssuranceSession
+  - class:com.adobe.marketing.mobile.assurance.internal.AssuranceSessionOrchestrator
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.assurance.internal.OutboundEventQueueWorker
 additionalPackages:
 - com.adobe.marketing.mobile
 v2RuleId: 247

@@ -32,3 +32,8 @@ variants:
       - 8.1.0
     allOf:
     - class:com.redbricklane.zapr.basedatasdk.util.BaseDataSDKUtility
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.redbricklane.zapr.basedatasdk.db.ConfigContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/redbricklane/zapr/basedatasdk/handlers/BaseDataSDKAlarmsHandler;->startDelayedSDKRegistration(Landroid/content/Context;)V

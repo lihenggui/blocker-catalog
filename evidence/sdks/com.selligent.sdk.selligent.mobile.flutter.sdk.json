@@ -4,8 +4,23 @@
       "module": "com.selligent.sdk:selligent_mobile_flutter_sdk",
       "namespace": "com.selligent.fluttermobilesdk",
       "declarations": [
-        "class:com.selligent.fluttermobilesdk.Manager"
+        "class:com.selligent.fluttermobilesdk.Manager",
+        "instance:Lcom/selligent/fluttermobilesdk/Manager;->configure(Landroid/app/Application;Ljava/lang/String;Z)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.selligent.fluttermobilesdk.Manager": "cf97d9d35e5569bba4cd9e06985c8496f3ce6c3e429171892b9bf3836248a26e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/selligent/fluttermobilesdk/Manager;->sendEvent(Ljava/util/HashMap;Lcom/selligent/fluttermobilesdk/StringReturn;Lcom/selligent/fluttermobilesdk/StringReturn;)V",
+              "Lcom/selligent/sdk/SMManager;->sendSMEvent(Lcom/selligent/sdk/SMEvent;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.0.1": "4276e264ae5e9f80206e714d80e9a9c5ea7c8abea419cc52605a1670cd64558a"
       }

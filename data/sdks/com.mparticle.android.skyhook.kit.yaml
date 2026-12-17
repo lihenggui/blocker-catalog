@@ -14,3 +14,8 @@ variants:
       - 5.80.0
     allOf:
     - class:com.mparticle.kits.SkyhookKit
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/mparticle/kits/SkyhookKit;->onActivityResumed(Landroid/app/Activity;)Ljava/util/List;
+    - route: deferred
+      entryPoint: protected:Lcom/mparticle/kits/SkyhookKit;->onKitCreate(Ljava/util/Map;Landroid/content/Context;)Ljava/util/List;

@@ -1,6 +1,10 @@
 id: com.selligent.sdk.selligent.mobile.reactnative.sdk
 name: Selligent Mobile SDK React Native
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.selligent.rnmobilesdk.Manager
 v2RuleId: 504
 variants:
   standard:
@@ -9,3 +13,6 @@ variants:
       - 3.8.2
     allOf:
     - class:com.selligent.rnmobilesdk.Manager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/selligent/rnmobilesdk/Manager;->configure(Landroid/app/Application;Ljava/lang/String;Z)V

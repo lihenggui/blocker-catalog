@@ -1,6 +1,11 @@
 id: com.growingio.android.analytics.ga
 name: GrowingIO Google Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.analytics.google.GoogleAnalyticsAdapter
+  - class:com.growingio.android.analytics.google.GoogleAnalyticsAdapter$3
 v2RuleId: 483
 variants:
   standard:

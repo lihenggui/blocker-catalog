@@ -1,6 +1,10 @@
 id: com.batch.android.mixpanel.dispatcher
 name: Batch Mixpanel Dispatcher
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.mixpanel.MixpanelDispatcher
 v2RuleId: 55
 variants:
   standard:

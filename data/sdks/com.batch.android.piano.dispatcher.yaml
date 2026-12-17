@@ -12,3 +12,6 @@ variants:
       - 2.0.0
     allOf:
     - class:com.batch.android.dispatcher.piano.PianoDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.piano.PianoRegistrar

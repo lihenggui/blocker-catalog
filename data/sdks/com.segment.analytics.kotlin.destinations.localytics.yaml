@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.localytics
 name: Segment Localytics Destination
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.localytics.LocalyticsDestination
 v2RuleId: 92
 variants:
   standard:

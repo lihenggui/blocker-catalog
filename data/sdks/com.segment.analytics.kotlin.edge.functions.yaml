@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.edge.functions
 name: Segment Edge Functions
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.edgefn.kotlin.JSAnalytics
 v2RuleId: 92
 variants:
   standard:
@@ -9,3 +13,6 @@ variants:
       - 0.1.0
     allOf:
     - class:com.segment.analytics.edgefn.kotlin.EdgeFunctions
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/edgefn/kotlin/EdgeFunctions;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

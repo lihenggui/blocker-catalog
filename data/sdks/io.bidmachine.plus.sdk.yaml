@@ -1,6 +1,11 @@
 id: io.bidmachine.plus.sdk
 name: BidMachine SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.plus.BannerAdPositioning
+  - class:io.bidmachine.plus.PositionedBannerAd
 v2RuleId: 379
 variants:
   standard:

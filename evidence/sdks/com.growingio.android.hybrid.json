@@ -6,6 +6,22 @@
       "declarations": [
         "class:com.growingio.android.hybrid.HybridTransformer"
       ],
+      "behavior": {
+        "classes": {
+          "com.growingio.android.hybrid.NativeBridge": "2eb7847c1553b7067f909f07c319defc7b8aca9d0aa80e8b1d0208297f58f7ed",
+          "com.growingio.android.hybrid.WebViewBridgeJavascriptInterface": "15a0c187088fe98e5f10f5eb8bc615818006163e18bf941eebc9608d681addfe"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/growingio/android/hybrid/WebViewBridgeJavascriptInterface;->dispatchEvent(Ljava/lang/String;)V",
+              "Lcom/growingio/android/hybrid/NativeBridge;->dispatchEvent(Ljava/lang/String;)V",
+              "Lcom/growingio/android/sdk/track/TrackMainThread;->postEventToTrackMain(Lcom/growingio/android/sdk/track/events/base/BaseEvent$BaseBuilder;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.4.3": "606cb43e1ed75adc0302c54a051768c17de095b4c480d70899169023e598fadb"
       }
