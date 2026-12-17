@@ -16,6 +16,7 @@ from rulelib import (
 
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*@[A-Za-z0-9_][A-Za-z0-9_.+-]*")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*")
+RESERVED_PRODUCT_ID = re.compile(r"rule-[1-9][0-9]*")
 NAME = r"[A-Za-z_$][A-Za-z0-9_$]*"
 PACKAGE = re.compile(rf"{NAME}(?:\.{NAME})*")
 CLASS = re.compile(rf"{NAME}(?:\.{NAME})+")
@@ -115,25 +116,6 @@ def is_published_module(module):
         or module.get("v2RuleId") is not None
         or canonical_category(module["category"]) in PUBLISHED_CATEGORIES
     )
-
-
-def select_published_modules(modules):
-    """Select user-relevant SDKs and keep shared-component co-owners together."""
-    selected = {module["id"] for module in modules if is_published_module(module)}
-    shared_owners = {}
-    for module in modules:
-        for fact in module.get("sharedComponents", ()):
-            shared_owners.setdefault(fact, set()).add(module["id"])
-    by_id = {module["id"]: module for module in modules}
-    queue = list(selected)
-    while queue:
-        module = by_id[queue.pop()]
-        for fact in module.get("sharedComponents", ()):
-            for co_owner in shared_owners.get(fact, ()):
-                if co_owner not in selected:
-                    selected.add(co_owner)
-                    queue.append(co_owner)
-    return [module for module in modules if module["id"] in selected]
 
 
 def require(ok, message):
@@ -348,6 +330,7 @@ def parse_module(doc, rule_ids, path):
     mapping(doc, {"id", "name", "category", "variants"},
             {"v2RuleId", "components", "sharedComponents", "additionalPackages", "capabilities"}, path.name)
     module = slug(doc["id"], path.name)
+    require(not RESERVED_PRODUCT_ID.fullmatch(module), f"{module}: reserved product ID namespace")
     require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
     require(isinstance(name, str) and name and name.strip() == name, f"{module}: invalid name")
@@ -560,9 +543,10 @@ def component_path(name):
 @dataclass
 class CompiledSdks:
     payload: bytes
-    legacy_payload: bytes
+    sdk_count: int
     components: dict
     links: dict
+    shared_components: set
 
     def merge_components(self, existing):
         merged = dict(existing)
@@ -620,7 +604,7 @@ def compile_catalog(catalog):
     """Check ownership across modules before publishing or accepting a new analysis."""
     modules = []
     owners, classes = {}, {}
-    links, descriptions, shared = {}, {}, {}
+    descriptions, shared = {}, {}
     for key, sdk in sorted(catalog.items()):
         module = sdk.rule
         for item in module.get("capabilities", []):
@@ -632,8 +616,6 @@ def compile_catalog(catalog):
         for name, record in sdk.components.items():
             require(name not in descriptions, f"Multiple SDK owners for {name}")
             descriptions[name] = record
-            if "v2RuleId" in module:
-                links[name] = module["v2RuleId"]
             classes.setdefault(name, set()).add(module["id"])
         for item in module["variants"].values():
             for fact in declarations(item):
@@ -661,51 +643,226 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    published = select_published_modules(modules)
-    return CompiledSdks(encode([client_rule(rule) for rule in published]),
-                        encode([legacy_rule(rule) for rule in published]), descriptions, links)
-
-
-def _project_variants(variants, unsupported):
-    projected = {}
-    for key, item in variants.items():
-        entries = [entry for entry in item.get("initialization", [])
-                   if not entry["entryPoint"].startswith(unsupported)]
-        projected[key] = {"allOf": item["allOf"]}
-        if entries:
-            projected[key]["initialization"] = entries
-    return projected
+    published_products, product_links, cross_product_shared = compile_products(modules)
+    return CompiledSdks(encode_sdks(published_products), len(published_products), descriptions, product_links, cross_product_shared)
 
 
 SOURCE_ONLY_SIGNALS = ("constructor:", "protected:", "registrar:")
 
 
-def client_rule(rule):
-    """Several reviewed behaviors can project to the same client filter."""
-    result = {k: v for k, v in rule.items() if k != "capabilities"}
-    result["category"] = canonical_category(rule["category"], rule.get("capabilities", ()))
-    result["variants"] = _project_variants(rule["variants"], SOURCE_ONLY_SIGNALS)
-    filters = set()
-    for item in rule.get("capabilities", []):
-        group = CAPABILITY_FILTERS[item["kind"]]
-        if group:
-            filters.add((group, tuple(item["allOf"])))
-    if filters:
-        result["capabilities"] = [{"kind": kind, "allOf": list(markers)} for kind, markers in sorted(filters)]
-    return result
+def product_id_of(module):
+    return f"rule-{module['v2RuleId']}" if "v2RuleId" in module else module["id"]
 
 
-def encode(rules):
-    return json.dumps({"rules": rules}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+def compile_products(modules):
+    """Aggregate validated Maven modules into product-level SDK records for v2/sdks.json."""
+    grouped = {}
+    for module in modules:
+        if "v2RuleId" not in module:
+            require(not RESERVED_PRODUCT_ID.fullmatch(module["id"]),
+                    f"{module['id']}: reserved product ID namespace")
+        pid = product_id_of(module)
+        grouped.setdefault(pid, []).append(module)
+
+    # Recompute component ownership across the complete validated universe before filtering so
+    # dropping an unpublished co-owner never accidentally makes a shared component exclusive.
+    component_owners = {}
+    component_facts_by_class = {}
+    product_facts = {}
+    for pid, members in sorted(grouped.items()):
+        facts = set()
+        for module in members:
+            for fact in (*module.get("components", ()), *module.get("sharedComponents", ())):
+                cls = owner_class(fact)
+                previous_fact = component_facts_by_class.setdefault(cls, fact)
+                require(previous_fact == fact, f"Conflicting component type for {cls}")
+                component_owners.setdefault(fact, set()).add(pid)
+                facts.add(fact)
+        product_facts[pid] = facts
+
+    all_products = {}
+    product_links = {}
+    cross_product_shared = {
+        owner_class(fact)
+        for fact, owners in component_owners.items()
+        if len(owners) >= 2
+    }
+
+    for pid, members in sorted(grouped.items()):
+        rule_id = members[0].get("v2RuleId")
+        clauses = {}
+        for module in members:
+            for item in module["variants"].values():
+                key = tuple(item["allOf"])
+                routes = clauses.setdefault(key, {})
+                for entry in item.get("initialization", ()):
+                    target = entry["entryPoint"]
+                    if target.startswith(SOURCE_ONLY_SIGNALS):
+                        continue
+                    route = entry["route"]
+                    previous_route = routes.get(target)
+                    require(previous_route is None or previous_route == route,
+                            f"{pid}: conflicting startup route for {target}")
+                    routes[target] = route
+
+        match = []
+        for all_of, routes in sorted(clauses.items()):
+            clause = {"allOf": list(all_of)}
+            if routes:
+                clause["initialization"] = [
+                    {"route": routes[target], "entryPoint": target}
+                    for target in sorted(routes)
+                ]
+            match.append(clause)
+
+        exclusive = []
+        shared = []
+        for fact in sorted(product_facts[pid]):
+            if len(component_owners[fact]) == 1:
+                exclusive.append(fact)
+            else:
+                shared.append(fact)
+        if rule_id is not None:
+            for fact in exclusive:
+                product_links[owner_class(fact)] = rule_id
+
+        record = {"id": pid}
+        if rule_id is not None:
+            record["ruleId"] = rule_id
+        else:
+            record["name"] = members[0]["name"]
+        record["match"] = match
+        if exclusive:
+            record["components"] = exclusive
+        if shared:
+            record["sharedComponents"] = shared
+        all_products[pid] = (record, any(is_published_module(m) for m in members))
+
+    # Select published products and preserve shared-component co-owners via transitive closure.
+    selected = {pid for pid, (_, publish) in all_products.items() if publish}
+    queue = list(selected)
+    while queue:
+        record, _ = all_products[queue.pop()]
+        for fact in record.get("sharedComponents", ()):
+            for co_owner in component_owners[fact]:
+                if co_owner not in selected:
+                    selected.add(co_owner)
+                    queue.append(co_owner)
+
+    published = [all_products[pid][0] for pid in sorted(selected)]
+    verify_compiled_products(published)
+    return published, product_links, cross_product_shared
 
 
-def legacy_rule(rule):
-    """Keep the identities, owned components and startup paths that v1 understands.
+def verify_compiled_products(products):
+    """Verify every client SdkRuleIndex invariant on the compiled product list."""
+    seen_ids = set()
+    seen_rule_ids = set()
+    declarations_map = {}
+    exclusive_classes = {}
+    exclusive_component_classes = set()
+    shared_components = {}
+    unconfirmed_shared = set()
+    identities = []
 
-    Legacy v1 ignores capabilities when canonicalizing categories so capability-only updates to
-    already-published modules keep v1 bytes stable.
-    """
-    result = {k: v for k, v in rule.items() if k not in ("capabilities", "sharedComponents")}
-    result["category"] = canonical_category(rule["category"])
-    result["variants"] = _project_variants(rule["variants"], ("instance:", *SOURCE_ONLY_SIGNALS))
-    return result
+    for index, product in enumerate(products):
+        mapping(product, {"id", "match"}, {"ruleId", "name", "components", "sharedComponents"}, "sdk")
+        pid = product["id"]
+        require(isinstance(pid, str) and SLUG.fullmatch(pid) and pid not in seen_ids,
+                f"Duplicate or invalid product ID: {pid}")
+        seen_ids.add(pid)
+        has_rule_id = "ruleId" in product
+        has_name = "name" in product
+        require(has_rule_id != has_name, f"{pid}: expected exactly one of ruleId or name")
+        if has_rule_id:
+            rid = product["ruleId"]
+            require(type(rid) is int and 0 < rid <= 2147483647 and rid not in seen_rule_ids,
+                    f"{pid}: invalid or duplicate ruleId {rid}")
+            require(pid == f"rule-{rid}", f"{pid}: linked product ID must match rule-{rid}")
+            seen_rule_ids.add(rid)
+        else:
+            require(not RESERVED_PRODUCT_ID.fullmatch(pid), f"{pid}: reserved product ID namespace")
+            name = product["name"]
+            require(isinstance(name, str) and name and name == name.strip(), f"{pid}: invalid product name")
+
+        if "components" in product:
+            comps = strings(product["components"], f"{pid}.components")
+            require(product["components"] == comps, f"{pid}.components: expected sorted list")
+            for fact in comps:
+                require(fact.startswith("component:") and valid_signal(fact),
+                        f"{pid}: invalid component {fact}")
+                cls = owner_class(fact)
+                require(not cls.startswith(PLATFORM_PREFIXES), f"{pid}: platform component {cls}")
+                require(cls not in exclusive_component_classes, f"{pid}: duplicate exclusive component class {cls}")
+                exclusive_component_classes.add(cls)
+                require(exclusive_classes.setdefault(cls, index) == index,
+                        f"{pid}: shared exclusive component {cls}")
+        if "sharedComponents" in product:
+            shared = strings(product["sharedComponents"], f"{pid}.sharedComponents")
+            require(product["sharedComponents"] == shared, f"{pid}.sharedComponents: expected sorted list")
+            for fact in shared:
+                require(fact.startswith("component:") and valid_signal(fact),
+                        f"{pid}: invalid shared component {fact}")
+                cls = owner_class(fact)
+                require(not cls.startswith(PLATFORM_PREFIXES), f"{pid}: platform shared component {cls}")
+                previous = shared_components.get(cls)
+                require(previous is None or previous == fact, f"{pid}: conflicting shared component {cls}")
+                if previous is None:
+                    shared_components[cls] = fact
+                    unconfirmed_shared.add(cls)
+                else:
+                    unconfirmed_shared.discard(cls)
+
+        clauses = product["match"]
+        require(isinstance(clauses, list) and clauses, f"{pid}: expected at least one match clause")
+        clause_keys = []
+        for clause in clauses:
+            mapping(clause, {"allOf"}, {"initialization"}, f"{pid}.match")
+            req = strings(clause["allOf"], f"{pid}.match.allOf")
+            require(clause["allOf"] == req, f"{pid}.match.allOf: expected sorted list")
+            for fact in req:
+                require(fact.startswith(("class:", "method:")) and valid_signal(fact),
+                        f"{pid}: invalid identity signal {fact}")
+                cls = owner_class(fact)
+                require(not cls.startswith(PLATFORM_PREFIXES), f"{pid}: platform identity signal {cls}")
+                prev = declarations_map.get(fact)
+                declarations_map[fact] = index if prev is None else (prev if prev == index else -1)
+            clause_keys.append(tuple(req))
+            identities.append((pid, req))
+            if "initialization" in clause:
+                init_entries = clause["initialization"]
+                require(isinstance(init_entries, list) and init_entries,
+                        f"{pid}.match.initialization: expected nonempty list")
+                targets = []
+                for entry in init_entries:
+                    validated = validate_initialization(entry, f"{pid}.match.initialization")
+                    target = validated["entryPoint"]
+                    require(not target.startswith(SOURCE_ONLY_SIGNALS),
+                            f"{pid}: source-only initialization signal {target}")
+                    targets.append(target)
+                    cls = owner_class(target)
+                    require(not cls.startswith(PLATFORM_PREFIXES), f"{pid}: platform initialization owner {cls}")
+                    require(exclusive_classes.setdefault(cls, index) == index,
+                            f"{pid}: shared initialization owner {cls}")
+                    key = f"class:{cls}" if validated["route"] == "automatic" else target
+                    prev = declarations_map.get(key)
+                    declarations_map[key] = index if prev is None else (prev if prev == index else -1)
+                require(targets == sorted(set(targets)),
+                        f"{pid}.match.initialization: expected sorted distinct entry points")
+        require(clause_keys == sorted(set(clause_keys)), f"{pid}.match: expected sorted distinct clauses")
+
+    require(not unconfirmed_shared, f"Unconfirmed shared components in compiled SDKs: {sorted(unconfirmed_shared)}")
+    require(shared_components.keys().isdisjoint(exclusive_classes.keys()),
+            "Shared component overlaps exclusive declaration in compiled SDKs")
+    for pid, req in identities:
+        require(any(declarations_map[fact] != -1 for fact in req),
+                f"{pid}: recognition clause has no distinguishing declaration")
+    for fact, pos in declarations_map.items():
+        cls = owner_class(fact)
+        require(cls not in shared_components, f"Shared component used as declaration: {cls}")
+        if cls in exclusive_classes:
+            require(exclusive_classes[cls] == pos, f"Conflicting exclusive class owner: {cls}")
+
+
+def encode_sdks(products):
+    return (json.dumps({"sdks": products}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")

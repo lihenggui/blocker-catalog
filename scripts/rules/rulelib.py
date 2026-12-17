@@ -478,14 +478,20 @@ def render_components(sources, rules):
     return result
 
 
-def render_v2_components(sources, rules, sdk_links=None):
+def render_v2_components(sources, rules, sdk_links=None, shared_components=None):
     sdk_links = sdk_links or {}
+    shared_components = shared_components or set()
     keywords = ranked_sdk_keywords(rules)
     result = []
     for path, component in sources:
         name = component_name(path)
         row = {"name": name}
-        rule_id = sdk_links[name] if name in sdk_links else match_sdk_rule(name, keywords)
+        if name in shared_components:
+            rule_id = None
+        elif name in sdk_links:
+            rule_id = sdk_links[name]
+        else:
+            rule_id = match_sdk_rule(name, keywords)
         if rule_id is not None:
             row["sdkRuleId"] = rule_id
         row["recommendToBlock"] = component["recommendToBlock"]

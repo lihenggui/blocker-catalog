@@ -533,7 +533,7 @@ components:
         self.assertEqual([(self.root / p).read_bytes() for p in paths], saved)
         self.assertFalse((self.root / "data/components/sample/sdk/Events.yaml").exists())
         result = compile_rules(self.root, {1})
-        self.assertEqual(json.loads(result.payload)["rules"][0]["components"], ["component:service:sample.sdk.Events"])
+        self.assertEqual(json.loads(result.payload)["sdks"][0]["components"], ["component:service:sample.sdk.Events"])
         row, = render_v2_components(result.merge_components([]), [], result.links)
         self.assertEqual((row["sdkRuleId"], row["i18n"]["zh-CN"]["description"]), (1, "上传服务"))
         with self.assertRaisesRegex(ValueError, "component declarations"):
@@ -551,8 +551,13 @@ components:
         # A later release can keep its identity but replace its startup API.
         newer = answer.read_text().replace("default:", "modern:").replace("init(I)V", "start()V")
         ingest(self.root, newer, {"sample:sdk@3": path})
-        variants = json.loads(compile_rules(self.root, {1}).payload)["rules"][0]["variants"]
-        self.assertEqual(variants["default"]["allOf"], variants["modern"]["allOf"])
+        clauses = json.loads(compile_rules(self.root, {1}).payload)["sdks"][0]["match"]
+        self.assertEqual(len(clauses), 1)
+        self.assertEqual(clauses[0]["allOf"], ["class:sample.sdk.MetricsCore"])
+        self.assertEqual(
+            [entry["entryPoint"] for entry in clauses[0]["initialization"]],
+            ["method:Lsample/sdk/Api;->init(I)V", "method:Lsample/sdk/Api;->start()V"],
+        )
         groups = json.loads((self.root / paths[1]).read_bytes())["groups"]
         self.assertEqual([list(g["versions"]) for g in groups], [["1", "2"], ["3"]])
         saved_variants = read_module(self.root / paths[0], {1})["variants"]

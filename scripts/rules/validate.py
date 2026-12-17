@@ -17,6 +17,7 @@ from build import (
 from rulelib import (
     COMPONENT_TEXT_FIELDS, LANGUAGES, ROOT, TEXT_FIELDS, RuleError, UniqueKeyLoader, load_sources,
 )
+from sdk_rules import owner_class, verify_compiled_products
 
 # The SVG tool is shared with the standalone normalizer.
 sys.path.insert(0, str(ROOT))
@@ -185,7 +186,24 @@ def check_v2(directory):
     check_rule_icons(payload["rules"], {path for path in files if path.startswith("icon/")})
 
     valid_ids = set(ids)
+    sdks_payload = json.loads(files["sdks.json"])
+    check_fields(sdks_payload, {"sdks": list}, ("sdks",), "sdks.json")
+    sdk_ids = []
+    for row in sdks_payload["sdks"]:
+        check_fields(
+            row,
+            {"id": str, "ruleId": int, "name": str, "match": list, "components": list, "sharedComponents": list},
+            ("id", "match"),
+            "sdk",
+        )
+        if "ruleId" in row and row["ruleId"] not in valid_ids:
+            raise RuleError(f"sdk {row['id']}: unknown ruleId {row['ruleId']}")
+        sdk_ids.append(row["id"])
+    check_order(sdk_ids, "sdk ids")
+    verify_compiled_products(sdks_payload["sdks"])
+
     names = []
+    component_rows = {}
     for index, line in enumerate(files["components.jsonl"].splitlines(), start=1):
         row = json.loads(line)
         label = f"components.jsonl line {index}"
@@ -196,7 +214,23 @@ def check_v2(directory):
         if "sdkRuleId" in row and row["sdkRuleId"] not in valid_ids:
             raise RuleError(f"{label}: unknown sdkRuleId {row['sdkRuleId']}")
         names.append(row["name"])
+        component_rows[row["name"]] = row
     check_order(names, "component names")
+
+    for sdk in sdks_payload["sdks"]:
+        rule_id = sdk.get("ruleId")
+        for fact in sdk.get("components", ()):
+            name = owner_class(fact)
+            if name not in component_rows:
+                raise RuleError(f"sdk {sdk['id']}: missing component description for {name}")
+            if rule_id is not None and component_rows[name].get("sdkRuleId") != rule_id:
+                raise RuleError(f"sdk {sdk['id']}: component {name} must link to sdkRuleId {rule_id}")
+        for fact in sdk.get("sharedComponents", ()):
+            name = owner_class(fact)
+            if name not in component_rows:
+                raise RuleError(f"sdk {sdk['id']}: missing shared component description for {name}")
+            if "sdkRuleId" in component_rows[name]:
+                raise RuleError(f"sdk {sdk['id']}: shared component {name} must not have sdkRuleId")
 
 
 def check_determinism(root):
@@ -223,8 +257,8 @@ def main():
         if args.check:
             check_determinism(args.root)
         else:
-            _, frozen, rules, components, _, _ = prepare_outputs(args.root)
-            print(f"Validated {len(rules)} rules, {len(components)} v2 components, "
+            _, frozen, rules, sdks, components, _ = prepare_outputs(args.root)
+            print(f"Validated {len(rules)} rules, {sdks.sdk_count} SDKs, {len(components)} v2 components, "
                   f"and {len(frozen)} frozen component files")
     except (KeyError, OSError, ValueError) as exc:
         parser.exit(1, f"ERROR: {exc}\n")

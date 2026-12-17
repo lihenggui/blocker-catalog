@@ -200,13 +200,13 @@ class PipelineTests(unittest.TestCase):
 
     def test_build_removes_retired_top_level_outputs(self):
         self.sources(source())
-        for group in ("rules", "components", "component-details", "icon"):
+        for group in ("rules", "components", "component-details", "icon", "sdk"):
             write_text(self.out / group / "old.json", "{}\n")
         write_text(self.out / "notes.txt", "Build notes\n")
         with self.assertRaisesRegex(RuleError, "component-details"):
             build(self.root, check=True)
         build(self.root)
-        self.assertEqual({p.name for p in self.out.iterdir()}, {"legacy", "v2", "release", "sdk", "notes.txt"})
+        self.assertEqual({p.name for p in self.out.iterdir()}, {"legacy", "v2", "release", "notes.txt"})
         build(self.root, check=True)
 
     def test_build_copies_frozen_files_and_rejects_mismatched_checksums_or_paths(self):
@@ -244,7 +244,7 @@ class PipelineTests(unittest.TestCase):
         build(self.root)
         v2 = self.out / "v2"
         manifest = v2 / "catalog.json"
-        expected_files = ["components.jsonl", "icon/first.svg", "icon/nested/sample.svg", "rules.json"]
+        expected_files = ["components.jsonl", "icon/first.svg", "icon/nested/sample.svg", "rules.json", "sdks.json"]
         self.assertEqual(json.loads(manifest.read_bytes()), {
             "format": 2, "sequence": 0, "sourceCommit": "", "publishedAt": "1970-01-01T00:00:00Z",
             "files": [{"path": name, "sha256": hashlib.sha256((v2 / name).read_bytes()).hexdigest(),
@@ -289,9 +289,9 @@ class PipelineTests(unittest.TestCase):
         second = self.root / "second"
         build(self.root, output_dir=second)
         self.assertEqual({path.name for path in (self.out / "release").iterdir()}, {
-            "v2-catalog.json", "v2-rules.json.gz", "v2-components.jsonl.gz", "v2-icons.zip",
+            "v2-catalog.json", "v2-rules.json.gz", "v2-sdks.json.gz", "v2-components.jsonl.gz", "v2-icons.zip",
         })
-        for name in ("rules.json", "components.jsonl"):
+        for name in ("rules.json", "sdks.json", "components.jsonl"):
             compressed = (self.out / "release" / f"v2-{name}.gz").read_bytes()
             self.assertEqual(compressed, (second / "release" / f"v2-{name}.gz").read_bytes())
             self.assertEqual(compressed[:10], b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff")
@@ -323,12 +323,29 @@ class PipelineTests(unittest.TestCase):
             ([dict(component, i18n={"en": {"description": None}})], "description: expected str"),
             ([dict(component, i18n={"en": {}})], "missing fields: description"),
         )
-        for rules, rows, error in (
-            [(rules, [component], error) for rules, error in invalid_rules]
-            + [([rule], rows, error) for rows, error in invalid_components]
+        valid_sdks = b'{"sdks":[]}\n'
+        invalid_sdks = (
+            (b'{"sdks":[{"id":"rule-99","ruleId":99,"match":[{"allOf":["class:example.Sdk"]}]}]}\n', "unknown ruleId"),
+            (b'{"sdks":[{"id":"b.sdk","name":"B","match":[{"allOf":["class:example.B"]}]},{"id":"a.sdk","name":"A","match":[{"allOf":["class:example.A"]}]}]}\n', "sdk ids must be sorted"),
+            (b'{"sdks":[{"id":"rule-1","ruleId":1,"name":"Both","match":[{"allOf":["class:example.A"]}]}]}\n', "exactly one of ruleId or name"),
+            (b'{"sdks":[{"id":"rule-1","ruleId":1,"match":[{"allOf":["class:example.Sdk"]}],"components":["component:service:example.Missing"]}]}\n', "missing component description"),
+            (b'{"sdks":[{"id":"rule-1","ruleId":1,"match":[{"allOf":["class:example.Sdk"]}],"components":["component:service:example.Service"]}]}\n', "must link to sdkRuleId 1"),
+        )
+        shared_conflict_sdks = (
+            b'{"sdks":['
+            b'{"id":"a.sdk","name":"A","match":[{"allOf":["class:example.A"]}],"sharedComponents":["component:service:example.Service"]},'
+            b'{"id":"b.sdk","name":"B","match":[{"allOf":["class:example.B"]}],"sharedComponents":["component:service:example.Service"]}'
+            b']}\n'
+        )
+        linked_component = {"name": component["name"], "sdkRuleId": 1, "recommendToBlock": False, "i18n": component["i18n"]}
+        for rules, sdks_payload, rows, error in (
+            [(rules, valid_sdks, [component], error) for rules, error in invalid_rules]
+            + [([rule], sdks_payload, [component], error) for sdks_payload, error in invalid_sdks]
+            + [([rule], shared_conflict_sdks, [linked_component], "shared component .* must not have sdkRuleId")]
+            + [([rule], valid_sdks, rows, error) for rows, error in invalid_components]
         ):
             with self.subTest(error=error):
-                for name, data in catalog_files(rules, rows, {}, 0, "", "1970-01-01T00:00:00Z").items():
+                for name, data in catalog_files(rules, sdks_payload, rows, {}, 0, "", "1970-01-01T00:00:00Z").items():
                     path = self.out / "v2" / name
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(data)
@@ -1191,10 +1208,12 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("out of date", result.stderr)
         self.assertEqual(generated.read_text(), "[]\n")
 
-    def test_build_writes_both_sdk_channels_and_keeps_v1_unchanged_for_capabilities(self):
-        self.sources(source(10, "Sample", ["sample.sdk."]))
-        rule = {
+    def test_build_writes_unified_v2_sdks_and_blocks_keyword_rule_link_for_cross_product_shared_components(self):
+        self.sources(source(10, "Sample", ["sample.sdk."]), source(20, "Other", ["other.sdk."]))
+        self.components(("sample/sdk/SharedReceiver.yaml", component_source()))
+        rule_a = {
             "id": "sample.sdk", "name": "Sample SDK", "category": "advertising", "v2RuleId": 10,
+            "sharedComponents": ["sample.sdk.SharedReceiver"],
             "variants": {"standard": {
                 "sources": {"sample:sdk": ["1.0"]}, "allOf": ["class:sample.sdk.Api"],
                 "initialization": [
@@ -1203,38 +1222,44 @@ class PipelineTests(unittest.TestCase):
                 ],
             }},
         }
-        group = {
+        group_a = {
             "module": "sample:sdk", "namespace": "sample.sdk", "versions": {"1.0": "1" * 64},
             "declarations": ["class:sample.sdk.Api", "instance:Lsample/sdk/Api;->start()V", "method:Lsample/sdk/Api;->init()V"],
+            "components": ["component:receiver:sample.sdk.SharedReceiver"],
         }
-        def write_and_build():
-            write_text(self.root / "data/sdks/sample.sdk.yaml", yaml_text(rule))
-            write_text(self.root / "evidence/sdks/sample.sdk.json", json_text({"groups": [group]}))
-            build(self.root)
-            build(self.root, check=True)
-            self.assertEqual({p.name for p in (self.out / "sdk").iterdir()}, {"rules-v1.json", "rules.json"})
-            return tuple((self.out / "sdk" / f).read_bytes() for f in ("rules-v1.json", "rules.json"))
-
-        v1, v2 = write_and_build()
-        self.assertNotIn(b"instance:", v1)
-        self.assertIn(b"instance:", v2)
-        self.assertNotIn(b"capabilities", v1 + v2)
-
-        entries = (("ad-serving", "Ad", "load"), ("ad-mediation", "Ad", "med"),
-                   ("ad-measurement", "Measure", "rec"), ("behavior-analytics", "Tracker", "trk"))
-        rule["capabilities"] = [{"kind": k, "allOf": [f"class:sample.sdk.{c}"]} for k, c, _ in entries]
-        group["behavior"] = {
-            "classes": {f"sample.sdk.{c}": h * 64 for c, h in (("Ad", "a"), ("Measure", "b"), ("Tracker", "c"))},
-            "paths": [{"kind": k, "path": [f"Lsample/sdk/{c};->{fn}()V", "Ljava/net/URL;-><init>(Ljava/lang/String;)V"]}
-                      for k, c, fn in entries],
+        rule_b = {
+            "id": "other.sdk", "name": "Other SDK", "category": "analytics", "v2RuleId": 20,
+            "additionalPackages": ["sample.sdk"],
+            "sharedComponents": ["sample.sdk.SharedReceiver"],
+            "variants": {"standard": {
+                "sources": {"other:sdk": ["1.0"]}, "allOf": ["class:other.sdk.Client"],
+            }},
         }
-        v1_after, v2_after = write_and_build()
-        self.assertEqual(v1_after, v1)
-        self.assertNotEqual(v2_after, v2)
-        self.assertEqual(json.loads(v2_after)["rules"][0]["capabilities"], [
-            {"kind": "ads", "allOf": ["class:sample.sdk.Ad"]},
-            {"kind": "tracking", "allOf": ["class:sample.sdk.Tracker"]},
-        ])
+        group_b = {
+            "module": "other:sdk", "namespace": "other.sdk", "versions": {"1.0": "2" * 64},
+            "declarations": ["class:other.sdk.Client"],
+            "components": ["component:receiver:sample.sdk.SharedReceiver"],
+        }
+        write_text(self.root / "data/sdks/sample.sdk.yaml", yaml_text(rule_a))
+        write_text(self.root / "evidence/sdks/sample.sdk.json", json_text({"groups": [group_a]}))
+        write_text(self.root / "data/sdks/other.sdk.yaml", yaml_text(rule_b))
+        write_text(self.root / "evidence/sdks/other.sdk.json", json_text({"groups": [group_b]}))
+        build(self.root)
+        build(self.root, check=True)
+        check_v2(self.out / "v2")
+        self.assertFalse((self.out / "sdk").exists())
+
+        sdks = json.loads((self.out / "v2/sdks.json").read_bytes())["sdks"]
+        self.assertEqual([row["id"] for row in sdks], ["rule-10", "rule-20"])
+        self.assertEqual(sdks[0]["ruleId"], 10)
+        self.assertEqual(sdks[0]["sharedComponents"], ["component:receiver:sample.sdk.SharedReceiver"])
+        self.assertIn("instance:Lsample/sdk/Api;->start()V", json.dumps(sdks[0]["match"]))
+        self.assertNotIn("capabilities", sdks[0])
+
+        # Cross-product shared component must NOT receive an arbitrary keyword sdkRuleId in components.jsonl.
+        comp, = self.v2_components()
+        self.assertEqual(comp["name"], "sample.sdk.SharedReceiver")
+        self.assertNotIn("sdkRuleId", comp)
 
 
 if __name__ == "__main__":
