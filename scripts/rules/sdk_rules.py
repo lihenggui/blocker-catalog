@@ -41,6 +41,99 @@ CAPABILITY_FILTERS = {
     "device-fingerprinting": "tracking",
     "audience-profiling": "tracking",
 }
+AD_CAPABILITY_KINDS = frozenset({"ad-serving", "ad-mediation", "ad-measurement"})
+PUBLISHED_CATEGORIES = frozenset({"advertising", "analytics", "push", "crash", "location", "privacy"})
+
+_AD_CATEGORIES = frozenset({
+    "advertising", "ad-network", "ad-quality", "ad-rendering", "ad-serving", "ad-tracking",
+    "in-app-advertising", "mobile-advertising", "monetization", "offerwall", "programmatic-ads",
+})
+_ANALYTICS_CATEGORIES = frozenset({
+    "ab-testing", "analytics", "attribution", "audience-profiling", "behavior-analytics",
+    "customer-engagement", "engagement", "experimentation", "marketing", "marketing-analytics",
+    "personalization", "session-replay", "survey", "surveys", "telemetry", "tracking",
+})
+_PUSH_CATEGORIES = frozenset({
+    "cloud-messaging", "in-app-messaging", "push", "push-messaging", "push-notifications",
+})
+_CRASH_CATEGORIES = frozenset({
+    "crash-analytics", "crash-and-network-reporting", "crash-reporting",
+    "error-reporting", "error-tracking",
+})
+_PRIVACY_CATEGORIES = frozenset({
+    "anti-fraud", "bot-detection", "consent-management", "device-fingerprinting",
+    "device-id", "device-identification", "device-identifiers", "device-identity",
+    "device-intelligence", "fraud-detection", "fraud-prevention", "privacy",
+})
+_LOCATION_TRACKING_CATEGORIES = frozenset({
+    "beacon", "beacon-marketing", "beacons", "geofencing", "indoor-location",
+    "location-geofencing", "location-tracking", "proximity",
+})
+
+
+def canonical_category(raw_category, capabilities=()):
+    """Map free-text SDK categories to a small stable taxonomy for client rules."""
+    if raw_category in _AD_CATEGORIES:
+        category = "advertising"
+    elif raw_category in _ANALYTICS_CATEGORIES:
+        category = "analytics"
+    elif raw_category in _PUSH_CATEGORIES:
+        category = "push"
+    elif raw_category in _CRASH_CATEGORIES:
+        category = "crash"
+    elif raw_category in _PRIVACY_CATEGORIES:
+        category = "privacy"
+    elif raw_category in _LOCATION_TRACKING_CATEGORIES:
+        category = "location"
+    else:
+        parts = set(raw_category.split("-"))
+        if parts & {"advertising", "ads", "ad", "monetization", "offerwall", "mediation"}:
+            category = "advertising"
+        elif parts & {"analytics", "attribution", "telemetry"}:
+            category = "analytics"
+        elif "crash" in parts and not (parts & {"handling", "unwinding"}):
+            category = "crash"
+        elif "push" in parts:
+            category = "push"
+        elif parts & {"geofencing", "beacons"}:
+            category = "location"
+        elif parts & {"fingerprinting", "fraud", "consent"}:
+            category = "privacy"
+        else:
+            category = "other"
+
+    if category == "other" and capabilities:
+        kinds = {item["kind"] for item in capabilities}
+        return "advertising" if kinds & AD_CAPABILITY_KINDS else "analytics"
+    return category
+
+
+def is_published_module(module):
+    """Publish ad, tracking, and curated SDKs while omitting pure developer libraries."""
+    return (
+        bool(module.get("capabilities"))
+        or module.get("v2RuleId") is not None
+        or canonical_category(module["category"]) in PUBLISHED_CATEGORIES
+    )
+
+
+def select_published_modules(modules):
+    """Select user-relevant SDKs and keep shared-component co-owners together."""
+    selected = {module["id"] for module in modules if is_published_module(module)}
+    shared_owners = {}
+    for module in modules:
+        for fact in module.get("sharedComponents", ()):
+            shared_owners.setdefault(fact, set()).add(module["id"])
+    by_id = {module["id"]: module for module in modules}
+    queue = list(selected)
+    while queue:
+        module = by_id[queue.pop()]
+        for fact in module.get("sharedComponents", ()):
+            for co_owner in shared_owners.get(fact, ()):
+                if co_owner not in selected:
+                    selected.add(co_owner)
+                    queue.append(co_owner)
+    return [module for module in modules if module["id"] in selected]
 
 
 def require(ok, message):
@@ -568,8 +661,9 @@ def compile_catalog(catalog):
         overlap = claimed & sdk.coordinates
         require(not overlap, f"Multiple SDK IDs for Maven modules {sorted(overlap)}")
         claimed.update(sdk.coordinates)
-    return CompiledSdks(encode([client_rule(rule) for rule in modules]),
-                        encode([legacy_rule(rule) for rule in modules]), descriptions, links)
+    published = select_published_modules(modules)
+    return CompiledSdks(encode([client_rule(rule) for rule in published]),
+                        encode([legacy_rule(rule) for rule in published]), descriptions, links)
 
 
 def _project_variants(variants, unsupported):
@@ -589,6 +683,7 @@ SOURCE_ONLY_SIGNALS = ("constructor:", "protected:", "registrar:")
 def client_rule(rule):
     """Several reviewed behaviors can project to the same client filter."""
     result = {k: v for k, v in rule.items() if k != "capabilities"}
+    result["category"] = canonical_category(rule["category"], rule.get("capabilities", ()))
     result["variants"] = _project_variants(rule["variants"], SOURCE_ONLY_SIGNALS)
     filters = set()
     for item in rule.get("capabilities", []):
@@ -605,7 +700,12 @@ def encode(rules):
 
 
 def legacy_rule(rule):
-    """Keep the identities, owned components and startup paths that v1 understands."""
+    """Keep the identities, owned components and startup paths that v1 understands.
+
+    Legacy v1 ignores capabilities when canonicalizing categories so capability-only updates to
+    already-published modules keep v1 bytes stable.
+    """
     result = {k: v for k, v in rule.items() if k not in ("capabilities", "sharedComponents")}
+    result["category"] = canonical_category(rule["category"])
     result["variants"] = _project_variants(rule["variants"], ("instance:", *SOURCE_ONLY_SIGNALS))
     return result
