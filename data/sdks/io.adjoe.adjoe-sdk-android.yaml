@@ -1,0 +1,88 @@
+id: io.adjoe.adjoe-sdk-android
+name: adjoe Playtime SDK
+category: advertising
+v2RuleId: 375
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.adjoe.core.net.hk
+  - class:io.adjoe.core.net.kd
+  - class:io.adjoe.core.net.o1
+  - class:io.adjoe.sdk.Playtime
+- kind: ad-serving
+  allOf:
+  - class:io.adjoe.core.net.hk
+  - class:io.adjoe.core.net.kd
+  - class:io.adjoe.core.net.o1
+  - class:io.adjoe.sdk.Playtime
+- kind: behavior-analytics
+  allOf:
+  - class:io.adjoe.core.net.n7
+  - class:io.adjoe.core.net.o1
+  - class:io.adjoe.core.net.w1
+- kind: device-fingerprinting
+  allOf:
+  - class:io.adjoe.core.net.ul
+additionalPackages:
+- io.adjoe.core.net
+components:
+  io.adjoe.sdk.internal.AdjoeActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Displays Playtime's offer catalog and in-app campaign content.
+        disableEffect: Playtime catalog and campaign screens may fail to open.
+      zh-CN:
+        description: 显示 Playtime 活动目录和应用内推广内容。
+        disableEffect: Playtime 活动目录和推广页面可能无法打开。
+  io.adjoe.sdk.internal.DeviceStatusService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Registers the device status receiver while the service is active.
+        disableEffect: Playtime may stop receiving device status broadcasts through this service.
+      zh-CN:
+        description: 服务运行期间注册设备状态接收器。
+        disableEffect: Playtime 可能无法再通过此服务接收设备状态广播。
+  io.adjoe.sdk.internal.DeviceStatusTracker:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Responds to device status broadcasts and schedules Playtime status work.
+        disableEffect: Playtime may miss device status changes or fail to schedule status updates.
+      zh-CN:
+        description: 响应设备状态广播并安排 Playtime 状态任务。
+        disableEffect: Playtime 可能会遗漏设备状态变化或无法安排状态更新任务。
+  io.adjoe.sdk.internal.NotificationBroadcastReceiver:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles Playtime notification actions, opens the destination app, and records the
+          action.
+        disableEffect: Playtime notification actions may not open the destination app or be recorded.
+      zh-CN:
+        description: 处理 Playtime 通知操作、打开目标应用并记录操作。
+        disableEffect: Playtime 通知操作可能无法打开目标应用或被记录。
+  io.adjoe.sdk.internal.PlaytimeInitProvider:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Registers Playtime application lifecycle callbacks at process startup.
+        disableEffect: Playtime lifecycle tracking may not start automatically.
+      zh-CN:
+        description: 在进程启动时为 Playtime 注册应用生命周期回调。
+        disableEffect: Playtime 可能无法自动跟踪应用生命周期。
+variants:
+  standard:
+    sources:
+      io.adjoe:adjoe-sdk-android:
+      - 5.1.6
+    allOf:
+    - class:io.adjoe.sdk.Playtime
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:io.adjoe.sdk.internal.PlaytimeInitProvider
+    - route: explicit
+      entryPoint: method:Lio/adjoe/sdk/Playtime;->initPlaytime(Landroid/content/Context;Lio/adjoe/sdk/InitOptions;Lio/adjoe/sdk/PlaytimeInitListener;)V
+    - route: explicit
+      entryPoint: method:Lio/adjoe/sdk/Playtime;->initPlaytime(Lio/adjoe/sdk/InitOptions;Lio/adjoe/sdk/PlaytimeInitListener;)V
