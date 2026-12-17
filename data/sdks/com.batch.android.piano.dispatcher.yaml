@@ -1,6 +1,19 @@
 id: com.batch.android.piano.dispatcher
 name: Batch Piano Dispatcher
 category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.batch.android.dispatcher.piano.LegacyPianoDispatcher
+- kind: ad-measurement
+  allOf:
+  - class:com.batch.android.dispatcher.piano.PianoDispatcher
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.piano.LegacyPianoDispatcher
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.piano.PianoDispatcher
 v2RuleId: 55
 variants:
   standard:
