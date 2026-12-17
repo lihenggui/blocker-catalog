@@ -19,7 +19,11 @@ from test_sdk_methods import SdkFixture, archive
 NEW_SDK_EMPTY_LISTS = """id: sample.metrics
 name: Metrics
 category: analytics
-capabilities: []
+capabilities:
+  - kind: behavior-analytics
+    allOf: ['class:sample.sdk.Api']
+    paths:
+      - ['Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;', 'Lsample/sdk/Api;-><init>()V']
 variants:
   default:
     allOf: ['class:sample.sdk.MetricsCore']
@@ -31,7 +35,11 @@ components:
 NEW_SDK_WITH_INIT = """id: sample.metrics
 name: Metrics
 category: analytics
-capabilities: []
+capabilities:
+  - kind: behavior-analytics
+    allOf: ['class:sample.sdk.Api']
+    paths:
+      - ['Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;', 'Lsample/sdk/Api;-><init>()V']
 variants:
   default:
     allOf: ['class:sample.sdk.MetricsCore']
@@ -121,7 +129,10 @@ class SdkProposalTest(SdkFixture):
             (self.root / "data/sdks/sample.metrics.yaml").read_text(encoding="utf-8"),
             Loader=UniqueKeyLoader,
         )
-        self.assertNotIn("capabilities", saved)
+        self.assertEqual(
+            saved["capabilities"],
+            [{"kind": "behavior-analytics", "allOf": ["class:sample.sdk.Api"]}],
+        )
         self.assertNotIn("initialization", saved["variants"]["default"])
         self.assertTrue((self.root / "evidence/sdks/sample.metrics.json").is_file())
 
@@ -138,7 +149,11 @@ class SdkProposalTest(SdkFixture):
         update_yaml = """id: sample.metrics
 name: Metrics
 category: analytics
-capabilities: []
+capabilities:
+  - kind: behavior-analytics
+    allOf: ['class:sample.sdk.Api']
+    paths:
+      - ['Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;', 'Lsample/sdk/Api;-><init>()V']
 variants:
   default:
     allOf: ['class:sample.sdk.MetricsCore']
@@ -155,6 +170,460 @@ variants:
         self.assertEqual(result2, "imported")
         self.assertEqual(len(calls2), 2)
         self.assertIn('"id": "sample.metrics"', calls2[0][1])
+
+        # Omitting a capability path while the marker class is still present fails verification.
+        omitted_cap_yaml = """id: sample.metrics
+name: Metrics
+category: analytics
+capabilities: []
+variants:
+  default:
+    allOf: ['class:sample.sdk.MetricsCore']
+    initialization:
+      - route: explicit
+        entryPoint: "method:Lsample/sdk/Api;->start()V"
+"""
+        aar3_path = self.aar_dir / "metrics-3.aar"
+        aar3_path.write_bytes(self.aar)
+        self.record("sample:metrics", ("1", "2", "3"), digest=self.digest)
+        with self.assertRaisesRegex(RuleError, "missing reviewed capability path for behavior-analytics"):
+            self._run_with_responses(
+                [omitted_cap_yaml, "approved: true\n"],
+                owner="sample.metrics",
+                files={"sample:metrics@3": aar3_path},
+                digests={"sample:metrics@3": self.digest},
+            )
+
+        # Removing the capability marker class in a later release allows capabilities: [] cleanly.
+        compiled_min = compile_classes({
+            "sample/sdk/MetricsCore.java": "package sample.sdk; public class MetricsCore {}",
+        })
+        aar4 = archive({
+            "AndroidManifest.xml": b'<manifest package="sample.sdk"/>',
+            "classes.jar": archive(compiled_min),
+        })
+        digest4 = hashlib.sha256(aar4).hexdigest()
+        aar4_path = self.aar_dir / "metrics-4.aar"
+        aar4_path.write_bytes(aar4)
+        self.record("sample:metrics", ("1", "2", "4"), digest=digest4)
+        removed_marker_yaml = """id: sample.metrics
+name: Metrics
+category: analytics
+capabilities: []
+variants:
+  trimmed:
+    allOf: ['class:sample.sdk.MetricsCore']
+    initialization: []
+"""
+        result4, _ = self._run_with_responses(
+            [removed_marker_yaml, "approved: true\n"],
+            owner="sample.metrics",
+            files={"sample:metrics@4": aar4_path},
+            digests={"sample:metrics@4": digest4},
+        )
+        self.assertEqual(result4, "imported")
+
+    def test_existing_capabilityless_sdk_auto_reverifies_history_when_acquiring_first_capability(self):
+        compiled = compile_classes({
+            "sample/push/PushClient.java": (
+                "package sample.push;\n"
+                "public class PushClient {\n"
+                "  public static void registerToken(String token) { PushBridge.sendToken(token); }\n"
+                "}\n"
+            ),
+            "sample/push/PushBridge.java": (
+                "package sample.push;\n"
+                "class PushBridge {\n"
+                "  static void sendToken(String token) {}\n"
+                "}\n"
+            ),
+        })
+        push_aar = archive({
+            "AndroidManifest.xml": b'<manifest package="sample.push"/>',
+            "classes.jar": archive(compiled),
+        })
+        push_digest = hashlib.sha256(push_aar).hexdigest()
+
+        # Seed an existing legacy SDK without capabilities and with historical release @1.
+        src = self.root / "data/sdks/sample.push.yaml"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text(
+            "id: sample.push\nname: Sample Push\ncategory: push-notifications\n"
+            "variants:\n  default:\n    sources:\n      'sample:push': ['1']\n"
+            "    allOf: ['class:sample.push.PushClient']\n",
+            encoding="utf-8",
+        )
+        ev = self.root / "evidence/sdks/sample.push.json"
+        ev.parent.mkdir(parents=True, exist_ok=True)
+        ev.write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:push",
+                    "namespace": "sample.push",
+                    "declarations": ["class:sample.push.PushClient"],
+                    "versions": {"1": push_digest},
+                }]
+            }),
+            encoding="utf-8",
+        )
+        self.record("sample:push", ("1", "2"), digest=push_digest)
+        self.catalog = import_context(self.root)
+
+        aar2_path = self.aar_dir / "push-2.aar"
+        aar2_path.write_bytes(push_aar)
+        downloaded = []
+
+        class HistoryClient:
+            def get(self, url, *, limit=None):
+                downloaded.append(url)
+                return SimpleNamespace(status=200, body=push_aar)
+
+        proposal_with_push = """id: sample.push
+name: Sample Push
+category: push-notifications
+capabilities:
+  - kind: push-messaging
+    allOf: ['class:sample.push.PushClient']
+    paths:
+      - ['Lsample/push/PushClient;->registerToken(Ljava/lang/String;)V', 'Lsample/push/PushBridge;->sendToken(Ljava/lang/String;)V']
+variants:
+  default:
+    allOf: ['class:sample.push.PushClient']
+    initialization: []
+"""
+        result, _ = self._run_with_responses(
+            [proposal_with_push, "approved: true\n"],
+            owner="sample.push",
+            files={"sample:push@2": aar2_path},
+            digests={"sample:push@2": push_digest},
+            client=HistoryClient(),
+        )
+        self.assertEqual(result, "imported")
+        self.assertEqual(len(downloaded), 1)
+        self.assertTrue(downloaded[0].endswith("/sample/push/1/push-1.aar"))
+        saved = yaml.load(src.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        self.assertEqual(saved["capabilities"], [{"kind": "push-messaging", "allOf": ["class:sample.push.PushClient"]}])
+        saved_ev = json.loads(ev.read_text(encoding="utf-8"))
+        self.assertEqual(saved_ev["groups"][0]["behavior"]["paths"][0]["kind"], "push-messaging")
+
+    def test_historical_reverification_preserves_distinct_old_paths_and_rejects_current_unsupported_claims(self):
+        compiled_v1 = compile_classes({
+            "sample/evolve/Tracker.java": (
+                "package sample.evolve;\n"
+                "public class Tracker { public static void trackV1() { Events.send(); } }\n"
+                "class Events { static void send() {} }\n"
+            ),
+        })
+        compiled_v2 = compile_classes({
+            "sample/evolve/Tracker.java": (
+                "package sample.evolve;\n"
+                "public class Tracker { public static void trackV2() { Events.send(); } }\n"
+                "class Events { static void send() {} }\n"
+            ),
+            "sample/evolve/PushClient.java": (
+                "package sample.evolve;\n"
+                "public class PushClient { public static void register() { PushBridge.send(); } }\n"
+                "class PushBridge { static void send() {} }\n"
+            ),
+        })
+        aar_v1 = archive({"AndroidManifest.xml": b'<manifest package="sample.evolve"/>', "classes.jar": archive(compiled_v1)})
+        aar_v2 = archive({"AndroidManifest.xml": b'<manifest package="sample.evolve"/>', "classes.jar": archive(compiled_v2)})
+        sha_v1 = hashlib.sha256(aar_v1).hexdigest()
+        sha_v2 = hashlib.sha256(aar_v2).hexdigest()
+        tracker_v1_sha = hashlib.sha256(compiled_v1["sample/evolve/Tracker.class"]).hexdigest()
+
+        # Seed @1 with reviewed analytics path (trackV1) and no PushClient.
+        src = self.root / "data/sdks/sample.evolve.yaml"
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_text(
+            "id: sample.evolve\nname: Evolve\ncategory: analytics\n"
+            "capabilities:\n  - kind: behavior-analytics\n    allOf: ['class:sample.evolve.Tracker']\n"
+            "variants:\n  default:\n    sources:\n      'sample:evolve': ['1']\n"
+            "    allOf: ['class:sample.evolve.Tracker']\n",
+            encoding="utf-8",
+        )
+        ev = self.root / "evidence/sdks/sample.evolve.json"
+        ev.parent.mkdir(parents=True, exist_ok=True)
+        ev.write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:evolve",
+                    "namespace": "sample.evolve",
+                    "declarations": ["class:sample.evolve.Tracker"],
+                    "behavior": {
+                        "classes": {"sample.evolve.Tracker": tracker_v1_sha},
+                        "paths": [{
+                            "kind": "behavior-analytics",
+                            "path": ["Lsample/evolve/Tracker;->trackV1()V", "Lsample/evolve/Events;->send()V"],
+                        }],
+                    },
+                    "versions": {"1": sha_v1},
+                }]
+            }),
+            encoding="utf-8",
+        )
+        self.record("sample:evolve", ("1", "2"), digest=sha_v1)
+        self.catalog = import_context(self.root)
+
+        aar_v2_path = self.aar_dir / "evolve-2.aar"
+        aar_v2_path.write_bytes(aar_v2)
+
+        class HistoryClient:
+            def get(self, url, *, limit=None):
+                return SimpleNamespace(status=200, body=aar_v1)
+
+        proposal_v2 = """id: sample.evolve
+name: Evolve
+category: analytics
+capabilities:
+  - kind: behavior-analytics
+    allOf: ['class:sample.evolve.Tracker']
+    paths:
+      - ['Lsample/evolve/Tracker;->trackV2()V', 'Lsample/evolve/Events;->send()V']
+  - kind: push-messaging
+    allOf: ['class:sample.evolve.PushClient']
+    paths:
+      - ['Lsample/evolve/PushClient;->register()V', 'Lsample/evolve/PushBridge;->send()V']
+variants:
+  default:
+    allOf: ['class:sample.evolve.Tracker']
+    initialization: []
+"""
+        result, _ = self._run_with_responses(
+            [proposal_v2, "approved: true\n"],
+            owner="sample.evolve",
+            files={"sample:evolve@2": aar_v2_path},
+            digests={"sample:evolve@2": sha_v2},
+            client=HistoryClient(),
+        )
+        self.assertEqual(result, "imported")
+        saved_records = sdk_proposal.read_evidence(ev)
+        self.assertEqual(
+            saved_records["sample:evolve@1"]["behavior"]["paths"],
+            [{"kind": "behavior-analytics", "path": ["Lsample/evolve/Tracker;->trackV1()V", "Lsample/evolve/Events;->send()V"]}],
+        )
+        self.assertIsNone(saved_records["sample:evolve@1"]["behavior"]["classes"]["sample.evolve.PushClient"])
+        self.assertEqual(len(saved_records["sample:evolve@2"]["behavior"]["paths"]), 2)
+
+        # Inverse case: a proposal claiming push-messaging on @3 where PushClient was removed
+        # must fail verifier.finish() even though historical @2 contains PushClient.
+        aar_v3_path = self.aar_dir / "evolve-3.aar"
+        aar_v3_path.write_bytes(aar_v1)
+        self.record("sample:evolve", ("1", "2", "3"), digest=sha_v1)
+
+        class MultiHistoryClient:
+            def get(self, url, *, limit=None):
+                return SimpleNamespace(status=200, body=aar_v2 if url.endswith("/2/evolve-2.aar") else aar_v1)
+
+        unsupported_v3 = """id: sample.evolve
+name: Evolve
+category: analytics
+capabilities:
+  - kind: behavior-analytics
+    allOf: ['class:sample.evolve.Tracker']
+    paths:
+      - ['Lsample/evolve/Tracker;->trackV1()V', 'Lsample/evolve/Events;->send()V']
+  - kind: push-messaging
+    allOf: ['class:sample.evolve.PushClient']
+    paths:
+      - ['Lsample/evolve/PushClient;->register()V', 'Lsample/evolve/PushBridge;->send()V']
+variants:
+  default:
+    allOf: ['class:sample.evolve.Tracker']
+    initialization: []
+"""
+        with self.assertRaisesRegex(RuleError, "unused or unverified capability path for push-messaging"):
+            self._run_with_responses(
+                [unsupported_v3, "approved: true\n"],
+                owner="sample.evolve",
+                files={"sample:evolve@3": aar_v3_path},
+                digests={"sample:evolve@3": sha_v1},
+                client=MultiHistoryClient(),
+            )
+
+    def test_new_sdk_requires_verified_capability_and_deterministic_canonical_category(self):
+        # Empty capabilities on a new module must be rejected before verifier.
+        empty_caps = NEW_SDK_EMPTY_LISTS.replace(
+            "capabilities:\n  - kind: behavior-analytics\n    allOf: ['class:sample.sdk.Api']\n"
+            "    paths:\n      - ['Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;', 'Lsample/sdk/Api;-><init>()V']\n",
+            "capabilities: []\n",
+        )
+        calls = []
+        with self.assertRaisesRegex(RuleError, "new SDK requires at least one verified capability"):
+            self._run_with_responses([empty_caps], calls=calls)
+        self.assertEqual(len(calls), 1)
+
+        # Category mismatch against deterministic primary capability category is rejected before verifier.
+        for bad_category in ("privacy", "advertising", "push", "custom-free-text"):
+            with self.subTest(category=bad_category):
+                bad_calls = []
+                with self.assertRaisesRegex(RuleError, "new SDK category must be 'analytics'"):
+                    self._run_with_responses(
+                        [NEW_SDK_EMPTY_LISTS.replace("category: analytics", f"category: {bad_category}")],
+                        calls=bad_calls,
+                    )
+                self.assertEqual(len(bad_calls), 1)
+
+        # Realistic bytecode fixtures for push, crash, geofencing, and 1-hop dependency ad delegation.
+        compiled = compile_classes({
+            "external/adcore/AdCore.java": (
+                "package external.adcore;\n"
+                "public class AdCore { public static void requestBanner(String unit) {} }\n"
+            ),
+            "sample/real/PushClient.java": (
+                "package sample.real;\n"
+                "public class PushClient { public static void registerToken(String t) { PushTransport.send(t); } }\n"
+                "class PushTransport { static void send(String t) {} }\n"
+            ),
+            "sample/real/CrashCapture.java": (
+                "package sample.real;\n"
+                "public class CrashCapture { public static void report(Throwable t) { CrashUpload.enqueue(t); } }\n"
+                "class CrashUpload { static void enqueue(Throwable t) {} }\n"
+            ),
+            "sample/real/GeoMonitor.java": (
+                "package sample.real;\n"
+                "public class GeoMonitor { public static void addGeofence(String id) { RegionStore.watch(id); } }\n"
+                "class RegionStore { static void watch(String id) {} }\n"
+            ),
+            "sample/real/AdAdapter.java": (
+                "package sample.real;\n"
+                "import external.adcore.AdCore;\n"
+                "public class AdAdapter {\n"
+                "  public static void loadAd(String unit) { AdCore.requestBanner(unit); }\n"
+                "  public static void trackClick(String id) { EventQueue.enqueue(id); }\n"
+                "}\n"
+                "class EventQueue { static void enqueue(String id) {} }\n"
+            ),
+        })
+        real_aar = archive({
+            "AndroidManifest.xml": b'<manifest package="sample.real"/>',
+            "classes.jar": archive({k: v for k, v in compiled.items() if k.startswith("sample/real/")}),
+        })
+        real_digest = hashlib.sha256(real_aar).hexdigest()
+        real_path = self.aar_dir / "real-1.aar"
+        real_path.write_bytes(real_aar)
+        self.record("sample:real", ("1",), digest=real_digest)
+
+        for sdk_id, category, cap_block in (
+            (
+                "sample.push",
+                "push",
+                "  - kind: push-messaging\n    allOf: ['class:sample.real.PushClient']\n"
+                "    paths:\n      - ['Lsample/real/PushClient;->registerToken(Ljava/lang/String;)V', 'Lsample/real/PushTransport;->send(Ljava/lang/String;)V']\n",
+            ),
+            (
+                "sample.crash",
+                "crash",
+                "  - kind: crash-reporting\n    allOf: ['class:sample.real.CrashCapture']\n"
+                "    paths:\n      - ['Lsample/real/CrashCapture;->report(Ljava/lang/Throwable;)V', 'Lsample/real/CrashUpload;->enqueue(Ljava/lang/Throwable;)V']\n",
+            ),
+            (
+                "sample.geo",
+                "location",
+                "  - kind: geofencing-proximity\n    allOf: ['class:sample.real.GeoMonitor']\n"
+                "    paths:\n      - ['Lsample/real/GeoMonitor;->addGeofence(Ljava/lang/String;)V', 'Lsample/real/RegionStore;->watch(Ljava/lang/String;)V']\n",
+            ),
+            (
+                "sample.adbridge",
+                "advertising",
+                "  - kind: ad-mediation\n    allOf: ['class:sample.real.AdAdapter']\n"
+                "    paths:\n      - ['Lsample/real/AdAdapter;->loadAd(Ljava/lang/String;)V', 'Lexternal/adcore/AdCore;->requestBanner(Ljava/lang/String;)V']\n"
+                "  - kind: behavior-analytics\n    allOf: ['class:sample.real.AdAdapter']\n"
+                "    paths:\n      - ['Lsample/real/AdAdapter;->trackClick(Ljava/lang/String;)V', 'Lsample/real/EventQueue;->enqueue(Ljava/lang/String;)V']\n",
+            ),
+        ):
+            with self.subTest(sdk_id=sdk_id):
+                yaml_doc = (
+                    f"id: {sdk_id}\nname: {sdk_id}\ncategory: {category}\ncapabilities:\n{cap_block}"
+                    "variants:\n  default:\n    allOf: ['class:sample.real.AdAdapter']\n    initialization: []\n"
+                )
+                result, _ = self._run_with_responses(
+                    [yaml_doc, "approved: true\n"],
+                    files={"sample:real@1": real_path},
+                    digests={"sample:real@1": real_digest},
+                )
+                self.assertEqual(result, "imported")
+                saved = yaml.load((self.root / f"data/sdks/{sdk_id}.yaml").read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+                self.assertEqual(saved["category"], category)
+                (self.root / f"data/sdks/{sdk_id}.yaml").unlink()
+                (self.root / f"evidence/sdks/{sdk_id}.json").unlink()
+                self.catalog = import_context(self.root)
+
+        # Multi-capability ad + analytics must deterministically use 'advertising', not 'analytics'.
+        wrong_multi = (
+            "id: sample.adbridge\nname: Bridge\ncategory: analytics\ncapabilities:\n"
+            "  - kind: ad-mediation\n    allOf: ['class:sample.real.AdAdapter']\n"
+            "    paths:\n      - ['Lsample/real/AdAdapter;->loadAd(Ljava/lang/String;)V', 'Lexternal/adcore/AdCore;->requestBanner(Ljava/lang/String;)V']\n"
+            "  - kind: behavior-analytics\n    allOf: ['class:sample.real.AdAdapter']\n"
+            "    paths:\n      - ['Lsample/real/AdAdapter;->trackClick(Ljava/lang/String;)V', 'Lsample/real/EventQueue;->enqueue(Ljava/lang/String;)V']\n"
+            "variants:\n  default:\n    allOf: ['class:sample.real.AdAdapter']\n    initialization: []\n"
+        )
+        with self.assertRaisesRegex(RuleError, "new SDK category must be 'advertising'"):
+            self._run_with_responses([wrong_multi], files={"sample:real@1": real_path}, digests={"sample:real@1": real_digest})
+
+    def test_out_of_scope_typed_cache_and_bidirectional_revision_recovery(self):
+        # Approved outOfScope is excluded and stored with typed reason in exclusions.json.
+        result, calls = self._run_with_responses(["outOfScope: true\n", "approved: true\n"])
+        self.assertEqual(result, "excluded")
+        self.assertEqual(len(calls), 2)
+        self.assertFalse((self.root / "data/sdks/sample.metrics.yaml").exists())
+        cached_map = json.loads((self.work / sdk_proposal.CACHE_FILE).read_text(encoding="utf-8"))
+        self.assertEqual(list(cached_map.values()), ["out_of_scope"])
+        result_cached, calls_cached = self._run_with_responses([])
+        self.assertEqual(result_cached, "cached")
+        self.assertEqual(calls_cached, [])
+
+        # False-negative outOfScope rejected by verifier recovers into verified SDK via revision.
+        (self.work / sdk_proposal.CACHE_FILE).unlink()
+        reason = "missed behavior-analytics path in Api.sharedInstance"
+        rev_calls = []
+        result_rev, _ = self._run_with_responses(
+            [
+                "outOfScope: true\n",
+                f"approved: false\nreason: {reason}\n",
+                NEW_SDK_WITH_INIT,
+                "approved: true\n",
+            ],
+            calls=rev_calls,
+        )
+        self.assertEqual(result_rev, "imported")
+        self.assertEqual(len(rev_calls), 4)
+        self.assertIn(reason, rev_calls[2][1])
+        self.assertNotIn("Preserve the SDK identity", rev_calls[2][1])
+        self.assertTrue((self.root / "data/sdks/sample.metrics.yaml").is_file())
+
+        # Existing owner cannot return outOfScope directly or via revision.
+        with self.assertRaisesRegex(RuleError, "outOfScope is not allowed"):
+            self._run_with_responses(["outOfScope: true\n"], owner="sample.metrics")
+        with self.assertRaisesRegex(RuleError, "outOfScope is not allowed"):
+            self._run_with_responses(
+                [
+                    NEW_SDK_WITH_INIT,
+                    "approved: false\nreason: missing init\n",
+                    "outOfScope: true\n",
+                ],
+                owner="sample.metrics",
+            )
+
+        # False-positive new SDK proposal rejected by verifier can revise into verified outOfScope.
+        (self.root / "data/sdks/sample.metrics.yaml").unlink()
+        (self.root / "evidence/sdks/sample.metrics.json").unlink()
+        self.catalog = import_context(self.root)
+        fp_calls = []
+        result_fp, _ = self._run_with_responses(
+            [
+                NEW_SDK_EMPTY_LISTS,
+                "approved: false\nreason: functional library with no real analytics implementation\n",
+                "outOfScope: true\n",
+                "approved: true\n",
+            ],
+            calls=fp_calls,
+        )
+        self.assertEqual(result_fp, "excluded")
+        self.assertEqual(len(fp_calls), 4)
+        self.assertFalse((self.root / "data/sdks/sample.metrics.yaml").exists())
+        cached_fp = json.loads((self.work / sdk_proposal.CACHE_FILE).read_text(encoding="utf-8"))
+        self.assertEqual(list(cached_fp.values()), ["out_of_scope"])
 
     def test_not_sdk_excluded_then_cached_without_agent(self):
         result, calls = self._run_with_responses(["notSdk: true\n", "approved: true\n"])
@@ -311,6 +780,12 @@ variants:
             "notSdk: 1\n",
             "notSdk: false\n",
             "notSdk: true\nextra: 1\n",
+            "outOfScope: 1\n",
+            "outOfScope: false\n",
+            "outOfScope: true\nextra: 1\n",
+            # Unhashable YAML values must raise RuleError, never TypeError.
+            NEW_SDK_EMPTY_LISTS.replace("category: analytics", "category: [analytics]"),
+            NEW_SDK_EMPTY_LISTS.replace("kind: behavior-analytics", "kind: [behavior-analytics]"),
             # Invalid slug for SDK ID and variant key (must fail before verifier)
             NEW_SDK_EMPTY_LISTS.replace("id: sample.metrics", "id: app_update"),
             NEW_SDK_EMPTY_LISTS.replace("  default:", "  bad_variant:"),
@@ -538,10 +1013,12 @@ variants:
         for content, pattern in (
             ("{not-json", "invalid JSON"),
             ("[]", "expected a JSON object"),
-            ('{"bad-key": true}', "invalid cache key"),
-            (json.dumps({valid_key: False}), "boolean true"),
-            (json.dumps({valid_key: 1}), "boolean true"),
-            (json.dumps({valid_key: "true"}), "boolean true"),
+            ('{"bad-key": "not_sdk"}', "invalid cache key"),
+            (json.dumps({valid_key: True}), "cache values must be one of"),
+            (json.dumps({valid_key: False}), "cache values must be one of"),
+            (json.dumps({valid_key: 1}), "cache values must be one of"),
+            (json.dumps({valid_key: "true"}), "cache values must be one of"),
+            (json.dumps({valid_key: "unknown"}), "cache values must be one of"),
         ):
             with self.subTest(content=content):
                 cache_file.write_text(content, encoding="utf-8")
@@ -639,7 +1116,13 @@ variants:
             "    initialization: []\n"
             "    allOf:\n"
             "      - class:sample.sdk.MetricsCore\n"
-            "capabilities: []\n"
+            "capabilities:\n"
+            "  - kind: behavior-analytics\n"
+            "    allOf:\n"
+            "      - class:sample.sdk.Api\n"
+            "    paths:\n"
+            "      - - 'Lsample/sdk/Api;->sharedInstance(Ljava/lang/String;)Lsample/sdk/Api;'\n"
+            "        - 'Lsample/sdk/Api;-><init>()V'\n"
         )
         for revised, pattern in (
             (NEW_SDK_EMPTY_LISTS, "unchanged"),

@@ -108,6 +108,88 @@ class SdkRefreshTest(FixtureTest):
         self.assertEqual(rc, 0)
         self.assertEqual(out.splitlines(), ["selected\tcom.example:plain-util@1"])
 
+    def test_push_crash_geofencing_clues_and_no_functional_suppression(self):
+        self.write_sdk(
+            "verified.push",
+            "com.example:push-verified",
+            capabilities=[{"kind": "push-messaging", "allOf": ["class:sample.sdk.Core"]}],
+        )
+        self.record("com.example:push-verified", versions=("0", "1"))
+        self.record("com.example:fcm-helper")
+        self.record("com.example:crash-reporter")
+        self.record("com.example:ble-geofences")
+        # A tracker/push sibling under a functional.yaml prefix must still be queued as a candidate.
+        self.record("com.pay.checkout:analytics-sdk")
+        (self.root / "config").mkdir(exist_ok=True)
+        (self.root / "config/functional.yaml").write_text(
+            "- prefix: com.pay.checkout\n  sdk: Pay Checkout\n  reason: Payment checkout SDK\n",
+            encoding="utf-8",
+        )
+
+        rc, out, err, _ = self.run_refresh("list")
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(
+            out.splitlines(),
+            [
+                "verified\tcom.example:push-verified@1",
+                "candidate\tcom.example:ble-geofences@1",
+                "candidate\tcom.example:crash-reporter@1",
+                "candidate\tcom.example:fcm-helper@1",
+                "candidate\tcom.pay.checkout:analytics-sdk@1",
+            ],
+        )
+
+    def test_malformed_unhashable_proposal_does_not_abort_subsequent_modules_and_version_invalidates_failures(self):
+        from zipfile import ZipFile
+
+        def zip_bytes(entries):
+            buf = io.BytesIO()
+            with ZipFile(buf, "w") as zf:
+                for name, data in entries.items():
+                    zf.writestr(name, data)
+            return buf.getvalue()
+
+        valid_aar = zip_bytes({
+            "AndroidManifest.xml": b'<manifest package="sample.sdk"/>',
+            "classes.jar": zip_bytes({}),
+        })
+        valid_digest = hashlib.sha256(valid_aar).hexdigest()
+        self.client = FixtureClient(handler=lambda url, **kw: response(valid_aar))
+        self.record("com.example:ads-a", digest=valid_digest)
+        self.record("com.example:ads-b", digest=valid_digest)
+        replies = [
+            "id: sample.a\nname: A\ncategory: [advertising]\ncapabilities: []\nvariants:\n  default:\n    allOf: ['class:sample.sdk.Core']\n    initialization: []\n",
+            "outOfScope: true\n",
+            "approved: true\n",
+        ]
+        with patch("sdk_analysis.ask_agent", side_effect=lambda *a, **kw: replies.pop(0)):
+            rc, out, err, _ = self.run_refresh(
+                "run",
+                agent=["fake-agent"],
+                reuse=lambda *a: (),
+                snapshot_id="snap-1",
+            )
+        self.assertEqual(rc, 1, err)
+        self.assertIn("com.example:ads-a: error:", err)
+        self.assertIn("com.example:ads-b: excluded", out)
+        self.assertIn("imported=0 reused=0 excluded=1 cached=0 skipped=0 errors=1", out)
+
+        # Bumping VALIDATOR_VERSION invalidates both the failure fingerprint and exclusion cache on the same snapshot.
+        replies_retry = ["outOfScope: true\n", "approved: true\n", "outOfScope: true\n", "approved: true\n"]
+        with (
+            patch.object(sdk_refresh.sdk_proposal, "VALIDATOR_VERSION", sdk_refresh.sdk_proposal.VALIDATOR_VERSION + 1),
+            patch("sdk_analysis.ask_agent", side_effect=lambda *a, **kw: replies_retry.pop(0)),
+        ):
+            rc2, out2, err2, _ = self.run_refresh(
+                "run",
+                agent=["fake-agent"],
+                reuse=lambda *a: (),
+                snapshot_id="snap-1",
+            )
+        self.assertEqual(rc2, 0, err2)
+        self.assertIn("com.example:ads-a: excluded", out2)
+        self.assertIn("skipped=0 errors=0", out2)
+
     def test_missing_empty_snapshot_and_invalid_selection_fail(self):
         with self.assertRaisesRegex(ValueError, "Missing crawl snapshot"):
             self.run_refresh("list")

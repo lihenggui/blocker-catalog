@@ -47,7 +47,7 @@ components:
 ## Capabilities
 
 - Include `capabilities` only for static behavior implemented in this module's supplied `implementations` bytecode. Omit `capabilities` if none apply. A static capability reflects code present in the module and does not imply runtime execution.
-- Base decisions on concrete implementation code in this module. Ignore `category`, package or symbol names, dependencies, empty wrappers, and sample, test or consent tooling.
+- Base decisions on concrete implementation code in this module. Concrete delegation from an SDK-owned class directly to a dependency method (a direct edge present in `implementations`) counts as implementation behavior when this module performs the ad, tracking, push, crash, or geofencing action. Ignore `category`, package or symbol names, dependencies alone, empty pass-through wrappers, and sample, test or consent tooling.
 - Allowed `kind` values:
   - `ad-serving`: requesting, bidding for, loading or rendering ads directly.
   - `ad-mediation`: dispatching requests to ad networks, such as bidding, waterfall, or implementing an adapter's actual ad load or render flow. Exclude empty wrappers and registration-only or measurement-only integrations.
@@ -57,7 +57,10 @@ components:
   - `session-replay`: recording or reconstructing user interaction sequences, view hierarchies or screen captures for replay.
   - `device-fingerprinting`: combining multiple device, hardware or environment signals to derive a persistent device fingerprint.
   - `audience-profiling`: building user profiles, segments, traits or interest cohorts for targeting or personalization.
-- A lone identifier lookup, location read, push messaging, performance monitoring, crash reporting or ordinary HTTP event is insufficient for any capability.
+  - `push-messaging`: registering push tokens, maintaining push channels, or receiving, routing, or displaying push or in-app marketing messages (including vendor push bridge plugins that implement token or message delivery). Exclude plain local notification helpers or chat transports unrelated to push services.
+  - `crash-reporting`: capturing uncaught exceptions, native crashes, ANRs, or runtime error reports and queuing or uploading them to a crash-reporting backend. Exclude plain local logging utilities or stack-trace formatters that do not capture or report crashes.
+  - `geofencing-proximity`: registering or monitoring geofences, Bluetooth/BLE beacons, Wi-Fi/proximity regions, or background location tracking for events or targeting. Exclude plain map rendering, geocoding, or one-shot foreground location lookups.
+- A lone identifier lookup, one-shot foreground location read, plain local logging, ordinary HTTP client call, or UI/consent wrapper is insufficient for any capability.
 - For each capability, set `kind`, `allOf` (`class:<class>` implementation owners from `classes.jar` inside the manifest package or an exact package listed in `additionalPackages`, excluding bundled dependencies, stubs, shared classes and platform packages), and `paths` (one or more acyclic lists `[caller, ..., target]` of exact JVM method descriptors using only direct call edges present in `implementations`).
 - In each path, the unique caller classes (every entry except the final `target`) must equal `allOf` exactly. Reject stub, no-op, indirect or unsupported paths.
 - Cover every supplied release containing `allOf` with a verified path, add multiple paths only when releases differ, and omit unused paths. When updating an existing SDK, include matching prior capabilities with paths verified in the supplied releases and omit prior capabilities absent from them.

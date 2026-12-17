@@ -32,17 +32,22 @@ GENERIC_GROUPS = {
 }
 COMPONENTS = {"activity", "service", "receiver", "provider"}
 ROUTES = {"automatic", "deferred", "explicit"}
-CAPABILITY_FILTERS = {
-    "ad-serving": "ads",
-    "ad-mediation": "ads",
-    "ad-measurement": None,
-    "behavior-analytics": "tracking",
-    "attribution": "tracking",
-    "session-replay": "tracking",
-    "device-fingerprinting": "tracking",
-    "audience-profiling": "tracking",
+# Authoritative capability registry: kind -> (review filter group, canonical category).
+# Order defines deterministic primary category precedence for multi-capability SDKs.
+CAPABILITY_REGISTRY = {
+    "ad-serving": ("ads", "advertising"),
+    "ad-mediation": ("ads", "advertising"),
+    "ad-measurement": (None, "advertising"),
+    "behavior-analytics": ("tracking", "analytics"),
+    "attribution": ("tracking", "analytics"),
+    "session-replay": ("tracking", "analytics"),
+    "device-fingerprinting": ("tracking", "analytics"),
+    "audience-profiling": ("tracking", "analytics"),
+    "push-messaging": ("push", "push"),
+    "crash-reporting": ("crash", "crash"),
+    "geofencing-proximity": ("location", "location"),
 }
-AD_CAPABILITY_KINDS = frozenset({"ad-serving", "ad-mediation", "ad-measurement"})
+CAPABILITY_FILTERS = {kind: filt for kind, (filt, _) in CAPABILITY_REGISTRY.items()}
 PUBLISHED_CATEGORIES = frozenset({"advertising", "analytics", "push", "crash", "location", "privacy"})
 
 _AD_CATEGORIES = frozenset({
@@ -70,6 +75,19 @@ _LOCATION_TRACKING_CATEGORIES = frozenset({
     "beacon", "beacon-marketing", "beacons", "geofencing", "indoor-location",
     "location-geofencing", "location-tracking", "proximity",
 })
+
+
+def primary_capability_category(items):
+    """Choose one deterministic canonical category from verified capability items."""
+    present = {
+        item["kind"]
+        for item in items
+        if isinstance(item, dict) and isinstance(item.get("kind"), str) and item["kind"] in CAPABILITY_REGISTRY
+    }
+    for kind, (_, category) in CAPABILITY_REGISTRY.items():
+        if kind in present:
+            return category
+    return "other"
 
 
 def canonical_category(raw_category, capabilities=()):
@@ -104,13 +122,12 @@ def canonical_category(raw_category, capabilities=()):
             category = "other"
 
     if category == "other" and capabilities:
-        kinds = {item["kind"] for item in capabilities}
-        return "advertising" if kinds & AD_CAPABILITY_KINDS else "analytics"
+        return primary_capability_category(capabilities)
     return category
 
 
 def is_published_module(module):
-    """Publish ad, tracking, and curated SDKs while omitting pure developer libraries."""
+    """Publish ad, tracking, push, crash, location, and curated SDKs while omitting pure developer libraries."""
     return (
         bool(module.get("capabilities"))
         or module.get("v2RuleId") is not None
