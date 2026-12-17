@@ -1,0 +1,17 @@
+id: google.analytics
+name: Google Play Services Analytics
+category: analytics
+v2RuleId: 79
+additionalPackages:
+- com.google.android.gms.analytics
+components:
+  com.google.android.gms.analytics.AnalyticsJobService: null
+  com.google.android.gms.analytics.AnalyticsReceiver: null
+  com.google.android.gms.analytics.AnalyticsService: null
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-analytics:
+      - 18.1.1
+    allOf:
+    - class:com.google.android.gms.analytics.AnalyticsService
