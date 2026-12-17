@@ -6,9 +6,10 @@ evidence, and generated descriptions arrive through pull requests. The
 `main` branch holds reviewed sources and evidence. Builds generate app data
 under the gitignored `out/` directory.
 
-The publish workflow uploads the v2 catalog to GitHub and GitLab releases
-and publishes SDK detection rules on `sdk-v2`. For older clients, `sdk-v1` omits instance
-methods and shared components. Earlier versions use `blocker-general-rules`.
+The publish workflow uploads the v2 catalog (general rules, SDK detection rules,
+component descriptions, and icons) to GitHub and GitLab releases. Because format 2
+has not shipped publicly yet, the earlier split `sdk-v1` and `sdk-v2` branches are
+retired and superseded by `v2-sdks.json.gz`. Earlier versions use `blocker-general-rules`.
 
 ## Repository layout
 
@@ -31,8 +32,8 @@ methods and shared components. Earlier versions use `blocker-general-rules`.
 | `.github/workflows/` | Validation, publishing, weekly crawler, and weekly Exodus sync |
 | `legacy/` | Frozen English and Chinese components and their SHA-256 checksums |
 | `out/legacy/` | Current `rules/<lang>/general.json`, frozen `components/<lang>/**/*.json`, and `icon/` |
-| `out/v2/` | Uncompressed catalog, rules, components, and icons |
-| `out/release/` | `v2-catalog.json`, `v2-rules.json.gz`, `v2-components.jsonl.gz`, and `v2-icons.zip` |
+| `out/v2/` | Uncompressed catalog, rules, SDKs, components, and icons |
+| `out/release/` | `v2-catalog.json`, `v2-rules.json.gz`, `v2-sdks.json.gz`, `v2-components.jsonl.gz`, and `v2-icons.zip` |
 
 See [the v2 format](schema/v2.md) and [the frozen snapshot](legacy/README.md).
 
@@ -141,10 +142,11 @@ i18n:
 `contributor`, `lastUpdateTime`, `disableEffect`, and Chinese text are
 optional. Use only the fields shown above. Quote `lastUpdateTime` to preserve
 the ISO instant and fractional digits. Use Java identifiers for path segments,
-including `$` for nested classes. The build derives `name` from the path.
-If the SDK specifies `v2RuleId`, the build uses it as `sdkRuleId`. Otherwise,
-it selects the longest case-insensitive literal keyword match, with the
-lowest rule ID breaking ties. With no match, it omits `sdkRuleId`.
+including `$` for nested classes. The build derives `name` from the path. Cross-product shared SDK components omit
+`sdkRuleId`. Otherwise, if the owning SDK product links to a `v2RuleId`, the build
+uses it as `sdkRuleId`; failing that, it selects the longest case-insensitive literal
+keyword match, with the lowest rule ID breaking ties, and omits `sdkRuleId` when no
+keyword matches.
 The v2 client falls back to English separately for each missing translation.
 Explicit empty strings remain empty. Older apps receive the snapshot in
 `legacy/`, which must remain unedited.

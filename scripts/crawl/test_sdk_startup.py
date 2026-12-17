@@ -491,7 +491,6 @@ class SdkStartupReviewTest(FixtureTest):
         ])
         after_compiled = compile_rules(self.root, {1})
         self.assertEqual(after_compiled.payload, before_compiled.payload)
-        self.assertEqual(after_compiled.legacy_payload, before_compiled.legacy_payload)
 
     def test_protected_startup_apply_and_false_positives(self):
         compiled = compile_classes({
@@ -583,7 +582,6 @@ class SdkStartupReviewTest(FixtureTest):
         ])
         after_compiled = compile_rules(self.root, {1})
         self.assertEqual(after_compiled.payload, before_compiled.payload)
-        self.assertEqual(after_compiled.legacy_payload, before_compiled.legacy_payload)
 
     def test_registrar_startup_review_and_proposal_import(self):
         def reg(pkg, cls):
@@ -657,7 +655,7 @@ class SdkStartupReviewTest(FixtureTest):
             "class:sample.sdk.Api", "class:sample.sdk.SdkRegistrar", "method:Lsample/sdk/Api;->init()V", reg_sig,
         ])
         after_compiled = compile_rules(self.root, {1})
-        self.assertEqual((after_compiled.payload, after_compiled.legacy_payload), (before_compiled.payload, before_compiled.legacy_payload))
+        self.assertEqual(after_compiled.payload, before_compiled.payload)
 
 
 if __name__ == "__main__":

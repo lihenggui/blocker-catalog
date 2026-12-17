@@ -79,6 +79,13 @@ class GitHub:
             raise PublishError(f"GitHub release is missing uploaded asset {name}")
         return self.api("GET", f"releases/assets/{asset['id']}", accept="application/octet-stream")
 
+    def main_commit(self):
+        ref = "refs/heads/main"
+        result = self.commands("git", "ls-remote", "--heads", SOURCE_URL, ref,
+                               operation="Read GitHub main head")
+        refs = {name: sha for sha, name in (line.split() for line in result.stdout.decode().splitlines())}
+        return refs.get(ref)
+
     def tag_commit(self, tag):
         ref = f"refs/tags/{tag}"
         result = self.commands("git", "ls-remote", "--tags", SOURCE_URL, ref, f"{ref}^{{}}",

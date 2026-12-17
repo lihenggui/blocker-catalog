@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 sys.dont_write_bytecode = True
 
 from assets import (
-    ASSETS, COMPONENTS, DATA_FILES, MANIFEST, RULES, PublishError, read_manifest, release_notes,
+    ASSETS, COMPONENTS, DATA_FILES, MANIFEST, RULES, SDKS, PublishError, read_manifest, release_notes,
     unpack_data, verify_assets,
 )
 from legacy import publish_legacy
@@ -48,6 +48,9 @@ def publish(root, environ, *, dry_run=False, run=subprocess.run, open_url=None, 
 
     gh_token = environ.get("GH_TOKEN") or environ.get("GITHUB_TOKEN")
     if not dry_run:
+        ref = environ.get("GITHUB_REF")
+        if ref is not None and ref != "refs/heads/main":
+            raise PublishError(f"Publishing requires refs/heads/main, got {ref}")
         for name, value in (("GH_TOKEN", gh_token), ("GITLAB_TOKEN", environ.get("GITLAB_TOKEN")),
                             ("LEGACY_DEPLOY_KEY", environ.get("LEGACY_DEPLOY_KEY")),
                             ("RUNNER_TEMP", environ.get("RUNNER_TEMP"))):
@@ -78,6 +81,13 @@ def publish(root, environ, *, dry_run=False, run=subprocess.run, open_url=None, 
     if dry_run:
         return
 
+    def require_current_main():
+        main_sha = github.main_commit()
+        if main_sha != sha:
+            raise PublishError(f"Source commit {sha} is not the current main tip ({main_sha or 'missing'})")
+
+    require_current_main()
+
     build_release(commands, sequence, sha, commit_time)
     release_sha = sha
     if unchanged:
@@ -93,12 +103,21 @@ def publish(root, environ, *, dry_run=False, run=subprocess.run, open_url=None, 
     if unchanged:
         notes = previous["body"] or ""
     else:
-        old_data = {RULES: b'{"rules":[]}', COMPONENTS: b""}
+        old_data = {RULES: b'{"rules":[]}', SDKS: b'{"sdks":[]}', COMPONENTS: b""}
         if previous:
-            old_data = {name: unpack_data(old_manifest, name, github.download(old_assets, name)) for name in DATA_FILES}
+            old_paths = {entry["path"] for entry in old_manifest["files"]}
+            old_data = {
+                name: (
+                    old_data[name]
+                    if name == SDKS and name not in old_assets and DATA_FILES[SDKS] not in old_paths
+                    else unpack_data(old_manifest, name, github.download(old_assets, name))
+                )
+                for name in DATA_FILES
+            }
         new_data = {name: unpack_data(manifest, name, expected[name]) for name in DATA_FILES}
         notes = release_notes(old_data, new_data)
 
+    require_current_main()
     github.publish(tag, release_sha, notes, releases.get(tag), expected, sequence)
     with TemporaryDirectory(prefix="catalog-publish-", dir=environ["RUNNER_TEMP"]) as directory:
         gitlab = GitLab(commands, environ["GITLAB_TOKEN"], directory, open_url=open_url, now=now)

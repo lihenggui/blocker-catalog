@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event_name == 'workflow_dispatch' || vars.PUBLISH_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PUBLISH_ENABLED == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -34,9 +34,3 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           LEGACY_DEPLOY_KEY: ${{ secrets.LEGACY_DEPLOY_KEY }}
         run: python -B scripts/publish/publish.py
-      - name: Publish SDK catalog
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
-        run: python -B scripts/publish/sdk_channel.py

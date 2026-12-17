@@ -15,7 +15,7 @@ from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request
 
-from assets import ASSETS, COMPONENTS, ICONS, MANIFEST, RULES, PublishError, release_notes, verify_assets
+from assets import ASSETS, COMPONENTS, ICONS, MANIFEST, RULES, SDKS, PublishError, release_notes, verify_assets
 from legacy import BOT_EMAIL, BOT_NAME, GITHUB_HOST_KEY, LEGACY_URL, MIRROR_WORKFLOW
 from providers import GITHUB_REPO, GITLAB_API, GITLAB_PROJECT, SOURCE_URL, GetRedirects
 from publish import publish
@@ -59,21 +59,27 @@ def js(value):
     return json.dumps(value).encode()
 
 
-def make_assets(sequence, sha, commit_time, keyword="old"):
+def make_assets(sequence, sha, commit_time, keyword="old", *, include_sdks=True):
     rules = js({"rules": [{"id": 7, "keywords": [keyword], "i18n": {"en": {"name": "Example SDK"}}}]})
+    sdks = js({"sdks": [{"id": "rule-7", "ruleId": 7, "match": [{"allOf": ["class:example.Sdk"]}]}]})
     components = js({"name": "example.Service", "recommendToBlock": False, "i18n": {"en": {"description": "Service"}}})
     contents = {"components.jsonl": components, "icon/example.svg": b"<svg/>", "rules.json": rules}
+    if include_sdks:
+        contents["sdks.json"] = sdks
     archive = io.BytesIO()
     with zipfile.ZipFile(archive, "w") as icons:
         icons.writestr(zipfile.ZipInfo("icon/example.svg"), contents["icon/example.svg"])
-    return {
+    result = {
         MANIFEST: js({"format": 2, "sequence": sequence, "sourceCommit": sha, "publishedAt": commit_time,
                       "files": [{"path": name, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
-                                for name, data in contents.items()]}),
+                                for name, data in sorted(contents.items())]}),
         RULES: gzip.compress(rules, mtime=0),
         COMPONENTS: gzip.compress(components, mtime=0),
         ICONS: archive.getvalue(),
     }
+    if include_sdks:
+        result[SDKS] = gzip.compress(sdks, mtime=0)
+    return result
 
 
 class Response(io.BytesIO):
@@ -117,6 +123,7 @@ class PublishTests(unittest.TestCase):
         self.bad_legacy = None
         self.legacy_rules = b"[]"
         self.bad_permalink = False
+        self.main_tip = None
         self.output = io.StringIO()
 
     def invoke(self, dry_run=False):
@@ -174,6 +181,12 @@ class PublishTests(unittest.TestCase):
         if git[:3] == ("show", "-s", "--format=%cI"):
             self.assertEqual(git[3], self.env["GITHUB_SHA"])
             return result(b"2026-11-25T12:30:00-08:00")
+        if git[:3] == ("ls-remote", "--heads", SOURCE_URL):
+            if callable(self.main_tip):
+                tip = self.main_tip()
+            else:
+                tip = self.env["GITHUB_SHA"] if self.main_tip is None else self.main_tip
+            return result(f"{tip}\trefs/heads/main\n".encode() if tip else b"")
         if git[:3] == ("ls-remote", "--tags", SOURCE_URL):
             tag = git[3].removeprefix("refs/tags/")
             if tag not in self.github_tags:
@@ -277,7 +290,7 @@ class PublishTests(unittest.TestCase):
             return b"", int(failed)
         if method == "PATCH":
             self.assertEqual(json.loads(payload), {"draft": False, "prerelease": False, "make_latest": "true"})
-            self.assertEqual(set(self.downloads[-4:]), set(ASSETS))
+            self.assertEqual(set(self.downloads[-len(ASSETS):]), set(ASSETS))
             release["draft"] = False
             self.github_tags[tag] = release["target_commitish"]
             return js(release), 0
@@ -362,7 +375,7 @@ class PublishTests(unittest.TestCase):
         self.assertFalse(self.github_releases["catalog-1"]["draft"])
         self.assertNotIn(("github", "POST", "releases"), self.writes)
         self.assertEqual(sum(write[:2] == ("github", "DELETE") for write in self.writes), 1)
-        self.assertEqual(sum(write[:2] == ("github", "POST") for write in self.writes), 3)
+        self.assertEqual(sum(write[:2] == ("github", "POST") for write in self.writes), 4)
         self.assertLess(self.writes.index(("github", "PATCH", "releases/1")), self.writes.index(("gitlab", "push")))
         self.assertLess(self.writes.index(("gitlab", "release", "catalog-1")),
                         self.writes.index(("legacy", "Publish catalog 1")))
@@ -381,7 +394,7 @@ class PublishTests(unittest.TestCase):
         self.unavailable_package = COMPONENTS
         with self.assertRaisesRegex(PublishError, "returned HTTP 502"):
             self.invoke()
-        self.assertEqual(len(self.packages), 2)
+        self.assertEqual(len(self.packages), 3)
         self.assertEqual(self.gitlab_releases, {})
         original_notes = self.github_releases["catalog-1"]["body"]
         self.writes.clear()
@@ -409,6 +422,55 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(release["target_commitish"], NEXT)
         self.assertIn("7 · Example SDK (+ new, − old)", release["body"])
         self.assertEqual(self.gitlab_releases["catalog-2"]["released_at"], "2026-11-25T21:00:00.000001Z")
+
+    def test_given_previous_release_without_sdks_asset_when_published_then_transitions_cleanly_to_unified_catalog(self):
+        old_assets = make_assets(1, SOURCE, COMMIT_TIME, include_sdks=False)
+        self.add_github_release({
+            "tag_name": "catalog-1",
+            "target_commitish": SOURCE,
+            "draft": False,
+            "body": "Initial release",
+        })
+        for name, data in old_assets.items():
+            self.add_github_asset("catalog-1", name, data)
+
+        self.env["GITHUB_SHA"] = NEXT
+        self.invoke()
+        release = self.github_releases["catalog-2"]
+        self.assertFalse(release["draft"])
+        self.assertIn("SDKs added (1)", release["body"])
+        self.assertIn(SDKS, self.github_assets["catalog-2"])
+
+    def test_given_non_main_ref_or_stale_commit_when_publishing_then_rejects_without_writes(self):
+        self.env["GITHUB_REF"] = "refs/heads/feature"
+        with self.assertRaisesRegex(PublishError, "refs/heads/main"):
+            self.invoke()
+        self.assertEqual(self.writes, [])
+
+        self.env["GITHUB_REF"] = "refs/heads/main"
+        self.main_tip = NEXT
+        with self.assertRaisesRegex(PublishError, "not the current main tip"):
+            self.invoke()
+        self.assertEqual(self.writes, [])
+
+        # Even if a draft exists for this commit, a stale rerun must not finalize it after main moved on.
+        self.add_github_release({
+            "tag_name": "catalog-1",
+            "target_commitish": SOURCE,
+            "draft": True,
+            "body": "Stale draft",
+        })
+        with self.assertRaisesRegex(PublishError, "not the current main tip"):
+            self.invoke()
+        self.assertTrue(self.github_releases["catalog-1"]["draft"])
+        self.assertEqual(self.writes, [])
+
+        # If main advances while the release is being built, publication aborts before writing to GitHub.
+        tips = iter([SOURCE, NEXT])
+        self.main_tip = lambda: next(tips)
+        with self.assertRaisesRegex(PublishError, "not the current main tip"):
+            self.invoke()
+        self.assertEqual(self.writes, [])
 
     def test_given_only_legacy_files_changed_when_published_then_only_mirror_refs_and_legacy_are_pushed(self):
         self.invoke()
@@ -470,11 +532,13 @@ class AssetTests(unittest.TestCase):
         before = [
             component("example.Service", False, "old", "2025"),
             component("example.Ad", False, "text", "2025"),
+            component("example.Relinked", False, "text", "2025"),
             component("example.Removed", False, "old", "2025"),
         ]
         after = [
             component("example.Service", False, "new", "2026"),
             component("example.Ad", True, "text", "2025"),
+            {**component("example.Relinked", False, "text", "2025"), "sdkRuleId": 1},
             component("example.Added", False, "text", "2026"),
         ]
         notes = release_notes(
@@ -482,10 +546,13 @@ class AssetTests(unittest.TestCase):
              COMPONENTS: b"\n".join(map(js, before))},
             {RULES: js({"rules": [rule(1, "Renamed", []), rule(2, "New", [str(n) for n in range(10)]),
                                  *(rule(n, "Added", []) for n in range(4, 14))]}),
+             SDKS: js({"sdks": [{"id": "rule-1", "ruleId": 1, "match": [{"allOf": ["class:example.Sdk"]}]}]}),
              COMPONENTS: b"\n".join(map(js, after))},
         )
         for expected in ("Rules added (10)", "2 more", "3 · Removed", "1 · Renamed",
-                         "4 more (10 total)", "− old", "Components removed (1)", "Components added (1)",
+                         "4 more (10 total)", "− old", "SDKs added (1)",
+                         "Components removed (1)", "Components added (1)",
+                         "Component rule links changed (1)",
                          "example.Ad (false → true)", "Text-only changes (1 rules, 1 components)"):
             self.assertIn(expected, notes)
 

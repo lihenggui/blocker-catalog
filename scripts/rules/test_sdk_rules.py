@@ -9,14 +9,15 @@ from sdk_rules import (
     VerifiedSdk,
     canonical_category,
     compile_catalog,
+    compile_products,
     compile_rules,
     group_releases,
     group_sources,
     is_published_module,
     read_evidence,
     read_module,
-    select_published_modules,
     source_refs,
+    verify_compiled_products,
     verify_evidence,
 )
 
@@ -50,7 +51,7 @@ class RuleCompilationTest(unittest.TestCase):
     def evidence_text(self):
         return json_text(group_releases(self.evidence))
 
-    def test_instance_entries_are_omitted_only_from_the_legacy_payload(self):
+    def test_instance_entries_are_preserved_in_compiled_clause(self):
         previous = compile_rules(self.root, {10}).payload
         target = "instance:Lsample/sdk/Api;->start()V"
         self.file.write_text(RULE + f'      - route: deferred\n        entryPoint: "{target}"\n')
@@ -58,14 +59,17 @@ class RuleCompilationTest(unittest.TestCase):
             record["declarations"].insert(1, target)
         write_text(self.proof, self.evidence_text())
         compiled = compile_rules(self.root, {10})
-        self.assertEqual(compiled.legacy_payload, previous)
+        self.assertNotEqual(compiled.payload, previous)
         self.assertIn(target.encode(), compiled.payload)
         self.file.write_text(RULE.replace("method:", "instance:"))
         for record in self.evidence.values():
             record["declarations"][1:] = ["instance:Lsample/sdk/Api;->init(I)V"]
         write_text(self.proof, self.evidence_text())
-        rule = json.loads(compile_rules(self.root, {10}).legacy_payload)["rules"][0]
-        self.assertEqual(rule["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+        sdk = json.loads(compile_rules(self.root, {10}).payload)["sdks"][0]
+        self.assertEqual(sdk["match"], [{
+            "allOf": ["class:sample.sdk.Api"],
+            "initialization": [{"route": "explicit", "entryPoint": "instance:Lsample/sdk/Api;->init(I)V"}],
+        }])
 
     def test_instance_entries_cannot_change_identity_or_be_automatic(self):
         instance = RULE.replace("method:", "instance:")
@@ -75,7 +79,7 @@ class RuleCompilationTest(unittest.TestCase):
             with self.assertRaises(RuleError):
                 read_module(self.file, {10})
 
-    def test_constructor_entries_are_omitted_from_both_projections(self):
+    def test_constructor_entries_are_omitted_from_compiled_payload(self):
         previous = compile_rules(self.root, {10})
         ctor = "constructor:Lsample/sdk/Api;-><init>(Landroid/content/Context;)V"
         self.file.write_text(RULE + f'      - route: explicit\n        entryPoint: "{ctor}"\n')
@@ -84,7 +88,6 @@ class RuleCompilationTest(unittest.TestCase):
         write_text(self.proof, self.evidence_text())
         with_ctor = compile_rules(self.root, {10})
         self.assertEqual(with_ctor.payload, previous.payload)
-        self.assertEqual(with_ctor.legacy_payload, previous.legacy_payload)
 
         inst = "instance:Lsample/sdk/Api;->start()V"
         self.file.write_text(
@@ -96,21 +99,18 @@ class RuleCompilationTest(unittest.TestCase):
             record["declarations"] = sorted([*record["declarations"], inst])
         write_text(self.proof, self.evidence_text())
         compiled = compile_rules(self.root, {10})
-        self.assertEqual(compiled.legacy_payload, previous.legacy_payload)
         self.assertNotIn(b"constructor:", compiled.payload)
-        self.assertNotIn(b"constructor:", compiled.legacy_payload)
         self.assertIn(inst.encode(), compiled.payload)
         self.assertIn(b"method:Lsample/sdk/Api;->init(I)V", compiled.payload)
 
-        # When constructor is the only startup entry, both projections retain identity and drop initialization.
+        # When constructor is the only startup entry, compiled clause retains identity and omits initialization.
         self.file.write_text(RULE.replace("method:Lsample/sdk/Api;->init(I)V", ctor))
         for record in self.evidence.values():
             record["declarations"] = ["class:sample.sdk.Api", ctor]
         write_text(self.proof, self.evidence_text())
         only_ctor = compile_rules(self.root, {10})
-        for raw in (only_ctor.payload, only_ctor.legacy_payload):
-            rule = json.loads(raw)["rules"][0]
-            self.assertEqual(rule["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+        sdk = json.loads(only_ctor.payload)["sdks"][0]
+        self.assertEqual(sdk["match"], [{"allOf": ["class:sample.sdk.Api"]}])
 
     def test_constructor_entries_enforce_route_identity_descriptor_and_evidence_integrity(self):
         ctor = "constructor:Lsample/sdk/Api;-><init>(Landroid/content/Context;)V"
@@ -144,7 +144,7 @@ class RuleCompilationTest(unittest.TestCase):
         with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
             compile_rules(self.root, {10})
 
-    def test_protected_entries_are_omitted_from_both_projections(self):
+    def test_protected_entries_are_omitted_from_compiled_payload(self):
         previous = compile_rules(self.root, {10})
         prot = "protected:Lsample/sdk/Plugin;->onRegistered()V"
         self.file.write_text(RULE + f'      - route: deferred\n        entryPoint: "{prot}"\n')
@@ -153,11 +153,9 @@ class RuleCompilationTest(unittest.TestCase):
         write_text(self.proof, self.evidence_text())
         with_prot = compile_rules(self.root, {10})
         self.assertEqual(with_prot.payload, previous.payload)
-        self.assertEqual(with_prot.legacy_payload, previous.legacy_payload)
         self.assertNotIn(b"protected:", with_prot.payload)
-        self.assertNotIn(b"protected:", with_prot.legacy_payload)
 
-        # When protected is the only startup entry, both projections retain identity and drop initialization.
+        # When protected is the only startup entry, compiled clause retains identity and omits initialization.
         self.file.write_text(
             RULE.replace("route: explicit", "route: deferred").replace("method:Lsample/sdk/Api;->init(I)V", prot)
         )
@@ -165,9 +163,8 @@ class RuleCompilationTest(unittest.TestCase):
             record["declarations"] = ["class:sample.sdk.Api", prot]
         write_text(self.proof, self.evidence_text())
         only_prot = compile_rules(self.root, {10})
-        for raw in (only_prot.payload, only_prot.legacy_payload):
-            rule = json.loads(raw)["rules"][0]
-            self.assertEqual(rule["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+        sdk = json.loads(only_prot.payload)["sdks"][0]
+        self.assertEqual(sdk["match"], [{"allOf": ["class:sample.sdk.Api"]}])
 
     def test_protected_entries_enforce_route_identity_descriptor_and_evidence_integrity(self):
         prot = "protected:Lsample/sdk/Plugin;->onRegistered()V"
@@ -197,7 +194,7 @@ class RuleCompilationTest(unittest.TestCase):
         with self.assertRaisesRegex(RuleError, "outside SDK namespace"):
             compile_rules(self.root, {10})
 
-    def test_registrar_entries_validate_and_omit_from_projections(self):
+    def test_registrar_entries_validate_and_omit_from_compiled_payload(self):
         previous = compile_rules(self.root, {10})
         direct = "registrar:host.pkg.RegistryService:host.pkg.Registrar:sample.sdk.Reg"
         prefixed = "registrar:host.pkg.RegistryService:host.pkg.Registrar:host.pkg.reg:sample.sdk.PrefixedReg"
@@ -209,7 +206,7 @@ class RuleCompilationTest(unittest.TestCase):
             record["declarations"] = sorted([*record["declarations"], "class:sample.sdk.PrefixedReg", "class:sample.sdk.Reg", direct, prefixed])
         write_text(self.proof, self.evidence_text())
         with_reg = compile_rules(self.root, {10})
-        self.assertEqual((with_reg.payload, with_reg.legacy_payload), (previous.payload, previous.legacy_payload))
+        self.assertEqual(with_reg.payload, previous.payload)
 
         auto_rule = RULE.replace("route: explicit", "route: automatic")
         self.file.write_text(auto_rule.replace("method:Lsample/sdk/Api;->init(I)V", prefixed))
@@ -217,8 +214,7 @@ class RuleCompilationTest(unittest.TestCase):
             record["declarations"] = sorted(["class:sample.sdk.Api", "class:sample.sdk.PrefixedReg", prefixed])
         write_text(self.proof, self.evidence_text())
         only_reg = compile_rules(self.root, {10})
-        for raw in (only_reg.payload, only_reg.legacy_payload):
-            self.assertEqual(json.loads(raw)["rules"][0]["variants"]["standard"], {"allOf": ["class:sample.sdk.Api"]})
+        self.assertEqual(json.loads(only_reg.payload)["sdks"][0]["match"], [{"allOf": ["class:sample.sdk.Api"]}])
 
         for invalid in (
             RULE.replace("method:Lsample/sdk/Api;->init(I)V", prefixed),
@@ -319,9 +315,9 @@ class RuleCompilationTest(unittest.TestCase):
             catalog[key] = VerifiedSdk(rule, {}, {f"sample:sdk{i}"})
 
         payload = compile_catalog(catalog).payload
-        self.assertGreater(len(payload), 4 * 1024 * 1024)
-        rules = json.loads(payload)["rules"]
-        self.assertEqual([rule["id"] for rule in rules], sorted(catalog))
+        self.assertGreater(len(payload), 2 * 1024 * 1024)
+        sdks = json.loads(payload)["sdks"]
+        self.assertEqual([sdk["id"] for sdk in sdks], sorted(catalog))
 
     def test_large_rule_preserves_distinct_variants_declarations_and_components(self):
         prefix = "sample." + "a" * 100
@@ -342,15 +338,19 @@ class RuleCompilationTest(unittest.TestCase):
 
     def test_given_new_module_when_rebuilt_and_removed_then_advances_once_per_payload(self):
         compiled = compile_rules(self.root, {10})
-        variant = json.loads(compiled.payload)["rules"][0]["variants"]["standard"]
-        self.assertNotIn("sources", variant)
-        self.assertEqual(variant["allOf"], ["class:sample.sdk.Api"])
-        self.assertEqual(variant["initialization"], [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init(I)V"}])
+        sdk = json.loads(compiled.payload)["sdks"][0]
+        self.assertEqual(sdk["id"], "rule-10")
+        self.assertEqual(sdk["ruleId"], 10)
+        self.assertNotIn("name", sdk)
+        self.assertEqual(sdk["match"], [{
+            "allOf": ["class:sample.sdk.Api"],
+            "initialization": [{"route": "explicit", "entryPoint": "method:Lsample/sdk/Api;->init(I)V"}],
+        }])
         self.file.write_text(RULE.replace('"2.0", "1.0"', '"1.0", "2.0"'))
         self.assertEqual(compile_rules(self.root, {10}), compiled)
         self.file.unlink()
         self.proof.unlink()
-        self.assertEqual(json.loads(compile_rules(self.root, {10}).payload), {"rules": []})
+        self.assertEqual(json.loads(compile_rules(self.root, {10}).payload), {"sdks": []})
 
     def test_given_component_collision_when_compiling_then_respects_manual_overrides_and_rejects_double_ownership(self):
         self.file.write_text(RULE + """
@@ -373,7 +373,7 @@ components:
         with self.assertRaisesRegex(RuleError, "Multiple SDK owners"):
             compile_rules(self.root, {10})
 
-    def test_shared_components_need_independent_rules_and_matching_types(self):
+    def test_shared_components_promote_within_same_product_and_stay_shared_across_products(self):
         target = "component:service:sample.sdk.Events"
         source = RULE + "sharedComponents: [sample.sdk.Events]\n"
         self.file.write_text(source)
@@ -389,17 +389,29 @@ components:
         def other(text):
             return text.replace("example.metrics", "other.metrics").replace("sample:sdk", "sample:other").replace("Api", "Other")
 
+        # Two modules under the SAME v2RuleId aggregate into one product, promoting the component to exclusive.
         second = self.file.with_name("other.metrics.yaml")
         proof = self.proof.with_name("other.metrics.json")
         second.write_text(other(source))
         proof.write_text(other(self.evidence_text()))
-        result = compile_rules(self.root, {10})
-        self.assertEqual(result.links, {})
-        self.assertEqual(result.components, {})
-        self.assertNotIn(b"sharedComponents", result.legacy_payload)
-        for rule in json.loads(result.payload)["rules"]:
-            self.assertEqual(rule["sharedComponents"], [target])
-            self.assertNotIn("components", rule)
+        same_product = compile_rules(self.root, {10})
+        self.assertEqual(same_product.links, {"sample.sdk.Events": 10})
+        self.assertEqual(same_product.shared_components, set())
+        self.assertEqual(same_product.components, {})
+        sdk, = json.loads(same_product.payload)["sdks"]
+        self.assertEqual(sdk["id"], "rule-10")
+        self.assertEqual(sdk["components"], [target])
+        self.assertNotIn("sharedComponents", sdk)
+
+        # Two modules in DIFFERENT products keep the component shared and unlinked in components.jsonl.
+        second.write_text(other(source).replace("v2RuleId: 10\n", ""))
+        cross_product = compile_rules(self.root, {10})
+        self.assertEqual(cross_product.links, {})
+        self.assertEqual(cross_product.shared_components, {"sample.sdk.Events"})
+        for sdk in json.loads(cross_product.payload)["sdks"]:
+            self.assertEqual(sdk["sharedComponents"], [target])
+            self.assertNotIn("components", sdk)
+
         proof.write_text(other(self.evidence_text()).replace("service:", "receiver:"))
         with self.assertRaisesRegex(RuleError, "Unconfirmed shared component"):
             compile_rules(self.root, {10})
@@ -436,7 +448,6 @@ components:
         compiled = compile_rules(self.root, {10})
         self.assertIn(b"sample/client/Api", compiled.payload)
         self.assertNotIn(b"additionalPackages", compiled.payload)
-        self.assertNotIn(b"additionalPackages", compiled.legacy_payload)
 
     def test_additional_packages_cannot_supply_identity_or_platform_classes(self):
         for package in ("other.api", "android.app"):
@@ -629,7 +640,7 @@ variants:
             for record in self.evidence.values():
                 record["declarations"] = sorted([*record["declarations"], "class:sample.sdk.Auto"])
             self.proof.write_text(self.evidence_text())
-            compiled = json.loads(compile_rules(self.root, {10}).payload)["rules"][0]["variants"]["standard"]
+            compiled = json.loads(compile_rules(self.root, {10}).payload)["sdks"][0]["match"][0]
             self.assertEqual(compiled["allOf"], ["class:sample.sdk.Api"])
             self.assertEqual(len(compiled["initialization"]), 2)
             self.file.write_text(source + f"      - route: automatic\n        entryPoint: '{target}'\n")
@@ -710,10 +721,8 @@ variants:
         write_text(self.proof.with_name("example.uikit.json"), json_text(group_releases(dev_evidence)))
 
         compiled = compile_rules(self.root, {10})
-        v2_ids = [rule["id"] for rule in json.loads(compiled.payload)["rules"]]
-        v1_ids = [rule["id"] for rule in json.loads(compiled.legacy_payload)["rules"]]
-        self.assertEqual(v2_ids, ["example.metrics"])
-        self.assertEqual(v1_ids, ["example.metrics"])
+        sdk_ids = [sdk["id"] for sdk in json.loads(compiled.payload)["sdks"]]
+        self.assertEqual(sdk_ids, ["rule-10"])
         self.assertIn("dev.ui.HelperActivity", compiled.components)
 
         # Invalid evidence in an excluded developer library must still fail compilation.
@@ -722,7 +731,7 @@ variants:
         with self.assertRaisesRegex(RuleError, "recheck"):
             compile_rules(self.root, {10})
 
-    def test_given_excluded_category_with_v2_link_or_capability_when_compiled_then_publishes_with_expected_v1_v2_categories(self):
+    def test_given_excluded_category_with_v2_link_or_capability_when_compiled_then_publishes_product_records(self):
         def make_sdk(sdk_id, category, **extra):
             rule = {
                 "id": sdk_id,
@@ -749,49 +758,161 @@ variants:
             "sample.camera": make_sdk("sample.camera", "camera-tracking"),
         }
         compiled = compile_catalog(catalog)
-        v2_rules = {rule["id"]: rule for rule in json.loads(compiled.payload)["rules"]}
-        v1_rules = {rule["id"]: rule for rule in json.loads(compiled.legacy_payload)["rules"]}
+        sdks = {sdk["id"]: sdk for sdk in json.loads(compiled.payload)["sdks"]}
 
-        self.assertEqual(set(v2_rules), {"sample.linked", "sample.measured", "sample.tracked"})
-        self.assertEqual(set(v1_rules), {"sample.linked", "sample.measured", "sample.tracked"})
-        self.assertEqual(v2_rules["sample.linked"]["category"], "other")
-        self.assertEqual(v2_rules["sample.measured"]["category"], "advertising")
-        self.assertNotIn("capabilities", v2_rules["sample.measured"])
-        self.assertEqual(v2_rules["sample.tracked"]["category"], "analytics")
-        # Legacy v1 keeps capability-independent categories.
-        self.assertEqual(v1_rules["sample.measured"]["category"], "other")
-        self.assertEqual(v1_rules["sample.tracked"]["category"], "other")
+        self.assertEqual(set(sdks), {"rule-10", "sample.measured", "sample.tracked"})
+        self.assertEqual(sdks["rule-10"]["ruleId"], 10)
+        self.assertNotIn("name", sdks["rule-10"])
+        self.assertEqual(sdks["sample.measured"]["name"], "sample.measured")
+        self.assertNotIn("ruleId", sdks["sample.measured"])
+        for sdk in sdks.values():
+            self.assertNotIn("capabilities", sdk)
+            self.assertNotIn("category", sdk)
 
-    def test_given_shared_component_chains_when_selecting_then_keeps_transitive_co_owners_and_drops_excluded_groups(self):
-        ad_sdk = {
-            "id": "example.ad",
-            "category": "advertising",
-            "sharedComponents": ["component:receiver:shared.pkg.First"],
-        }
-        bridge_sdk = {
-            "id": "example.bridge",
-            "category": "utilities",
-            "sharedComponents": [
-                "component:receiver:shared.pkg.First",
-                "component:service:shared.pkg.Second",
-            ],
-        }
-        tail_sdk = {
-            "id": "example.tail",
-            "category": "ui",
-            "sharedComponents": ["component:service:shared.pkg.Second"],
-        }
-        hidden_one = {
-            "id": "example.hidden.one",
-            "category": "ui",
-            "sharedComponents": ["component:service:shared.pkg.Hidden"],
-        }
-        hidden_two = {
-            "id": "example.hidden.two",
-            "category": "utilities",
-            "sharedComponents": ["component:service:shared.pkg.Hidden"],
-        }
+    def test_given_shared_component_chains_when_compiling_products_then_keeps_transitive_co_owners_and_drops_excluded_groups(self):
+        def mod(sdk_id, category, shared):
+            return {
+                "id": sdk_id,
+                "name": sdk_id,
+                "category": category,
+                "variants": {"standard": {"allOf": [f"class:sample.{sdk_id.replace('.', '_')}.Api"]}},
+                "sharedComponents": shared,
+            }
+
+        ad_sdk = mod("example.ad", "advertising", ["component:receiver:shared.pkg.First"])
+        bridge_sdk = mod(
+            "example.bridge",
+            "utilities",
+            ["component:receiver:shared.pkg.First", "component:service:shared.pkg.Second"],
+        )
+        tail_sdk = mod("example.tail", "ui", ["component:service:shared.pkg.Second"])
+        hidden_one = mod("example.hidden.one", "ui", ["component:service:shared.pkg.Hidden"])
+        hidden_two = mod("example.hidden.two", "utilities", ["component:service:shared.pkg.Hidden"])
         self.assertTrue(is_published_module(ad_sdk))
         self.assertFalse(is_published_module(bridge_sdk))
-        selected = select_published_modules([ad_sdk, bridge_sdk, tail_sdk, hidden_one, hidden_two])
-        self.assertEqual([item["id"] for item in selected], ["example.ad", "example.bridge", "example.tail"])
+        products, _, cross_shared = compile_products([ad_sdk, bridge_sdk, tail_sdk, hidden_one, hidden_two])
+        self.assertEqual([item["id"] for item in products], ["example.ad", "example.bridge", "example.tail"])
+        self.assertEqual(cross_shared, {"shared.pkg.First", "shared.pkg.Second", "shared.pkg.Hidden"})
+
+    def test_given_product_clauses_when_aggregating_then_dedups_same_allof_preserves_scope_and_rejects_route_conflict(self):
+        # End-to-end through compile_catalog: two variants in one module sharing allOf merge their
+        # initialization while a stronger clause keeps its own initialization, and a second module
+        # under the same v2RuleId aggregates into the same product deterministically regardless of order.
+        mod_a = VerifiedSdk({
+            "id": "vendor.core",
+            "name": "Vendor Core",
+            "category": "advertising",
+            "v2RuleId": 42,
+            "variants": {
+                "v1": {
+                    "allOf": ["class:vendor.Core"],
+                    "initialization": [{"route": "explicit", "entryPoint": "method:Lvendor/Core;->initV1()V"}],
+                },
+                "v1b": {
+                    "allOf": ["class:vendor.Core"],
+                    "initialization": [{"route": "deferred", "entryPoint": "instance:Lvendor/Core;->start()V"}],
+                },
+                "v2": {
+                    "allOf": ["class:vendor.Core", "class:vendor.Strong"],
+                    "initialization": [{"route": "explicit", "entryPoint": "method:Lvendor/Strong;->initV2()V"}],
+                },
+            },
+        }, {}, {"vendor:core"})
+        mod_b = VerifiedSdk({
+            "id": "vendor.extra",
+            "name": "Vendor Extra",
+            "category": "advertising",
+            "v2RuleId": 42,
+            "variants": {
+                "extra": {
+                    "allOf": ["class:vendor.Extra"],
+                    "initialization": [{"route": "explicit", "entryPoint": "method:Lvendor/Extra;->init()V"}],
+                },
+            },
+        }, {}, {"vendor:extra"})
+        forward = compile_catalog({"vendor.core": mod_a, "vendor.extra": mod_b})
+        reverse = compile_catalog({"vendor.extra": mod_b, "vendor.core": mod_a})
+        self.assertEqual(forward.payload, reverse.payload)
+        self.assertEqual(forward.sdk_count, 1)
+        product, = json.loads(forward.payload)["sdks"]
+        self.assertEqual(product["id"], "rule-42")
+        self.assertEqual(product["match"], [
+            {
+                "allOf": ["class:vendor.Core"],
+                "initialization": [
+                    {"route": "deferred", "entryPoint": "instance:Lvendor/Core;->start()V"},
+                    {"route": "explicit", "entryPoint": "method:Lvendor/Core;->initV1()V"},
+                ],
+            },
+            {
+                "allOf": ["class:vendor.Core", "class:vendor.Strong"],
+                "initialization": [
+                    {"route": "explicit", "entryPoint": "method:Lvendor/Strong;->initV2()V"},
+                ],
+            },
+            {
+                "allOf": ["class:vendor.Extra"],
+                "initialization": [
+                    {"route": "explicit", "entryPoint": "method:Lvendor/Extra;->init()V"},
+                ],
+            },
+        ])
+
+        # Conflicting startup route for the same entryPoint under identical allOf fails compilation.
+        conflicting = VerifiedSdk({
+            **mod_a.rule,
+            "variants": {
+                "v1": mod_a.rule["variants"]["v1"],
+                "v1_conflict": {
+                    "allOf": ["class:vendor.Core"],
+                    "initialization": [{"route": "deferred", "entryPoint": "method:Lvendor/Core;->initV1()V"}],
+                },
+            },
+        }, {}, {"vendor:core"})
+        with self.assertRaisesRegex(RuleError, "conflicting startup route"):
+            compile_catalog({"vendor.core": conflicting})
+
+    def test_given_reserved_product_id_or_invalid_compiled_products_when_verified_then_rejected(self):
+        reserved = RULE.replace("example.metrics", "rule-42").replace("v2RuleId: 10\n", "")
+        reserved_file = self.file.with_name("rule-42.yaml")
+        reserved_file.write_text(reserved)
+        with self.assertRaisesRegex(RuleError, "reserved product ID"):
+            read_module(reserved_file, {10, 42})
+
+        cases = [
+            (
+                "reserved unlinked id",
+                [{"id": "rule-42", "name": "Fake", "match": [{"allOf": ["class:sample.Sdk"]}]}],
+                "reserved product ID",
+            ),
+            (
+                "conflicting exclusive component kinds",
+                [{
+                    "id": "sample.sdk",
+                    "name": "Sample",
+                    "match": [{"allOf": ["class:sample.Sdk"]}],
+                    "components": ["component:activity:sample.Svc", "component:service:sample.Svc"],
+                }],
+                "duplicate exclusive component class",
+            ),
+            (
+                "platform identity class",
+                [{"id": "sample.sdk", "name": "Sample", "match": [{"allOf": ["class:android.app.Activity"]}]}],
+                "platform identity signal",
+            ),
+            (
+                "platform initialization method",
+                [{
+                    "id": "sample.sdk",
+                    "name": "Sample",
+                    "match": [{
+                        "allOf": ["class:sample.Sdk"],
+                        "initialization": [{"route": "explicit", "entryPoint": "method:Ljava/lang/System;->gc()V"}],
+                    }],
+                }],
+                "platform initialization owner",
+            ),
+        ]
+        for label, products, pattern in cases:
+            with self.subTest(case=label), self.assertRaisesRegex(RuleError, pattern):
+                verify_compiled_products(products)

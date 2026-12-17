@@ -25,8 +25,8 @@ from rulelib import (
 from sdk_rules import compile_rules
 
 DEFAULT_PUBLISHED_AT = "1970-01-01T00:00:00Z"
-OUTPUT_GROUPS = ("legacy", "v2", "release", "sdk")
-RETIRED_GROUPS = ("rules", "components", "component-details", "icon")
+OUTPUT_GROUPS = ("legacy", "v2", "release")
+RETIRED_GROUPS = ("rules", "components", "component-details", "icon", "sdk")
 COPY_DIRECTORIES = ("legacy/components", "legacy/icon", "v2/icon")
 
 
@@ -85,13 +85,13 @@ def prepare_outputs(root):
     rules = [render_v2_rule(rule, trackers) for _, rule in sources]
     sdks = compile_rules(root, {row["id"] for row in rules})
     sources = sdks.merge_components(load_component_sources(root))
-    components = render_v2_components(sources, legacy_rules["en"], sdks.links)
+    components = render_v2_components(sources, legacy_rules["en"], sdks.links, sdks.shared_components)
     icons = read_files(root / "data/icons", "icon/")
     check_rule_icons(rules, icons)
     frozen = frozen_components(root)
     for warning in warnings:
         print(f"WARNING: {warning}", file=sys.stderr)
-    return legacy_rules, frozen, rules, components, icons, {"rules.json": sdks.payload, "rules-v1.json": sdks.legacy_payload}
+    return legacy_rules, frozen, rules, sdks, components, icons
 
 
 def gzip_bytes(data):
@@ -112,8 +112,12 @@ def zip_icons(icons):
     return buffer.getvalue()
 
 
-def catalog_files(rules, components, icons, sequence, source_commit, published_at):
-    files = {"rules.json": json_text({"rules": rules}).encode("utf-8"), **icons}
+def catalog_files(rules, sdks_payload, components, icons, sequence, source_commit, published_at):
+    files = {
+        "rules.json": json_text({"rules": rules}).encode("utf-8"),
+        "sdks.json": sdks_payload,
+        **icons,
+    }
     files["components.jsonl"] = "".join(
         json.dumps(component, ensure_ascii=False, separators=(",", ":")) + "\n"
         for component in components
@@ -132,6 +136,7 @@ def release_files(v2):
     return {
         "v2-catalog.json": v2["catalog.json"],
         "v2-rules.json.gz": gzip_bytes(v2["rules.json"]),
+        "v2-sdks.json.gz": gzip_bytes(v2["sdks.json"]),
         "v2-components.jsonl.gz": gzip_bytes(v2["components.jsonl"]),
         "v2-icons.zip": zip_icons({path: data for path, data in v2.items() if path.startswith("icon/")}),
     }
@@ -182,18 +187,18 @@ def build(root=ROOT, check=False, *, output_dir=None, sequence=0, source_commit=
         raise RuleError("sourceCommit must be a string")
     root = Path(root)
     output_dir = root / "out" if output_dir is None else Path(output_dir)
-    legacy_rules, frozen, rules, components, icons, sdk_files = prepare_outputs(root)
+    legacy_rules, frozen, rules, sdks, components, icons = prepare_outputs(root)
     legacy = {f"rules/{lang}/general.json": json_text(data).encode("utf-8")
               for lang, data in legacy_rules.items()}
-    v2 = catalog_files(rules, components, icons, sequence, source_commit, published_at)
+    v2 = catalog_files(rules, sdks.payload, components, icons, sequence, source_commit, published_at)
     if manifest_only:
         print(v2["catalog.json"].decode("utf-8"), end="")
         return legacy_rules
     outputs = {f"{group}/{path}": data for group, files in (
-        ("legacy", legacy | frozen | icons), ("v2", v2), ("release", release_files(v2)), ("sdk", sdk_files)
+        ("legacy", legacy | frozen | icons), ("v2", v2), ("release", release_files(v2))
     ) for path, data in files.items()}
     update_outputs(output_dir, outputs, check)
-    print(f"{'Checked' if check else 'Built'} {len(rules)} rules, {len(components)} v2 components, "
+    print(f"{'Checked' if check else 'Built'} {len(rules)} rules, {sdks.sdk_count} SDKs, {len(components)} v2 components, "
           f"and {len(frozen)} frozen component files")
     return legacy_rules
 

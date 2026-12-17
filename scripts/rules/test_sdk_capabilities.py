@@ -78,7 +78,7 @@ class SdkCapabilityTests(unittest.TestCase):
         write_text(proof_path, json_text(group_releases(records)))
         return rule_path, proof_path, records
 
-    def test_capabilities_project_deduplicate_and_preserve_v1_bytes(self):
+    def test_capabilities_validate_evidence_and_omit_from_compiled_sdks(self):
         write_text(self.root / "data/components/sample/sdk/Shared.yaml", "i18n: {en: {description: Shared}}")
         def init_for(cls):
             return [entry("explicit", f"method:{call(cls, 'init(I)V')}"),
@@ -118,15 +118,11 @@ class SdkCapabilityTests(unittest.TestCase):
         self.assertEqual(read_evidence(proof), records)
 
         after = compile_rules(self.root, {10})
-        self.assertEqual(after.legacy_payload, before.legacy_payload)
-        self.assertNotEqual(after.payload, before.payload)
-        self.assertNotIn(b"capabilities", after.legacy_payload)
-        rules = {row["id"]: row for row in json.loads(after.payload)["rules"]}
-        self.assertNotIn("capabilities", rules["other.metrics"])
-        self.assertEqual(rules["example.metrics"]["capabilities"], [
-            cap("ads", "AdLoader"), cap("ads", "AdLoader", "Mediation"), cap("tracking", "Fingerprint"),
-            cap("tracking", "Profile"), cap("tracking", "Replay"), cap("tracking", "Tracker"),
-        ])
+        self.assertEqual(after.payload, before.payload)
+        self.assertNotIn(b"capabilities", after.payload)
+        sdks = {row["id"]: row for row in json.loads(after.payload)["sdks"]}
+        self.assertEqual(set(sdks), {"rule-10"})
+        self.assertNotIn("capabilities", sdks["rule-10"])
 
     def test_ad_measurement_requires_evidence_omits_filter_and_enforces_ownership(self):
         self.write_sdk()
@@ -138,8 +134,8 @@ class SdkCapabilityTests(unittest.TestCase):
         self.write_sdk(capabilities=[cap("ad-measurement", "Measure")], behaviors={"1.0": proof, "2.0": proof})
         after = compile_rules(self.root, {10})
         self.assertIsNone(CAPABILITY_FILTERS["ad-measurement"])
-        self.assertEqual((after.legacy_payload, after.payload), (before.legacy_payload, before.payload))
-        self.assertNotIn("capabilities", json.loads(after.payload)["rules"][0])
+        self.assertEqual(after.payload, before.payload)
+        self.assertNotIn("capabilities", json.loads(after.payload)["sdks"][0])
 
         self.write_sdk("other.metrics", "sample:other", all_of=["class:sample.sdk.Measure"],
                        init=[entry("explicit", f"method:{call('Measure', 'init(I)V')}")])
@@ -242,7 +238,7 @@ class SdkCapabilityTests(unittest.TestCase):
                 self.write_sdk(capabilities=[cap("ad-serving", marker)], behaviors={"1.0": behavior({marker: None}), "2.0": present}, **kwargs)
                 self.assert_compile_error("contradictory class evidence")
                 self.write_sdk(capabilities=[cap("ad-serving", marker)], behaviors={"1.0": present, "2.0": present}, **kwargs)
-                self.assertEqual(json.loads(compile_rules(self.root, {10}).payload)["rules"][0]["capabilities"], [cap("ads", marker)])
+                self.assertEqual(json.loads(compile_rules(self.root, {10}).payload)["sdks"][0]["id"], "rule-10")
 
     def test_capability_namespace_and_exclusive_ownership(self):
         for bad_class, extra in (
@@ -261,8 +257,9 @@ class SdkCapabilityTests(unittest.TestCase):
         self.write_sdk(extra_packages=["other.pkg"], capabilities=[cap("ad-serving", "other.pkg.Ad")],
                        behaviors={"1.0": extra_proof, "2.0": extra_proof})
         compiled = compile_rules(self.root, {10})
-        self.assertEqual(json.loads(compiled.payload)["rules"][0]["capabilities"], [cap("ads", "other.pkg.Ad")])
-        self.assertNotIn(b"additionalPackages", compiled.payload + compiled.legacy_payload)
+        self.assertEqual(json.loads(compiled.payload)["sdks"][0]["id"], "rule-10")
+        self.assertNotIn(b"additionalPackages", compiled.payload)
+        self.assertNotIn(b"capabilities", compiled.payload)
 
         ad_proof = behavior({"Ad": "a" * 64}, path_entry("ad-serving", call("Ad")))
         self.write_sdk(extra_packages=["other.pkg"], capabilities=[cap("ad-serving", "Ad")],

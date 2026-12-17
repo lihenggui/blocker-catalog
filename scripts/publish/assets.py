@@ -9,15 +9,17 @@ from collections import Counter
 
 MANIFEST = "v2-catalog.json"
 RULES = "v2-rules.json.gz"
+SDKS = "v2-sdks.json.gz"
 COMPONENTS = "v2-components.jsonl.gz"
 ICONS = "v2-icons.zip"
 ASSETS = {
     MANIFEST: "application/json",
     RULES: "application/gzip",
+    SDKS: "application/gzip",
     COMPONENTS: "application/gzip",
     ICONS: "application/zip",
 }
-DATA_FILES = {RULES: "rules.json", COMPONENTS: "components.jsonl"}
+DATA_FILES = {RULES: "rules.json", SDKS: "sdks.json", COMPONENTS: "components.jsonl"}
 LIST_LIMIT = 8
 KEYWORD_LIMIT = 6
 
@@ -97,6 +99,8 @@ def text_only(before, after, metadata=()):
 def release_notes(old_data, new_data):
     old_rules, new_rules = ({row["id"]: row for row in json.loads(data[RULES])["rules"]}
                             for data in (old_data, new_data))
+    old_sdks = {row["id"]: row for row in json.loads(old_data.get(SDKS, b'{"sdks":[]}'))["sdks"]}
+    new_sdks = {row["id"]: row for row in json.loads(new_data[SDKS])["sdks"]}
     old_components, new_components = (
         {row["name"]: row for row in map(json.loads, data[COMPONENTS].splitlines())}
         for data in (old_data, new_data)
@@ -115,6 +119,7 @@ def release_notes(old_data, new_data):
         rule_text += text_only(before, after)
 
     recommendations = []
+    relinked_components = 0
     component_text = 0
     for name in sorted(old_components.keys() & new_components.keys()):
         before, after = old_components[name], new_components[name]
@@ -123,14 +128,25 @@ def release_notes(old_data, new_data):
                 f"{markdown(name)} ({str(before['recommendToBlock']).lower()} → "
                 f"{str(after['recommendToBlock']).lower()})"
             )
+        if before.get("sdkRuleId") != after.get("sdkRuleId"):
+            relinked_components += 1
         component_text += text_only(before, after, metadata=("updatedAt", "contributor"))
 
+    changed_sdks = [
+        key for key in sorted(old_sdks.keys() & new_sdks.keys())
+        if old_sdks[key] != new_sdks[key]
+    ]
     lines = ["## Catalog changes", ""]
     lines += summarize("Rules added", [rule_label(new_rules[key]) for key in sorted(new_rules.keys() - old_rules.keys())])
     lines += summarize("Rules removed", [rule_label(old_rules[key]) for key in sorted(old_rules.keys() - new_rules.keys())])
     lines += summarize("Rules changed", changed_rules)
+    lines += [f"- SDKs added ({len(new_sdks.keys() - old_sdks.keys())})",
+              f"- SDKs removed ({len(old_sdks.keys() - new_sdks.keys())})",
+              f"- SDKs changed ({len(changed_sdks)})"]
     lines += [f"- Components added ({len(new_components.keys() - old_components.keys())})",
               f"- Components removed ({len(old_components.keys() - new_components.keys())})"]
+    if relinked_components:
+        lines.append(f"- Component rule links changed ({relinked_components})")
     lines += summarize("Blocking recommendations changed", recommendations)
     lines.append(f"- Text-only changes ({rule_text} rules, {component_text} components)")
     return "\n".join(lines) + "\n"
