@@ -11,6 +11,28 @@
         "component:activity:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity",
         "component:activity:com.miui.zeus.mimo.sdk.view.WebViewActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity": "64e707b4915a118aabd8bc9ddaa7b4751fb02dcc221407d888d106ee267f6f71"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/miui/zeus/mimo/sdk/ad/reward/RewardVideoAdActivity;->onResume()V",
+              "Lcom/miui/zeus/mimo/sdk/ad/reward/RewardVideoAdActivity;->a(Lcom/miui/zeus/mimo/sdk/utils/analytics/a;)V",
+              "Lcom/miui/zeus/mimo/sdk/tracker/a;->a(Lcom/miui/zeus/mimo/sdk/utils/analytics/a;Lcom/miui/zeus/mimo/sdk/server/api/c;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/miui/zeus/mimo/sdk/ad/reward/RewardVideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+              "Lcom/miui/zeus/mimo/sdk/video/a;->setAdInfo(Lcom/miui/zeus/mimo/sdk/server/api/c;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "2.1.0": "f432f3d1b7ec1f715f8484aa2753007535d9431b14a4d09602c8fc0db60e7cd2"
       }
@@ -28,6 +50,28 @@
         "component:activity:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivityNew",
         "component:activity:com.miui.zeus.mimo.sdk.view.WebViewActivity"
       ],
+      "behavior": {
+        "classes": {
+          "com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity": "a33b0afd974431c2f34db76b9d48286f5a2f27807510b6c918c9d91ed95e8b73"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/miui/zeus/mimo/sdk/ad/reward/RewardVideoAdActivity;->onResume()V",
+              "Lcom/miui/zeus/mimo/sdk/ad/reward/RewardVideoAdActivity;->a(Lcom/miui/zeus/mimo/sdk/utils/analytics/AdEvent;)V",
+              "Lb/a/a/a/a/m/a;->a(Lcom/miui/zeus/mimo/sdk/utils/analytics/AdEvent;Lcom/miui/zeus/mimo/sdk/server/api/BaseAdInfo;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/miui/zeus/mimo/sdk/ad/reward/RewardVideoAdActivity;->onCreate(Landroid/os/Bundle;)V",
+              "Lb/a/a/a/a/o/a;->setAdInfo(Lcom/miui/zeus/mimo/sdk/server/api/BaseAdInfo;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "5.2.1": "9f885e8ca67b7f5e5cf6de81d4472605eb00d440538a662b5af3f0f9c90b0d3b"
       }

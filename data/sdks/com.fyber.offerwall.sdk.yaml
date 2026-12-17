@@ -1,6 +1,13 @@
 id: com.fyber.offerwall.sdk
 name: Fyber
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.fyber.ads.ofw.OfferWallActivity
+- kind: audience-profiling
+  allOf:
+  - class:com.fyber.user.User
 v2RuleId: 130
 components:
   com.fyber.ads.ofw.OfferWallActivity: null

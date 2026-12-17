@@ -1,6 +1,13 @@
 id: com.startapp.inapp.sdk
 name: Start.io Ads
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.startapp.sdk.adsbase.StartAppAd
+- kind: ad-serving
+  allOf:
+  - class:com.startapp.sdk.adsbase.StartAppAd
 additionalPackages:
 - com.startapp.sdk.ads.interstitials
 - com.startapp.sdk.ads.list3d

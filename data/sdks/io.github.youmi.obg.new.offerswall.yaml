@@ -1,6 +1,16 @@
 id: io.github.youmi.obg.new.offerswall
 name: Youmi Offers Wall
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:net.youmi.overseas.offers.mvp.ui.fragment.YoumiTaskListFragment
+- kind: attribution
+  allOf:
+  - class:net.youmi.overseas.offers.mvp.ui.activity.YoumiTaskDetailActivity
+- kind: behavior-analytics
+  allOf:
+  - class:net.youmi.overseas.offers.mvp.ui.activity.YoumiTaskDetailActivity
 v2RuleId: 481
 components:
   net.youmi.overseas.offers.background.receiver.PackageReceiver: null

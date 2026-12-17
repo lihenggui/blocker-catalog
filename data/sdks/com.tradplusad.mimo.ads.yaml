@@ -1,6 +1,13 @@
 id: com.tradplusad.mimo.ads
 name: MiMo SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity
+- kind: ad-serving
+  allOf:
+  - class:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity
 v2RuleId: 462
 components:
   com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity: null
