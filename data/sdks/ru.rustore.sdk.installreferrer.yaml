@@ -1,6 +1,10 @@
 id: ru.rustore.sdk.installreferrer
 name: RuStore Install Referrer
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:ru.rustore.sdk.install.referrer.internal.h1
 components:
   ru.rustore.sdk.install.referrer.InstallReferrerContentProvider: null
   ru.rustore.sdk.install.referrer.internal.presentation.FsaEventSenderJobService: null

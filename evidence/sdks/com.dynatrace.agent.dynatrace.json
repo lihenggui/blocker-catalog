@@ -9,6 +9,20 @@
         "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;)I",
         "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;[Ljavax/net/ssl/KeyManager;)I"
       ],
+      "behavior": {
+        "classes": {
+          "com.dynatrace.android.agent.CommunicationManager": "b73112401e432714029afbe877c357b12e71084d47b471dd05a0db276dbca54a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/dynatrace/android/agent/CommunicationManager;->handleSendEvents(Lcom/dynatrace/android/agent/comm/MonitoringDataPacket;)Z",
+              "Lcom/dynatrace/android/agent/comm/RequestExecutor;->sendData(Ljava/lang/String;)Lcom/dynatrace/android/agent/comm/ConfigResponse;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "7.1.0.2114": "744b1902e191981465a82ec54b8bd8a648cf1fd850144632b28e5c361f6b9e20"
       }
@@ -22,6 +36,20 @@
         "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Application;Lcom/dynatrace/android/agent/conf/Configuration;)V",
         "method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.dynatrace.android.agent.CommunicationManager": "432cddf82e6dfb6defecb9a99a56f8a11b73994938b4ab50756b6e935b9b070b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/dynatrace/android/agent/CommunicationManager;->handleSendEvents(Lcom/dynatrace/android/agent/conf/ServerConfiguration;Lcom/dynatrace/android/agent/comm/MonitoringDataPacket;IZJIZ)Z",
+              "Lcom/dynatrace/android/agent/comm/RequestExecutor;->sendData(Lcom/dynatrace/android/agent/conf/ServerConfiguration;Ljava/lang/String;IJIZ)Lcom/dynatrace/android/agent/conf/ServerConfiguration;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "8.315.1.1005": "ec59ae40a3793e0f53b9f077cddaf7df470660f9c3a456a0baa56c0bcba1ee84"
       }

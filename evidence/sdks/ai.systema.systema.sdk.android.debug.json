@@ -8,6 +8,20 @@
         "class:ai.systema.configuration.SystemaSDK",
         "instance:Lai/systema/client/SystemaAI;->initialize(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
       ],
+      "behavior": {
+        "classes": {
+          "ai.systema.endpoint.internal.EndpointTrackerImpl": "a0da0ce5a38fd3cd2126afafb964792ec058ee57acb1d080c27edde783eea59e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lai/systema/endpoint/internal/EndpointTrackerImpl;->sendPageViewEvent(Lai/systema/model/tracker/view/PageViewEvent;Lai/systema/connection/RequestOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lio/ktor/client/statement/HttpStatement;->execute(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.0-alpha": "387c09aa6bb4759a3b68e5264ce917fe3d4167daf1a4b63d59a63ad4d912551c"
       }

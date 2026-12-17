@@ -1,6 +1,10 @@
 id: com.dynatrace.agent.dynatrace
 name: Dynatrace
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.dynatrace.android.agent.CommunicationManager
 variants:
   api-5191151bbd:
     sources:

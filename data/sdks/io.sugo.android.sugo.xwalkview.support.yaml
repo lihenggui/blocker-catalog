@@ -1,6 +1,14 @@
 id: io.sugo.android.sugo.xwalkview.support
 name: Sugo XWalkView Support
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.sugo.android.xwalk.SugoXWalkViewEventListener
+- kind: session-replay
+  allOf:
+  - class:io.sugo.android.xwalk.SugoXWalkViewSupport
+  - class:io.sugo.android.xwalk.SugoXWalkViewSupport$1
 variants:
   standard:
     sources:

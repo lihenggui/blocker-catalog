@@ -6,6 +6,30 @@
       "declarations": [
         "class:com.analysys.visual.VisualAgent"
       ],
+      "behavior": {
+        "classes": {
+          "com.analysys.visual.ab$c": "ae08eaefb33d0eb39abed53024ef854a152a8fa7b337e18cb5dc5b6947a230e5",
+          "com.analysys.visual.bind.VisualBindManager": "d87c72b489a3fcebd0ac01bbd8e8fba313788a7b6e0c27b90e2cc7feef2ea7ec",
+          "com.analysys.visual.utils.VisualIpc": "f70c6a5891d04b2099f0c90ca1da7cf1f23901be8a2ee5750e7ed02bbdecb335"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/analysys/visual/bind/VisualBindManager;->report(Lcom/analysys/visual/h;)V",
+              "Lcom/analysys/visual/utils/VisualIpc;->reportVisualEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/analysys/AnalysysAgent;->track(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/analysys/visual/ab$c;->a(Lcom/analysys/ui/WindowUIHelper$PageRootInfo;)V",
+              "Landroid/view/View;->buildDrawingCache(Z)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.5.18": "c02f6c64118f9f2338689eaceb24048c225883b121100700444681b322364a79"
       }
@@ -17,6 +41,14 @@
         "class:com.analysys.visual.VisualAgent",
         "method:Lcom/analysys/visual/VisualAgent;->init(Landroid/content/Context;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.analysys.visual.ab$c": null,
+          "com.analysys.visual.bind.VisualBindManager": null,
+          "com.analysys.visual.utils.VisualIpc": null
+        },
+        "paths": []
+      },
       "versions": {
         "4.3.8": "2a163857103ede5bc3561dd76dcf34cdae1061f7f13bcb1adad8496866806699"
       }

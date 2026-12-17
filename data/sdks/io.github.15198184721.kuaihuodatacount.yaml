@@ -1,6 +1,11 @@
 id: io.github.15198184721.kuaihuodatacount
 name: Kuaihuo Data Count
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kuaihuo.data.count.KuaihuoCountManager
+  - class:com.kuaihuo.data.count.managers.ActivityUserStayCountManager
 variants:
   standard:
     sources:

@@ -1,6 +1,14 @@
 id: com.vwo.insights
 name: VWO Insights
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.vwo.insights.VWOInsights
+- kind: session-replay
+  allOf:
+  - class:com.vwo.insights.VWOInsights
+  - class:com.vwo.insights.screenshot.ScreenShotController
 variants:
   standard:
     sources:

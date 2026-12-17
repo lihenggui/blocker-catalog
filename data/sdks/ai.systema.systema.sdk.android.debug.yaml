@@ -1,6 +1,10 @@
 id: ai.systema.systema.sdk.android.debug
 name: Systema SDK Debug
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.systema.endpoint.internal.EndpointTrackerImpl
 variants:
   standard:
     sources:

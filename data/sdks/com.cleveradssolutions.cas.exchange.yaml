@@ -1,6 +1,13 @@
 id: com.cleveradssolutions.cas.exchange
 name: CAS Exchange Adapter
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.cleveradssolutions.adapters.exchange.rendering.session.manager.zz
+- kind: ad-mediation
+  allOf:
+  - class:com.cleveradssolutions.adapters.exchange.bridge.zz
 components:
   com.cleveradssolutions.adapters.exchange.rendering.views.browser.AdBrowserActivity: null
 variants:

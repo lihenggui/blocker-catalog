@@ -1,6 +1,17 @@
 id: com.mappls.sdk.mappls.lms
 name: Mappls LMS
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.mappls.android.lms.MapplsLMSAPI
+  - class:com.mappls.android.lms.PersistentIdentity
+- kind: audience-profiling
+  allOf:
+  - class:com.mappls.android.lms.MapplsLMSAPI$PeopleImpl
+- kind: behavior-analytics
+  allOf:
+  - class:com.mappls.android.lms.LMSMessages$Worker$AnalyticsMessageHandler
 variants:
   standard:
     sources:

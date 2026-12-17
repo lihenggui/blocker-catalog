@@ -1,6 +1,10 @@
 id: io.branch.sdk.android.branch
 name: Segment Branch Integration
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.branch.BranchIntegration
 variants:
   standard:
     sources:

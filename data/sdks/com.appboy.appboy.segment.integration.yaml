@@ -1,6 +1,16 @@
 id: com.appboy.appboy.segment.integration
 name: Appboy Segment Integration
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+- kind: audience-profiling
+  allOf:
+  - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
 variants:
   standard:
     sources:

@@ -1,6 +1,14 @@
 id: cn.com.analysys.analysys.visual
 name: Analysys Visual
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analysys.visual.bind.VisualBindManager
+  - class:com.analysys.visual.utils.VisualIpc
+- kind: session-replay
+  allOf:
+  - class:com.analysys.visual.ab$c
 variants:
   api-e7e237cd34:
     sources:

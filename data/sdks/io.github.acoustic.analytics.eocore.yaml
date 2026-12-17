@@ -1,6 +1,13 @@
 id: io.github.acoustic.analytics.eocore
 name: Acoustic Experience Core
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ibm.eo.service.QueueService
+- kind: session-replay
+  allOf:
+  - class:com.ibm.eo.util.ImageUtil
 variants:
   standard:
     sources:

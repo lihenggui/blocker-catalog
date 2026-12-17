@@ -16,6 +16,13 @@ variants:
       - 0.0.1
     allOf:
     - class:com.bluebillywig.bbnativeplayersdk.BBNativePlayer
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
   standard:
     sources:
       com.bluebillywig.bbnativeplayersdk:bbnativeplayersdk-core:
@@ -31,3 +38,10 @@ variants:
       - 8.50.0
     allOf:
     - class:com.bluebillywig.bbnativeplayersdk.AdController
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V

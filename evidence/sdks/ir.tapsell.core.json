@@ -10,6 +10,12 @@
       "components": [
         "component:provider:ir.tapsell.internal.init.Initializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.0.2-beta03": "eb9b923154885de1178485da4966ea912af29e6e6026ad4580076e21e4610201",
         "1.0.2-beta04": "e4e2c0ee48823a2a3eb6da5cea287e037656c51573226c4269323be9b1e2240b",
@@ -30,6 +36,12 @@
       "components": [
         "component:provider:ir.tapsell.core.internal.init.Initializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": null
+        },
+        "paths": []
+      },
       "versions": {
         "1.1.0": "d79bc4c025dbb0c6150d5b55ad14e13bd1a957b4d6185a3dc3a54105242b4d5f",
         "1.2.0": "ede06da9353fc2987580eb6dfeefa4c15fedb9b1a9529b19115582d27c5e5a9f"
@@ -54,6 +66,120 @@
         "1.3.0-beta05": "ac362272f3cb20c066e707ad71015745ad348847457e1244ffdd9dad52d9be75",
         "1.3.0-beta06": "3b606bc1c3d842620118757c50a14cacd5f73301e3b4e02d0194132454bb97a6",
         "1.4.0-alpha01": "be8e5f73a6667c0d76c438291df78dde29c52fdd277b425868ef73218d42acee"
+      },
+      "behaviorByVersion": {
+        "1.3.0": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "768683b0bd976e04e2c43f9c34f3538b13bff92fc8311062bf617ccb3570e31a"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.3.0-beta01": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "627582b5301aef1e768d017ce9792093109cac66bbcdb05677b1f408742b85d0"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.3.0-beta02": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "a7b2403846e3431a58e541be362aadf843a12124366b8049a8eb3ca7523eaa1e"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.3.0-beta03": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "8d108be985a335b816cb99b7f8ad01683ba474c427b5511f036058b7b14e4241"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.3.0-beta04": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "8d108be985a335b816cb99b7f8ad01683ba474c427b5511f036058b7b14e4241"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.3.0-beta05": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "768683b0bd976e04e2c43f9c34f3538b13bff92fc8311062bf617ccb3570e31a"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.3.0-beta06": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "768683b0bd976e04e2c43f9c34f3538b13bff92fc8311062bf617ccb3570e31a"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.4.0-alpha01": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "c4ecc2e5747740b423ec493eb122f6eb59d6c0cc0e9e29e315d91345e84faa08"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -67,6 +193,20 @@
       "components": [
         "component:provider:ir.tapsell.mediation.core.internal.init.Initializer"
       ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "abadbe55d5e8fed5730b8d3668a18eff4aa73bc55eb758d591257d6858d82ec0"
+        },
+        "paths": [
+          {
+            "kind": "device-fingerprinting",
+            "path": [
+              "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+              "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
       "versions": {
         "1.4.0-alpha02": "a83ccdcb4a776b9b35e3d86f5b594f3988188168edd37f14fb363563ab0da905"
       }
@@ -87,6 +227,36 @@
       "versions": {
         "1.4.0-alpha03": "0c3b2960e764a26dc8470540b8ebafd89e1bf32b68152c9d0d5b5219c484182c",
         "1.4.0-alpha04": "8dc690d4e361687d0c56a98c3a386d77798c2e1520b0d488573a854fd34933c2"
+      },
+      "behaviorByVersion": {
+        "1.4.0-alpha03": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "4b3f837edd89e9236804acc8829938e719961ec58ce53459b4953d990f1d280f"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        },
+        "1.4.0-alpha04": {
+          "classes": {
+            "ir.tapsell.mediation.core.network.model.DeviceInfoModelProvider": "250f150406dc04b5350f685aa6606cf7c51c2411b576792e65ddc33561451263"
+          },
+          "paths": [
+            {
+              "kind": "device-fingerprinting",
+              "path": [
+                "Lir/tapsell/mediation/core/network/model/DeviceInfoModelProvider;->getDeviceInfo()Lir/tapsell/mediation/core/network/model/DeviceInfoModel;",
+                "Lir/tapsell/mediation/core/utils/DeviceIdHelper;->getAndroidId()Ljava/lang/String;"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

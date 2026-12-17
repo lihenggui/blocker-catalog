@@ -1,6 +1,13 @@
 id: com.appsflyer.appsflyeradobeextension
 name: AppsFlyer Adobe Extension
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.appsflyer.adobeextension.AppsFlyerAdobeExtension$4
+- kind: behavior-analytics
+  allOf:
+  - class:com.appsflyer.adobeextension.AppsFlyerEventListener
 variants:
   standard:
     sources:

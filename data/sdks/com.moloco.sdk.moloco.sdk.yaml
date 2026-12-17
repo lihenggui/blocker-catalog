@@ -1,6 +1,16 @@
 id: com.moloco.sdk.moloco.sdk
 name: Moloco SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.moloco.sdk.internal.services.events.a
+- kind: ad-serving
+  allOf:
+  - class:com.moloco.sdk.publisher.Moloco$createBanner$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.moloco.sdk.internal.services.analytics.b$a
 components:
   com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.templates.renderer.fullscreen.FullscreenWebviewActivity: null
 sharedComponents:
