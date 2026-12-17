@@ -7,12 +7,15 @@ from pathlib import Path
 from rulelib import RuleError, json_text, write_text
 from sdk_rules import (
     VerifiedSdk,
+    canonical_category,
     compile_catalog,
     compile_rules,
     group_releases,
     group_sources,
+    is_published_module,
     read_evidence,
     read_module,
+    select_published_modules,
     source_refs,
     verify_evidence,
 )
@@ -648,3 +651,147 @@ variants:
         write_text(self.proof.with_name("other.metrics.json"), self.evidence_text().replace("class:sample.sdk.Api", "class:sample.sdk.Other"))
         with self.assertRaisesRegex(RuleError, "shared entry point"):
             compile_rules(self.root, {10})
+
+    def test_given_free_text_categories_when_canonicalized_then_maps_to_stable_taxonomy(self):
+        cases = [
+            ("ad-mediation-adapter", (), "advertising"),
+            ("mobile-advertising", (), "advertising"),
+            ("behavior-analytics", (), "analytics"),
+            ("customer-engagement", (), "analytics"),
+            ("survey", (), "analytics"),
+            ("push-notifications", (), "push"),
+            ("crash-reporting", (), "crash"),
+            ("crash-handling", (), "other"),
+            ("native-crash-unwinding", (), "other"),
+            ("location-geofencing", (), "location"),
+            ("beacon-marketing", (), "location"),
+            ("consent-management", (), "privacy"),
+            ("device-intelligence", (), "privacy"),
+            ("device-id", (), "privacy"),
+            ("device-identifiers", (), "privacy"),
+            ("profiling", (), "other"),
+            ("camera-tracking", (), "other"),
+            ("ui", (), "other"),
+            ("networking", (), "other"),
+            ("utilities", (), "other"),
+            ("ui", [{"kind": "ad-serving", "allOf": ["class:sample.sdk.Ad"]}], "advertising"),
+            ("ui", [{"kind": "ad-measurement", "allOf": ["class:sample.sdk.Measure"]}], "advertising"),
+            ("utilities", [{"kind": "behavior-analytics", "allOf": ["class:sample.sdk.Track"]}], "analytics"),
+            ("analytics", [{"kind": "ad-serving", "allOf": ["class:sample.sdk.Ad"]}], "analytics"),
+        ]
+        for raw, caps, expected in cases:
+            with self.subTest(raw=raw, caps=caps):
+                self.assertEqual(canonical_category(raw, caps), expected)
+
+    def test_given_developer_library_when_compiling_then_omits_from_published_payload_but_validates_and_keeps_component_descriptions(self):
+        dev_rule = """id: example.uikit
+name: UI Kit
+category: ui
+components:
+  dev.ui.HelperActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Helper UI activity
+variants:
+  standard:
+    sources: {"dev:uikit": ["1.0"]}
+    allOf: ["class:dev.ui.Widget"]
+"""
+        write_text(self.file.with_name("example.uikit.yaml"), dev_rule)
+        dev_evidence = {
+            "dev:uikit@1.0": {
+                "aarSha256": "9" * 64,
+                "namespace": "dev.ui",
+                "declarations": ["class:dev.ui.Widget"],
+                "components": ["component:activity:dev.ui.HelperActivity"],
+            }
+        }
+        write_text(self.proof.with_name("example.uikit.json"), json_text(group_releases(dev_evidence)))
+
+        compiled = compile_rules(self.root, {10})
+        v2_ids = [rule["id"] for rule in json.loads(compiled.payload)["rules"]]
+        v1_ids = [rule["id"] for rule in json.loads(compiled.legacy_payload)["rules"]]
+        self.assertEqual(v2_ids, ["example.metrics"])
+        self.assertEqual(v1_ids, ["example.metrics"])
+        self.assertIn("dev.ui.HelperActivity", compiled.components)
+
+        # Invalid evidence in an excluded developer library must still fail compilation.
+        dev_evidence["dev:uikit@1.0"]["declarations"] = []
+        write_text(self.proof.with_name("example.uikit.json"), json_text(group_releases(dev_evidence)))
+        with self.assertRaisesRegex(RuleError, "recheck"):
+            compile_rules(self.root, {10})
+
+    def test_given_excluded_category_with_v2_link_or_capability_when_compiled_then_publishes_with_expected_v1_v2_categories(self):
+        def make_sdk(sdk_id, category, **extra):
+            rule = {
+                "id": sdk_id,
+                "name": sdk_id,
+                "category": category,
+                "variants": {"standard": {"allOf": [f"class:sample.{sdk_id.replace('.', '_')}.Api"]}},
+                **extra,
+            }
+            return VerifiedSdk(rule, {}, {f"sample:{sdk_id}"})
+
+        catalog = {
+            "sample.linked": make_sdk("sample.linked", "ui", v2RuleId=10),
+            "sample.measured": make_sdk(
+                "sample.measured",
+                "utilities",
+                capabilities=[{"kind": "ad-measurement", "allOf": ["class:sample.measured.Measure"]}],
+            ),
+            "sample.tracked": make_sdk(
+                "sample.tracked",
+                "networking",
+                capabilities=[{"kind": "behavior-analytics", "allOf": ["class:sample.tracked.Track"]}],
+            ),
+            "sample.profiler": make_sdk("sample.profiler", "profiling"),
+            "sample.camera": make_sdk("sample.camera", "camera-tracking"),
+        }
+        compiled = compile_catalog(catalog)
+        v2_rules = {rule["id"]: rule for rule in json.loads(compiled.payload)["rules"]}
+        v1_rules = {rule["id"]: rule for rule in json.loads(compiled.legacy_payload)["rules"]}
+
+        self.assertEqual(set(v2_rules), {"sample.linked", "sample.measured", "sample.tracked"})
+        self.assertEqual(set(v1_rules), {"sample.linked", "sample.measured", "sample.tracked"})
+        self.assertEqual(v2_rules["sample.linked"]["category"], "other")
+        self.assertEqual(v2_rules["sample.measured"]["category"], "advertising")
+        self.assertNotIn("capabilities", v2_rules["sample.measured"])
+        self.assertEqual(v2_rules["sample.tracked"]["category"], "analytics")
+        # Legacy v1 keeps capability-independent categories.
+        self.assertEqual(v1_rules["sample.measured"]["category"], "other")
+        self.assertEqual(v1_rules["sample.tracked"]["category"], "other")
+
+    def test_given_shared_component_chains_when_selecting_then_keeps_transitive_co_owners_and_drops_excluded_groups(self):
+        ad_sdk = {
+            "id": "example.ad",
+            "category": "advertising",
+            "sharedComponents": ["component:receiver:shared.pkg.First"],
+        }
+        bridge_sdk = {
+            "id": "example.bridge",
+            "category": "utilities",
+            "sharedComponents": [
+                "component:receiver:shared.pkg.First",
+                "component:service:shared.pkg.Second",
+            ],
+        }
+        tail_sdk = {
+            "id": "example.tail",
+            "category": "ui",
+            "sharedComponents": ["component:service:shared.pkg.Second"],
+        }
+        hidden_one = {
+            "id": "example.hidden.one",
+            "category": "ui",
+            "sharedComponents": ["component:service:shared.pkg.Hidden"],
+        }
+        hidden_two = {
+            "id": "example.hidden.two",
+            "category": "utilities",
+            "sharedComponents": ["component:service:shared.pkg.Hidden"],
+        }
+        self.assertTrue(is_published_module(ad_sdk))
+        self.assertFalse(is_published_module(bridge_sdk))
+        selected = select_published_modules([ad_sdk, bridge_sdk, tail_sdk, hidden_one, hidden_two])
+        self.assertEqual([item["id"] for item in selected], ["example.ad", "example.bridge", "example.tail"])
