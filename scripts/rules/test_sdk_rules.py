@@ -688,6 +688,9 @@ variants:
             ("ui", [{"kind": "ad-serving", "allOf": ["class:sample.sdk.Ad"]}], "advertising"),
             ("ui", [{"kind": "ad-measurement", "allOf": ["class:sample.sdk.Measure"]}], "advertising"),
             ("utilities", [{"kind": "behavior-analytics", "allOf": ["class:sample.sdk.Track"]}], "analytics"),
+            ("utilities", [{"kind": "push-messaging", "allOf": ["class:sample.sdk.Push"]}], "push"),
+            ("utilities", [{"kind": "crash-reporting", "allOf": ["class:sample.sdk.Crash"]}], "crash"),
+            ("utilities", [{"kind": "geofencing-proximity", "allOf": ["class:sample.sdk.Geo"]}], "location"),
             ("analytics", [{"kind": "ad-serving", "allOf": ["class:sample.sdk.Ad"]}], "analytics"),
         ]
         for raw, caps, expected in cases:

@@ -187,7 +187,8 @@ def merge_history(root, module, records, rule_ids):
         module["components"] = module.get("components", {}) | prior["components"]
 
 
-def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None):
+def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None,
+           historical_files=None):
     require(answer.strip(), "Empty SDK response")
     doc = yaml.load(answer, Loader=UniqueKeyLoader)
     require(isinstance(doc, dict), "Expected a single SDK document")
@@ -263,7 +264,21 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         record = dict(cached)
         verifier.verify_release(ref, record, raw, digest)
         records[ref] = record
+    # Validate that every proposed capability path is used by the current releases before
+    # re-verifying historical AARs, so historical releases cannot satisfy unsupported proposals.
     verifier.finish()
+    unprovided = old_records.keys() - required.keys()
+    if historical_files is not None:
+        require(
+            historical_files.keys() == unprovided,
+            f"{name}: supply exact historical AARs for capability re-verification",
+        )
+        for ref in sorted(unprovided):
+            raw, digest = read_aar(historical_files[ref])
+            require(digest == old_records[ref]["aarSha256"], f"Changed AAR digest for {ref}")
+            hist_record = {k: v for k, v in old_records[ref].items() if k != "behavior"}
+            verifier.verify_release(ref, hist_record, raw, digest, historical=True)
+            records[ref] = hist_record
     merge_history(root, module, records, rule_ids)
     if "components" in module:
         module["components"] = {
@@ -272,12 +287,12 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         }
     module["variants"] = dict(sorted(module["variants"].items()))
     normalized = parse_module(module, rule_ids, source)
-    unprovided = old_records.keys() - required.keys()
+    unverified_history = unprovided if historical_files is None else set()
     try:
         checked = verify_sdk(root, normalized, records)
     except RuleError as exc:
         message = str(exc)
-        if combined_caps and any(message.startswith(f"{ref}: ") for ref in unprovided):
+        if combined_caps and any(message.startswith(f"{ref}: ") for ref in unverified_history):
             raise RuleError(
                 f"{message} (unreviewed historical release; supply all AARs to re-verify capabilities)"
             ) from exc

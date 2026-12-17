@@ -113,7 +113,12 @@ def _item_fingerprint(store, item):
         meta = meta if isinstance(meta, dict) else {}
         rows.append([ref, meta.get("sha256", ""), sorted(meta.get("dependencies") or ())])
     payload = json.dumps(
-        {"owner": item.owner, "repository": item.repository, "refs": rows},
+        {
+            "owner": item.owner,
+            "repository": item.repository,
+            "refs": rows,
+            "validatorVersion": sdk_proposal.VALIDATOR_VERSION,
+        },
         sort_keys=True,
         separators=(",", ":"),
     )

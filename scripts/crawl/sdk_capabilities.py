@@ -260,7 +260,21 @@ class BehaviorVerifier:
         self.cache = {}
         self.owner_key = frozenset(self.all_markers)
 
-    def verify_release(self, ref, record, raw, digest):
+    def _old_verified_path(self, ref, digest, kind, key, inspected):
+        old_record = self.old_records.get(ref)
+        if not (old_record and old_record.get("aarSha256") == digest and isinstance(old_record.get("behavior"), dict)):
+            return None
+        old_paths = old_record["behavior"].get("paths", [])
+        if not isinstance(old_paths, list):
+            return None
+        for entry in old_paths:
+            if (isinstance(entry, dict) and entry.get("kind") == kind
+                    and "path" in entry and call_markers(entry["path"], ref) == key[1]
+                    and _path_matches_bytecode(entry["path"], inspected)):
+                return entry["path"]
+        return None
+
+    def verify_release(self, ref, record, raw, digest, *, historical=False):
         if not self.expected:
             return
         namespace = record["namespace"]
@@ -289,6 +303,11 @@ class BehaviorVerifier:
         ref_paths = []
         for key in matching:
             kind, _ = key
+            if historical or key not in self.proposals_by_key:
+                old_path = self._old_verified_path(ref, digest, kind, key, inspected)
+                if old_path is not None:
+                    ref_paths.append({"kind": kind, "path": list(old_path)})
+                    continue
             if key in self.proposals_by_key:
                 chosen = None
                 for idx, candidate in enumerate(self.proposals_by_key[key]["paths"]):
@@ -297,22 +316,11 @@ class BehaviorVerifier:
                         break
                 require(chosen is not None,
                         f"{ref}: no supplied capability path verified in bytecode for {kind}")
-                self.used_paths[key].add(chosen[0])
+                if not historical:
+                    self.used_paths[key].add(chosen[0])
                 ref_paths.append({"kind": kind, "path": list(chosen[1])})
             else:
-                old_record = self.old_records.get(ref)
-                old_path = None
-                if old_record and old_record.get("aarSha256") == digest and isinstance(old_record.get("behavior"), dict):
-                    old_paths = old_record["behavior"].get("paths", [])
-                    if isinstance(old_paths, list):
-                        for entry in old_paths:
-                            if (isinstance(entry, dict) and entry.get("kind") == kind
-                                    and "path" in entry and call_markers(entry["path"], ref) == key[1]):
-                                old_path = entry["path"]
-                                break
-                require(old_path is not None and _path_matches_bytecode(old_path, inspected),
-                        f"{ref}: missing reviewed capability path for {kind}")
-                ref_paths.append({"kind": kind, "path": list(old_path)})
+                require(False, f"{ref}: missing reviewed capability path for {kind}")
         record["behavior"] = {"classes": classes, "paths": ref_paths}
 
     def finish(self):

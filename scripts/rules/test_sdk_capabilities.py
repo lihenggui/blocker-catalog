@@ -94,21 +94,28 @@ class SdkCapabilityTests(unittest.TestCase):
             cap("behavior-analytics", "Tracker"), cap("attribution", "Tracker"),
             cap("session-replay", "Replay"), cap("device-fingerprinting", "Fingerprint"),
             cap("audience-profiling", "Profile"),
+            cap("push-messaging", "Push"), cap("crash-reporting", "Crash"),
+            cap("geofencing-proximity", "Geo"),
         ]
         self.assertEqual({item["kind"] for item in caps}, set(CAPABILITY_FILTERS))
-        names = ("AdLoader", "Fingerprint", "Measure", "Mediation", "Profile", "Replay", "Tracker")
+        names = ("AdLoader", "Crash", "Fingerprint", "Geo", "Measure", "Mediation", "Profile", "Push", "Replay", "Tracker")
         def present(digests):
             return {n: (digests[n] * 64 if n in digests else None) for n in names}
         behaviors = {
-            "1.0": behavior(present({"AdLoader": "a", "Measure": "b", "Tracker": "c"}), *(path_entry(*p) for p in (
+            "1.0": behavior(present({"AdLoader": "a", "Measure": "b", "Tracker": "c", "Push": "2"}), *(path_entry(*p) for p in (
                 ("ad-serving", call("AdLoader"), call("AdLoader", "render()V")),
                 ("ad-mediation", call("AdLoader", "mediate()V")), ("ad-measurement", call("Measure")),
                 ("behavior-analytics", call("Tracker", "<clinit>()V")), ("attribution", call("Tracker", "attr()V")),
+                ("push-messaging", call("Push", "register()V")),
             ))),
-            "2.0": behavior(present({"AdLoader": "d", "Fingerprint": "e", "Mediation": "f", "Profile": "0", "Replay": "1"}), *(path_entry(*p) for p in (
+            "2.0": behavior(present({
+                "AdLoader": "d", "Fingerprint": "e", "Mediation": "f", "Profile": "0",
+                "Replay": "1", "Crash": "3", "Geo": "4",
+            }), *(path_entry(*p) for p in (
                 ("ad-serving", call("AdLoader")), ("ad-mediation", call("AdLoader", "mediate()V")),
                 ("ad-mediation", call("AdLoader", "bid()V"), call("Mediation")), ("session-replay", call("Replay")),
                 ("device-fingerprinting", call("Fingerprint", "<init>()V")), ("audience-profiling", call("Profile")),
+                ("crash-reporting", call("Crash", "upload()V")), ("geofencing-proximity", call("Geo", "monitor()V")),
             ))),
         }
         _, proof, records = self.write_sdk(init=init_for("Api"), capabilities=caps, behaviors=behaviors, **shared)
