@@ -1,6 +1,10 @@
 id: com.segment.analytics.kotlin.destinations.comscore
 name: Segment Comscore Destination
 category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.comscore.ComscoreDestination
 v2RuleId: 92
 variants:
   standard:
@@ -9,3 +13,6 @@ variants:
       - 1.5.0
     allOf:
     - class:com.segment.analytics.kotlin.destinations.comscore.ComscoreDestination
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/comscore/ComscoreAnalytics$DefaultComscoreAnalytics;->start(Landroid/content/Context;Ljava/lang/String;Lcom/comscore/PublisherConfiguration;)V

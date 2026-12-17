@@ -12,3 +12,6 @@ variants:
       - 3.0.1
     allOf:
     - class:com.adobe.marketing.mobile.signal.internal.SignalExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/signal/internal/SignalExtension;->onRegistered()V

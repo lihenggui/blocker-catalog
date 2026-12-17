@@ -13,3 +13,6 @@ variants:
       - 1.0.0
     allOf:
     - class:com.batch.android.dispatcher.googleanalytics.GoogleAnalyticsDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.googleanalytics.GoogleAnalyticsRegistrar

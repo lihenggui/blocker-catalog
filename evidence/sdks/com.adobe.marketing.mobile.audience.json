@@ -4,12 +4,57 @@
       "module": "com.adobe.marketing.mobile:audience",
       "namespace": "com.adobe.marketing.mobile.audience",
       "declarations": [
-        "class:com.adobe.marketing.mobile.audience.AudienceExtension"
+        "class:com.adobe.marketing.mobile.audience.AudienceExtension",
+        "protected:Lcom/adobe/marketing/mobile/audience/AudienceExtension;->onRegistered()V"
       ],
       "versions": {
         "2.0.0": "f24d8eb5512d235059590f7bf7f49b2bb73f405f3e7a2cc23f312c2a99d5dc27",
         "3.0.0": "07504faeaa2accd5753bd02645c3d4eea6e90076cee75b6eb1c40b54dfdc5300",
         "3.0.1": "f4b9a1861e6d53ab178bd85aa34024a53b37b8862a14faed6b935441f0e820ec"
+      },
+      "behaviorByVersion": {
+        "2.0.0": {
+          "classes": {
+            "com.adobe.marketing.mobile.audience.AudienceExtension": "13ac29e4ac5ac311c93918bd248b3da6eaf1f678abf529617f4088be4910a662"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/adobe/marketing/mobile/audience/AudienceExtension;->processResponse(Ljava/lang/String;Lcom/adobe/marketing/mobile/Event;)Ljava/util/Map;",
+                "Lcom/adobe/marketing/mobile/audience/AudienceState;->setVisitorProfile(Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.0": {
+          "classes": {
+            "com.adobe.marketing.mobile.audience.AudienceExtension": "c1d81d84231ba7d66ba6c0f72c4b3bd192bb4d9f1a5b7d1dc93b5d944edfa6b8"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/adobe/marketing/mobile/audience/AudienceExtension;->processResponse(Ljava/lang/String;Lcom/adobe/marketing/mobile/Event;)Ljava/util/Map;",
+                "Lcom/adobe/marketing/mobile/audience/AudienceState;->setVisitorProfile(Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1": {
+          "classes": {
+            "com.adobe.marketing.mobile.audience.AudienceExtension": "c1d81d84231ba7d66ba6c0f72c4b3bd192bb4d9f1a5b7d1dc93b5d944edfa6b8"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/adobe/marketing/mobile/audience/AudienceExtension;->processResponse(Ljava/lang/String;Lcom/adobe/marketing/mobile/Event;)Ljava/util/Map;",
+                "Lcom/adobe/marketing/mobile/audience/AudienceState;->setVisitorProfile(Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        }
       }
     }
   ]

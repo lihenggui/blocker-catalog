@@ -1,6 +1,11 @@
 id: com.tagcommander.lib.partners
 name: TagCommander Partners
 category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.tagcommander.lib.partners.TCOfflineSegments
+  - class:com.tagcommander.lib.partners.TCPartners_AdobeAudienceManager
 v2RuleId: 76
 variants:
   standard:

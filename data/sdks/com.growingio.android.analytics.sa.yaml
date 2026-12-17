@@ -1,6 +1,10 @@
 id: com.growingio.android.analytics.sa
 name: GrowingIO Sensors Analytics
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.analytics.sensor.SensorAnalyticsProvider$GioSaEventListener
 v2RuleId: 483
 variants:
   standard:

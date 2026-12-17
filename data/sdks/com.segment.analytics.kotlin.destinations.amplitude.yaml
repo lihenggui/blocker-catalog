@@ -9,3 +9,6 @@ variants:
       - 1.6.0
     allOf:
     - class:com.segment.analytics.kotlin.destinations.amplitude.AmplitudeSession
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/amplitude/AmplitudeSession;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

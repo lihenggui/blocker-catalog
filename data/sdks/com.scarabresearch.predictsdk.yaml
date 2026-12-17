@@ -13,3 +13,6 @@ variants:
       - 1.0.6
     allOf:
     - class:com.emarsys.predict.RecommendationRequest
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/emarsys/predict/Session;->initialize(Lcom/emarsys/predict/Storage;)V

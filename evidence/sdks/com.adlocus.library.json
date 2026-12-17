@@ -4,8 +4,23 @@
       "module": "com.adlocus:library",
       "namespace": "com.adlocus.getlocus.cpsdk",
       "declarations": [
-        "class:com.adlocus.getlocus.cpsdk.main.GetLocusADService"
+        "class:com.adlocus.getlocus.cpsdk.main.GetLocusADService",
+        "instance:Lcom/adlocus/getlocus/cpsdk/main/GetLocusReceiverService;->onStartCommand(Landroid/content/Intent;II)I"
       ],
+      "behavior": {
+        "classes": {
+          "com.adlocus.getlocus.cpsdk.old.g": "3f0baf645ac8036053e01064adb9f7dd361d7c7c1dba79df2c9179810096a82e"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adlocus/getlocus/cpsdk/old/g;->c()V",
+              "Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "3.9.13": "e9b65961b4da93aba9eada45d01b9bab520b0b8d218af05cdd34e5d54c1d69f7"
       }

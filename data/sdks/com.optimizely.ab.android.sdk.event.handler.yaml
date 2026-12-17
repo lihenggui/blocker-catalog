@@ -34,3 +34,6 @@ variants:
       - 5.4.0
     allOf:
     - class:com.optimizely.ab.android.event_handler.EventDispatcher
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/optimizely/ab/android/event_handler/DefaultEventHandler;->getInstance(Landroid/content/Context;)Lcom/optimizely/ab/android/event_handler/DefaultEventHandler;

@@ -4,8 +4,23 @@
       "module": "com.segment.analytics.kotlin:edge-functions",
       "namespace": "com.segment.analytics.edgefn.kotlin",
       "declarations": [
-        "class:com.segment.analytics.edgefn.kotlin.EdgeFunctions"
+        "class:com.segment.analytics.edgefn.kotlin.EdgeFunctions",
+        "instance:Lcom/segment/analytics/edgefn/kotlin/EdgeFunctions;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.edgefn.kotlin.JSAnalytics": "9e37110785d5f8c2d9c293994bf575ea6975274cbf65a3779790d876fa5f02c3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/edgefn/kotlin/JSAnalytics;->track(Ljava/lang/String;)V",
+              "Lcom/segment/analytics/kotlin/core/Analytics;->track$default(Lcom/segment/analytics/kotlin/core/Analytics;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "0.1.0": "b8d10595225545c57319361945c6e931714a4dcff221f24d9be5ad53c304275a"
       }

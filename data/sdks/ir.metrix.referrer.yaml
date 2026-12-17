@@ -1,6 +1,11 @@
 id: ir.metrix.referrer
 name: Metrix Referrer
 category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:ir.metrix.referrer.l
+  - class:ir.metrix.referrer.w
 v2RuleId: 501
 components:
   ir.metrix.referrer.cafebazaar.communicators.broadcast.ClientReceiver: null

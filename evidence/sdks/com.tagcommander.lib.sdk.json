@@ -4,8 +4,32 @@
       "module": "com.tagcommander.lib:SDK",
       "namespace": "com.tagcommander.lib",
       "declarations": [
-        "class:com.tagcommander.lib.TagCommander"
+        "class:com.tagcommander.lib.TagCommander",
+        "constructor:Lcom/tagcommander/lib/TagCommander;-><init>(IILandroid/content/Context;)V",
+        "constructor:Lcom/tagcommander/lib/TagCommander;-><init>(IILandroid/content/Context;Lcom/tagcommander/lib/ETCPrivacyBehaviour;)V"
       ],
+      "behavior": {
+        "classes": {
+          "com.tagcommander.lib.TCReferrerReceiver": "4fe73fefc6161d4e587a5046f5986ffd7486fd8050f2d31ff077e345e2904b4a",
+          "com.tagcommander.lib.TagCommander": "9b967bad1ab1530bc0d49e6d2569f21b928691cf81117923700e93a997ee1300"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/tagcommander/lib/TCReferrerReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+              "Lcom/tagcommander/lib/TCReferrerReceiver;->cutReferrer(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tagcommander/lib/TagCommander;->execute(Lcom/tagcommander/lib/TCAppVars;)V",
+              "Lcom/tagcommander/lib/core/TCEventManager;->callOnHttpRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
       "versions": {
         "4.6.0": "2b3d43dfbe64281bc9833bda9312b6dfeefcb6155b99464c56727bfac5b30539"
       }

@@ -1,6 +1,10 @@
 id: com.huawei.hms.hianalytics.framework
 name: Huawei Analytics Framework
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.huawei.hms.analytics.framework.c.a
 v2RuleId: 345
 variants:
   standard:
@@ -9,3 +13,6 @@ variants:
       - 6.12.0.301
     allOf:
     - class:com.huawei.hms.analytics.framework.HAFrameworkInstance
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/huawei/hms/analytics/framework/HAFrameworkInstance$Builder;->build(Ljava/lang/String;)Lcom/huawei/hms/analytics/framework/HAFrameworkInstance;

@@ -13,3 +13,10 @@ variants:
       - 1.7.1.0
     allOf:
     - class:io.bidmachine.media3.exoplayer.ima.ImaAdsLoader
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/media3/exoplayer/ima/ImaAdsLoader$Builder;->build()Lio/bidmachine/media3/exoplayer/ima/ImaAdsLoader;
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/media3/exoplayer/ima/ImaAdsLoader;->start(Lio/bidmachine/media3/exoplayer/source/ads/AdsMediaSource;Lio/bidmachine/media3/datasource/DataSpec;Ljava/lang/Object;Lio/bidmachine/media3/common/AdViewProvider;Lio/bidmachine/media3/exoplayer/source/ads/AdsLoader$EventListener;)V
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/media3/exoplayer/ima/ImaServerSideAdInsertionMediaSource$AdsLoader$Builder;->build()Lio/bidmachine/media3/exoplayer/ima/ImaServerSideAdInsertionMediaSource$AdsLoader;
