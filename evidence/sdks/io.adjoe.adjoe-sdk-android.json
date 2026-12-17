@@ -1,0 +1,80 @@
+{
+  "groups": [
+    {
+      "module": "io.adjoe:adjoe-sdk-android",
+      "namespace": "io.adjoe.sdk",
+      "declarations": [
+        "class:io.adjoe.sdk.Playtime",
+        "class:io.adjoe.sdk.internal.PlaytimeInitProvider",
+        "component:provider:io.adjoe.sdk.internal.PlaytimeInitProvider",
+        "method:Lio/adjoe/sdk/Playtime;->initPlaytime(Landroid/content/Context;Lio/adjoe/sdk/InitOptions;Lio/adjoe/sdk/PlaytimeInitListener;)V",
+        "method:Lio/adjoe/sdk/Playtime;->initPlaytime(Lio/adjoe/sdk/InitOptions;Lio/adjoe/sdk/PlaytimeInitListener;)V"
+      ],
+      "components": [
+        "component:activity:io.adjoe.sdk.internal.AdjoeActivity",
+        "component:provider:io.adjoe.sdk.internal.PlaytimeInitProvider",
+        "component:receiver:io.adjoe.sdk.internal.DeviceStatusTracker",
+        "component:receiver:io.adjoe.sdk.internal.NotificationBroadcastReceiver",
+        "component:service:io.adjoe.sdk.internal.DeviceStatusService"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adjoe.core.net.hk": "eb11e0df7e77d0b5394f6f977e4c6600b6566cf8816e0af6472e77a82c4dc78f",
+          "io.adjoe.core.net.kd": "de5f0c0b8443e6d37025a752af2e858e078c0cba0e9f42286d63aa5076e90ae2",
+          "io.adjoe.core.net.n7": "99738022230f557e8cce76e1d2c05f50b61942d5b979d4b68c7268c3a19c4241",
+          "io.adjoe.core.net.o1": "5be86dcbeb786404a750a32c4c23f116bbb4474dbfd21444e30ae3e7736522bb",
+          "io.adjoe.core.net.ul": "81dd16deb1b630605ea034d2901bc9a6827d47c49103d0f1c3fdfb245ed8bbf4",
+          "io.adjoe.core.net.w1": "c53789d915d9dd3047a9c5ae2ac804d69b4205b19e7a532ed0b4fd81cff1b42f",
+          "io.adjoe.sdk.Playtime": "e9fe1f9e159a34892257459e322e9aa5c8612ba2827fbb801bf29a03d31e4dc9"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lio/adjoe/sdk/Playtime;->executeImpressionEvent(Lio/adjoe/sdk/CatalogPlacement;Lio/adjoe/sdk/PlaytimeImpressionEventListener;)V",
+              "Lio/adjoe/core/net/hk;->a(Landroid/content/Context;Lio/adjoe/sdk/CatalogPlacement;Lio/adjoe/sdk/PlaytimeImpressionEventListener;)V",
+              "Lio/adjoe/core/net/kd;->a(Landroid/content/Context;Lio/adjoe/core/net/oi;Lio/adjoe/core/net/rd;)V",
+              "Lio/adjoe/core/net/o1;->a(Landroid/content/Context;Lio/adjoe/core/net/oi;Lio/adjoe/core/net/rd;)V",
+              "Lio/adjoe/core/net/o1;->b(Lio/adjoe/core/network/HttpRequest;ZLio/adjoe/core/net/s1;)V",
+              "Lio/adjoe/core/net/o1;->c(Lio/adjoe/core/network/HttpRequest;ZLio/adjoe/core/net/s1;)V",
+              "Lio/adjoe/core/network/AdjoeNetwork;->executeAsync(Lio/adjoe/core/network/HttpRequest;Lio/adjoe/core/network/Callback;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/adjoe/sdk/Playtime;->showCatalog(Landroid/app/Activity;Lio/adjoe/sdk/CatalogOptions;Lio/adjoe/sdk/PlaytimeCatalogLaunchListener;)V",
+              "Lio/adjoe/core/net/hk;->a(Landroid/app/Activity;Lio/adjoe/sdk/CatalogOptions;)V",
+              "Lio/adjoe/core/net/hk;->a(Landroid/content/Context;Lio/adjoe/sdk/CatalogOptions;Z)Landroid/content/Context;",
+              "Lio/adjoe/core/net/kd;->a(Landroid/content/Context;Lio/adjoe/core/net/oi;Lio/adjoe/core/net/rd;)V",
+              "Lio/adjoe/core/net/o1;->a(Landroid/content/Context;Lio/adjoe/core/net/oi;Lio/adjoe/core/net/rd;)V",
+              "Lio/adjoe/core/net/o1;->b(Lio/adjoe/core/network/HttpRequest;ZLio/adjoe/core/net/s1;)V",
+              "Lio/adjoe/core/net/o1;->c(Lio/adjoe/core/network/HttpRequest;ZLio/adjoe/core/net/s1;)V",
+              "Lio/adjoe/core/network/AdjoeNetwork;->executeAsync(Lio/adjoe/core/network/HttpRequest;Lio/adjoe/core/network/Callback;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/adjoe/core/net/n7;->c(Landroid/content/Context;)V",
+              "Lio/adjoe/core/net/w1;->b(Landroid/content/Context;Ljava/util/TreeSet;)V",
+              "Lio/adjoe/core/net/o1;->b(Lio/adjoe/core/network/HttpRequest;ZLio/adjoe/core/net/s1;)V",
+              "Lio/adjoe/core/net/o1;->c(Lio/adjoe/core/network/HttpRequest;ZLio/adjoe/core/net/s1;)V",
+              "Lio/adjoe/core/network/AdjoeNetwork;->executeAsync(Lio/adjoe/core/network/HttpRequest;Lio/adjoe/core/network/Callback;)V"
+            ]
+          },
+          {
+            "kind": "device-fingerprinting",
+            "path": [
+              "Lio/adjoe/core/net/ul;->a(Lio/adjoe/core/net/pj;Lio/adjoe/core/net/xl;Lio/adjoe/core/net/zl;)V",
+              "Lio/adjoe/johttp/Call;->enqueue()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.1.6": "8e68ccb932ebe2b2992e3ad05be204de244e4a07521ca8d0fb182389ca21e6fb"
+      }
+    }
+  ]
+}
