@@ -1,6 +1,20 @@
 id: com.contentsquare.android
 name: Contentsquare Android SDK
 category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.contentsquare.android.ContentSquare
+- kind: session-replay
+  allOf:
+  - class:com.contentsquare.android.sdk.a5
+  - class:com.contentsquare.android.sdk.c5
+  - class:com.contentsquare.android.sdk.i7
+- kind: session-replay
+  allOf:
+  - class:com.contentsquare.android.sdk.eg
+  - class:com.contentsquare.android.sdk.ei
+  - class:com.contentsquare.android.sdk.gm
 v2RuleId: 484
 components:
   com.contentsquare.android.AutoStart: null

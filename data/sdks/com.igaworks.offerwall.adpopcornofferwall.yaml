@@ -18,10 +18,6 @@ variants:
   standard:
     sources:
       com.igaworks.offerwall:AdPopcornOfferwall:
-      - 9.0.6
-      - 9.0.7
-      - 9.0.8
-      - 9.0.9
       - 9.1.0
       - 9.1.1
       - 9.1.2
@@ -40,3 +36,15 @@ variants:
       - 9.2.7
     allOf:
     - class:com.igaworks.adpopcorn.Adpopcorn
+  standard-c27830e9b4:
+    sources:
+      com.igaworks.offerwall:AdPopcornOfferwall:
+      - 9.0.6
+      - 9.0.7
+      - 9.0.8
+      - 9.0.9
+    allOf:
+    - class:com.igaworks.adpopcorn.Adpopcorn
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/adpopcorn/plugin/cocos2dx/AdpopcornCocos2dxPlugin;->initPlugin(Landroid/app/Activity;)V

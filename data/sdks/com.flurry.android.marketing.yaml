@@ -1,6 +1,10 @@
 id: com.flurry.android.marketing
 name: Flurry Marketing
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver
 additionalPackages:
 - com.flurry.android.marketing
 - com.flurry.android.marketing.messaging.FCM

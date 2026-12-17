@@ -1,6 +1,19 @@
 id: com.adcolony.sdk
 name: AdColony SDK
 category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.adcolony.sdk.p0
+- kind: ad-serving
+  allOf:
+  - class:com.adcolony.sdk.AdColony
+- kind: audience-profiling
+  allOf:
+  - class:com.adcolony.sdk.AdColonyUserMetadata
+- kind: behavior-analytics
+  allOf:
+  - class:com.adcolony.sdk.AdColonyEventTracker
 additionalPackages:
 - com.adcolony.sdk
 v2RuleId: 119

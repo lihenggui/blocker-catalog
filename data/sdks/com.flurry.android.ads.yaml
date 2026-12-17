@@ -1,6 +1,13 @@
 id: com.flurry.android.ads
 name: Flurry Ads SDK
 category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.flurry.android.FlurryFullscreenTakeoverActivity
+- kind: ad-serving
+  allOf:
+  - class:com.flurry.android.FlurryTileAdActivity
 additionalPackages:
 - com.flurry.android
 v2RuleId: 57

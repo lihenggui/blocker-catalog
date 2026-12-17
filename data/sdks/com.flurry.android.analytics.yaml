@@ -1,6 +1,16 @@
 id: com.flurry.android.analytics
 name: Flurry Analytics SDK
 category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.flurry.android.FlurryInstallReceiver
+- kind: audience-profiling
+  allOf:
+  - class:com.flurry.android.FlurryAgent$UserProperties
+- kind: behavior-analytics
+  allOf:
+  - class:com.flurry.android.FlurryAgent
 additionalPackages:
 - com.flurry.android
 - com.flurry.android.agent

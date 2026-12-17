@@ -1,6 +1,10 @@
 id: com.moengage.realtime.trigger
 name: MoEngage Realtime Trigger
 category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.rtt.internal.StatsTrackerKt
 v2RuleId: 285
 components:
   com.moengage.rtt.internal.RttIntentService: null
