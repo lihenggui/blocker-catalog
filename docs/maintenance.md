@@ -1,7 +1,45 @@
 # Catalog maintenance reference
 
 Operational reference for editing curated general rules, icons, and component
-metadata, and for running builds, releases, Exodus sync, and the Maven crawler.
+metadata, and for running tests, offline builds, releases, Exodus sync, and the
+Maven crawler.
+
+## Full repository layout
+
+| Path | Contents |
+| --- | --- |
+| `data/sdks/<id>.yaml` | AAR-verified SDK detection rules, initialization hooks, and SDK-owned components |
+| `evidence/sdks/<id>.json` | Pinned AAR digests, declarations, and capability bytecode evidence |
+| `data/components/<class path>.yaml` | Global component descriptions and blocking recommendations |
+| `data/rules/<slug>.yaml` | Curated general rules, brand links, and legacy search keywords |
+| `data/icons/` | Rule icons (normalized SVG or 256 px PNG) |
+| `config/` | Brand metadata (`brands.yaml`), icon attribution (`icons.yaml`), crawler seeds, SDK overrides, and functional prefixes |
+| `upstream/exodus/` | Exodus tracker snapshot, reviewed exclusions, and link candidates |
+| `evidence/` | Package-prefix attribution (`prefixes.json`) and coverage reports (`reports/`) |
+| `scripts/contribute.py` | Contributor CLI for SDK analysis jobs and pre-PR checks |
+| `scripts/rules/` | Catalog build, schema validation, PR policy checks, public Maven AAR verification, and Exodus sync |
+| `scripts/crawl/` | Resumable Maven crawler, AAR analyzer, and tests |
+| `scripts/icons/` | SVG normalization and safety checks |
+| `scripts/publish/` | GitHub/GitLab release publisher and tests |
+| `legacy/` | Frozen English and Chinese component snapshot for older Blocker versions |
+| `.agents/skills/` | Reusable Markdown workflows for SDK and local APK contributions |
+| `.github/workflows/` | Validation, public AAR verification, publishing, weekly crawler, and weekly Exodus sync |
+| `out/` | Gitignored build outputs (`out/legacy/`, `out/v2/`, `out/release/`) |
+
+## Running tests and offline builds
+
+Requires Python 3.11+ (CI uses Python 3.12). Crawler and SDK AAR tests also
+require `javac` and `javap` on `PATH`.
+
+```sh
+python3 -m pip install -r scripts/requirements.txt
+python3 -m unittest discover -s scripts/rules -p 'test_*.py'
+python3 -m unittest discover -s scripts/crawl -p 'test_*.py'
+python3 -m unittest discover -s scripts/publish -p 'test_*.py'
+python3 scripts/rules/build.py
+python3 scripts/rules/build.py --check
+python3 scripts/rules/validate.py --check
+```
 
 ## Curated general rules (`data/rules/`)
 
