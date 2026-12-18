@@ -1,0 +1,9 @@
+# Maintainer-approved sibling implementation roots for SDKs whose AndroidManifest.xml
+# package differs from their shipped Java packages in classes.jar.
+#
+# Each entry maps a Maven coordinate ("group:artifact") to:
+#   namespace: exact AndroidManifest.xml package
+#   implementationRoot: exact Java package subtree that owns SDK classes and components
+cn.jiguang.sdk:jpush:
+  namespace: cn.jpush.client.android
+  implementationRoot: cn.jpush.android

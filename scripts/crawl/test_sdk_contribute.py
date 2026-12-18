@@ -318,8 +318,138 @@ class SdkContributeTest(FixtureTest):
                 [sys.executable, str(cli), "--root", str(self.root), "sdk", "apply", str(work_dir)],
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True,
             )
-            self.assertIn("## SDK Contribution Summary", p2.stdout)
+            self.assertIn("### SDK Contribution Summary", p2.stdout)
+            self.assertIn("in this module", p2.stdout)
             self.assertTrue((self.root / "data/sdks/sample.ads.yaml").is_file())
+
+    def test_approved_sibling_namespace_sdk_prepares_and_applies_cleanly(self):
+        sibling_classes = compile_classes({
+            "cn/vendor/android/api/PushApi.java": (
+                "package cn.vendor.android.api; public class PushApi {"
+                " public static void init() {}"
+                " public static void register() { cn.vendor.android.net.Channel.open(); }"
+                " }"
+            ),
+            "cn/vendor/android/net/Channel.java": (
+                "package cn.vendor.android.net; public class Channel { public static void open() {} }"
+            ),
+            "cn/vendor/android/ui/PushService.java": (
+                "package cn.vendor.android.ui; public class PushService {}"
+            ),
+        })
+        sibling_aar = make_aar(
+            "cn.vendor.client.android",
+            sibling_classes,
+            services=("cn.vendor.android.ui.PushService",),
+        )
+        (self.root / "config").mkdir(parents=True, exist_ok=True)
+        (self.root / "config/sdk-namespaces.yaml").write_text(
+            "cn.vendor.sdk:push:\n  namespace: cn.vendor.client.android\n  implementationRoot: cn.vendor.android\n",
+            encoding="utf-8",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            aar_path = Path(tmp) / "push-1.0.0.aar"
+            aar_path.write_bytes(sibling_aar)
+            work_dir = Path(tmp) / "job-push"
+            prepared = prepare_sdk_job(
+                self.root,
+                parse_sdk_spec([f"cn.vendor.sdk:push@1.0.0={aar_path}"]),
+                work_dir=work_dir,
+            )
+            self.assertEqual(prepared["artifacts"]["cn.vendor.sdk:push@1.0.0"]["namespace_class_count"], 0)
+            self.assertEqual(prepared["artifacts"]["cn.vendor.sdk:push@1.0.0"]["approved_root"], "cn.vendor.android")
+            self.assertTrue(any("approved implementationRoot 'cn.vendor.android'" in w for w in prepared["warnings"]))
+            brief = prepared["brief"].read_text(encoding="utf-8")
+            self.assertIn("approvedImplementationRoots", brief)
+
+            proposal = yaml_text({
+                "id": "cn.vendor.sdk.push",
+                "name": "Vendor Push",
+                "category": "push",
+                "additionalPackages": [
+                    "cn.vendor.android.api",
+                    "cn.vendor.android.ui",
+                ],
+                "capabilities": [{
+                    "kind": "push-messaging",
+                    "allOf": ["class:cn.vendor.android.api.PushApi"],
+                    "paths": [[
+                        "Lcn/vendor/android/api/PushApi;->register()V",
+                        "Lcn/vendor/android/net/Channel;->open()V",
+                    ]],
+                }],
+                "variants": {
+                    "standard": {
+                        "allOf": ["class:cn.vendor.android.api.PushApi"],
+                        "initialization": [{
+                            "route": "explicit",
+                            "entryPoint": "method:Lcn/vendor/android/api/PushApi;->init()V",
+                        }],
+                    }
+                },
+                "components": {
+                    "cn.vendor.android.ui.PushService": {
+                        "recommendToBlock": False,
+                        "i18n": {"en": {"description": "Handles push notification delivery."}},
+                    }
+                },
+            })
+            prepared["response"].write_text(proposal, encoding="utf-8")
+            result = apply_sdk_job(self.root, work_dir)
+            self.assertEqual(result["status"], "imported")
+            self.assertIn("### SDK Contribution Summary", result["summary"])
+            self.assertTrue((self.root / "data/sdks/cn.vendor.sdk.push.yaml").is_file())
+
+    def test_apply_sdk_job_fails_fast_before_loading_full_catalog_on_aar_error(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            aar_path = Path(tmp) / "ads-1.0.0.aar"
+            aar_path.write_bytes(self.v1_aar)
+            work_dir = Path(tmp) / "job-fast-fail"
+            prepared = prepare_sdk_job(
+                self.root,
+                parse_sdk_spec([f"sample.ads:ads@1.0.0={aar_path}"]),
+                work_dir=work_dir,
+            )
+            bad_proposal = yaml_text({
+                "id": "sample.ads",
+                "name": "Sample Ads",
+                "category": "advertising",
+                "capabilities": [{
+                    "kind": "ad-serving",
+                    "allOf": ["class:sample.ads.NonExistent"],
+                    "paths": [[
+                        "Lsample/ads/NonExistent;->loadAd()V",
+                        "Lsample/ads/Http;->post(Ljava/lang/String;)V",
+                    ]],
+                }],
+                "variants": {
+                    "standard": {
+                        "allOf": ["class:sample.ads.NonExistent"],
+                        "initialization": [],
+                    }
+                },
+            })
+            prepared["response"].write_text(bad_proposal, encoding="utf-8")
+            with patch("sdk_contribute.import_context", side_effect=AssertionError("loaded full catalog too early")):
+                with self.assertRaises((RuleError, ValueError)):
+                    apply_sdk_job(self.root, work_dir)
+
+    def test_commit_ingest_rejects_concurrent_file_modification(self):
+        import sdk_analysis
+        with tempfile.TemporaryDirectory() as tmp:
+            aar_path = Path(tmp) / "ads-1.0.0.aar"
+            aar_path.write_bytes(self.v1_aar)
+            prepared = sdk_analysis.prepare_ingest(
+                self.root,
+                self._valid_proposal(),
+                {"sample.ads:ads@1.0.0": aar_path},
+            )
+            # Simulate another writer creating the SDK file concurrently before commit.
+            (self.root / "data/sdks").mkdir(parents=True, exist_ok=True)
+            (self.root / "data/sdks/sample.ads.yaml").write_text("id: sample.ads\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuleError, "changed concurrently"):
+                sdk_analysis.commit_ingest(self.root, prepared)
 
 
 if __name__ == "__main__":

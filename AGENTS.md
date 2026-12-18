@@ -34,15 +34,20 @@ Read [`.agents/skills/contribute-sdk/SKILL.md`](.agents/skills/contribute-sdk/SK
    # or for a local AAR:
    python3 scripts/contribute.py sdk prepare group:artifact@version=/path/to/sdk.aar
    ```
-2. Read the generated `.local/contribute/sdk/<job>/brief.txt`. You may also decompile the
-   staged AAR under `.local/contribute/sdk/<job>/aar/` with any local tool to understand
-   initialization and runtime behavior.
+2. Read the generated `.local/contribute/sdk/<job>/brief.txt`. You may also inspect the
+   staged AAR under `.local/contribute/sdk/<job>/aar/<group>/<artifact>/<version>/` (exact
+   path printed by `sdk prepare`) with any local tool to understand initialization and
+   runtime behavior.
 3. Write the single YAML document into `.local/contribute/sdk/<job>/response.yaml`:
    - New SDKs must implement at least one in-scope capability (`advertising`, `analytics`,
      `push`, `crash`, or `location` families listed in `sdk-analysis.md`). Return
      `outOfScope: true` for ordinary UI, networking, payment, media, or utility libraries.
+   - For an existing SDK, include only variants for the newly supplied release(s); earlier
+     variants and releases are merged automatically.
    - Record all verified initialization paths you can trace in code (`automatic`, `explicit`,
-     `deferred`). Do not invent `v2RuleId`, `additionalPackages`, or `sharedComponents`.
+     `deferred`). Do not invent `v2RuleId` or `sharedComponents`, and list `additionalPackages`
+     only when already present on an existing SDK or covered by `approvedImplementationRoots`
+     in `brief.txt`.
 4. Import and verify against the pinned AAR:
    ```sh
    python3 scripts/contribute.py sdk apply .local/contribute/sdk/<job>

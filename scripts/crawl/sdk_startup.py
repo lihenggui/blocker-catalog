@@ -62,7 +62,8 @@ STARTUP_CONSTRAINTS = """- Trace initialization in the supplied code and `implem
 - For abstract or interface methods, verify a direct concrete implementation in the same AAR.
 - Exclude feature APIs, stubs, no-ops, shared components and helpers, bundled dependencies
   and platform code. The SDK must own the class.
-- Stay within the manifest package and the existing `additionalPackages` list."""
+- Stay within the manifest package, existing `additionalPackages`, or an
+  `approvedImplementationRoots` subtree listed in `## Local analysis inputs`."""
 
 STARTUP_INSTRUCTIONS = (
     """# SDK startup review

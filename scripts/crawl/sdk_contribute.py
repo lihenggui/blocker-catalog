@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Single-SDK contributor prepare/apply workflow backed by existing catalog verifiers."""
 
+from collections import Counter
 import hashlib
+import io
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
 from urllib.parse import quote
+from zipfile import BadZipFile, ZipFile
 
 import yaml
 
@@ -15,7 +18,7 @@ import sdk_analysis
 import sdk_batch
 import sdk_proposal
 from indexlib.http import HttpClient
-from indexlib.sdk import MAX_AAR
+from indexlib.sdk import MAX_AAR, inspect_aar
 from indexlib.storage import Store, valid_coordinate
 from sdk_capabilities import aar_digest, import_context
 
@@ -26,7 +29,9 @@ from rulelib import ROOT, RuleError, UniqueKeyLoader, json_text, yaml_text
 from sdk_rules import (
     SOURCE,
     SOURCE_ONLY_SIGNALS,
+    approved_roots_for,
     compile_rules,
+    load_approved_namespaces,
     product_id_of,
     read_evidence,
     read_module,
@@ -188,6 +193,33 @@ def _stage_artifact(job_dir, ref, local_path, client, repositories, *, expected_
     return dest, digest, repo
 
 
+def _inspect_aar_packages(aar_path, namespace):
+    """Count primary classes.jar classes and how many fall under the manifest namespace."""
+    pkg_counts = Counter()
+    total = 0
+    ns_count = 0
+    ns_prefix = (namespace + ".") if isinstance(namespace, str) and namespace else None
+    try:
+        with ZipFile(aar_path) as outer:
+            if "classes.jar" in outer.namelist():
+                with ZipFile(io.BytesIO(outer.read("classes.jar"))) as jar:
+                    for name in jar.namelist():
+                        if not name.endswith(".class") or name.endswith("module-info.class"):
+                            continue
+                        fqcn = name[:-6].replace("/", ".")
+                        if "." not in fqcn:
+                            continue
+                        total += 1
+                        pkg = fqcn.rpartition(".")[0]
+                        pkg_counts[pkg] += 1
+                        if ns_prefix and fqcn.startswith(ns_prefix):
+                            ns_count += 1
+    except (BadZipFile, OSError, KeyError):
+        return {"class_count": 0, "namespace_class_count": 0, "top_packages": []}
+    top = [pkg for pkg, _ in pkg_counts.most_common(5)]
+    return {"class_count": total, "namespace_class_count": ns_count, "top_packages": top}
+
+
 def prepare_sdk_job(root, specs, *, work_dir=None, client=None, repositories=PUBLIC_MAVEN_REPOS):
     """Download/stage AARs, extract facts, and write a digest-pinned contributor job."""
     root = Path(root)
@@ -196,16 +228,60 @@ def prepare_sdk_job(root, specs, *, work_dir=None, client=None, repositories=PUB
     job_dir.mkdir(parents=True, exist_ok=True)
 
     http_client = client if client is not None else _restricted_client()
+    approved_namespaces = load_approved_namespaces(root)
+    existing_additional_packages = set()
+    if owner is not None:
+        owner_path = root / "data/sdks" / f"{owner}.yaml"
+        if owner_path.is_file():
+            owner_doc = yaml.load(owner_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+            if isinstance(owner_doc, dict):
+                existing_additional_packages = set(owner_doc.get("additionalPackages") or ())
     files = {}
     artifact_meta = {}
+    warnings = []
     for ref in sorted(specs):
         staged, digest, repo = _stage_artifact(job_dir, ref, specs[ref], http_client, repositories)
         files[ref] = staged
+        raw = staged.read_bytes()
+        namespace = inspect_aar(raw, set(), ())["namespace"]
+        pkg_stats = _inspect_aar_packages(staged, namespace)
+        coord = ref.split("@", 1)[0]
+        approved_entry = approved_namespaces.get(coord)
+        approved_root = (
+            approved_entry["implementationRoot"]
+            if approved_entry and approved_entry["namespace"] == namespace
+            else None
+        )
         artifact_meta[ref] = {
             "path": staged.relative_to(job_dir).as_posix(),
             "sha256": digest,
             "repository": repo,
+            "namespace": namespace,
+            "class_count": pkg_stats["class_count"],
+            "namespace_class_count": pkg_stats["namespace_class_count"],
+            "top_packages": pkg_stats["top_packages"],
+            "approved_root": approved_root,
         }
+        if pkg_stats["class_count"] > 0 and pkg_stats["namespace_class_count"] == 0:
+            top_str = ", ".join(pkg_stats["top_packages"][:3]) or "unknown"
+            if approved_root:
+                warnings.append(
+                    f"{ref}: 0/{pkg_stats['class_count']} classes match manifest namespace "
+                    f"'{namespace}' (top packages: {top_str}); approved implementationRoot "
+                    f"'{approved_root}' is active (list exact used packages in additionalPackages)."
+                )
+            elif existing_additional_packages:
+                warnings.append(
+                    f"{ref}: 0/{pkg_stats['class_count']} classes match manifest namespace "
+                    f"'{namespace}' (top packages: {top_str}); existing SDK already defines "
+                    f"{len(existing_additional_packages)} additionalPackages entry/entries."
+                )
+            else:
+                warnings.append(
+                    f"{ref}: 0/{pkg_stats['class_count']} classes match manifest namespace "
+                    f"'{namespace}' (top packages: {top_str}). This SDK requires a maintainer-approved "
+                    "entry in config/sdk-namespaces.yaml before community submission."
+                )
 
     prompt, digests = sdk_proposal.build_proposal_brief(
         Store(root),
@@ -254,6 +330,7 @@ def prepare_sdk_job(root, specs, *, work_dir=None, client=None, repositories=PUB
         "owner": owner,
         "fingerprint": fingerprint,
         "artifacts": artifact_meta,
+        "warnings": warnings,
     }
 
 
@@ -334,8 +411,7 @@ def _stage_historical_archives(job_dir, missing_records, explicit_files, client,
     return staged
 
 
-def _snapshot_v2_products(root, rule_ids):
-    compiled = compile_rules(root, rule_ids)
+def _products_from_compiled(compiled):
     products = json.loads(compiled.payload.decode("utf-8"))["sdks"]
     return {item["id"]: item for item in products}
 
@@ -375,7 +451,7 @@ def _summarize_sdk_apply(root, sdk_id, owner, changed_paths, artifacts, before_p
     )
 
     lines = [
-        "## SDK Contribution Summary",
+        "### SDK Contribution Summary",
         "",
         f"- **Action**: {'Update existing SDK' if owner else 'Add new SDK'} (`{sdk_id}`)",
         f"- **Name / Category**: {module['name']} (`{module['category']}`)",
@@ -386,8 +462,8 @@ def _summarize_sdk_apply(root, sdk_id, owner, changed_paths, artifacts, before_p
         lines.append(f"  - `{ref}` (`{meta['repository']}`, sha256 `{meta['sha256']}`)")
     lines.append(f"- **Files written**: {', '.join(f'`{p.as_posix()}`' for p in changed_paths)}")
     lines.append(
-        f"- **Initialization paths**: {len(source_inits)} in source, "
-        f"{len(published_inits)} published in v2, {len(hook_candidates)} client hook candidate(s)"
+        f"- **Initialization paths**: {len(source_inits)} in this module, "
+        f"{len(published_inits)} published under `{product_id}`, {len(hook_candidates)} client hook candidate(s)"
     )
     for entry in hook_candidates:
         lines.append(f"  - hook candidate: `{entry}`")
@@ -400,6 +476,20 @@ def _summarize_sdk_apply(root, sdk_id, owner, changed_paths, artifacts, before_p
     if recommended_true:
         lines.append(f"- **recommendToBlock=true**: {', '.join(f'`{c}`' for c in recommended_true)}")
     return "\n".join(lines) + "\n"
+
+
+def _approved_roots_for_job(root, files):
+    approved = load_approved_namespaces(root)
+    if not approved:
+        return []
+    matching = [ref for ref in files if ref.split("@", 1)[0] in approved]
+    if not matching:
+        return []
+    namespaces = {
+        ref: inspect_aar(files[ref].read_bytes(), set(), ())["namespace"]
+        for ref in matching
+    }
+    return approved_roots_for(approved, matching, namespaces_by_ref=namespaces)
 
 
 def apply_sdk_job(
@@ -427,7 +517,10 @@ def apply_sdk_job(
         require(prior_path.is_file(), f"Missing existing SDK definition: {prior_path}")
         prior_doc = yaml.load(prior_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
 
-    status, sdk_id, normalized = sdk_proposal.validate_proposal(raw_answer, owner, prior_doc)
+    approved_roots = _approved_roots_for_job(root, files)
+    status, sdk_id, normalized = sdk_proposal.validate_proposal(
+        raw_answer, owner, prior_doc, approved_roots=approved_roots
+    )
     if status in ("out_of_scope", "not_sdk"):
         (job_dir / "pr-summary.md").unlink(missing_ok=True)
         return {
@@ -448,18 +541,25 @@ def apply_sdk_job(
             repositories,
         )
 
-    rule_ids, verified = import_context(root)
-    before_products = _snapshot_v2_products(root, rule_ids)
-    changed = sdk_analysis.ingest(
+    # Validate the single SDK and its pinned AAR(s) before loading all catalog SDKs so errors fail fast.
+    prepared = sdk_analysis.prepare_ingest(
         root,
         yaml_text(normalized),
         files,
-        catalog=(rule_ids, verified),
         expected_id=owner,
         expected_digests=digests,
         historical_files=staged_historical,
+        enforce_package_policy=True,
     )
-    after_products = _snapshot_v2_products(root, rule_ids)
+    rule_ids, verified = import_context(root)
+    changed, before_compiled, after_compiled = sdk_analysis.commit_ingest(
+        root,
+        prepared,
+        catalog=(rule_ids, verified),
+        compute_before=True,
+    )
+    before_products = _products_from_compiled(before_compiled)
+    after_products = _products_from_compiled(after_compiled)
     summary = _summarize_sdk_apply(
         root,
         sdk_id,
