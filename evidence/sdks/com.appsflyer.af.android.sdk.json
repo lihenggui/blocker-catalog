@@ -86,6 +86,34 @@
       "versions": {
         "6.17.0": "9f3b2d630ac5aeb666376ff6a92761b1473c25219bb066668428263850511c10"
       }
+    },
+    {
+      "module": "com.appsflyer:af-android-sdk",
+      "namespace": "com.appsflyer",
+      "declarations": [
+        "class:com.appsflyer.AppsFlyerLib",
+        "class:com.appsflyer.PurchaseHandler",
+        "instance:Lcom/appsflyer/AppsFlyerLib;->init(Ljava/lang/String;Lcom/appsflyer/share/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;",
+        "instance:Lcom/appsflyer/AppsFlyerLib;->start()V",
+        "instance:Lcom/appsflyer/AppsFlyerLib;->start(Lcom/appsflyer/share/attribution/AppsFlyerRequestListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.share.CrossPromotionHelper": "68d057ea990264fe840b9135985bc5bfa5377caeb1d0e6effac10426e5dd8e60"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appsflyer/share/CrossPromotionHelper;->logAndOpenStore(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "7.0.4": "b6418bb93c94485acb5363652edc95b32c6214aff4db7b276e5b46229c358f97"
+      }
     }
   ]
 }

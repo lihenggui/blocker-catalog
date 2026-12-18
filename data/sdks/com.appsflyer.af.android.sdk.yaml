@@ -27,3 +27,17 @@ variants:
       entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;Ljava/lang/String;)V
     - route: explicit
       entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;Ljava/lang/String;Lcom/appsflyer/attribution/AppsFlyerRequestListener;)V
+  v7:
+    sources:
+      com.appsflyer:af-android-sdk:
+      - 7.0.4
+    allOf:
+    - class:com.appsflyer.AppsFlyerLib
+    - class:com.appsflyer.PurchaseHandler
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->init(Ljava/lang/String;Lcom/appsflyer/share/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start()V
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Lcom/appsflyer/share/attribution/AppsFlyerRequestListener;)V
