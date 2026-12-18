@@ -63,6 +63,6 @@ Stage only the updated catalog files (`data/sdks/...`, `evidence/sdks/...`), pas
 are staged.
 
 CI independently downloads and verifies changed releases from Maven Central and Google Maven
-(`--require-public`, up to 25 releases per PR). Private/vendor-only AARs or capability
-updates touching more than 25 historical releases will be flagged by CI for manual maintainer
-verification—note the source and digest clearly in the PR description.
+(`--require-public`, up to 25 releases per PR). Private or vendor-only AARs, and capability
+updates touching more than 25 historical releases, fail automated verification and require
+manual maintainer review. Note the source and digest clearly in the PR description.
