@@ -1,0 +1,60 @@
+{
+  "groups": [
+    {
+      "module": "cn.jiguang.sdk:jpush",
+      "namespace": "cn.jpush.client.android",
+      "declarations": [
+        "class:cn.jpush.android.api.JPushInterface",
+        "class:cn.jpush.android.service.JPushMessageReceiver",
+        "method:Lcn/jpush/android/api/JPushInterface;->init(Landroid/content/Context;)V",
+        "method:Lcn/jpush/android/api/JPushInterface;->init(Landroid/content/Context;Lcn/jpush/android/data/JPushConfig;)V",
+        "method:Lcn/jpush/android/ups/JPushUPSManager;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcn/jpush/android/ups/UPSRegisterCallBack;)V"
+      ],
+      "components": [
+        "component:activity:cn.jpush.android.service.JLocalNotifyActivity",
+        "component:activity:cn.jpush.android.service.JNotifyActivity",
+        "component:activity:cn.jpush.android.ui.PopWinActivity",
+        "component:activity:cn.jpush.android.ui.PushActivity",
+        "component:receiver:cn.jpush.android.asus.AsusPushMessageReceiver",
+        "component:receiver:cn.jpush.android.service.JLocalNotifyReceiver",
+        "component:receiver:cn.jpush.android.service.SchedulerReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "cn.jpush.android.api.JPushInterface": "244c71a3097cc948e147f442564bed234eecb0441a4fb36bc7997fafa4b9028c",
+          "cn.jpush.android.b.a": "905455b8fbd6ea758932e44d5cb3db0e634e40230e701dd17936d76f6ee6d660",
+          "cn.jpush.android.helper.JCoreHelper": "41e78898655d37123ec2cc0170ca9045e4e8e58f55a8333bd4254efb827bb714"
+        },
+        "paths": [
+          {
+            "kind": "crash-reporting",
+            "path": [
+              "Lcn/jpush/android/api/JPushInterface;->initCrashHandler(Landroid/content/Context;)V",
+              "Lcn/jiguang/api/JCoreManager;->initCrashHandler(Landroid/content/Context;)V"
+            ]
+          },
+          {
+            "kind": "geofencing-proximity",
+            "path": [
+              "Lcn/jpush/android/b/a;->e()V",
+              "Lcn/jpush/android/b/a;->f()V",
+              "Landroid/location/LocationManager;->requestLocationUpdates(Ljava/lang/String;JFLandroid/location/LocationListener;)V"
+            ]
+          },
+          {
+            "kind": "push-messaging",
+            "path": [
+              "Lcn/jpush/android/api/JPushInterface;->init(Landroid/content/Context;Lcn/jpush/android/data/JPushConfig;)V",
+              "Lcn/jpush/android/api/JPushInterface;->init(Landroid/content/Context;Lcn/jpush/android/data/JPushConfig;Landroid/os/Bundle;)V",
+              "Lcn/jpush/android/helper/JCoreHelper;->registerSdkType(Landroid/content/Context;Ljava/lang/String;I)V",
+              "Lcn/jiguang/api/JCoreManager;->register(Landroid/content/Context;Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.3.1": "ca7df470f2140f53799f7405ecdd00e6b19c5b63d8a4733c637f2700f99d2421"
+      }
+    }
+  ]
+}

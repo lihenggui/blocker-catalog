@@ -1,0 +1,55 @@
+id: cn.jiguang.sdk.jpush
+name: JPush
+category: push
+capabilities:
+- kind: crash-reporting
+  allOf:
+  - class:cn.jpush.android.api.JPushInterface
+- kind: geofencing-proximity
+  allOf:
+  - class:cn.jpush.android.b.a
+- kind: push-messaging
+  allOf:
+  - class:cn.jpush.android.api.JPushInterface
+  - class:cn.jpush.android.helper.JCoreHelper
+additionalPackages:
+- cn.jpush.android.api
+- cn.jpush.android.asus
+- cn.jpush.android.b
+- cn.jpush.android.helper
+- cn.jpush.android.service
+- cn.jpush.android.ui
+- cn.jpush.android.ups
+components:
+  cn.jpush.android.asus.AsusPushMessageReceiver: null
+  cn.jpush.android.service.JLocalNotifyActivity: null
+  cn.jpush.android.service.JLocalNotifyReceiver:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Non-exported receiver that handles local JPush notification dismissal intents and
+          forwards them to JPush's notification action handler.
+        disableEffect: Dismissing a local JPush notification may fall back to an activity or fail to report
+          dismissal state.
+      zh-CN:
+        description: 非导出广播接收器，用于接收本地极光通知的清除事件并转发给极光通知事件处理器。
+        disableEffect: 清除本地极光通知时可能会回退到 Activity 处理，或无法上报通知清除状态。
+  cn.jpush.android.service.JNotifyActivity: null
+  cn.jpush.android.service.SchedulerReceiver: null
+  cn.jpush.android.ui.PopWinActivity: null
+  cn.jpush.android.ui.PushActivity: null
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk:jpush:
+      - 6.3.1
+    allOf:
+    - class:cn.jpush.android.api.JPushInterface
+    - class:cn.jpush.android.service.JPushMessageReceiver
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/jpush/android/api/JPushInterface;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcn/jpush/android/api/JPushInterface;->init(Landroid/content/Context;Lcn/jpush/android/data/JPushConfig;)V
+    - route: explicit
+      entryPoint: method:Lcn/jpush/android/ups/JPushUPSManager;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcn/jpush/android/ups/UPSRegisterCallBack;)V
