@@ -1,0 +1,47 @@
+name: Verify changed SDK AARs
+
+on:
+  pull_request:
+    paths:
+      - 'data/sdks/**'
+      - 'evidence/sdks/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-sdk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout PR repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          path: pr-repo
+      - name: Checkout trusted base verifier
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: base-verifier
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r base-verifier/scripts/requirements.txt
+      - name: Verify changed SDK releases against public Maven AARs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ -f base-verifier/scripts/rules/verify_sdk_changes.py ]; then
+            VERIFIER=base-verifier/scripts/rules/verify_sdk_changes.py
+          else
+            VERIFIER=pr-repo/scripts/rules/verify_sdk_changes.py
+          fi
+          python "$VERIFIER" \
+            --root pr-repo \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --require-public
