@@ -26,12 +26,36 @@ You are free to use any local inspection tools available (`aapt2`, `apktool`, `j
 2. Actual implementation code or call sites for the components you plan to document.
 3. Third-party package prefixes present in the APK's DEX classes.
 
+### Packed or shielded APKs
+
+Many commercial APKs use DEX packers/hardening (for example, NetEase YiDun `libnesec.so`,
+360 Jiagu `libjiagu.so`, or Tencent Legu) that encrypt `classes.dex`. Spot this early: a
+multi-megabyte `classes.dex` with only a few dozen stub classes (such as
+`com.netease.nis.wrapper.MyApplication`) means app bytecode is not statically readable.
+
+When DEX bytecode is encrypted:
+
+- **Never guess** component behavior from class names or ambiguous `android:label` strings.
+- Only document components whose purpose is concretely established by readable static
+  artifacts (`AndroidManifest.xml` intent-filters, permissions, authorities, unambiguous
+  localized labels, `resources.arsc`, shortcut XMLs, or readable config assets), and keep
+  `recommendToBlock: false` because runtime side effects cannot be verified in code.
+- Still survey third-party SDK components, assets, and native libraries to list untracked
+  SDK leads in the PR summary.
+
 ## 3. Check existing catalog coverage
 
-Before editing files:
+Before editing files, check existing coverage (you can pass a list of class names or dotted
+package prefixes to the built-in helper):
 
-- Check whether `data/components/<package>/<Class>.yaml` already exists. Do not overwrite
-  accurate existing descriptions unless fixing a verified mistake.
+```sh
+python3 scripts/contribute.py lookup com.example.app.MainActivity cn.jpush.android.
+# or pipe a list of manifest components / prefixes:
+python3 scripts/contribute.py lookup --from-file -
+```
+
+- Do not overwrite accurate existing descriptions under `data/components/` unless fixing a
+  verified mistake.
 - Check whether a component or package prefix is already covered by `data/sdks/*.yaml` or
   `data/rules/*.yaml`.
 
@@ -77,6 +101,14 @@ Rules:
   - Report it using the `sdk-lead` issue template (or list it in the PR summary).
 
 ## 6. Validate before opening the PR
+
+While drafting, you can run fast offline policy checks without the full catalog build:
+
+```sh
+python3 scripts/contribute.py check --skip-validate
+```
+
+Before opening the pull request, run the full check (policy + deterministic v2 build):
 
 ```sh
 python3 scripts/contribute.py check

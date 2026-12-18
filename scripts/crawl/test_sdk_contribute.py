@@ -361,6 +361,7 @@ class SdkContributeTest(FixtureTest):
             self.assertTrue(any("approved implementationRoot 'cn.vendor.android'" in w for w in prepared["warnings"]))
             brief = prepared["brief"].read_text(encoding="utf-8")
             self.assertIn("approvedImplementationRoots", brief)
+            self.assertLess(brief.index("approvedImplementationRoots"), brief.index('"implementations"'))
 
             proposal = yaml_text({
                 "id": "cn.vendor.sdk.push",
@@ -450,6 +451,37 @@ class SdkContributeTest(FixtureTest):
             (self.root / "data/sdks/sample.ads.yaml").write_text("id: sample.ads\n", encoding="utf-8")
             with self.assertRaisesRegex(RuleError, "changed concurrently"):
                 sdk_analysis.commit_ingest(self.root, prepared)
+
+    def test_prepare_brief_flags_manifest_only_components_absent_from_classes_jar(self):
+        dep_manifest_aar = make_aar(
+            "sample.ads",
+            self.v1_classes,
+            services=(".AdService", "com.dep.ExternalService"),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            aar_path = Path(tmp) / "ads-1.0.0.aar"
+            aar_path.write_bytes(dep_manifest_aar)
+            work_dir = Path(tmp) / "job-manifest-only"
+            prepared = prepare_sdk_job(
+                self.root,
+                parse_sdk_spec([f"sample.ads:ads@1.0.0={aar_path}"]),
+                work_dir=work_dir,
+            )
+            brief = prepared["brief"].read_text(encoding="utf-8")
+            self.assertIn('"manifestOnlyComponents"', brief)
+            self.assertIn("com.dep.ExternalService", brief)
+
+            # Verify _manifest_only_components also accepts PinnedAar directly.
+            import hashlib
+            import sdk_analysis
+            from indexlib.sdk import PinnedAar
+            pinned = PinnedAar(aar_path, hashlib.sha256(dep_manifest_aar).hexdigest(), len(dep_manifest_aar))
+            self.assertEqual(
+                sdk_analysis._manifest_only_components(
+                    pinned, ["component:service:sample.ads.AdService", "component:service:com.dep.ExternalService"]
+                ),
+                ["com.dep.ExternalService"],
+            )
 
 
 if __name__ == "__main__":

@@ -2,12 +2,15 @@
 """Prepare an SDK analysis or check a YAML definition against local AARs."""
 
 import argparse
+import io
+import re
 import subprocess
 import sys
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 import yaml
-from indexlib.sdk import MAX_AAR, inspect_aar
+from indexlib.sdk import MAX_AAR, inspect_aar, open_aar
 from indexlib.storage import Store
 from sdk_capabilities import (
     BehaviorVerifier,
@@ -84,6 +87,26 @@ def brief(root, files, state_dir=None):
     return prepare_analysis(Store(root, state_dir=state_dir), files)[0]
 
 
+def _manifest_only_components(raw, declarations):
+    """Return manifest components whose .class files are not shipped inside the AAR's jars."""
+    declared = sorted({fact.rsplit(":", 1)[1] for fact in declarations if fact.startswith("component:")})
+    if not declared:
+        return []
+    shipped = set()
+    try:
+        with open_aar(raw) as archive:
+            for item in archive.infolist():
+                if item.filename != "classes.jar" and not re.fullmatch(r"libs/[^/]+\.jar", item.filename):
+                    continue
+                with ZipFile(io.BytesIO(archive.read(item.filename))) as jar:
+                    for name in jar.namelist():
+                        if name.endswith(".class") and not name.startswith("META-INF/"):
+                            shipped.add(name[:-6].replace("/", "."))
+    except (BadZipFile, OSError, KeyError, ValueError):
+        return []
+    return [cls for cls in declared if cls not in shipped]
+
+
 def prepare_analysis(store, files, *, existing_ids=None, include_startup=False,
                      extra_instructions=None, extra_inputs=None):
     root = store.root
@@ -103,6 +126,9 @@ def prepare_analysis(store, files, *, existing_ids=None, include_startup=False,
             if excluded:
                 base["declarations"] = [d for d in base["declarations"] if not d.startswith(excluded)]
             base["catalogComponents"] = sorted(catalog_components(root, base["declarations"]))
+            manifest_only = _manifest_only_components(raw, base["declarations"])
+            if manifest_only:
+                base["manifestOnlyComponents"] = manifest_only
             aar_cache[digest] = base
         report = dict(base)
         cache_key = (digest, report["namespace"])
@@ -136,12 +162,14 @@ def prepare_analysis(store, files, *, existing_ids=None, include_startup=False,
         source = root / "data/sdks" / (module + ".yaml")
         unit = yaml.load(source.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
         existing.append({k: v for k, v in unit.items() if k != "components"})
-    inputs = group_releases(result)
-    inputs["implementations"] = implementations
+    grouped = group_releases(result)
+    inputs = {}
     if extra_inputs is not None:
         supplementary = extra_inputs(store, result, implementations)
         if supplementary:
             inputs.update(supplementary)
+    inputs.update(grouped)
+    inputs["implementations"] = implementations
     sections = [instructions.rstrip()]
     if extra_instructions:
         sections.append(extra_instructions.strip())

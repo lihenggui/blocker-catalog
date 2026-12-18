@@ -69,9 +69,14 @@ their device with `adb`.
 
 1. Inspect the APK's manifest and bytecode with any local tools you prefer. Note the app's
    package name, version, and SHA-256 for the PR description.
-2. Check existing catalog coverage before writing anything:
+2. Check existing catalog coverage before writing anything (or use
+   `python3 scripts/contribute.py lookup <class-or-prefix...>`):
    - Existing standalone descriptions live at `data/components/<package>/<Class>.yaml`.
    - SDK-owned components and detection markers live in `data/sdks/*.yaml`.
+   - If the APK is DEX-packed/shielded (for example, encrypted `classes.dex` with a stub
+     wrapper `Application`), never guess from class names; only document components
+     concretely verified from `AndroidManifest.xml`, resources, or readable assets with
+     `recommendToBlock: false`, and list untracked SDK leads.
 3. Write standalone component files under `data/components/` only for components whose actual
    behavior you verified in code:
    - Never guess a description from a class name.
