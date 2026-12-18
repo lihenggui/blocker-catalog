@@ -25,7 +25,16 @@ def _cmd_sdk_prepare(args):
     if result["owner"]:
         print(f"  existing: {result['owner']}")
     for ref, meta in sorted(result["artifacts"].items()):
+        staged = result["job_dir"] / meta["path"]
         print(f"  artifact: {ref} ({meta['repository']}, sha256={meta['sha256']})")
+        print(
+            f"            staged={staged} namespace={meta['namespace']} "
+            f"classes={meta['class_count']} (in namespace: {meta['namespace_class_count']})"
+        )
+        if meta.get("approved_root"):
+            print(f"            approvedImplementationRoot={meta['approved_root']}")
+    for warn in result.get("warnings", ()):
+        print(f"WARNING: {warn}", file=sys.stderr)
     return 0
 
 
@@ -63,6 +72,7 @@ def _cmd_check(args):
     if rc != 0:
         return rc
     if not args.skip_validate:
+        print("Validating brands and running two deterministic v2 catalog builds...", flush=True)
         validate.check_brands(args.root)
         validate.check_determinism(args.root)
     return 0
@@ -98,7 +108,10 @@ def main(argv=None):
     app.set_defaults(func=_cmd_sdk_apply)
 
     chk = top.add_parser("check", help="Run contribution policy checks and full catalog validation")
-    chk.add_argument("--base", help="Base git ref (defaults to HEAD)")
+    chk.add_argument(
+        "--base",
+        help="Base git ref (defaults to merge-base with origin/main or main, falling back to HEAD)",
+    )
     chk.add_argument("--head", help="Head git ref (omit for working tree including untracked files)")
     chk.add_argument("--allow-history-rewrite", action="store_true")
     chk.add_argument("--allow-large", action="store_true")

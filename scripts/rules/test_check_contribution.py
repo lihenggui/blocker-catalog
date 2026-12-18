@@ -231,7 +231,7 @@ class CheckContributionTest(unittest.TestCase):
         errors, _, _ = check_contribution(self.root, base=self.base, head=head)
         self.assertTrue(any("modifying category" in e for e in errors))
         self.assertTrue(any("modifying v2RuleId" in e for e in errors))
-        self.assertTrue(any("modifying additionalPackages" in e for e in errors))
+        self.assertTrue(any("additionalPackages" in e for e in errors))
 
         # Maintainer override allows curated metadata adjustments.
         errors_allowed, notices_allowed, _ = check_contribution(
@@ -324,6 +324,96 @@ class CheckContributionTest(unittest.TestCase):
         head_added = self._commit_head()
         errors_added, _, _ = check_contribution(self.root, base=base_caps, head=head_added)
         self.assertEqual(errors_added, [])
+
+    def test_approved_additional_packages_allowed_only_from_base_config(self):
+        (self.root / "config").mkdir(parents=True, exist_ok=True)
+        (self.root / "config/sdk-namespaces.yaml").write_text(
+            "cn.vendor.sdk:push:\n  namespace: cn.vendor.client.android\n  implementationRoot: cn.vendor.android\n",
+            encoding="utf-8",
+        )
+        base_with_ns = self._commit_head()
+
+        # New SDK using packages under the base-approved root passes.
+        (self.root / "data/sdks/cn.vendor.sdk.push.yaml").write_text(
+            "id: cn.vendor.sdk.push\nname: Vendor Push\ncategory: push\n"
+            "additionalPackages:\n- cn.vendor.android.api\n- cn.vendor.android.ui\n"
+            "capabilities:\n- kind: push-messaging\n  allOf:\n  - class:cn.vendor.android.api.PushApi\n"
+            "variants:\n  standard:\n    sources:\n      cn.vendor.sdk:push:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:cn.vendor.android.api.PushApi\n",
+            encoding="utf-8",
+        )
+        (self.root / "evidence/sdks/cn.vendor.sdk.push.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "cn.vendor.sdk:push",
+                    "namespace": "cn.vendor.client.android",
+                    "declarations": ["class:cn.vendor.android.api.PushApi"],
+                    "components": ["component:service:cn.vendor.android.ui.PushService"],
+                    "versions": {"1.0.0": "a" * 64},
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        head_ok = self._commit_head()
+        errors_ok, _, _ = check_contribution(self.root, base=base_with_ns, head=head_ok)
+        self.assertEqual(errors_ok, [])
+
+        # Self-approving config/sdk-namespaces.yaml in the same PR (relative to self.base without it) fails.
+        errors_self, notices_self, _ = check_contribution(self.root, base=self.base, head=head_ok)
+        self.assertTrue(any("unauthorized additionalPackages" in e for e in errors_self))
+        self.assertTrue(any("sdk-namespaces.yaml" in n for n in notices_self))
+
+        # Missing evidence fails closed when additionalPackages is declared.
+        (self.root / "data/sdks/cn.vendor.sdk.noev.yaml").write_text(
+            "id: cn.vendor.sdk.noev\nname: NoEv\ncategory: push\n"
+            "additionalPackages:\n- cn.vendor.android.api\n"
+            "capabilities:\n- kind: push-messaging\n  allOf:\n  - class:cn.vendor.android.api.PushApi\n"
+            "variants:\n  standard:\n    sources:\n      cn.vendor.sdk:push:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:cn.vendor.android.api.PushApi\n",
+            encoding="utf-8",
+        )
+        head_noev = self._commit_head()
+        errors_noev, _, _ = check_contribution(self.root, base=head_ok, head=head_noev)
+        self.assertTrue(any("without valid evidence" in e for e in errors_noev))
+
+        # Cross-coordinate leak: unrelated coordinate cannot borrow approval from cn.vendor.sdk:push.
+        (self.root / "data/sdks/cn.vendor.sdk.cross.yaml").write_text(
+            "id: cn.vendor.sdk.cross\nname: Cross\ncategory: push\n"
+            "additionalPackages:\n- cn.vendor.android.api\n"
+            "capabilities:\n- kind: push-messaging\n  allOf:\n  - class:cn.vendor.android.api.PushApi\n"
+            "variants:\n  v1:\n    sources:\n      cn.vendor.sdk:push:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:cn.vendor.android.api.PushApi\n"
+            "  v2:\n    sources:\n      sample.other:wrapper:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:sample.other.Main\n"
+            "    initialization:\n    - route: explicit\n"
+            "      entryPoint: method:Lcn/vendor/android/api/PushApi;->init()V\n",
+            encoding="utf-8",
+        )
+        (self.root / "evidence/sdks/cn.vendor.sdk.cross.json").write_text(
+            json.dumps({
+                "groups": [
+                    {
+                        "module": "cn.vendor.sdk:push",
+                        "namespace": "cn.vendor.client.android",
+                        "declarations": ["class:cn.vendor.android.api.PushApi"],
+                        "versions": {"1.0.0": "a" * 64},
+                    },
+                    {
+                        "module": "sample.other:wrapper",
+                        "namespace": "sample.other",
+                        "declarations": [
+                            "class:sample.other.Main",
+                            "method:Lcn/vendor/android/api/PushApi;->init()V",
+                        ],
+                        "versions": {"1.0.0": "b" * 64},
+                    },
+                ]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        head_cross = self._commit_head()
+        errors_cross, _, _ = check_contribution(self.root, base=head_noev, head=head_cross)
+        self.assertTrue(any("sample.other:wrapper@1.0.0: unauthorized additionalPackage" in e for e in errors_cross))
 
 
 def _git_branch_exists(root, name):

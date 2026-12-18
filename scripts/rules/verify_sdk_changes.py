@@ -19,15 +19,19 @@ from indexlib.http import DownloadTooLarge, HttpClient
 from indexlib.sdk import MAX_AAR, inspect_aar
 from rulelib import ROOT, RuleError, UniqueKeyLoader, load_sources
 from sdk_rules import (
+    APPROVED_NAMESPACES_PATH,
     SOURCE,
     call_markers,
     capability_key,
     component_names,
     owner_class,
+    parse_approved_namespaces,
     parse_evidence,
     parse_module,
     read_evidence,
     requirements,
+    verify_evidence,
+    verify_release_additional_packages,
 )
 
 PUBLIC_MAVEN_REPOS = (
@@ -248,6 +252,10 @@ def verify_sdk_changes(
     if not affected:
         return {"verified": [], "unverified": [], "skipped": [], "errors": []}
 
+    effective_base = _resolve_base(root, base, head)
+    base_ns_raw = _git_optional(root, "show", f"{effective_base}:{APPROVED_NAMESPACES_PATH.as_posix()}")
+    approved_namespaces = parse_approved_namespaces(base_ns_raw) if base_ns_raw else {}
+
     rule_ids = {row["id"] for _, row in load_sources(root)}
     http_client = client if client is not None else HttpClient(
         allowed_hosts=ALLOWED_MAVEN_HOSTS,
@@ -272,6 +280,24 @@ def verify_sdk_changes(
             doc = yaml.load((root / yaml_rel).read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
             evidence_map = read_evidence(root / ev_rel)
         module = parse_module(doc, rule_ids, yaml_rel)
+        base_yaml = _git_optional(root, "show", f"{effective_base}:{yaml_rel.as_posix()}")
+        base_doc = yaml.load(base_yaml, Loader=UniqueKeyLoader) if base_yaml else None
+        prior_packages = (
+            set(base_doc.get("additionalPackages") or ())
+            if isinstance(base_doc, dict)
+            else set()
+        )
+        try:
+            verify_evidence(module, evidence_map, approved_namespaces=approved_namespaces)
+            verify_release_additional_packages(
+                module,
+                evidence_map,
+                prior_packages=prior_packages,
+                approved_namespaces=approved_namespaces,
+            )
+        except (RuleError, ValueError) as exc:
+            errors.append(f"{sdk_id}: evidence/namespace verification failed ({exc})")
+            continue
 
         for ref in refs:
             if attempted >= max_aars:

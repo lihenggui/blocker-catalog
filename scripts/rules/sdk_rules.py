@@ -15,6 +15,8 @@ from rulelib import (
 )
 
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*@[A-Za-z0-9_][A-Za-z0-9_.+-]*")
+COORDINATE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*")
+APPROVED_NAMESPACES_PATH = Path("config/sdk-namespaces.yaml")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*")
 RESERVED_PRODUCT_ID = re.compile(r"rule-[1-9][0-9]*")
 NAME = r"[A-Za-z_$][A-Za-z0-9_$]*"
@@ -475,6 +477,110 @@ def read_evidence(path):
     return parse_evidence(path.read_text(encoding="utf-8"), path.name)
 
 
+def parse_approved_namespaces(text, label="config/sdk-namespaces.yaml"):
+    """Parse maintainer-approved coordinate -> {namespace, implementationRoot} overrides."""
+    if not text or not text.strip():
+        return {}
+    try:
+        raw = yaml.load(text, Loader=UniqueKeyLoader)
+    except yaml.YAMLError as exc:
+        raise RuleError(f"{label}: invalid YAML: {exc}") from exc
+    if raw is None:
+        return {}
+    require(isinstance(raw, dict), f"{label}: expected mapping of coordinate -> namespace rule")
+    approved = {}
+    for coord, entry in sorted(raw.items()):
+        require(isinstance(coord, str) and COORDINATE.fullmatch(coord),
+                f"{label}: invalid Maven coordinate {coord!r}")
+        entry_label = f"{label} ({coord})"
+        mapping(entry, {"namespace", "implementationRoot"}, set(), entry_label)
+        namespace = entry["namespace"]
+        impl_root = entry["implementationRoot"]
+        require(isinstance(namespace, str) and PACKAGE.fullmatch(namespace),
+                f"{entry_label}: invalid namespace {namespace!r}")
+        require(isinstance(impl_root, str) and CLASS.fullmatch(impl_root),
+                f"{entry_label}: invalid implementationRoot {impl_root!r}")
+        require(impl_root not in GENERIC_GROUPS and not (impl_root + ".").startswith(PLATFORM_PREFIXES),
+                f"{entry_label}: disallowed implementationRoot {impl_root!r}")
+        approved[coord] = {
+            "namespace": namespace,
+            "implementationRoot": impl_root,
+        }
+    return approved
+
+
+def load_approved_namespaces(root):
+    path = Path(root) / APPROVED_NAMESPACES_PATH
+    if not path.is_file():
+        return {}
+    return parse_approved_namespaces(path.read_text(encoding="utf-8"), APPROVED_NAMESPACES_PATH.as_posix())
+
+
+def package_in_roots(package, roots):
+    """Return True if an exact Java package is equal to or nested under one of roots."""
+    if not isinstance(package, str) or not CLASS.fullmatch(package):
+        return False
+    if (package + ".").startswith(PLATFORM_PREFIXES):
+        return False
+    return any(package == root or package.startswith(root + ".") for root in roots)
+
+
+def approved_roots_for(approved_namespaces, refs, namespaces_by_ref=None):
+    """Return sorted approved implementationRoots matching the given refs (and optional manifest namespaces)."""
+    if not approved_namespaces:
+        return []
+    roots = set()
+    for ref in refs:
+        coord = ref.split("@", 1)[0]
+        entry = approved_namespaces.get(coord)
+        if not entry:
+            continue
+        if namespaces_by_ref is not None:
+            actual_ns = namespaces_by_ref.get(ref)
+            if actual_ns != entry["namespace"]:
+                continue
+        roots.add(entry["implementationRoot"])
+    return sorted(roots)
+
+
+def verify_release_additional_packages(module, records, *, prior_packages=(), approved_namespaces=None):
+    """Enforce per-release authorization for every package referenced outside each release's namespace."""
+    prior = set(prior_packages or ())
+    approved = approved_namespaces or {}
+    requested = requirements(module)
+    authorized_for_any_ref = set(prior)
+    for ref, record in sorted(records.items()):
+        namespace = record.get("namespace") or ""
+        ns_prefix = namespace + "."
+        allowed_roots = approved_roots_for(approved, [ref], namespaces_by_ref={ref: namespace})
+        classes = set()
+        for fact in requested.get(ref, ()):
+            classes.add(owner_class(fact))
+        for fact in record.get("components", ()):
+            classes.add(owner_class(fact))
+        behavior = record.get("behavior")
+        if isinstance(behavior, dict):
+            for cls_name, digest in (behavior.get("classes") or {}).items():
+                if digest is not None:
+                    classes.add(cls_name)
+        for cls_name in sorted(classes):
+            if namespace and cls_name.startswith(ns_prefix):
+                continue
+            pkg = cls_name.rpartition(".")[0]
+            if pkg in prior or package_in_roots(pkg, allowed_roots):
+                authorized_for_any_ref.add(pkg)
+            else:
+                coord = ref.split("@", 1)[0]
+                raise RuleError(
+                    f"{ref}: unauthorized additionalPackage {pkg!r} for coordinate {coord}"
+                )
+    for pkg in module.get("additionalPackages", ()):
+        if pkg not in authorized_for_any_ref:
+            raise RuleError(
+                f"{module['id']}: unauthorized additionalPackage {pkg!r} without matching approved coordinate"
+            )
+
+
 def _group_anchored(module, ref, record, all_of):
     if not all(fact.startswith("class:") for fact in all_of):
         return False
@@ -495,7 +601,25 @@ def _group_anchored(module, ref, record, all_of):
     )
 
 
-def verify_evidence(module, records):
+def _approved_namespace_anchored(module, ref, record, all_of, approved_namespaces):
+    if not approved_namespaces or not all(fact.startswith("class:") for fact in all_of):
+        return False
+    coord = ref.split("@", 1)[0]
+    entry = approved_namespaces.get(coord)
+    if not entry or record["namespace"] != entry["namespace"]:
+        return False
+    prefix = entry["implementationRoot"] + "."
+    markers = {owner_class(fact) for fact in all_of}
+    if not all(name.startswith(prefix) for name in markers):
+        return False
+    exclusive = module.get("components", {})
+    return any(
+        (name := owner_class(fact)) in exclusive and name not in markers and name.startswith(prefix)
+        for fact in record.get("components", [])
+    )
+
+
+def verify_evidence(module, records, *, approved_namespaces=None):
     """Check the saved declarations without downloading the original AARs."""
     requested = requirements(module)
     packages = set(module.get("additionalPackages", []))
@@ -527,7 +651,11 @@ def verify_evidence(module, records):
     for item in module["variants"].values():
         all_of = tuple(item["allOf"])
         for ref in source_refs(item["sources"]):
-            if (ref.split("@", 1)[0], all_of) not in anchored and not _group_anchored(module, ref, records[ref], all_of):
+            if (
+                (ref.split("@", 1)[0], all_of) not in anchored
+                and not _group_anchored(module, ref, records[ref], all_of)
+                and not _approved_namespace_anchored(module, ref, records[ref], all_of, approved_namespaces)
+            ):
                 identities.setdefault(ref, set()).update(all_of)
     for ref, facts in requested.items():
         record = records[ref]
@@ -585,8 +713,10 @@ class VerifiedSdk:
     coordinates: set
 
 
-def verify_sdk(root, module, records):
-    linked = verify_evidence(module, records)
+def verify_sdk(root, module, records, *, approved_namespaces=None):
+    if approved_namespaces is None:
+        approved_namespaces = load_approved_namespaces(root)
+    linked = verify_evidence(module, records, approved_namespaces=approved_namespaces)
     rule = dict(module)
     rule.pop("additionalPackages", None)
     metadata = rule.pop("components", {})
@@ -607,11 +737,12 @@ def verify_sdk(root, module, records):
 
 
 def load_sdks(root, rule_ids):
+    approved_namespaces = load_approved_namespaces(root)
     catalog = {}
     for path in sorted((root / "data/sdks").glob("*.yaml")):
         module = read_module(path, rule_ids)
         records = read_evidence(root / "evidence/sdks" / (path.stem + ".json"))
-        catalog[path.stem] = verify_sdk(root, module, records)
+        catalog[path.stem] = verify_sdk(root, module, records, approved_namespaces=approved_namespaces)
     proofs = {p.stem for p in (root / "evidence/sdks").glob("*.json")}
     require(proofs == catalog.keys(), "Orphan SDK evidence")
     return catalog

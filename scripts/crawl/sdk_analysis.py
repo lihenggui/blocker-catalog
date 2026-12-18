@@ -29,6 +29,7 @@ from rulelib import (
     RuleError,
     UniqueKeyLoader,
     json_text,
+    load_sources,
     yaml_text,
 )
 from sdk_rules import (
@@ -39,6 +40,7 @@ from sdk_rules import (
     component_path,
     group_releases,
     group_sources,
+    load_approved_namespaces,
     owner_class,
     parse_module,
     read_evidence,
@@ -48,6 +50,7 @@ from sdk_rules import (
     slug,
     source_refs,
     strings,
+    verify_release_additional_packages,
     verify_sdk,
 )
 
@@ -187,14 +190,22 @@ def merge_history(root, module, records, rule_ids):
         module["components"] = module.get("components", {}) | prior["components"]
 
 
-def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None,
-           historical_files=None):
+def _file_snapshot(path):
+    return path.read_bytes() if path.is_file() else None
+
+
+def prepare_ingest(root, answer, files, *, rule_ids=None, expected_id=None, expected_digests=None,
+                   historical_files=None, enforce_package_policy=False):
+    """Validate a single SDK proposal and its AARs before loading the full catalog."""
+    root = Path(root)
     require(answer.strip(), "Empty SDK response")
     doc = yaml.load(answer, Loader=UniqueKeyLoader)
     require(isinstance(doc, dict), "Expected a single SDK document")
     name = slug(doc.get("id"), "module")
     source = Path("data/sdks") / (name + ".yaml")
     proof = Path("evidence/sdks") / (name + ".json")
+    source_snapshot = _file_snapshot(root / source)
+    proof_snapshot = _file_snapshot(root / proof)
     if expected_id is not None:
         require(name == expected_id, f"Expected SDK ID {expected_id}")
     elif (root / source).exists():
@@ -218,20 +229,18 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
         doc["capabilities"], proposals_by_key = parse_capability_proposals(raw_capabilities, name)
     else:
         proposals_by_key = {}
-    rule_ids, verified = catalog if catalog is not None else import_context(root)
+    if rule_ids is None:
+        rule_ids = {row["id"] for _, row in load_sources(root)}
     module = parse_module(doc, rule_ids, source)
     required = requirements(module)
     require(files.keys() == required.keys(), "Supply exactly the AARs referenced by this answer")
     components = component_names(module)
-    if name in verified:
-        prior = verified[name]
-        components.update(prior.components)
-        components.update(map(owner_class, prior.rule.get("sharedComponents", [])))
     prior_caps = []
     prior_packages = []
     old_records = {}
     if (root / source).exists():
         prior_module = read_module(root / source, rule_ids)
+        components.update(component_names(prior_module))
         prior_caps = prior_module.get("capabilities", [])
         prior_packages = prior_module.get("additionalPackages", [])
         old_records = read_evidence(root / proof)
@@ -282,14 +291,22 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
     merge_history(root, module, records, rule_ids)
     if "components" in module:
         module["components"] = {
-            name: None if (root / COMPONENT_SOURCES / component_path(name)).is_file() else record
-            for name, record in sorted(module["components"].items())
+            comp_name: None if (root / COMPONENT_SOURCES / component_path(comp_name)).is_file() else record
+            for comp_name, record in sorted(module["components"].items())
         }
     module["variants"] = dict(sorted(module["variants"].items()))
     normalized = parse_module(module, rule_ids, source)
     unverified_history = unprovided if historical_files is None else set()
+    approved_namespaces = load_approved_namespaces(root)
     try:
-        checked = verify_sdk(root, normalized, records)
+        checked = verify_sdk(root, normalized, records, approved_namespaces=approved_namespaces)
+        if enforce_package_policy:
+            verify_release_additional_packages(
+                normalized,
+                records,
+                prior_packages=prior_packages,
+                approved_namespaces=approved_namespaces,
+            )
     except RuleError as exc:
         message = str(exc)
         if combined_caps and any(message.startswith(f"{ref}: ") for ref in unverified_history):
@@ -297,11 +314,61 @@ def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_dige
                 f"{message} (unreviewed historical release; supply all AARs to re-verify capabilities)"
             ) from exc
         raise
-    compile_catalog(verified | {name: checked})
-    changes = {source: yaml_text(normalized), proof: json_text(group_releases(records))}
+    return {
+        "name": name,
+        "source": source,
+        "proof": proof,
+        "source_snapshot": source_snapshot,
+        "proof_snapshot": proof_snapshot,
+        "normalized": normalized,
+        "records": records,
+        "checked": checked,
+        "rule_ids": rule_ids,
+    }
+
+
+def commit_ingest(root, prepared, *, catalog=None, compute_before=False):
+    """Compile catalog-wide ownership checks, write validated SDK files, and return compiled results."""
+    root = Path(root)
+    name = prepared["name"]
+    require(
+        _file_snapshot(root / prepared["source"]) == prepared["source_snapshot"]
+        and _file_snapshot(root / prepared["proof"]) == prepared["proof_snapshot"],
+        f"{name}: catalog files changed concurrently during ingest; re-run apply",
+    )
+    _, verified = catalog if catalog is not None else import_context(root)
+    before_compiled = compile_catalog(verified) if compute_before else None
+    checked = prepared["checked"]
+    after_compiled = compile_catalog(verified | {name: checked})
+    changes = {
+        prepared["source"]: yaml_text(prepared["normalized"]),
+        prepared["proof"]: json_text(group_releases(prepared["records"])),
+    }
+    require(
+        _file_snapshot(root / prepared["source"]) == prepared["source_snapshot"]
+        and _file_snapshot(root / prepared["proof"]) == prepared["proof_snapshot"],
+        f"{name}: catalog files changed concurrently during ingest; re-run apply",
+    )
     write_changes(root, changes)
     verified[name] = checked
-    return list(changes)
+    return list(changes), before_compiled, after_compiled
+
+
+def ingest(root, answer, files, *, catalog=None, expected_id=None, expected_digests=None,
+           historical_files=None, enforce_package_policy=False):
+    rule_ids = catalog[0] if catalog is not None else None
+    prepared = prepare_ingest(
+        root,
+        answer,
+        files,
+        rule_ids=rule_ids,
+        expected_id=expected_id,
+        expected_digests=expected_digests,
+        historical_files=historical_files,
+        enforce_package_policy=enforce_package_policy,
+    )
+    changed, _, _ = commit_ingest(root, prepared, catalog=catalog)
+    return changed
 
 
 def ask_agent(agent, prompt, *, cwd=None):

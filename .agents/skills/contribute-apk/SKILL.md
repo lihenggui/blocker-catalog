@@ -42,6 +42,7 @@ components (aim for up to ~20–30 high-value components per PR):
 
 ```yaml
 recommendToBlock: false
+contributor: your-handle
 lastUpdateTime: '2026-01-01T00:00:00Z'
 i18n:
   en:
@@ -51,6 +52,9 @@ i18n:
     description: 该组件在代码中观察到的具体行为。
     disableEffect: 禁用后的具体功能影响。
 ```
+
+`recommendToBlock` and `i18n.en.description` are required. `contributor`, `lastUpdateTime`
+(quoted ISO-8601 UTC timestamp), `disableEffect`, and `i18n.zh-CN` are optional.
 
 Rules:
 

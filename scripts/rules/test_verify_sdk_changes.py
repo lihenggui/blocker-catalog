@@ -336,6 +336,201 @@ class VerifySdkChangesTest(unittest.TestCase):
         )
         self.assertEqual(result, {"verified": [], "unverified": [], "skipped": [], "errors": []})
 
+    def test_sibling_namespace_verification_trusts_only_base_config(self):
+        tmp, root, base = self._init_repo()
+        self.addCleanup(tmp.cleanup)
+        sibling_classes = compile_classes({
+            "cn/vendor/android/api/PushApi.java": (
+                "package cn.vendor.android.api; public class PushApi {"
+                " public static void init() {}"
+                " public static void reg() { cn.vendor.android.net.Channel.open(); }"
+                " }"
+            ),
+            "cn/vendor/android/net/Channel.java": (
+                "package cn.vendor.android.net; public class Channel { public static void open() {} }"
+            ),
+            "cn/vendor/android/ui/PushService.java": (
+                "package cn.vendor.android.ui; public class PushService {}"
+            ),
+        })
+        sibling_aar = make_aar(
+            "cn.vendor.client.android",
+            sibling_classes,
+            services=("cn.vendor.android.ui.PushService",),
+        )
+        (root / "config").mkdir(parents=True, exist_ok=True)
+        (root / "config/sdk-namespaces.yaml").write_text(
+            "cn.vendor.sdk:push:\n  namespace: cn.vendor.client.android\n  implementationRoot: cn.vendor.android\n",
+            encoding="utf-8",
+        )
+        base_with_ns = self._commit(root)
+
+        aar_file = root / ".local/push-1.0.0.aar"
+        aar_file.parent.mkdir(parents=True, exist_ok=True)
+        aar_file.write_bytes(sibling_aar)
+        proposal = yaml_text({
+            "id": "cn.vendor.sdk.push",
+            "name": "Vendor Push",
+            "category": "push",
+            "additionalPackages": [
+                "cn.vendor.android.api",
+                "cn.vendor.android.ui",
+            ],
+            "capabilities": [{
+                "kind": "push-messaging",
+                "allOf": ["class:cn.vendor.android.api.PushApi"],
+                "paths": [[
+                    "Lcn/vendor/android/api/PushApi;->reg()V",
+                    "Lcn/vendor/android/net/Channel;->open()V",
+                ]],
+            }],
+            "variants": {
+                "standard": {
+                    "allOf": ["class:cn.vendor.android.api.PushApi"],
+                    "initialization": [{
+                        "route": "explicit",
+                        "entryPoint": "method:Lcn/vendor/android/api/PushApi;->init()V",
+                    }],
+                }
+            },
+            "components": {
+                "cn.vendor.android.ui.PushService": {
+                    "recommendToBlock": False,
+                    "i18n": {"en": {"description": "Handles push delivery."}},
+                }
+            },
+        })
+        ingest(root, proposal, {"cn.vendor.sdk:push@1.0.0": aar_file})
+        aar_file.unlink()
+        head = self._commit(root)
+
+        # Against base_with_ns (trusted approval present in base), verification succeeds.
+        ok = verify_sdk_changes(
+            root,
+            base=base_with_ns,
+            head=head,
+            client=self._client_serving({"/push-1.0.0.aar": sibling_aar}),
+            require_public=True,
+        )
+        self.assertEqual(ok["errors"], [])
+        self.assertEqual(len(ok["verified"]), 1)
+
+        # Against original base (where config/sdk-namespaces.yaml was NOT approved), verification fails.
+        rejected = verify_sdk_changes(
+            root,
+            base=base,
+            head=head,
+            client=self._client_serving({"/push-1.0.0.aar": sibling_aar}),
+            require_public=True,
+        )
+        self.assertEqual(rejected["verified"], [])
+        self.assertTrue(any("evidence/namespace verification failed" in e for e in rejected["errors"]))
+
+    def test_cross_coordinate_approval_leak_and_unauthorized_additional_package_rejected(self):
+        tmp, root, base = self._init_repo()
+        self.addCleanup(tmp.cleanup)
+        (root / "config").mkdir(parents=True, exist_ok=True)
+        (root / "config/sdk-namespaces.yaml").write_text(
+            "cn.vendor.sdk:push:\n  namespace: cn.vendor.client.android\n  implementationRoot: cn.vendor.android\n",
+            encoding="utf-8",
+        )
+        base_with_ns = self._commit(root)
+
+        # Case A: In-namespace identity trying to sneak an unauthorized external initialization package.
+        extra_classes = compile_classes({
+            "sample/verify/Tracker.java": "package sample.verify; public class Tracker {}",
+            "com/other/ext/Helper.java": "package com.other.ext; public class Helper { public static void init() {} }",
+        })
+        ext_aar = make_aar("sample.verify", extra_classes)
+        (root / "data/sdks/sample.leak.yaml").write_text(
+            "id: sample.leak\nname: Sample Leak\ncategory: analytics\n"
+            "additionalPackages:\n- com.other.ext\n"
+            "variants:\n  standard:\n    sources:\n      sample.verify:tracker:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:sample.verify.Tracker\n"
+            "    initialization:\n    - route: explicit\n"
+            "      entryPoint: method:Lcom/other/ext/Helper;->init()V\n",
+            encoding="utf-8",
+        )
+        (root / "evidence/sdks/sample.leak.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample.verify:tracker",
+                    "namespace": "sample.verify",
+                    "declarations": [
+                        "class:sample.verify.Tracker",
+                        "method:Lcom/other/ext/Helper;->init()V",
+                    ],
+                    "versions": {"1.0.0": hashlib.sha256(ext_aar).hexdigest()},
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        head_a = self._commit(root)
+        res_a = verify_sdk_changes(
+            root,
+            base=base_with_ns,
+            head=head_a,
+            client=self._client_serving({"/tracker-1.0.0.aar": ext_aar}),
+            require_public=True,
+        )
+        self.assertEqual(res_a["verified"], [])
+        self.assertTrue(any("unauthorized additionalPackage" in e for e in res_a["errors"]))
+
+        # Case B: Multi-coordinate SDK trying to leak cn.jiguang/cn.vendor approval onto an unrelated artifact.
+        cross_classes = compile_classes({
+            "sample/other/Main.java": "package sample.other; public class Main {}",
+            "cn/vendor/android/api/PushApi.java": "package cn.vendor.android.api; public class PushApi { public static void init() {} }",
+            "cn/vendor/android/ui/PushService.java": "package cn.vendor.android.ui; public class PushService {}",
+        })
+        push_aar = make_aar("cn.vendor.client.android", cross_classes, services=("cn.vendor.android.ui.PushService",))
+        other_aar = make_aar("sample.other", cross_classes)
+        (root / "data/sdks/cn.vendor.sdk.cross.yaml").write_text(
+            "id: cn.vendor.sdk.cross\nname: Cross\ncategory: push\n"
+            "additionalPackages:\n- cn.vendor.android.api\n- cn.vendor.android.ui\n"
+            "components:\n  cn.vendor.android.ui.PushService:\n    recommendToBlock: false\n"
+            "    i18n:\n      en:\n        description: Push service.\n"
+            "variants:\n  v1:\n    sources:\n      cn.vendor.sdk:push:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:cn.vendor.android.api.PushApi\n"
+            "  v2:\n    sources:\n      sample.other:wrapper:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:sample.other.Main\n"
+            "    initialization:\n    - route: explicit\n"
+            "      entryPoint: method:Lcn/vendor/android/api/PushApi;->init()V\n",
+            encoding="utf-8",
+        )
+        (root / "evidence/sdks/cn.vendor.sdk.cross.json").write_text(
+            json.dumps({
+                "groups": [
+                    {
+                        "module": "cn.vendor.sdk:push",
+                        "namespace": "cn.vendor.client.android",
+                        "declarations": ["class:cn.vendor.android.api.PushApi"],
+                        "components": ["component:service:cn.vendor.android.ui.PushService"],
+                        "versions": {"1.0.0": hashlib.sha256(push_aar).hexdigest()},
+                    },
+                    {
+                        "module": "sample.other:wrapper",
+                        "namespace": "sample.other",
+                        "declarations": [
+                            "class:sample.other.Main",
+                            "method:Lcn/vendor/android/api/PushApi;->init()V",
+                        ],
+                        "versions": {"1.0.0": hashlib.sha256(other_aar).hexdigest()},
+                    },
+                ]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        head_b = self._commit(root)
+        res_b = verify_sdk_changes(
+            root,
+            base=head_a,
+            head=head_b,
+            client=self._client_serving({"/push-1.0.0.aar": push_aar, "/wrapper-1.0.0.aar": other_aar}),
+            require_public=True,
+        )
+        self.assertEqual(res_b["verified"], [])
+        self.assertTrue(any("sample.other:wrapper@1.0.0: unauthorized additionalPackage" in e for e in res_b["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

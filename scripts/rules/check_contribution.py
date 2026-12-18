@@ -10,8 +10,16 @@ from pathlib import Path
 import yaml
 
 from rulelib import COMPONENT_SOURCES, ROOT, RuleError, UniqueKeyLoader, component_name
-from sdk_rules import capabilities as parse_capabilities
-from sdk_rules import capability_key, parse_evidence, primary_capability_category, source_refs
+from sdk_rules import (
+    APPROVED_NAMESPACES_PATH,
+    capabilities as parse_capabilities,
+    capability_key,
+    parse_approved_namespaces,
+    parse_evidence,
+    primary_capability_category,
+    source_refs,
+    verify_release_additional_packages,
+)
 
 FORBIDDEN_EXTENSIONS = frozenset({
     ".aar", ".apk", ".apks", ".xapk", ".dex", ".jar", ".class", ".smali", ".zip", ".so",
@@ -116,7 +124,55 @@ def _check_component_record(label, base_doc, head_doc, errors, notices):
         notices.append(f"recommendToBlock flipped false -> true on {label}")
 
 
-def _check_sdk_doc(path, base_raw, head_raw, allow_history_rewrite, errors, notices, added_releases):
+def _check_additional_packages_policy(path, sdk_id, head_doc, prior_packages, approved_namespaces, head_evidence_map, errors):
+    """Fail closed when additionalPackages are added without valid per-release approved evidence."""
+    raw_pkgs = head_doc.get("additionalPackages")
+    if raw_pkgs is None:
+        return
+    if not isinstance(raw_pkgs, list):
+        errors.append(f"{path}: additionalPackages must be a list")
+        return
+    head_set = set(raw_pkgs)
+    prior_set = set(prior_packages)
+    if prior_set - head_set:
+        errors.append(
+            f"{path}: removing existing additionalPackages requires maintainer review (--allow-history-rewrite)"
+        )
+    if not (head_set - prior_set):
+        return
+    if not isinstance(head_evidence_map, dict) or not head_evidence_map:
+        errors.append(
+            f"{path}: unauthorized additionalPackages without valid evidence/sdks/{sdk_id}.json"
+        )
+        return
+    probe_module = {
+        "id": sdk_id,
+        "variants": head_doc.get("variants") or {},
+        "additionalPackages": raw_pkgs,
+    }
+    try:
+        verify_release_additional_packages(
+            probe_module,
+            head_evidence_map,
+            prior_packages=prior_set,
+            approved_namespaces=approved_namespaces,
+        )
+    except (RuleError, ValueError, KeyError, TypeError) as exc:
+        errors.append(f"{path}: unauthorized additionalPackages ({exc})")
+
+
+def _check_sdk_doc(
+    path,
+    base_raw,
+    head_raw,
+    allow_history_rewrite,
+    errors,
+    notices,
+    added_releases,
+    *,
+    approved_namespaces=None,
+    head_evidence_map=None,
+):
     head_doc = yaml.load(head_raw, Loader=UniqueKeyLoader)
     if not isinstance(head_doc, dict):
         return
@@ -155,21 +211,34 @@ def _check_sdk_doc(path, base_raw, head_raw, allow_history_rewrite, errors, noti
                         )
                 except RuleError as exc:
                     errors.append(str(exc))
-            for reserved_field in ("v2RuleId", "additionalPackages", "sharedComponents"):
+            for reserved_field in ("v2RuleId", "sharedComponents"):
                 if reserved_field in head_doc:
                     errors.append(
                         f"{path}: new community SDK must not set {reserved_field} without maintainer review"
                     )
+            _check_additional_packages_policy(
+                path, sdk_id, head_doc, set(), approved_namespaces, head_evidence_map, errors
+            )
         for ref in head_refs:
             added_releases.add((sdk_id, ref))
         return
 
     if not allow_history_rewrite:
-        for immutable_field in ("category", "v2RuleId", "additionalPackages", "sharedComponents"):
+        for immutable_field in ("category", "v2RuleId", "sharedComponents"):
             if base_doc.get(immutable_field) != head_doc.get(immutable_field):
                 errors.append(
                     f"{path}: modifying {immutable_field} on an existing SDK requires maintainer review (--allow-history-rewrite)"
                 )
+        if base_doc.get("additionalPackages") != head_doc.get("additionalPackages"):
+            _check_additional_packages_policy(
+                path,
+                sdk_id,
+                head_doc,
+                set(base_doc.get("additionalPackages") or ()),
+                approved_namespaces,
+                head_evidence_map,
+                errors,
+            )
         base_caps = base_doc.get("capabilities") or []
         head_caps = head_doc.get("capabilities") or []
         parsed_head_caps = None
@@ -267,6 +336,8 @@ def check_contribution(
     """Run offline PR policy checks and return (errors, notices, stats)."""
     root = Path(root)
     effective_base = resolve_diff_base(root, base, head)
+    base_ns_raw = _git_optional(root, "show", f"{effective_base}:{APPROVED_NAMESPACES_PATH.as_posix()}")
+    approved_namespaces = parse_approved_namespaces(base_ns_raw) if base_ns_raw else {}
     entries = _changed_entries(root, effective_base, head)
     errors = []
     notices = []
@@ -290,8 +361,21 @@ def check_contribution(
             errors.append(f"{path}: binary/archive/bytecode files must not be committed")
             continue
         if status == "D":
-            if (path.startswith("evidence/sdks/") or path.startswith("data/sdks/")) and not allow_history_rewrite:
-                errors.append(f"{path}: deleting SDK definitions or evidence requires maintainer review (--allow-history-rewrite)")
+            if (
+                path.startswith("evidence/sdks/")
+                or path.startswith("data/sdks/")
+                or path == APPROVED_NAMESPACES_PATH.as_posix()
+            ) and not allow_history_rewrite:
+                errors.append(f"{path}: deleting SDK definitions, evidence, or namespace policy requires maintainer review (--allow-history-rewrite)")
+            continue
+        if path == APPROVED_NAMESPACES_PATH.as_posix():
+            head_raw = _read_head_text(root, head, path)
+            if head_raw is not None:
+                try:
+                    parse_approved_namespaces(head_raw, path)
+                except RuleError as exc:
+                    errors.append(str(exc))
+            notices.append(f"Maintainer review required: approved SDK implementation roots modified ({path})")
             continue
 
         # Classify paths before reading UTF-8 text so binary assets (e.g. PNG icons) are never decoded.
@@ -309,11 +393,30 @@ def check_contribution(
                 base_doc = yaml.load(base_raw, Loader=UniqueKeyLoader) if base_raw is not None else None
                 _check_component_record(path, base_doc, head_doc, errors, notices)
         elif path.startswith("data/sdks/") and path.endswith(".yaml"):
-            sdks_touched.add(Path(path).stem)
+            sdk_stem = Path(path).stem
+            sdks_touched.add(sdk_stem)
             head_raw = _read_head_text(root, head, path)
             base_raw = _git_optional(root, "show", f"{effective_base}:{path}")
+            ev_path = f"evidence/sdks/{sdk_stem}.json"
+            ev_raw = _read_head_text(root, head, ev_path)
+            head_ev_map = None
+            if ev_raw is not None:
+                try:
+                    head_ev_map = parse_evidence(ev_raw, ev_path)
+                except (RuleError, ValueError):
+                    head_ev_map = None
             if head_raw is not None:
-                _check_sdk_doc(path, base_raw, head_raw, allow_history_rewrite, errors, notices, added_releases)
+                _check_sdk_doc(
+                    path,
+                    base_raw,
+                    head_raw,
+                    allow_history_rewrite,
+                    errors,
+                    notices,
+                    added_releases,
+                    approved_namespaces=approved_namespaces,
+                    head_evidence_map=head_ev_map,
+                )
         elif path.startswith("evidence/sdks/") and path.endswith(".json"):
             sdks_touched.add(Path(path).stem)
             head_raw = _read_head_text(root, head, path)
@@ -357,7 +460,10 @@ def check_contribution(
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--base", help="Base git ref/SHA (defaults to HEAD for working-tree checks)")
+    parser.add_argument(
+        "--base",
+        help="Base git ref/SHA (defaults to merge-base with origin/main or main, falling back to HEAD)",
+    )
     parser.add_argument("--head", help="Head git ref/SHA (omit to check working tree against --base)")
     parser.add_argument("--max-components", type=int, default=30)
     parser.add_argument("--max-sdks", type=int, default=5)
