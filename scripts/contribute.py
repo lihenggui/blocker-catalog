@@ -10,6 +10,7 @@ for _sub in (_SCRIPTS / "crawl", _SCRIPTS / "rules"):
     if str(_sub) not in sys.path:
         sys.path.insert(0, str(_sub))
 
+import catalog_lookup
 import check_contribution
 import sdk_contribute
 import validate
@@ -78,6 +79,16 @@ def _cmd_check(args):
     return 0
 
 
+def _cmd_lookup(args):
+    argv = ["--root", str(args.root)]
+    if args.from_file is not None:
+        argv.extend(["--from-file", str(args.from_file)])
+    if args.as_json:
+        argv.append("--json")
+    argv.extend(args.queries)
+    return catalog_lookup.main(argv)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="Catalog repository root")
@@ -117,6 +128,12 @@ def main(argv=None):
     chk.add_argument("--allow-large", action="store_true")
     chk.add_argument("--skip-validate", action="store_true", help="Run only PR policy checks without full build")
     chk.set_defaults(func=_cmd_check)
+
+    lkp = top.add_parser("lookup", help="Check whether classes or package prefixes are already covered")
+    lkp.add_argument("--from-file", type=Path, help="Read newline-delimited queries from file ('-' for stdin)")
+    lkp.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output")
+    lkp.add_argument("queries", nargs="*", help="Class names or dotted package prefixes (e.g. cn.jpush.android.)")
+    lkp.set_defaults(func=_cmd_lookup)
 
     args = parser.parse_args(argv)
     try:

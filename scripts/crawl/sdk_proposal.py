@@ -63,7 +63,10 @@ These rules override the base output-format defaults.
   `allOf`. Never infer a capability from a dependency alone.
 - Place `sources` only inside each variant, never inside `initialization` entries.
 - List only actual manifest components (`activity`, `service`, `receiver`, or `provider`) shipped
-  by the SDK under `components`, never arbitrary classes.
+  by the SDK under `components`, never arbitrary classes. Components listed under
+  `manifestOnlyComponents` are declared in `AndroidManifest.xml` without `.class` bytecode in
+  this AAR (usually belonging to a dependency); do not claim them under `components` or as
+  `automatic` initialization targets.
 - Always include top-level `capabilities` as a list (`capabilities: []` if none apply) and
   per-variant `initialization` as a list (`initialization: []` if none apply). List each
   `entryPoint` once per variant with `route` and `entryPoint`.
