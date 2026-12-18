@@ -433,42 +433,46 @@ def group_releases(records):
     return {"groups": result}
 
 
-def read_evidence(path):
-    require(path.is_file(), f"Missing SDK evidence: {path}")
-    doc = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-    mapping(doc, {"groups"}, set(), path.name)
+def parse_evidence(text, label):
+    doc = yaml.load(text, Loader=UniqueKeyLoader)
+    mapping(doc, {"groups"}, set(), label)
     groups = doc["groups"]
-    require(isinstance(groups, list) and groups, f"{path.name}: expected release groups")
+    require(isinstance(groups, list) and groups, f"{label}: expected release groups")
     records = {}
     for group in groups:
         mapping(
             group,
             {"module", "namespace", "declarations", "versions"},
             {"components", "behavior", "behaviorByVersion"},
-            path.name,
+            label,
         )
         require(not ("behavior" in group and "behaviorByVersion" in group),
-                f"{path.name}: cannot combine behavior and behaviorByVersion")
+                f"{label}: cannot combine behavior and behaviorByVersion")
         module, versions = group["module"], group["versions"]
         require(isinstance(module, str) and isinstance(versions, dict) and versions,
-                f"{path.name}: expected a Maven module and its versions")
+                f"{label}: expected a Maven module and its versions")
         by_version = None
         if "behaviorByVersion" in group:
             by_version = group["behaviorByVersion"]
             require(isinstance(by_version, dict) and by_version and all(isinstance(k, str) for k in by_version),
-                    f"{path.name}: expected versioned behavior mapping")
+                    f"{label}: expected versioned behavior mapping")
             unknown = sorted(by_version.keys() - versions.keys())
-            require(not unknown, f"{path.name}: unknown behavior version {unknown}")
+            require(not unknown, f"{label}: unknown behavior version {unknown}")
         fields = {k: v for k, v in group.items() if k not in ("module", "versions", "behaviorByVersion")}
         for version, digest in versions.items():
             ref = f"{module}@{version}"
-            require(SOURCE.fullmatch(ref), f"{path.name}: invalid artifact reference {ref}")
-            require(ref not in records, f"{path.name}: duplicate release {ref}")
+            require(SOURCE.fullmatch(ref), f"{label}: invalid artifact reference {ref}")
+            require(ref not in records, f"{label}: duplicate release {ref}")
             record = {"aarSha256": digest, **fields}
             if by_version is not None and version in by_version:
                 record["behavior"] = by_version[version]
             records[ref] = record
     return records
+
+
+def read_evidence(path):
+    require(path.is_file(), f"Missing SDK evidence: {path}")
+    return parse_evidence(path.read_text(encoding="utf-8"), path.name)
 
 
 def _group_anchored(module, ref, record, all_of):

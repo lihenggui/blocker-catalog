@@ -37,6 +37,13 @@ retired and superseded by `v2-sdks.json.gz`. Earlier versions use `blocker-gener
 
 See [the v2 format](schema/v2.md) and [the frozen snapshot](legacy/README.md).
 
+## Contribute with an AI agent
+
+Contributors can clone this repository and use any AI coding agent to analyze an SDK AAR
+or a local APK and open a verified pull request. See [CONTRIBUTING.md](CONTRIBUTING.md)
+for quick-start prompts and [AGENTS.md](AGENTS.md) for the exact workflow and verification
+commands.
+
 ## Edit SDK rules
 
 Use one YAML file per rule in `data/rules/`. Set a positive, unique app

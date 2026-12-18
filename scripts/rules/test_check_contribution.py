@@ -1,0 +1,339 @@
+"""Tests for offline PR contribution policy checks."""
+
+import json
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from check_contribution import check_contribution
+
+
+def _git(root, *args):
+    subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+
+
+class CheckContributionTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        _git(self.root, "init")
+        _git(self.root, "config", "user.email", "test@example.com")
+        _git(self.root, "config", "user.name", "Test")
+        (self.root / "data/components/com/example").mkdir(parents=True)
+        (self.root / "data/sdks").mkdir(parents=True)
+        (self.root / "evidence/sdks").mkdir(parents=True)
+        (self.root / "data/components/com/example/OldService.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n    description: Handles sync.\n",
+            encoding="utf-8",
+        )
+        (self.root / "data/sdks/sample.sdk.yaml").write_text(
+            "id: sample.sdk\nname: Sample\ncategory: analytics\nvariants:\n  standard:\n"
+            "    sources:\n      sample:sdk:\n      - '1.0.0'\n    allOf:\n    - class:sample.Sdk\n",
+            encoding="utf-8",
+        )
+        (self.root / "evidence/sdks/sample.sdk.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:sdk",
+                    "namespace": "sample",
+                    "declarations": ["class:sample.Sdk"],
+                    "versions": {"1.0.0": "a" * 64},
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        _git(self.root, "add", "-A")
+        _git(self.root, "commit", "-m", "base")
+        self.base = subprocess.check_output(["git", "-C", str(self.root), "rev-parse", "HEAD"], text=True).strip()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _commit_head(self):
+        _git(self.root, "add", "-A")
+        _git(self.root, "commit", "-m", "head")
+        return subprocess.check_output(["git", "-C", str(self.root), "rev-parse", "HEAD"], text=True).strip()
+
+    def test_valid_component_addition_passes(self):
+        (self.root / "data/components/com/example/PushService.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n    description: Receives push tokens for Example App.\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, notices, stats = check_contribution(self.root, base=self.base, head=head)
+        self.assertEqual(errors, [])
+        self.assertEqual(notices, [])
+        self.assertEqual(stats["components_changed"], 1)
+
+    def test_binary_apk_is_rejected(self):
+        (self.root / "leaked.apk").write_bytes(b"PK\x03\x04")
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertTrue(any("binary/archive/bytecode" in e for e in errors))
+
+    def test_empty_and_boilerplate_descriptions_are_rejected(self):
+        (self.root / "data/components/com/example/EmptyService.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n    description: ''\n",
+            encoding="utf-8",
+        )
+        (self.root / "data/components/com/example/GenericService.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n"
+            "    description: This service provides essential background functionality for the application.\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertEqual(len(errors), 2)
+
+    def test_mutated_aar_digest_and_removed_variant_are_rejected(self):
+        (self.root / "data/sdks/sample.sdk.yaml").write_text(
+            "id: sample.sdk\nname: Sample\ncategory: analytics\nvariants:\n  v2:\n"
+            "    sources:\n      sample:sdk:\n      - '2.0.0'\n    allOf:\n    - class:sample.Sdk\n",
+            encoding="utf-8",
+        )
+        (self.root / "evidence/sdks/sample.sdk.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:sdk",
+                    "namespace": "sample",
+                    "declarations": ["class:sample.Sdk"],
+                    "versions": {"1.0.0": "b" * 64},
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertTrue(any("removed historical variant" in e for e in errors))
+        self.assertTrue(any("mutated existing aarSha256" in e for e in errors))
+
+    def test_recommend_to_block_flip_emits_notice(self):
+        (self.root / "data/components/com/example/OldService.yaml").write_text(
+            "recommendToBlock: true\ni18n:\n  en:\n    description: Sends background telemetry pings.\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, notices, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertEqual(errors, [])
+        self.assertTrue(any("false -> true" in n for n in notices))
+
+    def test_png_icon_addition_does_not_crash(self):
+        (self.root / "data/icons").mkdir(parents=True)
+        (self.root / "data/icons/app.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR")
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertEqual(errors, [])
+
+    def test_diverged_base_branch_uses_merge_base(self):
+        _git(self.root, "checkout", "-b", "topic")
+        (self.root / "data/components/com/example/NewService.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n    description: Handles background sync for Example App.\n",
+            encoding="utf-8",
+        )
+        topic_head = self._commit_head()
+
+        _git(self.root, "checkout", "master") if _git_branch_exists(self.root, "master") else _git(self.root, "checkout", "main")
+        (self.root / "evidence/sdks/sample.sdk.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:sdk",
+                    "namespace": "sample",
+                    "declarations": ["class:sample.Sdk"],
+                    "versions": {"1.0.0": "a" * 64, "1.1.0": "c" * 64},
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        new_base = self._commit_head()
+
+        errors, _, stats = check_contribution(self.root, base=new_base, head=topic_head)
+        self.assertEqual(errors, [])
+        self.assertEqual(stats["components_changed"], 1)
+        self.assertEqual(stats["sdks_changed"], 0)
+
+    def test_inline_component_empty_description_and_variant_mutation_rejected(self):
+        (self.root / "data/sdks/sample.sdk.yaml").write_text(
+            "id: sample.sdk\nname: Sample\ncategory: analytics\nvariants:\n  standard:\n"
+            "    sources:\n      sample:sdk:\n      - '1.0.0'\n    allOf:\n    - class:sample.Changed\n"
+            "components:\n  sample.InlineService:\n    recommendToBlock: false\n    i18n:\n      en:\n        description: ''\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertTrue(any("mutated historical allOf" in e for e in errors))
+        self.assertTrue(any("InlineService" in e and "non-empty" in e for e in errors))
+
+    def test_untracked_new_sdk_is_counted_in_working_tree_mode(self):
+        (self.root / "data/sdks/sample.new.yaml").write_text(
+            "id: sample.new\nname: New\ncategory: analytics\n"
+            "capabilities:\n- kind: behavior-analytics\n  allOf:\n  - class:sample.New\n"
+            "variants:\n  standard:\n"
+            "    sources:\n      sample:new:\n      - '1.0.0'\n      - '2.0.0'\n    allOf:\n    - class:sample.New\n",
+            encoding="utf-8",
+        )
+        (self.root / "evidence/sdks/sample.new.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:new",
+                    "namespace": "sample",
+                    "declarations": ["class:sample.New"],
+                    "versions": {"1.0.0": "a" * 64, "2.0.0": "b" * 64},
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        errors, _, stats = check_contribution(self.root)
+        self.assertEqual(errors, [])
+        self.assertEqual(stats["sdks_changed"], 1)
+        self.assertEqual(stats["releases_added"], 2)
+
+    def test_new_sdk_without_capabilities_is_rejected(self):
+        (self.root / "data/sdks/sample.nocap.yaml").write_text(
+            "id: sample.nocap\nname: NoCap\ncategory: advertising\nvariants:\n  standard:\n"
+            "    sources:\n      sample:nocap:\n      - '1.0.0'\n    allOf:\n    - class:sample.NoCap\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertTrue(any("at least one verified in-scope capability" in e for e in errors))
+
+    def test_moving_sdk_files_out_of_catalog_is_caught_with_no_renames(self):
+        (self.root / "moved").mkdir()
+        (self.root / "data/sdks/sample.sdk.yaml").rename(self.root / "moved/sample.sdk.yaml")
+        (self.root / "evidence/sdks/sample.sdk.json").rename(self.root / "moved/sample.sdk.json")
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertTrue(any("deleting SDK" in e for e in errors))
+
+    def test_default_working_tree_check_catches_already_committed_branch_changes(self):
+        _git(self.root, "checkout", "-b", "feature-branch")
+        (self.root / "leaked.jar").write_bytes(b"PK\x03\x04")
+        self._commit_head()
+        errors, _, _ = check_contribution(self.root)
+        self.assertTrue(any("leaked.jar" in e for e in errors))
+
+    def test_existing_sdk_category_and_reserved_field_mutations_are_rejected(self):
+        (self.root / "data/sdks/sample.sdk.yaml").write_text(
+            "id: sample.sdk\nname: Sample\ncategory: advertising\nv2RuleId: 1\n"
+            "additionalPackages:\n- sample.extra\n"
+            "variants:\n  standard:\n"
+            "    sources:\n      sample:sdk:\n      - '1.0.0'\n    allOf:\n    - class:sample.Sdk\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=self.base, head=head)
+        self.assertTrue(any("modifying category" in e for e in errors))
+        self.assertTrue(any("modifying v2RuleId" in e for e in errors))
+        self.assertTrue(any("modifying additionalPackages" in e for e in errors))
+
+        # Maintainer override allows curated metadata adjustments.
+        errors_allowed, notices_allowed, _ = check_contribution(
+            self.root, base=self.base, head=head, allow_history_rewrite=True
+        )
+        self.assertEqual(errors_allowed, [])
+        self.assertTrue(any("v2RuleId changed" in n for n in notices_allowed))
+
+    def test_historical_evidence_backfill_exceeding_limit_emits_verification_notice(self):
+        versions = {f"1.0.{i}": f"{i:064x}" for i in range(4)}
+        (self.root / "data/sdks/sample.many.yaml").write_text(
+            "id: sample.many\nname: Many\ncategory: analytics\nvariants:\n  standard:\n"
+            "    sources:\n      sample:many:\n"
+            + "".join(f"      - '{v}'\n" for v in versions)
+            + "    allOf:\n    - class:sample.Many\n",
+            encoding="utf-8",
+        )
+        (self.root / "evidence/sdks/sample.many.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:many",
+                    "namespace": "sample",
+                    "declarations": ["class:sample.Many"],
+                    "versions": versions,
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        base_with_many = self._commit_head()
+
+        # Backfill behavior across all 4 historical releases (no new releases added).
+        (self.root / "evidence/sdks/sample.many.json").write_text(
+            json.dumps({
+                "groups": [{
+                    "module": "sample:many",
+                    "namespace": "sample",
+                    "declarations": ["class:sample.Many"],
+                    "behavior": {"classes": {"sample.Many": "f" * 64}, "paths": []},
+                    "versions": versions,
+                }]
+            }) + "\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, notices, stats = check_contribution(self.root, base=base_with_many, head=head, max_releases=3)
+        self.assertEqual(errors, [])
+        self.assertEqual(stats["releases_added"], 0)
+        self.assertEqual(stats["releases_to_verify"], 4)
+        self.assertTrue(any("Large SDK verification" in n for n in notices))
+
+    def test_partial_capability_removal_on_existing_sdk_is_rejected(self):
+        (self.root / "data/sdks/sample.caps.yaml").write_text(
+            "id: sample.caps\nname: Caps\ncategory: advertising\n"
+            "capabilities:\n"
+            "- kind: ad-mediation\n  allOf:\n  - class:sample.Med\n"
+            "- kind: ad-serving\n  allOf:\n  - class:sample.Ads\n"
+            "variants:\n  standard:\n"
+            "    sources:\n      sample:caps:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:sample.Ads\n",
+            encoding="utf-8",
+        )
+        base_caps = self._commit_head()
+
+        # Drop ad-mediation while keeping ad-serving.
+        (self.root / "data/sdks/sample.caps.yaml").write_text(
+            "id: sample.caps\nname: Caps\ncategory: advertising\n"
+            "capabilities:\n"
+            "- kind: ad-serving\n  allOf:\n  - class:sample.Ads\n"
+            "variants:\n  standard:\n"
+            "    sources:\n      sample:caps:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:sample.Ads\n",
+            encoding="utf-8",
+        )
+        head = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=base_caps, head=head)
+        self.assertTrue(any("removed historical capability" in e and "ad-mediation" in e for e in errors))
+
+        # Adding a new capability while keeping existing ones is allowed.
+        (self.root / "data/sdks/sample.caps.yaml").write_text(
+            "id: sample.caps\nname: Caps\ncategory: advertising\n"
+            "capabilities:\n"
+            "- kind: ad-mediation\n  allOf:\n  - class:sample.Med\n"
+            "- kind: ad-serving\n  allOf:\n  - class:sample.Ads\n"
+            "- kind: behavior-analytics\n  allOf:\n  - class:sample.Track\n"
+            "variants:\n  standard:\n"
+            "    sources:\n      sample:caps:\n      - '1.0.0'\n"
+            "    allOf:\n    - class:sample.Ads\n",
+            encoding="utf-8",
+        )
+        head_added = self._commit_head()
+        errors_added, _, _ = check_contribution(self.root, base=base_caps, head=head_added)
+        self.assertEqual(errors_added, [])
+
+
+def _git_branch_exists(root, name):
+    proc = subprocess.run(
+        ["git", "-C", str(root), "show-ref", "--verify", "--quiet", f"refs/heads/{name}"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    return proc.returncode == 0
+
+
+if __name__ == "__main__":
+    unittest.main()

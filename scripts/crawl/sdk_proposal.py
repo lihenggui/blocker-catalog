@@ -384,6 +384,10 @@ def _validate_proposal(answer, owner, prior_doc):
     return "sdk", doc["id"], normalized
 
 
+def validate_proposal(answer, owner, prior_doc):
+    return _validate_proposal(answer, owner, prior_doc)
+
+
 def _validate_verdict(answer):
     doc = _load_yaml_mapping(answer, "verifier")
     require("approved" in doc and type(doc["approved"]) is bool,
@@ -476,6 +480,24 @@ def _revise_and_verify(
     return rev_kind, rev_normalized
 
 
+def build_proposal_brief(store, owner, files, *, include_dependencies=False, client=None):
+    """Build the canonical SDK proposal brief shared by automated review and contributors."""
+    extra_inputs = partial(_dependency_evidence, client=client) if include_dependencies else None
+    proposal_prompt, actual_digests = sdk_analysis.prepare_analysis(
+        store,
+        files,
+        existing_ids=[owner] if owner else [],
+        include_startup=True,
+        extra_instructions=PROPOSAL_INSTRUCTIONS,
+        extra_inputs=extra_inputs,
+    )
+    return proposal_prompt.rstrip() + "\n\n" + PROPOSAL_FINAL_INSTRUCTION, actual_digests
+
+
+def historical_reverify_records(root, owner, files, prior_doc, normalized):
+    return _historical_reverify_records(root, owner, files, prior_doc, normalized)
+
+
 def _historical_reverify_records(root, owner, files, prior_doc, normalized):
     """Return unprovided historical records when new capabilities require re-verifying prior releases."""
     if owner is None or "capabilities" not in normalized:
@@ -522,15 +544,13 @@ def review(store, owner, files, digests, catalog, work, agent, client=None):
         require(source.is_file(), f"Missing existing SDK definition: {owner}")
         prior_doc = _load_yaml_mapping(source.read_text(encoding="utf-8"), source.name)
 
-    proposal_prompt, actual_digests = sdk_analysis.prepare_analysis(
+    proposal_prompt, actual_digests = build_proposal_brief(
         store,
+        owner,
         files,
-        existing_ids=[owner] if owner else [],
-        include_startup=True,
-        extra_instructions=PROPOSAL_INSTRUCTIONS,
-        extra_inputs=partial(_dependency_evidence, client=client),
+        include_dependencies=True,
+        client=client,
     )
-    proposal_prompt = proposal_prompt.rstrip() + "\n\n" + PROPOSAL_FINAL_INSTRUCTION
     require(actual_digests == digests, "AAR digest mismatch")
 
     cache_key = None
