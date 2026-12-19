@@ -1,0 +1,13 @@
+recommendToBlock: false
+contributor: lihenggui
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Internal ContentProvider in the :pushservice process (authority tv.danmaku.bili.neuron.storage)
+      managing cross-process Neuron telemetry event queue insertion, batching, and release.
+    disableEffect: Interrupts cross-process Neuron event storage in :pushservice; disabling a ContentProvider
+      invoked via ContentResolver.call() may trigger exceptions if callers omit error handling.
+  zh-CN:
+    description: 运行在 :pushservice 进程的内部 ContentProvider（authority 为 tv.danmaku.bili.neuron.storage），管理
+      Neuron 埋点事件队列的跨进程写入、拉取与释放。
+    disableEffect: 禁用后中断 :pushservice 进程中的 Neuron 埋点缓存读写，未做异常捕获的调用方可能报错。
