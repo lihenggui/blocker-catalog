@@ -1,0 +1,14 @@
+recommendToBlock: false
+contributor: lihenggui
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Legacy pre-Android O helper service in the :web process started by SmallAppService.onCreate()
+      that calls startForeground() with the same notification ID and immediately stops itself to hide
+      the foreground notification while boosting process priority; unused on Android 8.0+.
+    disableEffect: No effect on Android 8.0+ (where SmallAppService skips it); on older Android versions
+      it prevents the hidden-notification keep-alive priority boost.
+  zh-CN:
+    description: 运行在 :web 进程的旧版保活辅助服务，由 SmallAppService 在 Android O 以下系统启动，通过同 ID 调用 startForeground()
+      后立即 stopSelf() 隐藏通知栏图标以提升进程优先级；Android 8.0 及以上系统不会调用。
+    disableEffect: 在 Android 8.0+ 上无影响；在旧版 Android 上会阻止该隐藏通知栏的灰色保活提权。

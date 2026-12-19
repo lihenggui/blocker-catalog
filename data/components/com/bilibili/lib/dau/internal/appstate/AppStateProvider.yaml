@@ -1,0 +1,14 @@
+recommendToBlock: false
+contributor: lihenggui
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Internal ContentProvider (authority tv.danmaku.bili.duration-app-state-provider) that
+      registers and broadcasts IActivityStateCallback updates across processes for Bilibili's DurationManager/DAU
+      foreground duration tracking.
+    disableEffect: Disrupts cross-process activity state callbacks to DurationManager; callers invoking
+      ContentResolver.call() may encounter errors if unhandled.
+  zh-CN:
+    description: 内部 ContentProvider（authority 为 tv.danmaku.bili.duration-app-state-provider），通过 Binder
+      回调跨进程同步 IActivityStateCallback，供 DurationManager 统计前后台使用时长与活跃状态。
+    disableEffect: 禁用后中断 DurationManager 的跨进程状态回调，未捕获 ContentResolver.call() 异常的调用方可能报错。

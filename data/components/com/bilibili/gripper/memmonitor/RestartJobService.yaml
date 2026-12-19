@@ -1,0 +1,14 @@
+recommendToBlock: false
+contributor: lihenggui
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Background memory-monitor restart service (declares BIND_JOB_SERVICE) scheduled via JobScheduler
+      (3–5s latency) by AppStateTracker right before calling System.exit(233) on high background memory
+      usage, restarting the process cleanly.
+    disableEffect: After background OOM/memory-threshold self-termination, the app process will not automatically
+      restart 3–5 seconds later.
+  zh-CN:
+    description: 后台内存监控重启服务（声明 BIND_JOB_SERVICE 权限），当 AppStateTracker 检测到后台内存过高准备调用 System.exit(233) 自杀前，会通过
+      JobScheduler 调度该服务在 3–5 秒后拉起进程。
+    disableEffect: 禁用后在后台触发高内存自杀清理后，应用不会在 3–5 秒后自动在后台重启。

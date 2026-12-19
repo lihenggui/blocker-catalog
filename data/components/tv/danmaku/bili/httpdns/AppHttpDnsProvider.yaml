@@ -1,0 +1,12 @@
+recommendToBlock: false
+contributor: lihenggui
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Internal ContentProvider (authority tv.danmaku.bili.dns.provider) exposing GHttpDnsProvider.getClientIp()
+      via call('getDns') to other Bilibili processes.
+    disableEffect: Secondary processes querying HttpDNS client IP info from the main process may fail.
+  zh-CN:
+    description: 内部 ContentProvider（authority 为 tv.danmaku.bili.dns.provider），通过 call('getDns') 向其他子进程提供
+      GHttpDnsProvider.getClientIp() 客户端 IP 信息。
+    disableEffect: 禁用后子进程向主进程查询 HttpDNS 客户端 IP 信息可能失败。
