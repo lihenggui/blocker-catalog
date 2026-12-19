@@ -483,6 +483,52 @@ class SdkContributeTest(FixtureTest):
                 ["com.dep.ExternalService"],
             )
 
+    def test_apply_existing_sdk_preserves_display_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            v1_path = Path(tmp) / "ads-1.0.0.aar"
+            v1_path.write_bytes(self.v1_aar)
+            v2_path = Path(tmp) / "ads-2.0.0.aar"
+            v2_path.write_bytes(self.v1_aar)
+
+            # Seed initial SDK with icon, website, and i18n.
+            (self.root / "data/icons").mkdir(parents=True, exist_ok=True)
+            (self.root / "data/icons/sample.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"/>',
+                encoding="utf-8",
+            )
+            work1 = Path(tmp) / "job1"
+            prep1 = prepare_sdk_job(self.root, parse_sdk_spec([f"sample.ads:ads@1.0.0={v1_path}"]), work_dir=work1)
+            prep1["response"].write_text(self._valid_proposal(), encoding="utf-8")
+            apply_sdk_job(self.root, work1)
+
+            sdk_file = self.root / "data/sdks/sample.ads.yaml"
+            doc = yaml.safe_load(sdk_file.read_text(encoding="utf-8"))
+            doc["icon"] = "icon/sample.svg"
+            doc["website"] = "https://ads.example.com"
+            doc["i18n"] = {
+                "en": {"company": "Sample Inc", "description": "Displays mobile ads."},
+                "zh-CN": {"company": "示例公司"},
+            }
+            sdk_file.write_text(yaml_text(doc), encoding="utf-8")
+
+            # Apply a new release whose proposal omits icon, website, and i18n.
+            work2 = Path(tmp) / "job2"
+            prep2 = prepare_sdk_job(self.root, parse_sdk_spec([f"sample.ads:ads@2.0.0={v2_path}"]), work_dir=work2)
+            prep2["response"].write_text(self._valid_proposal(), encoding="utf-8")
+            apply_sdk_job(self.root, work2)
+
+            updated = read_module(sdk_file, set())
+            self.assertEqual(updated["icon"], "icon/sample.svg")
+            self.assertEqual(updated["website"], "https://ads.example.com")
+            self.assertEqual(
+                updated["i18n"],
+                {
+                    "en": {"company": "Sample Inc", "description": "Displays mobile ads."},
+                    "zh-CN": {"company": "示例公司"},
+                },
+            )
+            self.assertEqual(updated["variants"]["standard"]["sources"]["sample.ads:ads"], ["1.0.0", "2.0.0"])
+
 
 if __name__ == "__main__":
     unittest.main()

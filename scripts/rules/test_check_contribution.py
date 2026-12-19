@@ -453,6 +453,62 @@ class CheckContributionTest(unittest.TestCase):
         errors_del, _, _ = check_contribution(self.root, base=head_ok, head=head_del)
         self.assertTrue(any("deleting SDK" in e for e in errors_del))
 
+    def test_sdk_display_metadata_edit_allowed_and_validated(self):
+        (self.root / "data/icons").mkdir(parents=True, exist_ok=True)
+        (self.root / "data/icons/sample.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"/>\n',
+            encoding="utf-8",
+        )
+        base_yaml = (
+            "id: sample.sdk\n"
+            "name: Sample\n"
+            "category: analytics\n"
+            "variants:\n"
+            "  standard:\n"
+            "    sources:\n"
+            "      sample:sdk:\n"
+            "      - '1.0.0'\n"
+            "    allOf:\n"
+            "    - class:sample.Sdk\n"
+        )
+        sdk_path = self.root / "data/sdks/sample.sdk.yaml"
+        sdk_path.write_text(base_yaml, encoding="utf-8")
+        base = self._commit_head()
+
+        # Community PR adding icon/website/i18n passes without --allow-history-rewrite.
+        good_yaml = base_yaml + (
+            "icon: icon/sample.svg\n"
+            "website: https://sample.example.com\n"
+            "i18n:\n"
+            "  en:\n"
+            "    company: Sample Corp\n"
+            "    description: Collects in-app behavioral analytics events.\n"
+            "  zh-CN:\n"
+            "    company: 示例公司\n"
+        )
+        sdk_path.write_text(good_yaml, encoding="utf-8")
+        head_good = self._commit_head()
+        errors, _, _ = check_contribution(self.root, base=base, head=head_good)
+        self.assertEqual(errors, [])
+
+        # Missing icon file fails.
+        sdk_path.write_text(base_yaml + "icon: icon/missing.svg\n", encoding="utf-8")
+        head_missing_icon = self._commit_head()
+        errors_icon, _, _ = check_contribution(self.root, base=base, head=head_missing_icon)
+        self.assertTrue(any("missing icon" in e for e in errors_icon))
+
+        # Invalid website fails.
+        sdk_path.write_text(base_yaml + "website: ftp://sample.example.com\n", encoding="utf-8")
+        head_bad_web = self._commit_head()
+        errors_web, _, _ = check_contribution(self.root, base=base, head=head_bad_web)
+        self.assertTrue(any("invalid website" in e for e in errors_web))
+
+        # Boilerplate description in i18n fails.
+        sdk_path.write_text(base_yaml + "i18n:\n  en:\n    description: TBD\n", encoding="utf-8")
+        head_boilerplate = self._commit_head()
+        errors_bp, _, _ = check_contribution(self.root, base=base, head=head_boilerplate)
+        self.assertTrue(any("generic boilerplate" in e for e in errors_bp))
+
 
 def _git_branch_exists(root, name):
     proc = subprocess.run(

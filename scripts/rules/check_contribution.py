@@ -20,6 +20,9 @@ from sdk_rules import (
     parse_sdk_archive,
     primary_capability_category,
     source_refs,
+    validate_sdk_i18n,
+    validate_sdk_icon,
+    validate_sdk_website,
     verify_release_additional_packages,
 )
 
@@ -103,6 +106,43 @@ def _read_head_text(root, head, path):
     return file_path.read_text(encoding="utf-8") if file_path.is_file() else None
 
 
+def _head_file_exists(root, head, path):
+    if head:
+        return _git_optional(root, "cat-file", "-e", f"{head}:{path}") is not None
+    return (Path(root) / path).is_file()
+
+
+def _check_sdk_display_metadata(root, head, path, base_doc, head_doc, errors):
+    if "icon" in head_doc:
+        try:
+            icon = validate_sdk_icon(head_doc["icon"], f"{path}.icon")
+        except RuleError as exc:
+            errors.append(str(exc))
+        else:
+            icon_rel = "data/icons/" + icon.removeprefix("icon/")
+            if not _head_file_exists(root, head, icon_rel):
+                errors.append(f"{path}: missing icon {icon!r}")
+    if "website" in head_doc:
+        try:
+            validate_sdk_website(head_doc["website"], f"{path}.website")
+        except RuleError as exc:
+            errors.append(str(exc))
+    if "i18n" in head_doc:
+        try:
+            validated_i18n = validate_sdk_i18n(head_doc["i18n"], f"{path}.i18n")
+        except RuleError as exc:
+            errors.append(str(exc))
+        else:
+            base_i18n = base_doc.get("i18n") if isinstance(base_doc, dict) else None
+            if head_doc["i18n"] != base_i18n:
+                for lang, entry in validated_i18n.items():
+                    desc = entry.get("description")
+                    if desc and any(pattern.search(desc) for pattern in BOILERPLATE_PATTERNS):
+                        errors.append(
+                            f"{path}: i18n.{lang}.description looks like generic boilerplate ({desc!r})"
+                        )
+
+
 def _check_component_record(label, base_doc, head_doc, errors, notices):
     if not isinstance(head_doc, dict):
         errors.append(f"{label}: component record must be a YAML mapping")
@@ -164,6 +204,8 @@ def _check_additional_packages_policy(path, sdk_id, head_doc, prior_packages, ap
 
 
 def _check_sdk_doc(
+    root,
+    head,
     path,
     base_raw,
     head_raw,
@@ -182,6 +224,8 @@ def _check_sdk_doc(
     base_doc = yaml.load(base_raw, Loader=UniqueKeyLoader) if base_raw is not None else None
     if not isinstance(base_doc, dict):
         base_doc = None
+
+    _check_sdk_display_metadata(root, head, path, base_doc, head_doc, errors)
 
     # Check inline component descriptions with the exact same quality rules as standalone files.
     base_comps = (base_doc.get("components") or {}) if base_doc else {}
@@ -419,6 +463,8 @@ def check_contribution(
                     head_ev_map = None
             if head_raw is not None:
                 _check_sdk_doc(
+                    root,
+                    head,
                     path,
                     base_raw,
                     head_raw,

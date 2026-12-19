@@ -232,7 +232,9 @@ class SdkCapabilitiesTest(FixtureTest):
         compiled = compile_rules(self.root, {1})
         sdk, = json.loads(compiled.payload)["sdks"]
         self.assertEqual(sdk["id"], "rule-1")
-        self.assertNotIn("capabilities", sdk)
+        self.assertEqual(sdk["category"], "analytics")
+        self.assertEqual(sdk["capabilities"], ["ad-measurement", "ad-serving", "behavior-analytics"])
+        self.assertNotIn(b"AdLoader", compiled.payload)
 
     def test_ingest_rejects_forged_unused_cyclic_and_mismatched_owner_paths(self):
         cases = [
@@ -279,8 +281,9 @@ class SdkCapabilitiesTest(FixtureTest):
         compiled = compile_rules(self.root, {1})
         sdk, = json.loads(compiled.payload)["sdks"]
         self.assertEqual(sdk["id"], "rule-1")
+        self.assertEqual(sdk["capabilities"], ["ad-serving"])
         self.assertNotIn(b"additionalPackages", compiled.payload)
-        self.assertNotIn(b"capabilities", compiled.payload)
+        self.assertNotIn(b"ExtraTracker", compiled.payload)
 
         # Incremental ingest merges prior additionalPackages before verification and preserves them.
         extra_v2_cap = [cap("ad-serving", "extra.pkg.ExtraTracker", [EXTRA_SEND_V2, GET_PROP])]

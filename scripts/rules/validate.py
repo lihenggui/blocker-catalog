@@ -27,6 +27,11 @@ RULE_FIELDS = {
     "id": int, "icon": str, "website": str, "keywords": list,
     "safeToBlock": bool, "contributors": list, "i18n": dict,
 }
+SDK_V2_FIELDS = {
+    "id": str, "ruleId": int, "name": str, "category": str, "capabilities": list,
+    "icon": str, "website": str, "i18n": dict, "match": list,
+    "components": list, "sharedComponents": list,
+}
 COMPONENT_FIELDS = {
     "name": str, "sdkRuleId": int, "recommendToBlock": bool,
     "contributor": str, "updatedAt": str, "i18n": dict,
@@ -183,21 +188,19 @@ def check_v2(directory):
                 raise RuleError(f"{label}.{field}: expected an array of strings")
         ids.append(row["id"])
     check_order(ids, "rule ids")
-    check_rule_icons(payload["rules"], {path for path in files if path.startswith("icon/")})
+    icon_paths = {path for path in files if path.startswith("icon/")}
+    check_rule_icons(payload["rules"], icon_paths)
 
     valid_ids = set(ids)
     sdks_payload = json.loads(files["sdks.json"])
     check_fields(sdks_payload, {"sdks": list}, ("sdks",), "sdks.json")
     sdk_ids = []
     for row in sdks_payload["sdks"]:
-        check_fields(
-            row,
-            {"id": str, "ruleId": int, "name": str, "match": list, "components": list, "sharedComponents": list},
-            ("id", "match"),
-            "sdk",
-        )
+        check_fields(row, SDK_V2_FIELDS, ("id", "match"), "sdk")
         if "ruleId" in row and row["ruleId"] not in valid_ids:
             raise RuleError(f"sdk {row['id']}: unknown ruleId {row['ruleId']}")
+        if "icon" in row and row["icon"] not in icon_paths:
+            raise RuleError(f"sdk {row['id']} references missing icon: {row['icon']!r}")
         sdk_ids.append(row["id"])
     check_order(sdk_ids, "sdk ids")
     verify_compiled_products(sdks_payload["sdks"])

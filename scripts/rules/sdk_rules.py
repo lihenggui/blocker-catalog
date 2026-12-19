@@ -4,10 +4,12 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 from rulelib import (
     COMPONENT_SOURCES,
+    LANGUAGES,
     RuleError,
     UniqueKeyLoader,
     check_component_source,
@@ -51,7 +53,15 @@ CAPABILITY_REGISTRY = {
     "geofencing-proximity": ("location", "location"),
 }
 CAPABILITY_FILTERS = {kind: filt for kind, (filt, _) in CAPABILITY_REGISTRY.items()}
-PUBLISHED_CATEGORIES = frozenset({"advertising", "analytics", "push", "crash", "location", "privacy"})
+CATEGORY_ORDER = ("advertising", "analytics", "push", "crash", "location", "privacy")
+PUBLISHED_CATEGORIES = frozenset(CATEGORY_ORDER)
+SDK_REQUIRED_FIELDS = frozenset({"id", "name", "category", "variants"})
+SDK_OPTIONAL_FIELDS = frozenset({
+    "v2RuleId", "icon", "website", "i18n",
+    "components", "sharedComponents", "additionalPackages", "capabilities",
+})
+SDK_FIELDS = SDK_REQUIRED_FIELDS | SDK_OPTIONAL_FIELDS
+SDK_TEXT_FIELDS = ("name", "company", "description")
 
 _AD_CATEGORIES = frozenset({
     "advertising", "ad-network", "ad-quality", "ad-rendering", "ad-serving", "ad-tracking",
@@ -153,6 +163,70 @@ def mapping(value, required, optional, label):
 def slug(value, label):
     require(isinstance(value, str) and SLUG.fullmatch(value), f"{label}: invalid ID")
     return value
+
+
+def validate_sdk_icon(value, label):
+    require(
+        isinstance(value, str)
+        and value == value.strip()
+        and value.startswith("icon/")
+        and "\\" not in value,
+        f"{label}: invalid icon path {value!r}",
+    )
+    rel = value[5:]
+    parts = rel.split("/")
+    require(
+        bool(rel) and all(part and part not in (".", "..") for part in parts),
+        f"{label}: invalid icon path {value!r}",
+    )
+    return value
+
+
+def validate_sdk_website(value, label):
+    require(
+        isinstance(value, str)
+        and bool(value)
+        and value == value.strip()
+        and not any(ch.isspace() for ch in value)
+        and value.startswith(("http://", "https://")),
+        f"{label}: invalid website {value!r}",
+    )
+    parsed = urlsplit(value)
+    require(
+        parsed.scheme in ("http", "https") and bool(parsed.netloc),
+        f"{label}: invalid website {value!r}",
+    )
+    return value
+
+
+def validate_sdk_i18n(value, label):
+    require(isinstance(value, dict) and bool(value), f"{label}: expected nonempty mapping")
+    require(
+        all(isinstance(lang, str) and lang in LANGUAGES for lang in value),
+        f"{label}: invalid i18n language",
+    )
+    result = {}
+    for lang in LANGUAGES:
+        if lang not in value:
+            continue
+        entry = value[lang]
+        require(isinstance(entry, dict) and bool(entry), f"{label}.{lang}: expected nonempty mapping")
+        require(
+            all(isinstance(key, str) and key in SDK_TEXT_FIELDS for key in entry),
+            f"{label}.{lang}: unexpected i18n text fields",
+        )
+        normalized = {}
+        for field in SDK_TEXT_FIELDS:
+            if field not in entry:
+                continue
+            text = entry[field]
+            require(
+                isinstance(text, str) and bool(text) and text == text.strip(),
+                f"{label}.{lang}.{field}: expected nonempty string",
+            )
+            normalized[field] = text
+        result[lang] = normalized
+    return result
 
 
 def strings(items, label):
@@ -347,14 +421,19 @@ def verify_capabilities(module, records):
 
 
 def parse_module(doc, rule_ids, path):
-    mapping(doc, {"id", "name", "category", "variants"},
-            {"v2RuleId", "components", "sharedComponents", "additionalPackages", "capabilities"}, path.name)
+    mapping(doc, SDK_REQUIRED_FIELDS, SDK_OPTIONAL_FIELDS, path.name)
     module = slug(doc["id"], path.name)
     require(not RESERVED_PRODUCT_ID.fullmatch(module), f"{module}: reserved product ID namespace")
     require(module == path.stem, f"{path.name}: SDK ID must match the filename without the .yaml extension")
     name = doc["name"]
     require(isinstance(name, str) and name and name.strip() == name, f"{module}: invalid name")
     result = {"id": module, "name": name, "category": slug(doc["category"], module)}
+    if "icon" in doc:
+        result["icon"] = validate_sdk_icon(doc["icon"], f"{module}.icon")
+    if "website" in doc:
+        result["website"] = validate_sdk_website(doc["website"], f"{module}.website")
+    if "i18n" in doc:
+        result["i18n"] = validate_sdk_i18n(doc["i18n"], f"{module}.i18n")
     if "capabilities" in doc:
         result["capabilities"] = capabilities(doc["capabilities"], module)
     if "additionalPackages" in doc:
@@ -758,6 +837,9 @@ def verify_sdk(root, module, records, *, approved_namespaces=None):
     if approved_namespaces is None:
         approved_namespaces = load_approved_namespaces(root)
     linked = verify_evidence(module, records, approved_namespaces=approved_namespaces)
+    if "icon" in module:
+        icon_file = Path(root) / "data/icons" / module["icon"].removeprefix("icon/")
+        require(icon_file.is_file(), f"{module['id']}: missing icon {module['icon']!r}")
     rule = dict(module)
     rule.pop("additionalPackages", None)
     metadata = rule.pop("components", {})
@@ -847,6 +929,18 @@ def product_id_of(module):
     return f"rule-{module['v2RuleId']}" if "v2RuleId" in module else module["id"]
 
 
+def product_category(members):
+    """Choose one deterministic canonical published category across product members."""
+    categories = {
+        canonical_category(module["category"], module.get("capabilities", ()))
+        for module in members
+    }
+    for category in CATEGORY_ORDER:
+        if category in categories:
+            return category
+    return None
+
+
 def compile_products(modules):
     """Aggregate validated Maven modules into product-level SDK records for v2/sdks.json."""
     grouped = {}
@@ -919,11 +1013,30 @@ def compile_products(modules):
             for fact in exclusive:
                 product_links[owner_class(fact)] = rule_id
 
+        category = product_category(members)
+        capability_kinds = sorted({
+            item["kind"]
+            for module in members
+            for item in module.get("capabilities", ())
+        })
+
         record = {"id": pid}
         if rule_id is not None:
             record["ruleId"] = rule_id
         else:
             record["name"] = members[0]["name"]
+        if category is not None:
+            record["category"] = category
+        if capability_kinds:
+            record["capabilities"] = capability_kinds
+        if rule_id is None:
+            member = members[0]
+            if "icon" in member:
+                record["icon"] = validate_sdk_icon(member["icon"], f"{pid}.icon")
+            if "website" in member:
+                record["website"] = validate_sdk_website(member["website"], f"{pid}.website")
+            if "i18n" in member:
+                record["i18n"] = validate_sdk_i18n(member["i18n"], f"{pid}.i18n")
         record["match"] = match
         if exclusive:
             record["components"] = exclusive
@@ -959,7 +1072,15 @@ def verify_compiled_products(products):
     identities = []
 
     for index, product in enumerate(products):
-        mapping(product, {"id", "match"}, {"ruleId", "name", "components", "sharedComponents"}, "sdk")
+        mapping(
+            product,
+            {"id", "match"},
+            {
+                "ruleId", "name", "category", "capabilities", "icon", "website", "i18n",
+                "components", "sharedComponents",
+            },
+            "sdk",
+        )
         pid = product["id"]
         require(isinstance(pid, str) and SLUG.fullmatch(pid) and pid not in seen_ids,
                 f"Duplicate or invalid product ID: {pid}")
@@ -973,10 +1094,33 @@ def verify_compiled_products(products):
                     f"{pid}: invalid or duplicate ruleId {rid}")
             require(pid == f"rule-{rid}", f"{pid}: linked product ID must match rule-{rid}")
             seen_rule_ids.add(rid)
+            for field in ("icon", "website", "i18n"):
+                require(field not in product, f"{pid}: linked SDK must not include {field}")
         else:
             require(not RESERVED_PRODUCT_ID.fullmatch(pid), f"{pid}: reserved product ID namespace")
             name = product["name"]
             require(isinstance(name, str) and name and name == name.strip(), f"{pid}: invalid product name")
+            if "icon" in product:
+                validate_sdk_icon(product["icon"], f"{pid}.icon")
+            if "website" in product:
+                validate_sdk_website(product["website"], f"{pid}.website")
+            if "i18n" in product:
+                normalized_i18n = validate_sdk_i18n(product["i18n"], f"{pid}.i18n")
+                require(
+                    list(product["i18n"]) == list(normalized_i18n)
+                    and all(list(product["i18n"][lang]) == list(normalized_i18n[lang]) for lang in normalized_i18n),
+                    f"{pid}.i18n: expected deterministic key order",
+                )
+        if "category" in product:
+            cat = product["category"]
+            require(isinstance(cat, str) and cat in PUBLISHED_CATEGORIES, f"{pid}: invalid category {cat!r}")
+        if "capabilities" in product:
+            caps = strings(product["capabilities"], f"{pid}.capabilities")
+            require(product["capabilities"] == caps, f"{pid}.capabilities: expected sorted list")
+            require(
+                all(kind in CAPABILITY_REGISTRY for kind in caps),
+                f"{pid}.capabilities: unknown capability",
+            )
 
         if "components" in product:
             comps = strings(product["components"], f"{pid}.components")
