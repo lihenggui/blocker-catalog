@@ -37,13 +37,6 @@ COMPONENT_OUTPUT_TYPES = {
     "name": str, "sdkName": str, "description": str, "disableEffect": str,
     "contributor": str, "recommendToBlock": bool, "lastUpdateTime": str,
 }
-JAVA_RESERVED = set("""
-    abstract assert boolean break byte case catch char class const continue
-    default do double else enum extends final finally float for goto if
-    implements import instanceof int interface long native new package private
-    protected public return short static strictfp super switch synchronized this
-    throw throws transient try void volatile while true false null _
-""".split())
 
 
 class RuleError(ValueError):
@@ -373,11 +366,14 @@ def prepared(root=ROOT):
 
 
 def _java_identifier(value):
-    # Character.isJavaIdentifierStart/Part also allow currency symbols ($),
-    # connector punctuation (_), combining marks and ignorable characters.
+    # Accept valid JVM identifier segments (including Kotlin backtick-escaped
+    # Java keywords such as `native`, `in`, or `default` that appear in real
+    # Android manifests and DEX files). Character.isJavaIdentifierStart/Part
+    # allow currency symbols ($), connector punctuation (_), combining marks,
+    # and ignorable characters.
     start = {"Lu", "Ll", "Lt", "Lm", "Lo", "Nl", "Sc", "Pc"}
     part = start | {"Mn", "Mc", "Nd", "Cf"}
-    return (bool(value) and value not in JAVA_RESERVED
+    return (bool(value)
             and unicodedata.category(value[0]) in start
             and all(unicodedata.category(char) in part
                     or ord(char) <= 8 or 14 <= ord(char) <= 27 or 127 <= ord(char) <= 159

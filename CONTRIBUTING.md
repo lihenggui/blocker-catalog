@@ -34,17 +34,20 @@ Pull or export a local APK copy first, then open your agent in `blocker-catalog`
 
 ## Scope and review guidelines
 
-- **SDK scope**: New SDK entries should belong to advertising, analytics/tracking
+- **SDK scope vs. APK coverage**: New SDK entries should cover advertising, analytics/tracking
   (attribution, session replay, fingerprinting, audience profiling), push messaging, crash
-  reporting, or geofencing/proximity. Ordinary developer, UI, and networking libraries are
-  out of scope.
+  reporting, or geofencing/proximity (ordinary developer, UI, and networking libraries are
+  out of scope). For local APK contributions, aim to cover **every uncovered declared
+  component** in the app—not just ads or background services—so Blocker can explain what each
+  component does.
 - **SDK rules come from AARs, not obfuscated APKs**: App APKs are great for describing
   app-specific components and discovering missing SDKs, but SDK identity and initialization
   hook rules must be verified against the original SDK AAR.
 - **Conservative blocking recommendations**: Default `recommendToBlock` to `false` unless
   bytecode clearly shows the component is non-essential (for example, ads or telemetry).
-- **Small, focused PRs**: Aim for one SDK per PR, or up to ~20–30 component descriptions for
-  a single app, so maintainers can review quickly.
+- **Focused PRs**: Keep each PR scoped to one SDK module or one app. For large apps with
+  hundreds of uncovered components, splitting across multiple PRs by component type or
+  feature module is welcome.
 - **No binaries or decompiled code in Git**: Keep `.apk`, `.aar`, `.dex`, and decompiled
   files outside Git (or under `.local/`, which is gitignored).
 

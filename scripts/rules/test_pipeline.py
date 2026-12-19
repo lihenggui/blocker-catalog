@@ -354,13 +354,23 @@ class PipelineTests(unittest.TestCase):
 
     def test_component_paths_allow_java_identifiers_including_dollars(self):
         self.sources(source())
-        for path in ("com/vendor/$Outer$1.yaml", "com/例/_name2.yaml"):
+        for path in (
+            "com/vendor/$Outer$1.yaml",
+            "com/例/_name2.yaml",
+            "com/bilibili/lib/fasthybrid/playlet/native/activity/PlayletDetailNativeActivity.yaml",
+            "com/class/Service.yaml",
+        ):
             self.components((path, component_source()))
         build(self.root)
         self.assertEqual([row["name"] for row in self.v2_components()],
-                         ["com.vendor.$Outer$1", "com.例._name2"])
+                         [
+                             "com.bilibili.lib.fasthybrid.playlet.native.activity.PlayletDetailNativeActivity",
+                             "com.class.Service",
+                             "com.vendor.$Outer$1",
+                             "com.例._name2",
+                         ])
         for path in ("bad-name/Service.yaml", "com/9vendor/Service.yaml", "com/vendor/Service.extra.yaml",
-                     "com/class/Service.yaml", "com/_/Service.yaml", "../Escape.yaml", "/absolute/Name.yaml"):
+                     "../Escape.yaml", "/absolute/Name.yaml"):
             with self.subTest(path=path), self.assertRaisesRegex(RuleError, "Java identifiers"):
                 component_name(path)
         write_text(self.root / "data/components/bad-name/Service.yaml", yaml_text(component_source()))

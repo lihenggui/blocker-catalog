@@ -57,6 +57,10 @@ Keep three guidelines in mind:
 - **Real AAR evidence for SDKs**: New SDKs should cover advertising, analytics/tracking,
   push messaging, crash reporting, or geofencing/proximity, and must be verified
   against the original AAR rather than an obfuscated app APK.
+- **Full component coverage for APKs**: When analyzing a local APK, aim to describe every
+  uncovered declared component (activities, activity-aliases, services, receivers, and
+  providers) using bytecode, manifest, and resource evidence so Blocker can explain what
+  each component does.
 - **Conservative blocking defaults**: Leave `recommendToBlock: false` unless
   bytecode clearly shows disabling the component helps the user (fewer ads,
   trackers, or background wake-ups) without breaking core app features.
