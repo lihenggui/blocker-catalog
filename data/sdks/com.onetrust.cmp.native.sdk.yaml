@@ -11,6 +11,17 @@ i18n:
     company: OneTrust
     description: OneTrust 原生 SDK
 variants:
+  init:
+    sources:
+      com.onetrust.cmp:native-sdk:
+      - 202506.1.0.0
+    allOf:
+    - class:com.onetrust.otpublishers.headless.Public.OTPublishersHeadlessSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/onetrust/otpublishers/headless/Public/OTPublishersHeadlessSDK;->startSDK(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/onetrust/otpublishers/headless/Public/DataModel/OTSdkParams;Lcom/onetrust/otpublishers/headless/Public/OTCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/onetrust/otpublishers/headless/Public/OTPublishersHeadlessSDK;->startSDK(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/onetrust/otpublishers/headless/Public/DataModel/OTSdkParams;ZLcom/onetrust/otpublishers/headless/Public/OTCallback;)V
   standard:
     sources:
       com.onetrust.cmp:native-sdk:

@@ -12,6 +12,17 @@ components:
   com.nasmedia.nap.ui.activity.RequestActivity: null
   com.nasmedia.nap.ui.activity.WebViewActivity: null
 variants:
+  init:
+    sources:
+      io.github.nasmedia-tech:nap-offerwall:
+      - 0.1.6
+    allOf:
+    - class:com.nasmedia.nap.ui.activity.WebViewActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/nasmedia/nap/Nap;->init(Landroid/content/Context;IIILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/nasmedia/nap/NapSDK;->init(Landroid/content/Context;)V
   standard:
     sources:
       io.github.nasmedia-tech:nap-offerwall:

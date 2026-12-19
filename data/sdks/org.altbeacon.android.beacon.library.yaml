@@ -19,6 +19,23 @@ components:
   org.altbeacon.beacon.startup.StartupBroadcastReceiver: null
   org.altbeacon.bluetooth.BluetoothTestJob: null
 variants:
+  init:
+    sources:
+      org.altbeacon:android-beacon-library:
+      - 2.21.2
+    allOf:
+    - class:org.altbeacon.beacon.BeaconManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->bind(Lorg/altbeacon/beacon/BeaconConsumer;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startMonitoring(Lorg/altbeacon/beacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startMonitoringBeaconsInRegion(Lorg/altbeacon/beacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startRangingBeacons(Lorg/altbeacon/beacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startRangingBeaconsInRegion(Lorg/altbeacon/beacon/Region;)V
   standard:
     sources:
       io.github.zahichemaly:android-beacon-library:

@@ -15,8 +15,7 @@
         "4.18.0": "6bf7354377199760c0545086152812c077fe23bb017936971ccc8db217ab8944",
         "4.18.1": "07cbdb3be5dd0ae7e4d3370076a7911e1d04568c460dd2901eab0318fa63d349",
         "4.18.2": "07cbdb3be5dd0ae7e4d3370076a7911e1d04568c460dd2901eab0318fa63d349",
-        "4.19.0": "07cbdb3be5dd0ae7e4d3370076a7911e1d04568c460dd2901eab0318fa63d349",
-        "4.6.3": "38c6102cc6b8151d88feb8975b122a6cbe33aa7f977bb92278f9f0f6df9bf586"
+        "4.19.0": "07cbdb3be5dd0ae7e4d3370076a7911e1d04568c460dd2901eab0318fa63d349"
       }
     },
     {
@@ -48,6 +47,22 @@
         "4.25.1": "4e120a56510345eaed46c1043df504748268313758481473f51d81bcf5025628",
         "4.25.2": "4e120a56510345eaed46c1043df504748268313758481473f51d81bcf5025628",
         "4.26.0": "4e120a56510345eaed46c1043df504748268313758481473f51d81bcf5025628"
+      }
+    },
+    {
+      "module": "io.customer.android:messaging-push-fcm",
+      "namespace": "io.customer.messagingpush",
+      "declarations": [
+        "class:io.customer.messagingpush.ModuleMessagingPushFCM",
+        "instance:Lio/customer/messagingpush/ModuleMessagingPushFCM;->initialize()V"
+      ],
+      "components": [
+        "component:activity:io.customer.messagingpush.activity.NotificationClickReceiverActivity",
+        "component:receiver:io.customer.messagingpush.CustomerIOCloudMessagingReceiver",
+        "component:service:io.customer.messagingpush.CustomerIOFirebaseMessagingService"
+      ],
+      "versions": {
+        "4.6.3": "38c6102cc6b8151d88feb8975b122a6cbe33aa7f977bb92278f9f0f6df9bf586"
       }
     }
   ]

@@ -129,8 +129,7 @@
       "versions": {
         "5.6.10": "96e5881a516a7f4fcdf4c70e5efcc9a2e9d6b6e6b491bfa4820bd68d948639de",
         "5.6.11": "1ca105b2690b9d6e47f35e8cfd80b72cffd43a28d97c8f101e0117d5733fa5a4",
-        "5.6.12": "dc16b9ab87a9a22706d65df769282d3865df6abbd2fbbce1d50b3e131b7840f4",
-        "5.6.9": "8bf80f1810d05599230561bc0c072039470f9da0acdc3b07872b29bbece08735"
+        "5.6.12": "dc16b9ab87a9a22706d65df769282d3865df6abbd2fbbce1d50b3e131b7840f4"
       }
     },
     {
@@ -402,6 +401,75 @@
         "5.6.26": "f31816cbc39bc86d2a32b5ae33c861defb1477960a3a94edcde75020824606d8",
         "5.6.27": "693084bdfc40dade35e507344642abb9ecbbfe29aee96d1afccb883adddf9f23",
         "5.6.28": "24d06d7348c529e5b8557e3ee3da0f92ffdc67dd6db4a4ae43cab41dc62f4a45"
+      }
+    },
+    {
+      "module": "com.theneura:android-sdk",
+      "namespace": "com.neura.standalonesdk",
+      "declarations": [
+        "class:com.neura.android.database.provider.NeuraContentProvider",
+        "class:com.neura.standalonesdk.service.NeuraApiClient",
+        "component:provider:com.neura.android.database.provider.NeuraContentProvider"
+      ],
+      "components": [
+        "component:activity:com.neura.dashboard.activity.TransparentPermissionActivity",
+        "component:provider:com.neura.android.database.provider.NeuraContentProvider",
+        "component:receiver:com.neura.android.authentication.PushRequestReceiver",
+        "component:receiver:com.neura.android.bt.BluetoothStateReceiver",
+        "component:receiver:com.neura.android.receiver.DeviceStateMonitorReceiver",
+        "component:receiver:com.neura.android.receiver.NeuraReceiver",
+        "component:receiver:com.neura.android.receiver.RunningModeBroadcastReceiver",
+        "component:receiver:com.neura.android.receiver.ScanRequestReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.AlarmClockReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.AudioHeadsetBroadcastReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.BluetoothBroadcastReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.GoogleARReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.GoogleFenceReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.GoogleLocationReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.PowerBroadcastReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.ScreenBroadcastReceiver",
+        "component:receiver:com.neura.core.data.collectors.receivers.TransAwarenessReceiver",
+        "component:service:com.neura.android.authentication.PushRequestJobService",
+        "component:service:com.neura.android.coordinate.CoordinatorJob",
+        "component:service:com.neura.android.coordinate.CoordinatorService",
+        "component:service:com.neura.android.service.ActivityLocationWatchdogIntentService",
+        "component:service:com.neura.android.service.ActivityLocationWatchdogJobService",
+        "component:service:com.neura.android.service.CommandJob",
+        "component:service:com.neura.android.service.CommandService",
+        "component:service:com.neura.android.service.DataSyncJobService",
+        "component:service:com.neura.android.service.DeviceIdleService",
+        "component:service:com.neura.android.service.GeofenceIntentService",
+        "component:service:com.neura.android.service.InternetConnectivityService",
+        "component:service:com.neura.android.service.KeepAliveSyncIntentService",
+        "component:service:com.neura.android.service.NetworkDiscoverIntentService",
+        "component:service:com.neura.android.service.NetworkDiscoverJobService",
+        "component:service:com.neura.android.service.RunningModeJob",
+        "component:service:com.neura.android.service.RunningModeService",
+        "component:service:com.neura.android.service.ScanJobService",
+        "component:service:com.neura.android.service.ScanService",
+        "component:service:com.neura.android.service.StateAlertJob",
+        "component:service:com.neura.android.service.StateAlertService",
+        "component:service:com.neura.android.service.StepDetectionService",
+        "component:service:com.neura.android.service.StopCustomStepDetectorServiceWithWakeLock",
+        "component:service:com.neura.android.service.SyncJobService",
+        "component:service:com.neura.android.service.SyncRawDataService",
+        "component:service:com.neura.android.service.SyncSecondaryCollectionsIntentService",
+        "component:service:com.neura.android.service.activity.ActivityRecognitionIntentService",
+        "component:service:com.neura.android.service.activity.ActivityRecognitionTimerService",
+        "component:service:com.neura.android.service.location.LocationHandlerJob",
+        "component:service:com.neura.android.service.location.LocationHandlerService",
+        "component:service:com.neura.android.service.stepdetection.CustomStepDetectorServiceWithWakelock",
+        "component:service:com.neura.core.credential.executors.is.RefreshTokenIS",
+        "component:service:com.neura.core.credential.executors.is.UpgradeTokenIS",
+        "component:service:com.neura.core.credential.executors.js.RefreshTokenJS",
+        "component:service:com.neura.core.credential.executors.js.UpgradeTokenJS",
+        "component:service:com.neura.core.data.collectors.receivers.GoogleLocationReceiverJob",
+        "component:service:com.neura.core.data.collectors.receivers.GoogleLocationReceiverService",
+        "component:service:com.neura.core.data.foreground.ForegroundService",
+        "component:service:com.neura.networkproxy.sync.DelayedSync"
+      ],
+      "versions": {
+        "5.6.9": "8bf80f1810d05599230561bc0c072039470f9da0acdc3b07872b29bbece08735"
       }
     }
   ]

@@ -28,7 +28,20 @@
         "7.2.7-beta03": "f04bddbd8744a15eb708aef1aca5d2eb53c4afc83ce363ae175c4a749daff0c9",
         "7.2.8": "7505341f594b1b21a756cb54fd0a95e547592f86f91ec62a88915a27eb6e35b8",
         "7.2.9": "ce1851ffb24582be5ca22e09e3beb96ca1eeab941a5a1876a02464f3064631ca",
-        "7.3.0": "508df2636bf3280720afa73a7df3374c1e98c76c30b2786224be8093379b75e6",
+        "7.3.0": "508df2636bf3280720afa73a7df3374c1e98c76c30b2786224be8093379b75e6"
+      }
+    },
+    {
+      "module": "io.kontakt.mvn:sdk",
+      "namespace": "com.kontakt.sdk.android",
+      "declarations": [
+        "class:com.kontakt.sdk.android.common.KontaktSDK",
+        "instance:Lcom/kontakt/sdk/android/ble/manager/ProximityManagerImpl;->connect(Lcom/kontakt/sdk/android/ble/connection/OnServiceReadyListener;)V"
+      ],
+      "components": [
+        "component:receiver:com.kontakt.sdk.android.ble.service.BackgroundScanBroadcastReceiver"
+      ],
+      "versions": {
         "7.3.3": "6be75e98830899fdafc84b494519d7d5c3bd4b8bea72cffac9e1668625d09c75"
       }
     }
