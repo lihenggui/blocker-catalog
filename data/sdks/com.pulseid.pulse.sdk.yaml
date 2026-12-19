@@ -16,6 +16,17 @@ components:
   com.pulseid.sdk.services.NotificationService: null
   com.pulseid.sdk.services.SegmentService: null
 variants:
+  init:
+    sources:
+      com.pulseid:pulse-sdk:
+      - 5.1.0
+    allOf:
+    - class:com.pulseid.sdk.PulseSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pulseid/sdk/PulseSdk;->start()V
+    - route: explicit
+      entryPoint: instance:Lcom/pulseid/sdk/PulseSdk;->start(Landroid/content/Context;)V
   standard:
     sources:
       com.pulseid:pulse-sdk:

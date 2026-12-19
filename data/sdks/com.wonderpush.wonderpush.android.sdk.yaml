@@ -11,6 +11,22 @@ components:
   com.wonderpush.sdk.WonderPushResourcesService: null
   com.wonderpush.sdk.WonderPushService: null
 variants:
+  init:
+    sources:
+      com.wonderpush:wonderpush-android-sdk:
+      - 4.7.0
+    allOf:
+    - class:com.wonderpush.sdk.InstallationManager
+    - class:com.wonderpush.sdk.PresenceManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.wonderpush.sdk.WonderPushInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/wonderpush/sdk/WonderPush;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/wonderpush/sdk/WonderPush;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/wonderpush/sdk/WonderPush;->initializeAndRememberCredentials(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.wonderpush:wonderpush-android-sdk:

@@ -3,6 +3,15 @@ name: Crashlytics
 category: crash-reporting
 v2RuleId: 59
 variants:
+  init:
+    sources:
+      com.crashlytics.sdk.android:crashlytics:
+      - 2.9.9
+    allOf:
+    - class:com.crashlytics.android.Crashlytics
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.crashlytics.android.CrashlyticsInitProvider
   standard:
     sources:
       com.crashlytics.sdk.android:crashlytics:

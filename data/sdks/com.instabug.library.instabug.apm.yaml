@@ -5,6 +5,17 @@ v2RuleId: 225
 components:
   com.instabug.apm.contentprovider.APMContentProvider: null
 variants:
+  init:
+    sources:
+      com.instabug.library:instabug-apm:
+      - 16.0.2
+    allOf:
+    - class:com.instabug.apm.APM
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.instabug.apm.contentprovider.APMContentProvider
+    - route: deferred
+      entryPoint: instance:Lcom/instabug/apm/APMPlugin;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.instabug.library:instabug-apm:

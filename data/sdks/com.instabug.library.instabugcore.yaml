@@ -32,6 +32,19 @@ variants:
       - 17.0.0-beta01
     allOf:
     - class:com.instabug.library.core.InstabugCore
+  init:
+    sources:
+      com.instabug.library:instabug-core:
+      - 16.0.2
+    allOf:
+    - class:com.instabug.library.core.InstabugCore
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.instabug.library.internal.contentprovider.InstabugContentProvider
+    - route: explicit
+      entryPoint: instance:Lcom/instabug/library/Instabug$Builder;->build()V
+    - route: explicit
+      entryPoint: instance:Lcom/instabug/library/Instabug$Builder;->build(Lcom/instabug/library/Feature$State;)V
   standard:
     sources:
       com.instabug.library:instabugcore:

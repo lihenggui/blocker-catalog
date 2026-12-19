@@ -3,6 +3,15 @@ name: Firebase Crashlytics
 category: crash-reporting
 v2RuleId: 59
 variants:
+  init:
+    sources:
+      com.google.firebase:firebase-crashlytics:
+      - 21.1.0
+    allOf:
+    - class:com.google.firebase.crashlytics.FirebaseCrashlytics
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/google/firebase/crashlytics/internal/common/CrashlyticsCore;->onPreExecute(Lcom/google/firebase/crashlytics/internal/common/AppData;Lcom/google/firebase/crashlytics/internal/settings/SettingsProvider;)Z
   standard:
     sources:
       com.google.firebase:firebase-crashlytics:

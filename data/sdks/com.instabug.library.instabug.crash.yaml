@@ -5,6 +5,17 @@ v2RuleId: 225
 components:
   com.instabug.crash.CrashContentProvider: null
 variants:
+  init:
+    sources:
+      com.instabug.library:instabug-crash:
+      - 16.0.2
+    allOf:
+    - class:com.instabug.crash.CrashReporting
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.instabug.crash.CrashContentProvider
+    - route: deferred
+      entryPoint: instance:Lcom/instabug/crash/CrashPlugin;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.instabug.library:instabug-crash:

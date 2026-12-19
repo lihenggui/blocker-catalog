@@ -47,7 +47,6 @@
         "6.15.1": "e1281e4e0bc1418cb3d9abf36b476f12660751ea1a18f0115c86e85446564e24",
         "6.16.0": "eebd705ae2d3c3a7c26a0841de7e90669f49cf310af08d10ddfa99396b51595d",
         "6.17.0": "8e0e88952d5ce30c527ee9fb163e5ccf8b8462b1ef6781a9fed4ce86e5ce118c",
-        "6.17.1": "f75157d13535fd958e8860c016dff4bde380d675c8e49a23dcde5279b2c845d5",
         "6.7.26": "e0ab11b27ba344e8a06e2642a759345c68dcd585f94830f9c0e1fb5c836f55f4",
         "6.9.0": "acc77f38bcb91f04ebbac86ccee644e41b0c86de0da870329e3f2ee27159beba",
         "6.9.1": "037f392a798e712a9eb9a2f8927a3be722dddb62a9083b5e3190916d591994db",
@@ -56,6 +55,26 @@
         "6.9.4": "e418396deeac67d8660953093af9911ae9875d4c6b48cfc26409ed728fdba03d",
         "6.9.5": "d726a262ba583e6bd2fb6e4941aa5ca7ab79da755d7de7f9f79d2f3c8629f636",
         "6.9.6": "a0c6a4e63d553fd9873189a46ed31531f6bea03907ed8795467037abe47b0f3c"
+      }
+    },
+    {
+      "module": "com.pushwoosh:pushwoosh",
+      "namespace": "com.pushwoosh",
+      "declarations": [
+        "class:com.pushwoosh.Pushwoosh",
+        "class:com.pushwoosh.PushwooshInitProvider",
+        "component:provider:com.pushwoosh.PushwooshInitProvider",
+        "method:Lcom/pushwoosh/PushwooshInitializer;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.pushwoosh.internal.utils.NotificationPermissionActivity",
+        "component:activity:com.pushwoosh.notification.NotificationOpenActivity",
+        "component:provider:com.pushwoosh.PushwooshSharedDataProvider",
+        "component:provider:com.pushwoosh.internal.fileprovider.PWFileProvider",
+        "component:receiver:com.pushwoosh.NotificationUpdateReceiver"
+      ],
+      "versions": {
+        "6.17.1": "f75157d13535fd958e8860c016dff4bde380d675c8e49a23dcde5279b2c845d5"
       }
     }
   ]

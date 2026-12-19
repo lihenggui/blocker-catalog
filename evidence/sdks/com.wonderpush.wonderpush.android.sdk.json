@@ -83,7 +83,30 @@
         "4.4.0": "b2ed64becbb2cbe1976ff546ff74fa1be8c37392832453d92f2d7249926c02ed",
         "4.4.1": "615ffa73d9c3f409137d91a2157e076a0df31f1fa545aabaa1bf683ad9935301",
         "4.5.0": "6128642017a4bb587a51123c5f8752e3211d69991f779c0858563b9f96888604",
-        "4.6.0": "25fe047ffb53fc1341ea9ef3d2e9e056cb3dd0d3e093d9f8219e96c4ad4d57f9",
+        "4.6.0": "25fe047ffb53fc1341ea9ef3d2e9e056cb3dd0d3e093d9f8219e96c4ad4d57f9"
+      }
+    },
+    {
+      "module": "com.wonderpush:wonderpush-android-sdk",
+      "namespace": "com.wonderpush.sdk",
+      "declarations": [
+        "class:com.wonderpush.sdk.InstallationManager",
+        "class:com.wonderpush.sdk.PresenceManager",
+        "class:com.wonderpush.sdk.WonderPushInitProvider",
+        "component:provider:com.wonderpush.sdk.WonderPushInitProvider",
+        "method:Lcom/wonderpush/sdk/WonderPush;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/wonderpush/sdk/WonderPush;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/wonderpush/sdk/WonderPush;->initializeAndRememberCredentials(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.wonderpush.sdk.PromptActivity",
+        "component:activity:com.wonderpush.sdk.WonderPushNotificationTrackingReceiver",
+        "component:provider:com.wonderpush.sdk.WonderPushFileProvider",
+        "component:provider:com.wonderpush.sdk.WonderPushInitProvider",
+        "component:receiver:com.wonderpush.sdk.ConfigurationChangedReceiver",
+        "component:service:com.wonderpush.sdk.WonderPushResourcesService"
+      ],
+      "versions": {
         "4.7.0": "62b216d14b08090f64ece5e5bf54750ee4ddf85e312802c2858d6e7ea5a32c51"
       }
     }

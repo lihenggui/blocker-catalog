@@ -61,7 +61,36 @@
         "2.0.0-beta02": "2f232cec51bda9ba2efff9229f2eabb324afe1a11044867ca4055bc703db3ee0",
         "2.0.0-beta03": "f3734b40b554eb00cc5dbd2be81f45bea8bee0dbb5e088e99e4fa5ba3e4f3e97",
         "2.0.0-beta04": "e4658876b3b6d4551f9c43f910038fc49ddd39ba0df104d5f5d7364d1966d651",
-        "2.0.0-beta05": "325ae8d750065e6ef99d03715813cfcc8942b694320e09a36a640e9d495cccd3",
+        "2.0.0-beta05": "325ae8d750065e6ef99d03715813cfcc8942b694320e09a36a640e9d495cccd3"
+      }
+    },
+    {
+      "module": "com.push-pole.android:pushpolesdk",
+      "namespace": "com.pushpole.sdk",
+      "declarations": [
+        "class:com.pushpole.sdk.PushPole",
+        "class:com.pushpole.sdk.provider.PushPoleProvider",
+        "component:provider:com.pushpole.sdk.provider.PushPoleProvider",
+        "method:Lcom/pushpole/sdk/PushPole;->initialize(Landroid/content/Context;Z)V"
+      ],
+      "components": [
+        "component:activity:com.pushpole.sdk.activities.IntentTaskRunnerActivity",
+        "component:activity:com.pushpole.sdk.activities.PopupDialogActivity",
+        "component:activity:com.pushpole.sdk.activities.RequestAccessDialogActivity",
+        "component:activity:com.pushpole.sdk.activities.WebviewActivity",
+        "component:provider:com.pushpole.sdk.provider.PushPoleProvider",
+        "component:receiver:com.pushpole.sdk.receiver.AddReceiver",
+        "component:receiver:com.pushpole.sdk.receiver.AppChangeReceiver",
+        "component:receiver:com.pushpole.sdk.receiver.BootAndScreenReceiver",
+        "component:receiver:com.pushpole.sdk.receiver.ConnectivityReceiver",
+        "component:receiver:com.pushpole.sdk.receiver.UpdateReceiver",
+        "component:service:com.pushpole.sdk.fcm.FcmService",
+        "component:service:com.pushpole.sdk.service.IntentTaskRunner",
+        "component:service:com.pushpole.sdk.service.PushPoleActivityService",
+        "component:service:com.pushpole.sdk.service.ScreenStateService",
+        "component:service:com.pushpole.sdk.task.tasks.NetworkConnect"
+      ],
+      "versions": {
         "2.0.1": "ea2792e2935d726b64cccae35834cc6e38505621800f8754b9532352dbfa32b9"
       }
     }

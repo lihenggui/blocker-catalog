@@ -3,6 +3,15 @@ name: Flipper (Facebook)
 category: debugging
 v2RuleId: 401
 variants:
+  init:
+    sources:
+      com.facebook.flipper:flipper:
+      - 0.273.0
+    allOf:
+    - class:com.facebook.flipper.android.AndroidFlipperClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/facebook/flipper/core/FlipperClient;->start()V
   standard:
     sources:
       com.facebook.flipper:flipper:

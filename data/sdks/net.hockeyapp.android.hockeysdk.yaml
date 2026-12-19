@@ -9,6 +9,29 @@ components:
   net.hockeyapp.android.PaintActivity: null
   net.hockeyapp.android.UpdateActivity: null
 variants:
+  init:
+    sources:
+      net.hockeyapp.android:HockeySDK:
+      - 5.2.0
+    allOf:
+    - class:net.hockeyapp.android.CrashManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lnet/hockeyapp/android/CrashManagerListener;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->initialize(Landroid/content/Context;Ljava/lang/String;Lnet/hockeyapp/android/CrashManagerListener;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->register(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->register(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lnet/hockeyapp/android/CrashManagerListener;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->register(Landroid/content/Context;Ljava/lang/String;Lnet/hockeyapp/android/CrashManagerListener;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/CrashManager;->register(Landroid/content/Context;Lnet/hockeyapp/android/CrashManagerListener;)V
+    - route: explicit
+      entryPoint: method:Lnet/hockeyapp/android/metrics/MetricsManager;->register(Landroid/app/Application;Ljava/lang/String;)V
   standard:
     sources:
       net.hockeyapp.android:HockeySDK:

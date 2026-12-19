@@ -10,6 +10,15 @@ components:
   com.instabug.bug.view.InstabugThanksActivity: null
   com.instabug.bug.view.reporting.ReportingContainerActivity: null
 variants:
+  init:
+    sources:
+      com.instabug.library:instabug-bug:
+      - 16.0.2
+    allOf:
+    - class:com.instabug.bug.BugReporting
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/instabug/bug/BugPlugin;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.instabug.library:instabug-bug:

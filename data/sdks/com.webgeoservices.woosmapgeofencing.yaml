@@ -13,6 +13,21 @@ components:
   com.webgeoservices.woosmapgeofencing.Woosmap$BeaconRegionBroadcastReceiver: null
   com.webgeoservices.woosmapgeofencing.WoosmapRebootJobService: null
 variants:
+  init:
+    sources:
+      com.webgeoservices.woosmapgeofencing:woosmap-mobile-sdk:
+      - 30072025-Beta-2
+    allOf:
+    - class:com.webgeoservices.woosmapgeofencing.PositionsManager
+    - class:com.webgeoservices.woosmapgeofencing.Woosmap
+    - class:com.webgeoservices.woosmapgeofencing.WoosmapSettings
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/webgeoservices/woosmapgeofencing/Woosmap;->initializeWoosmap(Landroid/content/Context;)Lcom/webgeoservices/woosmapgeofencing/Woosmap;
+    - route: explicit
+      entryPoint: instance:Lcom/webgeoservices/woosmapgeofencing/Woosmap;->startCustomTracking(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/webgeoservices/woosmapgeofencing/Woosmap;->startTracking(Ljava/lang/String;)Z
   standard:
     sources:
       com.webgeoservices.woosmapgeofencing:woosmap-mobile-sdk:

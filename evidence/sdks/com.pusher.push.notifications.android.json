@@ -4,7 +4,10 @@
       "module": "com.pusher:push-notifications-android",
       "namespace": "com.pusher.pushnotifications",
       "declarations": [
-        "class:com.pusher.pushnotifications.PushNotifications"
+        "class:com.pusher.pushnotifications.PushNotifications",
+        "class:com.pusher.pushnotifications.internal.PushNotificationsInitProvider",
+        "component:provider:com.pusher.pushnotifications.internal.PushNotificationsInitProvider",
+        "instance:Lcom/pusher/pushnotifications/PushNotificationsInstance;->start()Lcom/pusher/pushnotifications/PushNotificationsInstance;"
       ],
       "components": [
         "component:activity:com.pusher.pushnotifications.reporting.OpenNotificationActivity",
@@ -13,14 +16,7 @@
         "component:service:com.pusher.pushnotifications.fcm.EmptyMessagingService"
       ],
       "versions": {
-        "1.10.0": "891794f281899007b4e4cc3b05e1b01c420901c242ac913c5876ac0ef5e80578",
-        "1.7.0": "e531310eed60650ff4c32932d0619765e379ee2f91066cbcd7ee5e39188cc33e",
-        "1.7.0-alpha.1": "8c09e5c5f5e57d2f9d6f0f63c97da62c274123f5f7b03ebf125bf13d8bbd2746",
-        "1.8.0": "7973bae5249383d4c94afc8a87e772620d41f783a0dd2f352727ec8898439350",
-        "1.8.0-alpha": "3b63135fcbad0b828adeb6cd03d97ec566c54bcd68ce791fd9681fa5cecff970",
-        "1.9.0": "a251bfa893d931f13f434bf252f65c6c59b42b5b83b0ab481c720877e45e169b",
-        "1.9.1": "b55e06e5294b54844ca18482f9453b2434bb43deedb823e9d09a78a62f08098c",
-        "1.9.2": "d06929ebf32f572dfdce5044b3a616eeb0cbac876ba7526ee7dd0efd4603145e"
+        "1.10.0": "891794f281899007b4e4cc3b05e1b01c420901c242ac913c5876ac0ef5e80578"
       }
     },
     {
@@ -49,6 +45,28 @@
         "1.6.1": "cf41c1d1dacfa32983f3230893454abafbe24f5ad1921f56a01f274adbf6351c",
         "1.6.2": "a9cd9760eab7fe4368b98435fbfeb06fb0ce4074ca4d9a3c46849b110e8494c2",
         "1.7-alpha": "6104c0d6530df54092727460ad377cf9fd82bb71bfc4d20abe0c3d175de40bdd"
+      }
+    },
+    {
+      "module": "com.pusher:push-notifications-android",
+      "namespace": "com.pusher.pushnotifications",
+      "declarations": [
+        "class:com.pusher.pushnotifications.PushNotifications"
+      ],
+      "components": [
+        "component:activity:com.pusher.pushnotifications.reporting.OpenNotificationActivity",
+        "component:provider:com.pusher.pushnotifications.internal.PushNotificationsInitProvider",
+        "component:receiver:com.pusher.pushnotifications.reporting.FCMMessageReceiver",
+        "component:service:com.pusher.pushnotifications.fcm.EmptyMessagingService"
+      ],
+      "versions": {
+        "1.7.0": "e531310eed60650ff4c32932d0619765e379ee2f91066cbcd7ee5e39188cc33e",
+        "1.7.0-alpha.1": "8c09e5c5f5e57d2f9d6f0f63c97da62c274123f5f7b03ebf125bf13d8bbd2746",
+        "1.8.0": "7973bae5249383d4c94afc8a87e772620d41f783a0dd2f352727ec8898439350",
+        "1.8.0-alpha": "3b63135fcbad0b828adeb6cd03d97ec566c54bcd68ce791fd9681fa5cecff970",
+        "1.9.0": "a251bfa893d931f13f434bf252f65c6c59b42b5b83b0ab481c720877e45e169b",
+        "1.9.1": "b55e06e5294b54844ca18482f9453b2434bb43deedb823e9d09a78a62f08098c",
+        "1.9.2": "d06929ebf32f572dfdce5044b3a616eeb0cbac876ba7526ee7dd0efd4603145e"
       }
     }
   ]

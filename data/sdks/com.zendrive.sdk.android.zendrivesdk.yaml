@@ -3,6 +3,15 @@ name: Zendrive
 category: driving-analytics
 v2RuleId: 423
 variants:
+  init:
+    sources:
+      com.zendrive.sdk.android:ZendriveSDK:
+      - 10.1.0
+    allOf:
+    - class:com.zendrive.sdk.Zendrive
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zendrive/sdk/Zendrive;->setup(Landroid/content/Context;Lcom/zendrive/sdk/ZendriveConfiguration;Ljava/lang/Class;Ljava/lang/Class;Lcom/zendrive/sdk/ZendriveOperationCallback;)V
   standard:
     sources:
       com.zendrive.sdk.android:ZendriveSDK:
