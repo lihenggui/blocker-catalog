@@ -3,6 +3,23 @@ name: AMap Navi
 category: navigation
 v2RuleId: 371
 variants:
+  initialized:
+    sources:
+      com.amap.api:navi-3dmap-aar:
+      - 6.6.0_3dmap6.7.0_beta4
+    allOf:
+    - class:com.amap.api.navi.AMapNavi
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/amap/api/navi/AMapNavi;->startAimlessMode(I)V
+    - route: deferred
+      entryPoint: instance:Lcom/amap/api/navi/AMapNavi;->startGPS()Z
+    - route: deferred
+      entryPoint: instance:Lcom/amap/api/navi/AMapNavi;->startGPS(JI)Z
+    - route: deferred
+      entryPoint: instance:Lcom/amap/api/navi/AMapNavi;->startNavi(I)Z
+    - route: explicit
+      entryPoint: method:Lcom/amap/api/navi/AMapNavi;->getInstance(Landroid/content/Context;)Lcom/amap/api/navi/AMapNavi;
   standard:
     sources:
       com.amap.api:navi-3dmap-aar:
