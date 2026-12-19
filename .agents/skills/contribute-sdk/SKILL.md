@@ -40,7 +40,9 @@ and schema constraints.
      `approvedImplementationRoots` entry shown in `brief.txt`.
    - For a new module with no in-scope capability (advertising, analytics/tracking, push,
      crash reporting, or geofencing/proximity), write `outOfScope: true` alone.
-   - Only list manifest components actually shipped by the SDK under `components`.
+   - Only list manifest components actually shipped by the SDK under `components`, and write
+     verified descriptions for every component you can inspect in bytecode or manifest (avoid
+     leaving verifiable components as `null`).
    - Keep `recommendToBlock: false` unless disabling the component is clearly safe.
 
 ## 3. Apply and verify

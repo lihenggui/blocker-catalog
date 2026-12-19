@@ -49,7 +49,8 @@ def _scan_sdks(root, queries):
     needles = [(q, q.rstrip("."), q.rstrip(".").replace(".", "/")) for q in queries]
     for path in sorted(sdks_dir.glob("*.yaml")):
         raw = path.read_text(encoding="utf-8")
-        hit_queries = [q for q, dotted, slashed in needles if dotted in raw or slashed in raw]
+        has_add_pkgs = "additionalPackages:" in raw
+        hit_queries = [q for q, dotted, slashed in needles if dotted in raw or slashed in raw or has_add_pkgs]
         if not hit_queries:
             continue
         try:
@@ -95,7 +96,11 @@ def _scan_sdks(root, queries):
             else:
                 if q in comp_names:
                     matches[q]["componentOwner"].append(sdk_id)
-                if q in marker_classes or any(c.startswith(prefix) for c in marker_classes) or bare in add_pkgs:
+                if (
+                    q in marker_classes
+                    or any(c.startswith(prefix) for c in marker_classes)
+                    or any(bare == p or bare.startswith(p + ".") for p in add_pkgs)
+                ):
                     matches[q]["markerOrPackage"].append(sdk_id)
     return matches
 

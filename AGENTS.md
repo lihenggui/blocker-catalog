@@ -47,9 +47,10 @@ Read [`.agents/skills/contribute-sdk/SKILL.md`](.agents/skills/contribute-sdk/SK
    - For an existing SDK, include only variants for the newly supplied release(s); earlier
      variants and releases are merged automatically.
    - Record all verified initialization paths you can trace in code (`automatic`, `explicit`,
-     `deferred`). Do not invent `v2RuleId` or `sharedComponents`, and list `additionalPackages`
-     only when already present on an existing SDK or covered by `approvedImplementationRoots`
-     in `brief.txt`.
+     `deferred`). Describe every manifest component shipped by the SDK whose behavior you can
+     verify in bytecode or manifest (avoid leaving verifiable components as `null`). Do not
+     invent `v2RuleId` or `sharedComponents`, and list `additionalPackages` only when already
+     present on an existing SDK or covered by `approvedImplementationRoots` in `brief.txt`.
 4. Import and verify against the pinned AAR:
    ```sh
    python3 scripts/contribute.py sdk apply .local/contribute/sdk/<job>
@@ -69,19 +70,23 @@ Use a local APK supplied by the contributor (do not scrape third-party APK sites
 contributor only names an app, ask for the local APK path or explain how to pull it from
 their device with `adb`.
 
-1. Inspect the APK's manifest and bytecode with any local tools you prefer. Note the app's
-   package name, version, and SHA-256 for the PR description.
+1. Inspect the APK's manifest (all declared `activity`, `activity-alias`, `service`,
+   `receiver`, and `provider` entries) and bytecode with any local tools you prefer. Note the
+   app's package name, version, and SHA-256 for the PR description.
 2. Check existing catalog coverage before writing anything (or use
    `python3 scripts/contribute.py lookup <class-or-prefix...>`):
    - Existing standalone descriptions live at `data/components/<package>/<Class>.yaml`.
    - SDK-owned components and detection markers live in `data/sdks/*.yaml`.
    - If the APK is DEX-packed/shielded (for example, encrypted `classes.dex` with a stub
-     wrapper `Application`), never guess from class names; only document components
-     concretely verified from `AndroidManifest.xml`, resources, or readable assets with
+     wrapper `Application`), do not give up early or guess from class names; analyze as many
+     components as possible from every readable static artifact (`AndroidManifest.xml`
+     intent-filters, exported flags, permissions, authorities, `targetActivity`, localized
+     labels, `resources.arsc`, layouts, shortcut XMLs, and readable config assets) with
      `recommendToBlock: false`, and list untracked SDK leads.
-3. Write standalone component files under `data/components/` only for components whose actual
-   behavior you verified in code:
-   - Never guess a description from a class name.
+3. Aim to cover **every uncovered declared component** in the APK (not just ad or background
+   components) so Blocker can explain what each component does, writing standalone files under
+   `data/components/` backed by real manifest or code evidence:
+   - Never guess a description from a class name alone.
    - Default `recommendToBlock` to `false`. Set `true` only with clear behavioral evidence
      that disabling the component does not break core app features (avoid `true` for auth,
      payments, messaging, accessibility, or shared startup infrastructure).
@@ -103,8 +108,9 @@ their device with `adb`.
 
 - Never commit `.apk`, `.aar`, `.apks`, `.xapk`, `.dex`, `.jar`, `.class`, `.smali`, `.zip`,
   decompiled source code, `.local/`, or `out/`.
-- Keep each pull request focused: one SDK module, or one app with up to roughly 20–30
-  component descriptions.
+- Keep each pull request focused on one SDK module or one app. For large apps with hundreds
+  of uncovered components, you may split coverage across multiple pull requests by component
+  type or feature module rather than stopping early.
 - Preserve existing SDK release history, variant declarations, and AAR digests.
 - Run `python3 scripts/contribute.py check` and verify `git status` is clean of scratch files
   before opening a pull request.

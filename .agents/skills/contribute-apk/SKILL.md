@@ -21,25 +21,29 @@ to improve component descriptions and identify missing SDK coverage.
 You are free to use any local inspection tools available (`aapt2`, `apktool`, `jadx`,
 `dexdump`, `androguard`, Python scripts, etc.) to extract:
 
-1. Declared manifest components (`activity`, `service`, `receiver`, `provider`), their
-   `exported` state, permissions, authorities, intent-filter actions, and startup metadata.
-2. Actual implementation code or call sites for the components you plan to document.
+1. Declared manifest components (`activity`, `activity-alias`, `service`, `receiver`,
+   `provider`), their `exported` state, `targetActivity`, permissions, authorities,
+   intent-filter actions, localized labels, and startup metadata.
+2. Actual implementation code, layouts/resources, or call sites for the components you plan
+   to document.
 3. Third-party package prefixes present in the APK's DEX classes.
 
-### Packed or shielded APKs
+### Packed, shielded, or partially readable APKs
 
 Many commercial APKs use DEX packers/hardening (for example, NetEase YiDun `libnesec.so`,
-360 Jiagu `libjiagu.so`, or Tencent Legu) that encrypt `classes.dex`. Spot this early: a
-multi-megabyte `classes.dex` with only a few dozen stub classes (such as
-`com.netease.nis.wrapper.MyApplication`) means app bytecode is not statically readable.
+360 Jiagu `libjiagu.so`, Bangcle/SecNeo, or Tencent Legu) that encrypt `classes.dex` or move
+selected methods to native code. Spot this early: a multi-megabyte `classes.dex` with only a
+few dozen stub classes (such as `com.netease.nis.wrapper.MyApplication` or
+`com.secneo.apkwrapper.*`) means app bytecode is not statically readable.
 
-When DEX bytecode is encrypted:
+When DEX bytecode is encrypted or partially unavailable:
 
-- **Never guess** component behavior from class names or ambiguous `android:label` strings.
-- Only document components whose purpose is concretely established by readable static
-  artifacts (`AndroidManifest.xml` intent-filters, permissions, authorities, unambiguous
-  localized labels, `resources.arsc`, shortcut XMLs, or readable config assets), and keep
-  `recommendToBlock: false` because runtime side effects cannot be verified in code.
+- **Do not give up early, and never guess**: Analyze as many components as possible using all
+  readable static artifacts (`AndroidManifest.xml` intent-filters, exported flags,
+  permissions, authorities, `targetActivity`, unambiguous localized labels, `resources.arsc`,
+  layouts, shortcut XMLs, readable config assets, or non-encrypted secondary DEX files).
+- Keep `recommendToBlock: false` whenever runtime behavior or error handling cannot be
+  verified in code.
 - Still survey third-party SDK components, assets, and native libraries to list untracked
   SDK leads in the PR summary.
 
@@ -61,8 +65,11 @@ python3 scripts/contribute.py lookup --from-file -
 
 ## 4. Write verified component descriptions
 
-Create `data/components/<package/path>/<ClassName>.yaml` for uncovered app-specific
-components (aim for up to ~20–30 high-value components per PR):
+Create `data/components/<package/path>/<ClassName>.yaml` for **every uncovered declared
+component** in the APK (activities, activity-aliases, services, receivers, and providers)
+that you can verify from code or manifest/resource evidence so Blocker can explain what each
+component does. For very large apps with hundreds of uncovered components, you may split the
+work across multiple PRs by component type or feature module instead of capping coverage:
 
 ```yaml
 recommendToBlock: false
@@ -82,7 +89,8 @@ i18n:
 
 Rules:
 
-- **No guessing**: Only document components whose implementation you actually inspected.
+- **No guessing**: Only document behavior backed by bytecode, manifest declarations, or
+  readable resources—never invent claims from a class name alone.
 - **Global namespace safety**: Component lookup is keyed strictly by class name without app
   package scoping. Never write app-specific wording onto generic library or shared SDK
   classes.

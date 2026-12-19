@@ -329,7 +329,7 @@ def check_contribution(
     *,
     base=None,
     head=None,
-    max_components=30,
+    max_components=500,
     max_sdks=5,
     max_releases=25,
     allow_history_rewrite=False,
@@ -449,7 +449,7 @@ def check_contribution(
         if stats["components_changed"] > max_components:
             notices.append(
                 f"Large PR: {stats['components_changed']} component files changed "
-                f"(recommended community limit: {max_components})"
+                f"(over {max_components}; consider splitting very large apps by module or component type)"
             )
         if stats["sdks_changed"] > max_sdks:
             notices.append(
@@ -477,7 +477,7 @@ def main(argv=None):
         help="Base git ref/SHA (defaults to merge-base with origin/main or main, falling back to HEAD)",
     )
     parser.add_argument("--head", help="Head git ref/SHA (omit to check working tree against --base)")
-    parser.add_argument("--max-components", type=int, default=30)
+    parser.add_argument("--max-components", type=int, default=500)
     parser.add_argument("--max-sdks", type=int, default=5)
     parser.add_argument("--max-releases", type=int, default=25)
     parser.add_argument("--allow-history-rewrite", action="store_true")

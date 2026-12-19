@@ -108,6 +108,32 @@ class CatalogLookupTest(unittest.TestCase):
         self.assertIn("demo.method", by_q["com.methodonly.Tracker"]["sdks"]["markerOrPackage"])
         self.assertIn("demo.method", by_q["com.methodonly."]["sdks"]["markerOrPackage"])
 
+    def test_lookup_matches_kotlin_keyword_segments_inner_classes_and_additional_packages(self):
+        native_dir = self.root / "data/components/com/bilibili/lib/fasthybrid/playlet/native/activity"
+        native_dir.mkdir(parents=True)
+        (native_dir / "PlayletDetailNativeActivity.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n    description: Playlet detail activity.\n",
+            encoding="utf-8",
+        )
+        (self.root / "data/components/com/example/app/Outer$InnerService.yaml").write_text(
+            "recommendToBlock: false\ni18n:\n  en:\n    description: Inner service.\n",
+            encoding="utf-8",
+        )
+        records = lookup_catalog(
+            self.root,
+            [
+                "com.bilibili.lib.fasthybrid.playlet.native.activity.PlayletDetailNativeActivity",
+                "com.example.app.Outer$InnerService",
+                "cn.jpush.android.api.SomeHelper",
+            ],
+        )
+        by_q = {r["query"]: r for r in records}
+        self.assertTrue(
+            by_q["com.bilibili.lib.fasthybrid.playlet.native.activity.PlayletDetailNativeActivity"]["component"]["exact"]
+        )
+        self.assertTrue(by_q["com.example.app.Outer$InnerService"]["component"]["exact"])
+        self.assertIn("cn.jiguang.sdk.jpush", by_q["cn.jpush.android.api.SomeHelper"]["sdks"]["markerOrPackage"])
+
 
 if __name__ == "__main__":
     unittest.main()
