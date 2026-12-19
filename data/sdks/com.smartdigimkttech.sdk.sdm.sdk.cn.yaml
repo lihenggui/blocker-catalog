@@ -1,0 +1,96 @@
+id: com.smartdigimkttech.sdk.sdm.sdk.cn
+name: Kuying Ads
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.smartdigimkt.sdk.api.format.SDMInterstitialAd
+components:
+  com.smartdigimkt.sdk.api.SDMInitializationProvider:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Non-exported ContentProvider that initializes Kuying Ads (SDM SDK) on app startup
+          by registering AdLifecycleManager, notifying SDMPluginLoader, and initializing SDMPdBridge.
+        disableEffect: Kuying Ads automatic startup and plugin bridge initialization will not run on launch,
+          which may prevent ads or rewarded-ad callbacks from loading.
+      zh-CN:
+        description: 非导出 ContentProvider，在应用启动时自动初始化酷盈广告（SDM SDK），注册 AdLifecycleManager 生命周期监听、通知 SDMPluginLoader
+          并初始化 SDMPdBridge。
+        disableEffect: 酷盈广告将无法在应用启动时自动完成生命周期与插件桥接初始化，可能导致广告或激励广告回调无法加载。
+  com.smartdigimkt.sdk.basead.ui.ATLandscapeActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Full-screen landscape ad activity (BaseATActivity subclass) used by Kuying Ads (SDM
+          SDK) to display full-screen ads in sensor-landscape orientation.
+        disableEffect: Landscape full-screen ads from Kuying Ads will fail to display, and users may be
+          unable to claim rewards from watching rewarded ads.
+      zh-CN:
+        description: 酷盈广告（SDM SDK）的横屏全屏广告展示页面（继承自 BaseATActivity），以横屏方向呈现全屏插屏或激励视频广告。
+        disableEffect: 酷盈广告的横屏全屏广告将无法展示，观看激励广告获取奖励的流程可能无法完成。
+  com.smartdigimkt.sdk.basead.ui.ATLandscapeTranslucentActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Translucent half-screen landscape ad activity (ATLandscapeActivity subclass) used
+          by Kuying Ads (SDM SDK) to render translucent or half-screen landscape ads.
+        disableEffect: Translucent or half-screen landscape ads from Kuying Ads will fail to open.
+      zh-CN:
+        description: 酷盈广告（SDM SDK）的横屏半透明/半屏广告展示页面（继承自 ATLandscapeActivity），用于呈现半透明或半屏样式的横屏广告。
+        disableEffect: 酷盈广告的横屏半透明或半屏广告将无法打开。
+  com.smartdigimkt.sdk.basead.ui.ATPortraitActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Full-screen portrait ad activity (BaseATActivity subclass) used by Kuying Ads (SDM
+          SDK) to display full-screen ads in sensor-portrait orientation.
+        disableEffect: Portrait full-screen ads from Kuying Ads will fail to display, and users may be
+          unable to claim rewards from watching rewarded ads.
+      zh-CN:
+        description: 酷盈广告（SDM SDK）的竖屏全屏广告展示页面（继承自 BaseATActivity），以竖屏方向呈现全屏插屏或激励视频广告。
+        disableEffect: 酷盈广告的竖屏全屏广告将无法展示，观看激励广告获取奖励的流程可能无法完成。
+  com.smartdigimkt.sdk.basead.ui.ATPortraitTranslucentActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Translucent half-screen portrait ad activity (ATPortraitActivity subclass) used by
+          Kuying Ads (SDM SDK) to render translucent or half-screen portrait ads.
+        disableEffect: Translucent or half-screen portrait ads from Kuying Ads will fail to open.
+      zh-CN:
+        description: 酷盈广告（SDM SDK）的竖屏半透明/半屏广告展示页面（继承自 ATPortraitActivity），用于呈现半透明或半屏样式的竖屏广告。
+        disableEffect: 酷盈广告的竖屏半透明或半屏广告将无法打开。
+  com.smartdigimkt.sdk.basead.ui.RewardExitConfirmDialogActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Translucent confirmation dialog activity displayed by Kuying Ads (SDM SDK) when a
+          user attempts to leave a rewarded ad before earning the reward.
+        disableEffect: The exit confirmation dialog during Kuying rewarded ads will fail to appear.
+      zh-CN:
+        description: 酷盈广告（SDM SDK）的透明确认弹窗页面，在用户提前退出激励广告时提示是否放弃奖励。
+        disableEffect: 提前退出酷盈激励广告时的确认弹窗将无法显示。
+  com.smartdigimkt.sdk.basead.ui.web.WebLandPageActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Non-exported proxy activity used by Kuying Ads (SDM SDK) to open in-app web landing
+          pages when a user clicks an ad.
+        disableEffect: In-app web landing pages for clicked Kuying Ads will fail to open.
+      zh-CN:
+        description: 酷盈广告（SDM SDK）的非导出代理页面，用于在用户点击广告后打开应用内网页落地页。
+        disableEffect: 点击酷盈广告后的应用内网页落地页将无法打开。
+variants:
+  standard:
+    sources:
+      com.smartdigimkttech.sdk:sdm-sdk-cn:
+      - 6.5.95
+    allOf:
+    - class:com.smartdigimkt.sdk.api.SDMSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.smartdigimkt.sdk.api.SDMInitializationProvider
+    - route: explicit
+      entryPoint: instance:Lcom/smartdigimkt/sdk/api/SDMSDK;->init(Landroid/content/Context;Lcom/smartdigimkt/sdk/api/SDMInitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/smartdigimkt/sdk/api/SDMSDK;->start(Lcom/smartdigimkt/sdk/api/SDMSDK$InitCallBack;)V
