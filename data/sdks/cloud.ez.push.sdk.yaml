@@ -15,6 +15,17 @@ components:
   cloud.ezpush.android.activity.PairingDeviceActivity: null
   cloud.ezpush.android.activity.TrampolineActivity: null
 variants:
+  init:
+    sources:
+      cloud.ez-push:sdk:
+      - 4.5.4
+    allOf:
+    - class:cloud.ezpush.android.EZPush
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/ezpush/android/EZPush;->configure(Landroid/app/Application;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcloud/ezpush/android/EZPush;->init(Landroid/app/Application;)V
   standard:
     sources:
       cloud.ez-push:sdk:

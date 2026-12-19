@@ -59,7 +59,31 @@
         "5.3.7": "b52a56c5901ea74e14ab2b640fbf84a8b571d121aa20f3e5d63d9abea04076e6",
         "5.3.8": "233c4eafb5396d55ce1f924fd5409eeb2af838cd3040fd7abf968d2462f77071",
         "5.3.8.1": "233c4eafb5396d55ce1f924fd5409eeb2af838cd3040fd7abf968d2462f77071",
-        "5.3.8.2": "e76c213b2332af33f8960c6f4cfd6ececcde5353f1364d844b632243d6079eee",
+        "5.3.8.2": "e76c213b2332af33f8960c6f4cfd6ececcde5353f1364d844b632243d6079eee"
+      }
+    },
+    {
+      "module": "com.notifyvisitors.notifyvisitors:notifyvisitors",
+      "namespace": "com.notifyvisitors.notifyvisitors",
+      "declarations": [
+        "class:com.notifyvisitors.notifyvisitors.NotifyVisitorsApi",
+        "instance:Lcom/notifyvisitors/notifyvisitors/NotifyVisitorsApiCore;->initialize()V",
+        "method:Lcom/notifyvisitors/notifyvisitors/NotifyVisitorsApplication;->register(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:com.notifyvisitors.notifyvisitors.bot.NotifyChatBotActivity",
+        "component:activity:com.notifyvisitors.notifyvisitors.center.NotificationsListActivity",
+        "component:activity:com.notifyvisitors.notifyvisitors.internal.NVClickHandler",
+        "component:receiver:com.notifyvisitors.notifyvisitors.AppUpdateReceiver",
+        "component:service:com.notifyvisitors.notifyvisitors.CheckUpdateService",
+        "component:service:com.notifyvisitors.notifyvisitors.geofence.GeofenceTransitionsIntentService",
+        "component:service:com.notifyvisitors.notifyvisitors.push.PushDismissListener",
+        "component:service:com.notifyvisitors.notifyvisitors.push.PushIntentService",
+        "component:service:com.notifyvisitors.notifyvisitors.push.PushIntentService$StickyPushCloseReceiver",
+        "component:service:com.notifyvisitors.notifyvisitors.push.crousel.UpdateCrouselPN",
+        "component:service:com.notifyvisitors.notifyvisitors.push.rate.UpdateRatingPN"
+      ],
+      "versions": {
         "5.3.9": "d2b3c1440ca69095a5c7d914d84142b786cbfdd786b19fd26a743d61225cdc74"
       }
     }

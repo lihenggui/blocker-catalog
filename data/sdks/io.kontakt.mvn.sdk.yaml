@@ -5,6 +5,15 @@ v2RuleId: 89
 components:
   com.kontakt.sdk.android.ble.service.BackgroundScanBroadcastReceiver: null
 variants:
+  init:
+    sources:
+      io.kontakt.mvn:sdk:
+      - 7.3.3
+    allOf:
+    - class:com.kontakt.sdk.android.common.KontaktSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kontakt/sdk/android/ble/manager/ProximityManagerImpl;->connect(Lcom/kontakt/sdk/android/ble/connection/OnServiceReadyListener;)V
   standard:
     sources:
       io.kontakt.mvn:sdk:

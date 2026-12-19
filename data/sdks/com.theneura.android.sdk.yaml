@@ -113,6 +113,15 @@ components:
   com.neura.gms.GeofenceBroadcastReceiver: null
   com.neura.networkproxy.sync.DelayedSync: null
 variants:
+  init:
+    sources:
+      com.theneura:android-sdk:
+      - 5.6.9
+    allOf:
+    - class:com.neura.standalonesdk.service.NeuraApiClient
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.neura.android.database.provider.NeuraContentProvider
   standard:
     sources:
       com.theneura:android-sdk:

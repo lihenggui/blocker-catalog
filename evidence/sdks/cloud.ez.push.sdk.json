@@ -44,7 +44,24 @@
         "4.4.0": "7a9f602798cd6cebd1369c493ea222442b525ec3bd72a14b170f47dc28e75667",
         "4.5.1": "665c24b46265f93669ecaf3575c450325db6f3df66344193eaefedfc6ee13f15",
         "4.5.2": "67396d4b1d3d1c0f605db40de6d71dd35eaef72607c1cda24f0f6164bce0d745",
-        "4.5.3": "f4bdcc8bb505d12febb5902d085031593aab00231c4371e6da26476c4ba19302",
+        "4.5.3": "f4bdcc8bb505d12febb5902d085031593aab00231c4371e6da26476c4ba19302"
+      }
+    },
+    {
+      "module": "cloud.ez-push:sdk",
+      "namespace": "cloud.ezpush.android",
+      "declarations": [
+        "class:cloud.ezpush.android.EZPush",
+        "instance:Lcloud/ezpush/android/EZPush;->configure(Landroid/app/Application;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcloud/ezpush/android/EZPush;->init(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:cloud.ezpush.android.activity.PairingDeviceActivity",
+        "component:activity:cloud.ezpush.android.activity.TrampolineActivity",
+        "component:receiver:cloud.ezpush.android.NotificationsEventReceiver",
+        "component:service:cloud.ezpush.android.EzPushReceivePushService"
+      ],
+      "versions": {
         "4.5.4": "2243e5ff8e72315335a7775d5c02b48b5a4afad54efa979e8c1ab35f7b4212bf"
       }
     }

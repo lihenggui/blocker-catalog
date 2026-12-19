@@ -22,6 +22,21 @@ additionalPackages:
 components:
   com.amazonaws.mobileconnectors.pinpoint.targeting.notification.PinpointNotificationActivity: null
 variants:
+  init:
+    sources:
+      com.amazonaws:aws-android-sdk-pinpoint:
+      - 2.81.1
+    allOf:
+    - class:com.amazonaws.services.pinpoint.AmazonPinpoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/analytics/SessionClient;->startSession()V
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerDeviceToken(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerDeviceToken(Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerGCMDeviceToken(Ljava/lang/String;)V
   standard:
     sources:
       com.amazonaws:aws-android-sdk-pinpoint:

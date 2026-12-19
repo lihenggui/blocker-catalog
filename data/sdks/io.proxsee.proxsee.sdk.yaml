@@ -3,6 +3,15 @@ name: ProxSee SDK
 category: location
 v2RuleId: 514
 variants:
+  init:
+    sources:
+      io.proxsee:proxsee-sdk:
+      - 3.1.2
+    allOf:
+    - class:io.proxsee.sdk.ProxSeeSDKManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/proxsee/sdk/ProxSeeSDKManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V
   standard:
     sources:
       io.proxsee:proxsee-sdk:

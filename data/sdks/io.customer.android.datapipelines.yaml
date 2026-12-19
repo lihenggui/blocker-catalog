@@ -15,6 +15,15 @@ capabilities:
   allOf:
   - class:io.customer.datapipelines.plugins.CustomerIODestination
 variants:
+  init:
+    sources:
+      io.customer.android:datapipelines:
+      - 4.6.3
+    allOf:
+    - class:io.customer.datapipelines.plugins.CustomerIODestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/customer/datapipelines/plugins/CustomerIODestination;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V
   standard:
     sources:
       io.customer.android:datapipelines:

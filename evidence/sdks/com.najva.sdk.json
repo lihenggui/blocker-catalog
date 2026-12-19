@@ -61,7 +61,25 @@
       "versions": {
         "1.8.1": "f0bd1cdc507a23374e284a056aca4d8205daa0b71364d0a470248d8fac7b9195",
         "1.8.2": "bd8aba23c069bd50fe378d3ac3b585debc13e0a58c0f2cac67b9ee232230ca9c",
-        "1.8.3": "f667331af5888d120911fdcb949b26aa537d5b7e0897939b620f7c3fa4ea29f2",
+        "1.8.3": "f667331af5888d120911fdcb949b26aa537d5b7e0897939b620f7c3fa4ea29f2"
+      }
+    },
+    {
+      "module": "com.najva:sdk",
+      "namespace": "com.najva.sdk",
+      "declarations": [
+        "class:com.najva.sdk.NajvaClient",
+        "class:com.najva.sdk.NajvaInitProvider",
+        "component:provider:com.najva.sdk.NajvaInitProvider"
+      ],
+      "components": [
+        "component:activity:com.najva.sdk.NotificationPermissionActivity",
+        "component:provider:com.najva.sdk.NajvaInitProvider",
+        "component:receiver:com.najva.sdk.push.PushReceiver",
+        "component:service:com.najva.sdk.push.FirebasePushService",
+        "component:service:com.najva.sdk.push.PushJobService"
+      ],
+      "versions": {
         "1.8.4": "a387bf6e4db628b6f0fe5c960fecb2588a31cc92b10783acf34a7076d806817b"
       }
     }

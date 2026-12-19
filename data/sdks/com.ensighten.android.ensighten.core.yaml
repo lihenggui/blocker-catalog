@@ -3,6 +3,17 @@ name: Ensighten
 category: privacy
 v2RuleId: 171
 variants:
+  init:
+    sources:
+      com.ensighten.android:ensighten-core:
+      - 3.2.6
+    allOf:
+    - class:com.ensighten.privacy.PrivacyManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ensighten/Ensighten;->bootstrap(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/ensighten/Ensighten;->bootstrap(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
   standard:
     sources:
       com.ensighten.android:ensighten-core:

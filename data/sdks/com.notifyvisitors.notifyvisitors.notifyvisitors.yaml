@@ -16,6 +16,17 @@ components:
   com.notifyvisitors.notifyvisitors.push.crousel.UpdateCrouselPN: null
   com.notifyvisitors.notifyvisitors.push.rate.UpdateRatingPN: null
 variants:
+  init:
+    sources:
+      com.notifyvisitors.notifyvisitors:notifyvisitors:
+      - 5.3.9
+    allOf:
+    - class:com.notifyvisitors.notifyvisitors.NotifyVisitorsApi
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/notifyvisitors/notifyvisitors/NotifyVisitorsApiCore;->initialize()V
+    - route: explicit
+      entryPoint: method:Lcom/notifyvisitors/notifyvisitors/NotifyVisitorsApplication;->register(Landroid/app/Application;)V
   standard:
     sources:
       com.notifyvisitors.notifyvisitors:notifyvisitors:

@@ -3,6 +3,21 @@ name: Backtrace Android SDK
 category: crash-reporting
 v2RuleId: 472
 variants:
+  init:
+    sources:
+      com.github.backtrace-labs.backtrace-android:backtrace-library:
+      - 3.9.0-463e7663
+    allOf:
+    - class:backtraceio.library.BacktraceClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lbacktraceio/library/BacktraceDatabase;->start()V
+    - route: explicit
+      entryPoint: method:Lbacktraceio/library/models/BacktraceExceptionHandler;->enable(Lbacktraceio/library/BacktraceClient;)V
+    - route: deferred
+      entryPoint: method:Lbacktraceio/library/nativeCalls/BacktraceCrashHandler;->initializeCrashHandler(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;ZLbacktraceio/library/enums/UnwindingMode;)Z
+    - route: deferred
+      entryPoint: method:Lbacktraceio/library/nativeCalls/BacktraceCrashHandler;->initializeJavaCrashHandler(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)Z
   standard:
     sources:
       com.github.backtrace-labs.backtrace-android:backtrace-library:

@@ -6,6 +6,19 @@ components:
   com.radiusnetworks.ibeacon.IBeaconIntentProcessor: null
   com.radiusnetworks.ibeacon.service.IBeaconService: null
 variants:
+  init:
+    sources:
+      com.radiusnetworks:AndroidIBeaconLibrary:
+      - 0.7.6
+    allOf:
+    - class:com.radiusnetworks.ibeacon.IBeaconManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/radiusnetworks/ibeacon/IBeaconManager;->bind(Lcom/radiusnetworks/ibeacon/IBeaconConsumer;)V
+    - route: explicit
+      entryPoint: instance:Lcom/radiusnetworks/ibeacon/IBeaconManager;->startMonitoringBeaconsInRegion(Lcom/radiusnetworks/ibeacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lcom/radiusnetworks/ibeacon/IBeaconManager;->startRangingBeaconsInRegion(Lcom/radiusnetworks/ibeacon/Region;)V
   standard:
     sources:
       com.radiusnetworks:AndroidIBeaconLibrary:

@@ -11,6 +11,19 @@ i18n:
     company: Datadog
     description: 配合 Datadog Android 应用监控库使用的 NDK 集成组件。
 variants:
+  init:
+    sources:
+      com.datadoghq:dd-sdk-android-ndk:
+      - 2.23.0
+    allOf:
+    - class:com.datadog.android.ndk.NdkCrashReports
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/datadog/android/ndk/internal/NdkCrashReportsFeature;->onInitialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/ndk/NdkCrashReports;->enable()V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/ndk/NdkCrashReports;->enable(Lcom/datadog/android/api/SdkCore;)V
   standard:
     sources:
       com.datadoghq:dd-sdk-android-ndk:

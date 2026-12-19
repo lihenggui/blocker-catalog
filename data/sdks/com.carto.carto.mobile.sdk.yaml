@@ -3,6 +3,19 @@ name: Carto Mobile SDK
 category: maps
 v2RuleId: 352
 variants:
+  init:
+    sources:
+      com.carto:carto-mobile-sdk:
+      - 4.4.7
+    allOf:
+    - class:com.carto.services.CartoSQLService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/carto/ui/BaseMapView;->registerLicense(Ljava/lang/String;Lcom/carto/components/LicenseManagerListener;)Z
+    - route: explicit
+      entryPoint: method:Lcom/carto/ui/MapView;->registerLicense(Ljava/lang/String;Landroid/content/Context;)Z
+    - route: explicit
+      entryPoint: method:Lcom/carto/ui/TextureMapView;->registerLicense(Ljava/lang/String;Landroid/content/Context;)Z
   standard:
     sources:
       com.carto:carto-mobile-sdk:

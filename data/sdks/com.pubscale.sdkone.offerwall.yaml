@@ -15,6 +15,17 @@ components:
   com.pubscale.sdkone.offerwall.ui.OfferWallActivity: null
   com.pubscale.sdkone.offerwall.ui.PubscaleOwInitActivity: null
 variants:
+  init:
+    sources:
+      com.pubscale.sdkone:offerwall:
+      - 1.4.2-beta4
+    allOf:
+    - class:com.pubscale.sdkone.offerwall.OfferWall
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/pubscale/sdkone/offerwall/OfferWall;->init(Lcom/pubscale/sdkone/offerwall/OfferWallConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/pubscale/sdkone/offerwall/OfferWall;->init(Lcom/pubscale/sdkone/offerwall/OfferWallConfig;Lcom/pubscale/sdkone/offerwall/models/OfferWallInitListener;)V
   standard:
     sources:
       com.pubscale.sdkone:offerwall:

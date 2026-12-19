@@ -16,6 +16,15 @@ components:
   io.customer.messagingpush.activity.NotificationClickReceiverActivity: null
   io.customer.messagingpush.livenotification.LiveNotificationDismissReceiver: null
 variants:
+  init:
+    sources:
+      io.customer.android:messaging-push-fcm:
+      - 4.6.3
+    allOf:
+    - class:io.customer.messagingpush.ModuleMessagingPushFCM
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/customer/messagingpush/ModuleMessagingPushFCM;->initialize()V
   standard:
     sources:
       io.customer.android:messaging-push-fcm:

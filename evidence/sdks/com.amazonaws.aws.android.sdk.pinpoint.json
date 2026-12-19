@@ -43,7 +43,38 @@
         "2.78.0": "55f8f30dbe36cf8da9b570d3b21b0a16a3f9b4f0d3f1382f0e16a73a8344f002",
         "2.79.0": "ea17e78b43d9f7d9d147dd7619700d527ebb9deebef4a6462f5cb51ade069201",
         "2.80.0": "c6c0dc2279600e0750822979f0578720b46fc15434c8d346ebcede7d17624b66",
-        "2.81.0": "61040f93cf1229cf3af7209f18bce43411e3628abcc4a07443dfd75c8d570afa",
+        "2.81.0": "61040f93cf1229cf3af7209f18bce43411e3628abcc4a07443dfd75c8d570afa"
+      }
+    },
+    {
+      "module": "com.amazonaws:aws-android-sdk-pinpoint",
+      "namespace": "com.amazonaws.services.pinpoint",
+      "declarations": [
+        "class:com.amazonaws.services.pinpoint.AmazonPinpoint",
+        "constructor:Lcom/amazonaws/mobileconnectors/pinpoint/PinpointManager;-><init>(Lcom/amazonaws/mobileconnectors/pinpoint/PinpointConfiguration;)V",
+        "instance:Lcom/amazonaws/mobileconnectors/pinpoint/analytics/SessionClient;->startSession()V",
+        "instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerDeviceToken(Ljava/lang/String;)V",
+        "instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerDeviceToken(Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerGCMDeviceToken(Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.amazonaws.mobileconnectors.pinpoint.targeting.notification.PinpointNotificationActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amazonaws.mobileconnectors.pinpoint.analytics.AnalyticsClient": "72d82e011df5ba4191fef14cbe453c07a1c2668ec11c7e491503dc0a14d7dc1a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsClient;->recordEvent(Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsEvent;)V",
+              "Lcom/amazonaws/mobileconnectors/pinpoint/internal/event/EventRecorder;->recordEvent(Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsEvent;)Landroid/net/Uri;"
+            ]
+          }
+        ]
+      },
+      "versions": {
         "2.81.1": "4eee47fb292dabab53edef7dac03cfdb9991842011662c11c5c7cf4f21eb3837"
       }
     }

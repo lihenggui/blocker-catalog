@@ -12,6 +12,15 @@ components:
   com.najva.sdk.push_notification.service.NajvaNotificationIntentService: null
   com.najva.sdk.receivers.BootUpReceiver: null
 variants:
+  init:
+    sources:
+      com.najva:sdk:
+      - 1.8.4
+    allOf:
+    - class:com.najva.sdk.NajvaClient
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.najva.sdk.NajvaInitProvider
   standard:
     sources:
       com.najva:sdk:
