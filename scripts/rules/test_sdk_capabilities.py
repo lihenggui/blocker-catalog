@@ -125,11 +125,13 @@ class SdkCapabilityTests(unittest.TestCase):
         self.assertEqual(read_evidence(proof), records)
 
         after = compile_rules(self.root, {10})
-        self.assertEqual(after.payload, before.payload)
-        self.assertNotIn(b"capabilities", after.payload)
         sdks = {row["id"]: row for row in json.loads(after.payload)["sdks"]}
         self.assertEqual(set(sdks), {"rule-10"})
-        self.assertNotIn("capabilities", sdks["rule-10"])
+        self.assertEqual(sdks["rule-10"]["capabilities"], sorted(CAPABILITY_FILTERS))
+        self.assertEqual(sdks["rule-10"]["category"], "analytics")
+        self.assertNotIn(b"AdLoader", after.payload)
+        self.assertNotIn(b"Tracker", after.payload)
+        self.assertEqual(sdks["rule-10"]["match"], json.loads(before.payload)["sdks"][0]["match"])
 
     def test_ad_measurement_requires_evidence_omits_filter_and_enforces_ownership(self):
         self.write_sdk()
@@ -141,8 +143,10 @@ class SdkCapabilityTests(unittest.TestCase):
         self.write_sdk(capabilities=[cap("ad-measurement", "Measure")], behaviors={"1.0": proof, "2.0": proof})
         after = compile_rules(self.root, {10})
         self.assertIsNone(CAPABILITY_FILTERS["ad-measurement"])
-        self.assertEqual(after.payload, before.payload)
-        self.assertNotIn("capabilities", json.loads(after.payload)["sdks"][0])
+        after_sdk = json.loads(after.payload)["sdks"][0]
+        self.assertEqual(after_sdk["capabilities"], ["ad-measurement"])
+        self.assertEqual(after_sdk["match"], json.loads(before.payload)["sdks"][0]["match"])
+        self.assertNotIn(b"Measure", after.payload)
 
         self.write_sdk("other.metrics", "sample:other", all_of=["class:sample.sdk.Measure"],
                        init=[entry("explicit", f"method:{call('Measure', 'init(I)V')}")])
@@ -264,9 +268,11 @@ class SdkCapabilityTests(unittest.TestCase):
         self.write_sdk(extra_packages=["other.pkg"], capabilities=[cap("ad-serving", "other.pkg.Ad")],
                        behaviors={"1.0": extra_proof, "2.0": extra_proof})
         compiled = compile_rules(self.root, {10})
-        self.assertEqual(json.loads(compiled.payload)["sdks"][0]["id"], "rule-10")
+        compiled_sdk = json.loads(compiled.payload)["sdks"][0]
+        self.assertEqual(compiled_sdk["id"], "rule-10")
+        self.assertEqual(compiled_sdk["capabilities"], ["ad-serving"])
         self.assertNotIn(b"additionalPackages", compiled.payload)
-        self.assertNotIn(b"capabilities", compiled.payload)
+        self.assertNotIn(b"other.pkg.Ad", compiled.payload)
 
         ad_proof = behavior({"Ad": "a" * 64}, path_entry("ad-serving", call("Ad")))
         self.write_sdk(extra_packages=["other.pkg"], capabilities=[cap("ad-serving", "Ad")],

@@ -19,6 +19,7 @@ from sdk_rules import (
     source_refs,
     verify_compiled_products,
     verify_evidence,
+    verify_sdk,
 )
 
 RULE = """id: example.metrics
@@ -766,11 +767,14 @@ variants:
         self.assertEqual(set(sdks), {"rule-10", "sample.measured", "sample.tracked"})
         self.assertEqual(sdks["rule-10"]["ruleId"], 10)
         self.assertNotIn("name", sdks["rule-10"])
+        self.assertNotIn("category", sdks["rule-10"])
+        self.assertNotIn("capabilities", sdks["rule-10"])
         self.assertEqual(sdks["sample.measured"]["name"], "sample.measured")
         self.assertNotIn("ruleId", sdks["sample.measured"])
-        for sdk in sdks.values():
-            self.assertNotIn("capabilities", sdk)
-            self.assertNotIn("category", sdk)
+        self.assertEqual(sdks["sample.measured"]["category"], "advertising")
+        self.assertEqual(sdks["sample.measured"]["capabilities"], ["ad-measurement"])
+        self.assertEqual(sdks["sample.tracked"]["category"], "analytics")
+        self.assertEqual(sdks["sample.tracked"]["capabilities"], ["behavior-analytics"])
 
     def test_given_shared_component_chains_when_compiling_products_then_keeps_transitive_co_owners_and_drops_excluded_groups(self):
         def mod(sdk_id, category, shared):
@@ -918,4 +922,155 @@ variants:
         ]
         for label, products, pattern in cases:
             with self.subTest(case=label), self.assertRaisesRegex(RuleError, pattern):
+                verify_compiled_products(products)
+
+    def test_given_sdk_display_metadata_when_parsed_and_compiled_then_validates_and_emits_deterministically(self):
+        rich = (
+            "id: example.metrics\n"
+            "name: Example Metrics\n"
+            "category: advertising\n"
+            "icon: icon/example.svg\n"
+            "website: https://example.com/sdk\n"
+            "i18n:\n"
+            "  zh-CN:\n"
+            "    description: 示例广告 SDK\n"
+            "    company: 示例公司\n"
+            "    name: 示例统计\n"
+            "  en:\n"
+            "    description: Example advertising SDK\n"
+            "    company: Example Corp\n"
+            "    name: Example Metrics SDK\n"
+            "variants:\n"
+            "  standard:\n"
+            "    sources:\n"
+            "      org.example:metrics:\n"
+            "      - '1.0'\n"
+            "    allOf:\n"
+            "    - class:org.example.metrics.Client\n"
+        )
+        self.file.write_text(rich, encoding="utf-8")
+        parsed = read_module(self.file, {10})
+        self.assertEqual(parsed["icon"], "icon/example.svg")
+        self.assertEqual(parsed["website"], "https://example.com/sdk")
+        self.assertEqual(list(parsed["i18n"]), ["en", "zh-CN"])
+        self.assertEqual(list(parsed["i18n"]["en"]), ["name", "company", "description"])
+        self.assertEqual(list(parsed["i18n"]["zh-CN"]), ["name", "company", "description"])
+
+        # Missing icon file on disk is rejected by verify_sdk.
+        proof = {
+            "org.example:metrics@1.0": {
+                "aarSha256": "a" * 64,
+                "namespace": "org.example.metrics",
+                "declarations": ["class:org.example.metrics.Client"],
+            }
+        }
+        with self.assertRaisesRegex(RuleError, "missing icon"):
+            verify_sdk(self.root, parsed, proof)
+
+        (self.root / "data/icons").mkdir(parents=True, exist_ok=True)
+        (self.root / "data/icons/example.svg").write_text("<svg/>", encoding="utf-8")
+        checked = verify_sdk(self.root, parsed, proof)
+        compiled = compile_catalog({"example.metrics": checked})
+        product, = json.loads(compiled.payload)["sdks"]
+        self.assertEqual(product["category"], "advertising")
+        self.assertEqual(product["icon"], "icon/example.svg")
+        self.assertEqual(product["website"], "https://example.com/sdk")
+        self.assertEqual(list(product["i18n"]), ["en", "zh-CN"])
+        self.assertEqual(list(product["i18n"]["en"]), ["name", "company", "description"])
+        self.assertEqual(product["i18n"]["en"]["company"], "Example Corp")
+        self.assertEqual(product["i18n"]["zh-CN"]["company"], "示例公司")
+
+        # Linked SDKs keep rules.json as source of truth and omit icon/website/i18n from sdks.json,
+        # while still emitting canonical category and sorted distinct capabilities.
+        linked = dict(checked.rule)
+        linked["v2RuleId"] = 10
+        linked["capabilities"] = [
+            {"kind": "ad-serving", "allOf": ["class:org.example.metrics.Ad"]},
+            {"kind": "ad-mediation", "allOf": ["class:org.example.metrics.Med"]},
+        ]
+        linked_compiled = compile_catalog({"example.metrics": VerifiedSdk(linked, {}, {"org.example:metrics"})})
+        linked_prod, = json.loads(linked_compiled.payload)["sdks"]
+        self.assertEqual(linked_prod["id"], "rule-10")
+        self.assertEqual(linked_prod["category"], "advertising")
+        self.assertEqual(linked_prod["capabilities"], ["ad-mediation", "ad-serving"])
+        for field in ("icon", "website", "i18n"):
+            self.assertNotIn(field, linked_prod)
+
+    def test_given_invalid_sdk_display_metadata_when_parsed_or_verified_then_rejected(self):
+        base = (
+            "id: example.metrics\n"
+            "name: Example Metrics\n"
+            "category: advertising\n"
+            "variants:\n"
+            "  standard:\n"
+            "    sources:\n"
+            "      org.example:metrics:\n"
+            "      - '1.0'\n"
+            "    allOf:\n"
+            "    - class:org.example.metrics.Client\n"
+        )
+        bad_yaml_cases = [
+            ("icon without prefix", "icon: example.svg\n", "invalid icon path"),
+            ("icon traversal", "icon: icon/../secret.svg\n", "invalid icon path"),
+            ("icon empty filename", "icon: icon/\n", "invalid icon path"),
+            ("website non-http", "website: ftp://example.com\n", "invalid website"),
+            ("website missing host", "website: https://\n", "invalid website"),
+            ("website whitespace", "website: 'https://example.com/a b'\n", "invalid website"),
+            ("i18n empty dict", "i18n: {}\n", "expected nonempty mapping"),
+            ("i18n unknown lang", "i18n:\n  fr:\n    company: Example\n", "invalid i18n language"),
+            ("i18n empty lang", "i18n:\n  en: {}\n", "expected nonempty mapping"),
+            ("i18n unknown field", "i18n:\n  en:\n    sideEffect: none\n", "unexpected i18n text fields"),
+            ("i18n empty string", "i18n:\n  en:\n    company: ''\n", "expected nonempty string"),
+            ("i18n non-string", "i18n:\n  en:\n    company: 123\n", "expected nonempty string"),
+        ]
+        for label, extra, pattern in bad_yaml_cases:
+            with self.subTest(source_case=label):
+                self.file.write_text(base + extra, encoding="utf-8")
+                with self.assertRaisesRegex(RuleError, pattern):
+                    read_module(self.file, {10})
+
+        bad_compiled_cases = [
+            (
+                "invalid category",
+                [{"id": "sample.sdk", "name": "Sample", "category": "other", "match": [{"allOf": ["class:sample.Sdk"]}]}],
+                "invalid category",
+            ),
+            (
+                "unsorted capabilities",
+                [{
+                    "id": "sample.sdk", "name": "Sample", "category": "advertising",
+                    "capabilities": ["ad-serving", "ad-mediation"],
+                    "match": [{"allOf": ["class:sample.Sdk"]}],
+                }],
+                "expected sorted list",
+            ),
+            (
+                "unknown capability",
+                [{
+                    "id": "sample.sdk", "name": "Sample", "category": "advertising",
+                    "capabilities": ["not-real"],
+                    "match": [{"allOf": ["class:sample.Sdk"]}],
+                }],
+                "unknown capability",
+            ),
+            (
+                "linked sdk duplicating icon",
+                [{
+                    "id": "rule-10", "ruleId": 10, "category": "advertising", "icon": "icon/sample.svg",
+                    "match": [{"allOf": ["class:sample.Sdk"]}],
+                }],
+                "linked SDK must not include icon",
+            ),
+            (
+                "unordered i18n keys",
+                [{
+                    "id": "sample.sdk", "name": "Sample", "category": "advertising",
+                    "i18n": {"zh-CN": {"company": "示例"}, "en": {"company": "Sample"}},
+                    "match": [{"allOf": ["class:sample.Sdk"]}],
+                }],
+                "expected deterministic key order",
+            ),
+        ]
+        for label, products, pattern in bad_compiled_cases:
+            with self.subTest(compiled_case=label), self.assertRaisesRegex(RuleError, pattern):
                 verify_compiled_products(products)

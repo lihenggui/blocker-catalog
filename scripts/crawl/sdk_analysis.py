@@ -28,6 +28,7 @@ if _RULES_DIR not in sys.path:
     sys.path.append(_RULES_DIR)
 from rulelib import (
     COMPONENT_SOURCES,
+    LANGUAGES,
     ROOT,
     RuleError,
     UniqueKeyLoader,
@@ -191,6 +192,18 @@ def merge_history(root, module, records, rule_ids):
     old = read_evidence(proof)
     if "v2RuleId" in prior:
         require(module.setdefault("v2RuleId", prior["v2RuleId"]) == prior["v2RuleId"], "Changed general rule ID")
+    for field in ("icon", "website"):
+        if field in prior and field not in module:
+            module[field] = prior[field]
+    if "i18n" in prior:
+        incoming_i18n = module.get("i18n", {})
+        merged_i18n = {}
+        for lang in LANGUAGES:
+            merged_lang = dict(prior["i18n"].get(lang, {}))
+            merged_lang.update(incoming_i18n.get(lang, {}))
+            if merged_lang:
+                merged_i18n[lang] = merged_lang
+        module["i18n"] = merged_i18n
     for ref, record in old.items():
         if ref not in records:
             records[ref] = dict(record)

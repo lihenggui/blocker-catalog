@@ -1271,6 +1271,62 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(comp["name"], "sample.sdk.SharedReceiver")
         self.assertNotIn("sdkRuleId", comp)
 
+    def test_build_and_check_v2_validate_sdk_display_metadata_and_icons(self):
+        self.sources(source(10, "Sample", ["sample.sdk."]))
+        write_text(self.root / "data/icons/brand.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"/>')
+        unlinked_rule = {
+            "id": "unlinked.ads",
+            "name": "Unlinked Ads",
+            "category": "advertising",
+            "icon": "icon/brand.svg",
+            "website": "https://ads.example.com",
+            "i18n": {
+                "en": {"name": "Unlinked Ads SDK", "company": "Example", "description": "Serves banner ads."},
+                "zh-CN": {"company": "示例公司"},
+            },
+            "capabilities": [{"kind": "ad-serving", "allOf": ["class:unlinked.ads.AdLoader"]}],
+            "variants": {"standard": {
+                "sources": {"unlinked:ads": ["1.0"]},
+                "allOf": ["class:unlinked.ads.Api"],
+            }},
+        }
+        unlinked_ev = {
+            "module": "unlinked:ads",
+            "namespace": "unlinked.ads",
+            "versions": {"1.0": "3" * 64},
+            "declarations": ["class:unlinked.ads.Api"],
+            "behavior": {
+                "classes": {"unlinked.ads.AdLoader": "4" * 64},
+                "paths": [{"kind": "ad-serving", "path": [
+                    "Lunlinked/ads/AdLoader;->load()V",
+                    "Ljava/net/URL;->openConnection()Ljava/net/URLConnection;",
+                ]}],
+            },
+        }
+        write_text(self.root / "data/sdks/unlinked.ads.yaml", yaml_text(unlinked_rule))
+        write_text(self.root / "evidence/sdks/unlinked.ads.json", json_text({"groups": [unlinked_ev]}))
+
+        build(self.root)
+        check_v2(self.out / "v2")
+        sdks = json.loads((self.out / "v2/sdks.json").read_bytes())["sdks"]
+        self.assertEqual(len(sdks), 1)
+        row = sdks[0]
+        self.assertEqual(row["id"], "unlinked.ads")
+        self.assertEqual(row["category"], "advertising")
+        self.assertEqual(row["capabilities"], ["ad-serving"])
+        self.assertEqual(row["icon"], "icon/brand.svg")
+        self.assertEqual(row["website"], "https://ads.example.com")
+        self.assertEqual(list(row["i18n"]), ["en", "zh-CN"])
+        self.assertEqual(row["i18n"]["zh-CN"]["company"], "示例公司")
+
+        # Tampering with v2/sdks.json to point at a nonexistent icon fails check_v2.
+        (self.out / "v2/icon/brand.svg").unlink()
+        manifest = json.loads((self.out / "v2/catalog.json").read_bytes())
+        manifest["files"] = [entry for entry in manifest["files"] if entry["path"] != "icon/brand.svg"]
+        write_text(self.out / "v2/catalog.json", json_text(manifest))
+        with self.assertRaisesRegex(RuleError, "references missing icon"):
+            check_v2(self.out / "v2")
+
 
 if __name__ == "__main__":
     unittest.main()
