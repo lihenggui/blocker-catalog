@@ -12,6 +12,17 @@ i18n:
     company: 阿里巴巴
     description: 友盟+ U-Push 厂商通道适配器，用于通过小米推送通道下发推送消息。
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:xiaomi-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.xiaomi.MiPushRegistar
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/xiaomi/MiPushRegistar;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/xiaomi/MiPushRegistar;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
   standard:
     sources:
       com.umeng.umsdk:xiaomi-umengaccs:

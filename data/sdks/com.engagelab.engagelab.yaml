@@ -3,6 +3,20 @@ name: EngageLab
 category: push-notifications
 v2RuleId: 499
 variants:
+  initialize:
+    sources:
+      com.engagelab:engagelab:
+      - 5.5.2
+    allOf:
+    - class:com.engagelab.privates.common.MTCommon
+    - class:com.engagelab.privates.push.MTPush
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.engagelab.privates.common.component.MTCommonProvider
+    - route: explicit
+      entryPoint: method:Lcom/engagelab/privates/common/api/MTCommonPrivatesApi;->init(Landroid/content/Context;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/engagelab/privates/push/api/MTPushPrivatesApi;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.engagelab:engagelab:

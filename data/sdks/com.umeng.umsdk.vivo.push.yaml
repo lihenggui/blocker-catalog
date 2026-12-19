@@ -11,6 +11,17 @@ i18n:
     company: vivo
     description: 面向第三方推送聚合分发的 vivo 推送 SDK，用于 vivo 设备的系统级推送通道。
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:vivo-push:
+      - 4.1.3.0
+    allOf:
+    - class:com.vivo.push.PushClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/PushClient;->initialize(Lcom/vivo/push/PushConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/ups/VUpsManager;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/vivo/push/ups/UPSRegisterCallback;)V
   standard:
     sources:
       com.cmcim.upush.android:vivo_pushSDK:

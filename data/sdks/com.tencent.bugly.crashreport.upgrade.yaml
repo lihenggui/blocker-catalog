@@ -8,6 +8,17 @@ components:
   com.tencent.bugly.beta.ui.BetaActivity: null
   com.tencent.bugly.beta.utils.BuglyFileProvider: null
 variants:
+  initialize:
+    sources:
+      com.tencent.bugly:crashreport_upgrade:
+      - 1.4.5
+    allOf:
+    - class:com.tencent.bugly.beta.Beta
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/bugly/beta/Beta;->init(Landroid/content/Context;ZLcom/tencent/bugly/BuglyStrategy;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/bugly/beta/Beta;->init(Landroid/content/Context;Z)V
   standard:
     sources:
       com.tencent.bugly:crashreport_upgrade:

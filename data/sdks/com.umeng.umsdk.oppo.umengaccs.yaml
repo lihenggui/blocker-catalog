@@ -11,6 +11,15 @@ i18n:
     company: 阿里巴巴
     description: 友盟+ U-Push 厂商通道适配器，用于通过OPPO 推送通道下发推送消息。
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:oppo-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.oppo.OppoRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/oppo/OppoRegister;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.umeng.umsdk:oppo-umengaccs:

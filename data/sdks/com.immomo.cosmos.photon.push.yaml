@@ -11,6 +11,19 @@ i18n:
     company: 陌陌
     description: 陌陌 Cosmos Photon 推送 SDK，用于 Android 应用的实时推送通知下发。
 variants:
+  initialize:
+    sources:
+      com.immomo.cosmos.photon:push:
+      - 2.6_112001_tt
+    allOf:
+    - class:com.cosmos.photon.push.PhotonPushManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cosmos/photon/push/PhotonPushManager;->init(Landroid/app/Application;Ljava/lang/String;Lcom/cosmos/photon/push/PushMessageReceiver;)V
+    - route: explicit
+      entryPoint: instance:Lcom/cosmos/photon/push/PhotonPushManager;->register()V
+    - route: explicit
+      entryPoint: instance:Lcom/cosmos/photon/push/PhotonPushManager;->registerWithAlias(Ljava/lang/String;)V
   standard:
     sources:
       com.immomo.cosmos.photon:push:

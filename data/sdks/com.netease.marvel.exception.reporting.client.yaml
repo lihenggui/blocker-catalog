@@ -8,6 +8,15 @@ i18n:
   zh-CN:
     description: NetEase（网易）Marvel 模块
 variants:
+  initialize:
+    sources:
+      com.netease.marvel:exception-reporting-client:
+      - 1.0.16
+    allOf:
+    - class:com.netease.marvel.exception.reporting.client.ExceptionReportingClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/netease/marvel/exception/reporting/client/ExceptionReportingClient;->start(Lcom/netease/marvel/exception/reporting/client/UserInfo;)V
   standard:
     sources:
       com.netease.marvel:exception-reporting-client:

@@ -16,6 +16,15 @@ components:
   org.android.agoo.huawei.HuaweiPushReceiver: null
   org.android.agoo.huawei.HuaweiRcvService: null
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:huawei-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.huawei.HuaWeiRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/huawei/HuaWeiRegister;->register(Landroid/content/Context;)V
   standard:
     sources:
       com.umeng.umsdk:huawei-umengaccs:
