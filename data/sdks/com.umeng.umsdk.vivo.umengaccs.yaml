@@ -13,6 +13,15 @@ i18n:
 components:
   org.android.agoo.vivo.PushMessageReceiverImpl: null
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:vivo-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.vivo.VivoRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/vivo/VivoRegister;->register(Landroid/content/Context;)V
   standard:
     sources:
       com.umeng.umsdk:vivo-umengaccs:

@@ -8,6 +8,15 @@ i18n:
   zh-CN:
     description: NetEase（网易）G2 Android SDK
 variants:
+  initialize:
+    sources:
+      com.netease.yunxin:catcher:
+      - 1.0.2
+    allOf:
+    - class:com.netease.yunxin.catcher.sdk.YXCatcher
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/yunxin/catcher/sdk/YXCatcher;->setup(Ljava/lang/String;Lcom/netease/yunxin/catcher/sdk/YXCatcherComponent;)V
   standard:
     sources:
       com.netease.yunxin:catcher:

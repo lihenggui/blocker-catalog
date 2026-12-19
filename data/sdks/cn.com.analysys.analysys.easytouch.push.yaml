@@ -16,6 +16,15 @@ components:
   com.analysys.eapushsdk.push.VivoPushReceiver: null
   com.analysys.eapushsdk.push.XiaomiPushReceiver: null
 variants:
+  initialize:
+    sources:
+      cn.com.analysys:analysys-easytouch-push:
+      - 0.3.3
+    allOf:
+    - class:com.analysys.eapushsdk.AnalysysEaPushManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analysys/eapushsdk/AnalysysEaPushManager;->init(Landroid/content/Context;)V
   standard:
     sources:
       cn.com.analysys:analysys-easytouch-push:

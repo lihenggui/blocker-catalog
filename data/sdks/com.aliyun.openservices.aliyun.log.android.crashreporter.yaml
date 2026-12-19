@@ -11,6 +11,15 @@ i18n:
     company: 阿里巴巴
     description: 适用于 Android 的阿里云开放服务 SDK
 variants:
+  initialize:
+    sources:
+      com.aliyun.openservices:aliyun-log-android-crashreporter:
+      - 1.0.1
+    allOf:
+    - class:com.aliyun.sls.android.plugin.crashreporter.SLSCrashReporterPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/aliyun/sls/android/plugin/crashreporter/SLSCrashReporterPlugin;->init(Lcom/aliyun/sls/android/SLSConfig;)V
   standard:
     sources:
       com.aliyun.openservices:aliyun-log-android-crashreporter:

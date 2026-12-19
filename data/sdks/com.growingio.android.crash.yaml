@@ -3,6 +3,15 @@ name: GrowingIO Crash
 category: crash-reporting
 v2RuleId: 483
 variants:
+  initialize:
+    sources:
+      com.growingio.android:crash:
+      - 3.4.3
+    allOf:
+    - class:com.growingio.android.crash.CrashManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/growingio/android/crash/CrashManager;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.growingio.android:crash:

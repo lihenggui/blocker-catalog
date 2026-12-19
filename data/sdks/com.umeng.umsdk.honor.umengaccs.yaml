@@ -13,6 +13,15 @@ i18n:
 components:
   org.android.agoo.honor.HonorMsgService: null
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:honor-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.honor.HonorRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/honor/HonorRegister;->register(Landroid/content/Context;)V
   standard:
     sources:
       com.umeng.umsdk:honor-umengaccs:

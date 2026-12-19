@@ -12,6 +12,17 @@ i18n:
     company: 阿里巴巴
     description: 友盟+智能认证（U-Verify）崩溃防护模块，用于捕获一键登录认证过程中的异常与崩溃。
 variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:uverify-crashshield:
+      - 2.1.4
+    allOf:
+    - class:com.nirvana.tools.crash.CrashSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/nirvana/tools/crash/CrashSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/nirvana/tools/crash/CrashSdk;->registerSdk(Lcom/nirvana/tools/crash/SdkInfo;)V
   standard:
     sources:
       com.umeng.umsdk:uverify-crashshield:
