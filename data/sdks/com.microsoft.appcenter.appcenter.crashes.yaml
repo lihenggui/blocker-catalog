@@ -3,6 +3,15 @@ name: App Center Crashes
 category: crash-reporting
 v2RuleId: 256
 variants:
+  init:
+    sources:
+      com.microsoft.appcenter:appcenter-crashes:
+      - 5.0.6
+    allOf:
+    - class:com.microsoft.appcenter.crashes.Crashes
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/microsoft/appcenter/crashes/Crashes;->onStarted(Landroid/content/Context;Lcom/microsoft/appcenter/channel/Channel;Ljava/lang/String;Ljava/lang/String;Z)V
   standard:
     sources:
       com.microsoft.appcenter:appcenter-crashes:

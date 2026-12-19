@@ -15,6 +15,17 @@ components:
   com.pushwoosh.firebase.FirebaseInitProvider: null
   com.pushwoosh.firebase.PushFcmIntentService: null
 variants:
+  init:
+    sources:
+      com.pushwoosh:pushwoosh-firebase:
+      - 6.17.1
+    allOf:
+    - class:com.pushwoosh.firebase.PushwooshFcmHelper
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pushwoosh.firebase.FirebaseInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/pushwoosh/firebase/FirebaseInitializer;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.pushwoosh:pushwoosh-firebase:

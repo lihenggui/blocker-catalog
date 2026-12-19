@@ -46,8 +46,7 @@
       "versions": {
         "28022025-Beta-1": "816c1804589a5edeb41231c1eb9ae5c9e8b89316ffffee5aad5a6641a66166d4",
         "29012025-Beta1": "d62b3188d3183fcd0ea0222b2366f5d6a7f5d16d5405365312ceeb32de98961e",
-        "30072025-Beta-1": "2415525050ab2d776e44869e09b5d1ce584cd46363562d195174b5dd4fe4cc11",
-        "30072025-Beta-2": "3584ac7f0d61006850bbc4f21c7338bd509db2c403f138878d1eb08cf975a1e3"
+        "30072025-Beta-1": "2415525050ab2d776e44869e09b5d1ce584cd46363562d195174b5dd4fe4cc11"
       }
     },
     {
@@ -79,6 +78,30 @@
         "29102025-Beta-1": "28bb7b997cd92013400b92b8a9756b689f71f1a4866386f575963daa4f2d4881",
         "30042026-Beta-1": "79ec133a08f894405a303ea547465c9767d83f6dc5d64a942b684af839fc83ba",
         "30042026-Beta-2": "21893d18beb4e11c4d0c82795ab4da7c54a09560fe78793f5a699040d317de93"
+      }
+    },
+    {
+      "module": "com.webgeoservices.woosmapgeofencing:woosmap-mobile-sdk",
+      "namespace": "com.webgeoservices.woosmapgeofencing",
+      "declarations": [
+        "class:com.webgeoservices.woosmapgeofencing.PositionsManager",
+        "class:com.webgeoservices.woosmapgeofencing.Woosmap",
+        "class:com.webgeoservices.woosmapgeofencing.WoosmapSettings",
+        "instance:Lcom/webgeoservices/woosmapgeofencing/Woosmap;->initializeWoosmap(Landroid/content/Context;)Lcom/webgeoservices/woosmapgeofencing/Woosmap;",
+        "instance:Lcom/webgeoservices/woosmapgeofencing/Woosmap;->startCustomTracking(Ljava/lang/String;)V",
+        "instance:Lcom/webgeoservices/woosmapgeofencing/Woosmap;->startTracking(Ljava/lang/String;)Z"
+      ],
+      "components": [
+        "component:receiver:com.webgeoservices.woosmapgeofencing.GeofenceBroadcastReceiver",
+        "component:receiver:com.webgeoservices.woosmapgeofencing.LocationUpdatesBroadcastReceiver",
+        "component:receiver:com.webgeoservices.woosmapgeofencing.Woosmap$BeaconRegionBroadcastReceiver",
+        "component:service:com.webgeoservices.woosmapgeofencing.GeofenceTransitionsIntentService",
+        "component:service:com.webgeoservices.woosmapgeofencing.LocationUpdatesIntentService",
+        "component:service:com.webgeoservices.woosmapgeofencing.LocationUpdatesService",
+        "component:service:com.webgeoservices.woosmapgeofencing.WoosmapRebootJobService"
+      ],
+      "versions": {
+        "30072025-Beta-2": "3584ac7f0d61006850bbc4f21c7338bd509db2c403f138878d1eb08cf975a1e3"
       }
     }
   ]

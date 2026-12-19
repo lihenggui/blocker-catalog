@@ -15,6 +15,17 @@ components:
   com.pusher.pushnotifications.reporting.OpenNotificationActivity: null
   com.pusher.pushnotifications.reporting.ReportingJobService: null
 variants:
+  init:
+    sources:
+      com.pusher:push-notifications-android:
+      - 1.10.0
+    allOf:
+    - class:com.pusher.pushnotifications.PushNotifications
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pusher.pushnotifications.internal.PushNotificationsInitProvider
+    - route: explicit
+      entryPoint: instance:Lcom/pusher/pushnotifications/PushNotificationsInstance;->start()Lcom/pusher/pushnotifications/PushNotificationsInstance;
   standard:
     sources:
       com.pusher:push-notifications-android:

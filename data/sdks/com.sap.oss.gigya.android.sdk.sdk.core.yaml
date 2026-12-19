@@ -3,6 +3,19 @@ name: Gigya Android SDK
 category: identity
 v2RuleId: 168
 variants:
+  init:
+    sources:
+      com.sap.oss.gigya-android-sdk:sdk-core:
+      - 7.1.7
+    allOf:
+    - class:com.gigya.android.sdk.api.ApiService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/gigya/android/sdk/Gigya;->init(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/gigya/android/sdk/Gigya;->init(Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/gigya/android/sdk/Gigya;->init(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.sap.oss.gigya-android-sdk:sdk-core:

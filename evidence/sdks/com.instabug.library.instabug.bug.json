@@ -49,8 +49,26 @@
         "15.0.2": "2028494fae91f6abeb6300a809a69a777ec625cde11152b0e87b9c337b9ed581",
         "16.0.0": "894627bd37c5413d6bdc3b049c650342881e5a5ca0a34b6e849b10fcd6d9cbe7",
         "16.0.1": "1d67382e80317c58b476c78a8bd87dff5d8a260bb70173debd88b304db8cda69",
-        "16.0.2": "78488ed8f2a2039574cf80a36a348654a980f4678e035398451d616dfa9ca17e",
         "17.0.0-beta01": "894627bd37c5413d6bdc3b049c650342881e5a5ca0a34b6e849b10fcd6d9cbe7"
+      }
+    },
+    {
+      "module": "com.instabug.library:instabug-bug",
+      "namespace": "com.instabug.bug",
+      "declarations": [
+        "class:com.instabug.bug.BugReporting",
+        "instance:Lcom/instabug/bug/BugPlugin;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.instabug.bug.invocation.invocationdialog.InstabugDialogActivity",
+        "component:activity:com.instabug.bug.onboardingbugreporting.OnboardingActivity",
+        "component:activity:com.instabug.bug.proactivereporting.ui.ProactiveReportingDialogActivity",
+        "component:activity:com.instabug.bug.view.InstabugThanksActivity",
+        "component:activity:com.instabug.bug.view.reporting.ReportingContainerActivity",
+        "component:service:com.instabug.bug.internal.video.ScreenRecordingService"
+      ],
+      "versions": {
+        "16.0.2": "78488ed8f2a2039574cf80a36a348654a980f4678e035398451d616dfa9ca17e"
       }
     }
   ]

@@ -7,6 +7,15 @@ components:
   io.didomi.sdk.preferences.ctv.TVPreferencesDialogActivity: null
   io.didomi.sdk.ui.activity.JsonLayoutActivity: null
 variants:
+  init:
+    sources:
+      io.didomi.sdk:android:
+      - 2.52.1
+    allOf:
+    - class:io.didomi.sdk.models.GoogleConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/didomi/sdk/Didomi;->initialize(Landroid/app/Application;Lio/didomi/sdk/DidomiInitializeParameters;)V
   standard:
     sources:
       io.didomi.sdk:android:

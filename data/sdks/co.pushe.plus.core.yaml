@@ -6,6 +6,17 @@ components:
   co.pushe.plus.internal.PusheInitializer: null
   co.pushe.plus.receivers.BootCompletedIntentReceiver: null
 variants:
+  init:
+    sources:
+      co.pushe.plus:core:
+      - 2.6.4
+    allOf:
+    - class:co.pushe.plus.Pushe
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:co.pushe.plus.internal.PusheInitializer
+    - route: explicit
+      entryPoint: instance:Lco/pushe/plus/internal/PusheInitializer;->initialize(Landroid/content/Context;)V
   standard:
     sources:
       co.pushe.plus:core:

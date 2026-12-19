@@ -3,6 +3,17 @@ name: Applause SDK
 category: testing
 v2RuleId: 155
 variants:
+  init:
+    sources:
+      com.applause:applause-sdk:
+      - 3.9.4
+    allOf:
+    - class:com.applause.android.SdkApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/applause/android/Applause;->startNewSession(Landroid/content/Context;Lcom/applause/android/config/Configuration;)Z
+    - route: explicit
+      entryPoint: method:Lcom/applause/android/Applause;->startNewSession(Landroid/content/Context;Ljava/lang/String;)Z
   standard:
     sources:
       com.applause:applause-lib:

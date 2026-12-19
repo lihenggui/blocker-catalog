@@ -11,6 +11,17 @@ i18n:
     company: 微软
     description: Azure Notification Hubs 的 Android 客户端 SDK
 variants:
+  init:
+    sources:
+      com.microsoft.azure:notification-hubs-android-sdk:
+      - 2.0.0
+    allOf:
+    - class:com.microsoft.windowsazure.messaging.NotificationHub
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/windowsazure/messaging/notificationhubs/NotificationHub;->start(Landroid/app/Application;Lcom/microsoft/windowsazure/messaging/notificationhubs/InstallationAdapter;)V
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/windowsazure/messaging/notificationhubs/NotificationHub;->start(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       com.microsoft.azure:notification-hubs-android-sdk:

@@ -19,6 +19,17 @@ components:
   com.pushpole.sdk.service.ScreenStateService: null
   com.pushpole.sdk.task.tasks.NetworkConnect: null
 variants:
+  init:
+    sources:
+      com.push-pole.android:pushpolesdk:
+      - 2.0.1
+    allOf:
+    - class:com.pushpole.sdk.PushPole
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pushpole.sdk.provider.PushPoleProvider
+    - route: explicit
+      entryPoint: method:Lcom/pushpole/sdk/PushPole;->initialize(Landroid/content/Context;Z)V
   standard:
     sources:
       com.push-pole.android:pushpolesdk:

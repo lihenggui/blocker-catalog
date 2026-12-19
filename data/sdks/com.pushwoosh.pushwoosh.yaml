@@ -16,6 +16,17 @@ components:
   com.pushwoosh.internal.utils.NotificationPermissionActivity: null
   com.pushwoosh.notification.NotificationOpenActivity: null
 variants:
+  init:
+    sources:
+      com.pushwoosh:pushwoosh:
+      - 6.17.1
+    allOf:
+    - class:com.pushwoosh.Pushwoosh
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pushwoosh.PushwooshInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/pushwoosh/PushwooshInitializer;->init(Landroid/content/Context;)V
   standard:
     sources:
       com.pushwoosh.java7:pushwoosh:
