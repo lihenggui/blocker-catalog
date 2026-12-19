@@ -17,6 +17,7 @@ from rulelib import (
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*@[A-Za-z0-9_][A-Za-z0-9_.+-]*")
 COORDINATE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_][A-Za-z0-9_.+-]*")
 APPROVED_NAMESPACES_PATH = Path("config/sdk-namespaces.yaml")
+SDK_ARCHIVE_PATH = Path("config/sdk-archive.json")
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*")
 RESERVED_PRODUCT_ID = re.compile(r"rule-[1-9][0-9]*")
 NAME = r"[A-Za-z_$][A-Za-z0-9_$]*"
@@ -507,6 +508,46 @@ def parse_approved_namespaces(text, label="config/sdk-namespaces.yaml"):
             "implementationRoot": impl_root,
         }
     return approved
+
+
+def parse_sdk_archive(text, label=SDK_ARCHIVE_PATH.as_posix()):
+    """Parse archived out-of-scope SDK coordinate -> sorted version list JSON."""
+    require(isinstance(text, str) and bool(text.strip()), f"{label}: expected JSON object of coordinate -> versions")
+
+    def _unique_object(pairs):
+        out = {}
+        for key, value in pairs:
+            require(key not in out, f"{label}: duplicate coordinate {key!r}")
+            out[key] = value
+        return out
+
+    try:
+        raw = json.loads(text, object_pairs_hook=_unique_object)
+    except json.JSONDecodeError as exc:
+        raise RuleError(f"{label}: invalid JSON: {exc}") from exc
+    require(isinstance(raw, dict), f"{label}: expected JSON object of coordinate -> versions")
+    if not raw:
+        return {}
+    return validate_sources(raw, label)
+
+
+def load_sdk_archive(root):
+    path = Path(root) / SDK_ARCHIVE_PATH
+    if not path.is_file():
+        return {}
+    return parse_sdk_archive(path.read_text(encoding="utf-8"), SDK_ARCHIVE_PATH.as_posix())
+
+
+def format_sdk_archive(grouped):
+    """Format coordinate -> sorted version list compactly with one coordinate per line."""
+    if not grouped:
+        return "{}\n"
+    validated = validate_sources(grouped, SDK_ARCHIVE_PATH.as_posix())
+    items = [
+        f"  {json.dumps(coord, ensure_ascii=False)}: {json.dumps(versions, ensure_ascii=False, separators=(',', ':'))}"
+        for coord, versions in sorted(validated.items())
+    ]
+    return "{\n" + ",\n".join(items) + "\n}\n"
 
 
 def load_approved_namespaces(root):

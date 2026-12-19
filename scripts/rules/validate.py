@@ -17,7 +17,7 @@ from build import (
 from rulelib import (
     COMPONENT_TEXT_FIELDS, LANGUAGES, ROOT, TEXT_FIELDS, RuleError, UniqueKeyLoader, load_sources,
 )
-from sdk_rules import owner_class, verify_compiled_products
+from sdk_rules import load_sdk_archive, owner_class, verify_compiled_products
 
 # The SVG tool is shared with the standalone normalizer.
 sys.path.insert(0, str(ROOT))
@@ -254,6 +254,7 @@ def main():
     args = parser.parse_args()
     try:
         check_brands(args.root)
+        load_sdk_archive(args.root)
         if args.check:
             check_determinism(args.root)
         else:

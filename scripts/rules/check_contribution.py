@@ -12,10 +12,12 @@ import yaml
 from rulelib import COMPONENT_SOURCES, ROOT, RuleError, UniqueKeyLoader, component_name
 from sdk_rules import (
     APPROVED_NAMESPACES_PATH,
+    SDK_ARCHIVE_PATH,
     capabilities as parse_capabilities,
     capability_key,
     parse_approved_namespaces,
     parse_evidence,
+    parse_sdk_archive,
     primary_capability_category,
     source_refs,
     verify_release_additional_packages,
@@ -365,8 +367,9 @@ def check_contribution(
                 path.startswith("evidence/sdks/")
                 or path.startswith("data/sdks/")
                 or path == APPROVED_NAMESPACES_PATH.as_posix()
+                or path == SDK_ARCHIVE_PATH.as_posix()
             ) and not allow_history_rewrite:
-                errors.append(f"{path}: deleting SDK definitions, evidence, or namespace policy requires maintainer review (--allow-history-rewrite)")
+                errors.append(f"{path}: deleting SDK definitions, evidence, archive, or namespace policy requires maintainer review (--allow-history-rewrite)")
             continue
         if path == APPROVED_NAMESPACES_PATH.as_posix():
             head_raw = _read_head_text(root, head, path)
@@ -376,6 +379,15 @@ def check_contribution(
                 except RuleError as exc:
                     errors.append(str(exc))
             notices.append(f"Maintainer review required: approved SDK implementation roots modified ({path})")
+            continue
+        if path == SDK_ARCHIVE_PATH.as_posix():
+            head_raw = _read_head_text(root, head, path)
+            if head_raw is not None:
+                try:
+                    parse_sdk_archive(head_raw, path)
+                except RuleError as exc:
+                    errors.append(str(exc))
+            notices.append(f"Maintainer review required: archived SDK index modified ({path})")
             continue
 
         # Classify paths before reading UTF-8 text so binary assets (e.g. PNG icons) are never decoded.

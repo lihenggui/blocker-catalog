@@ -75,9 +75,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for more examples and
 - **SDK rules**: Use `scripts/contribute.py sdk prepare` and `sdk apply` so
   declarations, components, initialization hooks, and capability paths stay
   pinned to real AAR bytecode.
-- **Curated general rules and icons**: See
-  [docs/maintenance.md](docs/maintenance.md) for ID allocation, icon standards,
-  and localization rules.
+- **Curated general rules (`data/rules/`)**: Frozen compatibility and fallback
+  layer for legacy clients and SDKs without verified AAR coverage yet. Add new
+  SDK detection under `data/sdks/` rather than creating new general rules; see
+  [docs/maintenance.md](docs/maintenance.md) for maintenance guidelines.
 
 Run `python3 scripts/contribute.py check` before opening a pull request.
 
@@ -88,7 +89,7 @@ Run `python3 scripts/contribute.py check` before opening a pull request.
 | `data/sdks/` | AAR-verified SDK detection rules, initialization hooks, and SDK components |
 | `evidence/sdks/` | Pinned AAR digests and bytecode evidence for `data/sdks/` |
 | `data/components/` | Per-class Android component descriptions and blocking recommendations |
-| `data/rules/` | Curated general rules, brand links, and icons (`data/icons/`) |
+| `data/rules/` | Frozen compatibility and fallback general rules, brand links, and icons (`data/icons/`) |
 | `scripts/contribute.py` | Contributor CLI for SDK jobs and pre-PR validation |
 | `.agents/skills/` | Step-by-step workflows used by AI coding agents |
 

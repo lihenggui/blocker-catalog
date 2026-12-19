@@ -415,6 +415,44 @@ class CheckContributionTest(unittest.TestCase):
         errors_cross, _, _ = check_contribution(self.root, base=head_noev, head=head_cross)
         self.assertTrue(any("sample.other:wrapper@1.0.0: unauthorized additionalPackage" in e for e in errors_cross))
 
+    def test_sdk_archive_validation_and_deletion_guard(self):
+        from sdk_rules import format_sdk_archive
+
+        (self.root / "config").mkdir(parents=True, exist_ok=True)
+        (self.root / "config/sdk-archive.json").write_text(
+            format_sdk_archive({"com.example:util": ["1.0.0", "2.0.0"]}),
+            encoding="utf-8",
+        )
+        head_ok = self._commit_head()
+        errors_ok, notices_ok, _ = check_contribution(self.root, base=self.base, head=head_ok)
+        self.assertEqual(errors_ok, [])
+        self.assertTrue(any("sdk-archive.json" in n for n in notices_ok))
+
+        # Malformed JSON, blank file, and duplicate JSON keys fail policy check.
+        (self.root / "config/sdk-archive.json").write_text("{not-json", encoding="utf-8")
+        head_bad = self._commit_head()
+        errors_bad, _, _ = check_contribution(self.root, base=head_ok, head=head_bad)
+        self.assertTrue(any("invalid JSON" in e for e in errors_bad))
+
+        (self.root / "config/sdk-archive.json").write_text("   \n", encoding="utf-8")
+        head_blank = self._commit_head()
+        errors_blank, _, _ = check_contribution(self.root, base=head_ok, head=head_blank)
+        self.assertTrue(any("expected JSON object" in e for e in errors_blank))
+
+        (self.root / "config/sdk-archive.json").write_text(
+            '{"com.example:util":["1"],"com.example:util":["2"]}\n',
+            encoding="utf-8",
+        )
+        head_dup = self._commit_head()
+        errors_dup, _, _ = check_contribution(self.root, base=head_ok, head=head_dup)
+        self.assertTrue(any("duplicate coordinate" in e for e in errors_dup))
+
+        # Deleting archive without --allow-history-rewrite fails.
+        (self.root / "config/sdk-archive.json").unlink()
+        head_del = self._commit_head()
+        errors_del, _, _ = check_contribution(self.root, base=head_ok, head=head_del)
+        self.assertTrue(any("deleting SDK" in e for e in errors_del))
+
 
 def _git_branch_exists(root, name):
     proc = subprocess.run(

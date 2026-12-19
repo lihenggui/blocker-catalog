@@ -220,3 +220,29 @@ class SdkBatchTest(SdkFixture):
         self.assertTrue(self.source.exists())
         self.assertFalse(self.source.with_name("other.yaml").exists())
         self.assertEqual([job[0] for job in pending(self.store, ())], ["zzz:other"])
+
+    def test_archived_releases_are_skipped_by_pending_while_newer_versions_stay_eligible(self):
+        from sdk_batch import imported
+        from sdk_rules import format_sdk_archive
+
+        self.record("sample:metrics", versions=("1", "2"))
+        (self.root / "config").mkdir(parents=True, exist_ok=True)
+        (self.root / "config/sdk-archive.json").write_text(
+            format_sdk_archive({"sample:metrics": ["1"]}),
+            encoding="utf-8",
+        )
+        # imported() must NOT treat archived coordinates as existing catalog SDKs.
+        self.assertEqual(imported(self.root), {})
+        jobs = list(pending(self.store, (), include_all=True))
+        self.assertEqual(len(jobs), 1)
+        coord, owner, _repo, refs = jobs[0]
+        self.assertEqual(coord, "sample:metrics")
+        self.assertIsNone(owner)
+        self.assertEqual(list(refs.keys()), ["sample:metrics@2"])
+
+        # Archiving both versions removes the coordinate from pending completely.
+        (self.root / "config/sdk-archive.json").write_text(
+            format_sdk_archive({"sample:metrics": ["1", "2"]}),
+            encoding="utf-8",
+        )
+        self.assertEqual(list(pending(self.store, (), include_all=True)), [])

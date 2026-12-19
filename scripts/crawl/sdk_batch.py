@@ -26,6 +26,7 @@ from sdk_analysis import (
     read_evidence,
     require,
 )
+from sdk_rules import load_sdk_archive
 
 # Explicit coordinates can also use local archives from other repositories.
 REPOSITORIES = {
@@ -82,8 +83,9 @@ def ranked_paths(store, known, include_all):
 
 
 def pending(store, selectors, *, include_all=False):
-    """Use the catalog itself as the record of completed imports."""
+    """Use the catalog and archived exclusions as the record of completed imports."""
     known = imported(store.root)
+    archived = load_sdk_archive(store.root)
 
     selected = defaultdict(set)
     for spec in selectors:
@@ -97,6 +99,7 @@ def pending(store, selectors, *, include_all=False):
         coordinate = row["coordinate"]
         require(store.evidence_path(coordinate) == path, f"Unexpected coordinate in {path}")
         owner, done = known.get(coordinate, (None, set()))
+        done = done.union(archived.get(coordinate, ()))
         versions = row["versions"]
         wanted = selected.get(coordinate, set()) - {""}
         require(wanted <= versions.keys(), f"{coordinate}: unknown versions {sorted(wanted - versions.keys())}")
