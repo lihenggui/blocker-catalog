@@ -75,6 +75,7 @@ def _cmd_check(args):
     if not args.skip_validate:
         print("Validating brands and running two deterministic v2 catalog builds...", flush=True)
         validate.check_brands(args.root)
+        validate.load_sdk_archive(args.root)
         validate.check_determinism(args.root)
     return 0
 

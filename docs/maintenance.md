@@ -13,7 +13,7 @@ Maven crawler.
 | `data/components/<class path>.yaml` | Global component descriptions and blocking recommendations |
 | `data/rules/<slug>.yaml` | Curated general rules, brand links, and legacy search keywords |
 | `data/icons/` | Rule icons (normalized SVG or 256 px PNG) |
-| `config/` | Brand metadata (`brands.yaml`), icon attribution (`icons.yaml`), crawler seeds, SDK overrides, and functional prefixes |
+| `config/` | Brand metadata (`brands.yaml`), icon attribution (`icons.yaml`), approved sibling namespace roots (`sdk-namespaces.yaml`), archived out-of-scope SDK index (`sdk-archive.json`), crawler seeds, SDK overrides, and functional prefixes |
 | `upstream/exodus/` | Exodus tracker snapshot, reviewed exclusions, and link candidates |
 | `evidence/` | Package-prefix attribution (`prefixes.json`) and coverage reports (`reports/`) |
 | `scripts/contribute.py` | Contributor CLI for SDK analysis jobs and pre-PR checks |
@@ -42,6 +42,12 @@ python3 scripts/rules/validate.py --check
 ```
 
 ## Curated general rules (`data/rules/`)
+
+`data/rules/` is the frozen compatibility and fallback layer for legacy clients
+and SDKs without verified AAR coverage yet. Preserve existing rule IDs,
+localized metadata, icons, and keywords. Add new SDK detection under
+`data/sdks/` rather than creating new general rules; maintainers may link
+verified SDKs to existing general rules through `v2RuleId`.
 
 Store one YAML file per rule under `data/rules/`. Each file defines a unique
 positive integer `id`, a `keywords` list (which may be empty), and an `i18n.en`
@@ -215,21 +221,21 @@ next sequence number.
   python3 scripts/publish/publish.py --dry-run
   ```
 
-## Exodus updates
+## Exodus snapshot updates
 
-The weekly and manually dispatched `.github/workflows/sync-exodus.yml` workflow
-fetches a fresh snapshot, links existing rules conservatively, and imports
-eligible unlinked trackers via a pull request from `automation/sync-exodus`. The
-PR auto-merges once tests and `validate.py --check` pass. The Exodus tracker API
-is public; `EXODUS_API_TOKEN` is sent only when configured.
+Because `data/rules/` is frozen as a compatibility fallback layer, the weekly
+and manually dispatched `.github/workflows/sync-exodus.yml` workflow refreshes
+only `upstream/exodus/trackers.json` (`--snapshot-only`) and opens a pull
+request from `automation/sync-exodus` for manual review without creating or
+auto-merging general rules. The Exodus tracker API is public; `EXODUS_API_TOKEN`
+is sent only when configured.
 
-Local workflow:
+Local workflow (snapshot refresh only; do not run `link_exodus.py` or
+`sync_exodus.py --from-snapshot` unless intentionally modifying frozen fallback
+rules):
 
 ```sh
 python3 scripts/rules/sync_exodus.py --snapshot-only --summary-file .local/exodus-fetch.md
-python3 scripts/rules/link_exodus.py --dry-run
-python3 scripts/rules/link_exodus.py --summary-file .local/exodus-links.md
-python3 scripts/rules/sync_exodus.py --from-snapshot --summary-file .local/exodus-sync.md
 python3 scripts/rules/validate.py --check
 ```
 
