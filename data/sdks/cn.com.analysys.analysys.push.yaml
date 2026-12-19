@@ -11,6 +11,15 @@ i18n:
     company: 易观
     description: 易观方舟推送统计模块，用于追踪推送通知的展示、点击与转化数据。
 variants:
+  initialized:
+    sources:
+      cn.com.analysys:analysys-push:
+      - 4.5.18
+    allOf:
+    - class:com.analysys.push.PushAgent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analysys/push/PushAgent;->enablePush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
   standard:
     sources:
       cn.com.analysys:analysys-push:
