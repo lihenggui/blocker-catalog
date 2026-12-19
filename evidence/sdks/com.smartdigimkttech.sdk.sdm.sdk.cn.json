@@ -1,0 +1,43 @@
+{
+  "groups": [
+    {
+      "module": "com.smartdigimkttech.sdk:sdm-sdk-cn",
+      "namespace": "com.smartdigimkt.sdk",
+      "declarations": [
+        "class:com.smartdigimkt.sdk.api.SDMInitializationProvider",
+        "class:com.smartdigimkt.sdk.api.SDMSDK",
+        "component:provider:com.smartdigimkt.sdk.api.SDMInitializationProvider",
+        "instance:Lcom/smartdigimkt/sdk/api/SDMSDK;->init(Landroid/content/Context;Lcom/smartdigimkt/sdk/api/SDMInitConfig;)V",
+        "instance:Lcom/smartdigimkt/sdk/api/SDMSDK;->start(Lcom/smartdigimkt/sdk/api/SDMSDK$InitCallBack;)V"
+      ],
+      "components": [
+        "component:activity:com.smartdigimkt.sdk.basead.ui.ATLandscapeActivity",
+        "component:activity:com.smartdigimkt.sdk.basead.ui.ATLandscapeTranslucentActivity",
+        "component:activity:com.smartdigimkt.sdk.basead.ui.ATPortraitActivity",
+        "component:activity:com.smartdigimkt.sdk.basead.ui.ATPortraitTranslucentActivity",
+        "component:activity:com.smartdigimkt.sdk.basead.ui.RewardExitConfirmDialogActivity",
+        "component:activity:com.smartdigimkt.sdk.basead.ui.web.WebLandPageActivity",
+        "component:provider:com.smartdigimkt.sdk.api.SDMInitializationProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.smartdigimkt.sdk.api.format.SDMInterstitialAd": "f14b08ba746405ed12b7b8d0633a0710a0c8f9f969b41d3a57ed6409b3044bc4"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/smartdigimkt/sdk/api/format/SDMInterstitialAd;->load()V",
+              "Lcom/smartdigimkt/sdk/api/format/SDMInterstitialAd;->loadWhenReady(ZLcom/smartdigimkt/sdk/api/SDMAdRequest;)V",
+              "Lcom/smartdigimkt/sdk/api/format/SDMInterstitialAd;->loadNow(ZLcom/smartdigimkt/sdk/api/SDMAdRequest;)Z",
+              "Lcom/smartdigimkt/sdk/api/internal/format/IFormatAdInternal;->load()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.5.95": "1d0f25f5b2e7a6792ec5583cf588ac56c7541aecd36adfc2b987cb4478ae5b4e"
+      }
+    }
+  ]
+}
