@@ -14,7 +14,7 @@ from assets import ASSETS, PublishError, verify_assets
 GITHUB_REPO = "lihenggui/blocker-catalog"
 SOURCE_URL = f"https://github.com/{GITHUB_REPO}.git"
 GITLAB_PROJECT = "https://gitlab.com/mercuryli/blocker-catalog"
-GITLAB_API = "https://gitlab.com/api/v4/projects/89466134"
+GITLAB_API = "https://gitlab.com/api/v4/projects/90550840"
 TAG = re.compile(r"catalog-([1-9][0-9]*)")
 
 
