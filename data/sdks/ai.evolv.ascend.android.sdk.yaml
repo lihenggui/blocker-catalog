@@ -1,0 +1,25 @@
+id: ai.evolv.ascend.android.sdk
+name: Evolv Ascend
+category: experimentation
+website: https://www.evolv.ai/ascend/
+i18n:
+  en:
+    description: SDK to interact with the Ascend product.
+  zh-CN:
+    description: 用于与 Ascend 产品交互的 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.evolv.EventEmitter
+variants:
+  standard:
+    sources:
+      ai.evolv:ascend-android-sdk:
+      - 0.6.1
+    allOf:
+    - class:ai.evolv.AscendClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lai/evolv/AscendClientFactory;->init(Lai/evolv/AscendConfig;)Lai/evolv/AscendClient;
+    - route: explicit
+      entryPoint: method:Lai/evolv/AscendClientFactory;->init(Lai/evolv/AscendConfig;Lai/evolv/AscendParticipant;)Lai/evolv/AscendClient;

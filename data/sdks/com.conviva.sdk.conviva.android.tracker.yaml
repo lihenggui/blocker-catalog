@@ -1,0 +1,39 @@
+id: com.conviva.sdk.conviva.android.tracker
+name: Conviva App Tracker
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.conviva.apptracker.internal.tracker.Tracker
+v2RuleId: 221
+components:
+  com.conviva.apptracker.internal.tracker.LaunchProvider: null
+variants:
+  standard:
+    sources:
+      com.conviva.sdk:conviva-android-tracker:
+      - 0.9.7
+      - 0.9.8
+      - 0.9.8.1
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.2.1
+      - 1.2.3
+      - 1.2.4
+      - 1.2.5
+      - 1.2.6
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+      - 1.4.0
+      - 1.5.0
+      - 1.5.1
+      - 1.6.0
+    allOf:
+    - class:com.conviva.apptracker.ConvivaAppAnalytics
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.conviva.apptracker.internal.tracker.LaunchProvider

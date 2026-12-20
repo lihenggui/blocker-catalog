@@ -1,0 +1,13 @@
+id: com.infobip.infobip.mobile.messaging.android.cryptor.migration
+name: Infobip Mobile Messaging Cryptor Migration
+category: cryptography
+v2RuleId: 489
+variants:
+  standard:
+    sources:
+      com.infobip:infobip-mobile-messaging-android-cryptor-migration:
+      - 13.22.0
+      com.infobip:infobip-mobile-messaging-huawei-cryptor-migration:
+      - 7.11.0
+    allOf:
+    - class:org.infobip.mobile.messaging.cryptor.ECBCryptorImpl

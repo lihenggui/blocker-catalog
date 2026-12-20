@@ -1,0 +1,30 @@
+id: com.outbrain.mobile.obsdk
+name: Outbrain
+category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.outbrain.OBSDK.Utilities.AdsChoicesManager
+- kind: ad-mediation
+  allOf:
+  - class:com.outbrain.OBSDK.SFWebView.OBStartIOView
+v2RuleId: 45
+variants:
+  api-22fd79d10f:
+    sources:
+      com.outbrain.mobile:obsdk:
+      - 5.1.4
+    allOf:
+    - class:com.outbrain.OBSDK.Outbrain
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/outbrain/OBSDK/Outbrain;->register(Landroid/content/Context;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.outbrain.mobile:OBSDK:
+      - 5.0.0
+    allOf:
+    - class:com.outbrain.OBSDK.OBClickListener
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/outbrain/OBSDK/Outbrain;->register(Landroid/content/Context;Ljava/lang/String;)V

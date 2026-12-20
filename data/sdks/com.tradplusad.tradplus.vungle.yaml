@@ -1,0 +1,47 @@
+id: com.tradplusad.tradplus.vungle
+name: TradPlus Vungle Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Liftoff Monetize
+      (Vungle).
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Liftoff Monetize（Vungle）。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.vungle.VungleTradPlusBanner
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-vungle:
+      - 7.13.9.10
+      - 7.14.3.30
+      - 7.14.4.0
+      - 7.14.5.0
+      - 7.14.6.0
+      - 7.14.6.10
+      - 7.14.6.20
+      - 7.14.7.0
+      - 7.14.8.0
+      - 7.14.9.0
+      - 7.14.9.20
+      - 7.15.0.0
+      - 7.15.1.0
+      - 7.15.2.0
+      - 7.15.3.0
+      - 7.15.4.0
+      - 7.15.4.10
+      - 7.15.5.0
+      - 7.15.5.20
+      - 7.15.6.0
+      - 7.15.7.0
+    allOf:
+    - class:com.tradplus.ads.vungle.VungleInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/vungle/VungleInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

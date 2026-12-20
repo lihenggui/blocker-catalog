@@ -1,0 +1,27 @@
+id: com.yoc.visx.sdk.mediation.adapter.goolgeads
+name: VISX Google Ads Adapter
+category: ads-mediation
+icon: icon/yoc.svg
+website: https://support.yoc.com/android-sdk/
+i18n:
+  en:
+    company: YOC
+    description: VIS.X SDK® enables publishers access to VIS.X’s high-impact programmatic advertising
+      on their in-app inventory.
+  zh-CN:
+    company: YOC
+    description: VIS.X SDK® 使发布商能够为其应用内广告资源接入 VIS.X 的高影响力程序化广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yoc.visx.sdk.adapter.googleads.VISXBannerGAD
+- kind: ad-mediation
+  allOf:
+  - class:com.yoc.visx.sdk.adapter.googleads.VISXInterstitialGAD
+variants:
+  standard:
+    sources:
+      com.yoc.visx.sdk:mediation-adapter-goolgeads:
+      - 22.1.0.4
+    allOf:
+    - class:com.yoc.visx.sdk.adapter.googleads.VISXBannerGAD

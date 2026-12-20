@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:maio-adapter",
+      "namespace": "com.ironsource.adapters.maio",
+      "declarations": [
+        "class:com.ironsource.adapters.maio.MaioAdapter",
+        "instance:Lcom/ironsource/adapters/maio/MaioAdapter;->initAndLoadRewardedVideo(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/maio/MaioAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/maio/MaioAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.maio.MaioAdapter": "7b5350ea15e3de6ee35cc9840adc70413d022c363ad03188ce13c3e42d27bbb8"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/maio/MaioAdapter;->showRewardedVideo(Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+              "Ljp/maio/sdk/android/MaioAds;->show(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.1.11": "8d24f2b2d24471522694a3790ee0eab10e96c4dccfa97138131def25f2c9ef50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+id: com.huawei.hms.ads.reward
+name: Huawei Ads Reward
+category: advertising
+icon: icon/huawei.svg
+website: https://developer.huawei.com/consumer/en/hms/huawei-adskit/
+i18n:
+  en:
+    company: Huawei
+    description: Huawei HMS Ads Kit module for loading and displaying rewarded video ads in Android apps.
+  zh-CN:
+    company: 华为
+    description: 华为 HMS 广告服务（Ads Kit）模块，用于在 Android 应用中加载并展示激励视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.huawei.hms.ads.reward.RewardAd
+variants:
+  standard:
+    sources:
+      com.huawei.hms:ads-reward:
+      - 13.4.91.301
+      - 13.4.92.300
+    allOf:
+    - class:com.huawei.hms.ads.reward.RewardAd

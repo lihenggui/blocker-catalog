@@ -1,0 +1,43 @@
+id: com.adobe.marketing.mobile.griffon
+name: Adobe Griffon
+category: analytics
+icon: icon/adobe.svg
+website: https://mobilemarketing.adobe.com/
+i18n:
+  en:
+    company: Adobe
+    description: Android Project Griffon for Adobe Mobile Marketing
+  zh-CN:
+    company: Adobe
+    description: 面向 Adobe Mobile Marketing 的 Android Project Griffon
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.GriffonExtension
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.GriffonSession
+  - class:com.adobe.marketing.mobile.GriffonSession$OutboundEventWorker
+additionalPackages:
+- com.adobe.marketing.mobile
+components:
+  com.adobe.marketing.mobile.GriffonFullScreenTakeoverActivity: null
+variants:
+  api-3364736040:
+    sources:
+      com.adobe.marketing.mobile:griffon:
+      - 1.2.1
+    allOf:
+    - class:com.adobe.marketing.mobile.Griffon
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Griffon;->registerExtension()Z
+  standard:
+    sources:
+      com.adobe.marketing.mobile:griffon:
+      - 1.0.0
+    allOf:
+    - class:com.adobe.griffon.Griffon
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/griffon/Griffon;->setup(Landroid/app/Application;)V

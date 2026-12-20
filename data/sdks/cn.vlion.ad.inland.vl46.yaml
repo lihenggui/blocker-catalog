@@ -1,0 +1,32 @@
+id: cn.vlion.ad.inland.vl46
+name: VL46
+category: advertising
+i18n:
+  en:
+    company: Vlion
+    description: Vlion (瑞狮网络) mobile advertising SDK for serving display, splash, and interactive ads
+      in mainland China.
+  zh-CN:
+    company: 瑞狮网络
+    description: 瑞狮网络（Vlion）移动广告 SDK，面向中国大陆应用提供展示、开屏与互动广告投放服务。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:cn.vlion.ad.inland.vl46.VL46Ad
+components:
+  cn.vlion.ad.inland.vl46.activity.VL46InterstitialActivity: null
+  cn.vlion.ad.inland.vl46.activity.VL46RewardActivity: null
+  cn.vlion.ad.inland.vl46.provider.VL46FileProvider: null
+variants:
+  standard:
+    sources:
+      cn.vlion.ad.inland:vl46:
+      - 1.3.7
+      - 1.3.8
+      - 1.3.9
+    allOf:
+    - class:cn.vlion.ad.inland.vl46.VL46Ad
+    - class:cn.vlion.ad.inland.vl46.view.VL46AdView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/vlion/ad/inland/vl46/VL46Ad;->initSdkConfig(Landroid/content/Context;Ljava/lang/String;Lcn/vlion/ad/inland/vl46/model/VL46SdkConfig;)V

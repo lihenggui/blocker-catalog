@@ -1,0 +1,25 @@
+id: com.toast.android.toast.push.analytics
+name: TOAST Push Analytics
+category: analytics
+website: https://www.toast.com
+i18n:
+  en:
+    company: NHN Cloud
+    description: TOAST Android Push SDK Analytics Module
+  zh-CN:
+    company: NHN Cloud
+    description: TOAST Android 推送 SDK 分析模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.toast.android.push.analytics.ToastPushAnalytics
+variants:
+  standard:
+    sources:
+      com.toast.android:toast-push-analytics:
+      - 1.8.2
+    allOf:
+    - class:com.toast.android.push.analytics.ToastPushAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/toast/android/push/analytics/ToastPushAnalytics;->initialize(Landroid/content/Context;)V

@@ -1,0 +1,25 @@
+id: com.nhncloud.android.nhncloud.push.analytics
+name: NHN Cloud Push Analytics
+category: analytics
+website: https://www.toast.com
+i18n:
+  en:
+    company: NHN Cloud
+    description: NHN Cloud Android Push SDK Analytics Module
+  zh-CN:
+    company: NHN Cloud
+    description: NHN Cloud Android 推送 SDK 的统计分析模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.nhncloud.android.push.analytics.internal.nncka
+variants:
+  standard:
+    sources:
+      com.nhncloud.android:nhncloud-push-analytics:
+      - 1.11.0
+    allOf:
+    - class:com.nhncloud.android.push.analytics.NhnCloudPushAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/nhncloud/android/push/analytics/NhnCloudPushAnalytics;->initialize(Landroid/content/Context;)V

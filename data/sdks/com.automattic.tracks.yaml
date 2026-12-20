@@ -1,0 +1,26 @@
+id: com.automattic.tracks
+name: Automattic Tracks
+category: analytics
+icon: icon/automattic.svg
+website: https://github.com/Automattic/Automattic-Tracks-Android
+i18n:
+  en:
+    company: Automattic
+    description: Android client for Nosara tracks (event tracking and analytics)
+  zh-CN:
+    company: Automattic
+    description: Nosara 埋点追踪与分析服务的 Android 客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.automattic.android.tracks.TracksClient
+variants:
+  standard:
+    sources:
+      com.automattic:tracks:
+      - 1.1.0
+    allOf:
+    - class:com.automattic.android.tracks.TracksClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/automattic/android/tracks/TracksClient;->getClient(Landroid/content/Context;)Lcom/automattic/android/tracks/TracksClient;

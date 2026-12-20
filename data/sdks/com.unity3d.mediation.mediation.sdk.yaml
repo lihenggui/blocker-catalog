@@ -1,0 +1,33 @@
+id: com.unity3d.mediation.mediation.sdk
+name: Unity Mediation SDK
+category: advertising
+icon: icon/unity3d.svg
+website: https://github.com/Unity-Technologies/mz-mediation-sdk-android
+i18n:
+  en:
+    company: Unity
+    description: Unity Mediation core SDK for managing multi-network ad bidding and waterfall monetization
+      in Android apps.
+  zh-CN:
+    company: Unity
+    description: Unity Mediation 核心 SDK，用于在 Android 应用中管理多广告网络竞价与瀑布流变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.i0
+- kind: ad-serving
+  allOf:
+  - class:com.unity3d.mediation.InterstitialAd
+  - class:com.unity3d.mediation.g
+variants:
+  standard:
+    sources:
+      com.unity3d.mediation:mediation-sdk:
+      - 1.1.0
+    allOf:
+    - class:com.unity3d.mediation.UnityMediationSDKModuleInitializer
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.unity3d.mediation.UnityMediationSDKModuleInitializer
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/mediation/UnityMediation;->initialize(Lcom/unity3d/mediation/InitializationConfiguration;)V

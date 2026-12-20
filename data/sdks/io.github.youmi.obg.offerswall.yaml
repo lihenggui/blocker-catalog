@@ -1,0 +1,51 @@
+id: io.github.youmi.obg.offerswall
+name: Youmi Offers Wall
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:net.youmi.overseas.android.ui.adapter.TaskAdapter
+v2RuleId: 481
+components:
+  net.youmi.overseas.android.background.receiver.PackageReceiver: null
+  net.youmi.overseas.android.base.YoumiWebActivity: null
+  net.youmi.overseas.android.ui.activity.YoumiOffersWallActivity: null
+  net.youmi.overseas.android.ui.activity.YoumiReceivePointDialog: null
+  net.youmi.overseas.android.ui.activity.YoumiTaskDetailActivity: null
+variants:
+  api-77a51a25f4:
+    sources:
+      io.github.youmi-obg:offerswall:
+      - 1.6.0
+      - 1.7.0
+    allOf:
+    - class:net.youmi.overseas.android.YoumiOffersWallSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/youmi/overseas/android/YoumiOffersWallSdk;->init(Landroid/app/Application;Ljava/lang/String;)V
+  standard:
+    sources:
+      io.github.youmi-obg:offerswall:
+      - 1.8.0
+      - 1.9.0
+      - 2.0.0
+      - 2.2.0
+      - 2.3.0
+      - 2.3.1
+      - 2.4.0
+      - 2.4.1
+      - 2.5.0
+      - 2.5.1
+      - 2.6.0
+      - 2.7.0
+      - 2.7.1
+      - 2.7.2
+      - 2.7.3
+      - 2.7.4
+      - 2.7.5
+      - 2.7.6
+    allOf:
+    - class:net.youmi.overseas.android.YoumiOffersWallSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/youmi/overseas/android/YoumiOffersWallSdk;->init(Landroid/app/Application;Ljava/lang/String;)V

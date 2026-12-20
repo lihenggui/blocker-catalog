@@ -1,0 +1,11 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Job-bound UmengMessageService subclass that extracts push payload fields such as title,
+      text, body, and custom data and forwards them to PushMsgHandler.
+    disableEffect: Disabling this service prevents receiving and dispatching push notifications delivered
+      via the Umeng Push channel.
+  zh-CN:
+    description: 继承自 UmengMessageService 并受系统任务权限保护的友盟推送消息处理服务，负责解析 title、text、body 和 custom 等推送字段并交由
+      PushMsgHandler 处理。
+    disableEffect: 禁用该服务后，应用将无法接收并分发通过友盟推送通道下发的通知消息。

@@ -1,0 +1,30 @@
+id: com.consoliads.ironsource.mediation
+name: ConsoliAds ironSource Mediation
+category: ad-mediation
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.ironsource.CASupersonicBanner
+variants:
+  standard:
+    sources:
+      com.consoliads:IronSource-mediation:
+      - v7.1.11
+      com.consoliads:ironsource-mediation:
+      - 7.2.4.1_v13_1.0
+      - v7.1.13-1.2
+      - v7.1.13-1.3
+      - v7.2.4.1-1.0
+    allOf:
+    - class:com.consoliads.mediation.ironsource.CASupersonicManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/ironsource/CASupersonicManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;)V

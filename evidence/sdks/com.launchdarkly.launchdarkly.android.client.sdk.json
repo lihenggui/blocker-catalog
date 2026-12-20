@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.launchdarkly:launchdarkly-android-client-sdk",
+      "namespace": "com.launchdarkly.sdk.android",
+      "declarations": [
+        "class:com.launchdarkly.sdk.android.LDClient",
+        "method:Lcom/launchdarkly/sdk/android/LDClient;->init(Landroid/app/Application;Lcom/launchdarkly/sdk/android/LDConfig;Lcom/launchdarkly/sdk/LDContext;)Ljava/util/concurrent/Future;",
+        "method:Lcom/launchdarkly/sdk/android/LDClient;->init(Landroid/app/Application;Lcom/launchdarkly/sdk/android/LDConfig;Lcom/launchdarkly/sdk/LDContext;I)Lcom/launchdarkly/sdk/android/LDClient;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.launchdarkly.sdk.android.ComponentsImpl$EventProcessorBuilderImpl$DefaultEventProcessorWrapper": "b19ed48e825a646465960b9f9f93052a278ca540a63e4f18e2ea3fbf7269f09a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/launchdarkly/sdk/android/ComponentsImpl$EventProcessorBuilderImpl$DefaultEventProcessorWrapper;->recordEvaluationEvent(Lcom/launchdarkly/sdk/LDContext;Ljava/lang/String;IILcom/launchdarkly/sdk/LDValue;Lcom/launchdarkly/sdk/EvaluationReason;Lcom/launchdarkly/sdk/LDValue;ZLjava/lang/Long;)V",
+              "Lcom/launchdarkly/sdk/internal/events/DefaultEventProcessor;->sendEvent(Lcom/launchdarkly/sdk/internal/events/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.8.0": "7bdc9551d30222cafb3330e46da13915bc8d30910d542e46a7d342139b890258"
+      }
+    }
+  ]
+}

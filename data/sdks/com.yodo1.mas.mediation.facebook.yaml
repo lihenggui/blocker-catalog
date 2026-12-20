@@ -1,0 +1,32 @@
+id: com.yodo1.mas.mediation.facebook
+name: Yodo1 MAS Facebook Adapter
+category: ads-mediation
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 MAS mediation adapter connecting Yodo1 MAS ad mediation with Meta Audience Network.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 MAS 广告聚合适配器，用于将 Yodo1 MAS 对接至 Meta Audience Network。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookRewardAdapter
+variants:
+  standard:
+    sources:
+      com.yodo1.mas.mediation:facebook:
+      - 4.15.0
+    allOf:
+    - class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/mediation/facebook/Yodo1MasFacebookAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V

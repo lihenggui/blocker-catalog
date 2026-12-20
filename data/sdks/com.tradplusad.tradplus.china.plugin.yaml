@@ -1,0 +1,48 @@
+id: com.tradplusad.tradplus.china.plugin
+name: TradPlus China Plugin
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus China compliance and attribution plugin handling mainland China ad network integration
+      and device identifiers.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 中国大陆合规与归因插件，用于处理国内广告渠道集成与设备标识适配。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.tradplus.china.common.ApkDownloadManager
+components:
+  com.tradplus.china.activity.TransparentActivity: null
+  com.tradplus.china.common.ApkFileProvider: null
+  com.tradplus.china.common.NotificationBroadcaseReceiver: null
+  com.tradplus.china.common.service.ApkDownloadService: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-china_plugin:
+      - 14.4.0
+      - 14.5.0
+      - 14.6.0
+      - 14.6.10
+      - 14.6.20
+      - 14.7.0
+      - 14.8.0
+      - 14.9.0
+      - 14.9.20
+      - 15.0.0
+      - 15.1.0
+      - 15.2.0
+      - 15.3.0
+      - 15.4.0
+      - 15.4.10
+      - 15.5.0
+      - 15.5.20
+      - 15.6.0
+      - 15.7.0
+      - 66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.china.api.TPChinaSDKHandler

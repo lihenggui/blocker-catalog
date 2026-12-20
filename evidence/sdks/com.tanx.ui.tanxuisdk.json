@@ -1,0 +1,47 @@
+{
+  "groups": [
+    {
+      "module": "com.tanx.ui:TanxUISDK",
+      "namespace": "com.alimm.tanx.ui",
+      "declarations": [
+        "class:com.alimm.tanx.ui.TanxSdk",
+        "method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/ui/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.alimm.tanx.ui.ad.loader.a": "2a8df95bd417fb6d8e6f735a56b2c585c1efb110ec6c82c7ac52861a532ef099"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/alimm/tanx/ui/ad/loader/a;->loadFeedAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/ui/ad/loader/ITanxAdLoader$OnAdLoadListener;)V",
+              "Lcom/alimm/tanx/ui/ad/presenter/b;->request(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/ui/ad/loader/ITanxAdLoader$OnAdLoadListener;)Lcom/alimm/tanx/ui/ad/presenter/IPresenter;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.12": "80b2143253f1bc8e2f091598566bef16b7fa620d8c4a8a99578bf84fccdc95ab"
+      }
+    },
+    {
+      "module": "com.tanx:TanxUISDK",
+      "namespace": "com.alimm.tanx.ui",
+      "declarations": [
+        "class:com.alimm.tanx.ui.TanxSdk",
+        "method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V",
+        "method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.alimm.tanx.ui.ad.loader.a": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "3.7.17": "29f491dd3c4c2600d6d7c65f4a9b7e0865f075e6f7f9ebba406cfd8bcf892205"
+      }
+    }
+  ]
+}

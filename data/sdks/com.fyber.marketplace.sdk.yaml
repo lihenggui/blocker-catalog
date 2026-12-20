@@ -1,0 +1,65 @@
+id: com.fyber.marketplace.sdk
+name: Fyber Inneractive Marketplace SDK
+category: advertising
+icon: icon/digital-turbine.svg
+website: https://www.digitalturbine.com
+i18n:
+  en:
+    company: Digital Turbine
+    description: Digital Turbine (formerly Fyber) Inneractive Marketplace SDK for programmatic in-app
+      banner, interstitial, and video ads.
+  zh-CN:
+    company: Digital Turbine
+    description: Digital Turbine（原 Fyber）Inneractive 移动广告交易平台 SDK，用于程序化横幅、插屏与视频广告投放。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.inneractive.sdk.dv.a.a
+- kind: ad-serving
+  allOf:
+  - class:com.fyber.marketplace.fairbid.impl.o
+additionalPackages:
+- com.fyber.marketplace.fairbid.impl
+v2RuleId: 130
+components:
+  com.fyber.inneractive.sdk.activities.FyberReportAdActivity: null
+  com.fyber.inneractive.sdk.activities.InneractiveFullscreenAdActivity: null
+  com.fyber.inneractive.sdk.activities.InneractiveInternalBrowserActivity: null
+  com.fyber.inneractive.sdk.activities.InneractiveRichMediaVideoPlayerActivityCore: null
+  com.fyber.inneractive.sdk.activities.InternalStoreWebpageActivity: null
+  com.fyber.inneractive.sdk.dv.DVKit: null
+variants:
+  standard:
+    sources:
+      com.fyber.vamp:core-sdk:
+      - 7.8.2
+      - 7.8.3
+      - 7.8.4
+      com.fyber:marketplace-sdk:
+      - 8.2.7
+      - 8.3.0
+      - 8.3.1
+      - 8.3.2
+      - 8.3.3
+      - 8.3.4
+      - 8.3.5
+      - 8.3.6
+      - 8.3.7
+      - 8.3.8
+      - 8.4.0
+      - 8.4.1
+      - 8.4.2
+      - 8.4.2.1
+      - 8.4.3
+      - 8.4.4
+      - 8.4.5
+      - 8.4.6
+      - 8.4.7
+      - 8.5.0
+    allOf:
+    - class:com.fyber.inneractive.sdk.external.InneractiveAdManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/fyber/inneractive/sdk/external/InneractiveAdManager;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/fyber/inneractive/sdk/external/OnFyberMarketplaceInitializedListener;)V

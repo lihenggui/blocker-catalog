@@ -1,0 +1,615 @@
+{
+  "groups": [
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialise(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialise(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:service:com.moengage.core.internal.data.reports.DataSyncJob"
+      ],
+      "versions": {
+        "6.7.0": "ba55777d054efd891474129b9bed1c94a29293a8cbecf3e712a8064dc9405767",
+        "6.8.3": "c7456e22f6415dd911243ba5f143542740b5429e591527757c0ba4c7c6f1e3d5",
+        "6.9.3": "6b7bb65ed00f90d8869f07ad9e9b3fbe74b614162137a7b301322c1014d7e772"
+      },
+      "behaviorByVersion": {
+        "6.7.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "33df52fe8242c9f97b15d5c18a3dc4a5602854605ee5cd794408700767a96621"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "6.8.3": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "bd1120251d92fc0de34a3cb25697f8e07dd4a827a91410eebac87dd0b3413af2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "6.9.3": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "6c18a1cf09c895bb9f7722efaf288023f773717abaca598df4103f2cc97f6753"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:service:com.moengage.core.internal.data.reports.DataSyncJob"
+      ],
+      "versions": {
+        "7.3.0": "0e19f002914799e6038b4ce109eeb6c5dbf67f52812365dd48fb8e9aec2773ab",
+        "7.5.0": "99d903e3abaa9c5a4fd09451e15618cc5a0b101c12100067a6550de92686974d"
+      },
+      "behaviorByVersion": {
+        "7.3.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "1e03b336730b0c2ad883a880f1cfcdde59ac742ad2592bd2ec23f251035c7325"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "7.5.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "d655d69fca92310bcc18bf363d7d7d2d13bdef3e3788d48527168e382f2ccc21"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.core.internal.repository.CoreRepository": "a7a34bbd818d967017baef4567b686cd75d3131181e05a670971e9740d811986"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+              "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "7.5.2": "40c9d9dc4c9df7c59dd8a51ad9cf62935862078e914fc4f71a3e7b28aed84390"
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.core.internal.repository.CoreRepository": "a3213471ff42347e2013bc53de8c54f1bb224c673c5b95c5b6b5c247fc973b46"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+              "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.0.1": "f82bbef9d28b323331c2c39370da4604aee1c195bf5f2d74277b3e5c9a0babae"
+      }
+    },
+    {
+      "module": "co.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.core.internal.repository.CoreRepository": "b001485f7e47d95ae3c4ac19bb6b7cd4fc01971842c8452595adeabf0eb5605d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+              "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.2.0": "adc399935131c15a81944f6f0b162506ea8f04d96be2f862812c1b08ff91e4b0"
+      }
+    },
+    {
+      "module": "com.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
+      ],
+      "versions": {
+        "10.0.0": "5db6c7970a1a337e6eb1f98e8d865ebf7f9d10a937e9991f67e3e275d9d48fcc",
+        "10.1.0": "1318d12c541c1924467bcf4eb9f2906503beff6c9a0c7c480736a93d4bde2f63",
+        "10.2.0": "7820baa4e64c57384667e9ac54088e58f19fbfb6461960ae11c2c9fac55c35e4",
+        "10.3.0": "337706d382a4a885f947a93c5a6d47548fb5078462308509af31208abd19325a",
+        "10.4.0": "deebf115628e6cff0cf1f0ff4262c89ca39cf00418760900c25b88234fddf84c"
+      },
+      "behaviorByVersion": {
+        "10.0.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "7e6987564576034f8305236a2c913ba573589eeec6693fcee25cc5eba6006531"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "10.1.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "7e6987564576034f8305236a2c913ba573589eeec6693fcee25cc5eba6006531"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "10.2.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "f73fe854dc8fbeeb744630391104d2f5b2879a2d273acf92b894c5bf00c1acd4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "10.3.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "33866d2a13f29d4fc2e2032120bf183cc6fc293d412fe278922fc842351969d1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "10.4.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "09a4f98dcd9d7b30b7fc0bdeb009ec74718ae1733f0cfbfc658c07328a551afd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moengage.core.internal.repository.CoreRepository": "881f92d17b7bedb60fa1da8d9389214a11350e20f6f955cf9c9d5df83c26eab3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+              "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "7.5.2": "0a98ddd8f596a11d85b041358b038c1f70e2caa4c5e403d9a615a05573305694"
+      }
+    },
+    {
+      "module": "com.moengage:core",
+      "namespace": "com.moengage.core",
+      "declarations": [
+        "class:com.moengage.core.internal.SdkInstanceManager",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseDefaultInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lcom/moengage/core/model/SdkState;Lkotlin/jvm/functions/Function1;)V",
+        "instance:Lcom/moengage/core/MoEngage$Companion;->initialiseInstance(Landroid/app/Application;Ljava/lang/String;Lcom/moengage/core/DataCenter;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lcom/moengage/core/MoEngage;->configure(Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/IntegrationPartner;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Landroid/app/Application;Lcom/moengage/core/model/SdkState;)Ljava/lang/String;",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseDefaultInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;)V",
+        "method:Lcom/moengage/core/MoEngage;->initialiseInstance(Lcom/moengage/core/MoEngage;Lcom/moengage/core/model/SdkState;)V"
+      ],
+      "components": [
+        "component:provider:com.moengage.core.internal.storage.providers.MoEngageFileProvider"
+      ],
+      "versions": {
+        "8.4.1": "f5a3163046ff5079b301d07a6602377216a70a4b5852a9cf9cb279a7cc77f37f",
+        "8.5.0": "2ef9987e4518e57a19a6fa36fe65e3aff7c354ffaf4c4cdeae30453524927e3d",
+        "8.5.1": "df7534f9d5baecc7b8f85c2be82e93d841a3a2e78e1df596f51d1024a036fc6f",
+        "8.5.2": "5c53fb5d3ca7313e73e9eb75f57d1ff7a1c48e35feb5e4e5f5ae4c18082f6e3e",
+        "8.5.3": "09bf8f517b55e1ecc5df90e73b71ecece5a743d532e64c8b37f45c3eb195f8bd",
+        "8.5.4": "f35e535d4fadf52ce2652440df4e0017a79e7012dc528f73fa795764ed355d23",
+        "8.6.0": "615291b7a3b6b47f1537c594f045bbdc71bfc7c86488853873f8fb350f1b828d",
+        "8.7.0": "88a9f9f84b1fb0022ea869058a2fb8689988cf2acbf7ecf2d8b8f42bc810ea2b",
+        "8.8.0": "c3bbfed5756e1a01eb4233d356a1b9e822b97373138edd7a227970013f563013",
+        "8.9.0": "dad607ea83cbc9d0b98555ba20f4d2f3521237638b40aa0331e654931c013952",
+        "9.0.0": "951a38eea8faa97d7d484c43c75da3976ddf720972df98f34cb3c5a5669813ad",
+        "9.1.0": "f7c015bebcc4e5af6dfbb82db526126b0a801138610a1001ba7dd04bca3b298d",
+        "9.1.1": "a86d59d76c188375cd93254409b832b08073cc66e7bf90fcb4053e543feb341d",
+        "9.2.0": "bf9bac8b2c938a03a6d6535b9d6779b0202522181ce794a4ddc87738604c2ca9",
+        "9.2.1": "551754aa79e68d9ed3298f664b1f2f97ea02cbe76481a3861b2796d2d4280fad"
+      },
+      "behaviorByVersion": {
+        "8.4.1": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "e1e9e8ce13bd62719a3da4bc273d4264bcc6dcf2c4e3e81ff7759f42180c2910"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.5.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "451bed4a95e9bc3e87ef34c3aa88fb17529d4254430b5acf805cfad5eef4cf13"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.5.1": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "661a3bb7c859a3e4642d7929dae1a9f5d9788307f6c13a014bcbee0ef3ebb695"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.5.2": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "1d4a039ea2408d1845b3e42a0886e4da76d5f5cf2440c5578d90b9ed7591a3de"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.5.3": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "ab2418789ab241ad519245d513ec636e3a743fbce9cd5e5171afc6ac64165526"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.5.4": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "ab2418789ab241ad519245d513ec636e3a743fbce9cd5e5171afc6ac64165526"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.6.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "ba761f93c926b0c243d8afe08cff5f64581bec6e30ee599ba5a25ee369afd3f5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.7.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "ba761f93c926b0c243d8afe08cff5f64581bec6e30ee599ba5a25ee369afd3f5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.8.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "3e1776501cb628c9376fcedfb0f67988c1d256aff258d9a3cde45c789b206b33"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "8.9.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "3e1776501cb628c9376fcedfb0f67988c1d256aff258d9a3cde45c789b206b33"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "9.0.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "625ed56045c21fb63cc868ae21d97b1b0d509e8665b846c890d63a6d3275fd6f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "9.1.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "625ed56045c21fb63cc868ae21d97b1b0d509e8665b846c890d63a6d3275fd6f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "9.1.1": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "625ed56045c21fb63cc868ae21d97b1b0d509e8665b846c890d63a6d3275fd6f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "9.2.0": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "625ed56045c21fb63cc868ae21d97b1b0d509e8665b846c890d63a6d3275fd6f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        },
+        "9.2.1": {
+          "classes": {
+            "com.moengage.core.internal.repository.CoreRepository": "625ed56045c21fb63cc868ae21d97b1b0d509e8665b846c890d63a6d3275fd6f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/core/internal/repository/CoreRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J",
+                "Lcom/moengage/core/internal/repository/local/common/LocalRepository;->addEvent(Lcom/moengage/core/internal/model/database/entity/DataPointEntity;)J"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

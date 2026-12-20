@@ -1,0 +1,60 @@
+id: com.mercadolibre.android.cardform
+name: Mercado Pago Card Form
+category: payments
+website: https://github.com/mercadolibre/card-form-android
+i18n:
+  en:
+    company: Mercado Libre
+    description: A form to associate a card to the user or make a payment
+  zh-CN:
+    company: Mercado Libre
+    description: 用于为用户绑定银行卡或发起支付的表单组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadolibre.android.cardform.tracks.CardFormTracker
+components:
+  com.mercadolibre.android.cardform.presentation.ui.CardFormActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows Mercado Pago's card form for users to enter their payment card details.
+        disableEffect: Users may not be able to enter card details in the Mercado Pago form.
+      zh-CN:
+        description: 显示 Mercado Pago 银行卡表单，供用户填写支付卡信息。
+        disableEffect: 用户可能无法在 Mercado Pago 表单中填写银行卡信息。
+  com.mercadolibre.android.cardform.presentation.ui.CardFormWebActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Displays Mercado Pago's card form in a web page and manages its form state.
+        disableEffect: Users may not be able to complete the web-based Mercado Pago card form.
+      zh-CN:
+        description: 在网页中显示 Mercado Pago 银行卡表单，并处理表单状态。
+        disableEffect: 用户可能无法完成网页中的 Mercado Pago 银行卡表单。
+variants:
+  standard:
+    sources:
+      com.mercadolibre.android:cardform:
+      - 1.10.1
+      - 1.11.0
+      - 1.12.0
+      - 1.13.0
+      - 1.13.1
+      - 1.14.0
+      - 1.15.0
+      - 1.16.0
+      - 1.16.1
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      - 2.3.0
+      - 2.4.0
+      - 2.4.1
+    allOf:
+    - class:com.mercadolibre.android.cardform.CardForm

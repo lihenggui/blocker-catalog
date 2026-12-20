@@ -1,0 +1,23 @@
+id: com.segment.analytics.android.integrations.moengage
+name: Segment MoEngage Integration
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-android-integration-moengage
+i18n:
+  en:
+    company: Twilio
+    description: MoEngage Integration for Segment Android Analytics
+  zh-CN:
+    company: Twilio
+    description: Segment Android 分析的 MoEngage 集成组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.moengage.MoEngageIntegration
+variants:
+  standard:
+    sources:
+      com.segment.analytics.android.integrations:moengage:
+      - 1.1.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.moengage.MoEngageIntegration

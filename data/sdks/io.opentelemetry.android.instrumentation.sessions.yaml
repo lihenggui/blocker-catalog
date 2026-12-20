@@ -1,0 +1,11 @@
+id: io.opentelemetry.android.instrumentation.sessions
+name: OpenTelemetry Android Sessions Instrumentation
+category: observability
+v2RuleId: 421
+variants:
+  standard:
+    sources:
+      io.opentelemetry.android.instrumentation:sessions:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.sessions.SessionInstrumentation

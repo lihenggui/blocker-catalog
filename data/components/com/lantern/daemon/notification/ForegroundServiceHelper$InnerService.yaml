@@ -1,0 +1,9 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Auxiliary daemon service in the persistent process that calls startForeground and stopSelf
+      to elevate process priority without keeping a visible notification.
+    disableEffect: Stops the foreground notification-hiding helper used by the persistent keep-alive process.
+  zh-CN:
+    description: 常驻守护进程中的辅助前台服务，通过调用 startForeground 后立即 stopSelf 的方式提升进程优先级并隐藏前台通知。
+    disableEffect: 禁用后常驻保活进程将无法通过该辅助服务提权并隐藏前台通知。

@@ -1,0 +1,27 @@
+id: com.huawei.hms.hianalytics
+name: Huawei Analytics
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.huawei.hms.analytics.bg
+v2RuleId: 345
+components:
+  com.huawei.hms.analytics.provider.AnalyticsInitializeProvider: null
+  com.huawei.hms.analytics.receiver.HiAnalyticsSvcEvtReceiver: null
+variants:
+  standard:
+    sources:
+      com.huawei.hms:hianalytics:
+      - 6.12.0.301
+    allOf:
+    - class:com.huawei.hms.analytics.type.HALogConfig
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider
+    - route: deferred
+      entryPoint: method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/app/Activity;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;
+    - route: deferred
+      entryPoint: method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;
+    - route: deferred
+      entryPoint: method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;

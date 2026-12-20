@@ -1,0 +1,52 @@
+id: io.github.nateshr.likemindschat
+name: LikeMinds Chat
+category: social
+website: https://github.com/NateshR/LikeMinds-Android-SDK
+i18n:
+  en:
+    description: LikeMinds Chat-v1 official Android SDK
+  zh-CN:
+    description: LikeMinds Chat-v1 官方 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel
+components:
+  com.likeminds.likemindschat.chatroom.detail.view.CollabcardDetailActivity: null
+  com.likeminds.likemindschat.chatroom.detail.view.PollResultsActivity: null
+  com.likeminds.likemindschat.chatroom.detail.view.ViewParticipantsActivity: null
+  com.likeminds.likemindschat.chatroom.explore.view.CollabcardExploreActivity: null
+  com.likeminds.likemindschat.editprofile.view.EditMemberProfileActivity: null
+  com.likeminds.likemindschat.editprofile.view.SelectOptionsActivity: null
+  com.likeminds.likemindschat.media.util.MediaAudioForegroundService: null
+  com.likeminds.likemindschat.media.view.MediaActivity: null
+  com.likeminds.likemindschat.media.view.MediaPickerActivity: null
+  com.likeminds.likemindschat.moderation.view.MembersModerationActivity: null
+  com.likeminds.likemindschat.moderation.view.ReportActivity: null
+  com.likeminds.likemindschat.onboardingflow.view.OnBoardingActivity: null
+  com.likeminds.likemindschat.profile.view.ProfileActivity: null
+  com.likeminds.likemindschat.search.view.SearchActivity: null
+  com.likeminds.likemindschat.utils.notification.NotificationActionBroadcastReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.NateshR:likeminds-chat-v1-android:
+      - 1.12.4
+      - 1.12.5
+      io.github.NateshR:likemindschat:
+      - 0.0.5
+      - 1.12.4
+      - 1.12.5
+      - 1.13.0
+      - 1.13.1
+      - 1.14.0
+      - 1.15.0
+      - 1.16.0
+      - 1.17.0
+      - 1.17.1
+      - 1.17.2
+    allOf:
+    - class:com.likeminds.likemindschat.LikeMinds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/likeminds/likemindschat/LikeMinds;->initiateLikeMinds(Lcom/likeminds/likemindschat/InitiateLikeMindsExtra;)V

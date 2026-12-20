@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.plugy:core",
+      "namespace": "com.haru",
+      "declarations": [
+        "class:com.haru.Haru",
+        "method:Lcom/haru/Haru;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/haru/Haru;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.haru.Haru": "9a713bec6e298382949a203cf0e2801efa8276e9e0bb7d4632ca8b8816fba494"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/haru/Haru;->trackPurchase(Ljava/lang/String;Ljava/lang/String;ILcom/haru/callback/SaveCallback;)Lcom/haru/task/Task;",
+              "Lcom/haru/HaruRequest;->post(Lcom/haru/Param;)Lcom/haru/HaruRequest;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.2.7": "e95ca332c8667da64166fd8695ae2c27f8423ad0535e0478e97e428d2fd224c4"
+      }
+    }
+  ]
+}

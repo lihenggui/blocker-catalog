@@ -1,0 +1,26 @@
+id: com.inmobi.analyticssdk.analytics-sdk
+name: Swish Analytics SDK
+category: analytics
+icon: icon/inmobi.svg
+website: https://www.inmobi.com
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Swish analytics SDK module for tracking user interactions and content engagement.
+  zh-CN:
+    company: InMobi
+    description: InMobi Swish 分析 SDK 模块，用于追踪用户交互与内容参与度事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.analyticssdk.AnalyticsSDK
+variants:
+  standard:
+    sources:
+      com.inmobi.analyticssdk:analyticsSDK:
+      - 1.7.0
+    allOf:
+    - class:com.swish.analyticssdk.AnalyticsSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/analyticssdk/AnalyticsSDK$Builder;->build()Lcom/swish/analyticssdk/AnalyticsSDK;

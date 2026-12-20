@@ -1,0 +1,10 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Service that checks the pushService preference and sends an org.telegram.start broadcast
+      in onDestroy to restart itself.
+    disableEffect: Prevents Telegram's built-in push service from broadcasting an auto-restart intent
+      on destroy; FCM push via Google Play Services remains unaffected.
+  zh-CN:
+    description: 在开启 pushService 偏好设置时于销毁阶段发送 org.telegram.start 广播以自我重启的推送服务。
+    disableEffect: 阻止 Telegram 自建推送服务在销毁时发送自动重启广播；通过 FCM 接收推送不受影响。

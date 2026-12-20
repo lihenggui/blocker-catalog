@@ -1,0 +1,30 @@
+id: com.adpushup.apmediationsdk
+name: AP Mediation SDK
+category: advertising
+website: https://github.com/ankushkumar5/AdPushupLicenses/
+i18n:
+  en:
+    company: AdPushup
+    description: The official Ap Mediation Sdk by AdPushup. Campatable with Google AdMob.
+  zh-CN:
+    company: AdPushup
+    description: AdPushup 官方 Ap Mediation SDK，兼容 Google AdMob。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.adpushup.apmediationsdk.banner.b
+components:
+  com.adpushup.apmediationsdk.activities.ApInterstitialAdActivity: null
+  com.adpushup.apmediationsdk.activities.ApNIAdActivity: null
+  com.adpushup.apmediationsdk.activities.ApRewardedAdActivity: null
+variants:
+  standard:
+    sources:
+      com.adpushup:apmediationsdk:
+      - 1.0.0
+      - 2.0.2
+    allOf:
+    - class:com.adpushup.apmediationsdk.ApMediationSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adpushup/apmediationsdk/ApMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

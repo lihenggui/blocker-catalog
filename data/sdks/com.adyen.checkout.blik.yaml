@@ -1,0 +1,25 @@
+id: com.adyen.checkout.blik
+name: Adyen Blik
+category: payments
+icon: icon/adyen.svg
+website: https://github.com/Adyen/adyen-android
+i18n:
+  en:
+    company: Adyen
+    description: Adyen Checkout Blik Component
+  zh-CN:
+    company: Adyen
+    description: Adyen Checkout Blik 支付组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.blik.internal.ui.DefaultBlikDelegate$getTrackedSubmitFlow$1
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:blik:
+      - 5.12.0
+      com.adyen.checkout:blik-base:
+      - 4.0.0-alpha02
+    allOf:
+    - class:com.adyen.checkout.blik.BlikComponent

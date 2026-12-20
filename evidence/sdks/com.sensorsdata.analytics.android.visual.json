@@ -1,0 +1,60 @@
+{
+  "groups": [
+    {
+      "module": "com.sensorsdata.analytics.android:visual-Beta",
+      "namespace": "com.sensorsdata.analytics.android.sdk.visual",
+      "declarations": [
+        "class:com.sensorsdata.analytics.android.sdk.visual.NodesProcess",
+        "class:com.sensorsdata.analytics.android.sdk.visual.VTrack",
+        "class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot",
+        "instance:Lcom/sensorsdata/analytics/android/sdk/visual/impl/SAVisualProtocolAPI;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot": "cb38f4d12c937599eef26a290c01d2968324579a0842867d6c3adaf98384e748"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/sensorsdata/analytics/android/sdk/visual/ViewSnapshot;->snapshotViewHierarchy(Lorg/json/JSONArray;Landroid/view/View;)V",
+              "Lcom/sensorsdata/analytics/android/sdk/visual/ViewSnapshot;->snapshotView(Lorg/json/JSONArray;Landroid/view/View;I)V",
+              "Landroid/view/ViewGroup;->getChildCount()I"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.2.6": "a3d42d6075453bfc8d162f114b61416925c23bc4b806b61b7e28c5d66690ff34"
+      }
+    },
+    {
+      "module": "com.sensorsdata.analytics.android:visual",
+      "namespace": "com.sensorsdata.analytics.android.sdk.visual",
+      "declarations": [
+        "class:com.sensorsdata.analytics.android.sdk.visual.NodesProcess",
+        "class:com.sensorsdata.analytics.android.sdk.visual.VTrack",
+        "class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot",
+        "instance:Lcom/sensorsdata/analytics/android/sdk/visual/impl/SAVisualProtocolAPI;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot": "cb38f4d12c937599eef26a290c01d2968324579a0842867d6c3adaf98384e748"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/sensorsdata/analytics/android/sdk/visual/ViewSnapshot;->snapshotViewHierarchy(Lorg/json/JSONArray;Landroid/view/View;)V",
+              "Lcom/sensorsdata/analytics/android/sdk/visual/ViewSnapshot;->snapshotView(Lorg/json/JSONArray;Landroid/view/View;I)V",
+              "Landroid/view/ViewGroup;->getChildCount()I"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.3.5": "824d096041aa9a54b6b4ae7c5ac2529d386af68b4b03c02b431a349c6b6da260"
+      }
+    }
+  ]
+}

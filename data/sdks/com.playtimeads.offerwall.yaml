@@ -1,0 +1,52 @@
+id: com.playtimeads.offerwall
+name: Playtime Ads
+category: advertising
+website: https://github.com/playtimeads/pa-android-sample
+i18n:
+  en:
+    description: This is the library to give rewards to users for completing task offers, and playtime
+      offers.
+  zh-CN:
+    description: 用于在用户完成任务积分墙和试玩计时任务后发放奖励的库。
+components:
+  com.playtimeads.PackageInstallReceiver:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Playtime Ads registers this receiver for app installation broadcasts.
+        disableEffect: This receiver no longer receives installation events. Android can still install
+          apps.
+      zh-CN:
+        description: Playtime Ads 通过此接收器监听应用安装广播。
+        disableEffect: 禁用后，此接收器将收不到应用安装事件，不影响系统安装应用。
+  com.playtimeads.UsageTrackingAlarmReceiver: null
+  com.playtimeads.UsageTrackingService: null
+  com.playtimeads.activity.PlaytimeOfferWallActivity: null
+  com.playtimeads.activity.PlaytimeUrlTrackingWebviewActivity: null
+  com.playtimeads.utils.UniqueIdProvider: null
+variants:
+  standard:
+    sources:
+      com.playtimeads:offerwall:
+      - 1.0.0
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+      - 2.0.6
+      - 2.0.7
+    allOf:
+    - class:com.playtimeads.PlaytimeAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/playtimeads/PlaytimeAds;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/playtimeads/listeners/OfferWallInitListener;)V

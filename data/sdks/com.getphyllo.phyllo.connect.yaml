@@ -1,0 +1,72 @@
+id: com.getphyllo.phyllo.connect
+name: Phyllo Connect
+category: social
+website: https://bitbucket.org/getphyllo/android-connect-sdk
+i18n:
+  en:
+    description: A library that connects all workplatforms(youtube,facebook,instagram,etc.)
+  zh-CN:
+    description: 连接各类工作平台（YouTube、Facebook、Instagram 等）的库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.getphyllo.PhylloConnect
+- kind: behavior-analytics
+  allOf:
+  - class:com.getphyllo.analytics.platform.plugins.SegmentDestination
+components:
+  com.getphyllo.activities.ChromeTabActForWeb: null
+  com.getphyllo.activities.ChromeTabActivity: null
+  com.getphyllo.activities.ConnectMainActivity: null
+  com.getphyllo.activities.ConnectWebActivity: null
+  com.getphyllo.activities.FragmentContainerActivity: null
+variants:
+  standard:
+    sources:
+      com.getphyllo:phyllo-connect:
+      - 0.3.0
+    allOf:
+    - class:com.getphyllo.PhylloConnect
+  standard-23a6ddbaae:
+    sources:
+      com.getphyllo:phyllo-connect:
+      - 0.3.1
+      - 0.3.2
+      - 0.3.3
+      - 0.3.4
+      - 0.3.5
+      - 0.3.6
+    allOf:
+    - class:com.getphyllo.PhylloConnect
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/getphyllo/analytics/compat/JavaAnalytics;-><init>(Lcom/getphyllo/analytics/Configuration;)V
+  standard-a6ce313928:
+    sources:
+      com.getphyllo:phyllo-connect:
+      - 0.1.18
+      - 0.1.19
+      - 0.1.20
+      - 0.2.0
+    allOf:
+    - class:com.getphyllo.PhylloConnect
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/getphyllo/PhylloConnect;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/getphyllo/PhylloConnect$ENVIRONMENT;Ljava/lang/String;Lcom/getphyllo/ConnectCallback;)V
+  standard-fbeef9418b:
+    sources:
+      com.getphyllo:phyllo-connect:
+      - 0.1.10
+      - 0.1.11
+      - 0.1.12
+      - 0.1.13
+      - 0.1.14
+      - 0.1.15
+      - 0.1.16
+      - 0.1.17
+      - 0.1.9
+    allOf:
+    - class:com.getphyllo.PhylloConnect
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/getphyllo/f;->a(Landroid/content/Context;)V

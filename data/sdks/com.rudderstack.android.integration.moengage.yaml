@@ -1,0 +1,26 @@
+id: com.rudderstack.android.integration.moengage
+name: RudderStack MoEngage Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-moengage-android
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's Native SDK Integration support for Moengage.
+  zh-CN:
+    company: RudderStack
+    description: RudderStack 对 Moengage 原生 SDK 的集成支持。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:moengage:
+      - 2.1.1
+    allOf:
+    - class:com.rudderstack.android.integrations.moengage.MoengageIntegrationFactory

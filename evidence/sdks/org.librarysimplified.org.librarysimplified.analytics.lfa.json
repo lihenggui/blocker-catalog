@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.librarysimplified:org.librarysimplified.analytics.lfa",
+      "namespace": "org.nypl.simplified.analytics.lfa",
+      "declarations": [
+        "class:org.nypl.simplified.analytics.lfa.LFAAnalyticsSystem",
+        "instance:Lorg/nypl/simplified/analytics/lfa/LFAAnalyticsSystems;->create(Lorg/nypl/simplified/analytics/api/AnalyticsConfiguration;)Lorg/nypl/simplified/analytics/api/AnalyticsSystem;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.nypl.simplified.analytics.lfa.LFAAnalyticsSystem": "ada1bcf51438b450e3db965d59b2edc46aaea96f2ce99e771d444aad3668185b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lorg/nypl/simplified/analytics/lfa/LFAAnalyticsSystem;->consumeEvent(Lorg/nypl/simplified/analytics/api/AnalyticsEvent;)V",
+              "Ljava/io/FileWriter;->flush()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.0.0": "8b95e7fd84372a526d52c82ae7eea9acdf4b38a1c2f802e9225828fa4010f438"
+      }
+    }
+  ]
+}

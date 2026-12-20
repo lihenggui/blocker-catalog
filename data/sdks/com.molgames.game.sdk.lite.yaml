@@ -1,0 +1,27 @@
+id: com.molgames.game.sdk.lite
+name: Molgames Game SDK
+category: gaming
+website: http://doc.funtap.vn/android/
+i18n:
+  en:
+    description: GameSDKLite for Android is a client library that conveniently helps your gaming applications
+      get access to MobGame platform packed with multiple features such as login, payment, data tracking,
+      etc
+  zh-CN:
+    description: GameSDKLite for Android 是一个客户端库，可方便地帮助游戏应用接入 MobGame 平台，集成登录、支付、数据统计等多项功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.molgames.components.GameConfigManager
+components:
+  com.molgames.InstallReceiver: null
+variants:
+  standard:
+    sources:
+      com.molgames:game-sdk-lite:
+      - Lite.2.4.2.1
+    allOf:
+    - class:com.molgames.GameSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/molgames/GameSDK;->init(Landroid/app/Activity;Ljava/lang/String;Lcom/molgames/GameListener;)V

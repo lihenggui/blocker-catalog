@@ -1,0 +1,70 @@
+{
+  "groups": [
+    {
+      "module": "app.lexilabs.basic:basic-ads-android-debug",
+      "namespace": "app.lexilabs.basic.ads",
+      "declarations": [
+        "class:app.lexilabs.basic.ads.BasicAds",
+        "instance:Lapp/lexilabs/basic/ads/BasicAds;->initialize(Ljava/lang/Object;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "app.lexilabs.basic.ads.InterstitialAdHandler": "fa9f61f66cc2b91842e0e1fee391ff4a8601d48602f0a752efa34202a3c217d0",
+          "app.lexilabs.basic.ads.RewardedAdHandler": "6de5743ce48bc066b512ff242d5713c22954ff244269fdf534124fb3956411eb"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lapp/lexilabs/basic/ads/InterstitialAdHandler;->load(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lapp/lexilabs/basic/ads/RewardedAdHandler;->load(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.2.7-beta02": "ae2cc65d716d154e5228dd396961ea79bdce0fb548078e718fea65110debbfb1"
+      }
+    },
+    {
+      "module": "app.lexilabs.basic:basic-ads-android",
+      "namespace": "app.lexilabs.basic.ads",
+      "declarations": [
+        "class:app.lexilabs.basic.ads.BasicAds",
+        "instance:Lapp/lexilabs/basic/ads/BasicAds;->initialize(Ljava/lang/Object;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "app.lexilabs.basic.ads.InterstitialAdHandler": "ca2526c8e77c7f26ecbc3fc8cb64eac6d315ce46c82985aff60cae30b62f8423",
+          "app.lexilabs.basic.ads.RewardedAdHandler": "df5c85204edc239cd69f5134bfe57009ae1298c64041e656728bd46d2e72b37b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lapp/lexilabs/basic/ads/InterstitialAdHandler;->load(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lapp/lexilabs/basic/ads/RewardedAdHandler;->load(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.2.7-beta02": "0321a40ca054825c5b12d031978bbe7eb0dd6f11b52d3f2dd0151144f0eed4b4"
+      }
+    }
+  ]
+}

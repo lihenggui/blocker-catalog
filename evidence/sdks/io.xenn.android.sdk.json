@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "io.xenn:android-sdk",
+      "namespace": "io.xenn.android",
+      "declarations": [
+        "class:io.xenn.android.Xennio",
+        "method:Lio/xenn/android/Xennio;->configure(Landroid/content/Context;Lio/xenn/android/common/XennConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.xenn.android.event.EventProcessorHandler": "81ae32b1ec1ccbe6adfcf7e0f73aac7cd82021d80314f871bcb292c9a765fb3b",
+          "io.xenn.android.event.SDKEventProcessorHandler": "ab4fc40065bcbd2d1530ee8d08c30ccdd5dbef65f0a6bb42354ab73ff41e246e"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/xenn/android/event/SDKEventProcessorHandler;->newInstallation()V",
+              "Lio/xenn/android/service/HttpService;->postFormUrlEncoded(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/xenn/android/event/EventProcessorHandler;->pageView(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lio/xenn/android/service/HttpService;->postFormUrlEncoded(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.2.12": "da67d89cf164c62b26a051dcd251fea88730091792a901796217710e33cb5ebf"
+      }
+    }
+  ]
+}

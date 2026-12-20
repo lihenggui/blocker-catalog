@@ -1,0 +1,636 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:csj",
+      "namespace": "com.yodo1.mas.mediation.csj",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.csj.Yodo1MasCsjAdapter",
+        "instance:Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "versions": {
+        "4.10.1": "6c087281962fb7509af7c54caf89589f5ec9c67eaa34f9fbb42a52e31274eca1",
+        "4.11.0": "424c5e3162a073199df880fd7c1274208b5ce2f9340a5fddba92199722c408aa",
+        "4.12.0": "3dd36adaa5ed6364d02d6e50c19099d8759af777aedd4b2fe12bd9fc1ca63178",
+        "4.13.0": "57c88a3fa8ad5f9c9a54b98ce4cb0d45266064951f9e82313457f92402c84e51",
+        "4.13.1": "8319fe4303f9387264c3db085871a51eeea2e8a29f42ab6d7f5191ac223aebff",
+        "4.13.2": "6d57130b10a97b73d726eecfc14e4f2753b0cb8572d056d1d21014ca3ceaef6a",
+        "4.14.0": "60c2973810d4d560e1dc6ea294fb8b9e1c71733ef6bdeec49fc28a4a7f756915",
+        "4.14.1": "82ec3ebe94b5a59fd95d43091db3889f71b6690d39da123adea529aed419a932",
+        "4.14.2": "3bec7b51820656d168b3a9bb22c426d523db4d8156fae26eb2fc6733ffbc629a",
+        "4.14.3": "ffbe72fa80a3ac20b263b3c8e5a6a1be614aa0a1068b561a00bdd2e9238775da",
+        "4.15.0": "15d466af8d67f5a13b9edd1947009c8759513b2dfd352cdbf60f1d5272023fae",
+        "4.15.1": "40b1c5f3ee8ecf9ddb27297cecec4f01d3e8045390c2b55129024f0f8746c540",
+        "4.15.1-beta.2": "0920de606a65ea4c57551aae8acd62da4efe7d1910c087c4c370ca7a427d4d57",
+        "4.15.2-beta.1": "25d6cc6c1876c18f8907e35d42e4cc504e92e183b04a39e024f19472e17c31e0",
+        "4.16.0": "062ea042154f5af6bd303810d409451d0dc06b6114487f73cf4fdf215d990e8a",
+        "4.16.1": "ea380e4840abdbf1e2ade01d55ca9ebdbc2111a0281764780580823ee62ff923",
+        "4.17.0": "919074c89856c8d48fe30b2f3b36e8dcca8bc787b1e1818df60e4f5db0ce92b8",
+        "4.17.1": "bc37b077d858a32f380790b9cca76ff002785b87c712a9fee99864b1966a0908",
+        "4.18.0": "c13134c222bccd07318379b9d5fde0b729925c9b8c615414a616b10d18bddf2c",
+        "4.18.1": "4a72fd12797d937f490de4a3116bce10c01ce7a06feca1125c0ab977051a1423"
+      },
+      "behaviorByVersion": {
+        "4.10.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "1a17fb47ffd88c385bd23e15a7a952553e98b81e0e6c80f0dd59264b241c2ac2",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "6a3b0e6e0350e5879b2be5ebe3f4a2f135e301bf4a4d80999dc108fc118f3ed9",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "3a44c8bf25004486bf28d882f9b69a3e2faa61ce1abd32d99e9f98c26dadbfbc"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.11.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "67487144874127656b9bfc0760467a6531f049be00b38e4c7b90d54efb3a7d5a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "ec9e3be91d4867026902014c0100b571d136e2d4997ea4bad974ecd840c59f46",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "06d62492f05184958e55196ef8c5e4006cdca95ea9ee19de21b39a09020c8b40"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.12.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "67487144874127656b9bfc0760467a6531f049be00b38e4c7b90d54efb3a7d5a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "ec9e3be91d4867026902014c0100b571d136e2d4997ea4bad974ecd840c59f46",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "06d62492f05184958e55196ef8c5e4006cdca95ea9ee19de21b39a09020c8b40"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.13.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "67487144874127656b9bfc0760467a6531f049be00b38e4c7b90d54efb3a7d5a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "ec9e3be91d4867026902014c0100b571d136e2d4997ea4bad974ecd840c59f46",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "06d62492f05184958e55196ef8c5e4006cdca95ea9ee19de21b39a09020c8b40"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.13.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "67487144874127656b9bfc0760467a6531f049be00b38e4c7b90d54efb3a7d5a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "ec9e3be91d4867026902014c0100b571d136e2d4997ea4bad974ecd840c59f46",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "06d62492f05184958e55196ef8c5e4006cdca95ea9ee19de21b39a09020c8b40"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.13.2": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "30bb1e396d45319701c0bca0b3b8f66eb3524ec4678f7fd80290861f4aa0ba35",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "1c3f6f603f0b6ae2e3ef7845c689f6369829f60d0d356a601a2da583992d8632",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "cb980b4007bccce86139155bc06dcc3c160fd6bcb4031ee283e8e52eb8485147"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.14.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "30bb1e396d45319701c0bca0b3b8f66eb3524ec4678f7fd80290861f4aa0ba35",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "1c3f6f603f0b6ae2e3ef7845c689f6369829f60d0d356a601a2da583992d8632",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "cb980b4007bccce86139155bc06dcc3c160fd6bcb4031ee283e8e52eb8485147"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.14.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "30bb1e396d45319701c0bca0b3b8f66eb3524ec4678f7fd80290861f4aa0ba35",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "1c3f6f603f0b6ae2e3ef7845c689f6369829f60d0d356a601a2da583992d8632",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "cb980b4007bccce86139155bc06dcc3c160fd6bcb4031ee283e8e52eb8485147"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.14.2": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "30bb1e396d45319701c0bca0b3b8f66eb3524ec4678f7fd80290861f4aa0ba35",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "1c3f6f603f0b6ae2e3ef7845c689f6369829f60d0d356a601a2da583992d8632",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "cb980b4007bccce86139155bc06dcc3c160fd6bcb4031ee283e8e52eb8485147"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.14.3": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.15.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.15.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.15.1-beta.2": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.15.2-beta.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.16.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.16.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.17.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.17.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.18.0": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "fc0b6853571021cadeb67d35a15c59395ca84d9f5d6fe36333b7ac303a3f5a8a",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "411ae387530104f7ce28b35b14bb5f5ace6c16bf05153957ccc498b2b260d1d5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "4.18.1": {
+          "classes": {
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjBannerAdapter": "2ce11e00b6f09fe96d887d53554e7c92339bbf3de18d7b788546a88a6f172294",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjInterstitialAdapter": "da1c8cff388112d26440380371fc0383baf423d1177e895055e66cf6d21a7394",
+            "com.yodo1.mas.mediation.csj.Yodo1MasCsjRewardAdapter": "b141c6dd25cd548d027b8a6419749afe1ac0ec5e36b88a0c44d8458e2bf0cc9a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadFullScreenVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$FullScreenVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/yodo1/mas/mediation/csj/Yodo1MasCsjRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

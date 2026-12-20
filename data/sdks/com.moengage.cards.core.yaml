@@ -1,0 +1,29 @@
+id: com.moengage.cards.core
+name: MoEngage Cards Core
+category: in-app-messaging
+icon: icon/moengage.svg
+website: https://www.moengage.com
+i18n:
+  en:
+    company: MoEngage
+    description: MoEngage Cards Core module syncing and tracking in-app message inbox cards.
+  zh-CN:
+    company: MoEngage
+    description: MoEngage 消息卡片核心模块，用于同步并统计应用内消息中心卡片。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.cards.core.internal.CardHelperInternal
+v2RuleId: 285
+variants:
+  standard:
+    sources:
+      com.moengage:cards-core:
+      - 2.3.2
+    allOf:
+    - class:com.moengage.cards.core.model.Card
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/cards/core/internal/CardHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/cards/core/internal/CardHandlerImpl;->initialiseModule(Landroid/content/Context;)V

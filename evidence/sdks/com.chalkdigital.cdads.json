@@ -1,0 +1,452 @@
+{
+  "groups": [
+    {
+      "module": "com.chalkdigital:cdads",
+      "namespace": "com.chalkdigital.cdads",
+      "declarations": [
+        "class:com.chalkdigital.cdads.CDDefines",
+        "instance:Lcom/chalkdigital/cdads/CDAds;->start()V",
+        "method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Activity;)Lcom/chalkdigital/cdads/CDAds;"
+      ],
+      "components": [
+        "component:receiver:com.chalkdigital.cdads.CDBootReceiver",
+        "component:service:com.chalkdigital.cdads.CDLocationManagerService",
+        "component:service:com.chalkdigital.cdads.CDTrackingService"
+      ],
+      "versions": {
+        "1.0.1": "2d7ae2810b2bba6b8ab3e16ea2c7d66e3b9e29fa0ac13711a626471ef2bb2851",
+        "1.0.2": "75d8055f8acbda0c83721e866e65ca37cb538463e94276e3cfb654d326905a40",
+        "1.0.3": "f115c92b8d50ddb72c33bd7442348048ef0240ea8cf6a935a5d8c1f44868e76c"
+      },
+      "behaviorByVersion": {
+        "1.0.1": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "1debd5e29df75c0c61f436a1eb3367ecb2106f12e784f99ce81ddb2340ed135b",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "1debd5e29df75c0c61f436a1eb3367ecb2106f12e784f99ce81ddb2340ed135b",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.3": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "c1e32adc4c3d21cb8486fa6c417af91ce87785b1f45d7c1e8736b5ecd2105bf1",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.chalkdigital:cdads",
+      "namespace": "com.chalkdigital.cdads",
+      "declarations": [
+        "class:com.chalkdigital.cdads.CDDefines",
+        "instance:Lcom/chalkdigital/cdads/CDAds;->start()V",
+        "method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/content/Context;)Lcom/chalkdigital/cdads/CDAds;"
+      ],
+      "components": [
+        "component:activity:com.chalkdigital.cdads.CDPermissionActivity",
+        "component:receiver:com.chalkdigital.cdads.CDBootReceiver",
+        "component:receiver:com.chalkdigital.cdads.CDConnectivityChangeReceiver",
+        "component:service:com.chalkdigital.cdads.CDConnectivityService",
+        "component:service:com.chalkdigital.cdads.CDIPGeolocationService",
+        "component:service:com.chalkdigital.cdads.CDLocationManagerService",
+        "component:service:com.chalkdigital.cdads.CDTrackingService"
+      ],
+      "versions": {
+        "1.0.6": "e75ef2509003a4e8dac06f11c2bfdb9be7a3689c3d86a6f2b329ae7013b70bcc",
+        "1.0.7": "76b7452f7930fcc20cf9098bc3739269f810d3e1fa3dd49eb9055a6187ec2cbe",
+        "1.0.8": "9cb4909cc613ae8b147089d2a014f1801180e7f447728f220634b666f15b5961",
+        "1.0.9": "de8b7c24206636a3b62170f4f784e488043fa9a1f969609c794e562eb6f7f2aa",
+        "1.1.0": "99e429b016325f7f68eb587bcac8db4cdae0ea98571738768372c3b0eda5d7c1",
+        "1.1.1": "5605a64b79ad2e68fb00d6571aa9562b0d88b36e34ce018948404683f0430e5e",
+        "1.1.3": "183ed6b1f21e15ec1b361663a343034a8f632e4cb3b3a622f373f4a9429f4108",
+        "1.1.4": "5e62d9a045dbc08deae36ff81cbdfd80f5a642589a01de1ed72234d4b7a96425"
+      },
+      "behaviorByVersion": {
+        "1.0.6": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "74e3b14907240a2480a41019103459bd6cae2a9c9333a42eac09e0baf0987774",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.7": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "aebd4b4f8f52a1ede7bf985d8d564d50f4ee12a461f3ebaac1a5e9dd6ddf2512",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.8": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "25bf7c88e6a1e2d6c78efe82d48e76ccc2490c36118e95b591f4667cecbfab88",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.9": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "aaef010588d6835a7678fc1ff3d3649139f70cec7411cbb754e1f8ee88878583",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.0": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "c42dab759a7b5df7dbd0ab98ccb9e7f8e0a3d1ea282a97a121e821788c3fa769",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.1": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "c42dab759a7b5df7dbd0ab98ccb9e7f8e0a3d1ea282a97a121e821788c3fa769",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.3": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "4157874d4721878bdc3169bcacc53fef563330533a725ed6607da873a7f4296f",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.4": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": "73703b9b74a35e4f5790ddfcab3c0ee1a3a33f3eed51adef614655533298dee2",
+            "com.chalkdigital.nativeads.CDAdAdAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+                "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.chalkdigital:cdads",
+      "namespace": "com.chalkdigital.cdads",
+      "declarations": [
+        "class:com.chalkdigital.cdads.CDDefines",
+        "instance:Lcom/chalkdigital/cdads/CDAds;->start()V",
+        "method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/cdads/CDAds;"
+      ],
+      "components": [
+        "component:activity:com.chalkdigital.cdads.CDPermissionActivity",
+        "component:receiver:com.chalkdigital.cdads.CDBootReceiver",
+        "component:receiver:com.chalkdigital.cdads.CDConnectivityChangeReceiver",
+        "component:service:com.chalkdigital.cdads.CDConnectivityService",
+        "component:service:com.chalkdigital.cdads.CDIPGeolocationService",
+        "component:service:com.chalkdigital.cdads.CDLocationManagerService",
+        "component:service:com.chalkdigital.cdads.CDTrackingService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.chalkdigital.cdads.CDADBannerView": "77cc1c2fdf651d4fd2645d50546c991a4f9ac0af9485ff7a9d39dc11f6e7c1be",
+          "com.chalkdigital.nativeads.CDAdAdAdapter": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/chalkdigital/cdads/CDADBannerView;->loadHTMLString(Ljava/lang/String;)V",
+              "Landroid/webkit/WebView;->loadData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.6": "e05f0c5687a30c8ef52efb4041839f21d976e85135ec8899a8712ed513cd196e",
+        "1.1.7": "a12e1ab43c957f369724a9b0f7226fe14e8be14099b640c782ada90d5df16d95"
+      }
+    },
+    {
+      "module": "com.chalkdigital:cdads",
+      "namespace": "com.chalkdigital.ads",
+      "declarations": [
+        "class:com.chalkdigital.ads.CDAdView",
+        "method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;"
+      ],
+      "components": [
+        "component:activity:com.chalkdigital.ads.CDAdVideoPlayerActivity",
+        "component:activity:com.chalkdigital.common.CDAdBrowser",
+        "component:activity:com.chalkdigital.common.CDAdPermissionActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.CDAdActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.MraidActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.SparkActivity",
+        "component:receiver:com.chalkdigital.common.CDAdBootReceiver",
+        "component:receiver:com.chalkdigital.common.CDAdConnectivityChangeReceiver",
+        "component:service:com.chalkdigital.common.CDAdConnectivityService",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerJobService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerService"
+      ],
+      "versions": {
+        "2.1.0": "c87ac7131a772c76eb798af304d8fe79ef1a9972efbaae0825e8206e580576f2",
+        "2.1.2": "882a1a0150da13df46132ed4251ef75cbdc27d9b456c1a8bcda0f0e8ae234f3c",
+        "2.1.3": "794597cb0d644b48fa5a4f62fa875b4ff0924c955822565a50855cc25636c933"
+      },
+      "behaviorByVersion": {
+        "2.1.0": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": null,
+            "com.chalkdigital.nativeads.CDAdAdAdapter": "34aa63cd1a1e9d754e114d69126ab353db95bebf6550136c4a6b62fa858bd54d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+                "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.2": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": null,
+            "com.chalkdigital.nativeads.CDAdAdAdapter": "7cfeedede4cb0bf6d3af6dfa1ee43835bbaa96fc582c9446b22bc2ce0eb09fa8"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+                "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.3": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": null,
+            "com.chalkdigital.nativeads.CDAdAdAdapter": "7cfeedede4cb0bf6d3af6dfa1ee43835bbaa96fc582c9446b22bc2ce0eb09fa8"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+                "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.chalkdigital:cdads",
+      "namespace": "com.chalkdigital",
+      "declarations": [
+        "class:com.chalkdigital.common.CDTrackingManager",
+        "instance:Lcom/chalkdigital/ads/CDAds;->start()V",
+        "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;",
+        "method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;"
+      ],
+      "components": [
+        "component:activity:com.chalkdigital.common.CDAdBrowser",
+        "component:activity:com.chalkdigital.common.CDAdPermissionActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.CDAdActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.MraidActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.SparkActivity",
+        "component:receiver:com.chalkdigital.common.CDAdBootReceiver",
+        "component:receiver:com.chalkdigital.common.CDAdConnectivityChangeReceiver",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationJobService",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerJobService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerService",
+        "component:service:com.chalkdigital.common.CDAdTrackingJobService",
+        "component:service:com.chalkdigital.common.CDTrackingService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.chalkdigital.cdads.CDADBannerView": null,
+          "com.chalkdigital.nativeads.CDAdAdAdapter": "7cbc66b8c6fe2d2930db8c9de0fde4c500410b07ab10b67f9a15ac65c733363c"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+              "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.8": "41e58e936972ed962da7fedb95a9d41a55ac965a0876e63ca32b21acbd19aae1"
+      }
+    },
+    {
+      "module": "com.chalkdigital:cdads",
+      "namespace": "com.chalkdigital",
+      "declarations": [
+        "class:com.chalkdigital.common.CDTrackingManager",
+        "instance:Lcom/chalkdigital/ads/CDAds;->start()V",
+        "method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;",
+        "method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;"
+      ],
+      "components": [
+        "component:activity:com.chalkdigital.ads.CDAdVideoPlayerActivity",
+        "component:activity:com.chalkdigital.common.CDAdBrowser",
+        "component:activity:com.chalkdigital.common.CDAdPermissionActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.CDAdActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.MraidActivity",
+        "component:activity:com.chalkdigital.interstitial.ads.SparkActivity",
+        "component:receiver:com.chalkdigital.common.CDAdBootReceiver",
+        "component:receiver:com.chalkdigital.common.CDAdConnectivityChangeReceiver",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationJobService",
+        "component:service:com.chalkdigital.common.CDAdIPGeolocationService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerJobService",
+        "component:service:com.chalkdigital.common.CDAdLocationManagerService",
+        "component:service:com.chalkdigital.common.CDAdTrackingJobService",
+        "component:service:com.chalkdigital.common.CDTrackingService"
+      ],
+      "versions": {
+        "2.1.9": "c5d256d4122da5f3758604e00d00ed95011b85260b9196a654aa889b6cdb6203",
+        "2.2.0": "1a054faa5a7b64540be4104f7792f90ece028bc762ba2baf83659c8273e69cbf",
+        "2.2.1": "ea12fd2fd2b4ccfe18fe2d7b29c1fe5c6afc7fb3f2884d657ddc2542f7932dc5"
+      },
+      "behaviorByVersion": {
+        "2.1.9": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": null,
+            "com.chalkdigital.nativeads.CDAdAdAdapter": "7cbc66b8c6fe2d2930db8c9de0fde4c500410b07ab10b67f9a15ac65c733363c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+                "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.0": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": null,
+            "com.chalkdigital.nativeads.CDAdAdAdapter": "7cbc66b8c6fe2d2930db8c9de0fde4c500410b07ab10b67f9a15ac65c733363c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+                "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.1": {
+          "classes": {
+            "com.chalkdigital.cdads.CDADBannerView": null,
+            "com.chalkdigital.nativeads.CDAdAdAdapter": "d67c2529f74e059c7982995200dec0904cfc2970ace225902cfa819ccc1f329c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chalkdigital/nativeads/CDAdAdAdapter;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V",
+                "Lcom/chalkdigital/nativeads/CDAdStreamAdPlacer;->loadAds(Ljava/lang/String;Lcom/chalkdigital/common/CDAdRequest;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

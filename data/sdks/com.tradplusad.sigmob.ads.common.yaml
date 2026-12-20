@@ -1,0 +1,30 @@
+id: com.tradplusad.sigmob.ads.common
+name: Sigmob Ads
+category: advertising
+icon: icon/sigmob.png
+website: https://www.sigmob.com
+i18n:
+  en:
+    company: Sigmob
+    description: Sigmob Ads common library module redistributed by TradPlus for Sigmob ad serving and
+      telemetry.
+  zh-CN:
+    company: Sigmob
+    description: 由 TradPlus 分发的 Sigmob 广告通用基础库，用于 Sigmob 广告投放与事件上报。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.czhj.sdk.common.mta.BuriedPointManager
+  - class:com.czhj.sdk.common.network.BuriedPointRequest
+variants:
+  standard:
+    sources:
+      com.tradplusad:sigmob-ads-common:
+      - 1.7.9
+    allOf:
+    - class:com.czhj.sdk.common.ClientMetadata
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/czhj/sdk/common/ClientMetadata;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/czhj/sdk/common/network/Networking;->initialize(Landroid/content/Context;)V

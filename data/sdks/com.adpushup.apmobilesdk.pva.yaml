@@ -1,0 +1,25 @@
+id: com.adpushup.apmobilesdk.pva
+name: AP Pause Ads
+category: advertising
+website: https://github.com/ankushkumar5/AdPushupLicenses/
+i18n:
+  en:
+    company: AdPushup
+    description: Pause Video Ads from Ap Mobile Sdk by AdPushup
+  zh-CN:
+    company: AdPushup
+    description: AdPushup 旗下 Ap Mobile SDK 的暂停视频广告组件
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.pva.ApPauseAd
+variants:
+  standard:
+    sources:
+      com.adpushup.apmobilesdk:pva:
+      - 1.8.5
+    allOf:
+    - class:com.adpushup.pva.ApPva
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adpushup/pva/ApPva;->init(Landroid/content/Context;)V

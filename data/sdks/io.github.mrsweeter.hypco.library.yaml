@@ -1,0 +1,27 @@
+id: io.github.mrsweeter.hypco.library
+name: HypCo
+category: analytics
+website: https://github.com/MrSweeter/hypco
+i18n:
+  en:
+    description: HypCo is an Android app logger (similar to chuck)
+  zh-CN:
+    description: HypCo 是一个 Android 应用日志记录工具（类似于 Chuck）。
+components:
+  be.msdc.hypco.internal.ui.activity.MainActivity: null
+variants:
+  standard:
+    sources:
+      io.github.mrsweeter:hypco-library:
+      - 1.0.0-beta04
+      - 1.0.0-beta05
+      - 1.0.0-beta06
+      - 1.0.0-beta07
+      - 1.0.0-beta08
+      - 1.0.0-beta10
+      - 1.0.0-charlie01
+    allOf:
+    - class:be.msdc.hypco.api.HypCo
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lbe/msdc/hypco/api/HypCo$Companion;->initialize(Landroid/content/Context;Z)V

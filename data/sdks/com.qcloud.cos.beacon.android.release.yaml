@@ -1,0 +1,32 @@
+id: com.qcloud.cos.beacon.android.release
+name: Tencent Beacon
+category: analytics
+icon: icon/tencent-cloud.svg
+website: https://cloud.tencent.com
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Beacon analytics and telemetry SDK for reporting app lifecycle, custom events,
+      and diagnostic metrics.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯灯塔（Beacon）Android 统计与埋点 SDK，用于上报应用事件、运行状态与性能指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tencent.beacon.event.e
+- kind: device-fingerprinting
+  allOf:
+  - class:com.tencent.beacon.qimei.a
+variants:
+  standard:
+    sources:
+      com.qcloud.cos:beacon-android-release:
+      - 4.1.22.11
+    allOf:
+    - class:com.tencent.beacon.qimei.QimeiSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/beacon/event/open/BeaconReport;->start(Landroid/content/Context;Ljava/lang/String;Lcom/tencent/beacon/event/open/BeaconConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/beacon/qimei/QimeiSDK;->init(Landroid/content/Context;)Lcom/tencent/beacon/qimei/QimeiSDK;

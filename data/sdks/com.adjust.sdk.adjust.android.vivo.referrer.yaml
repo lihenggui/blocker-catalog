@@ -1,0 +1,24 @@
+id: com.adjust.sdk.adjust.android.vivo.referrer
+name: Adjust Vivo Referrer
+category: attribution
+icon: icon/adjust.svg
+website: https://www.adjust.com
+i18n:
+  en:
+    company: Adjust
+    description: Adjust plugin reading vivo App Store install referrer data for campaign attribution.
+  zh-CN:
+    company: Adjust
+    description: Adjust vivo 应用商店安装来源插件，用于获取 vivo 渠道的安装推广归因参数。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adjust.sdk.vivo.VivoReferrerClient
+v2RuleId: 82
+variants:
+  standard:
+    sources:
+      com.adjust.sdk:adjust-android-vivo-referrer:
+      - 5.4.1
+    allOf:
+    - class:com.adjust.sdk.vivo.AdjustVivoReferrer

@@ -1,0 +1,29 @@
+id: com.leanplum.segment.leanplumintegration
+name: Leanplum Integration
+category: analytics
+icon: icon/clevertap.svg
+website: https://github.com/Leanplum/Leanplum-Segment-Android
+i18n:
+  en:
+    company: CleverTap
+    description: Leanplum SDK integration for the Segment Android SDK.
+  zh-CN:
+    company: CleverTap
+    description: Segment Android SDK 的 Leanplum SDK 集成。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.leanplum.segment.LeanplumIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.leanplum.segment.LeanplumIntegration
+variants:
+  standard:
+    sources:
+      com.leanplum.segment:LeanplumIntegration:
+      - 1.2.0
+    allOf:
+    - class:com.leanplum.segment.LeanplumIntegration
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/leanplum/segment/LeanplumIntegration;-><init>(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;Ljava/lang/Boolean;)V

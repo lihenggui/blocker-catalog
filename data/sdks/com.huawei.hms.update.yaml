@@ -1,0 +1,15 @@
+id: com.huawei.hms.update
+name: Huawei AppGallery Update
+category: app-updates
+v2RuleId: 345
+components:
+  com.huawei.updatesdk.fileprovider.UpdateSdkFileProvider: null
+  com.huawei.updatesdk.service.otaupdate.AppUpdateActivity: null
+  com.huawei.updatesdk.support.pm.PackageInstallerActivity: null
+variants:
+  standard:
+    sources:
+      com.huawei.hms:update:
+      - 6.0.2.300
+    allOf:
+    - class:com.huawei.updatesdk.UpdateSdkAPI

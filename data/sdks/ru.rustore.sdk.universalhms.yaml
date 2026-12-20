@@ -1,0 +1,41 @@
+id: ru.rustore.sdk.universalhms
+name: RuStore Universal HMS
+category: push-notifications
+icon: icon/vk.svg
+website: https://www.rustore.ru/help/en/sdk
+i18n:
+  en:
+    company: VK
+    description: RuStore Universal Push provider adapter for routing notifications through Huawei Mobile
+      Services (HMS) Push.
+  zh-CN:
+    company: VK
+    description: RuStore 统一推送（Universal Push）HMS 适配模块，用于接入华为 HMS 推送通道。
+components:
+  ru.rustore.sdk.universalpush.hms.services.HmsPushService: null
+variants:
+  standard:
+    sources:
+      ru.rustore.sdk:universalhms:
+      - 7.1.0
+      - 7.1.0-rc02
+      - 7.1.0-rc03
+      - 7.2.0
+      - 7.2.0-rc01
+      - 7.3.0
+      - 7.3.0-rc01
+      - 7.4.0
+      - 7.4.0-rc01
+      - 7.4.0-rc02
+      - 7.4.0-rc03
+      - 7.4.1
+      - 7.5.0
+      - 7.5.0-rc01
+      - 7.5.0-rc02
+      - 7.5.0-rc03
+      - 7.6.0-rc01
+      - 7.6.0-rc02
+      - 7.6.0-rc03
+      - 8.0.0-rc01
+    allOf:
+    - class:ru.rustore.sdk.universalpush.hms.services.HmsPushService

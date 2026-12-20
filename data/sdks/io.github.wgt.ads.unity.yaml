@@ -1,0 +1,20 @@
+id: io.github.wgt.ads.unity
+name: WGT Ads Unity
+category: advertising
+website: https://wgt-ads.gitbook.io
+i18n:
+  en:
+    description: Wgt ads android sdk
+  zh-CN:
+    description: Wgt 广告 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.wgt.ads.unity.ad.nativead.UnityNativeView
+variants:
+  standard:
+    sources:
+      io.github.wgt-ads:unity:
+      - 1.0.1
+    allOf:
+    - class:com.wgt.ads.unity.ad.UnityAd

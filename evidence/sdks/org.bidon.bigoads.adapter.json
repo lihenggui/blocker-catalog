@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:bigoads-adapter",
+      "namespace": "org.bidon.bigoads",
+      "declarations": [
+        "class:org.bidon.bigoads.BigoAdsAdapter",
+        "instance:Lorg/bidon/bigoads/BigoAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/bigoads/BigoAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.bigoads.impl.BigoAdsBannerImpl": "d6ee9936c6edae4bab34469cba73330d1945c2bc97b907dbfdfae0c0ca6a2d37"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/bigoads/impl/BigoAdsBannerImpl;->load$lambda$0(Lsg/bigo/ads/api/BannerAdLoader;Lsg/bigo/ads/api/BannerAdRequest$Builder;)V",
+              "Lsg/bigo/ads/api/BannerAdLoader;->loadAd(Lsg/bigo/ads/R/e;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.1.0.0": "9ee2efb66d1c4005bee4a323e21df38a610388c7485fb0086b3262d5bfa5aac7"
+      }
+    }
+  ]
+}

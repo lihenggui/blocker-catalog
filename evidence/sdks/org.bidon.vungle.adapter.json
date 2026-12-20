@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:vungle-adapter",
+      "namespace": "org.bidon.vungle",
+      "declarations": [
+        "class:org.bidon.vungle.VungleAdapter",
+        "instance:Lorg/bidon/vungle/VungleAdapter;->init(Landroid/content/Context;Lorg/bidon/vungle/VungleParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.vungle.impl.VungleBannerImpl": "fe685779d8e450fb1bc9b2ae52373dc09adc1e9d6dfeeb8575a8c956db6cd030"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/vungle/impl/VungleBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "7.7.9.0": "9e7ca0202a7191472212459774ad360a7d3180ba37e88c0d36ca047078db7e18"
+      }
+    }
+  ]
+}

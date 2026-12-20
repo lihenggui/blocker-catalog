@@ -1,0 +1,11 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Keep-alive helper service in the pushsdk.v1 process that calls startForeground and immediately
+      calls stopForeground and stopSelf to raise PushService process priority.
+    disableEffect: Prevents the legacy push service from boosting process priority with a transient foreground
+      notification.
+  zh-CN:
+    description: 运行在 pushsdk.v1 进程中的保活辅助服务，通过调用 startForeground 后立即 stopForeground 并 stopSelf 来提升 PushService
+      进程优先级。
+    disableEffect: 阻止旧版推送服务通过瞬时前台通知技巧提升进程优先级，不影响正常推送逻辑。

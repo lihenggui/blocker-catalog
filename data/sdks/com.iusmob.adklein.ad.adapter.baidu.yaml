@@ -1,0 +1,29 @@
+id: com.iusmob.adklein.ad.adapter.baidu
+name: AdKlein Baidu Adapter
+category: advertising
+website: https://github.com/iusmob
+i18n:
+  en:
+    company: Mobius Digital
+    description: AdKlein mediation adapter connecting AdKlein ad aggregation with Baidu Ads.
+  zh-CN:
+    company: 杭州莫比乌斯
+    description: AdKlein 广告聚合适配器，用于将 AdKlein 聚合 SDK 对接至 百度百青藤广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.baidu.adapter.feed.BdAggrNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.baidu.adapter.interstitial.BdAggrInterstitial
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad.adapter:baidu:
+      - 2.1.0
+      - 2.1.1
+    allOf:
+    - class:com.iusmob.adklein.baidu.adapter.AggrBdSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iusmob/adklein/baidu/adapter/AggrBdSdk;->init(Landroid/content/Context;Ljava/lang/String;)V

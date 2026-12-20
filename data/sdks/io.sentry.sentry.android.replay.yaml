@@ -1,0 +1,28 @@
+id: io.sentry.sentry.android.replay
+name: Sentry Replay
+category: session-replay
+icon: icon/sentry.svg
+website: https://sentry.io
+i18n:
+  en:
+    company: Sentry
+    description: Sentry Android Session Replay SDK capturing masked screen recordings alongside error
+      and performance telemetry.
+  zh-CN:
+    company: Sentry
+    description: Sentry Android 会话回放 SDK，用于在异常与性能监控时采集脱敏屏幕录制与交互轨迹。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:io.sentry.android.replay.ReplayCache
+v2RuleId: 473
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-android-replay:
+      - 8.16.0
+    allOf:
+    - class:io.sentry.android.replay.Recorder
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/sentry/android/replay/ReplayIntegration;->register(Lio/sentry/IScopes;Lio/sentry/SentryOptions;)V

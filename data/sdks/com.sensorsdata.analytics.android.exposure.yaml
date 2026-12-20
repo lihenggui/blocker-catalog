@@ -1,0 +1,30 @@
+id: com.sensorsdata.analytics.android.exposure
+name: Sensors Analytics Exposure
+category: analytics
+icon: icon/sensorsdata.png
+website: https://www.sensorsdata.cn
+i18n:
+  en:
+    company: Sensors Data
+    description: Sensors Analytics Android exposure tracking module measuring UI element impressions and
+      visibility events.
+  zh-CN:
+    company: 神策数据
+    description: 神策分析 Android 曝光采集模块，用于统计界面元素曝光与可见度事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.exposure.SAExposureProtocolImpl
+v2RuleId: 4
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:exposure:
+      - 0.3.5
+      com.sensorsdata.analytics.android:exposure-Beta:
+      - 0.2.6
+    allOf:
+    - class:com.sensorsdata.analytics.android.sdk.exposure.SAExposureProtocolImpl
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/sensorsdata/analytics/android/sdk/exposure/SAExposureProtocolImpl;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V

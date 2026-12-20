@@ -1,0 +1,73 @@
+{
+  "groups": [
+    {
+      "module": "com.github.aloomaio.androidsdk:androidsdk",
+      "namespace": "com.github.aloomaio.androidsdk",
+      "declarations": [
+        "class:com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI",
+        "method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;",
+        "method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;",
+        "method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;",
+        "method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Z)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI": "db0070aff2ea63f4dc66db2528f7f410d42d67482803338a514f177bd21abd62",
+          "com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI$PeopleImpl": "b0a7e2029289ac5ef46f317714aaf87ef5c7dad0529740b8423c1f8fea5e55c5",
+          "com.github.aloomaio.androidsdk.aloomametrics.AnalyticsMessages": "f406fc162a3d26260f1e149ab028dcc17c60f0247fdac34df41e81f9b68d9bfb",
+          "com.github.aloomaio.androidsdk.aloomametrics.AnalyticsMessages$Worker": "3faa4b90c4788db70b620971b89b79f659e288a65c1dd7c4e43e0f826598ddf8",
+          "com.github.aloomaio.androidsdk.aloomametrics.AnalyticsMessages$Worker$AnalyticsMessageHandler": "dc9a48464883429babe9eacdf2c570b0da03a50d73130ccb284ed2006a3017e6",
+          "com.github.aloomaio.androidsdk.aloomametrics.InstallReferrerReceiver": "445a451db15cc7c92f682a36174f90b79f7eb1052941cc3900a5f6bef0d1d7b2",
+          "com.github.aloomaio.androidsdk.aloomametrics.ServerMessage": "c50a5be26fd70946ce0e7d883252d68a80d273ac748728e6f777dc0bb8ff4729",
+          "com.github.aloomaio.androidsdk.viewcrawler.ViewCrawler$ViewCrawlerHandler": "34e91ed675390d41d834e7ace27b976679f5b002c75aca903544d6b13cc650e4",
+          "com.github.aloomaio.androidsdk.viewcrawler.ViewSnapshot": "0cd956479e406432d9bec9691e3a5594a0e4c83b638a07d61ef4ac5296948314"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/InstallReferrerReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/InstallReferrerReceiver;->find(Ljava/util/regex/Matcher;)Ljava/lang/String;",
+              "Ljava/net/URLDecoder;->decode(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI$PeopleImpl;->set(Ljava/lang/String;Ljava/lang/Object;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI$PeopleImpl;->set(Lorg/json/JSONObject;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->access$800(Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;Lorg/json/JSONObject;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->recordPeopleMessage(Lorg/json/JSONObject;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AnalyticsMessages;->peopleMessage(Lorg/json/JSONObject;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AnalyticsMessages$Worker;->runMessage(Landroid/os/Message;)V",
+              "Landroid/os/Handler;->sendMessage(Landroid/os/Message;)Z"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AnalyticsMessages$Worker$AnalyticsMessageHandler;->handleMessage(Landroid/os/Message;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AnalyticsMessages$Worker$AnalyticsMessageHandler;->sendAllData(Lcom/github/aloomaio/androidsdk/aloomametrics/ADbAdapter;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/AnalyticsMessages$Worker$AnalyticsMessageHandler;->sendData(Lcom/github/aloomaio/androidsdk/aloomametrics/ADbAdapter;Lcom/github/aloomaio/androidsdk/aloomametrics/ADbAdapter$Table;[Ljava/lang/String;)V",
+              "Lcom/github/aloomaio/androidsdk/aloomametrics/ServerMessage;->performRequest(Ljava/lang/String;Ljava/util/List;)[B",
+              "Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/github/aloomaio/androidsdk/viewcrawler/ViewCrawler$ViewCrawlerHandler;->sendSnapshot(Lorg/json/JSONObject;)V",
+              "Lcom/github/aloomaio/androidsdk/viewcrawler/ViewSnapshot;->snapshots(Lcom/github/aloomaio/androidsdk/viewcrawler/UIThreadSet;Ljava/io/OutputStream;)V",
+              "Lcom/github/aloomaio/androidsdk/viewcrawler/ViewSnapshot;->snapshotViewHierarchy(Landroid/util/JsonWriter;Landroid/view/View;)V",
+              "Lcom/github/aloomaio/androidsdk/viewcrawler/ViewSnapshot;->snapshotView(Landroid/util/JsonWriter;Landroid/view/View;)V",
+              "Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.0.3": "460fc56cb4d8eb9aecf5b30364b70edb1015d22737f1e502cb54184ddf24f170"
+      }
+    }
+  ]
+}

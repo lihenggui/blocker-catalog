@@ -1,0 +1,15 @@
+id: com.naver.gfpsdk.nam.adplayer
+name: Naver Ad Player
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.naver.gfpsdk.adplayer.InStreamVideoAdPlayback
+v2RuleId: 502
+variants:
+  standard:
+    sources:
+      com.naver.gfpsdk:nam-adplayer:
+      - 8.4.2
+    allOf:
+    - class:com.naver.gfpsdk.adplayer.InStreamVideoAdPlayback

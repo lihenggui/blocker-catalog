@@ -1,0 +1,28 @@
+id: com.fancydsp.ad.jd
+name: JD Advertising Adapter
+category: advertising
+website: https://github.com/KnightOneAdmin/
+i18n:
+  en:
+    company: FancyDSP
+    description: FancyDSP (PTG) ad mediation adapter connecting FancyDSP aggregation with JD Ads.
+  zh-CN:
+    company: FancyDSP
+    description: 泛为科技（FancyDSP / PTG）广告聚合适配器，用于对接 京东广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.jd.loader.JdBannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.ptg.jd.loader.JdFeedsAdLoader
+variants:
+  standard:
+    sources:
+      com.fancydsp:ad-jd:
+      - 2.0.2-r
+    allOf:
+    - class:com.ptg.jd.provider.JdProvider
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ptg/jd/provider/JdProvider;->init(Landroid/content/Context;)V

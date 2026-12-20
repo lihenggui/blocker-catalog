@@ -1,0 +1,28 @@
+id: com.userleap.segment
+name: Sprig Segment Integration
+category: analytics
+icon: icon/sprig.svg
+website: https://docs.sprig.com/installation/android-sdk
+i18n:
+  en:
+    company: Sprig
+    description: UserLeap official Android SDK
+  zh-CN:
+    company: Sprig
+    description: UserLeap 官方 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.userleap.segment.SprigIntegration
+variants:
+  standard:
+    sources:
+      com.userleap:segment:
+      - 2.7.5
+      com.userleap:userleap-android-sdk-segment:
+      - 2.7.1
+    allOf:
+    - class:com.userleap.segment.SprigIntegration
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/userleap/segment/SprigIntegration;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;)V

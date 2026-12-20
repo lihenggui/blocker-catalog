@@ -1,0 +1,25 @@
+id: com.adivery.events
+name: Adivery Events
+category: analytics
+website: https://adivery.com
+i18n:
+  en:
+    company: Adivery
+    description: Adivery events tracking module logging user interactions and ad conversion metrics.
+  zh-CN:
+    company: Adivery
+    description: Adivery 事件追踪模块，用于记录用户交互与广告转化指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adivery.events.AdiveryUserEvents
+variants:
+  standard:
+    sources:
+      com.adivery:events:
+      - 1.1.0
+    allOf:
+    - class:com.adivery.events.AdiveryUserEvents
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adivery/events/AdiveryUserEvents;->configure(Landroid/app/Application;Ljava/lang/String;)V

@@ -1,0 +1,22 @@
+id: ai.causalfoundry.android.sdk.patient.mgmt
+name: CausalFoundry Patient Management Analytics
+category: analytics
+icon: icon/causalfoundry.svg
+website: https://github.com/causalfoundry/android-sdk
+i18n:
+  en:
+    description: Causal Foundry Android SDK for tracking Healthcare Workers and Patient related events
+      such as screening, assessment, enrolment, medical review, etc.
+  zh-CN:
+    description: Causal Foundry Android SDK，用于跟踪医疗工作者与患者相关事件（如筛查、评估、登记、医疗审查等）。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.causalfoundry.android.sdk.patient_mgmt.CFPatientMgmtEvent
+variants:
+  standard:
+    sources:
+      ai.causalfoundry.android.sdk:patient_mgmt:
+      - 1.2.3
+    allOf:
+    - class:ai.causalfoundry.android.sdk.patient_mgmt.CFPatientMgmtEvent

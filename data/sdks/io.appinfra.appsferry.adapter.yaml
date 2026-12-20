@@ -1,0 +1,19 @@
+id: io.appinfra.appsferry.adapter
+name: AppsFerry Analytics Adapter
+category: analytics
+website: https://developers.appinfra.io
+i18n:
+  en:
+    description: 'Appinfra develop kit: appsferry-adapter'
+  zh-CN:
+    description: Appinfra 开发套件：appsferry-adapter 适配器
+variants:
+  standard:
+    sources:
+      io.appinfra:appsferry-adapter:
+      - 0.0.1-beta01
+    allOf:
+    - class:com.appsferry.adapter.AdapterSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appsferry/adapter/AdapterSDK;->initSdk(Lcom/appsferry/adapter/AhParams;)V

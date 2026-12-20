@@ -1,0 +1,45 @@
+id: io.github.airwallex.payment.3ds
+name: Airwallex 3D Secure
+category: payments
+icon: icon/airwallex.svg
+website: https://github.com/airwallex/airwallex-payment-android
+i18n:
+  en:
+    company: Airwallex
+    description: Airwallex Payment Three Dimension Security SDK
+  zh-CN:
+    company: Airwallex
+    description: Airwallex 支付 3D 安全验证 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.airwallex.android.threedsecurity.ThreeDSecurityManager
+components:
+  com.airwallex.android.threedsecurity.ThreeDSecurityActivity: null
+variants:
+  standard:
+    sources:
+      io.github.airwallex:payment-3ds:
+      - 6.1.1
+      - 6.10.0
+      - 6.11.0
+      - 6.2.6
+      - 6.2.7
+      - 6.2.8
+      - 6.3.0
+      - 6.3.1
+      - 6.4.0
+      - 6.4.1
+      - 6.4.2
+      - 6.4.3
+      - 6.4.4
+      - 6.5.0
+      - 6.6.0
+      - 6.6.1
+      - 6.7.0
+      - 6.7.1
+      - 6.7.2
+      - 6.8.0
+      - 6.9.0
+    allOf:
+    - class:com.airwallex.android.threedsecurity.ThreeDSecurityManager

@@ -1,0 +1,26 @@
+id: com.yandex.pay.widget.badge
+name: Yandex Pay Badges
+category: payments
+icon: icon/yandex.svg
+website: https://github.com/yandexmobile/yandex-pay-classic-android
+i18n:
+  en:
+    company: Yandex
+    description: Yandex Pay SDK for Android
+  zh-CN:
+    company: Yandex
+    description: Android 端 Yandex Pay 支付 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.widgets.badge.internal.metrica.BadgesMetricaAggregator$EventsAggregator
+variants:
+  standard:
+    sources:
+      com.yandex.pay:widget-badge:
+      - 2.9.0
+    allOf:
+    - class:com.yandex.pay.widgets.badge.api.YPayBadges
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/pay/widgets/badge/api/YPayBadges;->init(Landroid/content/Context;Lcom/yandex/pay/widgets/badge/api/model/config/BadgesConfig;)V

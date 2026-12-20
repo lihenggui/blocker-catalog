@@ -1,0 +1,50 @@
+{
+  "groups": [
+    {
+      "module": "com.naver.gfpsdk:extension-nda",
+      "namespace": "com.naver.gfpsdk.ext.nda",
+      "declarations": [
+        "class:com.naver.gfpsdk.provider.NdaNativeApi"
+      ],
+      "components": [
+        "component:activity:com.naver.gfpsdk.provider.mraid.NdaMraidActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.naver.gfpsdk.provider.NdaRewardedAdapter": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "4.3.0-beta.1": "724a4f4eb50033b623c3f82c097c15684495639d72727176518d676b729fa0aa"
+      }
+    },
+    {
+      "module": "com.naver.gfpsdk:nam-nda",
+      "namespace": "com.naver.gfpsdk.ext.nda",
+      "declarations": [
+        "class:com.naver.gfpsdk.provider.NdaNativeNormalApi"
+      ],
+      "components": [
+        "component:activity:com.naver.gfpsdk.internal.provider.fullscreen.FullScreenActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.naver.gfpsdk.provider.NdaRewardedAdapter": "889f32526977a5a067ecdc3179efce8890caaf1980a0591af8f6c3d902d1c4c8"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/naver/gfpsdk/provider/NdaRewardedAdapter;->doRequestAd()V",
+              "Lcom/naver/gfpsdk/internal/provider/fullscreen/a$a;->a(Lcom/naver/gfpsdk/internal/j;II)Lcom/naver/ads/deferred/Deferred;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "7.9.0": "1d72e552d0599eb21dbb8568064f17bc6e1a3e016f6d1cf25efbbc18a47ffe87"
+      }
+    }
+  ]
+}

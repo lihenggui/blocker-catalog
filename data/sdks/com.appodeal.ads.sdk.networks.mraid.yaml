@@ -1,0 +1,26 @@
+id: com.appodeal.ads.sdk.networks.mraid
+name: Appodeal MRAID Adapter
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Mraid network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: Appodeal SDK 聚合的 Mraid 广告网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.mraid.banner.b
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:mraid:
+      - 3.0.1.0
+    allOf:
+    - class:com.appodeal.ads.adapters.mraid.MraidNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/mraid/MraidNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

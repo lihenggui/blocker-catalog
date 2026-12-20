@@ -1,0 +1,20 @@
+id: com.azerion.bluestack.mediation.adcolony
+name: Madvertise AdColony Adapter
+category: advertising
+website: https://www.azerion.com/
+i18n:
+  en:
+    description: BlueStack-AdColony mediation for AdColony SDK.
+  zh-CN:
+    description: 适用于 AdColony SDK 的 BlueStack-AdColony 聚合。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.madvertise.mediation.adcolony.MAdvertiseAdColonyAdapter
+variants:
+  standard:
+    sources:
+      com.azerion:bluestack-mediation-adcolony:
+      - 4.6.4
+    allOf:
+    - class:com.madvertise.mediation.adcolony.MAdvertiseAdColonyAdapter

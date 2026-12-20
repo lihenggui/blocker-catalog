@@ -1,0 +1,695 @@
+{
+  "groups": [
+    {
+      "module": "com.moloco.sdk:moloco-sdk",
+      "namespace": "com.moloco.sdk",
+      "declarations": [
+        "class:com.moloco.sdk.publisher.Moloco",
+        "method:Lcom/moloco/sdk/internal/unity_bridge/MolocoUnityPlugin;->initializeSdk(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/internal/unity_bridge/MolocoUnityInitCallback;)V",
+        "method:Lcom/moloco/sdk/publisher/Moloco;->initialize(Lcom/moloco/sdk/publisher/init/MolocoInitParams;)V",
+        "method:Lcom/moloco/sdk/publisher/Moloco;->initialize(Lcom/moloco/sdk/publisher/init/MolocoInitParams;Lcom/moloco/sdk/publisher/MolocoInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.mraid.MraidActivity",
+        "component:activity:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.staticrenderer.StaticAdActivity",
+        "component:activity:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.templates.renderer.fullscreen.FullscreenWebviewActivity",
+        "component:activity:com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.vast.VastActivity"
+      ],
+      "versions": {
+        "3.11.0": "0269468e5446716ea235e23eaa792cbf9228245c4f43acf297ecccecbaabdcfc",
+        "4.0.0": "f29572316c6dad7653a519e46a8075099f9f8403f3a193f3d4777aae6aa93f13",
+        "4.1.0": "e8c93f5c43ffd7772e0b99801963af87fccaec4165aa4cb4571af9d2b69227e4",
+        "4.1.1": "1e5bdb94ed88bc53277000925629ce00f8ae952cfdf15d4f8803d2e9993f7450",
+        "4.10.0": "3c23f9426a8dba5628cf8e9f7dea4a9958424dab4fac6176d07ec9930fefa657",
+        "4.10.1": "961673adfed14c5805adb25a6acdbc71bf8af9164f02b8f17d0afb82c23a80ad",
+        "4.11.0": "d3c3d4d70eb10e9cc52edb6b0d96984be3c843fbf99da71f281c4ddb7f484535",
+        "4.11.1": "b5ad00598354cafdf263e6801bb90e86b59679f9b6db09bb3c7757318885d2d5",
+        "4.12.0": "fb1938b1dd5d38958fec9b81327a28826f1206d3618838e4286b7ec94d43e544",
+        "4.13.0": "7eafa591de9a28866cd166aa7a9550ac5c2685e16ab0f4caef036ef665d970e2",
+        "4.2.0": "0f3fbb367e6a0fa5635f86ae54e084f75d43ce3570421107fd9cafff65343d96",
+        "4.2.1": "ed50c911864800721a9ca79b2be78494ad9c9907b60fd5c33ddeb5a9cb27e1e5",
+        "4.3.0": "5e10e81af11e85ed83439311ad60598163c2c7f260390fffd70e82a1ef27e972",
+        "4.3.1": "815d958c5695d5f154df2bb40d17f805783406707b9065a639bb41bc4b9be9c3",
+        "4.4.0": "21ee9f7f55f2a91d39fee1a810e6aaacfcc3d18578e27e9d74d0676990c9bdfb",
+        "4.5.0": "98f830d16e958646e49d5656b3e40b63c928a52a49f0aa9ec0ea2dd7b0b1f1c0",
+        "4.6.0": "aaefd399fdfb5538c279714e27cbd7901f7eb120657edc83eaae5b6b5fd3c318",
+        "4.7.0": "815c1215cf2527c3557fda7e34214d9f1add551ac35d7a0676b0f0a153a61de9",
+        "4.8.0": "cac8aa00db4c7a097c8faaa1bc0e0b389a40d55706e665e88e689023bfb77a80",
+        "4.8.1": "d8a36f87a32bfd5691be59a6a077f418ac822688b76a21487eefd87ee985a4bc",
+        "4.9.0": "ee9ad227dfca2a61fd9c23dd4b1a8ce855810a4d0ebabddb92a085b367490cb9"
+      },
+      "behaviorByVersion": {
+        "3.11.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "8dd41570839b62badb1ac17387bd21249efe73fdc4450ee7eb30086474c4867c",
+            "com.moloco.sdk.internal.services.events.a": "4c9d0ceb9afd893157d08f5ab283217bd39485a62cf1bb5507956a4a5dc8098d",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "36c1402eba32fe83f0f0a67009b6b8f2c96a5a3180a3fc0241e52f61c199a99d"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/proto/a$a;->a(Lcom/moloco/sdk/internal/services/proto/a;Lcom/moloco/sdk/UserIntent$UserAdInteractionExt;IILjava/lang/Object;)Ljava/lang/String;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.0.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "101a2d500ebe844a2f143ee6f7bee6daea2aaa9613f040df845ca4fcdb205b03",
+            "com.moloco.sdk.internal.services.events.a": "c39e39247118fe0c1989dec36ead743691985a4356c8ed0484f0be727abb3eed",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "0643df6bd38d85b911a8075e2d040a170165659f850483f63a0d36ce2772e74e"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.1.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "a9191d0aaca47c9207f155adf356db62596820d8398f104e7068d1b44e0d5d6d",
+            "com.moloco.sdk.internal.services.events.a": "c85ea6616287f0180146bf05104584f7f8939b7a18a1cc7fbd23476703c26f92",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "e96446856be20a81fbde6bb8d30b5fc6e1ff954544229ce38b7f879d3314bc15"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.1.1": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "5ceed5d4d71b59bd550a9b4dedee21d6c80ec667533763c03c4e3314431c11af",
+            "com.moloco.sdk.internal.services.events.a": "ece0f30c68fa717afecead8d382929c442688b4b010ebe9594fbc03040914aad",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "8071ceae575ef691313faf0ae50560772c4fb967bb46bc10829d0b1ea7bfd719"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.10.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "58c26a3ab63260fe5d85767039ca43b0ec7ed1c3cc28a2a640d944d95f6c1290",
+            "com.moloco.sdk.internal.services.events.a": "80c3231eb057d1b801b35cf7033e1f1012df47c20be07a2fec3189815350f0ef",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "c477462e5f8bf9356f392bd0ae39b473ee4b07737c95d11325d4520b3ea0f787"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.10.1": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "58c26a3ab63260fe5d85767039ca43b0ec7ed1c3cc28a2a640d944d95f6c1290",
+            "com.moloco.sdk.internal.services.events.a": "80c3231eb057d1b801b35cf7033e1f1012df47c20be07a2fec3189815350f0ef",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "c477462e5f8bf9356f392bd0ae39b473ee4b07737c95d11325d4520b3ea0f787"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.11.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "985864ec6671062229adfcc37a85a869c6ae325673a851c90c09758340571d39",
+            "com.moloco.sdk.internal.services.events.a": "5f411c4d3fcb46953f813ff47c668637b96972bcd66767b8f5d66d0017e06b7c",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "e7ebcee2fc353e4d3465caf878226531f00c77af02913034b7fc10ea8190eac1"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.11.1": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "ddeec26b165317692064723b95e5a8b897cf403294820287c704d210416f9724",
+            "com.moloco.sdk.internal.services.events.a": "2d2718e652c29e225c174ee62b04068b4cabf927b88575fe1e0404639bcddbcf",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "cad6c13f8c41eba5ee59258030d2236be44da98b771713e7f8ee5ab4e7ba3158"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.12.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "d1777927db69409538039ec9355db8032367bbe21610180be071c25a136e556d",
+            "com.moloco.sdk.internal.services.events.a": "2991a0ca2c70f5afff4e74b59b11ed8cfab059aea5586f1236654f779c8b0a28",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "97574e33888ff0be0d8f8c7b1e2e050d1bd3d731f4090bcbccf494a44aefb84a"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.13.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "e5c5ea2021edbe5bebe2f34a17c5f235b4ab2d6df92b89af9efad0a4b7f2a28f",
+            "com.moloco.sdk.internal.services.events.a": "e75caaf67041b23e6cf922d294a7884336a81c78fd92582f6fede3d4228f06b4",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "468fd342ddd4c3de909f9d2237b92296f679c5beaf0177d213661089570cca89"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "a333d908cb34f68e99ac636a079e94ec50ddb770d175630337780483addd8c67",
+            "com.moloco.sdk.internal.services.events.a": "16c22fb5ff1d9715bfc86a386db626ebfd62e57610eb5e94f39c6bd0573d6e83",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "3549d1039bb541c9d6b83f97c32c6284b2de2dbaa7eb867b8c695f5b8ff4389f"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.2.1": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "f19f00724ed932df8f4da77145a620819472d66842ca99365cbdc09fb7b3169a",
+            "com.moloco.sdk.internal.services.events.a": "50a75ba04d661c96abf9995795a12968b3477597754719aa3007ba4dc027aa51",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "161e7da32ecc28b6e20736bc790ed4dcbb400296f0da1d527ed3890b02487b06"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.3.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "1e3930bce2f82cedeaaf49bdceeeb17789f16ebd1d0346bfb1691e5d0d2c13f7",
+            "com.moloco.sdk.internal.services.events.a": "ecc48f14d30280522ec8673f51443679bf2d5390ca248c520294ebce28e5c721",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "5ff302794c3b0aa867fbd772fb254a704abf8a9603e6902f022f7cabb309be2d"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.3.1": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "184a1301e29a5bd0a95b8151003f2d034e1467c486414241370a8feec42d698d",
+            "com.moloco.sdk.internal.services.events.a": "fc29bc3bdee898f7498c516145114e10b11f5526059f5b692b34a34822cb3ff3",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "69d3e498e7f7a819f402281a99786d68f047532bf29f850066752aeaa016465e"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.4.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "0735b3e3f145ef9eed3f95bd9c2339e7b494bdeed6382062a8dbbc6f0b8a09b9",
+            "com.moloco.sdk.internal.services.events.a": "3876d5f21e778f209453fd8f22074f49a708112052569f5eb6b59eae221e6b2c",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "89e9801ac0c71650df9b092c8680718137698e5aaa3f8c17e8067fe13bfd1647"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.5.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "e8071e83c2ac6f2dc95bbcbe292d0a4c9dc649ee24bc0c245a207946e27813aa",
+            "com.moloco.sdk.internal.services.events.a": "b657e4eee66d2ed0e06226bc4eaaa47a8dc2cb082d2921bfc6c463cf348681a0",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "29b0f2117f0d129c7a2318acdf5f4ff39df08a80134df772d9905a59c2657a29"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.6.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "64907024f800ed28a5d19571bbebe16044c664b9f0b2f6a216bb1b00ee03d409",
+            "com.moloco.sdk.internal.services.events.a": "080e34d744f728d5a20dd408d5d632159b2ceb68f691f7edb69e0433663407c5",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "7a691d7314c73cad7ee76beccc542e6133803e9c0a443ff4fbd46205b0bca353"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.7.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "d36b82e14cc213d8d5ddb1163752766908d4814fc9b9c81a20fe5e830be0cf25",
+            "com.moloco.sdk.internal.services.events.a": "c53c0815bc2678e6c94fe89b78090c97fdb57a71a0c86d7d42212c8fe7edb1d6",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "f8e70dcfa653605429d046b0545103229c99848092b466637525ae8a714db335"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.8.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "9bb27fbccda4169ed1adfd953ad823e4f7bc598f92582c20904b0be9b43ffa6f",
+            "com.moloco.sdk.internal.services.events.a": "8ba6796951abebd9a14071122d14c3236aa381aa9fa03329d47c67b641bcad3f",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "614f8553f567a3eeee48ee65cf0e4c349fa8f7064c7b5fa73399786f9ad6c0d9"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.8.1": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "391ed74922337aa1cab184e49bff4be1c7e0103bd69ec649db4e9a577d851fa5",
+            "com.moloco.sdk.internal.services.events.a": "fcbb1da826c589cacf343f24ecacd2dbfd57258fe837f59e6e28454954a1cc09",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "4838c0a1c364e8c3950d5912149efa4e6321bc8fe27dac1053204c29baf473a3"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "4.9.0": {
+          "classes": {
+            "com.moloco.sdk.internal.services.analytics.b$a": "96d0257ce976e8c81d38b4f499196e5acdc9c2570ef4b531e9a7ffdd0ede40fd",
+            "com.moloco.sdk.internal.services.events.a": "e1f1877558ecadffaa53ee7b8789f2be10fc84d5a359b592d71cbbc00a5d348d",
+            "com.moloco.sdk.publisher.Moloco$createBanner$1": "ac132317b1673484c89af024767bd23f5579d051a17e01e7625c0bf00a138aa1"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/events/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/services/events/a;->a(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Lcom/moloco/sdk/internal/services/E;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;",
+                "Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;->setClickInteraction(Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$ClickInteraction;)Lcom/moloco/sdk/UserIntent$UserAdInteractionExt$Builder;"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/moloco/sdk/publisher/Moloco$createBanner$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/internal/publisher/b;->a(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/acm/recorder/MetricsRecorder;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moloco/sdk/internal/services/analytics/b$a;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+                "Lcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a;->a(JLcom/moloco/sdk/xenoss/sdkdevkit/android/core/services/a$a;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+id: com.mparticle.android.skyhook.kit
+name: mParticle Skyhook Kit
+category: analytics
+additionalPackages:
+- com.mparticle.kits
+v2RuleId: 52
+components:
+  com.mparticle.kits.SkyhookBootReceiver: null
+  com.mparticle.kits.SkyhookIntentService: null
+variants:
+  standard:
+    sources:
+      com.mparticle:android-skyhook-kit:
+      - 5.80.0
+    allOf:
+    - class:com.mparticle.kits.SkyhookKit
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/mparticle/kits/SkyhookKit;->onActivityResumed(Landroid/app/Activity;)Ljava/util/List;
+    - route: deferred
+      entryPoint: protected:Lcom/mparticle/kits/SkyhookKit;->onKitCreate(Ljava/util/Map;Landroid/content/Context;)Ljava/util/List;

@@ -1,0 +1,23 @@
+id: io.github.aminekarimii.analytiks.addon.mixpanel
+name: Analytiks Mixpanel Integration
+category: analytics
+website: https://github.com/aminekarimii/analytiks
+i18n:
+  en:
+    description: Mixpanel provider add-on for the Analytiks unified Android analytics library.
+  zh-CN:
+    description: Analytiks 统一 Android 分析库的 Mixpanel 接入插件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analytiks.addon.mixpanel.MixpanelAnalyticsClient
+variants:
+  standard:
+    sources:
+      io.github.aminekarimii:analytiks-addon-mixpanel:
+      - 1.1.0
+    allOf:
+    - class:com.analytiks.addon.mixpanel.MixpanelAnalyticsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analytiks/addon/mixpanel/MixpanelAnalyticsClient;->initialize(Landroid/content/Context;)V

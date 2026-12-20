@@ -1,0 +1,14 @@
+id: io.sentry.sentry.native.ndk
+name: Sentry NDK
+category: crash-reporting
+v2RuleId: 473
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-native-ndk:
+      - 0.9.1
+    allOf:
+    - class:io.sentry.ndk.SentryNdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/sentry/ndk/SentryNdk;->init(Lio/sentry/ndk/NdkOptions;)V

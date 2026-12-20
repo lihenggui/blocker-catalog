@@ -1,0 +1,24 @@
+id: com.mobigrowing.srn.sdk
+name: MobiGrowing SRN SDK
+category: analytics
+website: http://www.mobigrowing.com
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.mobigrowing.srn.e
+- kind: behavior-analytics
+  allOf:
+  - class:com.mobigrowing.srn.f$b
+  - class:com.mobigrowing.srn.m
+variants:
+  standard:
+    sources:
+      com.mobigrowing:srn-sdk:
+      - 1.0.0
+    allOf:
+    - class:com.mobigrowing.srn.MobiSRNSDK
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.mobigrowing.srn.MobiSRNSDKAutoInit
+    - route: explicit
+      entryPoint: instance:Lcom/mobigrowing/srn/MobiSRNSDK;->init(Landroid/content/Context;Lcom/mobigrowing/srn/IUsageRecorder;)V

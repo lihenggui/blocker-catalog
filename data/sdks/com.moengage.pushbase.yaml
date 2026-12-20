@@ -1,0 +1,75 @@
+id: com.moengage.pushbase
+name: MoEngage Push
+category: push-notifications
+icon: icon/moengage.svg
+website: https://www.moengage.com
+i18n:
+  en:
+    company: MoEngage
+    description: MoEngage Push Base module handling push notification rendering, click attribution, and
+      delivery tracking.
+  zh-CN:
+    company: MoEngage
+    description: MoEngage 推送基础模块，用于处理推送通知展示、点击归因与送达统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.pushbase.internal.action.ActionHandler
+v2RuleId: 285
+components:
+  com.moengage.pushbase.activities.PushClickDialogTracker: null
+  com.moengage.pushbase.internal.MoEPushReceiver: null
+  com.moengage.pushbase.internal.MoEPushWorker: null
+  com.moengage.pushbase.internal.activity.PermissionActivity: null
+variants:
+  standard:
+    sources:
+      co.moengage:pushbase:
+      - 6.8.0
+      - 6.9.1
+      - 7.0.2
+      - 8.3.0
+    allOf:
+    - class:com.moengage.pushbase.MoEPushHelper
+  standard-20089868db:
+    sources:
+      co.moengage:pushbase:
+      - 8.3.2
+      - 9.0.1
+      com.moengage:pushbase:
+      - 8.3.2
+      - 9.0.1
+      - 9.1.0
+      - 9.1.1
+      - 9.2.0
+      - 9.2.1
+      - 9.2.2
+      - 9.3.0
+      - 9.3.1
+      - 9.3.2
+    allOf:
+    - class:com.moengage.pushbase.MoEPushHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+  standard-d5fab36b72:
+    sources:
+      co.moengage:pushbase:
+      - 9.7.0
+      com.moengage:pushbase:
+      - 10.0.0
+      - 10.0.1
+      - 10.1.0
+      - 10.2.0
+      - 10.3.0
+      - 9.4.0
+      - 9.4.1
+      - 9.5.0
+      - 9.5.1
+      - 9.6.0
+      - 9.7.0
+    allOf:
+    - class:com.moengage.pushbase.MoEPushHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/pushbase/internal/PushBaseHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V

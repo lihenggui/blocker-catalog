@@ -1,0 +1,38 @@
+id: com.walinns.walinnsandroid.walinnsapi
+name: Walinns API
+category: analytics
+website: https://github.com/WalinnsMobileAnalytics/WalinnAPI_V1
+i18n:
+  en:
+    company: Walinns
+    description: Walinns Mobile Analytics Android SDK for tracking user sessions, behavioral events, and
+      audience metrics.
+  zh-CN:
+    company: Walinns
+    description: Walinns 移动分析 Android SDK，用于追踪用户会话、行为事件与受众统计指标。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.walinns.walinnsapi.APIClient
+  - class:com.walinns.walinnsapi.WalinnsAPIClient
+- kind: audience-profiling
+  allOf:
+  - class:com.walinns.walinnsapi.WalinnsAPIClient
+- kind: behavior-analytics
+  allOf:
+  - class:com.walinns.walinnsapi.APIClient
+  - class:com.walinns.walinnsapi.WalinnsAPIClient
+- kind: session-replay
+  allOf:
+  - class:com.walinns.walinnsapi.APIClient
+  - class:com.walinns.walinnsapi.WAGesture$ExcuteThread
+variants:
+  standard:
+    sources:
+      com.walinns.walinnsAndroid:walinnsapi:
+      - 2.0.2
+    allOf:
+    - class:com.walinns.walinnsapi.WAProfile
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/walinns/walinnsapi/WalinnsAPIClient;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/walinns/walinnsapi/WalinnsAPIClient;

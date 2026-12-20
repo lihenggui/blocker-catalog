@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.amplitude:analytics-connector",
+      "namespace": "com.amplitude.analytics",
+      "declarations": [
+        "class:com.amplitude.analytics.connector.AnalyticsConnector",
+        "instance:Lcom/amplitude/analytics/connector/AnalyticsConnector$Companion;->getInstance(Ljava/lang/String;)Lcom/amplitude/analytics/connector/AnalyticsConnector;",
+        "method:Lcom/amplitude/analytics/connector/AnalyticsConnector;->getInstance(Ljava/lang/String;)Lcom/amplitude/analytics/connector/AnalyticsConnector;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amplitude.analytics.connector.EventBridgeImpl": "1e760b802b622dfcfd1decd843070c868efa2e746295d97867ed37e9e130e768"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amplitude/analytics/connector/EventBridgeImpl;->logEvent(Lcom/amplitude/analytics/connector/AnalyticsEvent;)V",
+              "Ljava/util/concurrent/ArrayBlockingQueue;->offer(Ljava/lang/Object;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "1c7debd45524344399b6339f5139edca61bef5df5e74357fc66bc1abdd1caab8"
+      }
+    }
+  ]
+}

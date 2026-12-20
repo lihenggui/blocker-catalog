@@ -1,0 +1,15 @@
+id: com.moengage.addon.inbox
+name: MoEngage Inbox
+category: messaging
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.addon.inbox.InboxManager
+v2RuleId: 285
+variants:
+  standard:
+    sources:
+      com.moengage:addon-inbox:
+      - 6.0.2
+    allOf:
+    - class:com.moengage.addon.inbox.InboxManager

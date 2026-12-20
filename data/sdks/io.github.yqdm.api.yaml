@@ -1,0 +1,23 @@
+id: io.github.yqdm.api
+name: YQDM Ad API
+category: advertising
+website: https://github.com/yqdm/YqAds
+i18n:
+  en:
+    description: Ad aggregation platform
+  zh-CN:
+    description: 广告聚合平台
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.yqdm.ad.api.view.AdWebView
+variants:
+  standard:
+    sources:
+      io.github.yqdm:api:
+      - 1.0.2
+    allOf:
+    - class:com.yqdm.ad.api.ApiAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yqdm/ad/api/ApiAd;->init(Landroid/content/Context;Ljava/lang/String;)V

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.blueconic:blueconic-android-lib",
+      "namespace": "com.blueconic",
+      "declarations": [
+        "class:com.blueconic.BlueConicClient",
+        "instance:Lcom/blueconic/BlueConicClient;->initialize(Lcom/blueconic/impl/configuration/BlueConicConfiguration;Lcom/blueconic/Callback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.blueconic.impl.BlueConicClientImpl": "b61d471ea625dd8aeb1be05e6457baa86f8bad45e7ede8733f79109c9c238eec"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/blueconic/impl/BlueConicClientImpl;->addProfileValue(Ljava/lang/String;Ljava/lang/String;Lcom/blueconic/Callback;)V",
+              "Lcom/blueconic/impl/BlueConicClientImpl;->addProfileValues(Ljava/lang/String;Ljava/util/Collection;Lcom/blueconic/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.0.4": "1de78efcd97a2da0e8188e16648d183ad7f57721de9642f7c52ee1133447889c"
+      }
+    }
+  ]
+}

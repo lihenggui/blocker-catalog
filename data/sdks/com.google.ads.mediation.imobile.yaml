@@ -1,0 +1,27 @@
+id: com.google.ads.mediation.imobile
+name: i-mobile Google Mobile Ads Mediation Adapter
+category: advertising
+icon: icon/google-ads.svg
+website: https://developers.google.com/admob/android/mediation/imobile
+i18n:
+  en:
+    company: Google
+    description: The IMobile mediation adapter is a library that handles communication between the Google
+      Mobile Ads SDK and the IMobile SDK.
+  zh-CN:
+    company: 谷歌
+    description: IMobile 广告聚合适配器库，用于处理 Google Mobile Ads SDK 与 IMobile SDK 之间的通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.imobile.IMobileMediationAdapter
+variants:
+  standard:
+    sources:
+      com.google.ads.mediation:imobile:
+      - 2.3.2.5
+    allOf:
+    - class:com.google.ads.mediation.imobile.IMobileMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/imobile/IMobileSdkWrapper;->start(Ljava/lang/String;)V

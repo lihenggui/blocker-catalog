@@ -1,0 +1,29 @@
+id: com.engagelab.plugin.honor.th.push
+name: Honor Push
+category: push-notifications
+website: https://github.com/jpush/engagelab-docs
+i18n:
+  en:
+    company: Honor
+    description: Honor Push SDK packaged by EngageLab for Honor device push notification delivery.
+  zh-CN:
+    company: 荣耀
+    description: 由 EngageLab 封装分发的荣耀推送 SDK，用于荣耀设备的系统级推送通道。
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:honor-push:
+      - 8.0.12.307
+    allOf:
+    - class:com.hihonor.push.sdk.HonorPushClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hihonor/push/sdk/HonorPushClient;->init(Landroid/content/Context;Z)V
+  standard:
+    sources:
+      com.engagelab.plugin:honor_th_push:
+      - 5.0.1
+      com.umeng.umsdk:honor-push:
+      - 8.0.12.307
+    allOf:
+    - class:com.hihonor.push.sdk.HonorPushClient

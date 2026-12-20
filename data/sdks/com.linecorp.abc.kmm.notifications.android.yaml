@@ -1,0 +1,23 @@
+id: com.linecorp.abc.kmm.notifications.android
+name: LINE ABC Notifications
+category: push-notifications
+icon: icon/line.svg
+website: https://github.com/line/abc-kmm-notifications
+i18n:
+  en:
+    company: LINE Corporation
+    description: Remote Notification Manager for Kotlin Multiplatform Mobile iOS and android
+  zh-CN:
+    company: LINE
+    description: 适用于 Kotlin Multiplatform Mobile（iOS 和 Android）的远程通知管理器
+components:
+  com.linecorp.abc.notifications.service.ABCFirebaseMessagingService: null
+variants:
+  standard:
+    sources:
+      com.linecorp.abc:kmm-notifications-android:
+      - 0.4.2
+      com.linecorp.abc:kmm-notifications-android-debug:
+      - 0.4.2
+    allOf:
+    - class:com.linecorp.abc.notifications.ABCNotifications

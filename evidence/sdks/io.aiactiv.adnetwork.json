@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.aiactiv:adnetwork",
+      "namespace": "io.aiactiv.adnetwork",
+      "declarations": [
+        "class:io.aiactiv.adnetwork.ads.AdLoader",
+        "instance:Lio/aiactiv/adnetwork/internal/AiactivAdNetwork$Companion;->setup(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "instance:Lio/aiactiv/adnetwork/internal/AiactivAdNetwork$Companion;->setup(Landroid/content/Context;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "io.aiactiv.adnetwork.ads.AdViewController": "d392b26dd1b70a2787895d841409a1373e30286ede4c9df03e2a75c2f6a7c727"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/aiactiv/adnetwork/ads/AdViewController;->requestNativeAd(I[Lio/aiactiv/adnetwork/models/bid/Asset$Request;Lio/aiactiv/adnetwork/ads/AdRequest;Lio/aiactiv/adnetwork/ads/AdSize;Lkotlin/jvm/functions/Function1;)V",
+              "Lio/aiactiv/adnetwork/api/BidRequestApiClient;->nativeAdRequest([Lio/aiactiv/adnetwork/models/bid/Asset$Request;Lio/aiactiv/adnetwork/ads/AdRequest;)Lio/aiactiv/adnetwork/api/BidRequest;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.8.1": "3495cf05fca7d495602230ff4267fb18fceccd4cf3bdc9eb000b55a39b5c0d21"
+      }
+    }
+  ]
+}

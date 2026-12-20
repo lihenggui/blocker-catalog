@@ -1,0 +1,41 @@
+id: io.kontakt.mvn.sdk
+name: Kontakt.io SDK
+category: beacons
+v2RuleId: 89
+components:
+  com.kontakt.sdk.android.ble.service.BackgroundScanBroadcastReceiver: null
+variants:
+  init:
+    sources:
+      io.kontakt.mvn:sdk:
+      - 7.3.3
+    allOf:
+    - class:com.kontakt.sdk.android.common.KontaktSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kontakt/sdk/android/ble/manager/ProximityManagerImpl;->connect(Lcom/kontakt/sdk/android/ble/connection/OnServiceReadyListener;)V
+  standard:
+    sources:
+      io.kontakt.mvn:sdk:
+      - 7.2.10
+      - 7.2.11
+      - 7.2.12
+      - 7.2.13
+      - 7.2.14
+      - 7.2.15
+      - 7.2.16
+      - 7.2.17
+      - 7.2.18
+      - 7.2.19
+      - 7.2.20
+      - 7.2.21
+      - 7.2.22
+      - 7.2.23
+      - 7.2.7
+      - 7.2.7-beta03
+      - 7.2.8
+      - 7.2.9
+      - 7.3.0
+      - 7.3.3
+    allOf:
+    - class:com.kontakt.sdk.android.common.KontaktSDK

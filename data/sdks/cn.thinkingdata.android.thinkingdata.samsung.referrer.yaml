@@ -1,0 +1,23 @@
+id: cn.thinkingdata.android.thinkingdata.samsung.referrer
+name: Thinking Analytics Samsung Referrer
+category: analytics
+icon: icon/thinkingdata.svg
+website: https://github.com/ThinkingDataAnalytics/android-sdk
+i18n:
+  en:
+    company: ThinkingData
+    description: ThinkingAnalytics Android Install Referrer SDK FOR SAMSUNG
+  zh-CN:
+    company: 数数科技
+    description: 适用于三星（SAMSUNG）的 ThinkingAnalytics Android Install Referrer 安装归因 SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:cn.thinkingdata.samsung.SamsungPlatform
+variants:
+  standard:
+    sources:
+      cn.thinkingdata.android:thinkingdata-samsung-referrer:
+      - 1.0.0
+    allOf:
+    - class:cn.thinkingdata.samsung.SamsungReferrer

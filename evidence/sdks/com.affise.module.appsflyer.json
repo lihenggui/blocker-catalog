@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.affise:module-appsflyer",
+      "namespace": "com.affise.attribution.module.appsflyer",
+      "declarations": [
+        "class:com.affise.attribution.module.appsflyer.usecase.AppsFlyerUseCase"
+      ],
+      "behavior": {
+        "classes": {
+          "com.affise.attribution.module.appsflyer.usecase.AppsFlyerUseCaseImpl": "576b502edb153ed9e7d25f063686a3ac879a39bf5318d51057c91293b19a357c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/affise/attribution/module/appsflyer/usecase/AppsFlyerUseCaseImpl;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/affise/attribution/events/Event;->send()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.59": "badc050baddda4a2460baa0ad53e09be81f5d64232083612c5d334747e6faeef"
+      }
+    }
+  ]
+}

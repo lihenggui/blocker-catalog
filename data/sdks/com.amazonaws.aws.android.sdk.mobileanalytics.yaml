@@ -1,0 +1,38 @@
+id: com.amazonaws.aws.android.sdk.mobileanalytics
+name: Amazon Mobile Analytics
+category: analytics
+icon: icon/amazon.svg
+website: https://github.com/aws/aws-sdk-android
+i18n:
+  en:
+    company: Amazon
+    description: The AWS Android SDK for Amazon Mobile Analytics module holds the client classes that
+      are used for communicating with Amazon Mobile Analytics Service
+  zh-CN:
+    company: 亚马逊
+    description: AWS Android SDK 的 Amazon Mobile Analytics 模块，包含用于与 Amazon Mobile Analytics 服务通信的客户端类。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amazonaws.mobileconnectors.amazonmobileanalytics.internal.event.DefaultEventClient
+additionalPackages:
+- com.amazonaws.mobileconnectors.amazonmobileanalytics
+- com.amazonaws.mobileconnectors.amazonmobileanalytics.internal.event
+variants:
+  standard:
+    sources:
+      com.amazonaws:aws-android-sdk-mobileanalytics:
+      - 2.20.1
+    allOf:
+    - class:com.amazonaws.services.mobileanalytics.AmazonMobileAnalyticsClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsCallback;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsConfig;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsConfig;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsCallback;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;
+    - route: deferred
+      entryPoint: method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;

@@ -1,0 +1,26 @@
+id: io.adtrace.adtrace.android.samsung.referrer
+name: AdTrace Samsung Referrer Plugin
+category: attribution
+icon: icon/adtrace.svg
+website: https://github.com/adtrace/adtrace_sdk_android
+i18n:
+  en:
+    company: AdTrace
+    description: The Samsung Referrer plugin for AdTrace SDK Android
+  zh-CN:
+    company: AdTrace
+    description: AdTrace Android SDK 的 Samsung Referrer 插件
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.samsung.SamsungReferrerClient
+  - class:io.adtrace.sdk.samsung.Util
+variants:
+  standard:
+    sources:
+      io.adtrace:adtrace-android-samsung-referrer:
+      - 2.5.0
+      io.adtrace:android-sdk-plugin-samsung:
+      - 2.6.1
+    allOf:
+    - class:io.adtrace.sdk.samsung.AdTraceSamsungReferrer

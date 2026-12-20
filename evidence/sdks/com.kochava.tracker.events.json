@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.kochava.tracker:events",
+      "namespace": "com.kochava.tracker.events",
+      "declarations": [
+        "class:com.kochava.tracker.events.EventsApi",
+        "protected:Lcom/kochava/tracker/events/Events;->startModule(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kochava.tracker.events.Event": "0d5e37046b98d5090d443291390fcca166add6324db49ee18e035db027ce71e6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kochava/tracker/events/Event;->send()V",
+              "Lcom/kochava/tracker/events/EventsApi;->sendWithEvent(Lcom/kochava/tracker/events/EventApi;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.7.0": "9686d7f84d691cb5d7ba4c8c85f47608eaa01137fa150c77682e0ce64e53cab8"
+      }
+    }
+  ]
+}

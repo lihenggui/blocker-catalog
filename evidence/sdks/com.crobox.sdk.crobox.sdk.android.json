@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.crobox.sdk:crobox-sdk-android",
+      "namespace": "com.crobox.sdk",
+      "declarations": [
+        "class:com.crobox.sdk.core.Crobox",
+        "instance:Lcom/crobox/sdk/core/Crobox$Companion;->getInstance(Lcom/crobox/sdk/config/CroboxConfig;)Lcom/crobox/sdk/core/Crobox;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.crobox.sdk.core.Crobox": "7b9d9c08028dbb96297bad0a5a37b726b9a91275566f70e241716dacfe97378b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/crobox/sdk/core/Crobox;->addToCartEvent(Lcom/crobox/sdk/data/model/RequestQueryParams;Lcom/crobox/sdk/data/model/CartQueryParams;)V",
+              "Lcom/crobox/sdk/presenter/CroboxAPIPresenter;->event(Lcom/crobox/sdk/data/model/EventType;Lcom/crobox/sdk/data/model/RequestQueryParams;Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.10": "02d8741e5114f049a42b03612657ee2fca979b66c7d8f9560f1775d87c2329de"
+      }
+    }
+  ]
+}

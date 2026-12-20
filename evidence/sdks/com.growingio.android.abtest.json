@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.growingio.android:abtest",
+      "namespace": "com.growingio.android.abtest",
+      "declarations": [
+        "class:com.growingio.android.abtest.ABTestConfig"
+      ],
+      "behavior": {
+        "classes": {
+          "com.growingio.android.abtest.ABTestDataLoader$ABTestDataFetcher": "960fb3c79b72c97ed2dc07b06b743c0ebf2c58f7626ee75eaf2fdfdd12d0be2c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/growingio/android/abtest/ABTestDataLoader$ABTestDataFetcher;->sendAbTestTrackEvent(Lcom/growingio/android/sdk/track/middleware/abtest/ABExperiment;)V",
+              "Lcom/growingio/android/sdk/track/TrackMainThread;->trackMain()Lcom/growingio/android/sdk/track/TrackMainThread;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.4.3": "6a480e35f6f73ca0fef930df7f3109aa5f3cb70e948bbefe7a54e7fb60bf3044"
+      }
+    }
+  ]
+}

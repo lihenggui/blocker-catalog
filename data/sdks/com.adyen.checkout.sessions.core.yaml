@@ -1,0 +1,23 @@
+id: com.adyen.checkout.sessions.core
+name: Adyen Checkout Sessions
+category: payments
+icon: icon/adyen.svg
+website: https://github.com/Adyen/adyen-android
+i18n:
+  en:
+    company: Adyen
+    description: Core module for Adyen Checkout sessions.
+  zh-CN:
+    company: Adyen
+    description: Adyen Checkout 会话的核心模块。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.sessions.core.internal.SessionInteractor
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:sessions-core:
+      - 5.12.0
+    allOf:
+    - class:com.adyen.checkout.sessions.core.CheckoutSession

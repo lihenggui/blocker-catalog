@@ -1,0 +1,20 @@
+id: me.nathanfallet.digianalytics.digianalytics
+name: DigiAnalytics
+category: analytics
+website: https://github.com/GroupeMINASTE/DigiAnalytics
+i18n:
+  en:
+    description: Realtime web analytics with privacy and simplicity at its core.
+  zh-CN:
+    description: 以隐私与简洁为核心的实时网站分析工具。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:me.nathanfallet.digianalytics.DigiAnalytics
+variants:
+  standard:
+    sources:
+      me.nathanfallet.digianalytics:digianalytics:
+      - 1.0.1
+    allOf:
+    - class:me.nathanfallet.digianalytics.DigiAnalytics

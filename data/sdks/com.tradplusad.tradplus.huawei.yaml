@@ -1,0 +1,39 @@
+id: com.tradplusad.tradplus.huawei
+name: TradPlus Huawei Ads Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Huawei Ads.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 华为广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.huawei.HuaweiBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.huawei.HuaweiInterstitial
+variants:
+  api-b470fb346a:
+    sources:
+      com.tradplusad:tradplus-huawei-cn:
+      - 41.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.huawei.CustomController
+    - class:com.tradplus.ads.huawei.HuaweiInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/huawei/HuaweiInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V
+  standard:
+    sources:
+      com.tradplusad:tradplus-huawei:
+      - 41.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.huawei.HuaweiInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/huawei/HuaweiInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

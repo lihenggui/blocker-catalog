@@ -1,0 +1,386 @@
+{
+  "groups": [
+    {
+      "module": "com.urbanairship.android:urbanairship-core",
+      "namespace": "com.urbanairship",
+      "declarations": [
+        "class:com.urbanairship.AirshipInitializer",
+        "class:com.urbanairship.PrivacyManager",
+        "initializer:com.urbanairship.AirshipInitializer"
+      ],
+      "components": [
+        "component:activity:com.urbanairship.actions.RateAppActivity",
+        "component:activity:com.urbanairship.actions.WalletLoadingActivity",
+        "component:activity:com.urbanairship.google.PlayServicesErrorActivity",
+        "component:activity:com.urbanairship.permission.PermissionsActivity",
+        "component:activity:com.urbanairship.push.NotificationProxyActivity",
+        "component:receiver:com.urbanairship.locale.LocaleChangeReceiver",
+        "component:receiver:com.urbanairship.push.NotificationProxyReceiver"
+      ],
+      "versions": {
+        "19.9.1": "dc15d3b0d5cc71c321bdb1513f0a375ae9cec27295eed3b7766a4937d8bd13ab",
+        "20.10.0": "5be931170bb47dc61ef1255397cf84d405da4534b12261c966384bc1b1a4b6e3",
+        "20.10.1": "eb82460c09e9f4506bf03e139e4718b8f1bc712ab16f2a7f4a2bfc204d64bd0f",
+        "20.11.0": "93066a71153004994b2cd3e5f9b3a52d6daf717ba9077ca042a2a4788561181d",
+        "20.11.1": "35237f0ae9371d3ef857a7a99c513b8cf28c8d5a47dc18b96f761bd5b8b821db",
+        "20.12.0": "a684918269f1ae27ff5bd97eaf4b0587c167622e4da5e5c1fe1d5a0c803db13c",
+        "20.12.1": "c412734702ab80b1acbbf7eb02ebd11f205e06d9e824f731eae1794da0c7efdd",
+        "20.12.2": "01ded4c17f8328064110cfec6ae19aa02cf0b984936712cb07dc6cf2e9b5d9bf",
+        "20.7.1": "85b02481aef24c66372a135ffe6cad525d8be720132b2409839c9260b191f7e9",
+        "20.7.2": "9bf826af5fb898c693b6623aafb12cfa37da221a12b5e53682eed2b350ac8dd2",
+        "20.7.3": "91517f2c050ced77abd190a385007ca73410af6776daf3b9d3b86c467d45dd3c",
+        "20.7.4": "4f5b4fe21b4cd87ff09f40909b0a61f5585252a7b39d4d37bd19cea3c6590458",
+        "20.8.0": "4043205c4f35b1e45fe8f147330907bdee2dd86eb2dbbe64deade5c456e350e5",
+        "20.8.1": "82302425b697bb6b7268445818a7b3feb5f4254f84fda557767fcdbc5910df36",
+        "20.8.2": "768fdc00a955b4da8fa0fffc955fb9f35fb8962093fb1174586cf097d349e551",
+        "20.9.0": "ca3a23367f58bcf3c7fd263827de7b36b9e8a51fd89b718007684549a7db78bb",
+        "21.0.0": "21eccb547b2f6660aab8648a4e0032888ea61d4fec2d8aebce417af6a978f14a",
+        "21.0.1": "83fa8158abfab48eab938a71843aff2a4af9afb5da403cc988c7aa0ad69a487e",
+        "21.0.2": "1ca9def8459976c4e620f11562ac57a71c0b2a365ad3ed9729977f7e8935d170",
+        "21.0.3": "facf6686b01f72d0923498ba3e0362538ecd645505e0d4d8a678aa6571d8cbe8",
+        "21.1.0": "a2ab1223b707416fdf5bbea14639b34f8848e85af4230f0116523764d25ecb12"
+      },
+      "behaviorByVersion": {
+        "19.9.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "a227cb3217c1641586d180b07ba55da9c60ab4b3d084a880e49aaaec45e4d6c7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;)Z",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)Lcom/urbanairship/http/Response;"
+              ]
+            }
+          ]
+        },
+        "20.10.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.10.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.11.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.11.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.12.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.12.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.12.2": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.7.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "ae13fd346f4db281259199dcf0268c3d97154924f602d2252b9152b98ede3243"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.7.2": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "ae13fd346f4db281259199dcf0268c3d97154924f602d2252b9152b98ede3243"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.7.3": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "ae13fd346f4db281259199dcf0268c3d97154924f602d2252b9152b98ede3243"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.7.4": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "ae13fd346f4db281259199dcf0268c3d97154924f602d2252b9152b98ede3243"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.8.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.8.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.8.2": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "20.9.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "51d6c49620c7a4ed1cf7aea64f94be21cbc024ee7983b9139fa94087717112d2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "21.0.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "b4bc6f12cb5fdda0eb91197608a9f982758f479f12e85a3b1efe1803bd18dcd7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "21.0.1": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "b4bc6f12cb5fdda0eb91197608a9f982758f479f12e85a3b1efe1803bd18dcd7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "21.0.2": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "b4bc6f12cb5fdda0eb91197608a9f982758f479f12e85a3b1efe1803bd18dcd7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "21.0.3": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "b4bc6f12cb5fdda0eb91197608a9f982758f479f12e85a3b1efe1803bd18dcd7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "21.1.0": {
+          "classes": {
+            "com.urbanairship.analytics.data.EventManager": "b4bc6f12cb5fdda0eb91197608a9f982758f479f12e85a3b1efe1803bd18dcd7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.urbanairship.android:urbanairship-core",
+      "namespace": "com.urbanairship",
+      "declarations": [
+        "class:com.urbanairship.AirshipInitializer",
+        "class:com.urbanairship.PrivacyManager",
+        "initializer:com.urbanairship.AirshipInitializer",
+        "method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;)V",
+        "method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/Airship$OnReadyCallback;)V",
+        "method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;)V",
+        "method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;Lcom/urbanairship/Airship$OnReadyCallback;)V",
+        "method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;Lkotlin/jvm/functions/Function1;)V",
+        "method:Lcom/urbanairship/Autopilot;->automaticTakeOff(Landroid/content/Context;)V",
+        "method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;)V",
+        "method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;)V",
+        "method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;Lcom/urbanairship/UAirship$OnReadyCallback;)V",
+        "method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;Lcom/urbanairship/UAirship$OnReadyCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.urbanairship.actions.RateAppActivity",
+        "component:activity:com.urbanairship.actions.WalletLoadingActivity",
+        "component:activity:com.urbanairship.google.PlayServicesErrorActivity",
+        "component:activity:com.urbanairship.permission.PermissionsActivity",
+        "component:activity:com.urbanairship.push.NotificationProxyActivity",
+        "component:receiver:com.urbanairship.locale.LocaleChangeReceiver",
+        "component:receiver:com.urbanairship.push.NotificationProxyReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.urbanairship.analytics.data.EventManager": "a4d2cefe9d620db707b0d31d486583cce33ac4f3e9ade3f39396c24d6eec71ac"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/urbanairship/analytics/data/EventManager;->uploadEvents(Ljava/lang/String;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/urbanairship/analytics/data/EventApiClient;->sendEvents(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "21.3.0": "3959c593ad5dd0d783c0af7c7db9c2a2bddab1a2a46681516f91354afb634bfe"
+      }
+    }
+  ]
+}

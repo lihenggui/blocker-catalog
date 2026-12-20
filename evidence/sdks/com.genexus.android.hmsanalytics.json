@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.genexus.android:HMSAnalytics",
+      "namespace": "com.genexus.android.analytics.hms",
+      "declarations": [
+        "class:com.genexus.android.analytics.hms.HMSAnalyticsModule",
+        "instance:Lcom/genexus/android/analytics/hms/HMSAnalyticsModule;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.genexus.android.analytics.hms.HMSAnalyticsProvider": "49a85edebc5922224e32edd7a3320982482a05c4f68d58d2b4a43da2896032da"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/genexus/android/analytics/hms/HMSAnalyticsProvider;->lambda$logEvent$4(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/huawei/hms/analytics/HiAnalyticsInstance;->onEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.8": "9fbdc30ea81e02e9dc33e9d3572570078e48e2fd8631a540f1e07a38223c1f84"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+id: com.segment.analytics.android.integrations.countly
+name: Segment Countly Integration
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-android-integration-countly
+i18n:
+  en:
+    company: Twilio
+    description: Countly Integration for Segment Android Analytics
+  zh-CN:
+    company: Twilio
+    description: 用于 Segment Android 分析的 Countly 集成
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.countly.CountlyIntegration
+variants:
+  standard:
+    sources:
+      com.segment.analytics.android.integrations:countly:
+      - 1.1.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.countly.CountlyIntegration

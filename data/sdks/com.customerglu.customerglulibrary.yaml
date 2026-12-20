@@ -1,0 +1,63 @@
+id: com.customerglu.customerglulibrary
+name: CustomerGlu
+category: customer-engagement
+website: https://github.com/customerglu/CG-SDK-Android
+i18n:
+  en:
+    description: This project is for integration gamification and engagemnet in your app powered by customerglu.
+  zh-CN:
+    description: 用于在应用中集成由 CustomerGlu 提供的游戏化与用户互动功能的项目。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.customerglu.sdk.CustomerGlu
+components:
+  com.customerglu.sdk.clienttesting.ClientTestingPage: null
+  com.customerglu.sdk.entrypoints.CGPiPFullScreenActivity: null
+  com.customerglu.sdk.notification.AdPopup: null
+  com.customerglu.sdk.notification.BottomDialog: null
+  com.customerglu.sdk.notification.BottomSheet: null
+  com.customerglu.sdk.notification.MiddleDialog: null
+  com.customerglu.sdk.notification.NotificationWeb: null
+  com.customerglu.sdk.notification.TransparentToolTip: null
+variants:
+  standard:
+    sources:
+      com.customerglu:CustomerGluLibrary:
+      - 3.0.5
+      - 3.0.6
+      - 3.0.7
+      - 3.0.8
+      - 3.0.9
+      - 3.0.9-beta-1.0
+      - 3.1.0
+      - 3.1.1
+      - 3.1.2
+      - 4.1.0
+      - 4.1.1
+      - 4.1.2
+    allOf:
+    - class:com.customerglu.sdk.CustomerGlu
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;Ljava/lang/String;)V
+  standard-0a50751070:
+    sources:
+      com.customerglu.sdk:CustomerGluLibrary:
+      - 0.0.1
+      com.customerglu:CustomerGluLibrary:
+      - 2.5.6
+      - 2.5.7
+      - 2.5.8
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+      - 3.0.4
+    allOf:
+    - class:com.customerglu.sdk.CustomerGlu
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/customerglu/sdk/CustomerGlu;->initializeSdk(Landroid/content/Context;)V

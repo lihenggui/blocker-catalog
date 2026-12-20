@@ -1,0 +1,36 @@
+id: com.inmobi.swishfolder.analyticssdk
+name: Swish Analytics SDK
+category: analytics
+icon: icon/inmobi.svg
+website: https://www.inmobi.com
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Swish Folder analytics module for logging user engagement and content discovery
+      events.
+  zh-CN:
+    company: InMobi
+    description: InMobi Swish Folder 分析模块，用于记录用户互动与内容发现事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.inmobi.analyticssdk.analytics.internal.eventsync.network.EventSyncRequestManager
+components:
+  com.inmobi.analyticssdk.analytics.internal.eventsync.schedule.ScheduleRetryJob: null
+variants:
+  standard:
+    sources:
+      com.inmobi.swishfolder:analyticsSDK:
+      - 1.6.5.6
+      - 1.6.5.8
+      - 1.6.6.1
+      - 1.6.8
+      - 1.6.8.1
+      - 1.6.8.2
+      - 1.6.8.3
+      - 1.9.0.1
+    allOf:
+    - class:com.inmobi.analyticssdk.AnalyticsSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/analyticssdk/AnalyticsSDK$Companion;->build(Landroid/app/Application;Ljava/lang/String;IZZLjava/lang/String;Lcom/inmobi/analyticssdk/analytics/external/moengage/MoEngageNotification;)Lcom/inmobi/analyticssdk/AnalyticsSDK;

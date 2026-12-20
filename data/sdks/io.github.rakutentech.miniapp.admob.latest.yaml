@@ -1,0 +1,26 @@
+id: io.github.rakutentech.miniapp.admob.latest
+name: Rakuten Mini App AdMob
+category: advertising
+icon: icon/rakuten.svg
+website: https://rakutentech.github.io/android-miniapp
+i18n:
+  en:
+    company: Rakuten
+    description: MiniApp SDK for Android
+  zh-CN:
+    company: 乐天
+    description: 适用于 Android 的小程序（MiniApp）SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer$loadInterstitialAd$1
+- kind: ad-serving
+  allOf:
+  - class:com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer$loadRewardedAd$1
+variants:
+  standard:
+    sources:
+      io.github.rakutentech.miniapp:admob-latest:
+      - 5.7.2
+    allOf:
+    - class:com.rakuten.tech.mobile.miniapp.ads.AdMobDisplayer

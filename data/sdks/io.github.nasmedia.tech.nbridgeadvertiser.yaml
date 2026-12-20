@@ -1,0 +1,20 @@
+id: io.github.nasmedia.tech.nbridgeadvertiser
+name: NBridge Advertiser Tracker
+category: advertising
+website: https://github.com/Nasmedia-Tech/NBridgeAdvertiser
+i18n:
+  en:
+    description: NBridge Advertiser Android Library
+  zh-CN:
+    description: NBridge 广告主 Android 依赖库
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.nasmedia.nbridge.advertiser.d
+variants:
+  standard:
+    sources:
+      io.github.nasmedia-tech:nbridgeadvertiser:
+      - 0.0.3
+    allOf:
+    - class:com.nasmedia.nbridge.advertiser.NBTracker

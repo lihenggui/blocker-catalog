@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:gam-adapter",
+      "namespace": "org.bidon.gam",
+      "declarations": [
+        "class:org.bidon.gam.GamAdapter",
+        "instance:Lorg/bidon/gam/GamAdapter;->init(Landroid/content/Context;Lorg/bidon/gam/GamInitParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.gam.impl.GamBannerImpl": "47f2b9613bd57a59a2ab1a61419eb8a7a9e1e444a9d34b7e4b66706f4f434248"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/gam/impl/GamBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/gam/impl/GamBannerImpl;->load$lambda$1(Lorg/bidon/gam/GamBannerAuctionParams;Lorg/bidon/gam/impl/GamBannerImpl;Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "25.5.0.0": "d881f9ca08581f03566d7ef4e22b84ccca68f5feab75a52ff29e5db777588cb5"
+      }
+    }
+  ]
+}

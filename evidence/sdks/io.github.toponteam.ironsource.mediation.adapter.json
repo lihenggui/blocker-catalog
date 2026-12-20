@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.toponteam:ironsource-mediation-adapter",
+      "namespace": "com.ironsource.adapters.custom.topon",
+      "declarations": [
+        "class:com.ironsource.adapters.custom.topon.TopOnCustomAdapter",
+        "instance:Lcom/ironsource/adapters/custom/topon/TopOnCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.topon.TopOnCustomBanner": "d30c3bbddf4a378a2e44de44586a0234b163142ee91036f46ebc7a3400edcbcd"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/topon/TopOnCustomBanner;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/app/Activity;Lcom/ironsource/mediationsdk/ISBannerSize;Lcom/ironsource/mediationsdk/adunit/adapter/listener/BannerAdListener;)V",
+              "Lcom/anythink/banner/api/ATBannerView;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.5": "c4c4a1acad1279bb649d8f8c4fe30b3944535988341f40e97037204276300c1a"
+      }
+    }
+  ]
+}

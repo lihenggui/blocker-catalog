@@ -1,0 +1,76 @@
+id: com.github.usercare.usercaresdk
+name: UserCare
+category: customer-support
+website: https://github.com/manage/android-manage-sdk
+i18n:
+  en:
+    company: UserCare
+    description: UserCare Android SDK for embedding in-app customer support and user engagement tools.
+  zh-CN:
+    company: UserCare
+    description: UserCare Android SDK，用于在应用内集成客户支持与用户互动服务。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.usercare.events.EventsTracker
+components:
+  com.usercare.activities.LandingPageActivity: null
+  com.usercare.activities.VipLoungeActivity: null
+  com.usercare.cache.UserCareCacheService: null
+  com.usercare.faq.activities.FaqActivity: null
+  com.usercare.faq.activities.FaqDetailsActivity: null
+  com.usercare.messaging.MessagingActivity: null
+  com.usercare.network.filetransport.FileTransportService: null
+  com.usercare.system.AppKillerWatchDog: null
+  com.usercare.tickets.MyTicketsActivity: null
+  com.usercare.tickets.MyTicketsDetailsActivity: null
+variants:
+  standard:
+    sources:
+      com.github.usercare:usercaresdk:
+      - 1.0.11
+      - 1.0.11.1
+      - 1.0.12
+      - 1.0.12.1
+      - 1.0.12.2
+      - 1.0.13
+      - 1.0.14
+      - 1.0.14.1
+      - 1.0.14.2
+      - 1.0.15
+      - 1.0.16
+      - 1.0.16.1
+      - 1.0.16.2
+      - 1.0.16.3
+      - 1.0.16.4
+      - 1.0.17
+      - 1.0.18
+      - 1.0.19
+      - 1.0.19.1
+    allOf:
+    - class:com.usercare.UserCare
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/usercare/UserCare;->init(Landroid/app/Application;)Lcom/usercare/UserCare;
+    - route: explicit
+      entryPoint: method:Lcom/usercare/UserCare;->init(Landroid/app/Application;Lcom/usercare/system/Configuration;)Lcom/usercare/UserCare;
+  standard-02258ddb56:
+    sources:
+      com.github.usercare:usercaresdk:
+      - 1.0.10
+    allOf:
+    - class:com.usercare.UserCare
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/usercare/UserCare;->init(Landroid/app/Application;)Lcom/usercare/UserCare;
+    - route: explicit
+      entryPoint: method:Lcom/usercare/UserCare;->init(Landroid/app/Application;Lcom/usercare/utils/Configuration;)Lcom/usercare/UserCare;
+  standard-9646dee5cc:
+    sources:
+      com.github.usercare:com.usercare:
+      - 1.0.7
+    allOf:
+    - class:com.usercare.UserCare
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/usercare/UserCare;->init(Landroid/app/Application;)Lcom/usercare/UserCare;

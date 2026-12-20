@@ -1,0 +1,24 @@
+id: com.tradplusad.tradplus.google.ima
+name: TradPlus Google IMA Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Google Interactive
+      Media Ads (IMA).
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Google 交互式媒体广告（IMA）。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tradplus.ads.googleima.GoogleMediaVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-google-ima:
+      - 48.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.googleima.GoogleVideoAdPlayerAdapter

@@ -1,0 +1,22 @@
+id: com.tencent.testaar.meizu
+name: Tencent IMSDK Meizu Push
+category: push-notifications
+website: https://github.com/tencentyun/TIMSDK
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Cloud Chat (TIMPush) vendor push adapter routing offline notifications via Meizu
+      Flyme Push.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯云即时通信（TIMPush）厂商推送适配器，用于通过魅族推送通道下发离线通知。
+components:
+  com.tencent.timpush.meizu.MeiZuPushReceiver: null
+  com.tencent.timpush.meizu.TIMMeiZuService: null
+variants:
+  standard:
+    sources:
+      com.tencent.testaar:meizu:
+      - 1.1.0
+    allOf:
+    - class:com.tencent.timpush.meizu.TIMMeiZuService

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:applovin-mediation",
+      "namespace": "com.consoliads.mediation.applovin",
+      "declarations": [
+        "class:com.consoliads.mediation.applovin.CAAppLovin",
+        "instance:Lcom/consoliads/mediation/applovin/CAAppLovin;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.applovin.CAAppLovinBannerAd": "606eb4da93e65d3dcc810d93cda98aa610fb71be801e3e3bdf1905a42a7ca0a1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/applovin/CAAppLovinBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/applovin/adview/AppLovinAdView;->loadNextAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "11.4.6_v13_1.0": "3786870423d8e06b68cb5f68c1dec2c8b71387080917ee0e3688392cb58dddc7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+id: io.github.go.acoustic.acoustic.mobile.push.android.sdk
+name: Acoustic Mobile Push
+category: push-notifications
+v2RuleId: 429
+components:
+  co.acoustic.mobile.push.sdk.attributes.AttributesQueueConsumer: null
+  co.acoustic.mobile.push.sdk.beacons.BeaconsVerifier: null
+  co.acoustic.mobile.push.sdk.beacons.MceBluetoothScanner: null
+  co.acoustic.mobile.push.sdk.db.Provider: null
+  co.acoustic.mobile.push.sdk.events.EventsAlarmListener: null
+  co.acoustic.mobile.push.sdk.job.MceJobService: null
+  co.acoustic.mobile.push.sdk.location.GeofenceBroadcastReceiver: null
+  co.acoustic.mobile.push.sdk.location.LocationBroadcastReceiver: null
+  co.acoustic.mobile.push.sdk.location.LocationEventsIntentService: null
+  co.acoustic.mobile.push.sdk.location.LocationRetrieveService: null
+  co.acoustic.mobile.push.sdk.location.LocationSyncAlarmListener: null
+  co.acoustic.mobile.push.sdk.location.LocationUpdateCaller:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: An Acoustic receiver used by the SDK's location-update flow.
+        disableEffect: Disabling it may prevent the SDK from scheduling location updates through this
+          receiver.
+      zh-CN:
+        description: 供 Acoustic 定位更新流程使用的广播接收器。
+        disableEffect: 禁用后，SDK 可能无法通过此接收器安排定位更新。
+  co.acoustic.mobile.push.sdk.messaging.fcm.FcmMessagingService: null
+  co.acoustic.mobile.push.sdk.notification.NotifActionReceiver: null
+  co.acoustic.mobile.push.sdk.notification.NotificationProcessingActivity: null
+  co.acoustic.mobile.push.sdk.registration.PhoneHomeIntentService: null
+  co.acoustic.mobile.push.sdk.registration.RegistrationIntentService: null
+  co.acoustic.mobile.push.sdk.wi.AlarmReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.go-acoustic:acoustic-mobile-push-android-sdk:
+      - 3.10.111
+      - 3.10.111-beta
+      - 3.10.112-beta
+      - 3.10.113-beta
+      - 3.10.114-beta
+      - 3.10.115-beta
+      - 3.10.116
+      - 3.10.116-beta
+      - 3.10.117-beta
+      - 3.10.118-beta
+      - 3.10.119
+      - 3.10.119-beta
+      - 3.10.120-beta
+      - 3.10.121-beta
+      - 3.10.122
+      - 3.10.122-beta
+      - 3.10.123-beta
+      - 3.10.126
+      - 3.10.126-beta
+      - 3.10.62
+      - 3.11.3
+    allOf:
+    - class:co.acoustic.mobile.push.sdk.api.MceSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/acoustic/mobile/push/sdk/api/MceApplication;->init(Landroid/app/Application;Lco/acoustic/mobile/push/sdk/api/MceSdkConfiguration;Lco/acoustic/mobile/push/sdk/api/SdkInitLifecycleCallbacks;)V
+    - route: explicit
+      entryPoint: method:Lco/acoustic/mobile/push/sdk/api/MceSdk;->startSdk(Landroid/content/Context;)V

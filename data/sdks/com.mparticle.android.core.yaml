@@ -1,0 +1,23 @@
+id: com.mparticle.android.core
+name: mParticle Android Core
+category: analytics
+v2RuleId: 52
+variants:
+  api-92c1888244:
+    sources:
+      ly.iterative.mparticle:android-core:
+      - 5.14.12
+    allOf:
+    - class:com.mparticle.MParticle
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mparticle/MParticle;->start(Lcom/mparticle/MParticleOptions;)V
+  standard:
+    sources:
+      com.mparticle:android-core:
+      - 5.70.2
+    allOf:
+    - class:com.mparticle.WrapperSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mparticle/MParticle;->start(Lcom/mparticle/MParticleOptions;)V

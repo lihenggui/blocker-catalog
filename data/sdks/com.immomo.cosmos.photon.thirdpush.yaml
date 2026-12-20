@@ -1,0 +1,20 @@
+id: com.immomo.cosmos.photon.thirdpush
+name: Cosmos Third Party Push Adapter
+category: push-notifications
+website: https://github.com/cosmos33/MMVideoSDK-Android
+i18n:
+  en:
+    company: Momo
+    description: Momo Cosmos Photon third-party push aggregation module unifying OEM and FCM push channels.
+  zh-CN:
+    company: 陌陌
+    description: 陌陌 Cosmos Photon 第三方推送聚合模块，用于统一接入各厂商及 FCM 推送通道。
+variants:
+  standard:
+    sources:
+      com.immomo.cosmos.photon:thirdpush:
+      - 2.6_112001_tt
+      com.immomo.cosmos.photon:thirdpush-hw:
+      - 1.1.5_061601
+    allOf:
+    - class:com.cosmos.photon.push.thirdparty.ThirdPushManager

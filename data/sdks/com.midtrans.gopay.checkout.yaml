@@ -1,0 +1,44 @@
+id: com.midtrans.gopay.checkout
+name: GoPay Checkout
+category: payments
+website: https://source.golabs.io/go-merchants/payment-sdk/gopay-checkout-android-sdk
+i18n:
+  en:
+    description: Android SDK for integrating with Gopay
+  zh-CN:
+    description: 用于集成 Gopay 的 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.midtrans.sdk.gopaycheckout.analytics.AnalyticsTracker
+components:
+  com.midtrans.sdk.gopaycheckout.core.web.GoPayCheckoutWebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.midtrans:gopay-checkout:
+      - 0.1.0
+      - 0.1.1
+      - 0.1.3
+    allOf:
+    - class:com.midtrans.sdk.gopaycheckout.core.web.GoPayCheckoutWebViewActivity
+  standard-f0268a3cf5:
+    sources:
+      com.midtrans:gopay-checkout:
+      - 0.1.4
+      - 0.1.5
+      - 0.1.6
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3-RC01
+      - 1.0.4
+      - 1.0.5
+      - 1.1.0
+      - 1.2.0
+      - 1.3.0
+    allOf:
+    - class:com.midtrans.sdk.gopaycheckout.core.web.GoPayCheckoutWebViewActivity
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/midtrans/sdk/gopaycheckout/core/GoPayCheckoutClient;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V

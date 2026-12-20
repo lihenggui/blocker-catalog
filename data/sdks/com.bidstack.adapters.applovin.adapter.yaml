@@ -1,0 +1,25 @@
+id: com.bidstack.adapters.applovin.adapter
+name: Bidstack AppLovin Adapter
+category: advertising
+website: https://www.bidstack.com/
+i18n:
+  en:
+    company: Bidstack
+    description: Bidstack mediation adapter connecting AppLovin MAX with Bidstack mobile ad demand.
+  zh-CN:
+    company: Bidstack
+    description: Bidstack 广告聚合适配器，用于将 AppLovin MAX 对接至 Bidstack 广告源。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bidstack.adapter.BidstackMediationAdapter
+variants:
+  standard:
+    sources:
+      com.bidstack.adapters:applovin-adapter:
+      - 2.5.0
+    allOf:
+    - class:com.bidstack.adapter.BidstackMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/bidstack/adapter/BidstackMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

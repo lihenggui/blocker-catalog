@@ -1,0 +1,13 @@
+id: com.segment.analytics.kotlin.destinations.analytics.kotlin.engage
+name: Segment Engage
+category: messaging
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:analytics-kotlin-engage:
+      - 1.0.0
+      com.segment.analytics.kotlin.destinations:engage:
+      - 1.0.3
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.engage.TwilioEngage

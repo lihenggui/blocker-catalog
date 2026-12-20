@@ -1,0 +1,30 @@
+id: io.heap.autocapture.heap.autocapture.notification
+name: Heap Notification Autocapture
+category: analytics
+icon: icon/heap.svg
+website: https://heap.io
+i18n:
+  en:
+    company: Heap
+    description: Heap SDK for Android notification autocapture
+  zh-CN:
+    company: Heap
+    description: Android 通知自动埋点采样的 Heap SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.heap.autocapture.notification.NotificationAutocaptureSource
+variants:
+  standard:
+    sources:
+      io.heap.autocapture:heap-autocapture-notification:
+      - 0.8.3
+    allOf:
+    - class:io.heap.autocapture.notification.NotificationAutocaptureSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register()V
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register(Z)V
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register(ZZ)V

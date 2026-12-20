@@ -1,0 +1,330 @@
+{
+  "groups": [
+    {
+      "module": "com.dataroid.android:sdk.core",
+      "namespace": "com.commencis.appconnect.sdk",
+      "declarations": [
+        "class:com.commencis.appconnect.sdk.core.AppConnectCore",
+        "instance:Lcom/commencis/appconnect/sdk/AppConnect$Builder;->build()Lcom/commencis/appconnect/sdk/AppConnect;"
+      ],
+      "components": [
+        "component:activity:com.commencis.appconnect.sdk.iamessaging.InAppMessageActivity",
+        "component:activity:com.commencis.appconnect.sdk.iamessaging.InAppMessageCustomActivity",
+        "component:activity:com.commencis.appconnect.sdk.notifications.NotificationTrampolineActivity",
+        "component:receiver:com.commencis.appconnect.sdk.boot.BootCompleteReceiver",
+        "component:receiver:com.commencis.appconnect.sdk.location.AppConnectGeofenceBroadcastReceiver",
+        "component:receiver:com.commencis.appconnect.sdk.location.AppConnectLocationChangeBroadcastReceiver",
+        "component:receiver:com.commencis.appconnect.sdk.notifications.AppConnectNotificationReceiver"
+      ],
+      "versions": {
+        "3.10.1": "0c1f75ab645a5a4d640091be6392efaa67af899fa713c149887bb1cb3518e522",
+        "3.9.0": "61fe62f07f9b487819a9ca6c3bbefe5e898e1e51d9d4e7d59b9dd2f4542aa5d9",
+        "3.9.1": "c632a50b8ab567bcf38e9f812983a3798e3519e09bb658048db27c63b910144b"
+      },
+      "behaviorByVersion": {
+        "3.10.1": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "b8b0979b82184f990803c377605f4ba036483aa16d7a0de862627e2b4b5a6567"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.9.0": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "860a5091bac41c5e5faaff5dc06bff41fecda5430dd2f4b57c0265817bea64a3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.9.1": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "b8d2fef39a95b850f4d939491dcd99c8fbc61908c93a9e8f23f5e8d9133a3cfd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.dataroid.android:sdk.core",
+      "namespace": "com.commencis.appconnect.sdk",
+      "declarations": [
+        "class:com.commencis.appconnect.sdk.core.AppConnectCore",
+        "instance:Lcom/commencis/appconnect/sdk/AppConnect$Builder;->build()Lcom/commencis/appconnect/sdk/AppConnect;"
+      ],
+      "components": [
+        "component:activity:com.commencis.appconnect.sdk.iamessaging.InAppMessageActivity",
+        "component:activity:com.commencis.appconnect.sdk.iamessaging.InAppMessageCustomActivity",
+        "component:activity:com.commencis.appconnect.sdk.notifications.NotificationTrampolineActivity",
+        "component:receiver:com.commencis.appconnect.sdk.location.AppConnectGeofenceBroadcastReceiver",
+        "component:receiver:com.commencis.appconnect.sdk.location.AppConnectLocationChangeBroadcastReceiver",
+        "component:receiver:com.commencis.appconnect.sdk.notifications.AppConnectNotificationReceiver"
+      ],
+      "versions": {
+        "3.11.0": "afe0beb3ea7b9398793c0205031e0aeaaca1f2a3e068eb9863882b3d193d6e91",
+        "3.13.2": "9a595e0329a641757906b110ba3b2db5a144e661ff01c108d736f27c5b2c516a",
+        "3.13.3": "148692436870733f54264b3d33845783bdb05d9af0d266fc4d408eacc5ecb0e7",
+        "3.13.4": "c92d43d44fc04a47cdd31dd2d2bb067826cc5f080ef693719703827959b4af6c",
+        "3.13.5": "528c2c9dc1794990ac0b83e633f238c41c750ab51d0eeb0dc7890bf5b3f28345",
+        "3.13.6": "d81b0ee712662771251a7778722faead9fbdbee9661a71d96c59774801a51972",
+        "3.13.7": "d7f868d0ffd4c4de67e515e594e357180691367d614c378e3443559ff5df3fe7",
+        "3.13.8": "286e87ef80cc77104957ce39c281fc63948d5f711311ad59b1da8743bf77aced",
+        "3.13.9": "3243650590ccc86bc1aab8dab149cf905141d8501a94e4372ef5a13a9f496350",
+        "3.14.0": "1ae1168065c54017fb167df81360d10abc10aca46039eae6f55a2077a2213390",
+        "3.14.1": "81b5322ecd3720ea5af622fecf8df24b2121917402cbcd415eee0ccc11c015a7",
+        "3.14.2": "dc9cc77770501a3e6346de3434c5cb33eebf180f917f3767a74dbd269cffeb5e",
+        "3.14.3": "8796164c3fcb621a18671219cc9ed89ad38df8b251c7eb4769cd4940298118c5",
+        "3.14.4": "d877a5286402535d734ce77751b0089faeca4c1befce0b7276e0e77bc69ae066",
+        "3.15.0": "35942b4ecfa6a7ed7393aa885aa394d53460ff362ed088e85b3657cf6406b29f",
+        "3.15.1": "3d028f7911e920ea3390b8c1c22bfa56867244f7070d5492a6e9a8c0f864059f"
+      },
+      "behaviorByVersion": {
+        "3.11.0": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "87a736fb5b35f136142cd9b93a011b23f392b22869d860311873dc1dc1b02f83"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.2": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "42ab51e6022d407515842efe5a5f3efd770fd0d702a7b34fb2826352b0c8e3c9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.3": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "a5751c3025b9865022d537c9cfe8cae4b640c2de198461485c2df878d131c3a5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.4": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "1b7208a71f44c7085a2237bb15936b36d19a54ef33d990dd41ab551aab20a53b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.5": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "5d5a600edef4e128efeea2efe3442fbf4943296923e08a8e7b488189b18b4b6c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.6": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "be0d25e87b86ec2f0e7d824cae7d5750935b378cf0c69dc96296c32ac3921fd8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.7": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "fd72f8c3d1cfdf7d56b681291d81ae2c332bf675d086e6109f641ca8b507894f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.8": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "5ccf3e48684f7668950a2d17c30afefb0983d5590a7e0afbee003190757cf2ca"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.9": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "9efb535bfa67da61f8af44ba4f0bad755e8e40b47c75e7a58e95be6b95da8aec"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.0": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "3bfcf87be26e58d8c79ac02f7517944b9a5469a6c0e8b414b6fa6c216e58db16"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.1": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "ccf059d1b8de184deee713d5714fb24e186d49242ce18d0260ad37cdfde38088"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.2": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "fa340b96bbb0ad50f143eca7f5424946e7fe4e1dee90be396d0f84c8c749769a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.3": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "0c2da96e9be534535668be5ea288e45680fed965df365da4617161873f8d4221"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.4": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "c92692597140f36d5d9d00bbcf3074c53a434cf124b97aeb485947fc970c03b2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.15.0": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "901d250ecdb3d8187fb027fb63f3afbe5e3e2e09f69c9f1ca22190a994ab614b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        },
+        "3.15.1": {
+          "classes": {
+            "com.commencis.appconnect.sdk.AppConnectInternal": "cf0f8d3ed4d10cad835edc84a86e871457090bf65e608290e98c4a6a17caf431"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/commencis/appconnect/sdk/AppConnectInternal;->dispatchTouchEvent(Landroid/app/Activity;Landroid/view/MotionEvent;)V",
+                "Lcom/commencis/appconnect/sdk/autocollect/AutoCaptureClient;->decorateDispatchTouchEvents(Landroid/app/Activity;Landroid/view/MotionEvent;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

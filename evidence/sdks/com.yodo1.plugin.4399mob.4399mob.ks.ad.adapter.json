@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-ks-ad-adapter",
+      "namespace": "com.windmill.kuaishou",
+      "declarations": [
+        "class:com.windmill.kuaishou.KuaiShouNIAdapter",
+        "instance:Lcom/windmill/kuaishou/KuaiShouAdapterProxy;->initializeADN(Landroid/content/Context;Ljava/util/Map;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.windmill.kuaishou.KuaiShouNIAdapter": "1de92bdfffbdd5f556cf1abe27037b1aad8f4de2ee08ab253c6e0d473abedfa9",
+          "com.windmill.kuaishou.KuaiShouNSAdapter": "c9fd162588f290180dd5293b83712af0d0ea78e399990447cb175df8cb72961a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/kuaishou/KuaiShouNIAdapter;->loadAd(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadNativeAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$NativeAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/kuaishou/KuaiShouNSAdapter;->loadAd(Landroid/app/Activity;Landroid/view/ViewGroup;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadNativeAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$NativeAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.3.55.2": "d7f0c08a05d3ec8125dafc50513e411dafeea513afd6277efe060b5098cc2cf5"
+      }
+    }
+  ]
+}

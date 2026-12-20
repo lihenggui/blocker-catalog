@@ -1,0 +1,30 @@
+id: com.yodo1.plugin.4399mob.4399mob.gdt.ad.adapter
+name: Tencent Ads Mediation Adapter
+category: advertising
+icon: icon/yodo1.svg
+website: https://developers.yodo1.com
+i18n:
+  en:
+    company: Yodo1
+    description: 4399Mob mediation adapter packaged by Yodo1 MAS connecting 4399Mob ad mediation with
+      Tencent Ads (GDT).
+  zh-CN:
+    company: 游道易
+    description: 由游道易 Yodo1 MAS 封装的 4399Mob 广告聚合适配器，用于对接腾讯优量汇广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.gdt.GDTBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.windmill.gdt.GDTRewardVideoAdapter
+variants:
+  standard:
+    sources:
+      com.yodo1.plugin.4399mob:4399mob-gdt-ad-adapter:
+      - 4.542.1412
+    allOf:
+    - class:com.windmill.gdt.GDTNIAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/windmill/gdt/GDTAdapterProxy;->initializeADN(Landroid/content/Context;Ljava/util/Map;)V

@@ -1,0 +1,422 @@
+{
+  "groups": [
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.ActiveCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.ActiveUnifiedCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.ContextualActivity",
+        "component:activity:ly.warp.sdk.activities.CouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.CouponShareActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsetInfoActivity",
+        "component:activity:ly.warp.sdk.activities.GiftsForYouActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyHistoryActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyMarketAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.MoreForYouActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsHuaweiActivity",
+        "component:activity:ly.warp.sdk.activities.TelcoActivity",
+        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.BluetoothStateChangeReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "0eec4230cd5db12a1ea45f66b53b4c26560dda6982be7e2349f17df142e1071e",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": "b047c0865ee365ad9f4bb499fb6da7629c8affd4013e03ed782dd171e7819208"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker;->trackCampaignClick(Lly/warp/sdk/io/models/Campaign;)V",
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker$TrackCampaignsTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.4r35": "77dc7b28b59b43c6a8e0d701f980e6a8c8c3c80ea1c13eb4166d9c8bb8c28a6d",
+        "4.5.5.4r36": "19f34645bdeab3dca54df161229e54698a5dd12bb634ae342feceeda80ce43b1",
+        "4.5.5.4r37": "7492bb1aada9c0be0006e0ed31a6547eecf9b177709844f92da3103e7777f7d1",
+        "4.5.5.4r38": "b26a5af8c5aab43383eb85160c6d33a363eb0db258888058134a2a0940c2c71e",
+        "4.5.5.4r39": "b3566a12492586c778f0048a8f6d624508acdc0ea2770f905c193e8998c60f27"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.ActiveCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.ActiveUnifiedCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.ContextualActivity",
+        "component:activity:ly.warp.sdk.activities.CouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.CouponShareActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsetInfoActivity",
+        "component:activity:ly.warp.sdk.activities.GiftsForYouActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyHistoryActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyMarketAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.MarketPassActivity",
+        "component:activity:ly.warp.sdk.activities.MarketPassInfoActivity",
+        "component:activity:ly.warp.sdk.activities.MoreForYouActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsHuaweiActivity",
+        "component:activity:ly.warp.sdk.activities.TelcoActivity",
+        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "0eec4230cd5db12a1ea45f66b53b4c26560dda6982be7e2349f17df142e1071e",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": "b047c0865ee365ad9f4bb499fb6da7629c8affd4013e03ed782dd171e7819208"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker;->trackCampaignClick(Lly/warp/sdk/io/models/Campaign;)V",
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker$TrackCampaignsTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.4r40": "aec8585edce3e2320f728ee1be503d6312f4fb3980c8d0eb603c2704c62f2084"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.ActiveCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.ActiveUnifiedCouponsActivity",
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.ContextualActivity",
+        "component:activity:ly.warp.sdk.activities.CouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.CouponShareActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsetInfoActivity",
+        "component:activity:ly.warp.sdk.activities.GiftsForYouActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyHistoryActivity",
+        "component:activity:ly.warp.sdk.activities.LoyaltyMarketAnalysisActivity",
+        "component:activity:ly.warp.sdk.activities.MarketPassActivity",
+        "component:activity:ly.warp.sdk.activities.MarketPassInfoActivity",
+        "component:activity:ly.warp.sdk.activities.MoreForYouActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsHuaweiActivity",
+        "component:activity:ly.warp.sdk.activities.TelcoActivity",
+        "component:activity:ly.warp.sdk.activities.UnifiedCouponInfoActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.BluetoothStateChangeReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "0eec4230cd5db12a1ea45f66b53b4c26560dda6982be7e2349f17df142e1071e",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": "b047c0865ee365ad9f4bb499fb6da7629c8affd4013e03ed782dd171e7819208"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker;->trackCampaignClick(Lly/warp/sdk/io/models/Campaign;)V",
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker$TrackCampaignsTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.4r41": "71353ba5e4b00a84437480cd339cddf8870f4f615e044677cdabd31d8dd0ae68",
+        "4.5.5.4r42": "e6c03cd978917362fe3fbd8bb06c4fba83f6ac67878c267da73c566594b72d8d",
+        "4.5.5.4r43": "90de35a04771ce8ec09abb1615129f81cffddcd4ec1e7e6832d919ab538dde5a",
+        "4.5.5.4r47": "880572e1ba075e833eb3aefbda1106012b3438a647be4ed3904830c73689fd92",
+        "4.5.5.4r48": "b04ffbcb229db75a6c44aa460009c06fbc8f668eee0c577c0484f3589a1e56cd",
+        "4.5.5.4r49": "00b7f499e80dea39fd598a9162f2e03312751ec2c13544adbb2d7ae8b6777335"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "3c1d83d9d15f94029f44e33768805b31a6b6e1a568b4cfdc2661a73f00b074d0",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.4r46": "8fb8df6bcefb1252a5d388b798d21de7e89a98629a984b56b91089edf80785be"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:receiver:ly.warp.sdk.receivers.BluetoothStateChangeReceiver",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.WarplyInAppNotificationReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.FCMBaseMessagingService",
+        "component:service:ly.warp.sdk.services.HMSBaseMessagingService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarpInAppNotificationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "fca1d96f6a9c1cff15aaa22de6742efa6152e7c7c830a279a07561a98006c174",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": "b047c0865ee365ad9f4bb499fb6da7629c8affd4013e03ed782dd171e7819208"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker;->trackCampaignClick(Lly/warp/sdk/io/models/Campaign;)V",
+              "Lly/warp/sdk/views/adapters/mix/CampaignsMixTracker$TrackCampaignsTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.5": "196f876cb14f133ef767ddcd51bbc69accbdca411f515a2974c4a8c586b7fe7f",
+        "4.5.5.6": "bc157c603051e353b54dc11b0cbd2213ef1df912542365722c9aff2633307b7d"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.HomeActivity",
+        "component:activity:ly.warp.sdk.activities.ProfileActivity",
+        "component:activity:ly.warp.sdk.activities.SingleCouponActivity",
+        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:provider:ly.warp.sdk.utils.WarplyProvider",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "3c1d83d9d15f94029f44e33768805b31a6b6e1a568b4cfdc2661a73f00b074d0",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.6deh4": "c76626c0353aec2361718b78f1ffb176c1749eabf180e77e67ad2bc7aa6bcaa8"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsActivity",
+        "component:activity:ly.warp.sdk.activities.HomeActivity",
+        "component:activity:ly.warp.sdk.activities.ProfileActivity",
+        "component:activity:ly.warp.sdk.activities.SingleCouponActivity",
+        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:provider:ly.warp.sdk.utils.WarplyProvider",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "3c1d83d9d15f94029f44e33768805b31a6b6e1a568b4cfdc2661a73f00b074d0",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.6deh5": "469d31c469bb609b29a21f84c206529dc0cd13579273e38baa036e899b1b7352"
+      }
+    },
+    {
+      "module": "ly.warp:warply-android-sdk",
+      "namespace": "ly.warp.sdk",
+      "declarations": [
+        "class:ly.warp.sdk.Warply",
+        "class:ly.warp.sdk.utils.managers.WarplyManager",
+        "class:ly.warp.sdk.utils.managers.WarplySessionManager",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->init()V",
+        "instance:Lly/warp/sdk/utils/WarplyInitializer;->start()V"
+      ],
+      "components": [
+        "component:activity:ly.warp.sdk.activities.BaseFragmentActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsActivity",
+        "component:activity:ly.warp.sdk.activities.CouponsetsActivity",
+        "component:activity:ly.warp.sdk.activities.HomeActivity",
+        "component:activity:ly.warp.sdk.activities.ProfileActivity",
+        "component:activity:ly.warp.sdk.activities.ShopsActivity",
+        "component:activity:ly.warp.sdk.activities.SingleCouponActivity",
+        "component:activity:ly.warp.sdk.activities.SingleCouponsetActivity",
+        "component:activity:ly.warp.sdk.activities.WarpViewActivity",
+        "component:activity:ly.warp.sdk.dexter.PermissionsActivity",
+        "component:provider:ly.warp.sdk.utils.WarplyProvider",
+        "component:receiver:ly.warp.sdk.receivers.ConnectivityChangedReceiver",
+        "component:receiver:ly.warp.sdk.receivers.LocationChangedReceiver",
+        "component:service:ly.warp.sdk.services.EventRefreshDeviceTokenService",
+        "component:service:ly.warp.sdk.services.UpdateUserLocationService",
+        "component:service:ly.warp.sdk.services.WarplyBeaconsRangingService"
+      ],
+      "behavior": {
+        "classes": {
+          "ly.warp.sdk.utils.managers.WarplyAnalyticsManager": "3c1d83d9d15f94029f44e33768805b31a6b6e1a568b4cfdc2661a73f00b074d0",
+          "ly.warp.sdk.views.adapters.mix.CampaignsMixTracker": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->logEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lly/warp/sdk/utils/managers/WarplyAnalyticsManager;->sendEvent(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.5.6deh6": "a137d03313d9a1eda1b1fb82425d27ca9509055d5f25a32bfe2abde139c13510",
+        "4.5.5.6deh7": "7f8227998df13f4d904861266291e781540abf3c43c20a2cbe9011eff0aaaee3"
+      }
+    }
+  ]
+}

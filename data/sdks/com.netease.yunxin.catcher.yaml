@@ -1,0 +1,25 @@
+id: com.netease.yunxin.catcher
+name: 网易云信 YX Catcher
+category: crash-reporting
+website: https://meeting.163.com/
+i18n:
+  en:
+    description: NetEase G2 Android SDK
+  zh-CN:
+    description: NetEase（网易）G2 Android SDK
+variants:
+  initialize:
+    sources:
+      com.netease.yunxin:catcher:
+      - 1.0.2
+    allOf:
+    - class:com.netease.yunxin.catcher.sdk.YXCatcher
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/yunxin/catcher/sdk/YXCatcher;->setup(Ljava/lang/String;Lcom/netease/yunxin/catcher/sdk/YXCatcherComponent;)V
+  standard:
+    sources:
+      com.netease.yunxin:catcher:
+      - 1.0.2
+    allOf:
+    - class:com.netease.yunxin.catcher.sdk.YXCatcher

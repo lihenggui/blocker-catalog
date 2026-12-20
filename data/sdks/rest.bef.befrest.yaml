@@ -1,0 +1,19 @@
+id: rest.bef.befrest
+name: Befrest
+category: push-notifications
+website: http://bef.rest
+i18n:
+  en:
+    description: Simple PUSH Notification Library For Android
+  zh-CN:
+    description: 适用于 Android 的简易推送通知库
+components:
+  rest.bef.BefrestConnectivityChangeReceiver: null
+  rest.bef.PushService: null
+variants:
+  standard:
+    sources:
+      rest.bef:befrest:
+      - 1.0.8
+    allOf:
+    - class:rest.bef.Befrest

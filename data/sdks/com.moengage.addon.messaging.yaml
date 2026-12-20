@@ -1,0 +1,23 @@
+id: com.moengage.addon.messaging
+name: MoEngage Addon Messaging
+category: messaging
+v2RuleId: 285
+components:
+  com.moengage.addon.messaging.MoEMessageSyncIntentService: null
+  com.moengage.addon.messaging.MoEMessageSyncJob: null
+  com.moengage.addon.messaging.MoEMessageSyncReceiver: null
+variants:
+  standard:
+    sources:
+      com.moengage:addon-messaging:
+      - 1.0.00
+      - 1.1.00
+      - 1.1.01
+      - 1.1.02
+      - 2.0.00
+      - 2.0.01
+      - 2.0.02
+      - 2.0.03
+      - 2.0.04
+    allOf:
+    - class:com.moengage.addon.messaging.MessagingHandlerImpl

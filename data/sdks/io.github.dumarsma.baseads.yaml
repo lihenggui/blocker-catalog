@@ -1,0 +1,23 @@
+id: io.github.dumarsma.baseads
+name: OneKey Ads Base
+category: advertising
+website: https://github.com/DumarsMa
+i18n:
+  en:
+    description: Core base module of OneKeyAds for unified multi-network Android ad integration.
+  zh-CN:
+    description: OneKeyAds 多渠道聚合广告 Android SDK 的核心基础模块。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.onekeyads.base.view.nativead.NativeAdView$load$1
+variants:
+  standard:
+    sources:
+      io.github.dumarsma:baseads:
+      - 2.1.2
+    allOf:
+    - class:com.onekeyads.base.AdsConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/onekeyads/base/AdsFactory;->init(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V

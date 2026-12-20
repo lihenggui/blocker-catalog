@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:snap",
+      "namespace": "com.google.ads.mediation.snap",
+      "declarations": [
+        "class:com.google.ads.mediation.snap.SnapMediationAdapter",
+        "instance:Lcom/google/ads/mediation/snap/SnapMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.snap.SnapRewardedAd": "cd3bb9bf029cacb6281ec85a3002d8b0afd28ebf62eb2c38526bde0a88b118e3"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/snap/SnapRewardedAd;->loadAd()V",
+              "Lcom/snap/adkit/external/AudienceNetworkAdsApi;->loadRewarded(Lcom/snap/adkit/external/LoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.3.4.1": "99663fd337182d0494c567bdefbd7972aef258cc2f9761a43c6031c08abaaaad"
+      }
+    }
+  ]
+}

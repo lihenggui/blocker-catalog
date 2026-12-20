@@ -1,0 +1,183 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:appic-ads",
+      "namespace": "com.ap.android.trunk.sdk",
+      "declarations": [
+        "class:com.ap.android.trunk.sdk.core.APSDK",
+        "instance:Lcom/ap/android/trunk/sdk/core/base/ad/AdSDK;->init(Lcom/ap/android/trunk/sdk/core/base/ad/c;)V",
+        "method:Lcom/ap/android/trunk/sdk/ad/APAD;->init(Landroid/content/Context;)V",
+        "method:Lcom/ap/android/trunk/sdk/core/APSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/ap/android/trunk/sdk/core/utils/APSDKListener;)V"
+      ],
+      "components": [
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APADViewActivity",
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APDialogActivity",
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APIVideoADActivity",
+        "component:activity:com.ap.android.trunk.sdk.core.utils.PermissionAct",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APADDebugActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APADDebugRunActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APCoreDebugActivity",
+        "component:provider:com.ap.android.trunk.sdk.ad.provider.AppicAdProvider",
+        "component:provider:com.ap.android.trunk.sdk.ad.wrapper.ks.KsFileProvider",
+        "component:provider:com.ap.android.trunk.sdk.dynamic.DynamicProvider",
+        "component:service:com.ap.android.trunk.sdk.ad.service.DownloadService"
+      ],
+      "versions": {
+        "4.5.7.0": "4e78b364d5d67eab0fdba5542df1282fd52c15ec5363ed05926d7e5e528cd3ea",
+        "4.5.7.4": "aa4640cb4d3fb073850584d85fed276abe73d283cc237dabb17dccfe53a798f2"
+      },
+      "behaviorByVersion": {
+        "4.5.7.0": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "136b2d738a41e4682595462099ecbdf8e3ab0f48909c9847e2ae133724e94b1a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->m()V",
+                "Lcom/ap/android/trunk/sdk/core/base/ad/AdVideo;->showAd(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "4.5.7.4": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "15d82012740d8256ed012e442e9c7b8fc3f70aae25812c1f7a1cf589b5260846"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->m()V",
+                "Lcom/ap/android/trunk/sdk/core/base/ad/AdVideo;->showAd(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:appic-ads",
+      "namespace": "com.ap.android.trunk.sdk",
+      "declarations": [
+        "class:com.ap.android.trunk.sdk.core.APSDK",
+        "method:Lcom/ap/android/trunk/sdk/core/APSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/ap/android/trunk/sdk/core/utils/APSDKListener;)V"
+      ],
+      "components": [
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APADViewActivity",
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APDialogActivity",
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APIVideoADActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APADDebugActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APADDebugRunActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APCoreDebugActivity",
+        "component:activity:com.ap.android.trunk.sdk.tick.bridge.proxy.ProxyActivity",
+        "component:provider:com.ap.android.trunk.sdk.ad.provider.AppicAdProvider",
+        "component:provider:com.ap.android.trunk.sdk.core.utils.MPSharedPreferences",
+        "component:service:com.ap.android.trunk.sdk.ad.service.DownloadService"
+      ],
+      "versions": {
+        "5.0.11.38": "bbfd8b9d153370c9232738af6beb8a7584d3e98558b78412206d06a43b98224d",
+        "5.1.0.10": "df76bf2ee8b65fe4cff2419a32af77d75753fd1212f60c00ad1fb2de64fadd26",
+        "5.1.0.24": "e05a9ec1bbf1db497f7f6e32dd542a6c0ca4f82eaa4dd4f3a035797e52dafc5d"
+      },
+      "behaviorByVersion": {
+        "5.0.11.38": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "7f00a0312fb93229a351227a72ff8677f021bed57c233b2583e4921a9fed4bc0"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->presentWithActivity(Landroid/app/Activity;)V",
+                "Lcom/ap/android/trunk/sdk/ad/base/interstitial/AdInterstitialWrapBase;->showAd()V"
+              ]
+            }
+          ]
+        },
+        "5.1.0.10": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "b8d203ef419f0e4eeddd8fe23340817cc3ae8d1172250b09b1e6a46e47858834"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->presentWithActivity(Landroid/app/Activity;)V",
+                "Lcom/ap/android/trunk/sdk/ad/base/interstitial/AdInterstitialWrapBase;->showAd()V"
+              ]
+            }
+          ]
+        },
+        "5.1.0.24": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "f7039582bcca5fc580c6bf674296d71d6073f6e8b3ccde02feee6c77070534b5"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->presentWithActivity(Landroid/app/Activity;)V",
+                "Lcom/ap/android/trunk/sdk/ad/base/interstitial/AdInterstitialWrapBase;->showAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:appic-ads",
+      "namespace": "com.ap.android.trunk.sdk",
+      "declarations": [
+        "class:com.ap.android.trunk.sdk.core.APSDK",
+        "method:Lcom/ap/android/trunk/sdk/core/APSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/ap/android/trunk/sdk/core/utils/APSDKListener;)V"
+      ],
+      "components": [
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APADViewActivity",
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APDialogActivity",
+        "component:activity:com.ap.android.trunk.sdk.ad.activity.APIVideoADActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APADDebugActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APADDebugRunActivity",
+        "component:activity:com.ap.android.trunk.sdk.debug.activity.APCoreDebugActivity",
+        "component:provider:com.ap.android.trunk.sdk.ad.provider.AppicAdProvider",
+        "component:provider:com.ap.android.trunk.sdk.core.utils.MPSharedPreferences",
+        "component:service:com.ap.android.trunk.sdk.ad.service.DownloadService"
+      ],
+      "versions": {
+        "5.0.7.8": "c19a13ffdb24776448a6b232e8ad3f32eab5e7a180f156472fe5cf4402288c32",
+        "5.0.9.14": "bcfdee69e4b226e835eff94f401aa6508d76d34bca7048a0c661196d36537873"
+      },
+      "behaviorByVersion": {
+        "5.0.7.8": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "7cb3dcb6492488619301e0ea5fe648f014a5b611e14fdfd2af842e554c12090c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->presentWithActivity(Landroid/app/Activity;)V",
+                "Lcom/ap/android/trunk/sdk/ad/base/interstitial/AdInterstitial;->showAd()V"
+              ]
+            }
+          ]
+        },
+        "5.0.9.14": {
+          "classes": {
+            "com.ap.android.trunk.sdk.ad.interstitial.APAdInterstitial": "515429eca7765dd06e6e9c73742b4151b56094869656eee5e0c6aa8d56f5a40d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/ap/android/trunk/sdk/ad/interstitial/APAdInterstitial;->presentWithActivity(Landroid/app/Activity;)V",
+                "Lcom/ap/android/trunk/sdk/ad/base/interstitial/AdInterstitial;->showAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

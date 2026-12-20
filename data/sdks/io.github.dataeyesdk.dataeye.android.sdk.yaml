@@ -1,0 +1,35 @@
+id: io.github.dataeyesdk.dataeye.android.sdk
+name: DataEye Analytics
+category: analytics
+website: https://github.com/dataeyesdk/dataeye-android-sdk
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.dataeye.android.DataEyeAnalyticsSDK
+components:
+  cn.dataeye.android.DataEyeQuitSafelyService$DataEyeKeepAliveService: null
+variants:
+  standard:
+    sources:
+      io.github.dataeyesdk:dataeye-android-sdk:
+      - 2.7.2
+      - 2.7.3
+      - 2.7.4
+      - 2.7.5
+      - 2.7.6
+      - 2.7.7
+      - 2.7.8
+      - 2.8.1
+      - 2.8.2
+      - 2.8.3
+    allOf:
+    - class:cn.dataeye.android.DataEyeAnalyticsSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Landroid/content/Context;Ljava/lang/String;)Lcn/dataeye/android/DataEyeAnalyticsSDK;
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcn/dataeye/android/DataEyeAnalyticsSDK;
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcn/dataeye/android/DataEyeAnalyticsSDK;
+    - route: explicit
+      entryPoint: method:Lcn/dataeye/android/DataEyeAnalyticsSDK;->sharedInstance(Lcn/dataeye/android/DataEyeConfig;)Lcn/dataeye/android/DataEyeAnalyticsSDK;

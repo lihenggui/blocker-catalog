@@ -1,0 +1,28 @@
+id: com.appodeal.networks.mintegral.common
+name: Mintegral Common
+category: advertising
+v2RuleId: 219
+components:
+  com.mintegral.msdk.base.utils.MTGFileProvider: null
+variants:
+  standard:
+    sources:
+      com.appodeal.networks:mintegral-common:
+      - 9.11.01
+      - 9.13.21
+      - 9.8.0
+      com.appodeal.networks:mobvista-common:
+      - 9.0.0
+      com.explorestack.mintegral:common:
+      - 10.2.0
+    allOf:
+    - class:com.mintegral.msdk.MIntegralSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->init(Ljava/util/Map;Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->init(Ljava/util/Map;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->initAsync(Ljava/util/Map;Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/mintegral/msdk/MIntegralSDK;->initAsync(Ljava/util/Map;Landroid/content/Context;)V

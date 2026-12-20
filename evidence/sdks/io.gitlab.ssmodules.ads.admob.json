@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "io.gitlab.ssmodules.ads:admob",
+      "namespace": "com.ss.library.ad.admob",
+      "declarations": [
+        "class:com.ss.library.ad.admob.initializer.AdmobInitializer",
+        "instance:Lcom/ss/library/ad/admob/initializer/AdmobInitializer$Companion;->initialize(Landroid/content/Context;Z)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ss.library.ad.admob.ad.AdmobBanner": "cf860af337ca5d5f3e1cd5221d23efa334fe992d4db80ff90731c2e55827bf66",
+          "com.ss.library.ad.admob.ad.AdmobNative": "341c7e1af39e81e6da5d063223dfb2f76442d6493b2c96b8ce9ccda658a03279"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ss/library/ad/admob/ad/AdmobBanner;->load(Landroid/content/Context;Lcom/ss/library/ad/core/ad/listener/AdLoadListener;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ss/library/ad/admob/ad/AdmobNative;->load(Landroid/content/Context;Lcom/ss/library/ad/core/ad/listener/AdLoadListener;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "14163ed7f7263ed2a2144fa3ea32b0a57642da709572c5691742e721e22e62a5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+id: com.edna.android.push.x
+name: EDNA Push X
+category: push-notifications
+icon: icon/edna.svg
+website: https://edna.io
+i18n:
+  en:
+    company: edna
+    description: edna Push X next-generation Android SDK for push notification delivery and engagement
+      analytics.
+  zh-CN:
+    company: edna
+    description: edna Push X 新一代 Android 推送 SDK，支持推送消息下发与互动行为分析。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.edna.android.push_x.notification.dispatcher.NotificationXDispatcher$hideByAction$1
+components:
+  com.edna.android.push_x.notification.receiver.CustomPushBroadcastReceiver: null
+variants:
+  standard:
+    sources:
+      com.edna.android:push-x:
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.3.1
+      - 1.3.1-io
+      - 1.3.2
+      - 1.3.3
+      - 2.0.0
+      - 2.0.1
+      - 2.0.1-io
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.4.0
+      - 2.4.1
+      - 2.5.1
+      - 2.6.0
+      com.edna.android:push-x-debug:
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.3.1
+      - 1.3.1-io
+      - 1.3.2
+      - 1.3.3
+      - 2.0.0
+      - 2.0.1
+      - 2.0.1-io
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.4.0
+      - 2.4.1
+      - 2.5.1
+      - 2.6.0
+      com.edna.android:push-x-debug-prod:
+      - 2.0.1
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.4.0
+      - 2.4.1
+      - 2.5.1
+      - 2.6.0
+      com.edna.android:push-x-debug-regression:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.1-io
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.4.0
+      - 2.4.1
+      - 2.5.1
+      - 2.6.0
+      com.edna.android:push-x-release:
+      - 1.2.1
+    allOf:
+    - class:com.edna.android.push_x.PushX
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.edna.android.push_x.PushXInitializer

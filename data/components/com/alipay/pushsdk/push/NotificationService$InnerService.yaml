@@ -1,0 +1,10 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Helper service in the :push process that calls startForeground with a blank notification
+      and immediately stops itself to keep NotificationService alive without a visible notification.
+    disableEffect: Disabling removes the foreground keep-alive workaround used to keep the push process
+      from being reclaimed.
+  zh-CN:
+    description: 运行于 :push 进程中的辅助服务，通过创建空通知调用 startForeground 后立即 stopSelf，以隐藏通知并维持推送服务进程存活。
+    disableEffect: 禁用后，推送进程将失去通过临时前台通知实现的后台保活机制，不影响正常推送收发。

@@ -1,0 +1,27 @@
+id: io.github.mobon.adapter.igaw
+name: IGAW Mediation Adapter
+category: advertising
+website: https://github.com/mobon/adapter-igaw
+i18n:
+  en:
+    company: Mobon
+    description: Mobon SDK Adpater
+  zh-CN:
+    company: Mobon
+    description: Mobon SDK 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mobon.igaw_sdk.IGAWAdapter
+variants:
+  standard:
+    sources:
+      io.github.mobon:adapter-igaw:
+      - 0.9.0
+    allOf:
+    - class:com.mobon.igaw_sdk.IGAWAdapter
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/mobon/igaw_sdk/IGAWAdapter;-><init>(Landroid/content/Context;)V
+    - route: deferred
+      entryPoint: constructor:Lcom/mobon/igaw_sdk/IGAWAdapter;-><init>(Landroid/content/Context;Ljava/lang/String;)V

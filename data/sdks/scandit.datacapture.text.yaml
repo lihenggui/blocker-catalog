@@ -1,0 +1,35 @@
+id: scandit.datacapture.text
+name: Scandit Data Capture Text
+category: text-recognition
+v2RuleId: 113
+variants:
+  standard:
+    sources:
+      com.scandit.datacapture:text:
+      - 6.26.0
+      - 6.26.0-beta.1
+      - 6.26.0-beta.2
+      - 6.27.0
+      - 6.27.1
+      - 6.27.2
+      - 6.28.0
+      - 6.28.0-beta.1
+      - 6.28.0-beta.2
+      - 6.28.1
+      - 6.28.10
+      - 6.28.11
+      - 6.28.2
+      - 6.28.3
+      - 6.28.4
+      - 6.28.5
+      - 6.28.6
+      - 6.28.7
+      - 6.28.8
+      - 6.28.9
+    allOf:
+    - class:com.scandit.datacapture.text.capture.TextCapture
+    - class:com.scandit.datacapture.text.capture.TextCaptureSettings
+    - class:com.scandit.datacapture.text.data.CapturedText
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.scandit.datacapture.text.internal.sdk.init.TextLibraryLoaderContentProvider

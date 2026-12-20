@@ -1,0 +1,71 @@
+id: com.umeng.umsdk.vivo.push
+name: VIVO Push
+category: push-notifications
+v2RuleId: 34
+icon: icon/vivo.svg
+website: https://upush.com.cn
+i18n:
+  en:
+    company: vivo
+    description: vivo Push SDK redistributed for third-party push aggregation on vivo devices.
+  zh-CN:
+    company: vivo
+    description: 面向第三方推送聚合分发的 vivo 推送 SDK，用于 vivo 设备的系统级推送通道。
+components:
+  com.vivo.push.sdk.service.CommandClientService: null
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:vivo-push:
+      - 4.1.3.0
+    allOf:
+    - class:com.vivo.push.PushClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/PushClient;->initialize(Lcom/vivo/push/PushConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/ups/VUpsManager;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/vivo/push/ups/UPSRegisterCallback;)V
+  initialize-v3:
+    sources:
+      com.umeng.umsdk:vivo-push:
+      - 3.0.0.4
+    allOf:
+    - class:com.vivo.push.PushClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/PushClient;->initialize()V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/PushClient;->turnOnPush(Lcom/vivo/push/IPushActionListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/ups/VUpsManager;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/vivo/push/ups/UPSRegisterCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/ups/VUpsManager;->turnOnPush(Landroid/content/Context;Lcom/vivo/push/ups/UPSTurnCallback;)V
+  initialize-v4:
+    sources:
+      com.umeng.umsdk:vivo-push:
+      - 4.1.7.0
+    allOf:
+    - class:com.vivo.push.PushClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/PushClient;->initialize(Lcom/vivo/push/PushConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/PushClient;->turnOnPush(Lcom/vivo/push/IPushActionListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/ups/VUpsManager;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/vivo/push/ups/UPSRegisterCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/vivo/push/ups/VUpsManager;->turnOnPush(Landroid/content/Context;Lcom/vivo/push/ups/UPSTurnCallback;)V
+  standard:
+    sources:
+      com.cmcim.upush.android:vivo_pushSDK:
+      - 3.0.0.4_484
+      com.umeng.umsdk:vivo-push:
+      - 2.9.0
+      - 3.0.0
+      - 3.0.0.3
+      - 3.0.0.4
+      - 3.0.0.7
+      - 4.0.6.0
+      - 4.1.3.0
+    allOf:
+    - class:com.vivo.push.PushClient

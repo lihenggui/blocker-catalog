@@ -1,0 +1,77 @@
+{
+  "groups": [
+    {
+      "module": "com.taptap.sdk:tap-update",
+      "namespace": "com.taptap.sdk.update",
+      "declarations": [
+        "class:com.taptap.sdk.update.TapTapUpdate",
+        "class:com.taptap.sdk.update.dialog.TapUpdateDialogManager",
+        "class:com.taptap.sdk.update.internal.TapUpdateApi",
+        "instance:Lcom/taptap/sdk/update/internal/TapUpdateInternal;->init(Lcom/taptap/sdk/initializer/api/option/TapTapSdkOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.taptap.sdk.update.download.OkDownloadProvider",
+        "component:provider:com.taptap.sdk.update.internal.TapUpdateFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.taptap.sdk.update.dialog.TapForceUpdateDialog$initView$1": "cd127baded77a3bb91f7edeb827dd7b46d6f12a55dbf1295e2c4097baa73ea9c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/taptap/sdk/update/dialog/TapForceUpdateDialog$initView$1;->invoke(Landroid/view/View;)V",
+              "Lcom/taptap/sdk/update/internal/UpdateTracker;->trackClick(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.10.1": "eb0f381fef89d6db92860d25f1a980d51225a858c87234de6e37a403fc7fb607",
+        "4.10.2": "c007d40c1fc18d0d934d40a4e7f25fe964aa78584c9bc33bde6c48d8f1eb89ed",
+        "4.10.3": "a91e151cffcf6ddd28260f1f77a7819a18995a225bb6fdcc3bfd7853293cd689",
+        "4.10.3-beta.1": "2a2fb76705f7df430cdeedf041e79bd6e7b054dfd7fa722dbbb587a4bd499878",
+        "4.10.3-beta.2": "77efd73854dc453a2c0618fa64bd8336ae350eed49eed988a894426f0cbbbc6f",
+        "4.10.3-beta.3": "a5a50b7e549e4aeadffe6812d268179c3af7b27fdcf4ecc3a26d1b1171a60149",
+        "4.10.4": "d3a4d44eb91b99a4b317a41c52c227df9274e3853accdf899a8c2fe8c7dc0dee",
+        "4.10.4-beta.2": "3ab3c29162b2a56f63ddc5a3ebcb93134f789386a9285ef48b1bea210182789c",
+        "4.10.5": "074250896e0c300247978c323c4749d6918ac4479cd00b40b92b3f056f8df075",
+        "4.10.6": "4627a32e564b60a6a3788949d9ca2964a5baec41c13c24f13abb056f39e05dfd",
+        "4.10.7": "8c10b1a6b6c45235b2274b126458cd5b0cc685a002f2c1ffd55b69d7d90ec9ea",
+        "4.10.7-alpha.1": "d037d64d467f4742ca51b8e441c87191a2cdc0f4fda9f4e9ed102ac9a1d070f2",
+        "4.10.7-beta.1": "01363b1d323a149e50e43ae560f017da0b2006d79ff5fbf3fa7e3d62f4eb1c8b",
+        "4.10.8": "1f3e670b6cea784f82f6d213f347f30d69d5790407f7fbbddc44380105c714ec",
+        "4.10.8-beta.1": "9907a3608f11b9ab39456cb91c3f774b3fc1cd44e02176a772eb5fa2b313deab",
+        "4.10.9": "57c4240625ca9d9813f93eabc8bf4c6d544b9793dbe2627d2b82c55f26077587",
+        "4.11.0": "15b994fe1fdaf09206dec7aa9a3a00e184c9c352a17678e8f26f10f10af6a17a",
+        "4.11.0-beta.1": "e62f20504636554bb95bb9c22e4dc8fd96a636af2dd246a58b8d00dac48efa37",
+        "4.11.0-beta.2": "92e90a42cc2e9ab0d425fe0d7888b018e86250297cbfcc52440c57b1c4374809",
+        "4.11.0-beta.3": "da880cf495ce616129b7ebcbcc87883f1593302254fd74f7dde8d90b35060a8b"
+      }
+    },
+    {
+      "module": "com.taptap.sdk:tap-update",
+      "namespace": "com.taptap.sdk.update",
+      "declarations": [
+        "class:com.taptap.sdk.update.TapTapUpdate",
+        "class:com.taptap.sdk.update.dialog.TapUpdateDialogManager",
+        "class:com.taptap.sdk.update.internal.TapUpdateApi",
+        "instance:Lcom/taptap/sdk/update/internal/TapUpdateInternal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/taptap/sdk/initializer/api/model/RegionType;)V"
+      ],
+      "components": [
+        "component:provider:com.taptap.sdk.update.download.OkDownloadProvider",
+        "component:provider:com.taptap.sdk.update.internal.TapUpdateFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.taptap.sdk.update.dialog.TapForceUpdateDialog$initView$1": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "4.7.0-beta.2": "5b4461fcaea5df984a7d0c91731c46a0a0558ab55d68bdb94ef4ea0930f1ab1c"
+      }
+    }
+  ]
+}

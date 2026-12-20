@@ -1,0 +1,19 @@
+id: io.github.mediastream.metricssdkandroid
+name: Mediastream Player Metrics SDK
+category: analytics
+website: https://github.com/mediastream/MediastreamMetricsSDKAndroid
+i18n:
+  en:
+    description: Mediastream Platform SDK Metrics for Android.
+  zh-CN:
+    description: 适用于 Android 的 Mediastream Platform SDK 指标统计模块
+variants:
+  standard:
+    sources:
+      io.github.mediastream:metricssdkandroid:
+      - 1.0.0
+    allOf:
+    - class:am.mediastre.metricssdkandroid.MediastreamPlayerCollector
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lam/mediastre/metricssdkandroid/MediastreamPlayerCollector;->startCollector()V

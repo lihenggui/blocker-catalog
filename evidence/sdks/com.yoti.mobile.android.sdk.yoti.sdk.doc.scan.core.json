@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.yoti.mobile.android.sdk:yoti-sdk-doc-scan-core",
+      "namespace": "com.yoti.mobile.android.documentcapture",
+      "declarations": [
+        "class:com.yoti.mobile.android.documentcapture.view.DocumentScreen",
+        "constructor:Lcom/yoti/mobile/android/documentcapture/di/DocumentCaptureCoreSession;-><init>(Landroid/content/Context;Lcom/yoti/mobile/android/documentcapture/di/IDocumentSelectionDependenciesProvider;Lcom/yoti/mobile/android/documentcapture/di/IDocumentScanDependenciesProvider;Lcom/yoti/mobile/android/documentcapture/di/IDocumentUploadDependenciesProvider;Lcom/yoti/mobile/android/yotisdkcore/core/view/DocumentCaptureConfiguration;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yoti.mobile.android.documentcapture.domain.analytics.DocumentInformationAnalyticsTrackerHelper": "a2aac86b34fff6ddcd1e5e6499931746e5cc64b714a1145c39cdab57eb0bfd46"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yoti/mobile/android/documentcapture/domain/analytics/DocumentInformationAnalyticsTrackerHelper;->trackDocumentInformation(Lcom/yoti/mobile/android/yotisdkcore/feature/documentcapture/domain/DocumentRequirementEntity$DocumentTypeEntity;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V",
+              "Lcom/yoti/mobile/android/analytics/core/AnalyticsTracker;->track(Lcom/yoti/mobile/android/analytics/core/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.1.0": "acd699c38b593f16adf8a05f5c6b4692ac57c2df31b7f1003d430e1ea750db02"
+      }
+    }
+  ]
+}

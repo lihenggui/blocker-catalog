@@ -1,0 +1,24 @@
+id: com.firework.service.ads
+name: Firework Ads
+category: advertising
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Firework ads service module handling ad requests and serving for Firework video commerce
+      experiences.
+  zh-CN:
+    company: Firework
+    description: Firework 广告服务模块，用于为 Firework 视频电商场景请求与投放广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.firework.ads.internal.m
+variants:
+  standard:
+    sources:
+      com.firework.service:ads:
+      - 6.21.0
+    allOf:
+    - class:com.firework.ads.config.AdConfig

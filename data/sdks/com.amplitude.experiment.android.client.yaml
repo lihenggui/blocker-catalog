@@ -1,0 +1,18 @@
+id: com.amplitude.experiment.android.client
+name: Amplitude Experiment
+category: experimentation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplitude.experiment.ConnectorExposureTrackingProvider
+v2RuleId: 149
+variants:
+  standard:
+    sources:
+      com.amplitude:experiment-android-client:
+      - 1.13.1
+    allOf:
+    - class:com.amplitude.experiment.ExperimentClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/experiment/Experiment;->initialize(Landroid/app/Application;Ljava/lang/String;Lcom/amplitude/experiment/ExperimentConfig;)Lcom/amplitude/experiment/ExperimentClient;

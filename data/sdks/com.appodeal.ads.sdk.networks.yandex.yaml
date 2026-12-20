@@ -1,0 +1,32 @@
+id: com.appodeal.ads.sdk.networks.yandex
+name: Yandex Ads Adapter (Appodeal)
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Yandex network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: Appodeal SDK 广告聚合的 Yandex 网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.yandex.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.yandex.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.yandex.rewarded_video.a
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:yandex:
+      - 3.0.1.1
+    allOf:
+    - class:com.appodeal.ads.adapters.yandex.YandexNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/yandex/YandexNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

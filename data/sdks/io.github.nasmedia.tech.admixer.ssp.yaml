@@ -1,0 +1,51 @@
+id: io.github.nasmedia.tech.admixer.ssp
+name: AdMixer SSP
+category: advertising
+website: https://github.com/Nasmedia-Tech/AOS-AdMixerSSP
+i18n:
+  en:
+    description: AdMixer Android Library
+  zh-CN:
+    description: AdMixer Android 库
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.nasmedia.admixerssp.ads.InterstitialAdView
+- kind: ad-mediation
+  allOf:
+  - class:com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView
+components:
+  com.nasmedia.admixerssp.ads.AdMixerFileProvider: null
+  com.nasmedia.admixerssp.ads.ReportWebViewActivity: null
+  com.nasmedia.admixerssp.common.staticads.InterstitialAdActivity: null
+  com.nasmedia.admixerssp.common.videoads.InterstitialVideoAdActivity: null
+variants:
+  standard:
+    sources:
+      io.github.nasmedia-tech:admixer-ssp:
+      - 1.0.21
+      - 1.0.21_alpha
+      - 1.0.22
+      - 1.0.23
+      - 1.0.24
+      - 1.0.25
+      - 1.0.7
+      - 2.0.0
+      - 2.0.1
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+      - 2.4.0
+    allOf:
+    - class:com.nasmedia.admixerssp.common.AdMixer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/nasmedia/admixerssp/common/AdMixer;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V

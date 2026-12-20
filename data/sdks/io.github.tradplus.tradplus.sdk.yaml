@@ -1,0 +1,48 @@
+id: io.github.tradplus.tradplus.sdk
+name: TradPlus
+category: advertising
+icon: icon/tradplus.png
+website: https://www.tradplusad.com
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mobile ad mediation SDK distributed via Maven Central for multi-network ad monetization.
+  zh-CN:
+    company: TradPlus
+    description: 通过 Maven Central 分发的 TradPlus 移动广告聚合 SDK，用于多平台广告变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tradplus.ads.mobileads.TradPlusInterstitial
+v2RuleId: 500
+components:
+  com.tradplus.ads.mobileads.gdpr.TradplusGDPRAuthActivity: null
+variants:
+  api-b60fd8ea18:
+    sources:
+      com.tradplusad:tradplus-sdk:
+      - 14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.common.CacheService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/GlobalTradPlus;->initTradPlusSdk(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V
+  standard:
+    sources:
+      io.github.tradplus:tradplus-sdk:
+      - 5.8.0.1.0222
+    allOf:
+    - class:com.tradplus.ads.mobileads.api.TPMessageManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V

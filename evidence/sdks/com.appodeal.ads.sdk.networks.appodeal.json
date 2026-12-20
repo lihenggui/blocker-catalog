@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:appodeal",
+      "namespace": "com.appodeal.ads.adapters.appodeal",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.appodeal.AppodealNativeNetwork",
+        "instance:Lcom/appodeal/ads/adapters/appodeal/AppodealNativeNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.appodeal.native_ad.a": "d32885f2f7343faf9ed671b3512c38710be7add5c4c16128146526622001402d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/appodeal/native_ad/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/appodeal/ads/unified/UnifiedNativeCallback;->onAdLoaded(Lcom/appodeal/ads/unified/UnifiedNativeAd;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "6d6f0076b5b315fbacda3455a19133721d777612cf5ad904457bff1c669b3613"
+      }
+    }
+  ]
+}

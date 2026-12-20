@@ -1,0 +1,26 @@
+id: com.inmobi.omsdk.inmobi.omsdk
+name: InMobi OM SDK
+category: advertising
+icon: icon/inmobi.svg
+website: http://www.inmobi.com/sdk/downloads
+i18n:
+  en:
+    company: InMobi
+    description: Open Measurement SDK for InMobi Ads
+  zh-CN:
+    company: InMobi
+    description: 适用于 InMobi 广告的 Open Measurement SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.inmobi.adsession.AdEvents
+variants:
+  standard:
+    sources:
+      com.inmobi.omsdk:inmobi-omsdk:
+      - 1.5.2.0
+    allOf:
+    - class:com.iab.omid.library.inmobi.adsession.AdEvents
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/inmobi/Omid;->activate(Landroid/content/Context;)V

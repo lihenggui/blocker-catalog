@@ -1,0 +1,44 @@
+id: com.yodo1.mas.mediation.vivo
+name: Vivo Ads
+category: advertising
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 MAS mediation adapter connecting Yodo1 MAS ad mediation with vivo Ads.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 MAS 广告聚合适配器，用于将 Yodo1 MAS 对接至 vivo 广告联盟。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.vivo.Yodo1MasVivoAppOpenAdapter
+variants:
+  standard:
+    sources:
+      com.yodo1.mas.mediation:vivo:
+      - 4.11.0
+      - 4.12.0
+      - 4.13.0
+      - 4.13.1
+      - 4.13.2
+      - 4.14.0
+      - 4.14.1
+      - 4.14.2
+      - 4.14.3
+      - 4.15.0
+      - 4.15.1
+      - 4.15.1-beta.2
+      - 4.15.2-beta.1
+      - 4.16.0
+      - 4.16.1
+      - 4.17.0
+      - 4.17.1
+      - 4.18.0
+      - 4.18.1
+    allOf:
+    - class:com.yodo1.mas.mediation.vivo.Yodo1MasVivoAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/mediation/vivo/Yodo1MasVivoAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V

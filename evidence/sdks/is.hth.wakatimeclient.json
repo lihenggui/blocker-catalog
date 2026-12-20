@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "is.hth:wakatimeclient",
+      "namespace": "is.hth.wakatimeclient",
+      "declarations": [
+        "class:is.hth.wakatimeclient.WakatimeClient",
+        "instance:Lis/hth/wakatimeclient/WakatimeClient$Builder;->build(Landroid/content/Context;Lis/hth/wakatimeclient/core/data/auth/AuthStorage;)Lis/hth/wakatimeclient/WakatimeClient;"
+      ],
+      "behavior": {
+        "classes": {
+          "is.hth.wakatimeclient.wakatime.data.api.WakatimeRemoteDataSourceImpl$sendHeartbeat$2": "064bf804e66fa1567c2980ae6b420cf3fd9c88ed0e6557ae131cda549dfdd911"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lis/hth/wakatimeclient/wakatime/data/api/WakatimeRemoteDataSourceImpl$sendHeartbeat$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lis/hth/wakatimeclient/wakatime/data/api/WakatimeApi;->sendBeat(Lis/hth/wakatimeclient/wakatime/data/model/Heartbeat$Beat;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "b95fefadf27acce82cd05473a6e3a6eb33c7082bc12eac4f8953681edcd1ddfb"
+      }
+    }
+  ]
+}

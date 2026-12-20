@@ -1,0 +1,27 @@
+id: com.cookpad.puree.puree.android
+name: Puree Android
+category: analytics
+website: https://github.com/cookpad/puree-kmp
+i18n:
+  en:
+    company: Cookpad
+    description: Puree-kmp is a log collector for iOS/Android kmp library.
+  zh-CN:
+    company: Cookpad
+    description: Puree-kmp 是适用于 iOS/Android 的 KMP 日志收集库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cookpad.puree.PureeLogger$postLog$1
+variants:
+  standard:
+    sources:
+      com.cookpad.puree:puree-android:
+      - 0.0.1
+    allOf:
+    - class:com.cookpad.puree.Puree
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.cookpad.puree.PureeInitializer
+    - route: explicit
+      entryPoint: instance:Lcom/cookpad/puree/Puree;->build()Lcom/cookpad/puree/PureeLogger;

@@ -1,0 +1,22 @@
+id: com.segment.analytics.kotlin.analytics.kotlin.live
+name: Segment Analytics Kotlin Live Plugins
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-kotlin-live
+i18n:
+  en:
+    company: Twilio
+    description: Enrich and modify events via OTA updates
+  zh-CN:
+    company: Twilio
+    description: 通过 OTA 更新丰富和修改事件数据
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin:analytics-kotlin-live:
+      - 1.2.0
+    allOf:
+    - class:com.segment.analytics.liveplugins.kotlin.LivePlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/liveplugins/kotlin/LivePlugins;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

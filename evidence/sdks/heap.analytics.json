@@ -1,0 +1,345 @@
+{
+  "groups": [
+    {
+      "module": "com.heapanalytics.android:heap-android-client",
+      "namespace": "com.heapanalytics.android",
+      "declarations": [
+        "class:com.heapanalytics.android.Heap",
+        "class:com.heapanalytics.android.eventdef.HeapEVClient",
+        "class:com.heapanalytics.android.internal.HeapContentProvider",
+        "class:com.heapanalytics.android.internal.HeapImpl",
+        "component:provider:com.heapanalytics.android.internal.HeapContentProvider",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heapanalytics/android/config/Options;)V",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:provider:com.heapanalytics.android.internal.HeapContentProvider"
+      ],
+      "versions": {
+        "1.10.0": "09b67e0af8f7e61cb16cedaccda3456e5f6b300ffa7c9bcb138c7c504224659e",
+        "1.10.1": "a04ba3f6b440ff410d19a08a085affe5d448b73470d618b3c264fc39a62742b5",
+        "1.10.2": "b62fb3769370057aeaa9136b474c8e455b0d064e2589bdeaf166b6178a07b7b8",
+        "1.10.3": "b82895245d00c19d4214533d6a28c9a54e84219bc3e6db2ee6a39786f3ffef46",
+        "1.10.4": "796f848fdb81397b20285165801f5dcc27d8294fc4bcabb1e8db33b9b3ad1b88",
+        "1.10.5": "ce666d38716015b70d8684d7f54dd4241c5110e97cb97c25418f08d0731630f4",
+        "1.10.6": "09d8657a6365ef417b00a2c7075590b48afea8981ebfabef5130950e1e0ef6e0",
+        "1.9.0": "29c1388029d0199a3e407ad392572099bea467438d5419e8be9419252c8ed3a3",
+        "1.9.1": "7ca6777c0567898da9004ba0e47ccc40836e6ebb86180f7985124526dd198d63",
+        "1.9.2": "e0161db8c969622a28783f0e2ac41515b48b2ffe19f3784d3c1c402c91150481",
+        "1.9.2-rc.1": "7abb3ae66575d43d63ce12ee5f29cf4a693d1535e8b96ef2d0a12f986f00522e",
+        "1.9.3": "c702aa2fadf97665c41349ab94d13866ee36a4564ec28d8b20c2b6da31529491",
+        "1.9.4": "493b5f1e0221b1b1a95cb2bc47b112e194e9ca431ad1559d87d05bc3922399be"
+      },
+      "behaviorByVersion": {
+        "1.10.0": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "cc461ae06c294ff39481d3bf7924163d5bf8eb0fe514a62f485045360b81b607"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.10.1": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "cc461ae06c294ff39481d3bf7924163d5bf8eb0fe514a62f485045360b81b607"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.10.2": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "cc461ae06c294ff39481d3bf7924163d5bf8eb0fe514a62f485045360b81b607"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.10.3": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "cc461ae06c294ff39481d3bf7924163d5bf8eb0fe514a62f485045360b81b607"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.10.4": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "cc461ae06c294ff39481d3bf7924163d5bf8eb0fe514a62f485045360b81b607"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.10.5": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "68b41989b2ea9adae7f449f7717c4e9d1681019382ac83a70fbc82f751b22a52"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.10.6": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "68b41989b2ea9adae7f449f7717c4e9d1681019382ac83a70fbc82f751b22a52"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.9.0": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "1608e7401f852ae96b71af1ff74543f146744a40962379ec71936eac49d927f2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.9.1": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "1608e7401f852ae96b71af1ff74543f146744a40962379ec71936eac49d927f2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.9.2": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "97974821d63719b624860638c36774d9e724512cae93fb843493154e0509301a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.9.2-rc.1": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "4c59db7f774ea28edf5f27fdd9ead87a222cffb4a0782a7e7b55c1585937a36d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.9.3": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "97974821d63719b624860638c36774d9e724512cae93fb843493154e0509301a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.9.4": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "263e9195fc11fbf49c0acc8013a33a92843d2f8011dc70b43067bc6c83e57788"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.heapanalytics.android:heap-android-client",
+      "namespace": "com.heapanalytics.android",
+      "declarations": [
+        "class:com.heapanalytics.android.Heap",
+        "class:com.heapanalytics.android.eventdef.HeapEVClient",
+        "class:com.heapanalytics.android.internal.HeapContentProvider",
+        "class:com.heapanalytics.android.internal.HeapImpl",
+        "component:provider:com.heapanalytics.android.internal.HeapContentProvider",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/heapanalytics/android/Heap;->init(Landroid/content/Context;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:provider:com.heapanalytics.android.internal.HeapContentProvider"
+      ],
+      "versions": {
+        "1.7.1": "b6d234eae619845ec7890b91b808ac9b4d4c52fd025bdee334c36c7ec72fc4e8",
+        "1.7.1-rc.1": "4b6ce6b4785a9d08488fb097b11cbff8a43bd3d8592e7c5c854ad4fea714de28",
+        "1.7.2": "dfaed5b67e614a5c792a03ea0638b79dc5b4a3aefeeba370b382143df5279e91",
+        "1.8.0": "3107535e4e3b19d272c25edb663fa8c2998dedaadb96359bb60d46217cd7b57e",
+        "1.8.1": "418dda96edc288073745a7e1fed7d3ff9a48f150cdf3f1df3ba3b0df70a1b6dd",
+        "1.8.2": "3bab30f62d989bc2777b36042760d3e3b275f2f4e700292c60a714accf3195cb",
+        "1.8.3": "3aaa32ee595fcf7846977973ac68113d82ef159899a7fa78623c7ce0ac5dd8dc"
+      },
+      "behaviorByVersion": {
+        "1.7.1": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "148426163a66a6897a7d4c0eddfddaea4f44c03fd845f5ee46b82b7805bb8a80"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.7.1-rc.1": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "148426163a66a6897a7d4c0eddfddaea4f44c03fd845f5ee46b82b7805bb8a80"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.7.2": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "148426163a66a6897a7d4c0eddfddaea4f44c03fd845f5ee46b82b7805bb8a80"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.8.0": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "27fa915bcc55ef8d993824f9157af6782a66a62ae0bb1f7116cd00cee4b601cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.8.1": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "27fa915bcc55ef8d993824f9157af6782a66a62ae0bb1f7116cd00cee4b601cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.8.2": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "27fa915bcc55ef8d993824f9157af6782a66a62ae0bb1f7116cd00cee4b601cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        },
+        "1.8.3": {
+          "classes": {
+            "com.heapanalytics.android.internal.HeapImpl": "27fa915bcc55ef8d993824f9157af6782a66a62ae0bb1f7116cd00cee4b601cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/heapanalytics/android/internal/HeapImpl;->unsafeTrack(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/heapanalytics/android/internal/HeapInternal;->track(Ljava/lang/String;Ljava/util/Map;Lcom/heapanalytics/android/internal/CustomEventBuilder;Lcom/heapanalytics/android/core/Persist;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

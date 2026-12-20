@@ -1,0 +1,26 @@
+id: com.taptap.sdk.tap.db
+name: TapDB
+category: analytics
+website: https://developer.taptap.cn/docs/sdk
+i18n:
+  en:
+    company: TapTap
+    description: TapDB game analytics SDK by TapTap for tracking player behavior, retention, revenue,
+      and ad attribution.
+  zh-CN:
+    company: TapTap
+    description: TapTap 旗下 TapDB 游戏数据分析 SDK，用于统计玩家行为、留存、付费与投放归因。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.db.repository.EventRepository
+variants:
+  standard:
+    sources:
+      com.taptap.sdk:tap-db:
+      - 4.7.0-beta.2
+    allOf:
+    - class:com.taptap.sdk.db.TapDB
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/taptap/sdk/db/TapDB;->initialize()V

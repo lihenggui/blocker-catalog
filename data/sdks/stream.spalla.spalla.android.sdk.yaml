@@ -1,0 +1,48 @@
+id: stream.spalla.spalla.android.sdk
+name: Spalla Android SDK
+category: video
+website: https://spalla.stream
+i18n:
+  en:
+    company: BUNKER79
+    description: Spalla SDK with Player and Analytics
+  zh-CN:
+    company: BUNKER79
+    description: 包含播放器与分析功能的 Spalla SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.spalla.sdk.android.core.player.ads.ImaPrerollAdKt
+components:
+  com.spalla.sdk.android.core.player.ExpandedControlsActivity: null
+  com.spalla.sdk.android.core.player.fullscreen.FullScreenPlayerActivity: null
+variants:
+  standard:
+    sources:
+      stream.spalla:spalla-android-sdk:
+      - 1.10.1
+      - 1.10.2
+      - 1.10.3
+      - 1.11.0
+      - 1.11.1
+      - 1.11.2
+      - 1.11.3
+      - 1.12.0
+      - 1.12.1
+      - 1.12.2
+      - 1.13.0
+      - 1.13.1
+      - 1.13.2
+      - 1.13.3
+      - 1.13.4
+      - 1.13.5
+      - 1.13.6
+      - 1.13.7
+      - 1.14.0
+      - 1.14.1
+      - 1.7.0
+    allOf:
+    - class:com.spalla.sdk.android.core.SpallaSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/spalla/sdk/android/core/SpallaSDK;->initialize(Landroid/content/Context;Ljava/lang/String;)V

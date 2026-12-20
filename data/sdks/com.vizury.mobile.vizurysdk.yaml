@@ -1,0 +1,36 @@
+id: com.vizury.mobile.vizurysdk
+name: Vizury SDK
+category: marketing
+website: https://www.vizury.com
+i18n:
+  en:
+    company: Vizury
+    description: Vizury mobile marketing SDK for user behavior tracking, retargeting campaigns, and push
+      engagement.
+  zh-CN:
+    company: Vizury
+    description: Vizury 移动营销 SDK，用于用户行为追踪、再营销活动投放与推送互动触达。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.vizury.mobile.AnalyzeCaching
+components:
+  com.vizury.mobile.AlertDialogue: null
+  com.vizury.mobile.InApp.MessageBuilder: null
+  com.vizury.mobile.Push.VizActivity: null
+  com.vizury.mobile.Push.VizHmsMessagingService: null
+  com.vizury.mobile.VizJobService: null
+variants:
+  standard:
+    sources:
+      com.vizury.mobile:VizurySDK:
+      - 6.2.8-beta-1.0
+      - 6.2.8-beta-3.0
+      - 6.3.1-huawei-test-1
+      - 6.3.2-huawei-beta-1.0
+      - 6.3.2-huawei-test
+    allOf:
+    - class:com.vizury.mobile.VizuryHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vizury/mobile/VizuryHelper;->init()V

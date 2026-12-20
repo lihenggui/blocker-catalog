@@ -1,0 +1,35 @@
+id: com.umeng.umsdk.honor.umengaccs
+name: Umeng Honor Push Adapter
+category: push-notifications
+icon: icon/umeng.svg
+website: https://github.com/umeng/MultiFunctionAndroidDemo
+i18n:
+  en:
+    company: Alibaba
+    description: Umeng+ U-Push vendor channel adapter routing Umeng push notifications through Honor Push.
+  zh-CN:
+    company: 阿里巴巴
+    description: 友盟+ U-Push 厂商通道适配器，用于通过荣耀推送通道下发推送消息。
+components:
+  org.android.agoo.honor.HonorMsgService: null
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:honor-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.honor.HonorRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/honor/HonorRegister;->register(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.umeng.umsdk:honor-umengaccs:
+      - 1.0.0
+      - 1.1.0
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.honor.HonorRegister

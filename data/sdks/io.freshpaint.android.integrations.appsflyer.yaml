@@ -1,0 +1,26 @@
+id: io.freshpaint.android.integrations.appsflyer
+name: Freshpaint AppsFlyer Integration
+category: analytics
+website: http://bitbucket.org/appsflyer/appsflyer-android-sdk
+i18n:
+  en:
+    description: AppsFlyer Integration for Freshpaint Android
+  zh-CN:
+    description: 适用于 Freshpaint Android 的 AppsFlyer 集成组件
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.freshpaint.android.integrations.appsflyer.AppsflyerIntegration$ConversionListener
+- kind: behavior-analytics
+  allOf:
+  - class:io.freshpaint.android.integrations.appsflyer.AppsflyerIntegration
+variants:
+  standard:
+    sources:
+      io.freshpaint.android.integrations:appsflyer:
+      - 0.1.0
+    allOf:
+    - class:io.freshpaint.android.integrations.appsflyer.AppsflyerIntegration
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/freshpaint/android/integrations/appsflyer/AppsflyerIntegration;->onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V

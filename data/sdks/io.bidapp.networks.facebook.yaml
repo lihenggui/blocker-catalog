@@ -1,0 +1,31 @@
+id: io.bidapp.networks.facebook
+name: Facebook Audience Network (Bidapp)
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Facebook adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: Bidapp 广告聚合的 Facebook 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.facebook.BIDFacebookBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.facebook.BIDFacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.facebook.BIDFacebookRewarded
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:facebook:
+      - 2.3.5
+    allOf:
+    - class:io.bidapp.networks.facebook.BIDFacebookSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/facebook/BIDFacebookSDK;->initializeSDK(Landroid/content/Context;)V

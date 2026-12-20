@@ -1,0 +1,29 @@
+id: com.bluecats.bluecats.android.sdk
+name: BlueCats SDK
+category: location
+v2RuleId: 398
+components:
+  com.bluecats.sdk.BlueCatsSDKService: null
+variants:
+  init:
+    sources:
+      com.bluecats:bluecats-android-sdk:
+      - 2.1.8-r1
+    allOf:
+    - class:com.bluecats.sdk.BlueCatsSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bluecats/sdk/BlueCatsSDK;->startPurring(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/bluecats/sdk/BlueCatsSDK;->startPurringWithAppToken(Landroid/content/Context;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.bluecats:bluecats-android-sdk:
+      - 2.1.3
+      - 2.1.6-r1
+      - 2.1.7
+      - 2.1.7-r3
+      - 2.1.8
+      - 2.1.8-r1
+    allOf:
+    - class:com.bluecats.sdk.BlueCatsSDK

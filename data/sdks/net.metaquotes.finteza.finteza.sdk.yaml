@@ -1,0 +1,27 @@
+id: net.metaquotes.finteza.finteza.sdk
+name: Finteza
+category: analytics
+website: https://github.com/finteza/mobile-sdk-android
+i18n:
+  en:
+    company: MetaQuotes
+    description: Android SDK of Finteza
+  zh-CN:
+    company: MetaQuotes
+    description: 适用于 Android 的 Finteza SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:net.metaquotes.FintezaService$a
+additionalPackages:
+- net.metaquotes
+variants:
+  standard:
+    sources:
+      net.metaquotes.finteza:finteza-sdk:
+      - 1.7.9
+    allOf:
+    - class:net.metaquotes.finteza.banner.FintezaBannerView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/metaquotes/Finteza;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

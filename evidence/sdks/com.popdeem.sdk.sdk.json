@@ -1,0 +1,155 @@
+{
+  "groups": [
+    {
+      "module": "com.popdeem.sdk:sdk",
+      "namespace": "com.popdeem.sdk",
+      "declarations": [
+        "class:com.popdeem.sdk.core.PopdeemSDK",
+        "method:Lcom/popdeem/sdk/core/PopdeemSDK;->initializeSDK(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIClaimActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIFeedImageActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIHomeFlowActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIInboxActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIRedeemActivity",
+        "component:receiver:com.popdeem.sdk.core.gcm.GCMBroadcastReceiver",
+        "component:service:com.popdeem.sdk.core.gcm.GCMIntentService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "0.1.21": "47e45680d60f2dc6aeb7b342a7434ff2f10c547297dd38052726169fa481aea4",
+        "0.2.0": "7af3cec3e2d3b2184668b36534e6ce7e2e4f18a9b14a2a8af794778cb8c27a80",
+        "0.2.1": "b5512ae3f3fefece1da0c7b1b5c5f867f99e9de69c5e74a0f3d0ab423a7167bc",
+        "0.2.2": "b556af20238d7b33334c841fdf008012b3238a53212b7504037cf141611b44bb",
+        "0.2.3": "5b01432cfe97e8425564350e1325f55e9bf62db36f2a9a2bb4f12c402d130ee5"
+      }
+    },
+    {
+      "module": "com.popdeem.sdk:sdk",
+      "namespace": "com.popdeem.sdk",
+      "declarations": [
+        "class:com.popdeem.sdk.core.PopdeemSDK",
+        "method:Lcom/popdeem/sdk/core/PopdeemSDK;->initializeSDK(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIClaimActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIFeedImageActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIHomeFlowActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIInboxActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIRedeemActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUISettingsActivity",
+        "component:receiver:com.popdeem.sdk.core.gcm.GCMBroadcastReceiver",
+        "component:service:com.popdeem.sdk.core.gcm.GCMIntentService"
+      ],
+      "versions": {
+        "1.1.0": "02a449595e7b0b2cd353ece403bec45c58222986bbc02aa474d0807a05b0304b",
+        "1.2.2": "c5d1397cdd5c4ee7eb43f29c55148b4f8dd57aed5393b53a6b0708f118491b43",
+        "1.2.3": "a7c04863020afa26f773239eab24ce70285fe98f131c8a08d52fc0aadc48c2e1",
+        "1.2.4": "e6502031dd93a05c2ff68b449ba65c8a1b840ae61267f53011aebf7e09420870"
+      },
+      "behaviorByVersion": {
+        "1.1.0": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": null
+          },
+          "paths": []
+        },
+        "1.2.2": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.3": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.4": {
+          "classes": {
+            "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+                "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.popdeem.sdk:sdk",
+      "namespace": "com.popdeem.sdk",
+      "declarations": [
+        "class:com.popdeem.sdk.core.PopdeemSDK",
+        "method:Lcom/popdeem/sdk/core/PopdeemSDK;->initializeSDK(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIClaimActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIFeedImageActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIHomeFlowActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIInboxActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIRedeemActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUIScanActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUISelectNetworkActivity",
+        "component:activity:com.popdeem.sdk.uikit.activity.PDUISettingsActivity",
+        "component:receiver:com.popdeem.sdk.core.gcm.GCMBroadcastReceiver",
+        "component:service:com.popdeem.sdk.core.gcm.GCMIntentService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.popdeem.sdk.core.api.abra.PDAbraAPIClient": "66f0885ca4e2e98803a5e5f2601771d0ca87a9b93e3feb5855eb3a170458bee1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/popdeem/sdk/core/api/abra/PDAbraAPIClient;->logEvent(Ljava/lang/String;Lcom/popdeem/sdk/core/api/abra/PDAbraProperties;)V",
+              "Lcom/popdeem/sdk/core/api/abra/PDAbraAPI;->logEvent(Lretrofit/mime/TypedInput;Lcom/popdeem/sdk/core/api/PDAPICallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.7": "1fa0d5cb935df16272b43cabcfeac205237d986c4b39bebda0859c6141229974",
+        "1.2.7.1": "dbe9c2cd04f0de1162a0b5fe9116b4f18719334449efb4c22ae69e6b64066899",
+        "1.2.8": "2e1d662669ff77eca0a53c6b02610d824f625105b623519dbb36ecd0a2bd159b",
+        "1.2.9": "55696edaa35a4c68efec064c2cea27edb53e7d6165e838fc8c91986de88da046",
+        "1.2.9.1": "ecb19d00814640be01c217a885f2aaead7f56ed122ab2aaaebba9f547ba1ce75",
+        "1.2.9.10": "93234c05e10b23efe20cc66267c2a89e9efabff9c7b21bd2f523097401aeb91b",
+        "1.2.9.2": "13f9c4b0b04beccf0ccc5cd4329f4f56fbf61337c89c4987189153b31a1e62eb",
+        "1.2.9.5": "ca7cee922a958a5153813c6ca414618994d932498ff2a895c73d57b40476efc9",
+        "1.2.9.6": "c3c722ae7bdfacc79b9b895b8f6ccb32239e1044e4fc65a2af130fa22a865d3f",
+        "1.2.9.8": "4299827db4f877fec0a9d3f2ac0475e6a07fd6d65a082b0c7cc73ccb0d28b780",
+        "1.2.9.9": "f4b5ce39697bcc7fe553274591db60bde328b4f4592d06612e0a295b8ccb44ac"
+      }
+    }
+  ]
+}

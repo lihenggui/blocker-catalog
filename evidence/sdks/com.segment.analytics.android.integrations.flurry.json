@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.android.integrations:flurry",
+      "namespace": "com.segment.analytics.android.integrations.flurry",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.flurry.FlurryIntegration"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.flurry.FlurryIntegration": "56e115f16fb071f1d0f8c2c7f5827ab235a571e9fc40000f142b3e9b5fec49cb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/flurry/FlurryIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/flurry/android/FlurryAgent;->logEvent(Ljava/lang/String;Ljava/util/Map;)Lcom/flurry/android/FlurryEventRecordStatus;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.0.0": "acd3fb58740b967aad88026898d76e5a362e18d787caa5749b89a6cf333ac15a"
+      }
+    }
+  ]
+}

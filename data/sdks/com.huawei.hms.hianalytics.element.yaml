@@ -1,0 +1,15 @@
+id: com.huawei.hms.hianalytics.element
+name: Huawei Analytics Element
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.huawei.hms.analytics.element.ElementInstance
+v2RuleId: 345
+variants:
+  standard:
+    sources:
+      com.huawei.hms:hianalytics-element:
+      - 6.12.0.301
+    allOf:
+    - class:com.huawei.hms.analytics.element.ElementOnEvent

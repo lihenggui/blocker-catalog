@@ -1,0 +1,25 @@
+id: com.genexus.android.coreexternalobjects
+name: GeneXus Core External Objects
+category: framework
+website: https://github.com/genexuslabs/AndroidFlexibleClient
+i18n:
+  en:
+    company: GeneXus
+    description: GeneXus Android FlexibleClient component
+  zh-CN:
+    company: GeneXus
+    description: GeneXus Android FlexibleClient 组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.genexus.android.core.externalobjects.analytics.AnalyticsAPIOffline
+variants:
+  standard:
+    sources:
+      com.genexus.android:CoreExternalObjects:
+      - 2.6.8
+    allOf:
+    - class:com.genexus.android.core.externalobjects.LogAPI
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/genexus/android/core/externalobjects/CoreExternalObjectsModule;->initialize(Landroid/content/Context;)V

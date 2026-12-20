@@ -1,0 +1,38 @@
+id: com.tanx.ui.tanxuisdk
+name: Tanx UI SDK
+category: advertising
+icon: icon/alibaba.svg
+website: https://ssp.tanx.com
+i18n:
+  en:
+    company: Alibaba
+    description: Alibaba Alimama Tanx UI SDK providing ad rendering components for splash, feed, and banner
+      ad formats.
+  zh-CN:
+    company: 阿里巴巴
+    description: 阿里妈妈 Tanx 广告界面 SDK，提供开屏、信息流及横幅等广告样式渲染组件。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.alimm.tanx.ui.ad.loader.a
+variants:
+  api-7166c35d12:
+    sources:
+      com.tanx:TanxUISDK:
+      - 3.7.17
+    allOf:
+    - class:com.alimm.tanx.ui.TanxSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V
+  standard:
+    sources:
+      com.tanx.ui:TanxUISDK:
+      - 1.0.12
+    allOf:
+    - class:com.alimm.tanx.ui.TanxSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alimm/tanx/ui/TanxSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/ui/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V

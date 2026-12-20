@@ -1,0 +1,38 @@
+id: com.engagelab.plugin.mi.global
+name: EngageLab Xiaomi Global Mi Push Plugin
+category: push-notifications
+icon: icon/jiguang.svg
+website: https://github.com/jpush/engagelab-docs
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Android Mi Global SDK
+  zh-CN:
+    company: 极光
+    description: 小米国际版 Android SDK
+components:
+  com.engagelab.privates.push.platform.mi.global.callback.MTMiCallback: null
+variants:
+  standard:
+    sources:
+      com.engagelab.plugin:mi_global:
+      - 3.0.0.release
+      - 3.3.0
+      - 3.4.0
+      - 3.5.0
+      - 3.5.1
+      - 3.6.0
+      - 4.3.0
+      - 4.3.1
+      - 4.3.2
+      - 4.3.3
+      - 4.3.5
+      - 4.3.7
+      - test.3.0.0.release
+      - test.3.3.0
+      - test.3.4.0
+      - test.4.3.0
+      - testki.4.3.1
+      - testttt.4.3.1
+    allOf:
+    - class:com.engagelab.privates.push.platform.mi.global.MTMiGlobal

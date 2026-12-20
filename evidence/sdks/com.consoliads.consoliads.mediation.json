@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:consoliads-mediation",
+      "namespace": "com.consoliads.mediation.consoliads",
+      "declarations": [
+        "class:com.consoliads.mediation.consoliads.CAManager",
+        "instance:Lcom/consoliads/mediation/consoliads/CAManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.consoliads.CABanner": "82e09c09196543a277127163b49c896da9eff059e6ebb8cf9c0813bb890765e0",
+          "com.consoliads.mediation.consoliads.CAIconAd": "13a94cf3647a670623dd558a4c6a54d97f2593a5e1115a078cc558e5c2b5ff1b",
+          "com.consoliads.mediation.consoliads.CANative": "d3952576d0ccd0fc43ea8c679ae88054095230de757f9988851e8e5da9c36a8c"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/consoliads/mediation/consoliads/CABanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/consoliads/sdk/ConsoliadsSdk;->showBanner(Lcom/consoliads/sdk/PlaceholderName;Landroid/app/Activity;Lcom/consoliads/sdk/bannerads/ConsoliadsSdkBannerSize;Lcom/consoliads/sdk/bannerads/ConsoliadsSdkBannerView;Lcom/consoliads/sdk/bannerads/ConsoliadsSdkBannerAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/consoliads/mediation/consoliads/CAIconAd;->showIconAd(Landroid/app/Activity;Lcom/consoliads/mediation/constants/IconSize;Lcom/consoliads/mediation/listeners/ConsoliAdsIconListener;Lcom/consoliads/sdk/iconads/IconAdView;)V",
+              "Lcom/consoliads/mediation/consoliads/CAIconAd$ConsoliAdsIconAd;->loadAd(Landroid/app/Activity;Lcom/consoliads/mediation/constants/IconSize;Lcom/consoliads/sdk/iconads/IconAdView;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/consoliads/mediation/consoliads/CANative;->loadNativeAd(Lcom/consoliads/mediation/constants/PlaceholderName;Landroid/app/Activity;Lcom/consoliads/mediation/nativeads/ConsoliAdsNativeListener;)V",
+              "Lcom/consoliads/mediation/consoliads/CANative$ConsoliAdsNative;->loadAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "13.1.9_v13_0.1": "91b69a1dfd274f4ca40dae6bfaed01774e6afbac8807b73a222c426fbf47fa7c"
+      }
+    }
+  ]
+}

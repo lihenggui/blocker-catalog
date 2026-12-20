@@ -1,0 +1,44 @@
+id: ru.rustore.sdk.metrics
+name: RuStore Metrics
+category: analytics
+icon: icon/vk.svg
+website: https://www.rustore.ru/help/en/sdk
+i18n:
+  en:
+    company: VK
+    description: RuStore Metrics library used internally by RuStore SDKs to record and report diagnostic
+      telemetry.
+  zh-CN:
+    company: VK
+    description: RuStore 指标上报库，供 RuStore 各 SDK 模块记录并上报诊断遥测数据。
+components:
+  ru.rustore.sdk.metrics.internal.presentation.SendMetricsEventJobService: null
+variants:
+  standard:
+    sources:
+      ru.rustore.sdk:metrics:
+      - 10.0.0
+      - 10.1.0
+      - 10.2.0
+      - 10.3.0
+      - 10.3.1
+      - 10.4.0
+      - 10.5.0
+      - 10.5.1
+      - 10.5.2
+      - 8.0.0
+      - 8.0.0-alpha01
+      - 8.0.0-alpha02
+      - 8.0.0-alpha03
+      - 8.0.1-alpha01
+      - 8.0.1-alpha02
+      - 8.0.1-alpha03
+      - 9.0.0
+      - 9.0.1
+      - 9.0.2
+      - 9.1.0
+    allOf:
+    - class:ru.rustore.sdk.metrics.MetricsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lru/rustore/sdk/metrics/MetricsClient$Companion;->getInstance(Landroid/content/Context;)Lru/rustore/sdk/metrics/MetricsClient;

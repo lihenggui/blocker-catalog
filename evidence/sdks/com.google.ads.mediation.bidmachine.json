@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:bidmachine",
+      "namespace": "com.google.ads.mediation.bidmachine",
+      "declarations": [
+        "class:com.google.ads.mediation.bidmachine.BidMachineMediationAdapter",
+        "instance:Lcom/google/ads/mediation/bidmachine/BidMachineMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.bidmachine.BidMachineRewardedAd": "717b7d4440bd23b1b1fac4ba295fc650942e8ca99e5b0d109bd56248a915ff51"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/bidmachine/BidMachineRewardedAd;->loadAd(Lio/bidmachine/rewarded/RewardedAd;Lio/bidmachine/rewarded/RewardedRequest;Landroid/content/Context;)V",
+              "Lio/bidmachine/rewarded/RewardedRequest;->request(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.8.0.1": "50d5af04626783ef8a4911a279c30cbc326fcb4b67555040c7cc79c6d479dc6e"
+      }
+    }
+  ]
+}

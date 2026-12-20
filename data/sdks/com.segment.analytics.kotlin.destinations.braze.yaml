@@ -1,0 +1,37 @@
+id: com.segment.analytics.kotlin.destinations.braze
+name: Segment Braze Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android analytics events and user traits
+      to Braze.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 分析事件与用户属性转发至 Braze 营销平台。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.braze.BrazeDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:braze:
+      - 1.0.1
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.braze.BrazeDestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/braze/BrazeDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V
+  standard-9294c1b495:
+    sources:
+      com.braze:braze-segment-kotlin:
+      - 3.0.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.braze.BrazeDestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/braze/BrazeDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V

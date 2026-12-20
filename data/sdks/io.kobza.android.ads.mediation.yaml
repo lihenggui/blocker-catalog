@@ -1,0 +1,29 @@
+id: io.kobza.android.ads.mediation
+name: Kobza Ads Mediation
+category: advertising
+website: https://kobza.io
+i18n:
+  en:
+    company: Kobza
+    description: Kobza mobile ad mediation SDK coordinating third-party ad network demand on Android.
+  zh-CN:
+    company: Kobza
+    description: Kobza 移动广告聚合 SDK，用于在 Android 应用中协调多个第三方广告网络变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.kobza.ads.mediation.AdMediationSDK
+variants:
+  standard:
+    sources:
+      io.kobza.android:ads-mediation:
+      - 2.1.5
+    allOf:
+    - class:io.kobza.ads.mediation.AdMediationSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/kobza/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lio/kobza/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lio/kobza/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V

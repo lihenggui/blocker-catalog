@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:superawesome-adapter",
+      "namespace": "com.ironsource.adapters.superawesome",
+      "declarations": [
+        "class:com.ironsource.adapters.superawesome.SuperAwesomeAdapter",
+        "instance:Lcom/ironsource/adapters/superawesome/SuperAwesomeAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/superawesome/SuperAwesomeAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.superawesome.SuperAwesomeAdapter": "902a404d039a8c4e7cc4b1c65ac4b0d20d042b8f1c3eba13416ffcd669f62b5e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/superawesome/SuperAwesomeAdapter;->showRewardedVideo(Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+              "Ltv/superawesome/sdk/publisher/SAVideoAd;->play(ILandroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.1.10": "e923b8f3aa951dcde3f1e4c4d097798a374e659588267765fb4e4594c396bdc1"
+      }
+    }
+  ]
+}

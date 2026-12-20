@@ -1,0 +1,25 @@
+id: com.consoliads.pangle.mediation
+name: Pangle Mediation Adapter
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.pangle.CAPangleBannerAd
+variants:
+  standard:
+    sources:
+      com.consoliads:pangle-mediation:
+      - 3.6.0.4_v13_1.1
+    allOf:
+    - class:com.consoliads.mediation.pangle.CAPangle
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/pangle/CAPangle;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

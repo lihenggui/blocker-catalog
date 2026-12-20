@@ -1,0 +1,59 @@
+id: com.umeng.umsdk.xiaomi.push
+name: Xiaomi Push
+category: push-notifications
+icon: icon/xiaomi.svg
+website: https://github.com/tencentyun/TIMSDK
+i18n:
+  en:
+    company: Xiaomi
+    description: Xiaomi Mi Push SDK redistributed for third-party push aggregation on Xiaomi devices.
+  zh-CN:
+    company: 小米
+    description: 面向第三方推送聚合分发的小米推送 SDK，用于小米设备的系统级推送通道。
+additionalPackages:
+- com.xiaomi.mipush.sdk
+v2RuleId: 31
+components:
+  com.xiaomi.mipush.sdk.MessageHandleService: null
+  com.xiaomi.mipush.sdk.NotificationClickedActivity: null
+  com.xiaomi.mipush.sdk.PushMessageHandler: null
+  com.xiaomi.push.service.UploadLogSDKService: null
+  com.xiaomi.push.service.XMJobService: null
+  com.xiaomi.push.service.XMPushService: null
+  com.xiaomi.push.service.logupload.LogUploadFileProvider: null
+  com.xiaomi.push.service.receivers.PingReceiver: null
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:xiaomi-push:
+      - 7.12.4
+    allOf:
+    - class:com.xiaomi.push.service.XMPushService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/xiaomi/mipush/sdk/MiPushClient;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/mipush/sdk/MiPushClient$MiPushClientCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/mipush/sdk/PushConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/mipush/sdk/MiPushClient$UPSRegisterCallBack;)V
+  standard:
+    sources:
+      com.tencent.timpush:xiaomi-native:
+      - 5.6.2
+      com.umeng.umsdk:xiaomi-push:
+      - 5.0.8
+      - 5.1.2
+      - 5.6.2
+      - 5.9.9
+      - 6.0.1
+      - 7.12.4
+      - 7.9.2
+      io.github.hebeiliang.mipush:Push:
+      - 1.0.0
+      - 2.0.0
+    allOf:
+    - class:com.xiaomi.push.service.XMPushService

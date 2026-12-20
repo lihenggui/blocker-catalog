@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "com.flurry.android:ads",
+      "namespace": "com.flurry.android.ads.sdk",
+      "declarations": [
+        "class:com.flurry.android.FlurryAdModule"
+      ],
+      "components": [
+        "component:activity:com.flurry.android.FlurryBrowserActivity",
+        "component:activity:com.flurry.android.FlurryFullscreenTakeoverActivity",
+        "component:activity:com.flurry.android.FlurryTileAdActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flurry.android.FlurryFullscreenTakeoverActivity": "6d25fa97793233f874d936ee70c93da10f86c05e5d0985852e39d42133b170e9",
+          "com.flurry.android.FlurryTileAdActivity": "36853bbb69206ee4439ef07653eac18c38831c92262039d2cfcba97a3e373c42"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/flurry/android/FlurryFullscreenTakeoverActivity;->onCreate(Landroid/os/Bundle;)V",
+              "Lcom/flurry/android/FlurryFullscreenTakeoverActivity;->b()V",
+              "Lcom/flurry/android/FlurryFullscreenTakeoverActivity;->h()V",
+              "Lcom/flurry/android/FlurryFullscreenTakeoverActivity;->a(Lcom/flurry/sdk/ads/if;)V",
+              "Lcom/flurry/sdk/ads/if;->initLayout()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/flurry/android/FlurryTileAdActivity;->onCreate(Landroid/os/Bundle;)V",
+              "Lcom/flurry/sdk/ads/iu;->setAdObject(Lcom/flurry/sdk/ads/y;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "12.9.0": "c9e55e387df69345a3f7a4147178b3212c9ea3b09f4c031e290ae67eb2efe2d6"
+      }
+    }
+  ]
+}

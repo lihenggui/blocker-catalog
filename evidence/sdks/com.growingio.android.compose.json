@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.growingio.android:compose",
+      "namespace": "com.growingio.android.compose",
+      "declarations": [
+        "class:com.growingio.android.compose.GrowingCompose",
+        "instance:Lcom/growingio/android/compose/ComposeAutotrackProvider;->setup(Lcom/growingio/android/sdk/TrackerContext;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.growingio.android.compose.ComposeAndroidView": "24afe549501b10ed13e6242735df958c9e3587f67018bdabac9fb5ec3e713511"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/growingio/android/compose/ComposeAndroidView;->sendClickEvent(Lcom/growingio/android/compose/ComposeNode;)V",
+              "Lcom/growingio/android/sdk/track/TrackMainThread;->trackMain()Lcom/growingio/android/sdk/track/TrackMainThread;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.4.3": "305d6146705414f7e714a885ccc3bdf694ef768c0dc26e654f916fe3676f3b9d"
+      }
+    }
+  ]
+}

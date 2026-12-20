@@ -1,0 +1,49 @@
+id: com.bytedance.applog.rangersapplog.lite.cn
+name: ByteDance AppLog Lite
+category: analytics
+icon: icon/bytedance.svg
+website: https://www.volcengine.com/product/datafinder
+i18n:
+  en:
+    company: ByteDance
+    description: ByteDance RangersAppLog Lite SDK for China collecting user behavior events, device identifiers,
+      and analytics telemetry.
+  zh-CN:
+    company: 字节跳动
+    description: 字节跳动火山引擎 DataFinder（RangersAppLog）国内轻量版 SDK，用于采集用户行为事件与设备统计数据。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.bytedance.applog.AppLog
+v2RuleId: 3
+components:
+  com.bytedance.applog.collector.Collector: null
+  com.bytedance.applog.migrate.MigrateDetectorActivity: null
+variants:
+  standard:
+    sources:
+      com.bytedance.applog:RangersAppLog-Lite-cn:
+      - 6.10.0
+      - 6.10.1
+      - 6.11.0
+      - 6.14.2
+      - 6.9.7
+      com.bytedance.applog:RangersAppLog-Lite-global:
+      - 6.10.0
+      - 6.10.1
+      - 6.11.0
+      - 6.14.2
+      - 6.9.7
+    allOf:
+    - class:com.bytedance.applog.AppLog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lcom/bytedance/applog/AppLog;->start()V

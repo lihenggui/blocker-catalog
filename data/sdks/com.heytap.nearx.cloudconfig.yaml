@@ -1,0 +1,27 @@
+id: com.heytap.nearx.cloudconfig
+name: NearX Cloud Config
+category: configuration
+icon: icon/oppo.svg
+website: https://open.oppomobile.com
+i18n:
+  en:
+    company: OPPO
+    description: OPPO HeyTap NearX Cloud Config SDK for fetching remote configuration parameters and feature
+      settings dynamically.
+  zh-CN:
+    company: OPPO
+    description: OPPO 欢太（HeyTap）NearX 云控配置 SDK，用于动态拉取云端配置参数与功能开关。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.heytap.nearx.cloudconfig.datasource.DataSourceManager
+variants:
+  standard:
+    sources:
+      com.heytap.nearx:cloudconfig:
+      - 2.3.7
+    allOf:
+    - class:com.heytap.nearx.cloudconfig.CloudConfigCtrl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/nearx/cloudconfig/CloudConfigCtrl$Builder;->build(Landroid/content/Context;)Lcom/heytap/nearx/cloudconfig/CloudConfigCtrl;

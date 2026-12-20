@@ -1,0 +1,21 @@
+id: com.circlemedia.ads.android
+name: CircleMedia Ads
+category: ads
+website: https://circle-media.gitbook.io/documentation/
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.ccmedia.ads.CircleMediaAds
+- kind: ad-serving
+  allOf:
+  - class:com.ccmedia.ads.media.CircleMediaVideo
+variants:
+  standard:
+    sources:
+      com.circlemedia.ads:android:
+      - 1.0.1
+    allOf:
+    - class:com.ccmedia.ads.CircleMediaAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ccmedia/ads/CircleMediaAds;->initialize(Landroid/content/Context;Lcom/ccmedia/ads/callback/InitializationCallback;)V

@@ -1,0 +1,31 @@
+id: com.datadoghq.dd.sdk.android.webview
+name: Datadog WebView Tracking
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: The WebView integration feature to use with the Datadog monitoring library for Android
+      applications.
+  zh-CN:
+    company: Datadog
+    description: 配合 Android 应用 Datadog 监控库使用的 WebView 集成功能模块。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.datadog.android.webview.internal.storage.WebViewDataWriter
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android-webview:
+      - 2.23.0
+    allOf:
+    - class:com.datadog.android.webview.WebViewTracking
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;F)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;FLcom/datadog/android/api/SdkCore;)V

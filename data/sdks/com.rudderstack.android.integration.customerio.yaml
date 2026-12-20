@@ -1,0 +1,26 @@
+id: com.rudderstack.android.integration.customerio
+name: RudderStack Customer.io Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-customerio-android
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's Native SDK Integration support for customerio.
+  zh-CN:
+    company: RudderStack
+    description: RudderStack 对 customerio 原生 SDK 的集成支持。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:customerio:
+      - 1.2.0
+    allOf:
+    - class:com.rudderstack.android.integration.customerio.CustomerIOIntegrationFactory

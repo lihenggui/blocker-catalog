@@ -1,0 +1,21 @@
+id: ai.meson.sdk.meson.wrap
+name: Meson
+category: advertising
+website: https://meson.ai/
+i18n:
+  en:
+    company: Meson
+    description: A SDK for In-App Header Bidding
+  zh-CN:
+    company: Meson
+    description: 用于应用内头部竞价的 SDK
+variants:
+  standard:
+    sources:
+      ai.meson.sdk:meson-wrap:
+      - 2.0.5
+    allOf:
+    - class:ai.meson.sdk.MesonWrap
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/sdk/MesonWrap$Companion;->initialize(Lai/meson/sdk/MesonSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

@@ -1,0 +1,31 @@
+id: com.refinery89.androidsdk.mobile
+name: Refinery89 Android SDK
+category: advertising
+website: https://refinery89.com
+i18n:
+  en:
+    company: Refinery 89
+    description: Android SDK for Publishers of Refinery89
+  zh-CN:
+    company: Refinery 89
+    description: 面向 Refinery89 发布商的 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.androidSdk.domain_layer.adFormats.formats_impl.banner.R89Banner
+variants:
+  standard:
+    sources:
+      com.refinery89.androidsdk:mobile:
+      - 0.6.6
+    allOf:
+    - class:com.refinery89.androidSdk.domain_layer.R89SDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDK;->initializeWithConfigBuilder(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/refinery89/androidSdk/domain_layer/config/ConfigBuilder;Lcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDKBase;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/androidSdk/domain_layer/R89SDKBase;->initializeWithConfigBuilder(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/refinery89/androidSdk/domain_layer/config/ConfigBuilder;Lcom/refinery89/androidSdk/domain_layer/initialization_state/InitializationEvents;)V

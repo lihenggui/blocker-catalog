@@ -1,0 +1,23 @@
+id: com.redbricklane.zapr.dfp.zapr.dfp.adapter
+name: Zapr DFP Adapter
+category: ads
+website: https://bitbucket.org/zapr
+i18n:
+  en:
+    description: Zapr SDK Adapter for DFP
+  zh-CN:
+    description: DFP 的 Zapr SDK 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.redbricklane.zapr.mediation.dfp.BannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.redbricklane.zapr.mediation.dfp.InterstitialAdAdapter
+variants:
+  standard:
+    sources:
+      com.redbricklane.zapr.dfp:zapr-dfp-adapter:
+      - 8.1.0
+    allOf:
+    - class:com.redbricklane.zapr.mediation.dfp.BannerAdapter

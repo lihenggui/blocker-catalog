@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "module": "com.appsflyer:segment-android-integration-beta",
+      "namespace": "com.segment.analytics.android.integrations.appsflyer",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration",
+        "method:Lcom/segment/analytics/android/integrations/appsflyer/AppsflyerIntegration;->startAppsFlyer(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration": "9ba981d379981b9a6234814c7587bca371c2ccaed3fdb69eebdea9bdb3fe2132"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/appsflyer/AppsflyerIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.15.0-rc4": "1cefa1bdbbd5673e7af9442bbe1a9c7be2a8071acf9e21e2608596ef1f79ac3d"
+      }
+    },
+    {
+      "module": "com.appsflyer:segment-android-integration",
+      "namespace": "com.segment.analytics.android.integrations.appsflyer",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration",
+        "method:Lcom/segment/analytics/android/integrations/appsflyer/AppsflyerIntegration;->startAppsFlyer(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration": "9ba981d379981b9a6234814c7587bca371c2ccaed3fdb69eebdea9bdb3fe2132"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/appsflyer/AppsflyerIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.15.0": "1cefa1bdbbd5673e7af9442bbe1a9c7be2a8071acf9e21e2608596ef1f79ac3d"
+      }
+    }
+  ]
+}

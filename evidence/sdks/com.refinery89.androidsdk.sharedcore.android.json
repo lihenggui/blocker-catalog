@@ -1,0 +1,311 @@
+{
+  "groups": [
+    {
+      "module": "com.refinery89.androidsdk:sharedCore-android",
+      "namespace": "com.refinery89.sharedcore",
+      "declarations": [
+        "class:com.refinery89.sharedcore.R89SDK",
+        "instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V"
+      ],
+      "components": [
+        "component:activity:com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity",
+        "component:provider:com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "a14bb6d2fc584b5fefa35e11738338c9b3da64d6e5d88f6b2503f15261ce4ddd",
+          "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "fcda470758be698fccfb9cb709dd08674f315eb1aa3f24f6123c077bd46ccf58"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.3.4": "f4870aeacd5c634652e6a62f806ba513c426b83f2fccbeb4182ae80505b764b8"
+      }
+    },
+    {
+      "module": "com.refinery89.androidsdk:sharedCore-android",
+      "namespace": "com.refinery89.sharedcore",
+      "declarations": [
+        "class:com.refinery89.sharedcore.R89SDK",
+        "instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Z)V",
+        "instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V"
+      ],
+      "components": [
+        "component:activity:com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity",
+        "component:provider:com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider"
+      ],
+      "versions": {
+        "3.0.0": "1ce14575c385e66a731cd7c266790477b2dace9990cae18d9b1442de9e897812",
+        "3.0.0-beta": "d170053aa967854739e01602c84efb5869cf0903850db2f0e81236ea60d3f9d1",
+        "3.0.1": "a9b87c7a75b386bb93d616a3bf74eaaa188e2ea90ff37e920ee189f8bf2d482e",
+        "3.0.1-beta": "552fb5d49d3b24b78323cadd8c090285f4eacd085a1e0513d13c84ce55a4410b",
+        "3.1.0-beta": "63b21ab9b98a97314e2ac09ae45331b3da0168585abc794d0584db26acd9c56f",
+        "3.1.1-beta": "c5b4f285add646b8a7fa7fba5fa1802de02b60c8b2df8126ae4f7ad6be44a4af",
+        "3.2.0": "159eeea20d09e3c2c81722b29a912bd71b88ba02958af507109d46f9be2e91c6",
+        "3.2.1": "bce0f884e2198d8780477d38253bded4fa7482bae20684d8b865cc4f6fa46bf5",
+        "3.2.3": "84fa1c4fb5c35bd1960b3544475c12b55115f4e3e0fcaaf0601b10853ee5cee8",
+        "3.2.4-alpha.1": "42d18410ee2e95adaf27c7eb13f0a00fe7742141cc61b3313db60419395ac179",
+        "3.2.4-alpha.2": "fbfbbf961d1ce2696e00f1b5d0c9950515a5172840320ed64b8a39a455429f9d"
+      },
+      "behaviorByVersion": {
+        "3.0.0": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "3dd1d48a799d9698713c4873ba753360cc43de5929d5a3f5c1574aae9f122c18",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "8044eafcfb8e782e185e8de83ff700fc18045180178395a1be2926938b64923d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.0-beta": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "fbd94846e7d8aaa5ad87d9960b058c3bc4ada38f4e2b94a4bef8c1ec2edc0e6e",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "6f2e58e33a496377d71bef75f7751b62f9370c84411a01a37ec18e429bfefc61"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "3dd1d48a799d9698713c4873ba753360cc43de5929d5a3f5c1574aae9f122c18",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "8044eafcfb8e782e185e8de83ff700fc18045180178395a1be2926938b64923d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1-beta": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "fbd94846e7d8aaa5ad87d9960b058c3bc4ada38f4e2b94a4bef8c1ec2edc0e6e",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "6f2e58e33a496377d71bef75f7751b62f9370c84411a01a37ec18e429bfefc61"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "3.1.0-beta": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "fbd94846e7d8aaa5ad87d9960b058c3bc4ada38f4e2b94a4bef8c1ec2edc0e6e",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "6f2e58e33a496377d71bef75f7751b62f9370c84411a01a37ec18e429bfefc61"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "3.1.1-beta": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "ec2521d58332d6787f04c1296030d7242859acfcdc180e1be7b90126cde75fa6",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "3ea78724a69094a17111f935f0439914bb8f9dde7dddd511669d9c3dad8db383"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/libraries/ads/mobile/sdk/banner/AdView;->loadAd(Lcom/google/android/libraries/ads/mobile/sdk/banner/BannerAdRequest;Lcom/google/android/libraries/ads/mobile/sdk/common/AdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.0": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "5b18df7f4143571c673189fe189073372f90446ef3dcd6a62478b930a2cf86cd",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "8044eafcfb8e782e185e8de83ff700fc18045180178395a1be2926938b64923d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.1": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "5b18df7f4143571c673189fe189073372f90446ef3dcd6a62478b930a2cf86cd",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "8044eafcfb8e782e185e8de83ff700fc18045180178395a1be2926938b64923d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.3": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "ac66d3f613c53f8d2d84ad89563da5763a5de733173f580640fadfa405069432",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "7caeaa8dce24f60a71c36f8a012cc0a1180db4c7118f45735bb351bb3f8c28b6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.4-alpha.1": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "5b18df7f4143571c673189fe189073372f90446ef3dcd6a62478b930a2cf86cd",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "8044eafcfb8e782e185e8de83ff700fc18045180178395a1be2926938b64923d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.4-alpha.2": {
+          "classes": {
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl": "5b18df7f4143571c673189fe189073372f90446ef3dcd6a62478b930a2cf86cd",
+            "com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl": "8044eafcfb8e782e185e8de83ff700fc18045180178395a1be2926938b64923d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner/R89BannerAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/refinery89/sharedcore/os_layer/formats_impl/banner_outstream/R89OutstreamAndroidImpl;->loadAd(Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;)V",
+                "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+id: com.microsoft.azure.applicationinsights.android
+name: Application Insights
+category: analytics
+icon: icon/microsoft.svg
+website: https://github.com/Microsoft/ApplicationInsights-Android
+i18n:
+  en:
+    company: Microsoft
+    description: Deprecated Microsoft Azure Application Insights Android SDK for collecting app telemetry,
+      events, and diagnostics.
+  zh-CN:
+    company: 微软
+    description: 已停用的微软 Azure Application Insights Android SDK，曾用于采集应用遥测、自定义事件与诊断数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.applicationinsights.library.TelemetryClient
+variants:
+  standard:
+    sources:
+      com.microsoft.azure:applicationinsights-android:
+      - 1.0-beta.10
+    allOf:
+    - class:com.microsoft.applicationinsights.contracts.User
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/applicationinsights/library/ApplicationInsights;->start()V

@@ -1,0 +1,49 @@
+id: cn.jiguang.sdk.jad
+name: Jiguang Ads
+category: advertising
+icon: icon/jiguang.svg
+website: https://gitee.com/jiguang-official/adjg-sdk-android
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) direct advertising SDK module for in-app ad rendering and monetization.
+  zh-CN:
+    company: 极光
+    description: 极光直投广告 SDK 模块，用于应用内广告渲染与变现。
+components:
+  cn.jiguang.ads.base.component.JAdActivity: null
+  cn.jiguang.ads.base.component.JAdFileProvider: null
+  cn.jiguang.ads.base.component.JAdProvider: null
+  cn.jiguang.ads.base.component.JAdReceiver: null
+  cn.jiguang.ads.base.component.JTransparentActivity: null
+variants:
+  api-7f46a4582c:
+    sources:
+      cn.jiguang.sdk.ad.third:jiguang:
+      - 5.0.4
+      - 5.0.6
+    allOf:
+    - class:cn.jiguang.ads.nativ.api.JNativeAdApi
+    - class:cn.jiguang.ads.notify.api.JNotifyAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/jiguang/ads/base/global/JAdGlobal;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      cn.jiguang.sdk:jad:
+      - 4.0.0
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+      - 5.0.6
+      - 5.0.7
+      cn.jiguang.sdk:jad-nody:
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+      - 5.0.6
+    allOf:
+    - class:cn.jiguang.ads.nativ.api.JNativeAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/jiguang/ads/base/global/JAdGlobal;->init(Landroid/content/Context;)V

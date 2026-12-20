@@ -1,0 +1,61 @@
+id: com.paypal.checkout.android.sdk
+name: PayPal Checkout
+category: payments
+icon: icon/paypal.svg
+website: https://developer.paypal.com/docs/limited-release/native-checkout/
+i18n:
+  en:
+    description: Native experience for PayPal checkout
+  zh-CN:
+    description: 提供原生体验的 PayPal 结账组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.paypal.pyplcheckout.common.instrumentation.AmplitudeApi
+- kind: behavior-analytics
+  allOf:
+  - class:com.paypal.pyplcheckout.instrumentation.amplitude.repository.AmplitudeRepository
+components:
+  com.paypal.pyplcheckout.home.view.activities.PYPLHomeActivity: null
+  com.paypal.pyplcheckout.home.view.activities.PYPLInitiateCheckoutActivity: null
+  com.paypal.pyplcheckout.threeds.ThreeDS20Activity: null
+  com.paypal.pyplcheckout.ui.feature.home.activities.PYPLHomeActivity: null
+  com.paypal.pyplcheckout.ui.feature.home.activities.PYPLInitiateCheckoutActivity: null
+  com.paypal.pyplcheckout.ui.feature.threeds.ThreeDS20Activity: null
+variants:
+  standard:
+    sources:
+      com.paypal.checkout:android-sdk:
+      - 0.7.3
+      - 0.8.0
+      - 0.8.1
+      - 0.8.2
+      - 0.8.3
+      - 0.8.4
+      - 0.8.5
+      - 0.8.6
+      - 0.8.7
+      - 0.8.8
+    allOf:
+    - class:com.paypal.pyplcheckout.flavorauth.ThirdPartyAuth
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/paypal/pyplcheckout/common/instrumentation/amplitude/logger/AmplitudeSdk;->initialize(Ljava/lang/String;)V
+  standard-770c1001ea:
+    sources:
+      com.paypal.checkout:android-sdk:
+      - 0.112.0
+      - 0.112.2
+      - 0.8.14
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+    allOf:
+    - class:com.paypal.pyplcheckout.flavorauth.ThirdPartyAuth
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/paypal/pyplcheckout/instrumentation/amplitude/logger/AmplitudeSdk;->initialize(Ljava/lang/String;)V

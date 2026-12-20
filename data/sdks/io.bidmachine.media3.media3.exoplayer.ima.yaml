@@ -1,0 +1,32 @@
+id: io.bidmachine.media3.media3.exoplayer.ima
+name: BidMachine Media3 IMA
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Media3 ExoPlayer IMA extension supporting interactive video ad playback and
+      insertion.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine Media3 ExoPlayer IMA 扩展库，用于支持交互式视频广告播放与插播。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.media3.exoplayer.ima.AdTagLoader
+v2RuleId: 379
+variants:
+  standard:
+    sources:
+      io.bidmachine.media3:media3-exoplayer-ima:
+      - 1.7.1.0
+    allOf:
+    - class:io.bidmachine.media3.exoplayer.ima.ImaAdsLoader
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/media3/exoplayer/ima/ImaAdsLoader$Builder;->build()Lio/bidmachine/media3/exoplayer/ima/ImaAdsLoader;
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/media3/exoplayer/ima/ImaAdsLoader;->start(Lio/bidmachine/media3/exoplayer/source/ads/AdsMediaSource;Lio/bidmachine/media3/datasource/DataSpec;Ljava/lang/Object;Lio/bidmachine/media3/common/AdViewProvider;Lio/bidmachine/media3/exoplayer/source/ads/AdsLoader$EventListener;)V
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/media3/exoplayer/ima/ImaServerSideAdInsertionMediaSource$AdsLoader$Builder;->build()Lio/bidmachine/media3/exoplayer/ima/ImaServerSideAdInsertionMediaSource$AdsLoader;

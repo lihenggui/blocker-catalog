@@ -1,0 +1,24 @@
+id: io.github.zsmarter.api.hulk.meizu
+name: Hulk Meizu Push
+category: push-notifications
+website: https://github.com/zsmarter-api/hulk
+i18n:
+  en:
+    company: ZSmarter
+    description: Meizu Push channel module for the ZSmarter Hulk Android push SDK.
+  zh-CN:
+    company: ZSmarter
+    description: ZSmarter Hulk Android 推送 SDK 的魅族推送通道子模块。
+components:
+  com.zsmarter.hulk.meizu_push.MeiZuReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.zsmarter-api:hulk-meizu:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+    allOf:
+    - class:com.zsmarter.hulk.meizu_push.MeiZuPush

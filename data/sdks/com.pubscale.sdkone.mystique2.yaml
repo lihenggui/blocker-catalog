@@ -1,0 +1,25 @@
+id: com.pubscale.sdkone.mystique2
+name: PubScale Mystique
+category: ads
+website: https://github.com/GreedyGame/gg-android-sample
+i18n:
+  en:
+    company: GreedyGame
+    description: Mystique2 library module for the GreedyGameSDK
+  zh-CN:
+    company: GreedyGame
+    description: GreedyGameSDK 的 Mystique2 依赖库模块
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.pubscale.sdkone.mystique2.MystiqueView
+variants:
+  standard:
+    sources:
+      com.pubscale.sdkone:mystique2:
+      - 0.04-rc3
+    allOf:
+    - class:com.pubscale.sdkone.mystique2.MystiqueV2
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pubscale/sdkone/mystique2/MystiqueV2$Builder;->build()Lcom/pubscale/sdkone/mystique2/MystiqueV2;

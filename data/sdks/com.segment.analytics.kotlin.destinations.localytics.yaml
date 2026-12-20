@@ -1,0 +1,24 @@
+id: com.segment.analytics.kotlin.destinations.localytics
+name: Segment Localytics Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android analytics events to Localytics.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 分析事件转发至 Localytics 平台。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.localytics.LocalyticsDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:localytics:
+      - 1.0.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.localytics.LocalyticsDestination

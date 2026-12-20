@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:zmaticoo-adapter",
+      "namespace": "org.bidon.zmaticoo",
+      "declarations": [
+        "class:org.bidon.zmaticoo.ZmaticooAdapter",
+        "instance:Lorg/bidon/zmaticoo/ZmaticooAdapter;->init(Landroid/content/Context;Lorg/bidon/zmaticoo/ZmaticooParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.zmaticoo.impl.ZmaticooBannerImpl": "769a2fe5eb3cec0a7fabdd67304fddc8556ef8ef85e88744244f84e30216ba13"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/zmaticoo/impl/ZmaticooBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/zmaticoo/impl/ZmaticooBannerImpl;->load(Lorg/bidon/zmaticoo/impl/ZmaticooBannerAuctionParams;)V",
+              "Lcom/maticoo/sdk/ad/banner/BannerAd;->loadAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.7.1.0": "3471b263d49fd74b0aa6ca87cab19d674e9571dc38e1ad86b733e0e820734398"
+      }
+    }
+  ]
+}

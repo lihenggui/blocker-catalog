@@ -1,0 +1,27 @@
+id: io.piano.analytics
+name: Piano Analytics
+category: analytics
+website: https://docs.piano.io/
+i18n:
+  en:
+    company: Piano
+    description: Piano Analytics Mobile Analytics Solutions for Android
+  zh-CN:
+    company: Piano
+    description: 适用于 Android 的 Piano Analytics 移动分析解决方案
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.piano.analytics.avinsights.Media
+variants:
+  standard:
+    sources:
+      io.piano:analytics:
+      - 3.2.1
+    allOf:
+    - class:io.piano.analytics.PianoAnalytics
+    initialization:
+    - route: deferred
+      entryPoint: method:Lio/piano/analytics/PianoAnalytics;->getInstance(Landroid/content/Context;)Lio/piano/analytics/PianoAnalytics;
+    - route: deferred
+      entryPoint: method:Lio/piano/analytics/PianoAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lio/piano/analytics/PianoAnalytics;

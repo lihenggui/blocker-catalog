@@ -1,0 +1,48 @@
+id: io.growthbook.sdk.growthbook.android
+name: GrowthBook
+category: feature-flags
+website: https://github.com/growthbook/growthbook-kotlin
+i18n:
+  en:
+    description: Powerful A/B testing SDK for Kotlin
+  zh-CN:
+    description: 功能强大的 Kotlin A/B 测试 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sdk.growthbook.plugin.GBEventDispatch
+- kind: behavior-analytics
+  allOf:
+  - class:com.sdk.growthbook.plugin.tracking.GrowthBookTrackingPlugin$enqueue$1
+variants:
+  standard:
+    sources:
+      io.growthbook.sdk:GrowthBook-android:
+      - 6.0.0-alpha
+      - 6.1.1-k1x
+      - 6.1.2
+      - 6.1.2-k1x
+      - 6.1.3
+      - 6.1.4
+      - 6.1.5
+      - 7.0.0
+      - 7.1.0
+      - 7.1.1
+      - 7.2.0
+      - 7.3.0
+      - 7.4.0
+      - 7.5.0
+      - 7.6.0
+      - 7.7.0
+      - 7.8.0
+      - 7.8.1
+      - 7.9.0
+      - 8.0.0
+      - 9.0.0
+    allOf:
+    - class:com.sdk.growthbook.GrowthBookSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sdk/growthbook/GBSDKBuilder;->initialize()Lcom/sdk/growthbook/GrowthBookSDK;
+    - route: explicit
+      entryPoint: instance:Lcom/sdk/growthbook/GBSDKBuilder;->initialize(Lkotlin/jvm/functions/Function1;)V

@@ -1,0 +1,35 @@
+id: com.appodeal.ads.sdk.networks.facebook
+name: Meta Audience Network Adapter
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Facebook network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: Appodeal SDK 广告聚合的 Facebook 网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.native_ad.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.meta.rewarded_video.a
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:facebook:
+      - 3.0.1.0
+    allOf:
+    - class:com.appodeal.ads.adapters.meta.MetaNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/meta/MetaNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

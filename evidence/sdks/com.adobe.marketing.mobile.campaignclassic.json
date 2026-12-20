@@ -1,0 +1,155 @@
+{
+  "groups": [
+    {
+      "module": "com.adobe.marketing.mobile:campaignclassic",
+      "namespace": "com.adobe.marketing.mobile.campaignclassic",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension",
+        "method:Lcom/adobe/marketing/mobile/CampaignClassic;->registerExtension()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "90456ef7929ed74db768220830f42a32c8b581b749955221383b3178cf919270"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+              "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "41805590f233f5ead7a649d4a0729e4f6578107def125c75385008555d372732",
+        "2.0.1": "9b5b925e5d5a84a9b166f81055456628d7df1bf9990c2b9f538e09b543d8914e",
+        "2.1.0": "595389daa8c5914960d8b46714fb52fc30b2350fcba7be00872732d8a543df63",
+        "2.1.1": "3b71d38ed02208427c5c50c9203695c357d92b032ae5ff4b99cdb828b69e39d3",
+        "2.1.2": "f1ad6915ef0081ba4e3c0d33eedcba376ef63cb352f928ff01f06f7494d8dd58",
+        "2.1.3": "0ffd4f6cc519b7826f7dc9f207a296e2eba447f9db61765d505cf3e4027bab2e",
+        "2.1.4": "b9e444d9543fc633c5a8299bc614759b70a15bc9d2a2754ee74627f0c00cd2de",
+        "2.1.5": "c8275e3ba6e9bbc566d6fca08faabee2632ee42794b97c301cdf9d787e690496",
+        "2.1.6": "82b814c4f0adc9f8285183fb3bb14bed8004316ab0e1d5a35236c0748e31bc15",
+        "2.1.7": "b0968035cc3cf2fb0c1e397ec23dc3cb54c3b9c7c2b4bb902b33a32b6e99d342",
+        "2.1.8": "0675a3aae8f3683c368cdf9c8d7d220bf277685f2810280b8bfed4dc68926695"
+      }
+    },
+    {
+      "module": "com.adobe.marketing.mobile:campaignclassic",
+      "namespace": "com.adobe.marketing.mobile.campaignclassic",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension",
+        "protected:Lcom/adobe/marketing/mobile/campaignclassic/internal/CampaignClassicExtension;->onRegistered()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "6d1a228322430e8e7142473fe4a041433758bc17082934cc5e282dff705f2d55"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+              "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.0": "363dfc4978bb7ce2f247fbf8c5ba142fdf24b291df4596223efbe2d4a336695f"
+      }
+    },
+    {
+      "module": "com.adobe.marketing.mobile:campaignclassic",
+      "namespace": "com.adobe.marketing.mobile.campaignclassic",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension",
+        "protected:Lcom/adobe/marketing/mobile/campaignclassic/internal/CampaignClassicExtension;->onRegistered()V"
+      ],
+      "components": [
+        "component:activity:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushTrackerActivity",
+        "component:receiver:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushBroadcastReceiver"
+      ],
+      "versions": {
+        "3.1.0": "9ba358ee18c6696157cd312f96d09eeedf4fde4d8376076a9e3fbbda5f4804cb",
+        "3.1.1": "9e37f4c6de9f22c6107d128b209bf0076bd5dcfd90bf27698118fa33f36530b7",
+        "3.1.2": "85e6dd64e5d24b1c65ea6a81404f7de8fe969005e20e71b58cc287f058fb5634",
+        "3.1.3": "f3a0e40d8a9b1f12844269622898597386270f840b49f55f0da4f3d5733b9459",
+        "3.1.4": "986dd96f788dea10355710a197f0c930b185e2643737dd5e9a7fb2a24feda212"
+      },
+      "behaviorByVersion": {
+        "3.1.0": {
+          "classes": {
+            "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "6d1a228322430e8e7142473fe4a041433758bc17082934cc5e282dff705f2d55"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+              ]
+            }
+          ]
+        },
+        "3.1.1": {
+          "classes": {
+            "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "ff99ce96fc04d5953fa18c94ee30f6ef03d82234f80dd375c9864a8fc58c0549"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+              ]
+            }
+          ]
+        },
+        "3.1.2": {
+          "classes": {
+            "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "ff99ce96fc04d5953fa18c94ee30f6ef03d82234f80dd375c9864a8fc58c0549"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+              ]
+            }
+          ]
+        },
+        "3.1.3": {
+          "classes": {
+            "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "ff99ce96fc04d5953fa18c94ee30f6ef03d82234f80dd375c9864a8fc58c0549"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+              ]
+            }
+          ]
+        },
+        "3.1.4": {
+          "classes": {
+            "com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager": "33b136f5b216bdfe95d4982d9aeeaa2cbc51e7c467fb9e2ebadd692bcdc8c2e2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->handleTrackRequest(Lcom/adobe/marketing/mobile/Event;Ljava/lang/String;)V",
+                "Lcom/adobe/marketing/mobile/campaignclassic/internal/TrackRequestManager;->sendTrackingRequest(Ljava/lang/String;I)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

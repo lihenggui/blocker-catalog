@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "community.likeminds:likemindsfeedsx",
+      "namespace": "com.likeminds.feedsx",
+      "declarations": [
+        "class:com.likeminds.feedsx.LikeMindsFeedUI",
+        "instance:Lcom/likeminds/feedsx/LikeMindsFeedUI;->initLikeMindsFeedUI(Landroid/app/Application;Lcom/likeminds/feedsx/LMFeedUICallback;Lcom/likeminds/feedsx/branding/model/SetFeedBrandingRequest;)V"
+      ],
+      "components": [
+        "component:activity:com.likeminds.feedsx.likes.view.LMFeedLikesActivity",
+        "component:activity:com.likeminds.feedsx.media.view.LMFeedMediaPickerActivity",
+        "component:activity:com.likeminds.feedsx.notificationfeed.view.LMFeedNotificationFeedActivity",
+        "component:activity:com.likeminds.feedsx.post.create.view.LMFeedCreatePostActivity",
+        "component:activity:com.likeminds.feedsx.post.detail.view.PostDetailActivity",
+        "component:activity:com.likeminds.feedsx.post.edit.view.LMFeedEditPostActivity",
+        "component:activity:com.likeminds.feedsx.report.view.LMFeedReportActivity",
+        "component:activity:com.likeminds.feedsx.topic.view.LMFeedTopicSelectionActivity"
+      ],
+      "versions": {
+        "1.8.5": "3dfb2c6bf6f607191cd417a71e93a8e362b9b484b3ede34d4130644a2fb70b31",
+        "10.0.0": "7e71fbfd6993fda89cbdfb0bac9dd2df6f95604c73549e1ceef4acfef2f99596"
+      },
+      "behaviorByVersion": {
+        "1.8.5": {
+          "classes": {
+            "com.likeminds.feedsx.likes.viewmodel.LikesViewModel": "2b2cfb463a141a8a822198cdb54d333f3341bc9fc083b6b7c71b5d10894b5c14"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/feedsx/likes/viewmodel/LikesViewModel;->sendLikeListOpenEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/likeminds/feedsx/LMFeedAnalytics;->track(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "10.0.0": {
+          "classes": {
+            "com.likeminds.feedsx.likes.viewmodel.LikesViewModel": "41d04432187392f8cb52f71530071e18341fd77fc2c99a1dd400eb2b4550fe54"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/feedsx/likes/viewmodel/LikesViewModel;->sendLikeListOpenEvent(Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/likeminds/feedsx/LMFeedAnalytics;->track(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

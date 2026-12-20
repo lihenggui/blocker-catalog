@@ -1,0 +1,90 @@
+id: io.rollout.rox
+name: Rox
+category: feature-flags
+website: https://cloudbees.io
+i18n:
+  en:
+    description: ROX - Continuous Feature Rollouts for Mobile Release
+  zh-CN:
+    description: ROX —— 面向移动发布的持续功能灰度发布方案
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.rollout.analytics.AnalyticsReporting$2
+additionalPackages:
+- io.rollout.analytics
+components:
+  io.rollout.android.activities.FlagsListActivity: null
+  io.rollout.android.activities.TargetGroupDialogActivity: null
+  io.rollout.android.activities.TestDeviceDialogActivity: null
+variants:
+  standard:
+    sources:
+      io.rollout.rox:rox-android:
+      - 4.6.1
+      - 4.6.2
+      - 4.6.3
+      - 4.6.4
+      - 4.8.0
+      - 4.8.1
+      - 4.9.1
+      - 5.0.1
+      - 5.0.4
+      - 5.0.5
+      - 5.0.6
+      - 5.0.7
+      - 5.0.8
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/client/RoxOptions;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;Lio/rollout/android/client/RoxOptions;)V
+  standard-22784936a6:
+    sources:
+      io.rollout.rox:rox-android:
+      - 4.6.0
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/client/RoxOptions;)V
+  standard-73a4cfee84:
+    sources:
+      io.rollout:rox:
+      - 0.0.29
+      - 0.0.31
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/SDKOptions;)V
+  standard-a6f2fa1a1d:
+    sources:
+      io.rollout.rox:rox-android:
+      - 5.0.12
+      - 5.0.13
+      - 6.0.0
+      - 6.0.1
+      - 6.1.0
+      - 6.1.1
+    allOf:
+    - class:io.rollout.android.Rox
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Lio/rollout/android/client/RoxOptions;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lio/rollout/android/Rox;->setup(Landroid/app/Application;Ljava/lang/String;Lio/rollout/android/client/RoxOptions;)Ljava/util/concurrent/Future;

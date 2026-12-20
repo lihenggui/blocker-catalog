@@ -1,0 +1,27 @@
+id: com.affise.attribution
+name: Affise Attribution
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution SDK for tracking mobile app installs, affiliate marketing conversions,
+      and in-app user events.
+  zh-CN:
+    company: Affise
+    description: Affise 归因分析 SDK，用于追踪移动应用安装来源、联盟营销转化与应用内用户行为。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.affise.attribution.events.EventsRepositoryImpl
+variants:
+  standard:
+    sources:
+      com.affise:attribution:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.AffiseApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/settings/AffiseSettings;->start(Landroid/content/Context;)V

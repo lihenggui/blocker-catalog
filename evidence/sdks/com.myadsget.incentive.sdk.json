@@ -1,0 +1,86 @@
+{
+  "groups": [
+    {
+      "module": "com.myadsget:incentive-sdk",
+      "namespace": "com.incentive",
+      "declarations": [
+        "class:com.incentive.api.IncentiveSDK",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;Lcom/incentive/base/SdkCommonSettings;)V"
+      ],
+      "components": [
+        "component:activity:com.incentive.common.CPIAliveActivity",
+        "component:activity:com.incentive.install.AdAppOperator",
+        "component:receiver:com.incentive.cpi.receiver.CPIReceiver",
+        "component:service:com.incentive.download.service.DownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.incentive.api.IncentiveSDK": "8a1db6871d956ea0f8b7373b00794ad913463294a6c9514eb9a49e5fcf543084",
+          "com.incentive.cpi.receiver.CPIReceiver$e": "f981d347eeb8da7af0e5bc39f85da634b0dd1acc12cd22ce662e01171701d549"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/incentive/api/IncentiveSDK;->trackReportShow(Ljava/util/List;Ljava/util/List;)V",
+              "Lcom/incentive/api/IncentiveSDK;->trackReportShow(Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lrwi/a0/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V"
+            ]
+          },
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/incentive/cpi/receiver/CPIReceiver$e;->execute()V",
+              "Lrwi/t0/b;->a(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0.1": "d8a0736bc15aaee540a6f442cb1d0475ed97745e57682ee9120ce31a912207bd"
+      }
+    },
+    {
+      "module": "com.myadsget:incentive-sdk",
+      "namespace": "com.incentive",
+      "declarations": [
+        "class:com.incentive.api.IncentiveSDK",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/incentive/api/IncentiveSDK;->initialize(Landroid/content/Context;Lcom/incentive/base/SdkCommonSettings;)V"
+      ],
+      "components": [
+        "component:activity:com.incentive.common.CPIOnePixelActivity",
+        "component:activity:com.incentive.install.AdAppOperator",
+        "component:receiver:com.incentive.cpi.receiver.CPIReceiver",
+        "component:service:com.incentive.download.service.DownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.incentive.api.IncentiveSDK": "24b61046f878bdaf25af528ed1e9ac1e5c8d11e29c2676ca0763663b384ff13f",
+          "com.incentive.cpi.receiver.CPIReceiver$e": "ed0d65d047c4a6b1c67c8b9452d4a9b96c7dd26fdea5568fc2206eebffc47bab"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/incentive/api/IncentiveSDK;->trackReportShow(Ljava/lang/String;)V",
+              "Lcom/incentive/api/IncentiveSDK;->a(Lrwi/c/a;)V",
+              "Lrwi/a0/c;->b(Lrwi/c/a;)V"
+            ]
+          },
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/incentive/cpi/receiver/CPIReceiver$e;->execute()V",
+              "Lrwi/t0/b;->a(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0.1": "d37a8d0766d9a3054f19e94f10e8a489886594b9c3f50605819bd3adde72355f"
+      }
+    }
+  ]
+}

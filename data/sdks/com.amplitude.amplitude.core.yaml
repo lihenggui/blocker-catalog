@@ -1,0 +1,27 @@
+id: com.amplitude.amplitude.core
+name: Amplitude Kotlin Core
+category: analytics
+icon: icon/amplitude.svg
+website: https://amplitude.com
+i18n:
+  en:
+    company: Amplitude
+    description: Amplitude Kotlin Core library powering event queuing, plugin pipelines, and HTTP ingestion.
+  zh-CN:
+    company: Amplitude
+    description: Amplitude Kotlin 核心库，负责事件队列管理、插件流水线及数据上报传输。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplitude.core.AnalyticsConnectorImpl
+v2RuleId: 149
+variants:
+  standard:
+    sources:
+      com.amplitude:amplitude-core:
+      - 1.0.0
+    allOf:
+    - class:com.amplitude.core.AmplitudeCore
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplitude/core/AmplitudeCore$Companion;->getInstance(Ljava/lang/String;)Lcom/amplitude/core/AmplitudeCore;

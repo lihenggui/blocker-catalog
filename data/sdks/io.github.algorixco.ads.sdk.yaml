@@ -1,0 +1,56 @@
+id: io.github.algorixco.ads.sdk
+name: AlxAdSDK
+category: advertising
+website: https://github.com/algorixco/Algorix-Android-Sdk
+i18n:
+  en:
+    company: Algorix
+    description: Algorix mobile advertising SDK for Android in-app ad serving and monetization.
+  zh-CN:
+    company: Algorix
+    description: Algorix Android 移动广告 SDK，提供应用内广告展示与流量变现能力。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.alxad.api.AlxBannerView
+components:
+  com.alxad.view.AlxWebActivity: null
+  com.alxad.view.interstitial.AlxInterstitialFullScreenWebActivity: null
+  com.alxad.view.interstitial.AlxInterstitialLandscapeFullScreenWebActivity: null
+  com.alxad.view.interstitial.AlxInterstitialPortraitFullScreenWebActivity: null
+  com.alxad.view.video.AlxVideoActivity: null
+  com.alxad.view.video.AlxVideoLandscapeActivity: null
+  com.alxad.view.video.AlxVideoPortraitActivity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:algorix-ads:
+      - 3.8.1
+      - 3.8.2
+      io.github.algorixco:ads-sdk:
+      - 3.5.2
+      - 3.6.0
+      - 3.7.0
+      - 3.8.0
+      - 3.8.1
+      - 3.8.3
+      - 3.8.5
+      - 3.9.0
+      - 3.9.1
+      - 3.9.3
+      - 3.9.4
+      - 3.9.5
+      - 3.9.6
+      - 3.9.7
+      io.github.liuweile:maven:
+      - 1.0.1
+      - 2.0.1
+      - 3.0.1
+      - 4.0.1
+    allOf:
+    - class:com.alxad.api.AlxAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/alxad/api/AlxAdSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/alxad/api/AlxAdSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/alxad/api/AlxSdkInitCallback;)V

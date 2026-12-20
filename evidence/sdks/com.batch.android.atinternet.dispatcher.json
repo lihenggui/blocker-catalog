@@ -1,0 +1,132 @@
+{
+  "groups": [
+    {
+      "module": "com.batch.android:atinternet-dispatcher",
+      "namespace": "com.batch.android.dispatcher.atinternet",
+      "declarations": [
+        "class:com.batch.android.dispatcher.atinternet.AtInternetDispatcher",
+        "class:com.batch.android.dispatcher.atinternet.AtInternetRegistrar",
+        "registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.atinternet.AtInternetRegistrar"
+      ],
+      "versions": {
+        "1.0.0": "eca57c80ba2299e1b20e9952838d2050bdfb1747d62b00dd629b3b17498da747",
+        "1.1.0": "7b52cda0f9127b4419873ca05a5dc48b3c2432a24230383c056b1f2e98486ca1",
+        "2.0.0": "c3e551a048264eb13192ae2ef910eadd5ebcd22349ac381d9ae6c0384faf750f",
+        "3.0.0": "93adf2b6aa3a4b270584782eb3daaae30d5335bfbb4abc3dab7dabb40286e49f",
+        "3.0.1": "e785a15c3f47366cd73a89dcc55b9824fbfb4721a88574c4f696c7308145f3b7"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.atinternet.AtInternetDispatcher": "a9a8b5ce527c047aa47322fd2512aa1223f6ae156de288208b0a42ede669c373"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchAsOnSiteAd(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;Ljava/lang/String;)V",
+                "Lcom/atinternet/tracker/Publisher;->sendImpression()V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/atinternet/tracker/Screen;->sendView()V"
+              ]
+            }
+          ]
+        },
+        "1.1.0": {
+          "classes": {
+            "com.batch.android.dispatcher.atinternet.AtInternetDispatcher": "a330730e556dcf7f68a0e9988977f99bd4bbb106ddc10051ae2ea2588a579207"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchAsOnSiteAd(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;Ljava/lang/String;)V",
+                "Lcom/atinternet/tracker/Publisher;->sendImpression()V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/atinternet/tracker/Screen;->sendView()V"
+              ]
+            }
+          ]
+        },
+        "2.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.atinternet.AtInternetDispatcher": "99b3b137e9bc064138bc7144d8b42cac6d33eba119caecb7230bd67d40430ed8"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchAsOnSiteAd(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;Ljava/lang/String;)V",
+                "Lcom/atinternet/tracker/Publisher;->sendImpression()V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/atinternet/tracker/Screen;->sendView()V"
+              ]
+            }
+          ]
+        },
+        "3.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.atinternet.AtInternetDispatcher": "3547cf6e6300e0b54f3647df923d2eff2ae3591e5760ea0eea70332ad356d55b"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchAsOnSiteAd(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;Ljava/lang/String;)V",
+                "Lcom/atinternet/tracker/Publisher;->sendImpression()V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/atinternet/tracker/Screen;->sendView()V"
+              ]
+            }
+          ]
+        },
+        "3.0.1": {
+          "classes": {
+            "com.batch.android.dispatcher.atinternet.AtInternetDispatcher": "24699af7c819f34c4115368c50b533251fa6c78258e820f2cf35cb3f8f392899"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchAsOnSiteAd(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;Ljava/lang/String;)V",
+                "Lcom/atinternet/tracker/Publisher;->sendImpression()V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/atinternet/AtInternetDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/atinternet/tracker/Screen;->sendView()V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

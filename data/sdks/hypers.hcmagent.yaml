@@ -1,0 +1,18 @@
+id: hypers.hcmagent
+name: Hypers Consent Manager
+category: consent-management
+website: https://github.com/iwantthink/HypersConsentManager
+i18n:
+  en:
+    description: Consent Manager SDK
+  zh-CN:
+    description: 隐私同意管理（Consent Manager）SDK
+variants:
+  standard:
+    sources:
+      com.hypers.analytics:hcm-agent:
+      - 1.0.0
+    allOf:
+    - class:com.hypers.analytics.hcmagent.HCMAgent
+    - class:com.hypers.analytics.hcmagent.HCMBuildCallback
+    - class:com.hypers.analytics.hcmagent.HCMConfigOptions

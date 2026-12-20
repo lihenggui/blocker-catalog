@@ -1,0 +1,26 @@
+id: net.kidoz.sdk.kidoz.android.ironsource.adapter
+name: Kidoz ironSource Adapter
+category: advertising
+website: https://kidoz.net
+i18n:
+  en:
+    company: Kidoz
+    description: Kidoz mediation adapter connecting ironSource LevelPlay with Kidoz COPPA- and GDPR-compliant
+      ad demand.
+  zh-CN:
+    company: Kidoz
+    description: Kidoz 广告聚合适配器，用于将 ironSource LevelPlay 对接至符合 COPPA 与 GDPR 规范的 Kidoz 广告源。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.kidoz.KidozCustomRewardedVideo
+variants:
+  standard:
+    sources:
+      net.kidoz.sdk:kidoz-android-ironsource-adapter:
+      - 1.3.0
+    allOf:
+    - class:com.ironsource.adapters.custom.kidoz.KidozCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/kidoz/KidozCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

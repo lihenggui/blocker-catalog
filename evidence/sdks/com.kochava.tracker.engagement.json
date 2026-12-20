@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.kochava.tracker:engagement",
+      "namespace": "com.kochava.tracker.engagement",
+      "declarations": [
+        "class:com.kochava.tracker.engagement.EngagementApi",
+        "protected:Lcom/kochava/tracker/engagement/Engagement;->startModule(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kochava.tracker.engagement.push.internal.JobProcessPushOpen": "b43d227a2e75dddcccde94eef5e59a8916f6e3d780da2f5e128a8841160289b4"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kochava/tracker/engagement/push/internal/JobProcessPushOpen;->doPostAction(Lcom/kochava/tracker/job/internal/JobParams;Lcom/kochava/tracker/job/internal/JobApi;ZZ)V",
+              "Lcom/kochava/tracker/profile/internal/ProfileApi;->engagement()Lcom/kochava/tracker/profile/internal/ProfileEngagementApi;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.7.0": "0eae6ad9f12603e33d9d136287036eb877d985700c0aab64c8445ea7655e7873"
+      }
+    }
+  ]
+}

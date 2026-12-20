@@ -1,0 +1,32 @@
+id: org.prebid.prebid.mobile.sdk.rendering
+name: Prebid Mobile SDK Rendering
+category: advertising
+icon: icon/prebid.svg
+website: https://prebid.org
+i18n:
+  en:
+    company: Prebid.org
+    description: Prebid Mobile SDK rendering engine handling header bidding ad markup display, MRAID,
+      and video playback.
+  zh-CN:
+    company: Prebid.org
+    description: Prebid Mobile 开源头部竞价广告渲染模块，支持 MRAID 与视频广告素材展示。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:org.prebid.mobile.rendering.bidding.display.InterstitialView
+v2RuleId: 357
+components:
+  org.prebid.mobile.rendering.views.browser.AdBrowserActivity: null
+variants:
+  standard:
+    sources:
+      org.prebid:prebid-mobile-sdk-rendering:
+      - 1.13.0-beta1
+      - 1.13.0-beta2
+      - 1.14.0
+    allOf:
+    - class:org.prebid.mobile.rendering.sdk.Manager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/prebid/mobile/rendering/sdk/PrebidRenderingSettings;->initializeSDK(Landroid/content/Context;Lorg/prebid/mobile/rendering/sdk/deviceData/listeners/SdkInitListener;)V

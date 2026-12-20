@@ -1,0 +1,38 @@
+id: com.adpdigital.push.chabok.lib
+name: Chabok (AdpDigital)
+category: push-notifications
+website: https://github.com/chabok-io/chabok-client-android
+i18n:
+  en:
+    company: Chabok
+    description: Chabok Push & Realtime Messaging Service
+  zh-CN:
+    company: Chabok
+    description: Chabok 推送与实时消息服务
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adpdigital.push.ChabokReferrerReceiver
+- kind: behavior-analytics
+  allOf:
+  - class:com.adpdigital.push.AdpPushClient
+components:
+  com.adpdigital.push.AdpBroadcastReceiver: null
+  com.adpdigital.push.ChabokContentProvider: null
+  com.adpdigital.push.ChabokFirebaseMessaging: null
+  com.adpdigital.push.ChabokReferrerReceiver: null
+  com.adpdigital.push.PushService: null
+  com.adpdigital.push.service.ChabokNotificationOpenedReceiver: null
+variants:
+  standard:
+    sources:
+      com.adpdigital.push:chabok-lib:
+      - 3.7.0
+      - 3.7.1
+      - 3.7.2
+      - 3.7.3
+    allOf:
+    - class:com.adpdigital.push.AdpPushClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adpdigital/push/AdpPushClient;->init(Landroid/content/Context;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/adpdigital/push/AdpPushClient;

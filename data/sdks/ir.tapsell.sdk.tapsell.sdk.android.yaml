@@ -1,0 +1,49 @@
+id: ir.tapsell.sdk.tapsell.sdk.android
+name: Tapsell Android SDK
+category: advertising
+website: https://tapsell.org
+i18n:
+  en:
+    description: Tapsell sdk Android SDK
+  zh-CN:
+    description: Tapsell 的 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:ir.tapsell.sdk.bannerads.TapsellBannerView
+sharedComponents:
+- ir.tapsell.sdk.advertiser.TapsellAdActivity
+variants:
+  standard:
+    sources:
+      ir.tapsell.sdk:tapsell-sdk-android:
+      - 4.9.0
+      - 4.9.1
+      - 4.9.10
+      - 4.9.11
+      - 4.9.12
+      - 4.9.13
+      - 4.9.14
+      - 4.9.15
+      - 4.9.16
+      - 4.9.2
+      - 4.9.3
+      - 4.9.4
+      - 4.9.5
+      - 4.9.6
+      - 4.9.6-rc01
+      - 4.9.6-rc02
+      - 4.9.7
+      - 4.9.7-rc01
+      - 4.9.8
+      - 4.9.9
+      ir.tapsell.sdk:tapsell-sdk-android-ic:
+      - 4.8.0
+      - 4.8.1
+    allOf:
+    - class:ir.tapsell.sdk.Tapsell
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/tapsell/sdk/Tapsell;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lir/tapsell/sdk/Tapsell;->initializeWithStackTrace(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V

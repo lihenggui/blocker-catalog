@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:mintegral-adapter",
+      "namespace": "com.ironsource.adapters.mintegral",
+      "declarations": [
+        "class:com.ironsource.adapters.mintegral.MintegralAdapter",
+        "instance:Lcom/ironsource/adapters/mintegral/MintegralAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/mintegral/MintegralAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/mintegral/MintegralAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.mintegral.MintegralAdapter": "6265427a65264579694e86ea59310d6fae71a51c0cbc1692204a22607cc06b38"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/mintegral/MintegralAdapter;->loadBannerForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.41": "b96a1d886fb95f2c97b351a44188a93edc898aed93a975ab399053109c2601b1"
+      }
+    }
+  ]
+}

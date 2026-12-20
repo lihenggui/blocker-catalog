@@ -1,0 +1,30 @@
+id: com.microsoft.appcenter.appcenter.analytics
+name: App Center Analytics
+category: analytics
+icon: icon/visual-studio-app-center.svg
+website: https://appcenter.ms
+i18n:
+  en:
+    company: Microsoft
+    description: Visual Studio App Center Analytics SDK collecting app sessions, device properties, and
+      custom user events.
+  zh-CN:
+    company: 微软
+    description: 微软 Visual Studio App Center 分析 SDK，用于采集应用活跃会话、设备属性与自定义事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.appcenter.analytics.Analytics
+v2RuleId: 261
+variants:
+  standard:
+    sources:
+      com.microsoft.appcenter:appcenter-analytics:
+      - 5.0.6
+    allOf:
+    - class:com.microsoft.appcenter.analytics.Analytics
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/microsoft/appcenter/analytics/Analytics;->onConfigurationUpdated(Ljava/lang/String;Ljava/lang/String;)V
+    - route: deferred
+      entryPoint: instance:Lcom/microsoft/appcenter/analytics/Analytics;->onStarted(Landroid/content/Context;Lcom/microsoft/appcenter/channel/Channel;Ljava/lang/String;Ljava/lang/String;Z)V

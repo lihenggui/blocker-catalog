@@ -1,0 +1,55 @@
+id: com.cashfree.pg.core
+name: Cashfree PG Core
+category: payments
+icon: icon/cashfree.svg
+website: https://github.com/cashfree/nextgen-android
+i18n:
+  en:
+    company: Cashfree Payments
+    description: Cashfree Payments, PG official Android SDK
+  zh-CN:
+    company: Cashfree Payments
+    description: Cashfree Payments 支付网关（PG）官方 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cashfree.pg.core.api.utils.AnalyticsUtil
+components:
+  com.cashfree.pg.core.api.ui.CFCoreModalActivity: null
+  com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity: null
+  com.cashfree.pg.core.api.ui.CFSubsCoreModalActivity: null
+  com.cashfree.pg.core.api.ui.CFSubsCoreUpiPaymentActivity: null
+  com.cashfree.pg.core.api.ui.CashfreeCoreNativeVerificationActivity: null
+  com.cashfree.pg.core.api.ui.CashfreeSubscriptionCheckoutActivity: null
+  com.cashfree.pg.core.api.ui.CashfreeSubscriptionVerificationActivity: null
+  com.cashfree.pg.core.api.ui.CashfreeWebCheckoutActivity: null
+  com.cashfree.pg.core.api.ui.CashfreeWorkflowActivity: null
+variants:
+  standard:
+    sources:
+      com.cashfree.pg:core:
+      - 2.1.23
+      - 2.1.24
+      - 2.1.25
+      - 2.1.26
+      - 2.1.27
+      - 2.2.0
+      - 2.2.2
+      - 2.2.3
+      - 2.2.4
+      - 2.2.6
+      - 2.2.7
+      - 2.2.8
+      - 2.2.9
+      - 2.3.0
+      - 2.3.2
+      - 2.3.3
+      - 2.4.0
+      - 2.5.0
+      - 2.6.0
+      - 2.6.1
+    allOf:
+    - class:com.cashfree.pg.core.api.CFCorePaymentGatewayService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V

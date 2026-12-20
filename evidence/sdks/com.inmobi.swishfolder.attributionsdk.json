@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.swishfolder:attributionSDK",
+      "namespace": "com.inmobi.attributionsdk",
+      "declarations": [
+        "class:com.inmobi.attributionsdk.AttributionSDK",
+        "instance:Lcom/inmobi/attributionsdk/AttributionSDK$Builder;->build()Lcom/inmobi/attributionsdk/AttributionSDK;",
+        "instance:Lcom/inmobi/attributionsdk/AttributionSDK$Companion;->build(Landroid/app/Application;)Lcom/inmobi/attributionsdk/AttributionSDK;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inmobi.attributionsdk.repo.repository.AttributionRepositoryImpl": "804a1a93905e0af93af559748984cd6658cfefebeb6f1a4242964f4dd0495864"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/inmobi/attributionsdk/repo/repository/AttributionRepositoryImpl;->fireCTA(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/inmobi/attributionsdk/networkingservice/AttributionAPI;->fireCTA(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.9.0.1": "d074ebfaf7b4a785ad2d38b7984ca53ba4461a2a1bf685d88f10268e455e65ce"
+      }
+    }
+  ]
+}

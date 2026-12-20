@@ -1,0 +1,28 @@
+id: com.paypal.android.core.payments
+name: PayPal Core Payments
+category: payments
+icon: icon/paypal.svg
+website: https://github.com/paypal/paypal-android
+i18n:
+  en:
+    company: PayPal
+    description: CorePayments library for PayPal payment methods
+  zh-CN:
+    company: PayPal
+    description: 用于 PayPal 支付方式的 CorePayments 库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.paypal.android.corepayments.TrackingEventsAPI
+variants:
+  standard:
+    sources:
+      com.paypal.android:core-payments:
+      - 2.0.0
+    allOf:
+    - class:com.paypal.android.corepayments.CoreConfig
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/paypal/android/corepayments/analytics/AnalyticsService;-><init>(Landroid/content/Context;Lcom/paypal/android/corepayments/CoreConfig;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/paypal/android/corepayments/analytics/AnalyticsService;-><init>(Landroid/content/Context;Lcom/paypal/android/corepayments/CoreConfig;Lkotlinx/coroutines/CoroutineDispatcher;)V

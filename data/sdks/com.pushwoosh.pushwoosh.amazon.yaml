@@ -1,0 +1,39 @@
+id: com.pushwoosh.pushwoosh.amazon
+name: Pushwoosh Amazon
+category: push-notifications
+v2RuleId: 70
+variants:
+  api-46ba4463dc:
+    sources:
+      com.pushwoosh.java7:pushwoosh-amazon:
+      - 5.5.2
+      - 5.5.3
+      - 5.5.4
+    allOf:
+    - class:com.pushwoosh.amazon.AmazonInitProvider
+  standard:
+    sources:
+      com.pushwoosh:pushwoosh-amazon:
+      - 6.10.0
+      - 6.10.1
+      - 6.10.2
+      - 6.11.0
+      - 6.11.1
+      - 6.12.0
+      - 6.13.0
+      - 6.14.0
+      - 6.15.0
+      - 6.15.1
+      - 6.16.0
+      - 6.17.0
+      - 6.17.1
+      - 6.7.26
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      - 6.9.3
+      - 6.9.4
+      - 6.9.5
+      - 6.9.6
+    allOf:
+    - class:com.pushwoosh.amazon.AmazonInitializer

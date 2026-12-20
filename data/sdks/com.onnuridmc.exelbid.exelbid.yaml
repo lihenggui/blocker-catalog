@@ -1,0 +1,39 @@
+id: com.onnuridmc.exelbid.exelbid
+name: ExelBid
+category: advertising
+website: https://github.com/onnuridmc/ExelBid-Android-SDK
+i18n:
+  en:
+    company: Motiv Intelligence
+    description: Exelbid Ads support Library.
+  zh-CN:
+    company: Motiv Intelligence
+    description: Exelbid 广告支持库。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.onnuridmc.exelbid.common.AdNativeAdapter
+- kind: ad-serving
+  allOf:
+  - class:com.onnuridmc.exelbid.common.AdNativeRecyclerAdapter
+variants:
+  api-5339d19eb0:
+    sources:
+      com.onnuridmc:exelbid:
+      - 1.6.5
+    allOf:
+    - class:com.onnuridmc.exelbid.ExelBid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onnuridmc/exelbid/ExelBid;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.onnuridmc.exelbid:exelbid:
+      - 2.0.0
+    allOf:
+    - class:com.onnuridmc.exelbid.ExelBid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onnuridmc/exelbid/ExelBid;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/onnuridmc/exelbid/ExelBid;->init(Landroid/content/Context;Ljava/lang/String;)V

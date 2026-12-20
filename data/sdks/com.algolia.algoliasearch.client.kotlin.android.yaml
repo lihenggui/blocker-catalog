@@ -1,0 +1,24 @@
+id: com.algolia.algoliasearch.client.kotlin.android
+name: Algolia Search Kotlin Client
+category: search
+icon: icon/algolia.svg
+website: https://github.com/algolia/algoliasearch-client-kotlin
+i18n:
+  en:
+    company: Algolia
+    description: Algolia is a powerful search-as-a-service solution, made easy to use with API clients,
+      UI libraries,and pre-built integrations.
+  zh-CN:
+    company: Algolia
+    description: Algolia 是一款强大的搜索即服务（Search-as-a-Service）解决方案，提供简单易用的 API 客户端、UI 库和预构建集成。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.algolia.search.client.ClientInsights
+variants:
+  standard:
+    sources:
+      com.algolia:algoliasearch-client-kotlin-android:
+      - 1.4.0
+    allOf:
+    - class:com.algolia.search.configuration.AlgoliaSearchClient

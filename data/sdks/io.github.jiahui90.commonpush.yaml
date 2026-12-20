@@ -1,0 +1,22 @@
+id: io.github.jiahui90.commonpush
+name: CommonPush SDK
+category: push-notifications
+website: https://github.com/jiahui90/
+components:
+  com.moyun365.commonpush.receiver.HuaweiPushRevicer: null
+  com.moyun365.commonpush.receiver.MiPushReceiver: null
+  com.moyun365.commonpush.receiver.VivoPushReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.jiahui90:commonpush:
+      - 0.1.0
+    allOf:
+    - class:com.moyun365.commonpush.CommonPushApi
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moyun365/commonpush/CommonPushApi;->register()V
+    - route: explicit
+      entryPoint: method:Lcom/moyun365/commonpush/CommonPushApi;->init(Landroid/app/Application;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZZZZZ)V
+    - route: explicit
+      entryPoint: method:Lcom/moyun365/commonpush/CommonPushApi;->init(Landroid/app/Application;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZZ)V

@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.deepleaper:tblibs8",
+      "namespace": "com.ali.auth.third.ui",
+      "declarations": [
+        "class:com.ali.auth.third.ui.LoginActivity",
+        "method:Lcom/ali/auth/third/login/LoginLifecycleAdapter;->init()V"
+      ],
+      "components": [
+        "component:activity:com.ali.auth.third.ui.LoginActivity",
+        "component:activity:com.ali.auth.third.ui.LoginWebViewActivity",
+        "component:activity:com.ali.auth.third.ui.QrLoginActivity",
+        "component:activity:com.ali.auth.third.ui.QrLoginConfirmActivity",
+        "component:activity:com.ali.auth.third.ui.webview.BaseWebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ali.auth.third.login.LoginComponent": "c738c5b887bfa26a1515fb186b5043bcf25ef8aff3789736075dfb365a332ae3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/ali/auth/third/login/LoginComponent;->loginBySsoToken(Ljava/lang/String;)Lcom/ali/auth/third/core/model/RpcResponse;",
+              "Lcom/ali/auth/third/core/service/UserTrackerService;->send(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "d5c919fb2c9f50eb06fabe1fd73b41929b57228c333a3bf4348b4a2a56ad292c"
+      }
+    }
+  ]
+}

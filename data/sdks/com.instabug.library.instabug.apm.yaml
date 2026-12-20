@@ -1,0 +1,43 @@
+id: com.instabug.library.instabug.apm
+name: Instabug APM
+category: performance-monitoring
+v2RuleId: 225
+components:
+  com.instabug.apm.contentprovider.APMContentProvider: null
+variants:
+  init:
+    sources:
+      com.instabug.library:instabug-apm:
+      - 16.0.2
+    allOf:
+    - class:com.instabug.apm.APM
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.instabug.apm.contentprovider.APMContentProvider
+    - route: deferred
+      entryPoint: instance:Lcom/instabug/apm/APMPlugin;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.instabug.library:instabug-apm:
+      - 13.1.2
+      - 13.2.0
+      - 13.2.1
+      - 13.3.0
+      - 13.4.0
+      - 13.4.1
+      - 13.4.1-no-diagnostics
+      - 14.0.0
+      - 14.1.0
+      - 14.2.0
+      - 14.2.1
+      - 14.3.0
+      - 14.3.1
+      - 15.0.0
+      - 15.0.1
+      - 15.0.2
+      - 16.0.0
+      - 16.0.1
+      - 16.0.2
+      - 17.0.0-beta01
+    allOf:
+    - class:com.instabug.apm.APM

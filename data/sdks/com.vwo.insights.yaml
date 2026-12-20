@@ -1,0 +1,33 @@
+id: com.vwo.insights
+name: VWO Insights
+category: analytics
+website: https://github.com/wingify/vwo-mobile-insights-android-sdk
+i18n:
+  en:
+    description: VWO Insights Mobile SDK for tracking user behavior
+  zh-CN:
+    description: 用于追踪用户行为的 VWO Insights 移动端 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.vwo.insights.VWOInsights
+- kind: session-replay
+  allOf:
+  - class:com.vwo.insights.VWOInsights
+  - class:com.vwo.insights.screenshot.ScreenShotController
+variants:
+  standard:
+    sources:
+      com.vwo:insights:
+      - 1.0.1
+      com.vwo:insights-flutter:
+      - 1.0.3
+      com.vwo:insights-reactnative:
+      - 1.0.3
+    allOf:
+    - class:com.vwo.insights.VWOInsights
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/vwo/insights/VWOInsights;->init(Landroid/app/Application;Lcom/vwo/insights/exposed/IVwoInitCallback;Lcom/vwo/insights/exposed/models/ClientConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/vwo/insights/VWOInsights;->startSessionRecording()V

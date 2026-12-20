@@ -1,0 +1,30 @@
+id: com.unity3d.mediation.facebook.adapter
+name: Unity Mediation Facebook Adapter
+category: advertising
+icon: icon/unity3d.svg
+website: https://github.com/Unity-Technologies/mz-mediation-sdk-android
+i18n:
+  en:
+    company: Unity
+    description: Unity Mediation adapter connecting Unity Mediation SDK with Meta Audience Network.
+  zh-CN:
+    company: Unity
+    description: Unity Mediation 广告聚合适配器，用于将 Unity Mediation SDK 对接至 Meta Audience Network。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.facebookadapter.InterstitialAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.facebookadapter.RewardedAdapter$1
+variants:
+  standard:
+    sources:
+      com.unity3d.mediation:facebook-adapter:
+      - 1.1.0
+      - 1.1.1
+    allOf:
+    - class:com.unity3d.mediation.facebookadapter.facebook.FacebookAudienceNetworkAds
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.unity3d.mediation.facebookadapter.FacebookModuleInitializer

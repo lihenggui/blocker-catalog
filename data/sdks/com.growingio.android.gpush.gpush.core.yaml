@@ -1,0 +1,21 @@
+id: com.growingio.android.gpush.gpush.core
+name: GrowingIO Push
+category: push
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.sdk.gtouch.adapter.bury.saas.EventUploader
+additionalPackages:
+- com.growingio.android.sdk.gtouch.adapter.bury.saas
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android.gpush:gpush-core:
+      - 1.5.5
+    allOf:
+    - class:com.growingio.android.sdk.gpush.core.GPushManager
+    - class:com.growingio.android.sdk.gpush.core.GrowingPush
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/growingio/android/sdk/gpush/core/GrowingPush;->initPush(Landroid/content/Context;Lcom/growingio/android/sdk/gpush/core/config/GPushConfig;)V

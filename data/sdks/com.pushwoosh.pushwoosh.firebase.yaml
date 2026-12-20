@@ -1,0 +1,54 @@
+id: com.pushwoosh.pushwoosh.firebase
+name: Pushwoosh Firebase Integration
+category: push-notifications
+icon: icon/pushwoosh.svg
+website: https://github.com:Pushwoosh/pushwoosh-android-sdk
+i18n:
+  en:
+    company: Pushwoosh
+    description: Pushwoosh Firebase integration module routing Pushwoosh notifications via Firebase Cloud
+      Messaging (FCM).
+  zh-CN:
+    company: Pushwoosh
+    description: Pushwoosh Firebase 推送集成模块，用于通过 FCM 通道接收 Pushwoosh 推送通知。
+components:
+  com.pushwoosh.firebase.FirebaseInitProvider: null
+  com.pushwoosh.firebase.PushFcmIntentService: null
+variants:
+  init:
+    sources:
+      com.pushwoosh:pushwoosh-firebase:
+      - 6.17.1
+    allOf:
+    - class:com.pushwoosh.firebase.PushwooshFcmHelper
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pushwoosh.firebase.FirebaseInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/pushwoosh/firebase/FirebaseInitializer;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.pushwoosh:pushwoosh-firebase:
+      - 6.10.0
+      - 6.10.1
+      - 6.10.2
+      - 6.11.0
+      - 6.11.1
+      - 6.12.0
+      - 6.13.0
+      - 6.14.0
+      - 6.15.0
+      - 6.15.1
+      - 6.16.0
+      - 6.17.0
+      - 6.17.1
+      - 6.7.26
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      - 6.9.3
+      - 6.9.4
+      - 6.9.5
+      - 6.9.6
+    allOf:
+    - class:com.pushwoosh.firebase.PushwooshFcmHelper

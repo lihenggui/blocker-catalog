@@ -1,0 +1,32 @@
+id: com.yodo1.plugin.honor.honor.base
+name: Honor Ads Base SDK
+category: advertising
+icon: icon/honor.svg
+website: https://developer.honor.com
+i18n:
+  en:
+    company: Honor
+    description: Honor Ads base SDK plugin packaged by Yodo1 MAS for Honor ad network integration.
+  zh-CN:
+    company: 荣耀
+    description: 由游道易 Yodo1 MAS 封装的荣耀广告基础插件，用于荣耀广告网络集成。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.hihonor.adsdk.base.mediation.core.imp.AdManager
+components:
+  com.hihonor.adsdk.base.dialog.DateFlowTipActivity: null
+  com.hihonor.adsdk.base.widget.web.WebCommonActivity: null
+  com.hihonor.adsdk.base.widget.web.WebPermissionsActivity: null
+  com.hihonor.adsdk.base.widget.web.WebVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.yodo1.plugin.honor:honor-base:
+      - 1.0.10.314
+      - 1.0.10.315
+    allOf:
+    - class:com.hihonor.adsdk.base.HnAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hihonor/adsdk/base/HnAds;->init(Landroid/content/Context;Lcom/hihonor/adsdk/base/init/HnAdConfig;)V

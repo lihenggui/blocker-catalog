@@ -1,0 +1,34 @@
+id: is.leap.android.fetch.hierarchy.sdk
+name: Leap Fetch Hierarchy
+category: analytics
+website: https://github.com/Leap-Sample/leap-android
+i18n:
+  en:
+    description: Fetch Hierarchy Android SDK
+  zh-CN:
+    description: 适用于 Android 的 Fetch Hierarchy SDK
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:is.leap.android.fetch.hierarchy.HierarchyUtils
+variants:
+  api-8abc8f2c90:
+    sources:
+      is.leap.android.compose:fetch-hierarchy-sdk:
+      - 1.0.3
+    allOf:
+    - class:is.leap.android.fetch.hierarchy.HierarchyUtils
+  api-e4d4651ce1:
+    sources:
+      is.leap.android.flutter:fetch-hierarchy-sdk:
+      - 1.1.1
+    allOf:
+    - class:is.leap.android.fetch.hierarchy.PlatformHierarchyBuilder
+  standard:
+    sources:
+      is.leap.android.test:fetch-hierarchy-sdk:
+      - 1.0.2
+      is.leap.android:fetch-hierarchy-sdk:
+      - 1.0.3
+    allOf:
+    - class:is.leap.android.fetch.hierarchy.model.Hierarchy

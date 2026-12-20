@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "me.proton.core:telemetry-data",
+      "namespace": "me.proton.core.telemetry.data",
+      "declarations": [
+        "class:me.proton.core.telemetry.data.api.TelemetryApi"
+      ],
+      "behavior": {
+        "classes": {
+          "me.proton.core.telemetry.data.repository.TelemetryRemoteDataSourceImpl$sendEvents$2": "8d71b9ebb2817e66e2f1bbfe23bcd3704c06cdee6096b18cf33be785b235fb96"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lme/proton/core/telemetry/data/repository/TelemetryRemoteDataSourceImpl$sendEvents$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lme/proton/core/telemetry/data/api/TelemetryApi;->postDataMetrics(Lme/proton/core/telemetry/data/api/request/DataStatsMultipleRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "33.0.0": "ece9ae17f69357e8aa908e426c24fc391eba429e5ae13795e5a0043be5c20605"
+      }
+    }
+  ]
+}

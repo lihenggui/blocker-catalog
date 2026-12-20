@@ -1,0 +1,36 @@
+id: com.google.android.gms.play.services.tagmanager.api
+name: Google Tag Manager API
+category: analytics
+v2RuleId: 131
+components:
+  com.google.android.gms.tagmanager.TagManagerPreviewActivity: null
+  com.google.android.gms.tagmanager.TagManagerService: null
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-tagmanager-api:
+      - 15.0.0
+      - 15.0.2
+      - 16.0.0
+      - 16.0.1
+      - 16.0.3
+      - 16.0.4
+      - 16.0.5
+      - 16.0.6
+      - 16.0.7
+      - 16.0.8
+      - 17.0.0
+      - 17.0.1
+      - 18.0.0
+      - 18.0.1
+      - 18.0.2
+      - 18.0.3
+      - 18.0.4
+      - 18.1.0
+      - 18.1.1
+      - 18.3.0
+    allOf:
+    - class:com.google.android.gms.tagmanager.CustomTagProvider
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/android/gms/tagmanager/TagManagerService;->initialize(Landroid/content/Context;)V

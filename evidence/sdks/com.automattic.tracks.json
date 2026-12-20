@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.automattic:tracks",
+      "namespace": "com.automattic.android.tracks",
+      "declarations": [
+        "class:com.automattic.android.tracks.TracksClient",
+        "method:Lcom/automattic/android/tracks/TracksClient;->getClient(Landroid/content/Context;)Lcom/automattic/android/tracks/TracksClient;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.automattic.android.tracks.TracksClient": "94d57a43bce34a828622b5e2654e2c5bcdcc345e3d805d34ebe2771a37b43dae"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/automattic/android/tracks/TracksClient;->track(Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;Lcom/automattic/android/tracks/TracksClient$NosaraUserType;)V",
+              "Lcom/automattic/android/tracks/Event;->addCustomEventProperty(Ljava/lang/String;Ljava/lang/Object;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "a692de7eff70dc8a2fa35614a83c91cf7af633688643c5d9c2787337f6475fdd"
+      }
+    }
+  ]
+}

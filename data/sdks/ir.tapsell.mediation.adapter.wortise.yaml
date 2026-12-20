@@ -1,0 +1,33 @@
+id: ir.tapsell.mediation.adapter.wortise
+name: Wortise Adapter
+category: ad-mediation
+website: https://tapsell.ir
+i18n:
+  en:
+    company: Tapsell
+    description: Wortise adapter module for Tapsell mediation library
+  zh-CN:
+    company: Tapsell
+    description: Tapsell 广告聚合库的 Wortise 适配器模块
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.wortise.j$a
+variants:
+  standard:
+    sources:
+      ir.tapsell.mediation.adapter:wortise:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:wortise-cordova:
+      - 1.0.0-beta03
+      ir.tapsell.mediation.adapter:wortise-flutter:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:wortise-reactnative:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:wortise-unity:
+      - 1.0.2-beta08
+    allOf:
+    - class:ir.tapsell.mediation.adapter.wortise.WortiseInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/wortise/AbstractWortiseInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

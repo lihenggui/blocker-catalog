@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.kl3jvi:insightoid",
+      "namespace": "com.kl3jvi.insightoid_api",
+      "declarations": [
+        "class:com.kl3jvi.insightoid_api.sdk.Insightoid",
+        "instance:Lcom/kl3jvi/insightoid_api/sdk/Insightoid$Builder;->initialize()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kl3jvi.insightoid_api.analytics.EventTracker": "8accfc793eca9c6101772188b27fd4bdb874bc5da162eed0a0528c4e6623739a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kl3jvi/insightoid_api/analytics/EventTracker;->logEvent(Lcom/kl3jvi/insightoid_api/analytics/Event;)V",
+              "Lcom/kl3jvi/insightoid_api/analytics/EventTracker;->flushEvents()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "a1836b33ee9e70b2404c24fbe1e4208aab90ce6edc1bccd3830a726218f78a59"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+id: com.spotxchange.spotx.mopub.android
+name: SpotX MoPub Integration
+category: advertising
+website: http://www.spotxchange.com/
+i18n:
+  en:
+    company: Magnite
+    description: MoPub adapter for SpotXchange
+  zh-CN:
+    company: Magnite
+    description: SpotXchange 的 MoPub 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.spotxchange.sdk.mopubintegration.SpotXInterstitial
+variants:
+  standard:
+    sources:
+      com.spotxchange:spotx-mopub-android:
+      - 2.0.0
+    allOf:
+    - class:com.spotxchange.sdk.mopubintegration.SpotXInterstitial

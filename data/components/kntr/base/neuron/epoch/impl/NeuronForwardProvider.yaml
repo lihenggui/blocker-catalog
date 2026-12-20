@@ -1,0 +1,13 @@
+recommendToBlock: false
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Internal ContentProvider (authority tv.danmaku.bili.provider.NeuronForwardProvider) forwarding
+      telemetry and crash/network diagnostic events (trackCrash, trackXCrash, trackNet, trackImage, trackSetup,
+      trackCustom) from child processes into Kntr's Neuron bridge.
+    disableEffect: Stops child-process Neuron diagnostic/event forwarding; disabling a ContentProvider
+      called via ContentResolver.call() may cause exceptions if callers do not catch them.
+  zh-CN:
+    description: 内部 ContentProvider（authority 为 tv.danmaku.bili.provider.NeuronForwardProvider），将子进程的崩溃、网络、图片加载及自定义埋点事件（trackCrash、trackXCrash、trackNet、trackImage
+      等）转发至 Kntr Neuron 通道。
+    disableEffect: 禁用后中断子进程事件与诊断信息转发，未捕获 ContentResolver.call() 异常的调用方可能报错。

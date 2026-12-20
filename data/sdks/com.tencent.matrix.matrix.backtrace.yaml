@@ -1,0 +1,38 @@
+id: com.tencent.matrix.matrix.backtrace
+name: Matrix Backtrace
+category: crash-reporting
+icon: icon/tencent-cloud.svg
+website: https://github.com/Tencent/Matrix
+i18n:
+  en:
+    company: Tencent
+    description: Matrix is an APM (Application Performance Manage) used in Wechat to monitor, locate and
+      analyse performance problems.
+  zh-CN:
+    company: 腾讯
+    description: Matrix 是微信使用的应用性能管理（APM）工具，用于监控、定位与分析性能问题
+components:
+  com.tencent.components.backtrace.WarmUpService: null
+  com.tencent.matrix.backtrace.WarmUpService: null
+variants:
+  api-cc21932c01:
+    sources:
+      com.tencent.matrix:matrix-backtrace:
+      - 2.0.0
+      - 2.0.0-beta
+      - 2.0.1
+      - 2.0.2
+      - 2.0.5
+      - 2.0.5-STATIC
+      - 2.0.8
+      - 2.0.8-STATIC
+      - 2.1.0
+      - 2.1.0-STATIC
+    allOf:
+    - class:com.tencent.matrix.backtrace.WeChatBacktrace
+  api-f73267b141:
+    sources:
+      com.tencent.matrix:matrix-backtrace:
+      - 1.0.0
+    allOf:
+    - class:com.tencent.components.backtrace.WeChatBacktrace

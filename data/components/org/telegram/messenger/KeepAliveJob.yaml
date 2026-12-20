@@ -1,0 +1,10 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: JobIntentService that runs queued keep-alive work guarded by a CountDownLatch to keep
+      the Telegram process active.
+    disableEffect: Prevents Telegram's background keep-alive job from holding a JobIntentService open;
+      FCM message delivery remains unaffected.
+  zh-CN:
+    description: 通过 CountDownLatch 维持队列保活任务运行以保持 Telegram 进程活跃的 JobIntentService。
+    disableEffect: 阻止 Telegram 的保活 JobIntentService 持续占用后台任务；通过 FCM 接收推送不受影响。

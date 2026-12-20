@@ -1,0 +1,30 @@
+id: io.github.deveking7.mybmw
+name: MZ Site SDK
+category: analytics
+website: https://github.com/DeveKing7/mzMybmwAndroid
+i18n:
+  en:
+    description: Mybmw in Android
+  zh-CN:
+    description: Android 平台的 Mybmw 组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.miaozhen.sitesdk.api.MzSiteSDK
+- kind: behavior-analytics
+  allOf:
+  - class:com.miaozhen.sitesdk.jsbridge.AppWebViewInterface
+variants:
+  standard:
+    sources:
+      io.github.DeveKing7:mybmw:
+      - 1.2.0
+      io.github.mzanalyticst:mzanalytics:
+      - 0.1.1-alpha02
+    allOf:
+    - class:com.miaozhen.sitesdk.api.MzSiteSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init()V
+    - route: explicit
+      entryPoint: instance:Lcom/miaozhen/sitesdk/api/MzSiteSDK;->init(Ljava/lang/String;)V

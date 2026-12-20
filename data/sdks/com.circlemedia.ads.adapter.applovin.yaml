@@ -1,0 +1,23 @@
+id: com.circlemedia.ads.adapter.applovin
+name: CircleMedia AppLovin Adapter
+category: ads
+website: https://circle-media.gitbook.io/documentation/
+i18n:
+  en:
+    description: Circle media ads android sdk
+  zh-CN:
+    description: Circle 媒体广告 Android SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ccmedia.ads.mediation.applovin.ApplovinAdapter
+variants:
+  standard:
+    sources:
+      com.circlemedia.ads:adapter-applovin:
+      - 1.0.0
+    allOf:
+    - class:com.ccmedia.ads.mediation.applovin.ApplovinAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ccmedia/ads/mediation/applovin/ApplovinAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

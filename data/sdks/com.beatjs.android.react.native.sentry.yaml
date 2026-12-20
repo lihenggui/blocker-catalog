@@ -1,0 +1,41 @@
+id: com.beatjs.android.react.native.sentry
+name: Sentry React Native
+category: crash-reporting
+icon: icon/sentry.svg
+website: https://sentry.io
+i18n:
+  en:
+    company: Sentry
+    description: Sentry React Native Android bridge module for capturing JavaScript and native crash reports
+      and performance traces.
+  zh-CN:
+    company: Sentry
+    description: Sentry React Native Android 桥接模块，用于捕获 JavaScript 与原生层崩溃日志及性能追踪数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.sentry.react.RNSentryModuleImpl
+v2RuleId: 473
+variants:
+  standard:
+    sources:
+      com.wallee.resources:sentry_react-native:
+      - 1.2.5
+      io.hyperswitch:sentry_react-native:
+      - 0.0.3
+    allOf:
+    - class:io.sentry.react.RNSentryModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/sentry/react/RNSentryModule;->initNativeSdk(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V
+    - route: explicit
+      entryPoint: instance:Lio/sentry/react/RNSentryModuleImpl;->initNativeSdk(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V
+  standard-ec3f1307de:
+    sources:
+      com.beatjs.android:react-native-sentry:
+      - 1.5.1
+    allOf:
+    - class:io.sentry.react.RNSentryModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/sentry/react/RNSentryModule;->startWithOptions(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V

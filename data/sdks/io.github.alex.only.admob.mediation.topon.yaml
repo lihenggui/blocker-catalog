@@ -1,0 +1,31 @@
+id: io.github.alex.only.admob.mediation.topon
+name: TopOn AdMob Mediation
+category: ad-mediation
+icon: icon/topon.svg
+website: https://www.toponad.com
+i18n:
+  en:
+    company: TopOn
+    description: TopOn mediation adapter enabling Google AdMob to load and render ad units through TopOn.
+  zh-CN:
+    company: TopOn
+    description: TopOn AdMob 聚合适配器，用于通过 Google AdMob 聚合渠道加载并展示 TopOn 广告位。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.topon.TopOnBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.topon.TopOnNativeAdapter
+variants:
+  standard:
+    sources:
+      io.github.alex-only:admob_mediation_topon:
+      - 1.1.0
+    allOf:
+    - class:com.google.ads.mediation.topon.TopOnInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/topon/TopOnBaseAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/topon/TopOnInitializer;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

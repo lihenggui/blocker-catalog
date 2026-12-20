@@ -1,0 +1,22 @@
+id: io.github.landrynorris.analytiks.analytiks.firebase.android
+name: Analytiks Firebase
+category: analytics
+website: https://github.com/LandryNorris/JniUtils
+i18n:
+  en:
+    description: Firebase Analytics integration for Analytiks library
+  zh-CN:
+    description: Analytiks 库的 Firebase Analytics 集成
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.github.landrynorris.analytiks.firebase.FirebaseAnalyticsLogger
+variants:
+  standard:
+    sources:
+      io.github.landrynorris.analytiks:analytiks-firebase-android:
+      - 0.1.0
+      io.github.landrynorris.analytiks:analytiks-firebase-android-debug:
+      - 0.1.0
+    allOf:
+    - class:io.github.landrynorris.analytiks.firebase.FirebaseAnalyticsLogger

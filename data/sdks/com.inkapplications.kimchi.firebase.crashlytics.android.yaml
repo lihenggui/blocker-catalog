@@ -1,0 +1,18 @@
+id: com.inkapplications.kimchi.firebase.crashlytics.android
+name: Firebase Crashlytics Adapter
+category: crash-reporting
+website: https://kimchi.inkapplications.com
+i18n:
+  en:
+    description: Crashlytics adapter for Kimchi Logger
+  zh-CN:
+    description: 适用于 Kimchi Logger 的 Crashlytics 适配器
+variants:
+  standard:
+    sources:
+      com.inkapplications.kimchi-firebase:crashlytics-android:
+      - 2.0.0
+      com.inkapplications.kimchi-firebase:crashlytics-android-debug:
+      - 2.0.0
+    allOf:
+    - class:kimchi.bridge.firebase.crashlytics.FirebaseCrashlyticsExceptionAdapter

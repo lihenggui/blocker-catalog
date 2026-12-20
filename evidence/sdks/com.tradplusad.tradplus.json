@@ -1,0 +1,671 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus",
+      "namespace": "com.tradplus.ads.open",
+      "declarations": [
+        "class:com.tradplus.ads.open.TradPlusSdk",
+        "method:Lcom/tradplus/ads/open/TradPlusSdk;->initSdk(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.tradplus.ads.mgr.interstitial.views.InterNativeAPI26Activity",
+        "component:activity:com.tradplus.ads.mgr.interstitial.views.InterNativeActivity"
+      ],
+      "versions": {
+        "14.0.0.1": "33dd2ba8d114bfda36df08f3ac1b46229f38355722cf459232d0099b260e4e15",
+        "15.9.0.1": "3105487ace3cc05358c5b4925f0e06a4919d4d2703cf6bb2ac2e67619aedf366",
+        "16.0.0.1": "3105487ace3cc05358c5b4925f0e06a4919d4d2703cf6bb2ac2e67619aedf366",
+        "16.1.0.1": "81c3c39170d37d0f47489d91c13b622583e4ec0eac4769345af4ece994b07ab6",
+        "16.10.0.1": "8934e46ab3202f4dcb2e27a956318dfe47d7b9208fddf8bd970f8bb64df0ad2d",
+        "16.2.0.1": "728e39e80c6da25e0cacbc535ca4177e3c5f6297084763b9d5b817687995bbbd",
+        "16.3.0.1": "b8fbc7d106b08ad9daa47385f668376a49f6c17660d12b2f450851feaca87971",
+        "16.4.0.1": "e924ff07b4c0e131981a3414b2dfab50cbbff20193e29332603dc87b1643539e",
+        "16.5.0.1": "f079d35f03143efe79c6ed89fb23ab91ad3bf8d6261aed16bb572a0fd48a8bcc",
+        "16.6.0.1": "cd7d082b296503d4a44d00baf5651cb673c5d864a94dc514749b2ee872e988b3",
+        "16.6.10.1": "651704ca1ef54b82bc8c66cfd3eb3606a994aec78481f5e3da09d77b7a12620c",
+        "16.6.20.1": "af25e0fd868983e3a2f2065078d16c92a50c4db3f74eaa5021bf5ae00e216ada",
+        "16.7.0.1": "651704ca1ef54b82bc8c66cfd3eb3606a994aec78481f5e3da09d77b7a12620c",
+        "16.7.10.1": "a234419531dbf721b90d221bfe38513c101b6a92571f0d9baa61943886642ed1",
+        "16.7.20.1": "687abcc53009b10323039858d0b9076f5ffa935426fc24129224e78289b5eb83",
+        "16.8.0.1": "8e595658eb60029ef35a08ee94a2bb259aef14e95340af4bcd5bd5d0488abb8f",
+        "16.8.10.1": "8e595658eb60029ef35a08ee94a2bb259aef14e95340af4bcd5bd5d0488abb8f",
+        "16.8.20.1": "8e595658eb60029ef35a08ee94a2bb259aef14e95340af4bcd5bd5d0488abb8f",
+        "16.8.30.1": "8e595658eb60029ef35a08ee94a2bb259aef14e95340af4bcd5bd5d0488abb8f",
+        "16.8.40.1": "8177c49e4c9c168936a4ca09c9d5ff7b7765c4043c5a3e0c781091b5cb5453c2",
+        "16.9.0.1": "fec00632a0673c46f9ad9ba979fd192ec539cfaf84bc90e09f841c7606f63d3b"
+      },
+      "behaviorByVersion": {
+        "14.0.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "5a65e03be8fdf1b5ac063af090aedcc86401670f1552746660eea0eb6e665b33",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "83c0d5642dfb1a93da3bc70fd99dc1814ac3e081f02fd7cd1a3f2fe36ca12fd9",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "b5f51da75139de880f27fb26e36d41f576ff2ba2f10ee68d46136311db047f39"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "15.9.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "383685c1abe98bc42bddc6bf416beb143bdee1ca29f7c34fa921962da73c0592",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "67b7ded1d7d1bc3ee3d7ac2b081770976cd637be60f75fc6a652462469a9b78e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "e3bd1c88bc02648b01e136d3aadcf074f67218a7c34d897cb433b12c125837cd"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.0.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "383685c1abe98bc42bddc6bf416beb143bdee1ca29f7c34fa921962da73c0592",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "67b7ded1d7d1bc3ee3d7ac2b081770976cd637be60f75fc6a652462469a9b78e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "e3bd1c88bc02648b01e136d3aadcf074f67218a7c34d897cb433b12c125837cd"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.1.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "fe6eeb22d12cbb1323c08e10c30ccc7d473ca52239d995ff4871035630d6a000",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "67b7ded1d7d1bc3ee3d7ac2b081770976cd637be60f75fc6a652462469a9b78e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "e3bd1c88bc02648b01e136d3aadcf074f67218a7c34d897cb433b12c125837cd"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.10.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "c935fd0dc1ad815a70a2e28fdf1eb82f750d3936d785e0917f6c235bd17c9917",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "d64768fcea1290a90b800f3efced4754bae8ce04ca7f0ddaa3e3807a14933e7a",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "c8a54446b8894d1c101c40343f05d55549a7c0b18f8ad7fd4ad2321a3b7d378d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.2.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "84857073ed20d3e32928f7684b1a6b22065e90e65dcf7eb3c6d47c35547b0bb9",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "deb78494aece7c6098bd89cd10c4db101792debebfa879f2588f87ff9c001317",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "e79359a29478b467aef08fb4db27fccccb5a3cd2cf6ea7dbd35e74052e90be5f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.3.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "4c7eddd7a23dce39edbddd59922867e4e7cc54dd621986dc306e3f74bcdf25f4",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "6c2e420c35241c3ba4d319e095a8716ab26322e08c94398b274814d9a4c3220e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "23b95d14a0869076638ef304daa7e488e1ffe837ffa72098ce5c3e76e88c7752"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.4.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "4c7eddd7a23dce39edbddd59922867e4e7cc54dd621986dc306e3f74bcdf25f4",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "6c2e420c35241c3ba4d319e095a8716ab26322e08c94398b274814d9a4c3220e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "23b95d14a0869076638ef304daa7e488e1ffe837ffa72098ce5c3e76e88c7752"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.5.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "4c7eddd7a23dce39edbddd59922867e4e7cc54dd621986dc306e3f74bcdf25f4",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "6c2e420c35241c3ba4d319e095a8716ab26322e08c94398b274814d9a4c3220e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "23b95d14a0869076638ef304daa7e488e1ffe837ffa72098ce5c3e76e88c7752"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.6.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "71727007dcb79dd690db52ff87b455829c1d390cb7ec46c81cfda2b6f4d95bcb",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "3b8175207a509e72f18e5f7c9bb6692d0a9a4d339d6957dea998dfafc6bff08c",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "b3137d7e517d21551c76ee8babeb8a928882dcd3ecd55bd77a1e51cce4176fa3"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.6.10.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "003316e3432811d9fe7e07ac613eba078a927f737ae2be049c176dca98647d93",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "6c3bb4cb9a32e881adfaf4194aff0103eeca14d3ddf25f9fb449c3f534961f59",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "060e017624b38bae5a7c4ea12e6fe79e5544fbf28c0d32ae8c98875474d60d3d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.6.20.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "d7ab5365c67ecce0acf80161e804f23fd347e83e35f40427bce76f15be5df208",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "7a4c90d767fcd15c00cd3301e4ce9eac0a40bdd8a9f44b7ed3293349b57338bb",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "8a050b2e3ffd9887d77ef7710c43a06ca17fe814ef084604666077a886807951"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.7.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "003316e3432811d9fe7e07ac613eba078a927f737ae2be049c176dca98647d93",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "6c3bb4cb9a32e881adfaf4194aff0103eeca14d3ddf25f9fb449c3f534961f59",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "060e017624b38bae5a7c4ea12e6fe79e5544fbf28c0d32ae8c98875474d60d3d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.7.10.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "d7ab5365c67ecce0acf80161e804f23fd347e83e35f40427bce76f15be5df208",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "7a4c90d767fcd15c00cd3301e4ce9eac0a40bdd8a9f44b7ed3293349b57338bb",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "8a050b2e3ffd9887d77ef7710c43a06ca17fe814ef084604666077a886807951"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.7.20.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "003316e3432811d9fe7e07ac613eba078a927f737ae2be049c176dca98647d93",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "6c3bb4cb9a32e881adfaf4194aff0103eeca14d3ddf25f9fb449c3f534961f59",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "060e017624b38bae5a7c4ea12e6fe79e5544fbf28c0d32ae8c98875474d60d3d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.8.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "9bfb6a33626f8bb2ab412ba5d5afd3e79b3653d77d94c689709c7b0688d79269",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "220051f797142146a77127432dba542c2ac3af8d3196bd159ebda3f8dc30ee4e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "3b48d7a4da34c1dbe04732b178291bcb57649e05dbdf97552bc4fbd27a9e2fc9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.8.10.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "9bfb6a33626f8bb2ab412ba5d5afd3e79b3653d77d94c689709c7b0688d79269",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "220051f797142146a77127432dba542c2ac3af8d3196bd159ebda3f8dc30ee4e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "3b48d7a4da34c1dbe04732b178291bcb57649e05dbdf97552bc4fbd27a9e2fc9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.8.20.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "9bfb6a33626f8bb2ab412ba5d5afd3e79b3653d77d94c689709c7b0688d79269",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "220051f797142146a77127432dba542c2ac3af8d3196bd159ebda3f8dc30ee4e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "3b48d7a4da34c1dbe04732b178291bcb57649e05dbdf97552bc4fbd27a9e2fc9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.8.30.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "9bfb6a33626f8bb2ab412ba5d5afd3e79b3653d77d94c689709c7b0688d79269",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "220051f797142146a77127432dba542c2ac3af8d3196bd159ebda3f8dc30ee4e",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "3b48d7a4da34c1dbe04732b178291bcb57649e05dbdf97552bc4fbd27a9e2fc9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.8.40.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "c3d28545e0e7c37eca545e92aff508e6041c3fb2815e75fa31042bfe6cd797f8",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "91fdd19e240aa1827aee14d6563accf684b604b50ea4d352dde8d02ab3dd4751",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "bc50a705af70a6c97f13b3c635d4096bb7ef1e2cc9173366b9f55daeb9817cfb"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        },
+        "16.9.0.1": {
+          "classes": {
+            "com.tradplus.ads.open.banner.TPBanner": "ee76e53a704ffecd0e69a0078a42127cf026d476ed7e8579e9e79be4363ddcfe",
+            "com.tradplus.ads.open.interstitial.TPInterstitial": "866db7775d4499a26b648d711d8a96d95b8d4cec7576a49f434255e497f7a991",
+            "com.tradplus.ads.open.nativead.TPNativeBanner": "952f9acca7ba595551036facba0c5ced1604c4dc89045db52f88cfa78c6875cc"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/banner/TPBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/banner/BannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->loadAd(F)V",
+                "Lcom/tradplus/ads/mgr/interstitial/InterstitialMgr;->loadAd(Lcom/tradplus/ads/open/interstitial/InterstitialAdListener;IF)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tradplus/ads/open/nativead/TPNativeBanner;->loadAd(Ljava/lang/String;Ljava/lang/String;F)V",
+                "Lcom/tradplus/ads/mgr/nativead/NativeBannerMgr;->loadAd(ZLjava/lang/String;Lcom/tradplus/ads/open/banner/BannerAdListener;IF)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

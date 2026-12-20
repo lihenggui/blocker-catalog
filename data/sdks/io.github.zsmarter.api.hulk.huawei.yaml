@@ -1,0 +1,26 @@
+id: io.github.zsmarter.api.hulk.huawei
+name: Hulk Huawei Push
+category: push-notifications
+website: https://github.com/zsmarter-api/hulk
+i18n:
+  en:
+    company: ZSmarter
+    description: Huawei Push (HMS) channel module for the ZSmarter Hulk Android push SDK.
+  zh-CN:
+    company: ZSmarter
+    description: ZSmarter Hulk Android 推送 SDK 的华为推送通道子模块。
+components:
+  com.zsmarter.hulk.huawei_push.HwService: null
+variants:
+  standard:
+    sources:
+      io.github.zsmarter-api:hulk-huawei:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.8
+    allOf:
+    - class:com.zsmarter.hulk.huawei_push.HuaWeiPush

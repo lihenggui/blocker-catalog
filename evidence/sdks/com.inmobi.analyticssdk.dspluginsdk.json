@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.analyticssdk:dsPluginSDK",
+      "namespace": "com.swish.dspluginsdk",
+      "declarations": [
+        "class:com.swish.dspluginsdk.DataStorePlugin",
+        "instance:Lcom/swish/dspluginsdk/DataStorePlugin;->init()V"
+      ],
+      "components": [
+        "component:service:com.swish.dspluginsdk.schedule.DsScheduleRetryJob"
+      ],
+      "behavior": {
+        "classes": {
+          "com.swish.dspluginsdk.DataStorePlugin": "9442153f5c7072f2a8feeda7ecef5c131e084abb34cf9283e74515db3d873dce",
+          "com.swish.dspluginsdk.DataStoreSync": "45b4fae453d5048e22c3a03fc1295320fc3cde009dde8e9263a54006be19fb9d",
+          "com.swish.dspluginsdk.network.DataStoreRequestManager": "f46a5d3133812f7b2b7bdc45e3b48aa2f876ec58db4180bd556c0463654d78b2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/swish/dspluginsdk/DataStorePlugin;->trackCustomEvents(Lcom/swish/basepluginsdk/util/Event;Lcom/swish/basepluginsdk/util/Priority;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/swish/dspluginsdk/DataStoreSync;->log(Lcom/swish/dspluginsdk/model/DsEvent;)V",
+              "Lcom/swish/dspluginsdk/DataStoreSync;->logInternal(Lcom/swish/dspluginsdk/model/DsEvent;)V",
+              "Lcom/swish/dspluginsdk/DataStoreSync;->sendEventsToSync(Lcom/swish/dspluginsdk/util/DataStoreFile;)V",
+              "Lcom/swish/dspluginsdk/network/DataStoreRequestManager;->sendEvents(Lcom/swish/dspluginsdk/model/DsEventBody;Lcom/swish/dspluginsdk/network/DataStoreRequestManager$SendEventsListener;)V",
+              "Lcom/swish/dspluginsdk/network/DataStoreAPI;->sendEvent(Lcom/swish/dspluginsdk/model/DsEventBody;)Lretrofit2/Call;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.7.0": "4250b96783a75c77f7288dcd662f95cbdef46fa92ae59cb44326fc9a2de4a788"
+      }
+    }
+  ]
+}

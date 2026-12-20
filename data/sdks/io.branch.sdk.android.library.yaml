@@ -1,0 +1,24 @@
+id: io.branch.sdk.android.library
+name: Branch
+category: deep-linking
+v2RuleId: 187
+components:
+  io.branch.referral.validators.NativeSdkDiagnosticsActivity: null
+variants:
+  api-0e3edbcd67:
+    sources:
+      io.branch.sdk.android:library-nsdk:
+      - 0.0.2
+    allOf:
+    - class:io.branch.referral.Branch
+    initialization:
+    - route: deferred
+      entryPoint: method:Lio/branch/referral/Branch;->getInstance(Landroid/content/Context;)Lio/branch/referral/Branch;
+    - route: deferred
+      entryPoint: method:Lio/branch/referral/Branch;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lio/branch/referral/Branch;
+  standard:
+    sources:
+      io.branch.sdk.android:library:
+      - 5.19.0
+    allOf:
+    - class:io.branch.referral.Branch

@@ -1,0 +1,306 @@
+{
+  "groups": [
+    {
+      "module": "ai.tabby:tabby-android",
+      "namespace": "ai.tabby.android",
+      "declarations": [
+        "class:ai.tabby.android.internal.ui.TabbyCheckoutActivity",
+        "instance:Lai/tabby/android/factory/TabbyFactory;->setup(Landroid/content/Context;Ljava/lang/String;Lai/tabby/android/internal/network/TabbyEnvironment;)Lai/tabby/android/core/Tabby;"
+      ],
+      "components": [
+        "component:activity:ai.tabby.android.internal.ui.SimpleWebActivity",
+        "component:activity:ai.tabby.android.internal.ui.TabbyCheckoutActivity"
+      ],
+      "versions": {
+        "1.1.1": "ba526407ef68f26c2da94b6aab290a3a14cf49957fefcd8c36751ff2cdc0f813",
+        "1.1.11": "b4fd136e3315885bca02bf1a77c6eae458572fcf8c1fdaaac13162880f59d9e1",
+        "1.1.12": "7c35553faeedfbbcb4660a99e3d7224239d0b3c82123e9b55cafcc4ba20e1dac",
+        "1.1.13": "c2b372aaee384dd06b44f4cef33c9e4b496c5fbdcb7961d4f6de3e0394c56100",
+        "1.1.14": "782c6c6c2e11aa3899830327c81ae479b9db8ea78b1f21b16619104a4a4bff9e",
+        "1.1.15": "1ba86eacd19b6ff59a0fd12e02045134d713a6b6f6a8656afcda3e7a332943dd",
+        "1.1.16": "701e5e1bbdab936420f8376e0e10726305bb71161674012047e9614a1f1a4037",
+        "1.1.2": "5b198c41b20735b67034f18681d042fb830a3e4794fa01f322b9829496837f3a",
+        "1.1.3": "b5e085759931582608dc0e2d7541c6019e818889119e455bdca6aa38d5465d9f",
+        "1.1.4": "00e482da03740dd92169e76dba7aa28058550a2cc2fbee54ab3394b841eacf6f",
+        "1.1.5": "28fa18b3b95dd020c1f175bff0554c1e3611dd77e52e5f7a3dd610b115285a68",
+        "1.1.6": "158f46161c2dea972f3f253b5fefee06ab8eb86166d094fa72a08a7b1c7606a2",
+        "1.1.7": "29bc369e22a420388b1f0a7efbe4d9af9f0ba2b3786f5a297629028615883236",
+        "1.1.8": "02e222a4732648da85de25953ece73d9f0de4aa11312953494728636d50d5ce7"
+      },
+      "behaviorByVersion": {
+        "1.1.1": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": []
+        },
+        "1.1.11": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "e5b4d119c25d9d56c71690669df3d3997dcadafb3c788bfe21e00a1dc7b7519c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->access$handleEvent(Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.12": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "95501df640400c421cd9df128bf396b1196f10256b07c81a92d825ac093f1336"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->access$handleEvent(Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.13": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "dc6734d0b86a9d9ae9559de99fc1f311bf02d57a99b3300b6782693712e11149"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->access$handleEvent(Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.14": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "4008220be3bc0ad571ef1d2ab013148d609bfc191ac430cb5c825ed29cb20e76"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->access$handleEvent(Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.15": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "eb46ce9600bbe4c2095c54557f5c4cf32ecb9d918e3cf714580b0a50ddd3d981"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->access$handleEvent(Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.16": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "f45c2d82e9d1ad1995eb0b07b0163dd1b41ad761e09de7d788e7cf1f8edc693a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->access$handleEvent(Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.2": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": []
+        },
+        "1.1.3": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": []
+        },
+        "1.1.4": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": []
+        },
+        "1.1.5": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": []
+        },
+        "1.1.6": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "19cf330b2785275448a94a6300cbc0cb86cfe26db88c0ff475e0f2bad41f124d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->handleEvent(Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.7": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "19cf330b2785275448a94a6300cbc0cb86cfe26db88c0ff475e0f2bad41f124d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->handleEvent(Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "1.1.8": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": "19cf330b2785275448a94a6300cbc0cb86cfe26db88c0ff475e0f2bad41f124d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/SegmentAnalyticsImpl;->handleEvent(Lai/tabby/android/internal/analytics/api/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lai/tabby/android/internal/analytics/impl/network/AnalyticsService;->track(Ljava/util/HashMap;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "ai.tabby:tabby-android",
+      "namespace": "ai.tabby.android",
+      "declarations": [
+        "class:ai.tabby.android.internal.ui.TabbyCheckoutActivity"
+      ],
+      "components": [
+        "component:activity:ai.tabby.android.internal.ui.SimpleWebActivity",
+        "component:activity:ai.tabby.android.internal.ui.TabbyCheckoutActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": null,
+          "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.1.10": "5413eb3261c7040d6e11dfc86581252f28f624c8ea924467e1425accbea539f4",
+        "1.1.9": "5413eb3261c7040d6e11dfc86581252f28f624c8ea924467e1425accbea539f4"
+      }
+    },
+    {
+      "module": "ai.tabby:tabby-android",
+      "namespace": "ai.tabby.android",
+      "declarations": [
+        "class:ai.tabby.android.internal.ui.TabbyCheckoutActivity",
+        "instance:Lai/tabby/android/factory/TabbyFactory;->setup(Landroid/content/Context;Ljava/lang/String;Lai/tabby/android/internal/network/TabbyEnvironment;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "components": [
+        "component:activity:ai.tabby.android.internal.ui.SimpleWebActivity",
+        "component:activity:ai.tabby.android.internal.ui.TabbyCheckoutActivity"
+      ],
+      "versions": {
+        "1.1.17": "6de6d842530e31af89bb5ac6384c8189acbf741955898fe813f1fd6f8770a756",
+        "2.0.0": "5a1ef5009c7230b3b1b984da05edeb8f9c721ba709720560df801c1d2bd8419e",
+        "2.0.1": "c220896f08aaad066f971cd07e2a0f2e7756af1b1fa90e14c355dbb5cf0c9ace",
+        "3.0.0": "c86fd335b87ed7b3b87ca9141afb81927085ed36bf7fea59d4c1db4607343c68"
+      },
+      "behaviorByVersion": {
+        "1.1.17": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": "9fae2bf9da9d3a25df379671b83278bf793a9bceb3a368177fbd3bca5cea2bda",
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/EventCollectorAnalyticsImpl;->sendEvent(Lai/tabby/android/internal/analytics/api/Event;)V",
+                "Lkotlinx/coroutines/flow/MutableSharedFlow;->tryEmit(Ljava/lang/Object;)Z"
+              ]
+            }
+          ]
+        },
+        "2.0.0": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": "5463b9c4f5e088c81f2dc9d19a2c85411b3973d40589c2aa5763b5d1e4e5ad13",
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/EventCollectorAnalyticsImpl;->sendEvent(Lai/tabby/android/internal/analytics/api/Event;)V",
+                "Lkotlinx/coroutines/flow/MutableSharedFlow;->tryEmit(Ljava/lang/Object;)Z"
+              ]
+            }
+          ]
+        },
+        "2.0.1": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": "02c917b3388b3cce8feadd0812e47cf1017ca446df558692585b2e4985d6c64d",
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/EventCollectorAnalyticsImpl;->sendEvent(Lai/tabby/android/internal/analytics/api/Event;)V",
+                "Lkotlinx/coroutines/flow/MutableSharedFlow;->tryEmit(Ljava/lang/Object;)Z"
+              ]
+            }
+          ]
+        },
+        "3.0.0": {
+          "classes": {
+            "ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl": "13933bc39176e4bc3fdc244bf6da86717069b100c63b438c363adce1b07a5918",
+            "ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lai/tabby/android/internal/analytics/impl/EventCollectorAnalyticsImpl;->sendEvent(Lai/tabby/android/internal/analytics/api/Event;)V",
+                "Lkotlinx/coroutines/flow/MutableSharedFlow;->tryEmit(Ljava/lang/Object;)Z"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

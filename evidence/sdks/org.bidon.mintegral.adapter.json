@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:mintegral-adapter",
+      "namespace": "org.bidon.mintegral",
+      "declarations": [
+        "class:org.bidon.mintegral.MintegralAdapter",
+        "instance:Lorg/bidon/mintegral/MintegralAdapter;->init(Landroid/content/Context;Lorg/bidon/mintegral/MintegralInitParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.mintegral.impl.MintegralBannerImpl": "84d90b3d37e7d43bf382ed689be8135bec47c201daab41b131fe86cff5969f0c"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/mintegral/impl/MintegralBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "17.1.81.0": "04dbdb1cc75f89469743fab5a91f7f23be2091a0c901f7b70d335810ecdcd2cd"
+      }
+    }
+  ]
+}

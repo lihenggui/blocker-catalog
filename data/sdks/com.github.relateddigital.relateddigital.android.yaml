@@ -1,0 +1,50 @@
+id: com.github.relateddigital.relateddigital.android
+name: Related Digital
+category: marketing
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.relateddigital.relateddigital_android.util.PayloadUtils
+- kind: behavior-analytics
+  allOf:
+  - class:com.relateddigital.relateddigital_android.RelatedDigital
+v2RuleId: 487
+components:
+  com.relateddigital.relateddigital_android.geofence.GeofenceAlarm: null
+  com.relateddigital.relateddigital_android.geofence.GeofenceBroadcastReceiver: null
+  com.relateddigital.relateddigital_android.geofence.GeofenceTransitionsIntentService: null
+  com.relateddigital.relateddigital_android.inapp.InAppFullActivity: null
+  com.relateddigital.relateddigital_android.inapp.InAppNotificationActivity: null
+  com.relateddigital.relateddigital_android.inapp.MailSubscriptionFormActivity: null
+  com.relateddigital.relateddigital_android.inapp.findtowin.FindToWinActivity: null
+  com.relateddigital.relateddigital_android.inapp.giftcatch.GiftCatchActivity: null
+  com.relateddigital.relateddigital_android.inapp.inappmessages.InAppFullActivity: null
+  com.relateddigital.relateddigital_android.inapp.inappmessages.InAppNotificationActivity: null
+  com.relateddigital.relateddigital_android.inapp.mailsubsform.MailSubscriptionFormActivity: null
+  com.relateddigital.relateddigital_android.inapp.scratchtowin.ScratchToWinActivity: null
+  com.relateddigital.relateddigital_android.inapp.shaketowin.ShakeToWinActivity: null
+  com.relateddigital.relateddigital_android.inapp.spintowin.SpinToWinActivity: null
+  com.relateddigital.relateddigital_android.inapp.story.StoryActivity: null
+  com.relateddigital.relateddigital_android.push.carousel.CarouselEventReceiver: null
+  com.relateddigital.relateddigital_android.push.services.RelatedDigitalFirebaseMessagingService: null
+  com.relateddigital.relateddigital_android.push.services.RelatedDigitalHuaweiMessagingService: null
+  com.relateddigital.relateddigital_android.util.PermissionActivity: null
+variants:
+  api-4c88b7a926:
+    sources:
+      io.github.relateddigital:relateddigital-android:
+      - 1.0.0
+    allOf:
+    - class:com.relateddigital.relateddigital_android.RelatedDigital
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/relateddigital/relateddigital_android/RelatedDigital;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.github.relateddigital:relateddigital-android:
+      - 1.0.3
+    allOf:
+    - class:com.relateddigital.relateddigital_android.api.SApiClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/relateddigital/relateddigital_android/RelatedDigital;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,0 +1,29 @@
+id: com.adview.android.sdk
+name: AdView
+category: advertising
+website: https://github.com/adview/AdView_SDK_Android
+i18n:
+  en:
+    company: AdView
+    description: AdView mobile advertising SDK helping Android developers monetize app inventory with
+      display and video ads.
+  zh-CN:
+    company: AdView
+    description: AdView 移动广告 SDK，帮助 Android 开发者通过展示广告与视频广告实现应用流量变现。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.advg.adbid.AdNativeBIDView
+- kind: ad-serving
+  allOf:
+  - class:com.advg.video.AdVASTView
+variants:
+  standard:
+    sources:
+      com.adview:android-sdk:
+      - 4.4.5
+    allOf:
+    - class:com.advg.loader.AdViewSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/advg/loader/AdViewSdk;->initialize(Landroid/content/Context;)Lcom/advg/loader/AdViewSdk;

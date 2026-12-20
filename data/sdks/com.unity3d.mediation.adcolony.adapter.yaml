@@ -1,0 +1,26 @@
+id: com.unity3d.mediation.adcolony.adapter
+name: Unity Mediation AdColony Adapter
+category: advertising
+icon: icon/unity3d.svg
+website: https://github.com/Unity-Technologies/mz-mediation-sdk-android
+i18n:
+  en:
+    company: Unity
+    description: Unity Mediation adapter connecting Unity Mediation SDK with AdColony.
+  zh-CN:
+    company: Unity
+    description: Unity Mediation 广告聚合适配器，用于将 Unity Mediation SDK 对接至 AdColony。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.adcolonyadapter.adcolony.AdColonyInterstitialAd
+variants:
+  standard:
+    sources:
+      com.unity3d.mediation:adcolony-adapter:
+      - 1.1.0
+    allOf:
+    - class:com.unity3d.mediation.adcolonyadapter.adcolony.AdColonyAds
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.unity3d.mediation.adcolonyadapter.AdColonyModuleInitializer

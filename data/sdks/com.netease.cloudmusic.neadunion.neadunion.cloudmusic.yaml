@@ -1,0 +1,26 @@
+id: com.netease.cloudmusic.neadunion.neadunion.cloudmusic
+name: Netease Ad Union Cloud Music
+category: advertising
+icon: icon/netease-cloud-music.svg
+website: https://g.hz.netease.com/cloudmusic-android-music/neadunion
+i18n:
+  en:
+    company: NetEase
+    description: NetEase Cloud Music Ad Union (NEAdUnion) provider module for serving in-app ads.
+  zh-CN:
+    company: 网易
+    description: 网易云音乐广告联盟（NEAdUnion）广告提供模块，用于应用内广告展示。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.netease.cloudmusic.neadunion.cloudmusic.NEAdUnionCloudMusicProvider
+variants:
+  standard:
+    sources:
+      com.netease.cloudmusic.neadunion:neadunion-cloudmusic:
+      - 1.4.3
+    allOf:
+    - class:com.netease.cloudmusic.neadunion.cloudmusic.NEAdUnionCloudMusic
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/cloudmusic/neadunion/cloudmusic/NEAdUnionCloudMusic;->initProvider(Landroid/content/Context;Lcom/netease/cloudmusic/neadunion/cloudmusic/config/NEAdUnionCloudMusicConfig;)Lcom/netease/cloudmusic/neadunion/core/entity/NEAdUnionAdProvider;

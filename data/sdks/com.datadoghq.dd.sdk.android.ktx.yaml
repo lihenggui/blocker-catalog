@@ -1,0 +1,19 @@
+id: com.datadoghq.dd.sdk.android.ktx
+name: Datadog KTX
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: A Kotlin integration to use with the Datadog monitoring library for Android applications.
+  zh-CN:
+    company: Datadog
+    description: 用于搭配 Android 应用 Datadog 监控库的 Kotlin 集成组件。
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android-ktx:
+      - 2.0.0-beta2
+    allOf:
+    - class:com.datadog.android.ktx.coroutine.CoroutineExtKt

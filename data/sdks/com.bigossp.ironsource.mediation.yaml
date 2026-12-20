@@ -1,0 +1,60 @@
+id: com.bigossp.ironsource.mediation
+name: Bigo Ads ironSource Adapter
+category: advertising
+icon: icon/bigo.svg
+website: https://www.bigoads.com
+i18n:
+  en:
+    company: BIGO
+    description: BIGO Ads mediation adapter connecting ironSource LevelPlay with BIGO Ads mobile demand.
+  zh-CN:
+    company: BIGO
+    description: BIGO Ads 广告聚合适配器，用于将 ironSource LevelPlay 对接至 BIGO Ads 移动广告源。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomRewardedVideo
+variants:
+  standard:
+    sources:
+      com.bigossp:ironsource-mediation:
+      - 5.3.0.0
+      com.bigossp:ironsource-mediation-customize:
+      - 4.0.2.0
+      com.bigossp:ironsource-mediation-lite:
+      - 5.0.0.1
+      com.bigossp:ironsource-mediation-spec:
+      - 5.3.0.0
+      com.bigossp:ironsource-mediation-spec-lite:
+      - 5.0.0.1
+      com.bigossp:ironsource-mediation-v727:
+      - 5.3.0.0
+      com.bigossp:ironsource-mediation-v727-customize:
+      - 4.0.2.0
+      com.bigossp:ironsource-mediation-v727-lite:
+      - 5.0.0.1
+      com.bigossp:ironsource-mediation-v727-spec:
+      - 5.3.0.0
+      com.bigossp:ironsource-mediation-v727-spec-lite:
+      - 5.0.0.1
+      com.bigossp:ironsource-mediation-v731:
+      - 5.3.0.0
+      com.bigossp:ironsource-mediation-v731-customize:
+      - 4.0.2.0
+      com.bigossp:ironsource-mediation-v731-lite:
+      - 5.0.0.1
+      com.bigossp:ironsource-mediation-v731-spec:
+      - 5.3.0.0
+      com.bigossp:ironsource-mediation-v731-spec-lite:
+      - 5.0.0.1
+    allOf:
+    - class:com.ironsource.adapters.custom.bigoad.BigoAdCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/bigoad/BigoAdCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

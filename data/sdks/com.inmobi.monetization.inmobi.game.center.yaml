@@ -1,0 +1,22 @@
+id: com.inmobi.monetization.inmobi.game.center
+name: InMobi Game Center
+category: games
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.inmobi.gamecenter.c
+v2RuleId: 132
+components:
+  com.inmobi.gamecenter.view.GameContainerActivity: null
+  com.inmobi.gamecenter.view.GamePlayActivity: null
+  com.inmobi.gamecenter.view.WebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.inmobi.monetization:inmobi-game-center:
+      - 0.8.1
+    allOf:
+    - class:com.inmobi.gamecenter.model.IGCConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/inmobi/gamecenter/InMobiGameCenter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/inmobi/gamecenter/SdkInitialisationListener;)V

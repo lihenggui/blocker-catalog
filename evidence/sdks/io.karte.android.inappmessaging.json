@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.karte.android:inappmessaging",
+      "namespace": "io.karte.android.inappmessaging",
+      "declarations": [
+        "class:io.karte.android.inappmessaging.InAppMessagingConfig",
+        "instance:Lio/karte/android/inappmessaging/InAppMessaging;->configure(Lio/karte/android/KarteApp;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.karte.android.inappmessaging.InAppMessaging": "17a3fe1c0a4f1f733eff6a16d5cb2e2b5d8b4091475cba271b9162593ceef8ed"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/karte/android/inappmessaging/InAppMessaging;->trackMessageSuppressed(Lorg/json/JSONObject;Ljava/lang/String;)V",
+              "Lio/karte/android/tracking/Tracker;->track(Lio/karte/android/tracking/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.24.0": "ab0a008dce9f61366ddb27448e4f2bfdf1f6efa3da19d88d8bbbc87954534446"
+      }
+    }
+  ]
+}

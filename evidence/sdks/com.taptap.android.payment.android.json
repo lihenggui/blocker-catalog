@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "module": "com.taptap.android.payment:android",
+      "namespace": "com.taptap.payment.track",
+      "declarations": [
+        "class:com.taptap.payment.track.TrackManager",
+        "constructor:Lcom/taptap/payment/track/tds/TapTdsTracker;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.taptap.payment.track.BaseAndroidTracker": "0b4150f25943fa7adae5d16f0f926fb66ade47aa92944bc52a049e26e8a91376"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/taptap/payment/track/BaseAndroidTracker;->businessTrace(Ljava/util/Map;)V",
+              "Lcom/taptap/payment/track/database/RecordDao;->insert([Lcom/taptap/payment/track/database/model/Record;)Lcom/google/common/util/concurrent/ListenableFuture;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0-alpha.0": "8aedac602fc4f1d459c51b24d7fef905ac2434c33ac6f68b9a192e1b11ea490c"
+      }
+    },
+    {
+      "module": "com.taptap.android.payment:track",
+      "namespace": "com.taptap.payment.track",
+      "declarations": [
+        "class:com.taptap.payment.track.TrackManager",
+        "constructor:Lcom/taptap/payment/track/tds/TapTdsTracker;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.taptap.payment.track.BaseAndroidTracker": "a29895965e87acb4a0e63d4583793789479c6eea5ad19a9a346f49e585a5de4e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/taptap/payment/track/BaseAndroidTracker;->businessTrace(Ljava/util/Map;)V",
+              "Lcom/taptap/payment/track/database/RecordDao;->insert([Lcom/taptap/payment/track/database/model/Record;)Lcom/google/common/util/concurrent/ListenableFuture;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.6": "c921f8641303c34da800af54be49c271307540100c8ad966db50839c3eecfcc8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.tagcommander.lib:FirebaseDestination",
+      "namespace": "com.tagcommander.lib.firebasedestination",
+      "declarations": [
+        "class:com.tagcommander.lib.firebasedestination.TCFirebase",
+        "instance:Lcom/tagcommander/lib/firebasedestination/TCFirebase;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tagcommander.lib.firebasedestination.TCFirebase": "d1c143117fcbe711fb2502f260e41114f9a925006ae2aca4ab15a28ea0d1bf91"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tagcommander/lib/firebasedestination/TCFirebase;->execute(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.1.2": "eab6e0bda90467f14e7e13dcf67e3d9f6b8d42a1d450ed4f087f55ef74fd34e0"
+      }
+    }
+  ]
+}

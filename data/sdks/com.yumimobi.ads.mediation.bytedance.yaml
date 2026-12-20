@@ -1,0 +1,27 @@
+id: com.yumimobi.ads.mediation.bytedance
+name: ByteDance Ads Mediation Adapter
+category: advertising
+website: https://github.com/yumimobi/YumiMediationSDK-android
+i18n:
+  en:
+    description: Yumi Mediation Bytedance Adapter
+  zh-CN:
+    description: Yumi 广告聚合的字节跳动（Bytedance）适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yumi.android.sdk.ads.adapter.bytedance.BytedanceSplashAdapter
+variants:
+  standard:
+    sources:
+      com.yumimobi.ads.mediation:bytedance:
+      - 4.7.0
+      - 4.7.0.0.1
+      - 4.7.0.0.2
+      com.yumimobi.ads.mediation:n-bytedance:
+      - 4.7.0
+    allOf:
+    - class:com.yumi.android.sdk.ads.adapter.bytedance.BytedanceMediaAdapter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yumi/android/sdk/ads/adapter/bytedance/BytedanceUtil;->initSDK(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;)V

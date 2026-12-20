@@ -1,0 +1,47 @@
+id: com.growingio.giokit.giokit
+name: GioKit
+category: analytics
+website: https://github.com/growingio/giokit-android
+i18n:
+  en:
+    company: GrowingIO
+    description: GioKit Main Library.
+  zh-CN:
+    company: GrowingIO
+    description: GioKit 主库。
+components:
+  com.growingio.giokit.hover.GioHoverMenuService: null
+  com.growingio.giokit.launch.UniversalActivity: null
+  com.growingio.giokit.setting.GiokitSettingActivity: null
+variants:
+  api-96c8fe498e:
+    sources:
+      com.growingio.giokit:giokit:
+      - 1.0.0
+      - 1.0.1
+      - 1.1.0
+      - 1.2.0
+      - 1.3.0
+    allOf:
+    - class:com.growingio.giokit.GioKit
+    - class:com.growingio.giokit.hover.GioKitHoverManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/growingio/giokit/GioKitImpl;->install(Landroid/app/Application;)V
+  standard:
+    sources:
+      com.growingio.giokit:giokit:
+      - 1.4.0
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5
+    allOf:
+    - class:com.growingio.giokit.GioKit
+    - class:com.growingio.giokit.hover.GioKitHoverManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/growingio/giokit/GioKitImpl;->install(Landroid/app/Application;Lcom/growingio/giokit/GioKitOption;)V

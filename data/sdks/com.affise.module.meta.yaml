@@ -1,0 +1,26 @@
+id: com.affise.module.meta
+name: Meta Referrer
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library Meta Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库 Meta 模块
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.meta.usecase.MetaReferrerUseCaseImpl
+variants:
+  standard:
+    sources:
+      com.affise:module-meta:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.meta.usecase.MetaReferrerUseCase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/meta/MetaModule;->start()V

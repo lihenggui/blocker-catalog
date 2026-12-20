@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "io.bidmachine.plus:sdk",
+      "namespace": "io.bidmachine.plus",
+      "declarations": [
+        "class:io.bidmachine.plus.BannerAd",
+        "instance:Lio/bidmachine/plus/BidMachine;->initialize(Lio/bidmachine/plus/InitializationConfig;)V",
+        "instance:Lio/bidmachine/plus/BidMachine;->initialize(Lio/bidmachine/plus/InitializationConfig;Lio/bidmachine/plus/InitializationCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.plus.BannerAdPositioning": "f6ab511401ed7e753c1b64ad4f01da1e6d978ebe42cdfde31831be49b4e4738e",
+          "io.bidmachine.plus.PositionedBannerAd": "6ab6c1ee3aa4f6ae063b5c8ba499d7f6444294713445e72ce2e3c4d5862eaff9"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/bidmachine/plus/PositionedBannerAd;->show(Lio/bidmachine/plus/BannerPosition;)V",
+              "Lio/bidmachine/plus/BannerAdPositioning;->overlayShow(La/j;Lio/bidmachine/plus/BannerAdSize;Lio/bidmachine/plus/BannerPosition;)V",
+              "Lio/bidmachine/plus/internal/unity/BannerAdPlacer;->show(Landroid/app/Activity;Landroid/view/View;Landroid/util/Size;Lio/bidmachine/plus/BannerPosition;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.1.2": "9203fddcc6a11e3130583d80a715c69bacfd32e73cfed34ba1699cae9e83286e"
+      }
+    }
+  ]
+}

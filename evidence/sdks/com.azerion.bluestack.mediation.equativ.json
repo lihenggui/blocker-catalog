@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "module": "com.azerion:bluestack-mediation-equativ",
+      "namespace": "com.azerion.bluestack.mediation",
+      "declarations": [
+        "class:com.azerion.bluestack.mediation.BlueStackSASAdapter",
+        "constructor:Lcom/azerion/bluestack/mediation/BlueStackSASAdapter;-><init>(Ljava/util/HashMap;Landroid/content/Context;Landroid/os/Handler;I)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.azerion.bluestack.mediation.BlueStackSASAdapter": "131c84ba70e98317183cbe0839670aa7f07595f869b49f48cc3a2336132bd4bd"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/mediation/BlueStackSASAdapter;->createInterstitial(Lcom/mngads/util/MNGPreference;Z)Z",
+              "Lcom/equativ/displaysdk/ad/interstitial/SASInterstitialManager;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.1.4.0": "e8bf258591bddbb0dffa4976b121eddd962e34183be721a0bd94735f2f41e13b"
+      }
+    },
+    {
+      "module": "com.azerion:bluestack-mediation-smartadserver",
+      "namespace": "com.azerion.bluestack.mediation",
+      "declarations": [
+        "class:com.azerion.bluestack.mediation.BlueStackSASAdapter",
+        "constructor:Lcom/azerion/bluestack/mediation/BlueStackSASAdapter;-><init>(Ljava/util/HashMap;Landroid/content/Context;Landroid/os/Handler;I)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.azerion.bluestack.mediation.BlueStackSASAdapter": "0e4988b44e18ae24d48307147d23cbf57703074c9df74e3c4b342d7e6154b238"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/mediation/BlueStackSASAdapter;->createBanner(Lcom/mngads/util/MNGFrame;Lcom/mngads/util/MNGPreference;)Z",
+              "Lcom/smartadserver/android/library/ui/SASBannerView;->loadAd(Lcom/smartadserver/android/library/model/SASAdPlacement;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.4.1.0": "45e820866b8464ae236e885bdc1a6f18b3394367ae292d26f9182f62e61cd9b1"
+      }
+    }
+  ]
+}

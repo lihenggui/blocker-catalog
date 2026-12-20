@@ -1,0 +1,36 @@
+id: com.yodo1.mas.plugin.uc.ad
+name: NGA Ads SDK
+category: advertising
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: UC NineGame (NGA) channel advertising plugin packaged by Yodo1 MAS for mobile game ad
+      serving.
+  zh-CN:
+    company: 游道易
+    description: 由游道易 Yodo1 MAS 封装的九游（UC）渠道广告插件，用于移动游戏广告投放。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:cn.sirius.nga.shell.a
+  - class:cn.sirius.nga.shell.b
+  - class:cn.sirius.nga.shell.g.b
+components:
+  cn.sirius.nga.activity.ProxyActivity: null
+  cn.sirius.nga.provider.FileProvider: null
+variants:
+  standard:
+    sources:
+      com.yodo1.mas.plugin:uc-ad:
+      - 2.19.8
+      com.yodo1.plugin.uc:uc-ad:
+      - 2.19.8
+      - 2.22.3
+    allOf:
+    - class:cn.sirius.nga.NGASDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/sirius/nga/NGASDK;->init(Landroid/app/Activity;Ljava/util/Map;Lcn/sirius/nga/NGASDK$InitCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcn/sirius/nga/NGASDK;->init(Landroid/content/Context;Ljava/util/Map;Lcn/sirius/nga/NGASDK$InitCallback;)V

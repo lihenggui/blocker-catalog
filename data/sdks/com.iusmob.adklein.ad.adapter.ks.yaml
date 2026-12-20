@@ -1,0 +1,28 @@
+id: com.iusmob.adklein.ad.adapter.ks
+name: Kuaishou Ads Adapter
+category: ads-mediation
+website: https://github.com/iusmob
+i18n:
+  en:
+    company: Mobius Digital
+    description: AdKlein mediation adapter connecting AdKlein ad aggregation with Kuaishou Ads.
+  zh-CN:
+    company: 杭州莫比乌斯
+    description: AdKlein 广告聚合适配器，用于将 AdKlein 聚合 SDK 对接至 快手联盟广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.ks.adapter.feed.KsAggrNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.ks.adapter.reward.KsAggrRewardVideo
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad.adapter:ks:
+      - 2.1.0
+    allOf:
+    - class:com.iusmob.adklein.ks.adapter.AggrKsSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iusmob/adklein/ks/adapter/AggrKsSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V

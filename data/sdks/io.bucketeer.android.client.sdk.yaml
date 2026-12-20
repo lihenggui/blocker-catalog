@@ -1,0 +1,42 @@
+id: io.bucketeer.android.client.sdk
+name: Bucketeer Android Client
+category: feature-flags
+website: https://github.com/bucketeer-io/android-client-sdk
+i18n:
+  en:
+    description: Bucketeer Official Client-side SDK for Android
+  zh-CN:
+    description: Bucketeer 官方 Android 客户端 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.bucketeer.sdk.android.internal.event.EventInteractor
+components:
+  io.bucketeer.sdk.android.internal.scheduler.EvaluationBackgroundTask: null
+  io.bucketeer.sdk.android.internal.scheduler.EventBackgroundTask: null
+variants:
+  standard:
+    sources:
+      io.bucketeer:android-client-sdk:
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5
+      - 2.1.6
+      - 2.1.7
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      - 2.2.3
+      - 2.2.4
+      - 2.2.5
+      - 2.3.0
+      - 2.3.1
+    allOf:
+    - class:io.bucketeer.sdk.android.BKTClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bucketeer/sdk/android/BKTClient$Companion;->initialize(Landroid/content/Context;Lio/bucketeer/sdk/android/BKTConfig;Lio/bucketeer/sdk/android/BKTUser;J)Ljava/util/concurrent/Future;

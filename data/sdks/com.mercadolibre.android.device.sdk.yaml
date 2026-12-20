@@ -1,0 +1,34 @@
+id: com.mercadolibre.android.device.sdk
+name: Mercado Libre Device SDK
+category: device-identification
+website: https://developers.mercadolibre.com
+i18n:
+  en:
+    company: Mercado Libre
+    description: Mercado Libre Device SDK collecting device fingerprint signals for account security and
+      fraud prevention.
+  zh-CN:
+    company: Mercado Libre
+    description: Mercado Libre 设备指纹 SDK，用于采集设备特征信号以保障账号安全与防范欺诈。
+capabilities:
+- kind: device-fingerprinting
+  allOf:
+  - class:com.mercadolibre.android.device.sdk.collectors.DeviceDataCollector
+variants:
+  standard:
+    sources:
+      com.mercadolibre.android.device:sdk:
+      - 1.0.0
+      - 2.0.0
+      - 2.0.1
+      - 3.0.5
+      - 3.1.0
+      - 4.0.0
+      - 4.0.1
+      - 5.0.0
+      - 6.0.0
+    allOf:
+    - class:com.mercadolibre.android.device.sdk.DeviceSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mercadolibre/android/device/sdk/DeviceSDK;->execute(Landroid/content/Context;)V

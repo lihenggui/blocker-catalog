@@ -1,0 +1,69 @@
+{
+  "groups": [
+    {
+      "module": "com.vizury.mobile:VizurySDK",
+      "namespace": "com.vizury.mobile",
+      "declarations": [
+        "class:com.vizury.mobile.VizuryHelper",
+        "instance:Lcom/vizury/mobile/VizuryHelper;->init()V"
+      ],
+      "components": [
+        "component:activity:com.vizury.mobile.AlertDialogue",
+        "component:activity:com.vizury.mobile.InApp.MessageBuilder",
+        "component:activity:com.vizury.mobile.Push.VizActivity",
+        "component:service:com.vizury.mobile.VizJobService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vizury.mobile.AnalyzeCaching": "780797ec9407a7cbc4746dbb0618f708ae209493554fd10cb4f10329d8f6ee6d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/vizury/mobile/AnalyzeCaching;->a()V",
+              "Lcom/vizury/mobile/ConnectionManager;->sendDataToServer(Ljava/lang/String;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.2.8-beta-1.0": "11c07916055e6b978ec6b0e4f8af5f75a971f6035624ad70241ffe6ef0d3af1a",
+        "6.2.8-beta-3.0": "0f8d7117248643c98f412fb7bc24c1a5c8dd718023f13d319af25ff484ea18aa"
+      }
+    },
+    {
+      "module": "com.vizury.mobile:VizurySDK",
+      "namespace": "com.vizury.mobile",
+      "declarations": [
+        "class:com.vizury.mobile.VizuryHelper",
+        "instance:Lcom/vizury/mobile/VizuryHelper;->init()V"
+      ],
+      "components": [
+        "component:activity:com.vizury.mobile.InApp.MessageBuilder",
+        "component:activity:com.vizury.mobile.Push.VizActivity",
+        "component:service:com.vizury.mobile.Push.VizHmsMessagingService",
+        "component:service:com.vizury.mobile.VizJobService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vizury.mobile.AnalyzeCaching": "14ac7f779aa2d8f30e42d2ecc376280833cd5eb02195d2769fdf1c5a6e451054"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/vizury/mobile/AnalyzeCaching;->a()V",
+              "Lcom/vizury/mobile/ConnectionManager;->sendDataToServer(Ljava/lang/String;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.3.1-huawei-test-1": "d9d7079501124af737a1e383ee324e76088f5674feb7aa2a090cb11c96a5d18b",
+        "6.3.2-huawei-beta-1.0": "8bcbaf0c4877ba6cb49c43b35d9720059959292dfb2c89df53d35c75b6797c84",
+        "6.3.2-huawei-test": "915f4cf9477f73d1d882ce04cfeb0e8d49cb3ffa59be2f84f17a0bb2a2cf1f0a"
+      }
+    }
+  ]
+}

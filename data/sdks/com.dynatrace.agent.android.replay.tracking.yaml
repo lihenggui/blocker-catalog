@@ -1,0 +1,28 @@
+id: com.dynatrace.agent.android.replay.tracking
+name: Dynatrace Session Replay Tracking
+category: analytics
+icon: icon/dynatrace.svg
+website: https://dynatrace.com
+i18n:
+  en:
+    company: Dynatrace
+    description: The Dynatrace Session Replay SDK for Android.
+  zh-CN:
+    company: Dynatrace
+    description: 适用于 Android 的 Dynatrace 会话回放 SDK。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.sessionreplay.tracking.TrackingApiImpl
+variants:
+  standard:
+    sources:
+      com.dynatrace.agent:android-replay-tracking:
+      - 8.315.1.1005
+    allOf:
+    - class:com.dynatrace.android.sessionreplay.tracking.TrackingApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dynatrace/android/sessionreplay/tracking/TrackingInjection$Companion;->init(Lcom/dynatrace/android/sessionreplay/tracking/TrackingConfigurationHolder;)V
+    - route: explicit
+      entryPoint: instance:Lcom/dynatrace/android/sessionreplay/tracking/TrackingManager;->init(Landroid/app/Application;)V

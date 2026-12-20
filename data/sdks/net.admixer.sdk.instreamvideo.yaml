@@ -1,0 +1,15 @@
+id: net.admixer.sdk.instreamvideo
+name: Admixer Instream Video
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:net.admixer.sdk.instreamvideo.VideoRequestManager
+v2RuleId: 292
+variants:
+  standard:
+    sources:
+      net.admixer.sdk:instreamvideo:
+      - 0.0.34
+    allOf:
+    - class:net.admixer.sdk.instreamvideo.UTAdRequester

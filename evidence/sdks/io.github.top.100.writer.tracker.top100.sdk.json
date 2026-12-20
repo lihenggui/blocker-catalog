@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.github.top-100-writer:tracker-top100-sdk",
+      "namespace": "ru.top100.tracker",
+      "declarations": [
+        "class:ru.top100.tracker.kraken.di.Kraken",
+        "method:Lru/top100/tracker/kraken/di/Kraken;->activate(Landroid/app/Application;)Lru/top100/tracker/kraken/di/Kraken;",
+        "method:Lru/top100/tracker/kraken/di/Kraken;->activate(Landroid/app/Application;Ljava/util/List;)Lru/top100/tracker/kraken/di/Kraken;"
+      ],
+      "behavior": {
+        "classes": {
+          "ru.top100.tracker.kraken.interactor.EventInteractor": "ab81c4875ecf966e3d017a7e06fa3733a36bf6e69b77b3ad86cae25bdea170d4"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lru/top100/tracker/kraken/interactor/EventInteractor;->trackPageView(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lru/top100/tracker/kraken/repository/EventRepository;->trackPageView$kraken_krakenRelease(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.16": "9a451e5cd69d574000a5fd3475e8903a77d9b563b24ea7b384b9b9112d278dd4"
+      }
+    }
+  ]
+}

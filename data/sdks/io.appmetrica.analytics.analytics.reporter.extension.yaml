@@ -1,0 +1,22 @@
+id: io.appmetrica.analytics.analytics.reporter.extension
+name: AppMetrica Reporter Extension
+category: analytics
+icon: icon/appmetrica.svg
+website: https://appmetrica.io/
+i18n:
+  en:
+    company: Yandex
+    description: AppMetrica SDK Module
+  zh-CN:
+    company: Yandex
+    description: AppMetrica SDK 模块
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics-reporter-extension:
+      - 7.8.0
+    allOf:
+    - class:io.appmetrica.analytics.reporterextension.internal.ReporterExtensionClientModuleEntryPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/appmetrica/analytics/reporterextension/internal/ReporterExtensionClientModuleEntryPoint;->initClientSide(Lio/appmetrica/analytics/modulesapi/internal/client/ClientContext;)V

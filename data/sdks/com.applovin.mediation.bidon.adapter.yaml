@@ -1,0 +1,27 @@
+id: com.applovin.mediation.bidon.adapter
+name: Bidon AppLovin Adapter
+category: advertising
+icon: icon/applovin.svg
+website: https://bidon.org/
+i18n:
+  en:
+    company: AppLovin
+    description: Bidon mediation adapter connecting AppLovin MAX with the Bidon open-source ad mediation
+      SDK.
+  zh-CN:
+    company: AppLovin
+    description: Bidon 广告聚合适配器，用于将 AppLovin MAX 对接至 Bidon 开源广告聚合 SDK。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.applovin.mediation.adapters.banner.BannerAdInstance
+variants:
+  standard:
+    sources:
+      com.applovin.mediation:bidon-adapter:
+      - 0.16.0.0
+    allOf:
+    - class:com.applovin.mediation.adapters.BidonMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/mediation/adapters/BidonMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

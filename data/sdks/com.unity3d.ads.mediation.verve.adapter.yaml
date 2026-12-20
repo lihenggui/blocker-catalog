@@ -1,0 +1,29 @@
+id: com.unity3d.ads.mediation.verve.adapter
+name: ironSource Verve Adapter
+category: ads-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Verve adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: Android 端 Unity LevelPlay 的 Verve 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.verve.interstitial.VerveInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.verve.rewardedvideo.VerveRewardedVideoAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:verve-adapter:
+      - 4.3.5
+    allOf:
+    - class:com.ironsource.adapters.verve.VerveAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/verve/VerveAdapter;->initSdk(Lorg/json/JSONObject;)V

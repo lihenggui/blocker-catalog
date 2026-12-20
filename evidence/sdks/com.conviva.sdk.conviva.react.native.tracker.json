@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.conviva.sdk:conviva-react-native-tracker",
+      "namespace": "com.conviva.react.apptracker",
+      "declarations": [
+        "class:com.conviva.react.apptracker.RNConvivaTrackerModule",
+        "instance:Lcom/conviva/react/apptracker/RNConvivaTrackerModule;->createTracker(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.conviva.react.apptracker.RNConvivaTrackerModule": "72f218dc47769d941ef7cdb8c9975536d6c7268def3c7297633ddf4389e68be8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/conviva/react/apptracker/RNConvivaTrackerModule;->trackStructuredEvent(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V",
+              "Lcom/conviva/apptracker/controller/TrackerController;->track(Lcom/conviva/apptracker/event/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.1.0": "a5a4f2b65168abd9df2f74b0ea4911797eaed6b5355c0544e0cca689530b063e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.circlemedia.ads:unity",
+      "namespace": "com.ccmedia.ads.unity",
+      "declarations": [
+        "class:com.ccmedia.ads.unity.UnityAds",
+        "method:Lcom/ccmedia/ads/unity/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/ccmedia/ads/callback/InitializationCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ccmedia.ads.unity.ad.BannerAd": "820cfa0fa6f4fe9d34867731a05a910a2c3ed55b23e73654ab7a64ac8d97787b",
+          "com.ccmedia.ads.unity.ad.InterstitialAd": "440c31ca957611f7044928eac81dfe092200acd80d6860095cc403abdb451b6a",
+          "com.ccmedia.ads.unity.ad.NativeAd": "6559603e215ae0e4aa84f44f3e89e0d3114042301934904054e58238e36bed35"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ccmedia/ads/unity/ad/BannerAd;->loadBannerAd(Landroid/app/Activity;Lcom/google/android/gms/ads/AdSize;Ljava/lang/String;)V",
+              "Lcom/ccmedia/ads/CircleMediaAds;->loadBannerAd(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdSize;Lcom/ccmedia/ads/callback/BannerAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ccmedia/ads/unity/ad/InterstitialAd;->loadInterstitialAd(Landroid/app/Activity;Ljava/lang/String;)V",
+              "Lcom/ccmedia/ads/CircleMediaAds;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Lcom/ccmedia/ads/callback/InterstitialAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ccmedia/ads/unity/ad/NativeAd;->loadNativeAd(Landroid/app/Activity;Ljava/lang/String;)V",
+              "Lcom/ccmedia/ads/CircleMediaAds;->loadNativeAd(Landroid/content/Context;Ljava/lang/String;Lcom/ccmedia/ads/callback/NativeAdCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "e028efdcc9667c3eb056250b1f43296b57d08b7dd79d8fa2bf000f4d51a580a4"
+      }
+    }
+  ]
+}

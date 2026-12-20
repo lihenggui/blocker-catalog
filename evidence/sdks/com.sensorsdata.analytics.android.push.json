@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "module": "com.sensorsdata.analytics.android:push-Beta",
+      "namespace": "com.sensorsdata.analytics.android.sdk.push",
+      "declarations": [
+        "class:com.sensorsdata.analytics.android.sdk.push.core.PushProcess",
+        "instance:Lcom/sensorsdata/analytics/android/sdk/push/core/PushProtocolImp;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sensorsdata.analytics.android.sdk.push.core.PushProcess": "2f293f4cb71c0aab7c09894f6574acd3c11a78119e3a7b17d78e5d302425130a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sensorsdata/analytics/android/sdk/push/core/PushProcess;->trackReceiveMessageData(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/sensorsdata/analytics/android/sdk/aop/push/PushAutoTrackHelper;->trackGeTuiNotificationClicked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.2.6": "31070b731ac717dc50f16b6f5e984c62b0075c8cf4b4259f2fa51c74f3bd4c74"
+      }
+    },
+    {
+      "module": "com.sensorsdata.analytics.android:push",
+      "namespace": "com.sensorsdata.analytics.android.sdk.push",
+      "declarations": [
+        "class:com.sensorsdata.analytics.android.sdk.push.core.PushProcess",
+        "instance:Lcom/sensorsdata/analytics/android/sdk/push/core/PushProtocolImp;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sensorsdata.analytics.android.sdk.push.core.PushProcess": "2f293f4cb71c0aab7c09894f6574acd3c11a78119e3a7b17d78e5d302425130a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sensorsdata/analytics/android/sdk/push/core/PushProcess;->trackReceiveMessageData(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/sensorsdata/analytics/android/sdk/aop/push/PushAutoTrackHelper;->trackGeTuiNotificationClicked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.3.5": "bb0ac0ebcead0833250dd29396d7128f8e255dda3eb7a48f43fd998191760ee8"
+      }
+    }
+  ]
+}

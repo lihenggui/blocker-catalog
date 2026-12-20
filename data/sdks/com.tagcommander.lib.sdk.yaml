@@ -1,0 +1,23 @@
+id: com.tagcommander.lib.sdk
+name: TagCommander SDK
+category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.tagcommander.lib.TCReferrerReceiver
+- kind: behavior-analytics
+  allOf:
+  - class:com.tagcommander.lib.TagCommander
+v2RuleId: 76
+variants:
+  standard:
+    sources:
+      com.tagcommander.lib:SDK:
+      - 4.6.0
+    allOf:
+    - class:com.tagcommander.lib.TagCommander
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/tagcommander/lib/TagCommander;-><init>(IILandroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/tagcommander/lib/TagCommander;-><init>(IILandroid/content/Context;Lcom/tagcommander/lib/ETCPrivacyBehaviour;)V

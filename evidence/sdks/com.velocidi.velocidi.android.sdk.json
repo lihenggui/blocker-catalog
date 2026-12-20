@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.velocidi:velocidi-android-sdk",
+      "namespace": "com.velocidi",
+      "declarations": [
+        "class:com.velocidi.Velocidi",
+        "instance:Lcom/velocidi/Velocidi$Companion;->init(Lcom/velocidi/Config;Landroid/content/Context;)Lcom/velocidi/Velocidi;",
+        "method:Lcom/velocidi/Velocidi;->init(Lcom/velocidi/Config;Landroid/content/Context;)Lcom/velocidi/Velocidi;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.velocidi.HttpClient": "49d17795aca73362f11994a01e1329d195f34bca4a4a9f32a821c011ad63b235",
+          "com.velocidi.Velocidi": "88204539d49f539b97306ea17becb03eb853caae6ef90b1541d042e686465624"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/velocidi/Velocidi;->track(Lcom/velocidi/UserId;Lorg/json/JSONObject;)V",
+              "Lcom/velocidi/Velocidi;->handleTask(Lcom/velocidi/Request;)V",
+              "Lcom/velocidi/HttpClient;->sendRequest$default(Lcom/velocidi/HttpClient;Lcom/velocidi/HttpClient$Verb;Landroid/net/Uri;Lorg/json/JSONObject;Ljava/util/Map;Ljava/util/Map;Lcom/velocidi/ResponseListener;ILjava/lang/Object;)V",
+              "Lcom/velocidi/HttpClient;->sendRequest(Lcom/velocidi/HttpClient$Verb;Landroid/net/Uri;Lorg/json/JSONObject;Ljava/util/Map;Ljava/util/Map;Lcom/velocidi/ResponseListener;)V",
+              "Lokhttp3/Call;->enqueue(Lokhttp3/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.5.1": "34398d6ee0666e67f2888d0c6f3f23957485ab3041e8cc98b7d70a50efb118ce"
+      }
+    }
+  ]
+}

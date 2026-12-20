@@ -1,0 +1,29 @@
+id: com.dataseat.dataseatironsourceadapters
+name: Dataseat ironSource Adapter
+category: advertising
+website: https://www.dataseat.com
+i18n:
+  en:
+    company: Dataseat
+    description: Dataseat mediation adapter connecting ironSource LevelPlay with Dataseat programmatic
+      mobile advertising.
+  zh-CN:
+    company: Dataseat
+    description: Dataseat 广告聚合适配器，用于将 ironSource LevelPlay 接入 Dataseat 程序化移动广告平台。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.dataseat.DataseatCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.dataseat.DataseatCustomRewardedVideo
+variants:
+  standard:
+    sources:
+      com.dataseat:dataseatIronsourceAdapters:
+      - 1.0.14.3
+    allOf:
+    - class:com.ironsource.adapters.custom.dataseat.DataseatCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/dataseat/DataseatCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

@@ -1,0 +1,31 @@
+id: com.azerion.azerion.sdk.ads.mediation.admob
+name: Azerion AdMob Mediation
+category: ads-mediation
+website: https://www.azerion.com/
+i18n:
+  en:
+    company: Azerion
+    description: The Azerion Android Mediation Adapter for AdMob
+  zh-CN:
+    company: Azerion
+    description: 适用于 AdMob 的 Azerion Android 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationInterstitialAd
+variants:
+  standard:
+    sources:
+      com.azerion:azerion-sdk-ads-mediation-admob:
+      - 2.0.0
+    allOf:
+    - class:com.azerion.sdk.ads.mediation.admob.AdMobMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationAdapter;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/MediationInitializationCompletedCallback;)V

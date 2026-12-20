@@ -1,0 +1,27 @@
+id: com.firework.feature.player.ads
+name: Firework Ads Player
+category: advertising
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Firework video commerce ads player module for displaying in-player video advertisements
+      and tracking impressions.
+  zh-CN:
+    company: Firework
+    description: Firework 视频电商广告播放器模块，用于在播放器内展示视频广告并统计曝光行为。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.firework.ads.player.fwai.FwaiVideoPlayerFragment$subscribeToActions$1$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.ads.player.fwai.FwaiVideoPlayerFragment$subscribeToSharedViewModelActions$1$1
+variants:
+  standard:
+    sources:
+      com.firework.feature.player:ads:
+      - 6.14.0
+    allOf:
+    - class:com.firework.ads.player.fwai.FwaiVideoPlayerFragment

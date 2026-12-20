@@ -1,0 +1,41 @@
+id: com.yodo1.plugin.uc.mediation.gdt.adapter
+name: Tencent GDT Mediation Adapter
+category: advertising
+icon: icon/yodo1.svg
+website: https://developers.yodo1.com
+i18n:
+  en:
+    company: Yodo1
+    description: UC NineGame ad mediation adapter packaged by Yodo1 MAS for Tencent Ads (GDT).
+  zh-CN:
+    company: 游道易
+    description: 由游道易 Yodo1 MAS 封装的九游（UC）广告聚合适配器，用于对接腾讯优量汇广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtBannerLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtDrawLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtFullVideoLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtInterstitialLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtNativeLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtRewardLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.bytedance.msdk.adapter.gdt.GdtSplashLoader
+variants:
+  standard:
+    sources:
+      com.yodo1.plugin.uc:mediation-gdt-adapter:
+      - 4.570.1440.1
+    allOf:
+    - class:com.bytedance.msdk.adapter.gdt.GdtAdapterConfiguration

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:fyber",
+      "namespace": "com.yodo1.mas.mediation.fyber",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.fyber.Yodo1MasFyberAdapter",
+        "instance:Lcom/yodo1/mas/mediation/fyber/Yodo1MasFyberAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.fyber.Yodo1MasFyberBannerAdapter": "2d95e8c0ef96c605c10d1ed8770d61032467f4f9c971372aac0246cd558cd952",
+          "com.yodo1.mas.mediation.fyber.Yodo1MasFyberInterstitialAdapter": "a0c5fcd7e9bdd3bf96de8e9b0d8146fe8d74dcff6cedc6ba3e6918d0d3b4c9d5",
+          "com.yodo1.mas.mediation.fyber.Yodo1MasFyberRewardAdapter": "1ad67324c3159a33ca330170e28e3bbf4b8a40aba590bca6b893606f97f22371"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/fyber/Yodo1MasFyberBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/fyber/Yodo1MasFyberInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/fyber/Yodo1MasFyberRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "f80156a870c568b579c98a3b0601f9f1aaee8db71078474a7a8b84564c77a9aa"
+      }
+    }
+  ]
+}

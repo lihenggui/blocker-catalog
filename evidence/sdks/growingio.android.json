@@ -1,0 +1,323 @@
+{
+  "groups": [
+    {
+      "module": "com.growingio.android:vds-android-agent",
+      "namespace": "com.growingio.android.sdk",
+      "declarations": [
+        "class:com.growingio.android.sdk.collection.CoreAppState",
+        "class:com.growingio.android.sdk.collection.CoreInitialize",
+        "class:com.growingio.android.sdk.collection.GrowingIOSettingsProvider",
+        "class:com.growingio.android.sdk.collection.SessionManager",
+        "component:provider:com.growingio.android.sdk.collection.GrowingIOSettingsProvider",
+        "method:Lcom/growingio/android/sdk/collection/GrowingIO;->startWithConfiguration(Landroid/app/Application;Lcom/growingio/android/sdk/collection/Configuration;)Lcom/growingio/android/sdk/collection/GrowingIO;"
+      ],
+      "components": [
+        "component:provider:com.growingio.android.sdk.collection.GrowingIOSettingsProvider"
+      ],
+      "versions": {
+        "2.9.16": "6916eab6fe4a1cd8971580e021053914fb0e632acc2aa5c04df3791f8aaf4b64",
+        "track-2.10.0": "6a07d60a8668d509f8c1311c6b497b1593888ae0f343a5f51d9b66d31e40ed6f",
+        "track-2.10.1": "4f6094981a69ea1494da420118e358fe58253e0341210b58eac5a8aae04218aa",
+        "track-2.10.2": "25a16edfd49e1f5be5b8ccdd03eae7b0159340789a91ce391195b325ff3e2869",
+        "track-2.10.3": "630ca9c03f758e0ffa9c822d0448c929a16c30423d123086e4fad19d411f7f9e",
+        "track-2.10.4": "c45114785550922624734da8f837664a27171114386381a1865b32acc3567e19",
+        "track-2.10.5": "a971b431bb08d72309863bf8a366064b0203668151855b45d2ecd9893b8f20a7",
+        "track-2.9.10": "5d411d9a4af053c568eeb862aadead73b8469b88706642097da2e548b063a823",
+        "track-2.9.11": "964ea988a912a6999b9f075a3ba747bd8785d5cfb24f62adefc00988c01482ec",
+        "track-2.9.12": "5ed8b17852beef7ce622a1f415b1bd798ed3fe03c2f5180db196460377020c91",
+        "track-2.9.13": "f44480dc3c4781f104bd9935a572b3bfe0d5b94c85b8e72deeb552c3f0ed44c8",
+        "track-2.9.14": "b80e1fadfbb8721f9cad68ba6b3fadd36871786fe73021e2717f4d2963b78629",
+        "track-2.9.15": "caabed56a1e841b7af96086642f8baff8cc71a90ef8e30532c00e1f571802f5a",
+        "track-2.9.16": "7c86be121d5341d873fb979efae4351b2fd4adc5da1e6ab6af3b0fa1e08c4dfc",
+        "track-2.9.17": "18e8ea48612b6477cf7e1ab3e9edcea927efde3a21060d54e423eaf444e90b75",
+        "track-2.9.18": "637221041324e78d6f296b83c83048e13908080201910bbb2924aa7a7ff367a2",
+        "track-2.9.6": "12c8a44e7d457e37f50f1af760a86ad5fdeaccf1c7882f61eb0b8d4eff3453b9",
+        "track-2.9.7": "cf8fcf95149ed75e970e8cc305c42db9cb01a20bf22e5de8d1b6cc80c0d071c1",
+        "track-2.9.8": "4d1d0d56269b2987964cae63eae7e8ff6759cf0ab32648c4a644e6d9f6ed6db4",
+        "track-2.9.9": "317701a7a9b96dbf21b8fd55671ed2fddfd5a13d22dfc6c1496de6d76bbbaf27"
+      },
+      "behaviorByVersion": {
+        "2.9.16": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "5580f4b69fb04ca7f18a745ae89d1c15f4de2132e587767765ee3380fee8cd1e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.10.0": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "d0ac1c7c84e3518cd9ffb61d298221c889172230c5f749967b707cd6450ffc43"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.10.1": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "d0ac1c7c84e3518cd9ffb61d298221c889172230c5f749967b707cd6450ffc43"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.10.2": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "025a0dc80c82594ada470f6b4016c2b09db3a8079046b2d822f5ba82b8dac1d9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.10.3": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "025a0dc80c82594ada470f6b4016c2b09db3a8079046b2d822f5ba82b8dac1d9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.10.4": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "025a0dc80c82594ada470f6b4016c2b09db3a8079046b2d822f5ba82b8dac1d9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.10.5": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "025a0dc80c82594ada470f6b4016c2b09db3a8079046b2d822f5ba82b8dac1d9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.10": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.11": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.12": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.13": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.14": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "5580f4b69fb04ca7f18a745ae89d1c15f4de2132e587767765ee3380fee8cd1e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.15": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "5580f4b69fb04ca7f18a745ae89d1c15f4de2132e587767765ee3380fee8cd1e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.16": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "5580f4b69fb04ca7f18a745ae89d1c15f4de2132e587767765ee3380fee8cd1e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.17": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.18": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "8b52f3d356ba280691675a0b62004af06faa4ba9c235d6cfcdbb7d1dea66b044"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.6": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.7": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.8": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "track-2.9.9": {
+          "classes": {
+            "com.growingio.android.sdk.utils.ViewHelper": "26f71717b4eb5a34227f1c02c678600d143df270d6741599cb1516f46ce7f21b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/growingio/android/sdk/utils/ViewHelper;->persistClickEvent(Lcom/growingio/android/sdk/models/ActionEvent;Lcom/growingio/android/sdk/models/ViewNode;)V",
+                "Lcom/growingio/eventcenter/bus/EventBus;->post(Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+id: com.unity3d.mediation.mediation.adapter
+name: Unity Mediation Adapter API
+category: ads-mediation
+icon: icon/unity3d.svg
+website: https://github.com/Unity-Technologies/mz-mediation-sdk-android
+i18n:
+  en:
+    company: Unity
+    description: Unity Mediation base adapter API defining the contract between Unity Mediation and third-party
+      ad network adapters.
+  zh-CN:
+    company: Unity
+    description: Unity Mediation 基础适配器接口库，用于定义 Unity 广告聚合与第三方广告网络适配器的通信规范。
+variants:
+  standard:
+    sources:
+      com.unity3d.mediation:mediation-adapter:
+      - 1.1.0
+    allOf:
+    - class:com.unity3d.mediation.mediationadapter.MediationAdaptersManager

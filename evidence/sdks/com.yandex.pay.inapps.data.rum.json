@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.yandex.pay.inapps:data-rum",
+      "namespace": "com.yandex.pay.inapps.data.rum",
+      "declarations": [
+        "class:com.yandex.pay.inapps.data.rum.RumReporterImpl"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yandex.pay.inapps.data.rum.RumReporterImpl": "d861741c99cdc1f98518a0cde283edaee06b9481084375d12a3a1201a79cfae4",
+          "com.yandex.pay.inapps.data.rum.RumReporterImpl$sendEvent$2": "1b91ce52575a3c5146d40af038ede33c7e52528215a0402500f438d4b1b960da"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yandex/pay/inapps/data/rum/RumReporterImpl$sendEvent$2;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/yandex/pay/inapps/data/rum/RumReporterImpl;->access$send(Lcom/yandex/pay/inapps/data/rum/RumReporterImpl;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/yandex/pay/inapps/data/rum/RumReporterImpl;->send(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "e4730ab0c0aac93634fba1a7ee6c03eaa797fc6363015bfff2041e0650582b17"
+      }
+    }
+  ]
+}

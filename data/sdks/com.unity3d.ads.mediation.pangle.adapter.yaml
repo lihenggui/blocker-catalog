@@ -1,0 +1,32 @@
+id: com.unity3d.ads.mediation.pangle.adapter
+name: ironSource Pangle Adapter
+category: ads-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Pangle adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 平台 Unity LevelPlay 的 Pangle 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.pangle.PangleAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:pangle-adapter:
+      - 4.3.42
+    allOf:
+    - class:com.ironsource.adapters.pangle.PangleAdapter
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/pangle/PangleAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/pangle/PangleAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/pangle/PangleAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/pangle/PangleAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

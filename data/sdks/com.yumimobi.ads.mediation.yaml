@@ -1,0 +1,25 @@
+id: com.yumimobi.ads.mediation
+name: Yumi Mediation Ads SDK
+category: advertising
+website: https://github.com/yumimobi/YumiMediationSDK-android
+i18n:
+  en:
+    description: Yumi Mediation SDK
+  zh-CN:
+    description: Yumi 广告聚合 SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.yumi.android.sdk.ads.d.c
+components:
+  com.yumi.android.sdk.ads.mediation.activity.MediationTestActivity: null
+  com.yumi.android.sdk.ads.self.activity.YumiFullScreenActivity: null
+  com.yumi.android.sdk.ads.self.module.receiver.ADReceiver: null
+  com.yumi.android.sdk.ads.self.playableads.presenter.APIAdActivity: null
+variants:
+  standard:
+    sources:
+      com.yumimobi.ads:mediation:
+      - 0.0.1-alpha1
+    allOf:
+    - class:com.yumi.android.sdk.ads.publish.YumiMedia

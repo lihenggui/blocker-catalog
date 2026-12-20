@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Restarts the app from the :phoenix process by launching the intents stored in phoenix_restart_intents
+      and finishing itself.
+    disableEffect: Breaks app restart and crash recovery flows that launch intents through the :phoenix
+      process.
+  zh-CN:
+    description: 在 :phoenix 进程中读取 phoenix_restart_intents 并拉起目标界面后关闭自身，用于应用重启恢复。
+    disableEffect: 会导致依赖 :phoenix 进程重新拉起界面的重启或崩溃恢复流程失效。

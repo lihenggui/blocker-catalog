@@ -1,0 +1,32 @@
+id: com.yandex.android.appmetricapush.provider.hms
+name: AppMetrica HMS Push Provider
+category: push-notifications
+icon: icon/appmetrica.svg
+website: http://appmetrica.yandex.com/
+i18n:
+  en:
+    company: Yandex
+    description: Yandex AppMetrica Push provider adapter delivering push notifications via Huawei Mobile
+      Services (HMS) Push.
+  zh-CN:
+    company: Yandex
+    description: Yandex AppMetrica 推送华为通道适配器，用于通过华为 HMS Push 通道下发推送消息。
+variants:
+  standard:
+    sources:
+      com.yandex.android:appmetricapush-provider-hms:
+      - 1.10.0
+      - 1.11.0
+      - 1.11.1
+      - 1.12.0
+      - 1.13.0
+      - 1.14.0
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.2.0
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+    allOf:
+    - class:com.yandex.appmetrica.push.hms.MetricaHmsMessagingService

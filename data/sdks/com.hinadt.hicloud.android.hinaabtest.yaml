@@ -1,0 +1,23 @@
+id: com.hinadt.hicloud.android.hinaabtest
+name: Hina ABTest
+category: analytics
+website: https://github.com/hinadt/hina-cloud-android-sdk
+i18n:
+  en:
+    description: The official Android SDK for Hina A/B Testing.
+  zh-CN:
+    description: Hina A/B 测试官方 Android SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hina.analytics.abtest.core.HinaABTestTrackHelper
+variants:
+  standard:
+    sources:
+      com.hinadt.hicloud.android:HinaABTest:
+      - 1.0.0
+    allOf:
+    - class:com.hina.analytics.abtest.HinaABTest
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hina/analytics/abtest/HinaABTest;->init(Landroid/content/Context;Lcom/hina/analytics/abtest/HinaABTestConfig;)V

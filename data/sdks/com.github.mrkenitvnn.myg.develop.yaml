@@ -1,0 +1,33 @@
+id: com.github.mrkenitvnn.myg.develop
+name: MYG Mobile SDK
+category: games
+website: https://gitlab.com/ynv/myG-SDK-studio
+capabilities:
+- kind: attribution
+  allOf:
+  - class:vn.myg.gamesdk.MYGMobileSdk
+components:
+  vn.myg.gamesdk.common.OpenWebviewActivity: null
+  vn.myg.gamesdk.features.auth.AuthActivity: null
+  vn.myg.gamesdk.features.notification.GCMNotificationIntentService: null
+  vn.myg.gamesdk.features.notification.MyGFirebaseInstanceIDService: null
+  vn.myg.gamesdk.features.notification.MyGFirebaseMessagingService: null
+  vn.myg.gamesdk.features.notification.MyGNotifiListener: null
+  vn.myg.gamesdk.features.payment.PaymentActivity: null
+  vn.myg.gamesdk.features.payment.banking.PaymentBankingActivity: null
+  vn.myg.gamesdk.features.payment.iap.PaymentIapActivity: null
+  vn.myg.gamesdk.features.payment.payment_web.PaymentWebActivity: null
+  vn.myg.gamesdk.features.tracking.InstallReceiver: null
+  vn.myg.gamesdk.features.user.UserActivity: null
+variants:
+  standard:
+    sources:
+      com.github.mrkenitvnn:myG-develop:
+      - 1.0.4
+      com.github.mrkenitvnn:myG-sdk:
+      - 2.9.0
+    allOf:
+    - class:vn.myg.gamesdk.MYGMobileSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lvn/myg/gamesdk/MYGMobileSdk;->create(Landroid/app/Activity;Lvn/myg/gamesdk/config/MobileSdkConfig;Lvn/myg/gamesdk/callback/MYGConnectFinished;)V

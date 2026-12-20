@@ -1,0 +1,29 @@
+id: com.google.ads.mediation.line
+name: LINE Ads Network Google Mobile Ads Mediation Adapter
+category: advertising
+icon: icon/google-ads.svg
+website: https://developers.google.com/admob/android/mediation/line
+i18n:
+  en:
+    company: Google
+    description: The Line mediation adapter is a library that handles communication between the Google
+      Mobile Ads SDK and the Line SDK.
+  zh-CN:
+    company: 谷歌
+    description: Line 广告聚合适配器库，用于处理 Google Mobile Ads SDK 与 Line SDK 之间的通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.line.LineInterstitialAd
+variants:
+  standard:
+    sources:
+      com.google.ads.mediation:line:
+      - 3.1.1.2
+      - 3.2.0.0
+      - 3.2.0.1
+    allOf:
+    - class:com.google.ads.mediation.line.LineMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/line/LineInitializer;->initialize(Landroid/content/Context;Ljava/lang/String;)V

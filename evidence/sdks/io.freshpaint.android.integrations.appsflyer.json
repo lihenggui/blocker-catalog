@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "io.freshpaint.android.integrations:appsflyer",
+      "namespace": "io.freshpaint.android.integrations.appsflyer",
+      "declarations": [
+        "class:io.freshpaint.android.integrations.appsflyer.AppsflyerIntegration",
+        "instance:Lio/freshpaint/android/integrations/appsflyer/AppsflyerIntegration;->onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.freshpaint.android.integrations.appsflyer.AppsflyerIntegration": "fdfe3da1e78acfac443ba2613074e3768253bf3c65a5d6dcba6e54c0ffaefe28",
+          "io.freshpaint.android.integrations.appsflyer.AppsflyerIntegration$ConversionListener": "ef54ab7e5776c4b63e0c12b5ee161d5089ae09e791f887ce0d230e60178d0099"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/freshpaint/android/integrations/appsflyer/AppsflyerIntegration$ConversionListener;->onConversionDataSuccess(Ljava/util/Map;)V",
+              "Lio/freshpaint/android/integrations/appsflyer/AppsflyerIntegration$ConversionListener;->trackInstallAttributed(Ljava/util/Map;)V",
+              "Lio/freshpaint/android/Freshpaint;->track(Ljava/lang/String;Lio/freshpaint/android/Properties;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/freshpaint/android/integrations/appsflyer/AppsflyerIntegration;->track(Lio/freshpaint/android/integrations/TrackPayload;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.1.0": "d15397b0f839e28873f98fbd038d9bdd8c9de064e70abbad8972ae4418843435"
+      }
+    }
+  ]
+}

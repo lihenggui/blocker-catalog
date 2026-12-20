@@ -1,0 +1,28 @@
+id: com.unity3d.ads.mediation.superawesome.adapter
+name: ironSource SuperAwesome Adapter
+category: ads-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Superawesome adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 端 Unity LevelPlay 的 Superawesome 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.superawesome.SuperAwesomeAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:superawesome-adapter:
+      - 4.1.10
+    allOf:
+    - class:com.ironsource.adapters.superawesome.SuperAwesomeAdapter
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/superawesome/SuperAwesomeAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/superawesome/SuperAwesomeAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

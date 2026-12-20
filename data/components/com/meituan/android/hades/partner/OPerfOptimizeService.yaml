@@ -1,0 +1,10 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Declares seven unrelated OEM and system service intent actions such as WallpaperService,
+      DOCUMENTS_PROVIDER, and OpenUDID in PinProcess with only an onBind hook for background keep-alive.
+    disableEffect: OEM and system service bindings targeting this phantom keep-alive service in PinProcess
+      will be prevented.
+  zh-CN:
+    description: 在 PinProcess 进程中声明动态壁纸、文档提供器、OpenUDID 及厂商系统服务等七项无关系统意图并仅提供 onBind 占位钩子，用于后台进程保活。
+    disableEffect: 厂商或系统服务通过伪装 Action 绑定并拉起 PinProcess 保活进程的行为将被阻止。

@@ -1,0 +1,25 @@
+id: com.addhen.kanalytics.kanalytics.android
+name: KAnalytics Android
+category: analytics
+website: https://github.com/addhen/kanalytics
+i18n:
+  en:
+    company: Addhen Ltd
+    description: A kotlin multiplatform library for sending analytics events to tracking platforms
+  zh-CN:
+    company: Addhen Ltd
+    description: 用于向统计跟踪平台发送分析事件的 Kotlin Multiplatform 库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.addhen.kanalytics.KAnalytics
+variants:
+  standard:
+    sources:
+      com.addhen.kanalytics:kanalytics-android:
+      - 1.2.0
+    allOf:
+    - class:com.addhen.kanalytics.KTracker
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/addhen/kanalytics/KAnalytics$Builder;->build()Lcom/addhen/kanalytics/KAnalytics;

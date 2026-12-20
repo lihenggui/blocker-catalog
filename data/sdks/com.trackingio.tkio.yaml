@@ -1,0 +1,30 @@
+id: com.trackingio.tkio
+name: ReYun Tracking
+category: analytics
+website: https://gitee.com/ibix/sdk
+i18n:
+  en:
+    company: ReYun
+    description: ReYun TrackingIO (热云数据) Android SDK for mobile ad attribution, campaign ROI measurement,
+      and event analytics.
+  zh-CN:
+    company: 热云数据
+    description: 热云数据（ReYun）TrackingIO Android SDK，用于移动广告归因、投放效果监测与用户行为分析。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.reyun.tracking.sdk.Tracking
+variants:
+  standard:
+    sources:
+      com.trackingio:tkio:
+      - 1.8.2
+    allOf:
+    - class:com.reyun.tracking.sdk.Tracking
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Lcom/reyun/tracking/sdk/InitParameters;)V
+    - route: explicit
+      entryPoint: method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

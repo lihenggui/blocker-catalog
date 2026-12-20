@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.moloco.sdk.acm:moloco-android-client-metrics",
+      "namespace": "com.moloco.sdk.acm",
+      "declarations": [
+        "class:com.moloco.sdk.acm.AndroidClientMetrics",
+        "instance:Lcom/moloco/sdk/acm/AndroidClientMetrics;->initialize(Lcom/moloco/sdk/acm/InitConfig;Lcom/moloco/sdk/acm/AndroidClientMetricsCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.moloco.sdk.acm.AndroidClientMetrics": "e77c550af2f30c49884a2d3f5b0769803ff4736b3a93047726466a3ba1e089a8",
+          "com.moloco.sdk.acm.eventprocessing.k": "73a6f6d79e30cd226ca617122d4a14459ef65a5e6f5fd9e75094d6e5a682dd5f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moloco/sdk/acm/AndroidClientMetrics;->recordCountEvent(Lcom/moloco/sdk/acm/CountEvent;)V",
+              "Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/moloco/sdk/acm/eventprocessing/k;->a(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/moloco/sdk/acm/http/e;->a(Lcom/moloco/sdk/acm/http/d;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.11.0": "4c70d83866d3a9f7eec36278674c2a46255d53ce49cc5a46ac8f311cf7ca7986"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+id: com.unity3d.mediation.applovin.adapter
+name: Unity Mediation AppLovin Adapter
+category: advertising
+icon: icon/unity3d.svg
+website: https://github.com/Unity-Technologies/mz-mediation-sdk-android
+i18n:
+  en:
+    company: Unity
+    description: Unity Mediation adapter connecting Unity Mediation SDK with AppLovin.
+  zh-CN:
+    company: Unity
+    description: Unity Mediation 广告聚合适配器，用于将 Unity Mediation SDK 对接至 AppLovin。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.applovinadapter.InterstitialAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.applovinadapter.RewardedAdapter$1
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.applovinadapter.applovin.AppLovinBannerAd
+variants:
+  standard:
+    sources:
+      com.unity3d.mediation:applovin-adapter:
+      - 1.1.0
+    allOf:
+    - class:com.unity3d.mediation.applovinadapter.applovin.AppLovinAds
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.unity3d.mediation.applovinadapter.ApplovinModuleInitializer

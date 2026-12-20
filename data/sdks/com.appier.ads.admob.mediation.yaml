@@ -1,0 +1,26 @@
+id: com.appier.ads.admob.mediation
+name: Appier AdMob Mediation
+category: ad-mediation
+icon: icon/appier.png
+website: https://www.appier.com/
+i18n:
+  en:
+    company: Appier
+    description: 'Appier Ads SDK: AdMob Mediation'
+  zh-CN:
+    company: 沛星互动科技
+    description: Appier 广告 SDK：AdMob 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appier.mediation.admob.ads.AppierBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.appier.mediation.admob.ads.AppierInterstitial
+variants:
+  standard:
+    sources:
+      com.appier:ads-admob-mediation:
+      - 1.0.0
+    allOf:
+    - class:com.appier.mediation.admob.AppierAdapterConfiguration

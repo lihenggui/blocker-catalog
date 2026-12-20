@@ -1,0 +1,23 @@
+id: com.cheil.tech.retail.pinpoint
+name: PinPoint
+category: location
+website: https://repo.cheil-tech.com/retail/retail-library
+i18n:
+  en:
+    description: Translation string reader for Retail Apps
+  zh-CN:
+    description: 面向零售应用的翻译字符串读取器
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cheil.tech.retail.pinpoint.PinPoint$sendEvent$1
+variants:
+  standard:
+    sources:
+      com.cheil-tech.retail:pinpoint:
+      - 1.0.2
+    allOf:
+    - class:com.cheil.tech.retail.pinpoint.PinPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cheil/tech/retail/pinpoint/PinPoint;->initialize(Landroid/app/Activity;Ljava/lang/String;)V

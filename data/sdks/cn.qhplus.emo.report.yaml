@@ -1,0 +1,19 @@
+id: cn.qhplus.emo.report
+name: Emo Report
+category: analytics
+website: https://github.com/cgspine/emo
+i18n:
+  en:
+    description: Emo android library.
+  zh-CN:
+    description: Emo Android 库。
+variants:
+  standard:
+    sources:
+      cn.qhplus.emo:report:
+      - 0.14.0
+    allOf:
+    - class:cn.qhplus.emo.report.EmoReportClient
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcn/qhplus/emo/report/EmoReportClient;-><init>(Lkotlinx/coroutines/CoroutineScope;Landroid/content/Context;Lcn/qhplus/emo/report/ListReportTransporter;Lcn/qhplus/emo/report/StreamReportTransporter;Lcn/qhplus/emo/report/ReportMsgConverter;JILjava/lang/String;J)V

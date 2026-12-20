@@ -1,0 +1,57 @@
+id: com.adobe.marketing.mobile.campaignclassic
+name: Adobe Campaign Classic
+category: marketing
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Campaign Classic mobile extension handling device registration, push tracking,
+      and marketing delivery.
+  zh-CN:
+    company: Adobe
+    description: Adobe Campaign Classic 移动端扩展，用于设备注册、推送送达统计与营销消息触达。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.campaignclassic.internal.TrackRequestManager
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+components:
+  com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushBroadcastReceiver: null
+  com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicPushTrackerActivity: null
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:campaignclassic:
+      - 3.0.0
+      - 3.1.0
+      - 3.1.1
+      - 3.1.2
+      - 3.1.3
+      - 3.1.4
+    allOf:
+    - class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/campaignclassic/internal/CampaignClassicExtension;->onRegistered()V
+  standard-bb69d79339:
+    sources:
+      com.adobe.marketing.mobile:campaignclassic:
+      - 2.0.0
+      - 2.0.1
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5
+      - 2.1.6
+      - 2.1.7
+      - 2.1.8
+    allOf:
+    - class:com.adobe.marketing.mobile.campaignclassic.internal.CampaignClassicExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/CampaignClassic;->registerExtension()V

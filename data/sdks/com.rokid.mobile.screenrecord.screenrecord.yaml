@@ -1,0 +1,44 @@
+id: com.rokid.mobile.screenrecord.screenrecord
+name: Rokid Screen Record
+category: media
+website: https://www.rokid.com
+i18n:
+  en:
+    company: Rokid
+    description: Rokid mobile screen recording SDK module for capturing screen sessions in Rokid companion
+      apps.
+  zh-CN:
+    company: Rokid
+    description: Rokid 移动端录屏 SDK 模块，用于在 Rokid 配套应用中录制屏幕画面。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rokid.ar.screenrecord.event.EventReport
+components:
+  com.rokid.ar.screenrecord.ScreenRecordActivity: null
+variants:
+  standard:
+    sources:
+      com.rokid.mobile.screenrecord:screenrecord:
+      - 0.3.6
+      - 0.3.8
+      - 0.3.9
+      - 0.4.0
+      - 0.4.1
+      - 0.4.2
+      - 0.4.3
+      - 0.4.4
+      - 0.4.5
+      - 0.4.6
+      - 0.4.7
+      - 0.4.8
+      - 0.5.0
+      - 0.5.1
+      - 0.5.2
+      - 0.5.3
+      - 0.5.4
+      - 0.5.5
+      - 0.5.6
+      - 0.5.7
+    allOf:
+    - class:com.rokid.ar.screenrecord.ScreenRecordActivity

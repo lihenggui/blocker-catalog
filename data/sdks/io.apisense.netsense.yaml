@@ -1,0 +1,24 @@
+id: io.apisense.netsense
+name: ApiSense NetSense
+category: analytics
+website: https://apisense.io
+i18n:
+  en:
+    description: Sting measuring network QoS & QoE.
+  zh-CN:
+    description: 用于测量网络 QoS 与 QoE 的 Sting 组件。
+components:
+  io.apisense.sting.netsense.NetsenseActivity: null
+  io.apisense.sting.netsense.NetsenseService: null
+variants:
+  standard:
+    sources:
+      io.apisense:netsense:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:io.apisense.sting.netsense.NetsenseSting
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/apisense/sting/netsense/NetsenseSting;->start()V

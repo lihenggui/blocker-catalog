@@ -1,0 +1,19 @@
+id: io.anyrtc.x2tiktracker
+name: X2TikTracker
+category: analytics
+website: https://github.com/TikCDN/X2TikTracker-Android
+i18n:
+  en:
+    description: Anyrtc's P2P Streaming Engine for Android
+  zh-CN:
+    description: AnyRTC 面向 Android 的 P2P 流媒体引擎
+variants:
+  standard:
+    sources:
+      io.anyrtc:x2tiktracker:
+      - 3.0.0
+    allOf:
+    - class:io.anyrtc.x2tiktracker.X2TikTrackerEngine
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lio/anyrtc/x2tiktracker/X2TikTrackerEngine;-><init>(Landroid/content/Context;Ljava/lang/String;)V

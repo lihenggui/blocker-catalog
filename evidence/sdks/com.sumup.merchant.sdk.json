@@ -1,0 +1,331 @@
+{
+  "groups": [
+    {
+      "module": "com.sumup:merchant-sdk",
+      "namespace": "com.sumup.merchant.reader",
+      "declarations": [
+        "class:com.sumup.merchant.reader.api.SumUpAPI",
+        "method:Lcom/sumup/merchant/reader/ReaderModuleCoreState;->initSDK(Landroid/content/Context;Lcom/sumup/base/analytics/model/AppConfiguration;Lcom/sumup/base/common/config/BuildConfiguration;)V",
+        "method:Lcom/sumup/merchant/reader/api/SumUpState;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.sumup.merchant.reader.autoreceipt.AutoReceiptSettingsActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.LoginActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.ssologin.SSOLoginActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ui.BtTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPaymentAPIDrivenPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderSetupActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.PaymentSettingsActivity"
+      ],
+      "versions": {
+        "4.0.0": "766e478a51ff7ae63633c512fa3836f53108ccad5e526cedf4f6462f897d2034",
+        "4.0.1": "f685634982a22de17fbbd9bd4f1aa8c0dcff7cf4de14adc3d9599b9a3363f13f",
+        "4.0.2": "0f1da41fec038b5fc1afd4cabe7342681c3a83c0a39467f1649af7cf2829fb13",
+        "4.0.3": "cbe88cfa012ff13685a49f7d380eb79f6200f1a0a50e2e41302d2d40f45e9260"
+      },
+      "behaviorByVersion": {
+        "4.0.0": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "ba7f64af590e2906f7bae34b23e41e1c58d87e7f44d9bc573940e24320b219fb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.1": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "dcbd37b9c83398f7410f561ce2c4ccd85f1802d23b112e36c99ab241d2cb48da"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.2": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "f38f17c28e7d83b5783764a47c1ec4f454512d0e2432e635d6fab5a9698f9cba"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.3": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "20321dbf5a99f4c52cd8e43212c98cf4ffb029c1759b0a418692bbb068dd1676"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.sumup:merchant-sdk",
+      "namespace": "com.sumup.merchant.reader",
+      "declarations": [
+        "class:com.sumup.merchant.reader.api.SumUpAPI",
+        "method:Lcom/sumup/merchant/reader/ReaderModuleCoreState;->initSDK(Landroid/content/Context;Lcom/sumup/base/analytics/model/AppConfiguration;Lcom/sumup/base/common/config/BuildConfiguration;)V",
+        "method:Lcom/sumup/merchant/reader/api/SumUpState;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.sumup.merchant.reader.autoreceipt.AutoReceiptSettingsActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.LoginActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.ssologin.SSOLoginActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ReaderTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ui.BtTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPaymentAPIDrivenPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderSetupActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.PaymentSettingsActivity"
+      ],
+      "versions": {
+        "4.1.0": "1ec0e0acd951bb132cb5a97f8d8f50fa42b703618726c4bd01239e2e95cff88c",
+        "4.1.1": "19bd974a192f1bd13ddd9ee7496d04996c7e3bc326026ab2ccaa638c6d827c2e"
+      },
+      "behaviorByVersion": {
+        "4.1.0": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "32831514eacd654dd048ee672830e194a399a30a1e7ac21c250767ea867e46b3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "4.1.1": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "a5429a5fda70ccb223147f556b8ea143c581f66fe25ac64da65869bead75309d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.sumup:merchant-sdk",
+      "namespace": "com.sumup.merchant.reader",
+      "declarations": [
+        "class:com.sumup.merchant.reader.api.SumUpAPI",
+        "method:Lcom/sumup/merchant/reader/ReaderModuleCoreState;->initSDK(Landroid/content/Context;Lcom/sumup/base/analytics/model/AppConfiguration;Lcom/sumup/base/common/config/BuildConfiguration;)V",
+        "method:Lcom/sumup/merchant/reader/api/SumUpState;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.sumup.merchant.reader.autoreceipt.AutoReceiptSettingsActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.LoginActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.ssologin.SSOLoginActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ReaderTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ui.BtTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPaymentAPIDrivenPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderSetupActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.PaymentSettingsActivity",
+        "component:activity:com.sumup.merchant.reader.webview.ReaderWebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sumup.merchant.reader.receipt.TrackingKt": "4e49b18ca517d880f9e755dc21c93b1876d6890e1354fda62665467d1eed78e2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+              "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.2.0": "b3ebb7b2a526f19af19bf73e50835fd3cf9e1e4b62895f8a713df0a069bab01c"
+      }
+    },
+    {
+      "module": "com.sumup:merchant-sdk",
+      "namespace": "com.sumup.merchant.reader",
+      "declarations": [
+        "class:com.sumup.merchant.reader.api.SumUpAPI",
+        "method:Lcom/sumup/merchant/reader/ReaderModuleCoreState;->initSDK(Landroid/content/Context;Lcom/sumup/base/analytics/model/AppConfiguration;Lcom/sumup/base/common/config/BuildConfiguration;)V",
+        "method:Lcom/sumup/merchant/reader/api/SumUpState;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.sumup.merchant.reader.autoreceipt.AutoReceiptSettingsActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.LoginActivity",
+        "component:activity:com.sumup.merchant.reader.identitylib.ui.activities.ssologin.SSOLoginActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ReaderTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.troubleshooting.ui.BtTroubleshootingActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderPaymentAPIDrivenPageActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.CardReaderSetupActivity",
+        "component:activity:com.sumup.merchant.reader.ui.activities.PaymentSettingsActivity",
+        "component:activity:com.sumup.merchant.reader.webview.ReaderWebViewActivity",
+        "component:receiver:com.sumup.merchant.reader.receiver.ShareReceiptReceiver"
+      ],
+      "versions": {
+        "4.3.0": "885486c19b3f6696bc1414734aaa2155ad198cc18a57f5e006833e731a3846d4",
+        "5.0.0": "6ea109c1d110658827742c54cb512d159dd8877379ae57f87330fe78a8cdf0fb",
+        "5.0.1": "ad59b979d0e1fc6a6cecc7150056b09dcf9ae990cd3e2613299ac2bb173d415d",
+        "5.0.2": "60d9c99ed9770a8e8bb9f83db9f0c8ce87ab08ebabc48ca6ccd5991d24640adf",
+        "5.0.3": "6eb758d5e4d91cb4ad847ff39ad75942fc92ef2e1f50bb1f77262c2555289f0d",
+        "5.0.3-alpha": "f566a629a8c0d1f7b3ee0d2148ed6c6371265ef3f3b7b5cefe1c4e53c0cad881",
+        "5.0.4": "de73bf559127da6480a99e119c7ca65a9b7cb087c52e0be7bc9993036ec613bc"
+      },
+      "behaviorByVersion": {
+        "4.3.0": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "f3effec680db9a6a6733c36bb30ef597c7e40659e837e02d54feee1283983d12"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.0": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "ea0e5f2c3adcfe62f442236dfcce1530d3d167a1915b70a36eb179bcb1589032"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.1": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "ea0e5f2c3adcfe62f442236dfcce1530d3d167a1915b70a36eb179bcb1589032"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.2": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "0a32aca70a237417235cd1d41b5a32379b45fe5548ef0424dfea3d36ce443653"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "e566b0c16e80a5faf180d8d7d4a8547d3309f9ce729751721b3ba444acbe798a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.3-alpha": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "38d9271ce7caf1967169962f8aa32402a61b7748c9938236f72a3d82dd0be0e0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.4": {
+          "classes": {
+            "com.sumup.merchant.reader.receipt.TrackingKt": "1675e874f075706a26bf3949aa82945d75b658e5b91fa21fb59723da2fb8ca28"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/sumup/merchant/reader/receipt/TrackingKt;->trackReceiptEvent(Lcom/sumup/analyticskit/Analytics;Lcom/sumup/merchant/reader/receipt/ReceiptEvent;)V",
+                "Lcom/sumup/analyticskit/Analytics;->trackEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.sumup:merchant-sdk",
+      "namespace": "com.sumup.reader.sdk",
+      "declarations": [
+        "class:com.sumup.reader.sdk.di.dagger.SDKDaggerHandler",
+        "method:Lcom/sumup/reader/sdk/api/SumUpState;->init(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sumup.merchant.reader.receipt.TrackingKt": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "6.0.0": "731d84156cd70471793a3f072f2985ab276a89b2c094b3388fe943cd5a88e16c",
+        "6.0.0-beta-RC3": "a0b630c64913174619514161f1f27fd2654de52f383665498c219dfe18b75d83",
+        "7.0.0": "0e7f9deb01acf62ac0511f7d6cb3335d8bb46c0c2b4f75b7370c032a1950ac16",
+        "7.1.0": "b6d1e45780a04b75bff608ca74c8789dc5ff70fddab8f457ea0db7e95b7a19ac",
+        "7.2.0": "503cfd4b9345178946a5274e7a1adb2dc495f811f2c9e368b35436b4cf5d3731"
+      }
+    }
+  ]
+}

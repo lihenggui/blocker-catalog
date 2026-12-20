@@ -1,0 +1,26 @@
+id: io.github.tempo.platform.tempo.android.sdk.adapter
+name: Tempo Ads Adapter
+category: advertising
+website: https://github.com/Tempo-Platform/tempo-android-sdk-adapter
+i18n:
+  en:
+    description: Android adapter for Tempo SDK
+  zh-CN:
+    description: Tempo SDK 的 Android 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tempoplatform.ads_adapter.TempoInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.tempoplatform.ads_adapter.TempoRewardedAd
+variants:
+  standard:
+    sources:
+      io.github.tempo-platform:tempo-android-sdk-adapter:
+      - 1.1.2
+    allOf:
+    - class:com.tempoplatform.ads_adapter.Tempo
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tempoplatform/ads_adapter/Tempo;->initTempo(Ljava/lang/String;Lcom/tempoplatform/ads_adapter/Tempo$TempoInitializationListener;)V

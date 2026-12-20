@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-bd-ad-adapter",
+      "namespace": "com.windmill.baidu",
+      "declarations": [
+        "class:com.windmill.baidu.BdNIAdapter",
+        "instance:Lcom/windmill/baidu/BdAdapterProxy;->initializeADN(Landroid/content/Context;Ljava/util/Map;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.windmill.baidu.BdNIAdapter": "3c293d2d4627d6f5277584cf0aa611395f58d8715343d65ffe39995841505a51",
+          "com.windmill.baidu.BdNSAdapter": "41c1b5a7bab542d7d11fd56d5b96a6bc4d55487f6263aac0657946af74a5d89c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/baidu/BdNIAdapter;->loadAd(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/baidu/mobads/sdk/api/BaiduNativeManager;->loadFeedAd(Lcom/baidu/mobads/sdk/api/RequestParameters;Lcom/baidu/mobads/sdk/api/BaiduNativeManager$FeedAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/baidu/BdNSAdapter;->loadAd(Landroid/app/Activity;Landroid/view/ViewGroup;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/baidu/mobads/sdk/api/BaiduNativeManager;->loadFeedAd(Lcom/baidu/mobads/sdk/api/RequestParameters;Lcom/baidu/mobads/sdk/api/BaiduNativeManager$FeedAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.324": "2f222dd8be94bc0f9f46d1e1d78fe8d3facc6533c6a82d29c4ae4a7554d5d967"
+      }
+    }
+  ]
+}

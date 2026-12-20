@@ -1,0 +1,22 @@
+id: com.mercadopago.android.sdk.analytics
+name: Mercado Pago Analytics
+category: analytics
+icon: icon/mercadopago.svg
+website: https://www.mercadopago.com/developers
+i18n:
+  en:
+    company: Mercado Pago
+    description: Mercado Pago Analytics SDK tracking checkout funnel events and payment performance metrics.
+  zh-CN:
+    company: Mercado Pago
+    description: Mercado Pago 支付分析 SDK，用于追踪结账漏斗事件与支付流程性能指标。
+variants:
+  standard:
+    sources:
+      com.mercadopago.android.sdk:analytics:
+      - 1.0.4
+    allOf:
+    - class:com.mercadopago.sdk.android.analytics.domain.interactor.MPAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mercadopago/sdk/android/analytics/domain/interactor/MPAnalytics$Companion;->initialize(Landroid/content/Context;Lkotlinx/coroutines/flow/Flow;)V

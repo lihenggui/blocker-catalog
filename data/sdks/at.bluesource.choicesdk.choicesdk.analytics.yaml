@@ -1,0 +1,31 @@
+id: at.bluesource.choicesdk.choicesdk.analytics
+name: Choice SDK Analytics
+category: analytics
+website: https://github.com/bluesource/ChoiceSDK
+i18n:
+  en:
+    company: bluesource
+    description: A SDK that aims to wrap similar functionalities from HMS and GMS services to one common
+      interface.
+  zh-CN:
+    company: bluesource
+    description: 旨在将 HMS 和 GMS 服务的相似功能封装为统一接口的 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:at.bluesource.choicesdk.analytics.gms.FirebaseAnalytics
+- kind: behavior-analytics
+  allOf:
+  - class:at.bluesource.choicesdk.analytics.hms.HuaweiAnalytics
+variants:
+  standard:
+    sources:
+      at.bluesource.choicesdk:choicesdk-analytics:
+      - 0.3.0
+    allOf:
+    - class:at.bluesource.choicesdk.analytics.common.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics$Companion;->getInstance(Landroid/content/Context;)Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics;
+    - route: explicit
+      entryPoint: instance:Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics$Companion;->getInstance(Landroid/content/Context;)Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics;

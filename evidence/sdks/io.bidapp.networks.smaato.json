@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.bidapp.networks:smaato",
+      "namespace": "io.bidapp.networks.smaato",
+      "declarations": [
+        "class:io.bidapp.networks.smaato.BIDSmaatoSDK",
+        "instance:Lio/bidapp/networks/smaato/BIDSmaatoSDK;->initializeSDK(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.smaato.BIDSmaatoBanner": "386967ae63516cab5390e62d367227417d1c6cc8173eaaafc3f99681bff9a4a7",
+          "io.bidapp.networks.smaato.BIDSmaatoInterstitial": "99ebd847c64d3b109ba339093b9a473575f101699dd223c46f71957ec665476e",
+          "io.bidapp.networks.smaato.BIDSmaatoRewarded": "7d4afb22dc8342c908648bc85b22b38e0b238419bafadccc0b3113cc0dba1b8b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/smaato/BIDSmaatoBanner;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/smaato/sdk/banner/widget/BannerView;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/banner/ad/BannerAdSize;Lcom/smaato/sdk/core/ad/AdRequestParams;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/smaato/BIDSmaatoInterstitial;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/smaato/sdk/interstitial/Interstitial;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/interstitial/EventListener;Lcom/smaato/sdk/core/ad/AdRequestParams;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/smaato/BIDSmaatoRewarded;->load(Ljava/lang/Object;Lio/bidapp/sdk/bid/BidappBid;)V",
+              "Lcom/smaato/sdk/rewarded/RewardedInterstitial;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/rewarded/EventListener;Lcom/smaato/sdk/core/ad/AdRequestParams;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.4.5": "7b5a95d34d0d0771aa4e33309c1d0a6ba8b413af265a71991b0e313353839d83"
+      }
+    }
+  ]
+}

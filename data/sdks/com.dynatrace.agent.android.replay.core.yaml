@@ -1,0 +1,58 @@
+id: com.dynatrace.agent.android.replay.core
+name: Dynatrace Session Replay
+category: analytics
+icon: icon/dynatrace.svg
+website: https://dynatrace.com
+i18n:
+  en:
+    company: Dynatrace
+    description: The Dynatrace Session Replay SDK for Android.
+  zh-CN:
+    company: Dynatrace
+    description: 适用于 Android 的 Dynatrace 会话回放 SDK。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.sessionreplay.core.manager.listeners.ReplayOnTouchEventListener
+components:
+  com.dynatrace.android.sessionreplay.core.executor.services.MessengerService: null
+  com.dynatrace.android.sessionreplay.core.executor.services.SecondaryProcessService: null
+  com.dynatrace.android.sessionreplay.core.executor.services.UseCaseQueueJobIntentService: null
+variants:
+  api-121edb988c:
+    sources:
+      com.dynatrace.agent:android-replay-core:
+      - 8.349.1.1010
+      - 8.349.2.1013
+    allOf:
+    - class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;Lcom/dynatrace/android/sessionreplay/tracking/gate/ReplayEventTriggerFlavor;)V
+  standard:
+    sources:
+      com.dynatrace.agent:android-replay-core:
+      - 8.315.1.1005
+      - 8.323.1.1002
+      - 8.325.1.1007
+      - 8.327.1.1002
+      - 8.327.2.1004
+      - 8.327.3.1006
+      - 8.329.1.1014
+      - 8.331.1.1004
+      - 8.333.1.1006
+      - 8.335.1.1001
+      - 8.337.1.1006
+      - 8.337.2.1010
+      - 8.337.3.1013
+      - 8.339.1.1004
+      - 8.341.1.1004
+      - 8.343.1.1038
+      - 8.345.1.1003
+      - 8.347.1.1003
+      - 8.347.2.1007
+    allOf:
+    - class:com.dynatrace.android.sessionreplay.core.manager.SessionReplayManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dynatrace/android/sessionreplay/core/injection/AgentInjection$Companion;->init(Landroid/content/Context;)V

@@ -1,0 +1,20 @@
+id: org.librarysimplified.org.librarysimplified.ui.settings
+name: SimplyE Settings UI
+category: ui
+website: http://github.com/NYPL-Simplified/Simplified-Android-Core
+i18n:
+  en:
+    description: Library Simplified (Settings screens)
+  zh-CN:
+    description: Library Simplified（设置界面模块）
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:org.nypl.simplified.ui.settings.SettingsDebugViewModel
+variants:
+  standard:
+    sources:
+      org.librarysimplified:org.librarysimplified.ui.settings:
+      - 7.0.2
+    allOf:
+    - class:org.nypl.simplified.ui.settings.SettingsMainFragment

@@ -1,0 +1,41 @@
+id: com.adobe.marketing.mobile.userprofile
+name: Adobe User Profile
+category: analytics
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Experience Platform Mobile SDK extension storing client-side user profile attributes
+      for audience targeting.
+  zh-CN:
+    company: Adobe
+    description: Adobe Experience Platform 用户画像扩展，用于在客户端维护用户属性以支持受众定向。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:userprofile:
+      - 3.0.0
+      - 3.0.1
+    allOf:
+    - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/userprofile/UserProfileExtension;->onRegistered()V
+  standard-ab4f381a63:
+    sources:
+      com.adobe.marketing.mobile:userprofile:
+      - 2.0.0
+      - 2.0.1
+    allOf:
+    - class:com.adobe.marketing.mobile.userprofile.UserProfileExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/UserProfile;->registerExtension()V

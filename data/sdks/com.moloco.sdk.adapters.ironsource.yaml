@@ -1,0 +1,28 @@
+id: com.moloco.sdk.adapters.ironsource
+name: Moloco ironSource Adapter
+category: advertising
+icon: icon/moloco.svg
+website: https://www.moloco.com/
+i18n:
+  en:
+    company: Moloco
+    description: Moloco Android SDK
+  zh-CN:
+    company: Moloco
+    description: 适用于 Android 的 Moloco SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.moloco.sdk.adapter.ironsource.IronsourceBannerAdapter$loadAd$1
+additionalPackages:
+- com.ironsource.adapters.custom.moloco
+variants:
+  standard:
+    sources:
+      com.moloco.sdk.adapters:ironsource:
+      - 3.7.2.0
+    allOf:
+    - class:com.moloco.sdk.adapter.ironsource.IronsourceCallbacks
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/moloco/MolocoCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

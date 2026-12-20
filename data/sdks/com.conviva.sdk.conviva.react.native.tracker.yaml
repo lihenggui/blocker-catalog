@@ -1,0 +1,18 @@
+id: com.conviva.sdk.conviva.react.native.tracker
+name: Conviva React Native Tracker
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.conviva.react.apptracker.RNConvivaTrackerModule
+v2RuleId: 221
+variants:
+  standard:
+    sources:
+      com.conviva.sdk:conviva-react-native-tracker:
+      - 0.1.0
+    allOf:
+    - class:com.conviva.react.apptracker.RNConvivaTrackerModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/conviva/react/apptracker/RNConvivaTrackerModule;->createTracker(Lcom/facebook/react/bridge/ReadableMap;Lcom/facebook/react/bridge/Promise;)V

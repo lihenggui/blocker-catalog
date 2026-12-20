@@ -1,0 +1,32 @@
+id: com.tradplusad.tradplus.youdao
+name: TradPlus Youdao Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Youdao Ads.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 网易有道广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.youdao.YouDaoInterstitialAds
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.youdao.YouDaoNativeAds
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.youdao.YouDaoSplashInterstitialAds
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-youdao:
+      - 25.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.youdao.TPYouDaoInit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/youdao/TPYouDaoInit;->youDaoInit(Landroid/content/Context;)V

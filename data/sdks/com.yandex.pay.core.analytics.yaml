@@ -1,0 +1,26 @@
+id: com.yandex.pay.core.analytics
+name: Yandex Pay analytics
+category: analytics
+icon: icon/yandex.svg
+website: https://github.com/yandexmobile/yandex-pay-classic-android
+i18n:
+  en:
+    company: Yandex
+    description: Yandex Pay SDK for Android
+  zh-CN:
+    company: Yandex
+    description: Android 端 Yandex Pay 支付 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.core.analytics.MetricaReporterImpl
+variants:
+  standard:
+    sources:
+      com.yandex.pay:core-analytics:
+      - 2.9.0
+    allOf:
+    - class:com.yandex.pay.core.analytics.api.MetricaReporter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yandex/pay/core/analytics/api/crashmetrica/CrashHandlerInitializer;->init()V

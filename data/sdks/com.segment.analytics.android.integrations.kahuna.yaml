@@ -1,0 +1,26 @@
+id: com.segment.analytics.android.integrations.kahuna
+name: Segment Kahuna Integration
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-android-integration-kahuna
+i18n:
+  en:
+    company: Twilio
+    description: Kahuna Integration for Segment Android Analytics
+  zh-CN:
+    company: Twilio
+    description: Segment Android Analytics 的 Kahuna 集成
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.kahuna.KahunaIntegration
+variants:
+  standard:
+    sources:
+      com.segment.analytics.android.integrations:kahuna:
+      - 1.0.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.kahuna.KahunaIntegration
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/segment/analytics/android/integrations/kahuna/KahunaIntegration;-><init>(Lcom/kahuna/sdk/IKahuna;Lcom/segment/analytics/integrations/Logger;Landroid/content/Context;ZLjava/lang/String;Ljava/lang/String;)V

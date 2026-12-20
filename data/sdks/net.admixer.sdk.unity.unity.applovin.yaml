@@ -1,0 +1,21 @@
+id: net.admixer.sdk.unity.unity.applovin
+name: Unity AppLovin
+category: ads
+website: https://admixer.visualstudio.com/_git/AdmixerSDKExamples
+i18n:
+  en:
+    company: Admixer
+    description: Admixer Android SDK
+  zh-CN:
+    company: Admixer
+    description: Admixer 的 Android SDK
+variants:
+  standard:
+    sources:
+      net.admixer.sdk.unity:unity-applovin:
+      - 1.4.6.0
+    allOf:
+    - class:net.admixer.sdk.unityapplovin.UnityAppLovinInitializer
+    initialization:
+    - route: explicit
+      entryPoint: method:Lnet/admixer/sdk/unityapplovin/UnityAppLovinInitializer;->initialize()V

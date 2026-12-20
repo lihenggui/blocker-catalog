@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "at.bluesource.choicesdk:choicesdk-analytics",
+      "namespace": "at.bluesource.choicesdk.analytics",
+      "declarations": [
+        "class:at.bluesource.choicesdk.analytics.common.Analytics",
+        "instance:Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics$Companion;->getInstance(Landroid/content/Context;)Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics;",
+        "instance:Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics$Companion;->getInstance(Landroid/content/Context;)Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics;"
+      ],
+      "behavior": {
+        "classes": {
+          "at.bluesource.choicesdk.analytics.gms.FirebaseAnalytics": "27d32d87ebb1ac53d152db56b7c824b582c20eb867d93e88ab89f5a2faf3c5f2",
+          "at.bluesource.choicesdk.analytics.hms.HuaweiAnalytics": "fb92ed668f03b0eac67df271b953559e04dd2acc17ed9299e519d62905cd468e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lat/bluesource/choicesdk/analytics/gms/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lat/bluesource/choicesdk/analytics/hms/HuaweiAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/huawei/hms/analytics/HiAnalyticsInstance;->onEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.3.0": "35f3239a69193bd7ca402b750419ae3c58a6b34eef036694d172840fdccc2939"
+      }
+    }
+  ]
+}

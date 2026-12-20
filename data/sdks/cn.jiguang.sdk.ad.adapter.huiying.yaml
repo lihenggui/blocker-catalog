@@ -1,0 +1,33 @@
+id: cn.jiguang.sdk.ad.adapter.huiying
+name: Huiying Ads Adapter
+category: advertising
+icon: icon/jiguang.svg
+website: https://gitee.com/jiguang-official/adjg-sdk-android
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) ADJg mediation adapter connecting Jiguang ad aggregation with
+      Huiying (Adsail) Ads.
+  zh-CN:
+    company: 极光
+    description: 极光广告聚合（ADJg）适配器，用于将极光广告聚合 SDK 对接至 汇盈（浩睿）广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.huiying.BannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.huiying.InterstitialAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.huiying.NativeAdLoader
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.adapter:huiying:
+      - 1.5.1.3.02191
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.huiying.HYJGInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/huiying/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V

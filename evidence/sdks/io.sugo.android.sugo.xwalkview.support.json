@@ -1,0 +1,74 @@
+{
+  "groups": [
+    {
+      "module": "io.sugo.android:sugo-xwalkview-support",
+      "namespace": "io.sugo.android.xwalk",
+      "declarations": [
+        "class:io.sugo.android.xwalk.SugoXWalkViewSupport"
+      ],
+      "behavior": {
+        "classes": {
+          "io.sugo.android.xwalk.SugoXWalkViewEventListener": "3d211fe59bf88f2e75aed6ecfbda319b0ed26924b831dfff1ed9ae3ffc57e0fa",
+          "io.sugo.android.xwalk.SugoXWalkViewSupport": "39133cbc7cabcb0f9d09e4cd58c315f52e80f2de58ed76fa719f28af21f04f2f",
+          "io.sugo.android.xwalk.SugoXWalkViewSupport$1": "31d8999a9c43e68e358bbff9484d60eec1bbc19a9fc04f266b55244e26b6543c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/sugo/android/xwalk/SugoXWalkViewEventListener;->track(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lio/sugo/android/metrics/SugoWebEventListener;->track(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lio/sugo/android/xwalk/SugoXWalkViewSupport$1;->snapshotSpecialView(Landroid/util/JsonWriter;Landroid/view/View;)V",
+              "Lio/sugo/android/xwalk/SugoXWalkViewSupport;->access$200(Landroid/graphics/Bitmap;)Ljava/lang/String;",
+              "Lio/sugo/android/xwalk/SugoXWalkViewSupport;->bitmapToBase64(Landroid/graphics/Bitmap;)Ljava/lang/String;",
+              "Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.2.0": "5dbbbb2f21249d79f432c34d79e39c245cc97f72adf2398c83718b952b7340c2"
+      }
+    },
+    {
+      "module": "io.sugo.android:sugo-xwalkview_support",
+      "namespace": "io.sugo.android.xwalk",
+      "declarations": [
+        "class:io.sugo.android.xwalk.SugoXWalkViewSupport"
+      ],
+      "behavior": {
+        "classes": {
+          "io.sugo.android.xwalk.SugoXWalkViewEventListener": "462f6a226ba40c876561571ecad4c2a11dbda39b49ce2fce21d4b70ba4f5946a",
+          "io.sugo.android.xwalk.SugoXWalkViewSupport": "7a36bf4d79c1a2584c08ed49f7389276670cf1f6743abf6a2ed22e36855e3f64",
+          "io.sugo.android.xwalk.SugoXWalkViewSupport$1": "9aa78656771660aa73102b68d8845dbdf1536a1a3b77490d3145abbe3607574d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/sugo/android/xwalk/SugoXWalkViewEventListener;->track(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lio/sugo/android/mpmetrics/SugoWebEventListener;->track(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lio/sugo/android/xwalk/SugoXWalkViewSupport$1;->snapshotSpecialView(Landroid/util/JsonWriter;Landroid/view/View;)V",
+              "Lio/sugo/android/xwalk/SugoXWalkViewSupport;->access$200(Landroid/graphics/Bitmap;)Ljava/lang/String;",
+              "Lio/sugo/android/xwalk/SugoXWalkViewSupport;->bitmapToBase64(Landroid/graphics/Bitmap;)Ljava/lang/String;",
+              "Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "69870e8dc52b86f9512c3f26bc18b9be4f9cdbe52d865d9c9fcd7f7a98341aac"
+      }
+    }
+  ]
+}

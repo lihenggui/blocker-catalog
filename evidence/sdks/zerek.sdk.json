@@ -1,0 +1,89 @@
+{
+  "groups": [
+    {
+      "module": "ai.zerek:sdk",
+      "namespace": "ai.zerek.sdk",
+      "declarations": [
+        "class:ai.zerek.sdk.ZerekAISDK",
+        "method:Lai/zerek/sdk/ZerekAISDK;->init(Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:provider:ai.zerek.sdk.core.providers.APFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "ai.zerek.sdk.ui.apview.CampaignAdapter": "bd3843f81248424c8caeca2348c13f1fc29226894219e06d3401a4c4b103da50"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lai/zerek/sdk/ui/apview/CampaignAdapter;->chekVisibilityAndSendAnalyticsFor(IILjava/lang/String;)V",
+              "Lai/zerek/sdk/ui/apview/CampaignAdapter;->sendAnalyticForCampaign(Lai/zerek/sdk/data/models/story/Campaign;Ljava/lang/String;)Lai/zerek/sdk/data/models/APAnalyticsEvent;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "496418293459216e929978af18d4d77d1b612b8fd2d288d22b5f31855a493bdd"
+      }
+    },
+    {
+      "module": "ai.zerek:sdk",
+      "namespace": "ai.zerek.sdk",
+      "declarations": [
+        "class:ai.zerek.sdk.ZerekAiSdk",
+        "method:Lai/zerek/sdk/ZerekAiSdk;->init(Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:provider:ai.zerek.sdk.core.providers.APFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "ai.zerek.sdk.ui.apview.CampaignAdapter": "bd3843f81248424c8caeca2348c13f1fc29226894219e06d3401a4c4b103da50"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lai/zerek/sdk/ui/apview/CampaignAdapter;->chekVisibilityAndSendAnalyticsFor(IILjava/lang/String;)V",
+              "Lai/zerek/sdk/ui/apview/CampaignAdapter;->sendAnalyticForCampaign(Lai/zerek/sdk/data/models/story/Campaign;Ljava/lang/String;)Lai/zerek/sdk/data/models/APAnalyticsEvent;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.2": "bbd4ec8c8d184ef21372581312a34952684a280ac206b8f8bbabcc610a3fe604"
+      }
+    },
+    {
+      "module": "ai.zerek:sdk",
+      "namespace": "ai.zerek.sdk",
+      "declarations": [
+        "class:ai.zerek.sdk.ZerekAiSdk",
+        "method:Lai/zerek/sdk/ZerekAiSdk;->init(Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:provider:ai.zerek.sdk.core.providers.APFileProvider",
+        "component:receiver:ai.zerek.sdk.ui.components.video.APAlarmReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "ai.zerek.sdk.ui.apview.CampaignAdapter": "43fc43fdc22e00461861677dd0eca5540d2200d669196d80d29dd60ecf953e11"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lai/zerek/sdk/ui/apview/CampaignAdapter;->chekVisibilityAndSendAnalyticsFor(IILjava/lang/String;)V",
+              "Lai/zerek/sdk/ui/apview/CampaignAdapter;->sendAnalyticForCampaign(Lai/zerek/sdk/data/models/story/Campaign;Ljava/lang/String;)Lai/zerek/sdk/data/models/APAnalyticsEvent;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.3": "b08e0db0ee93fb7f4b1b0a5e095fd857952d92e85a50243020e8f416bfb20eeb"
+      }
+    }
+  ]
+}

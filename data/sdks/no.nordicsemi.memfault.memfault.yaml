@@ -1,0 +1,22 @@
+id: no.nordicsemi.memfault.memfault
+name: Memfault
+category: crash-reporting
+icon: icon/nordic-semiconductor.svg
+website: https://github.com/NordicSemiconductor/Android-Memfault-Library
+i18n:
+  en:
+    company: Nordic Semiconductor
+    description: Nordic Semiconductor Android Memfault library for forwarding BLE device crash dumps and
+      diagnostics to Memfault Cloud.
+  zh-CN:
+    company: Nordic Semiconductor
+    description: Nordic Semiconductor 维护的 Android Memfault 库，用于将蓝牙设备崩溃转储与诊断数据上传至 Memfault 云端。
+variants:
+  standard:
+    sources:
+      no.nordicsemi.android:memfault:
+      - 1.0.2
+      no.nordicsemi.memfault:memfault:
+      - 1.1.0
+    allOf:
+    - class:no.nordicsemi.memfault.lib.MemfaultFactory

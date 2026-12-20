@@ -1,0 +1,18 @@
+id: com.growingio.android.autotracker.core
+name: GrowingIO Autotracker
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.sdk.autotrack.Autotracker
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android:autotracker-core:
+      - 4.4.3
+    allOf:
+    - class:com.growingio.android.sdk.autotrack.Autotracker
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/growingio/android/sdk/autotrack/Autotracker;-><init>(Landroid/content/Context;)V

@@ -1,0 +1,26 @@
+id: com.amazon.android.aps.admob.adapter
+name: Amazon Publisher Services AdMob Adapter
+category: advertising
+icon: icon/amazon.svg
+website: https://aps.amazon.com/aps/solutions-for-mobile-app-developers
+i18n:
+  en:
+    company: Amazon
+    description: Google AdMob adapter to integrate with Amazon Publisher Services (APS)
+  zh-CN:
+    company: 亚马逊
+    description: 用于集成 Amazon Publisher Services (APS) 的 Google AdMob 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.amazon.admob_adapter.APSAdMobCustomInterstitialEvent
+variants:
+  standard:
+    sources:
+      com.amazon.android:aps-admob-adapter:
+      - 6.0.0
+    allOf:
+    - class:com.amazon.admob_adapter.APSAdMobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amazon/admob_adapter/APSAdMobCustomEvent;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

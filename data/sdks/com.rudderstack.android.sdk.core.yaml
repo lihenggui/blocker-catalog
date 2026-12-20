@@ -1,0 +1,32 @@
+id: com.rudderstack.android.sdk.core
+name: RudderStack Android SDK
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-sdk-android
+i18n:
+  en:
+    company: RudderStack
+    description: Rudderstack SDK for android
+  zh-CN:
+    company: RudderStack
+    description: 适用于 Android 的 Rudderstack SDK
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.sdk.core.RudderContext
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.sdk:core:
+      - 1.27.2
+    allOf:
+    - class:com.rudderstack.android.sdk.core.RudderClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/rudderstack/android/sdk/core/RudderClient;
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/sdk/core/RudderConfig$Builder;)Lcom/rudderstack/android/sdk/core/RudderClient;
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/sdk/core/RudderConfig;)Lcom/rudderstack/android/sdk/core/RudderClient;
+    - route: deferred
+      entryPoint: method:Lcom/rudderstack/android/sdk/core/RudderClient;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/sdk/core/RudderConfig;Lcom/rudderstack/android/sdk/core/RudderOption;)Lcom/rudderstack/android/sdk/core/RudderClient;

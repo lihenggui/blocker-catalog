@@ -1,0 +1,23 @@
+id: com.userleap.segment.analytics.kotlin.destination
+name: Sprig Segment Destination
+category: analytics
+icon: icon/sprig.svg
+website: https://docs.sprig.com/installation/android-sdk
+i18n:
+  en:
+    company: Sprig
+    description: Sprig official Segment Destination
+  zh-CN:
+    company: Sprig
+    description: Sprig 官方 Segment 目标端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.userleap.destination.SprigDestination
+variants:
+  standard:
+    sources:
+      com.userleap:segment-analytics-kotlin-destination:
+      - 1.2.4
+    allOf:
+    - class:com.userleap.destination.SprigDestination

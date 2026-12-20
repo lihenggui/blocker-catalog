@@ -1,0 +1,25 @@
+id: com.chartboost.helium.mintegral
+name: Chartboost Helium Mintegral Adapter
+category: advertising
+website: https://www.chartboost.com/helium/
+i18n:
+  en:
+    company: Chartboost
+    description: Better monetization. Powered by bidding
+  zh-CN:
+    company: Chartboost
+    description: 以竞价驱动的更优变现方案
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.chartboost.heliumsdk.mintegraladapter.MintegralAdapter
+variants:
+  standard:
+    sources:
+      com.chartboost:helium-mintegral:
+      - 2.8.0.0
+    allOf:
+    - class:com.chartboost.heliumsdk.mintegraladapter.MintegralAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chartboost/heliumsdk/mintegraladapter/MintegralAdapter;->setUp(Landroid/content/Context;Ljava/util/HashMap;Lcom/chartboost/heliumsdk/proxies/BasePartnerProxy$PartnerAdapterInitListener;)V

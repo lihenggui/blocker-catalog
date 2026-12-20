@@ -1,0 +1,26 @@
+id: com.edna.android.analytics.release
+name: EDNA Push Lite Analytics
+category: analytics
+icon: icon/edna.svg
+website: https://edna.io
+i18n:
+  en:
+    company: edna
+    description: edna Push Lite analytics module for tracking push delivery, opens, and user engagement
+      events.
+  zh-CN:
+    company: edna
+    description: edna Push Lite 分析模块，用于追踪推送送达、打开及用户互动事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.edna.android.push_lite.analytics.manager.EventManagerDefault
+variants:
+  standard:
+    sources:
+      com.edna.android:analytics-debug:
+      - 1.2.0
+      com.edna.android:analytics-release:
+      - 1.2.0
+    allOf:
+    - class:com.edna.android.push_lite.analytics.manager.EventManager

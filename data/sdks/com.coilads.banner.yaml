@@ -1,0 +1,22 @@
+id: com.coilads.banner
+name: CoilAds Banner
+category: advertising
+website: https://coilads.com
+i18n:
+  en:
+    company: Coil Ads
+    description: Mobile advertising platform
+  zh-CN:
+    company: Coil Ads
+    description: 移动广告平台
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.coilads.banner.AdBannerController
+variants:
+  standard:
+    sources:
+      com.coilads:banner:
+      - 0.1.8
+    allOf:
+    - class:com.coilads.banner.AdBannerView

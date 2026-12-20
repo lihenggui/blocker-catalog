@@ -1,0 +1,43 @@
+id: com.google.android.gms.play.services.ads.api
+name: Google Mobile Ads
+category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.AbstractAdViewAdapter
+additionalPackages:
+- com.google.ads.mediation
+v2RuleId: 24
+components:
+  com.google.android.gms.ads.AdActivity: null
+  com.google.android.gms.ads.AdService: null
+  com.google.android.gms.ads.MobileAdsInitProvider: null
+  com.google.android.gms.ads.NotificationHandlerActivity: null
+  com.google.android.gms.ads.OutOfContextTestingActivity: null
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-ads-api:
+      - 24.1.0
+      - 24.2.0
+      - 24.3.0
+      - 24.4.0
+      - 24.5.0
+      - 24.6.0
+      - 24.7.0
+      - 24.8.0
+      - 24.9.0
+      - 25.0.0
+      - 25.1.0
+      - 25.2.0
+      - 25.3.0
+      - 25.4.0
+      - 25.5.0
+    allOf:
+    - class:com.google.android.gms.ads.AdSize
+    - class:com.google.android.gms.ads.MobileAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/google/android/gms/ads/MobileAds;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/google/android/gms/ads/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/initialization/OnInitializationCompleteListener;)V

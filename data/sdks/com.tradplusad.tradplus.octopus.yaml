@@ -1,0 +1,32 @@
+id: com.tradplusad.tradplus.octopus
+name: TradPlus Octopus Ads Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Octopus Ads.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 章鱼移动广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.octopus.OctopusBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.octopus.OctopusInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.octopus.OctopusInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-octopus:
+      - 72.12.6.10.1
+    allOf:
+    - class:com.tradplus.ads.octopus.OctopusInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/octopus/OctopusInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

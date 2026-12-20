@@ -1,0 +1,32 @@
+id: com.unity3d.ads.mediation.vungle.adapter
+name: ironSource Vungle Adapter
+category: ads-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Vungle adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: Android 端 Unity LevelPlay 的 Vungle 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.vungle.banner.VungleBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.vungle.interstitial.VungleInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.vungle.rewardedvideo.VungleRewardedVideoAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:vungle-adapter:
+      - 4.3.30
+    allOf:
+    - class:com.ironsource.adapters.vungle.VungleAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/vungle/VungleAdapter;->initSDK(Landroid/content/Context;Ljava/lang/String;)V

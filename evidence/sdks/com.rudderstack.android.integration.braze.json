@@ -1,0 +1,43 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.android.integration:braze",
+      "namespace": "com.rudderstack.android.integration.braze",
+      "declarations": [
+        "class:com.rudderstack.android.integration.braze.BrazeIntegrationFactory"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integration.braze.BrazeIntegrationFactory": "9751df0b642c183c27e6a81f88c34361f46084cd55a3adc4f539437b97f05c55"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/rudderstack/android/integration/braze/BrazeIntegrationFactory;->processTrackEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/braze/BrazeUser;->setAttributionData(Lcom/braze/models/outgoing/AttributionData;)Z"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integration/braze/BrazeIntegrationFactory;->processIdentifyEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/braze/BrazeUser;->setCustomUserAttribute(Ljava/lang/String;Ljava/lang/String;)Z"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integration/braze/BrazeIntegrationFactory;->processTrackEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/rudderstack/android/integration/braze/BrazeIntegrationFactory;->logCustomEvent(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/braze/Braze;->logCustomEvent(Ljava/lang/String;Lcom/braze/models/outgoing/BrazeProperties;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "f6c914570914ebaf6bd7beb7190f786f1967689350aeaf336f5f167e8934bfaa"
+      }
+    }
+  ]
+}

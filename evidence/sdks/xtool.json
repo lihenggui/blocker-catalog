@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "module": "io.github.weishuaidev:xtool",
+      "namespace": "com.linwei.tool",
+      "declarations": [
+        "class:com.linwei.tool.XToolReporter",
+        "class:com.linwei.tool.XToolReporterInitProvider",
+        "class:com.linwei.tool.utils.CrashReporterExceptionHandler",
+        "class:com.linwei.tool.utils.LoggingInterceptor",
+        "component:provider:com.linwei.tool.XToolReporterInitProvider",
+        "method:Lcom/linwei/tool/XToolReporter;->init(Landroid/content/Context;)V",
+        "method:Lcom/linwei/tool/XToolReporter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/linwei/tool/XToolReporter;->initBubbles(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:com.linwei.tool.ui.ChooseModuleActivity",
+        "component:activity:com.linwei.tool.ui.crash.CrashReporterActivity",
+        "component:activity:com.linwei.tool.ui.crash.LogMessageActivity",
+        "component:activity:com.linwei.tool.ui.network.AppLogDetailsActivity",
+        "component:activity:com.linwei.tool.ui.network.HttpLogDetailsActivity",
+        "component:activity:com.linwei.tool.ui.network.NetworkReporterActivity"
+      ],
+      "versions": {
+        "1.0.0": "2ab6ef3096926fcb2fb7b3fea9d8789bcb6a6b680877eb0b91778bbca1eeabb6",
+        "1.0.1": "2ab6ef3096926fcb2fb7b3fea9d8789bcb6a6b680877eb0b91778bbca1eeabb6",
+        "1.0.2": "2ab6ef3096926fcb2fb7b3fea9d8789bcb6a6b680877eb0b91778bbca1eeabb6",
+        "1.0.3": "2ab6ef3096926fcb2fb7b3fea9d8789bcb6a6b680877eb0b91778bbca1eeabb6",
+        "1.0.4": "980127eda4807d668e36dba84573cfda846c5515322ce9ddab502340d3350447",
+        "1.0.5": "9359c20b8d86eff9cb3ded98dc45dce5b3f2743d3aea6326abfeeeea19479c8f",
+        "1.0.6": "9c27d73a3eaa1b8121e2bc44993cb16b66ef2d24197ccc5517e94fe97c37927e",
+        "1.1.0": "2d7f574446734a2bc326935e2a3443442d18208432fa30dea479f22548eddc9b",
+        "1.2.0": "cd29c38cd82980a2a08070b523370e8e4200cf865acf1743450cddda5004813e",
+        "1.3.0": "29d8595f6dbe9ef23b56fbbfd1ded614c0afb129257eccca0bb3d190c65e7f93",
+        "1.4.0": "559ac40e12407649f451cf385ddcbfca2dc071c84594361ad4c000e39a783190",
+        "1.5.0": "4e52c50530659d28c6745d28ad58e67cf8f62cad30b9058c7b9a858231c87b9d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+id: com.yodo1.plugin.honor.honor.inter
+name: Honor Ads Interstitial Adapter
+category: advertising
+icon: icon/honor.svg
+website: https://developer.honor.com
+i18n:
+  en:
+    company: Honor
+    description: Honor Ads interstitial ad plugin packaged by Yodo1 MAS for in-app interstitial ads.
+  zh-CN:
+    company: 荣耀
+    description: 由游道易 Yodo1 MAS 封装的荣耀插屏广告插件，用于应用内插屏广告展示。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.hihonor.adsdk.interstitial.InterstitialAdLoad
+components:
+  com.hihonor.adsdk.interstitial.InterstitialActivity: null
+variants:
+  standard:
+    sources:
+      com.yodo1.plugin.honor:honor-inter:
+      - 1.0.10.314
+      - 1.0.10.315
+    allOf:
+    - class:com.hihonor.adsdk.interstitial.InterstitialAdLoad

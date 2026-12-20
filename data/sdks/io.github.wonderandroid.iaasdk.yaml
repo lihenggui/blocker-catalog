@@ -1,0 +1,42 @@
+id: io.github.wonderandroid.iaasdk
+name: WonderAndroid IAA SDK
+category: advertising
+website: https://github.com/wonderAndroid/UnionSdkPublish
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.wonder.sdk.iaa.tool.BmsReportHelper
+  - class:com.wonder.sdk.iaa.tool.RetrofitHelper
+components:
+  com.wonder.sdk.iaa.FrontActivity: null
+  com.wonder.sdk.iaa.PrivacyActivity: null
+  com.wonder.sdk.iaa.WXEntryActivity: null
+variants:
+  standard:
+    sources:
+      io.github.wonderandroid:iaasdk:
+      - 1.0.3.10
+      - 1.0.3.11
+      - 1.0.3.12
+      - 1.0.3.13
+      - 1.0.3.14
+      - 1.0.3.16
+      - 1.0.3.17
+      - 1.0.3.18
+      - 1.0.3.19
+      - 1.0.3.3_test2
+      - 1.0.3.3_test3
+      - 1.0.3.3_test4
+      - 1.0.3.4
+      - 1.0.3.5
+      - 1.0.3.6
+      - 1.0.3.7
+      - 1.0.3.8
+      - 1.0.3.9
+      - 1.0.4
+      - 1.0.4.1
+    allOf:
+    - class:com.wonder.sdk.iaa.WonderIaaSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wonder/sdk/iaa/WonderIaaSdk;->init(Landroid/app/Activity;Lcom/wonder/lib/common/api/ICallBack;)V

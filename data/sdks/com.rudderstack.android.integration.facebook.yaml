@@ -1,0 +1,26 @@
+id: com.rudderstack.android.integration.facebook
+name: RudderStack Facebook Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-facebook-android
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's Native SDK Integration support for AppsFlyer.
+  zh-CN:
+    company: RudderStack
+    description: RudderStack 对 AppsFlyer 原生 SDK 的集成支持。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:facebook:
+      - 1.2.0
+    allOf:
+    - class:com.rudderlabs.android.integration.facebook.FacebookIntegrationFactory

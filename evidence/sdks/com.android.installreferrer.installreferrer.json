@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.android.installreferrer:installreferrer",
+      "namespace": "com.android.installreferrer",
+      "declarations": [
+        "class:com.android.installreferrer.api.InstallReferrerClient",
+        "instance:Lcom/android/installreferrer/api/InstallReferrerClient;->startConnection(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.android.installreferrer.api.InstallReferrerClientImpl": "7671fddd92b8eee3a5cc2bcb0219512a46e5660eaebc7b862ae1d808882374e8"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/android/installreferrer/api/InstallReferrerClientImpl;->getInstallReferrer()Lcom/android/installreferrer/api/ReferrerDetails;",
+              "Lcom/google/android/finsky/externalreferrer/IGetInstallReferrerService;->c(Landroid/os/Bundle;)Landroid/os/Bundle;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.2": "7112e592c429949787c168c5ac62721144a73b649050684557fdbdba5dd3b66a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+id: org.bidon.dtexchange.adapter
+name: Bidon DT Exchange Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with DT Exchange.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 DT Exchange。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.dtexchange.impl.DTExchangeBanner
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.dtexchange.impl.DTExchangeInterstitial
+variants:
+  standard:
+    sources:
+      org.bidon:dtexchange-adapter:
+      - 8.4.7.0
+    allOf:
+    - class:org.bidon.dtexchange.DTExchangeAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/dtexchange/DTExchangeAdapter;->init(Landroid/content/Context;Lorg/bidon/dtexchange/DTExchangeParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

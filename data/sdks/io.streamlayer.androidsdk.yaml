@@ -1,0 +1,56 @@
+id: io.streamlayer.androidsdk
+name: StreamLayer
+category: video
+website: https://github.com/StreamLayer/streamlayer-client-android/
+i18n:
+  en:
+    company: StreamLayer
+    description: StreamLayer Android SDK for adding interactive live-video overlays, polls, and moment-based
+      ad measurement.
+  zh-CN:
+    company: StreamLayer
+    description: StreamLayer Android 互动视频 SDK，用于在视频流中叠加实时互动投票、竞猜与广告监测组件。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.streamlayer.sdk.ad.ssai.domain.SsaiBeaconCoordinator
+variants:
+  standard:
+    sources:
+      io.streamlayer:androidsdk:
+      - 2.19.1-beta.3
+      - 2.19.1-beta.3-kotlin1.9.23
+      - 2.20.0-beta.11-kotlin1.9.23
+      - 2.20.0-beta.12-kotlin1.9.23
+      - 2.20.0-beta.18-kotlin1.9.23
+      - 2.20.0-beta.2
+      - 2.20.0-beta.2-kotlin1.9.23
+      - 2.20.0-beta.23-kotlin1.9.23
+      - 2.20.0-beta.5
+      - 2.20.0-beta.5-kotlin1.9.23
+      - 2.20.0-beta.67
+      - 2.20.0-beta.68
+      - 2.20.0-beta.69
+      - 2.20.0-beta.7
+      - 2.20.0-beta.9-kotlin1.9.23
+      - 2.20.0.27-kotlin1.9.23
+      - 2.20.0.29-kotlin1.9.23
+      - 2.20.0.32-kotlin1.9.23
+      - 2.20.0.41-kotlin1.9.23
+      - 2.20.0.66
+    allOf:
+    - class:io.streamlayer.sdk.StreamLayerGameApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;Lio/streamlayer/sdk/StreamLayer$Configuration;)V
+  standard-acb93f8e5a:
+    sources:
+      io.streamlayer:androidsdk:
+      - 2.19.0-beta.29
+    allOf:
+    - class:io.streamlayer.sdk.StreamLayerGameApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/streamlayer/sdk/StreamLayer;->initializeApp(Landroid/content/Context;Ljava/lang/String;)V

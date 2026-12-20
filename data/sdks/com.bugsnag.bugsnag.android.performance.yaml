@@ -1,0 +1,27 @@
+id: com.bugsnag.bugsnag.android.performance
+name: Bugsnag Performance
+category: monitoring
+v2RuleId: 226
+components:
+  com.bugsnag.android.performance.internal.startup.BugsnagPerformanceProvider: null
+variants:
+  standard:
+    sources:
+      com.bugsnag:bugsnag-android-performance:
+      - 1.10.0
+      - 1.10.1
+      - 1.11.0
+      - 1.12.0
+      - 1.13.0
+      - 1.14.0
+      - 1.15.0
+      - 1.16.0
+      - 1.9.0
+      - 1.9.1
+    allOf:
+    - class:com.bugsnag.android.performance.DoNotAutoInstrument
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bugsnag/android/performance/BugsnagPerformance;->start(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsnag/android/performance/BugsnagPerformance;->start(Landroid/content/Context;Ljava/lang/String;)V

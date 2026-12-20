@@ -1,0 +1,26 @@
+id: com.appsflyer.unity.adrevenue.wrapper
+name: AppsFlyer AdRevenue Unity
+category: advertising
+icon: icon/appsflyer.svg
+website: http://bitbucket.org/appsflyer/appsflyer-android-sdk
+i18n:
+  en:
+    company: AppsFlyer
+    description: AppsFlyer Ad Revenue Integration for Unity
+  zh-CN:
+    company: AppsFlyer
+    description: 适用于 Unity 的 AppsFlyer 广告收入集成组件
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.appsflyer.unity.afunityadrevenueplugin.AdRevenueUnityWrapper
+variants:
+  standard:
+    sources:
+      com.appsflyer:unity-adrevenue-wrapper:
+      - 6.5.3
+    allOf:
+    - class:com.appsflyer.unity.afunityadrevenueplugin.AdRevenueUnityWrapper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appsflyer/unity/afunityadrevenueplugin/AdRevenueUnityWrapper;->start(Landroid/app/Application;)V

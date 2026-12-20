@@ -1,0 +1,51 @@
+id: io.appmetrica.analytics.analytics
+name: AppMetrica
+category: analytics
+icon: icon/appmetrica.svg
+website: https://appmetrica.yandex.com
+i18n:
+  en:
+    company: Yandex
+    description: Yandex AppMetrica core Android SDK providing app analytics, install attribution, and
+      crash reporting.
+  zh-CN:
+    company: Yandex
+    description: Yandex AppMetrica 核心 Android SDK，提供应用数据分析、安装归因与崩溃日志上报功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.appmetrica.analytics.ModulesFacade
+v2RuleId: 161
+components:
+  io.appmetrica.analytics.internal.AppMetricaService: null
+  io.appmetrica.analytics.internal.PreloadInfoContentProvider: null
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics:
+      - 7.11.0
+      - 7.12.0
+      - 7.13.0
+      - 7.14.0
+      - 7.14.1
+      - 7.14.2
+      - 7.14.3
+      - 7.8.0
+      - 8.0.0
+      - 8.0.1
+      - 8.1.0
+      - 8.2.0
+      - 8.3.0
+      - 8.3.1
+      - 8.3.2
+      - 8.4.0
+      - 8.4.1
+      - 8.4.2
+      - 8.5.0
+      - 8.5.1
+      - 8.6.0
+    allOf:
+    - class:io.appmetrica.analytics.AppMetrica
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/appmetrica/analytics/AppMetrica;->activate(Landroid/content/Context;Lio/appmetrica/analytics/AppMetricaConfig;)V

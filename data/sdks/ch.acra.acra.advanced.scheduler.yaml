@@ -1,0 +1,32 @@
+id: ch.acra.acra.advanced.scheduler
+name: ACRA Advanced Scheduler
+category: crash-reporting
+v2RuleId: 471
+components:
+  org.acra.scheduler.RestartingService: null
+variants:
+  standard:
+    sources:
+      ch.acra:acra-advanced-scheduler:
+      - 5.10.0
+      - 5.10.0-beta03
+      - 5.10.1
+      - 5.11.0
+      - 5.11.1
+      - 5.11.2
+      - 5.11.3
+      - 5.11.4
+      - 5.12.0
+      - 5.13.1
+      - 5.14.2
+      - 5.9.0
+      - 5.9.0-rc2
+      - 5.9.1
+      - 5.9.3
+      - 5.9.5
+      - 5.9.6
+      - 5.9.7
+      - 5.9.8-beta01
+      - 5.9.8-beta02
+    allOf:
+    - class:org.acra.scheduler.AdvancedSenderScheduler

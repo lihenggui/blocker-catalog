@@ -1,0 +1,35 @@
+id: com.kochava.tracker.legacyreferrer
+name: Kochava Legacy Referrer
+category: attribution
+website: https://www.kochava.com
+i18n:
+  en:
+    company: Kochava
+    description: Kochava Tracker optional legacy referrer feature
+  zh-CN:
+    company: Kochava
+    description: Kochava Tracker 可选旧版引荐来源功能模块
+components:
+  com.kochava.tracker.legacyreferrer.LegacyReferrerReceiver: null
+variants:
+  standard:
+    sources:
+      com.kochava.tracker:legacyreferrer:
+      - 4.0.0
+      - 4.1.0
+      - 4.1.1
+      - 4.2.0
+      - 4.2.1
+      - 4.3.0
+      - 5.0.0
+      - 5.1.0
+      - 5.2.0
+      - 5.3.0
+      - 5.4.0
+      - 5.5.0
+      - 5.5.1
+      - 5.6.0
+      - 5.7.0
+      - 5.7.1
+    allOf:
+    - class:com.kochava.tracker.legacyreferrer.LegacyReferrerReceiver

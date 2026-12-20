@@ -1,0 +1,194 @@
+{
+  "groups": [
+    {
+      "module": "com.bytedance.applog:RangersAppLog-Lite-cn",
+      "namespace": "com.bytedance.applog",
+      "declarations": [
+        "class:com.bytedance.applog.AppLog",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
+        "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
+        "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
+        "method:Lcom/bytedance/applog/AppLog;->start()V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.applog.migrate.MigrateDetectorActivity",
+        "component:receiver:com.bytedance.applog.collector.Collector"
+      ],
+      "versions": {
+        "6.10.0": "c3e47f92f43ce63845015beb41b38dfe1ba68ffd6bb0b4204c55a167679ea6bb",
+        "6.10.1": "0f1c442b47345d94c3706c8479da01b2e72f9ed8c7dea5b40c734bdd86a8bc52",
+        "6.11.0": "1b9e2cab0112fe3fb7e673531bc75457fcbbd49157ef2bceb43e68f91fcfc1be",
+        "6.14.2": "f95e940ff5c05807d1a6bfa4c3f9b738ddc52fa9d82a13f74eeb0305e1417445",
+        "6.9.7": "f831d043807c72e260908c2eb2fb29aed54230ddfea7e1400869579fc73d530d"
+      },
+      "behaviorByVersion": {
+        "6.10.0": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "93b7c7d14f27dfe4dabf8fabf320ae486953aa91d5da16f899b07e171bcc9f09"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.10.1": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "ab5fc7fb685d105dbf14a436deb88641a81086e37ccffb4e6c83bdf0660163a5"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.11.0": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "63650ad8cfb6890f2d31edd0e567133e40a0ba586143c0e5298a9df1d21e446b"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.14.2": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "3557af9220c032f52cd61f83a9919d7b896ef1021159e3d17959cfcaf519f2ea"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.9.7": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "4064b93ef537c449e8826a427679f11a67f73cb984266215b3f86c0af13ce0fb"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.bytedance.applog:RangersAppLog-Lite-global",
+      "namespace": "com.bytedance.applog",
+      "declarations": [
+        "class:com.bytedance.applog.AppLog",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
+        "instance:Lcom/bytedance/applog/IAppLogInstance;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
+        "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;)V",
+        "method:Lcom/bytedance/applog/AppLog;->init(Landroid/content/Context;Lcom/bytedance/applog/InitConfig;Landroid/app/Activity;)V",
+        "method:Lcom/bytedance/applog/AppLog;->start()V"
+      ],
+      "components": [
+        "component:activity:com.bytedance.applog.migrate.MigrateDetectorActivity",
+        "component:receiver:com.bytedance.applog.collector.Collector"
+      ],
+      "versions": {
+        "6.10.0": "7fa9c1055fb51dd36d95bad47ef6555a8d010603f9ddf1241ec1796a389621cd",
+        "6.10.1": "72a6adec57153eff4ecd092fe8b91a723ca271453a686e2fbb9ae34024750d4f",
+        "6.11.0": "a797099a058c99355167797e44a034562af097d9be26022151c61c89b99202e8",
+        "6.14.2": "cd50d8879d01a3a82c18508510ed0a0ba201d7b8448edc5e37cb43bb707d1b1b",
+        "6.9.7": "bc4a358eeda11c3be9e6cd72020ab774d17e62896016779aaebc14c365933af4"
+      },
+      "behaviorByVersion": {
+        "6.10.0": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "aaf491bfab076605b3bef40ca293672f9d8b793fa415ae225c3397651c13cccf"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.10.1": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "7b786a8ec04827cccffbd2c479456c2f812408885f7f0fc173adec9ebbc4e982"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.11.0": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "8cec5db16a318506aed104062416c176432a617d691e1195ccb2b1a74d5af8ee"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.14.2": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "4e18040f14f41cdc4201ad2e0952e93c26ef4ba5b5b40c844eb613bfeefb9407"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        },
+        "6.9.7": {
+          "classes": {
+            "com.bytedance.applog.AppLog": "5ecf67ac9454f90506f93cfdd6cb5bcf5191000bd615f29c6df1496152b5f488"
+          },
+          "paths": [
+            {
+              "kind": "audience-profiling",
+              "path": [
+                "Lcom/bytedance/applog/AppLog;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V",
+                "Lcom/bytedance/applog/IAppLogInstance;->userProfileSync(Lorg/json/JSONObject;Lcom/bytedance/applog/profile/UserProfileCallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

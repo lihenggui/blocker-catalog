@@ -1,0 +1,23 @@
+id: com.my.target.mediation.admob
+name: MyTarget AdMob Mediation
+category: ads
+icon: icon/vk.svg
+website: https://target.my.com
+i18n:
+  en:
+    company: VK
+    description: myTarget adapter for Admob Audience network
+  zh-CN:
+    company: VK
+    description: 面向 AdMob 广告受众网络的 myTarget 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.my.target.mediation.admob.AdmobNativeAdAdapter
+variants:
+  standard:
+    sources:
+      com.my.target.mediation:admob:
+      - 20.3.0.2
+    allOf:
+    - class:com.my.target.mediation.admob.AdmobNativeAdAdapter

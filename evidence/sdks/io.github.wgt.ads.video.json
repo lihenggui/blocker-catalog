@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "io.github.wgt-ads:video",
+      "namespace": "com.wgt.ads.media",
+      "declarations": [
+        "class:com.wgt.ads.media.MediaVideoService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.wgt.ads.media.GoogleMediaVideoAdapter": "c984e3b5485a8578462ab497c3eedfdd0ab88d24afb02228643c66fe285d0ab2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/wgt/ads/media/GoogleMediaVideoAdapter;->loadAd(Landroid/content/Context;)V",
+              "Lcom/google/ads/interactivemedia/v3/api/AdsLoader;->requestAds(Lcom/google/ads/interactivemedia/v3/api/AdsRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "4c9a6b4a98960e76479e474c30ddcb2d7bfc000829c9d0e62565983fcce518a3"
+      }
+    }
+  ]
+}

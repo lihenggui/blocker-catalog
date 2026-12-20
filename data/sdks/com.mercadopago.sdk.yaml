@@ -1,0 +1,68 @@
+id: com.mercadopago.sdk
+name: Mercado Pago
+category: payments
+icon: icon/mercadopago.svg
+website: https://github.com/mercadopago/px-android
+i18n:
+  en:
+    company: Mercado Pago
+    description: Mercado Pago Android SDK for integrating in-app checkout, card payments, and payment
+      event tracking.
+  zh-CN:
+    company: Mercado Pago
+    description: Mercado Pago Android 支付 SDK，用于在应用内集成收银台、银行卡支付及支付事件统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.BankDealsActivity
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.DiscountsActivity
+components:
+  com.mercadopago.BankDealsActivity: null
+  com.mercadopago.CallForAuthorizeActivity: null
+  com.mercadopago.CardVaultActivity: null
+  com.mercadopago.CheckoutActivity: null
+  com.mercadopago.CongratsActivity: null
+  com.mercadopago.CustomerCardsActivity: null
+  com.mercadopago.DiscountsActivity: null
+  com.mercadopago.ErrorActivity: null
+  com.mercadopago.GuessingCardActivity: null
+  com.mercadopago.InstallmentsActivity: null
+  com.mercadopago.InstructionsActivity: null
+  com.mercadopago.IssuersActivity: null
+  com.mercadopago.NewCardActivity: null
+  com.mercadopago.PaymentMethodsActivity: null
+  com.mercadopago.PaymentResultActivity: null
+  com.mercadopago.PaymentTypesActivity: null
+  com.mercadopago.PaymentVaultActivity: null
+  com.mercadopago.PendingActivity: null
+  com.mercadopago.RejectionActivity: null
+  com.mercadopago.ReviewAndConfirmActivity: null
+  com.mercadopago.SecurityCodeActivity: null
+  com.mercadopago.TermsAndConditionsActivity: null
+  com.mercadopago.VaultActivity: null
+variants:
+  standard:
+    sources:
+      com.mercadopago:sdk:
+      - 2.0.2-rc2
+      - 2.1.0-rc2
+      - 2.1.0-rc4
+      - 2.1.0-rc5
+      - 2.2.1-beta
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+      - 2.3.4
+      - 3.0.0-beta10
+      - 3.0.0-beta11
+      - 3.0.0-beta7
+      - 3.0.0-beta8
+      - 3.0.0-beta9
+    allOf:
+    - class:com.mercadopago.CheckoutActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mercadopago/core/MercadoPago$Builder;->build()Lcom/mercadopago/core/MercadoPago;

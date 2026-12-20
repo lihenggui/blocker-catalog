@@ -1,0 +1,26 @@
+id: com.usebutton.merchant.button.merchant
+name: Button Merchant
+category: affiliate-marketing
+website: https://www.usebutton.com
+i18n:
+  en:
+    company: Button
+    description: Button Merchant Android SDK tracking mobile affiliate attribution, deep links, and commerce
+      conversions.
+  zh-CN:
+    company: Button
+    description: Button 商户端 Android SDK，用于移动联盟营销归因、深度链接跳转及电商转化追踪。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.usebutton.merchant.ButtonInternalImpl
+variants:
+  standard:
+    sources:
+      com.usebutton.merchant:button-merchant:
+      - 1.6.1
+    allOf:
+    - class:com.usebutton.merchant.ButtonMerchant
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/usebutton/merchant/ButtonMerchant;->configure(Landroid/content/Context;Ljava/lang/String;)V

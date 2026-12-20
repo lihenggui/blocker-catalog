@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.tenqube:webui",
+      "namespace": "com.tenqube.webui",
+      "declarations": [
+        "class:com.tenqube.webui.UIService",
+        "instance:Lcom/tenqube/webui/UIServiceBuilder;->build()Lcom/tenqube/webui/UIService;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tenqube.webui.UiServiceImpl": "dc4ee616910bda9a50590b6f4072518eaa207b043681ff3c115a30f0b90c5826"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/tenqube/webui/UiServiceImpl;->showAd(Lcom/tenqube/webui/dto/ShowAd;)V",
+              "Lcom/tenqube/webui/component/ad/AdService;->showAd(Lcom/tenqube/webui/dto/ShowAd;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.5": "453b6f2a629867b8a32469d02ccf6c8574c18f1f5a4692152c1e5e4e646628ff"
+      }
+    }
+  ]
+}

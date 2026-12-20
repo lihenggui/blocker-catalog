@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "io.relevantbox:android-sdk",
+      "namespace": "io.relevantbox.android",
+      "declarations": [
+        "class:io.relevantbox.android.context.RBPlugin",
+        "method:Lio/relevantbox/android/RB;->configure(Landroid/content/Context;Lio/relevantbox/android/common/RBConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.relevantbox.android.event.EventProcessorHandler": "2a35008161148f6ee5d982abbbef00d8c11daa71fe9bc3425539756fcbd39f57",
+          "io.relevantbox.android.event.SDKEventProcessorHandler": "54ffbdbeb0de1fa2df8924a98c04c90abc6b0221834650f06a7aa2f19dbf898e"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/relevantbox/android/event/SDKEventProcessorHandler;->newInstallation()V",
+              "Lio/relevantbox/android/service/HttpService;->postFormUrlEncoded(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/relevantbox/android/event/EventProcessorHandler;->pageView(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lio/relevantbox/android/service/HttpService;->postFormUrlEncoded(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.3.3": "6d629474a2f9e445a2c1c6a2192358da1c96260405d1d6d4bbf514d02d6e729c"
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.networks:facebook",
+      "namespace": "com.facebook.ads",
+      "declarations": [
+        "class:com.facebook.ads.AudienceNetworkContentProvider",
+        "class:com.facebook.ads.NativeAd",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "instance:Lcom/facebook/ads/AudienceNetworkAds$InitSettingsBuilder;->initialize()V",
+        "method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.facebook.ads.AudienceNetworkActivity",
+        "component:activity:com.facebook.ads.internal.ipc.RemoteANActivity",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "component:service:com.facebook.ads.internal.ipc.AdsMessengerService",
+        "component:service:com.facebook.ads.internal.ipc.AdsProcessPriorityService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.facebook.ads.NativeAdBase": "f6e716bb8bf441a3dffd84563d2bfe7b8c6dc499fe345caa1a0a2f25bf5f1739",
+          "com.facebook.ads.NativeAdsManager": "e3e080d1750eb8adf151aa83bdd25476159ccb33ead35288bc1e83e7d6226b8a",
+          "com.facebook.ads.RewardedInterstitialAd": null,
+          "com.facebook.ads.RewardedVideoAd": "2d2ca915f2c3ed606114663ab93a3b2de7e976f2d409bbd38e8aab1babb95a0f"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/facebook/ads/NativeAdBase;->loadAd()V",
+              "Lcom/facebook/ads/internal/api/NativeAdBaseApi;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/facebook/ads/NativeAdsManager;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V",
+              "Lcom/facebook/ads/internal/api/NativeAdsManagerApi;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Z)V",
+              "Lcom/facebook/ads/internal/api/RewardedVideoAdApi;->loadAd(Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.5.0": "e09105a9fc76853f4a1ddb41848d3d47231f15612fcba31b675f7b97ed94b2d2"
+      }
+    },
+    {
+      "module": "com.facebook.android:audience-network-sdk",
+      "namespace": "com.facebook.ads",
+      "declarations": [
+        "class:com.facebook.ads.NativeAd"
+      ],
+      "behavior": {
+        "classes": {
+          "com.facebook.ads.NativeAdBase": null,
+          "com.facebook.ads.NativeAdsManager": "1e459b2b50d033a4e011bc71cad9e637a2fbc08f56ba1304ee19c741615b0c85",
+          "com.facebook.ads.RewardedInterstitialAd": null,
+          "com.facebook.ads.RewardedVideoAd": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/facebook/ads/NativeAdsManager;->loadAds()V",
+              "Lcom/facebook/ads/NativeAdsManager;->loadAds(Ljava/util/EnumSet;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.10.0": "7381a7d55d14dad7228db1ef6c7e6c252b000aaa6e01d0c3116cae00969b5e7e",
+        "4.10.1": "7b01dd8706dcd8cbb1593e89dd03d5d5fc5290e457558dbe78131c8538e5b8a9",
+        "4.11.0": "9bcac711278c642c4ff3637ea9c01f6eda69c18a6b5bc875f42c57b875927267",
+        "4.12.0": "7e6808f414abc94ec1ef30c6e83665558090a78326468f3a916a5ed149b3bade",
+        "4.12.1": "69db03570aa82fdd8ef87c0d6f13537ec12347d7ea6a18084e44898eb1adafe7",
+        "4.13.0": "5fd5a5b7a030864534d2fc5d9be16d40c867ba8f3e4f978c82fd799f6593911c"
+      }
+    },
+    {
+      "module": "com.facebook.android:audience-network-sdk",
+      "namespace": "com.facebook.ads",
+      "declarations": [
+        "class:com.facebook.ads.AudienceNetworkContentProvider",
+        "class:com.facebook.ads.NativeAd",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider",
+        "instance:Lcom/facebook/ads/AudienceNetworkAds$InitSettingsBuilder;->initialize()V",
+        "method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.facebook.ads.AudienceNetworkActivity",
+        "component:provider:com.facebook.ads.AudienceNetworkContentProvider"
+      ],
+      "versions": {
+        "6.20.0": "df05e45973ae8388e4114c252b76734bd3718c4ed3017e1b795eea1bc1262a0e",
+        "6.21.0": "ff13fcdacd75a7b1943f353edf630dd74332bb1f7d6e03d54e5e22152b0bccea",
+        "6.22.0": "d69b42b27452a5ae94b704870908acdd3c9d3d332a67968083b525a0368337fe"
+      },
+      "behaviorByVersion": {
+        "6.20.0": {
+          "classes": {
+            "com.facebook.ads.NativeAdBase": "64a7c6f7bae08a3830c20d7a565d78b1244dcca31dc7df01f8e92e1060956aec",
+            "com.facebook.ads.NativeAdsManager": "516cd5da77d575f70aa91b71d625d323cdcafd47b58c082420706452df795f18",
+            "com.facebook.ads.RewardedInterstitialAd": "be852f5d87ab8e435792738205a5701edc8c59d44606c6a94bb9bb93888ea8b1",
+            "com.facebook.ads.RewardedVideoAd": "6a2a9e2a3140d50d6203c270a4b7b8ce33e15c7b242c5aeb804c32fd068713f6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/NativeAdBase;->loadAd()V",
+                "Lcom/facebook/ads/internal/api/NativeAdBaseApi;->loadAd()V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/NativeAdsManager;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V",
+                "Lcom/facebook/ads/internal/api/NativeAdsManagerApi;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/RewardedInterstitialAd;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V",
+                "Lcom/facebook/ads/internal/api/RewardedInterstitialAdApi;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V",
+                "Lcom/facebook/ads/internal/api/RewardedVideoAdApi;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "6.21.0": {
+          "classes": {
+            "com.facebook.ads.NativeAdBase": "64a7c6f7bae08a3830c20d7a565d78b1244dcca31dc7df01f8e92e1060956aec",
+            "com.facebook.ads.NativeAdsManager": "e4eb35f7e55f79ad9a557f390209dc759f7bd74f9f4120f28af84dea459d1289",
+            "com.facebook.ads.RewardedInterstitialAd": "be852f5d87ab8e435792738205a5701edc8c59d44606c6a94bb9bb93888ea8b1",
+            "com.facebook.ads.RewardedVideoAd": "6a2a9e2a3140d50d6203c270a4b7b8ce33e15c7b242c5aeb804c32fd068713f6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/NativeAdBase;->loadAd()V",
+                "Lcom/facebook/ads/internal/api/NativeAdBaseApi;->loadAd()V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/NativeAdsManager;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V",
+                "Lcom/facebook/ads/internal/api/NativeAdsManagerApi;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/RewardedInterstitialAd;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V",
+                "Lcom/facebook/ads/internal/api/RewardedInterstitialAdApi;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V",
+                "Lcom/facebook/ads/internal/api/RewardedVideoAdApi;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "6.22.0": {
+          "classes": {
+            "com.facebook.ads.NativeAdBase": "64a7c6f7bae08a3830c20d7a565d78b1244dcca31dc7df01f8e92e1060956aec",
+            "com.facebook.ads.NativeAdsManager": "e4eb35f7e55f79ad9a557f390209dc759f7bd74f9f4120f28af84dea459d1289",
+            "com.facebook.ads.RewardedInterstitialAd": "be852f5d87ab8e435792738205a5701edc8c59d44606c6a94bb9bb93888ea8b1",
+            "com.facebook.ads.RewardedVideoAd": "6a2a9e2a3140d50d6203c270a4b7b8ce33e15c7b242c5aeb804c32fd068713f6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/NativeAdBase;->loadAd()V",
+                "Lcom/facebook/ads/internal/api/NativeAdBaseApi;->loadAd()V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/NativeAdsManager;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V",
+                "Lcom/facebook/ads/internal/api/NativeAdsManagerApi;->loadAds(Lcom/facebook/ads/NativeAdBase$MediaCacheFlag;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/RewardedInterstitialAd;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V",
+                "Lcom/facebook/ads/internal/api/RewardedInterstitialAdApi;->loadAd(Lcom/facebook/ads/RewardedInterstitialAd$RewardedInterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V",
+                "Lcom/facebook/ads/internal/api/RewardedVideoAdApi;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id: com.firework.service.errorreporting
+name: Firework Error Reporting
+category: error-reporting
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Firework error reporting service for capturing and uploading runtime SDK exceptions.
+  zh-CN:
+    company: Firework
+    description: Firework 错误上报服务模块，用于捕获并上传 SDK 运行时异常。
+variants:
+  standard:
+    sources:
+      com.firework.service:errorReporting:
+      - 6.2.1
+    allOf:
+    - class:com.firework.errorreporting.FwErrorReporter

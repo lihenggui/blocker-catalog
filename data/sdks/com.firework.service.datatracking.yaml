@@ -1,0 +1,24 @@
+id: com.firework.service.datatracking
+name: Firework Data Tracking
+category: analytics
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Firework data tracking service collecting behavioral analytics and shopping attribution
+      metrics.
+  zh-CN:
+    company: Firework
+    description: Firework 数据追踪服务模块，用于采集用户行为分析与视频购物归因指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.datatracking.internal.purchase.c
+variants:
+  standard:
+    sources:
+      com.firework.service:dataTracking:
+      - 6.21.0
+    allOf:
+    - class:com.firework.datatracking.EventTracker

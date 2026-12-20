@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.android.snowplow:adapter",
+      "namespace": "com.rudderstack.android.snowplow.adapter",
+      "declarations": [
+        "class:com.rudderstack.android.snowplow.adapter.RSTracker",
+        "instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/snowplow/adapter/configuration/NetworkConfiguration;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;",
+        "instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/snowplow/adapter/configuration/NetworkConfiguration;[Lcom/rudderstack/android/snowplow/adapter/configuration/Configuration;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;",
+        "instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.snowplow.adapter.RSTracker": "3df621f0755942e6c13d9836cb8346c520f3a0d146d8a30b84bdf2fdcbc27d5a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/snowplow/adapter/RSTracker;->track(Lcom/rudderstack/android/snowplow/adapter/event/Event;)Ljava/util/UUID;",
+              "Lcom/rudderstack/android/sdk/core/RudderClient;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0.beta.1": "7ed07d785be0a94404f003423c00c2b67bf8b3e7cbe8efbbddd893613570fae4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.dynatrace.agent:android-replay-androidx",
+      "namespace": "com.dynatrace.android.internal.api",
+      "declarations": [
+        "class:com.dynatrace.android.internal.api.recyclerview.callback.RecyclerViewCallback"
+      ],
+      "behavior": {
+        "classes": {
+          "com.dynatrace.android.internal.api.recyclerview.callback.RecyclerViewCallback$scrollInterceptor$1": "fa621774838436e85040075934d7eb06f663f4e6a6e0a394c1aa241f2fdadda3"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/dynatrace/android/internal/api/recyclerview/callback/RecyclerViewCallback$scrollInterceptor$1;->invoke(Landroid/view/View;II)V",
+              "Lcom/dynatrace/android/sessionreplay/tracking/TrackingApi;->trackScroll(Lcom/dynatrace/android/sessionreplay/tracking/model/UIContainer;II)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.315.1.1005": "19fd37ecadd8c66b1fba6d664422d7024c404dd7b36af172c0d287cd2d9012a4"
+      }
+    }
+  ]
+}

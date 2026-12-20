@@ -1,0 +1,101 @@
+id: io.bitdrift.capture
+name: Bitdrift Capture
+category: analytics
+icon: icon/bitdrift.svg
+website: https://bitdrift.io/
+i18n:
+  en:
+    company: Bitdrift
+    description: Bitdrift Capture mobile observability SDK for telemetry logging, session replay, and
+      crash reporting on Android.
+  zh-CN:
+    company: Bitdrift
+    description: Bitdrift Capture 移动可观测性 SDK，为 Android 应用提供遥测日志、会话回放与崩溃上报功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.bitdrift.capture.LoggerImpl
+- kind: crash-reporting
+  allOf:
+  - class:io.bitdrift.capture.reports.jvmcrash.CaptureUncaughtExceptionHandler
+- kind: session-replay
+  allOf:
+  - class:io.bitdrift.capture.replay.SessionReplayController
+variants:
+  standard:
+    sources:
+      io.bitdrift:capture:
+      - 0.53.1
+    allOf:
+    - class:io.bitdrift.capture.Capture
+    initialization:
+    - route: automatic
+      entryPoint: initializer:io.bitdrift.capture.ContextHolder
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/Map;Lio/bitdrift/capture/providers/DateProvider;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/Map;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/Map;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Lio/bitdrift/capture/Configuration;Ljava/util/Map;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionConfiguration;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Lio/bitdrift/capture/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Lio/bitdrift/capture/Configuration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Lio/bitdrift/capture/Configuration;Ljava/util/List;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Ljava/util/Map;Lio/bitdrift/capture/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Ljava/util/Map;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Ljava/util/Map;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Ljava/util/Map;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Lio/bitdrift/capture/providers/session/SessionStrategy;Ljava/util/Map;Lio/bitdrift/capture/Configuration;Lio/bitdrift/capture/providers/DateProvider;Lokhttp3/HttpUrl;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: method:Lio/bitdrift/capture/Capture$Logger;->start(Ljava/lang/String;Ljava/util/Map;)V

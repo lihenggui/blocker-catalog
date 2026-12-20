@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Receives BOOT_COMPLETED broadcasts and only invokes AppStartTracker.onBroadcastReceive
+      without rescheduling reminders.
+    disableEffect: Skips only the boot-time AppStartTracker broadcast callback with no other observed
+      behavior.
+  zh-CN:
+    description: 接收开机完成广播，但仅调用 AppStartTracker.onBroadcastReceive 记录启动而未执行提醒调度操作。
+    disableEffect: 仅不再于开机时触发 AppStartTracker 启动记录，无其他已观测到的功能影响。

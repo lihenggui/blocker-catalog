@@ -1,0 +1,24 @@
+id: com.apphud.apphudsdk.android
+name: Apphud
+category: payments
+website: https://github.com/apphud/ApphudSDK-Android
+i18n:
+  en:
+    description: Apphud Android SDK is a lightweight open-source library to manage auto-renewable subscriptions
+      and other in-app purchases in your Android app. No backend required.
+  zh-CN:
+    description: Apphud Android SDK 是一个轻量级开源库，用于在 Android 应用中管理自动续期订阅及其他应用内购买，无需后端服务。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.apphud.sdk.Apphud
+variants:
+  standard:
+    sources:
+      com.apphud:ApphudSDK-Android:
+      - 2.9.2
+    allOf:
+    - class:com.apphud.sdk.Apphud
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/apphud/sdk/Apphud;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;)V

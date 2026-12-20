@@ -1,0 +1,20 @@
+id: io.bitrise.trace.trace.sdk
+name: Bitrise Trace
+category: analytics
+icon: icon/bitrise.svg
+website: https://github.com/bitrise-io/trace-android-sdk
+i18n:
+  en:
+    description: Catch bugs before they reach production.
+  zh-CN:
+    description: 在问题进入生产环境前及时捕获缺陷。
+variants:
+  standard:
+    sources:
+      io.bitrise.trace:trace-sdk:
+      - 0.3.2
+    allOf:
+    - class:io.bitrise.trace.TraceSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bitrise/trace/TraceSdk;->init(Landroid/content/Context;Ljava/util/List;)V

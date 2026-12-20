@@ -1,0 +1,25 @@
+id: com.bigossp.topon.mediation
+name: Bigo Ads TopOn Adapter
+category: advertising
+website: https://www.bigossp.com
+i18n:
+  en:
+    company: BIGO
+    description: A world-leading mobile advertising platform.
+  zh-CN:
+    company: BIGO
+    description: 全球领先的移动广告平台。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.anythink.bigoads.adapter.BigoSplashAdapter
+variants:
+  standard:
+    sources:
+      com.bigossp:topon-mediation:
+      - 4.0.2.0
+    allOf:
+    - class:com.anythink.bigoads.adapter.BigoAdsManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/anythink/bigoads/adapter/BigoAdsManager;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Landroid/webkit/ValueCallback;)V

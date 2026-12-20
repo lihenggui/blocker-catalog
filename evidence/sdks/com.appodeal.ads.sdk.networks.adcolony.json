@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:adcolony",
+      "namespace": "com.appodeal.ads.adapters.adcolony",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.adcolony.AdcolonyNetwork",
+        "instance:Lcom/appodeal/ads/adapters/adcolony/AdcolonyNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.adcolony.rewarded_video.a": "9d876d8dc9904462848558d0dc3581d6a13ee64f0ebd68181a020f85bfb79b51"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/adcolony/rewarded_video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "b2e1284d211fe500e1ad93ab6f51ca314c6bef0485b5f91785cc8c15c1ca241e"
+      }
+    }
+  ]
+}

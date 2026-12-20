@@ -1,0 +1,25 @@
+id: com.batch.android.atinternet.dispatcher
+name: Batch AT Internet Dispatcher
+category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.batch.android.dispatcher.atinternet.AtInternetDispatcher
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.atinternet.AtInternetDispatcher
+v2RuleId: 55
+variants:
+  standard:
+    sources:
+      com.batch.android:atinternet-dispatcher:
+      - 1.0.0
+      - 1.1.0
+      - 2.0.0
+      - 3.0.0
+      - 3.0.1
+    allOf:
+    - class:com.batch.android.dispatcher.atinternet.AtInternetDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.atinternet.AtInternetRegistrar

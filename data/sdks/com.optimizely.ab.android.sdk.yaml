@@ -1,0 +1,28 @@
+id: com.optimizely.ab.android.sdk
+name: Optimizely Experimentation Android SDK
+category: experimentation
+icon: icon/optimizely.svg
+website: https://www.optimizely.com
+i18n:
+  en:
+    company: Optimizely
+    description: Optimizely Feature Experimentation Android SDK managing A/B tests, feature flags, and
+      conversion tracking.
+  zh-CN:
+    company: Optimizely
+    description: Optimizely Android 功能实验 SDK，用于管理 A/B 测试、特性开关与转化指标追踪。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimizely.ab.android.sdk.OptimizelyClient
+v2RuleId: 192
+variants:
+  standard:
+    sources:
+      com.optimizely.ab:android-sdk:
+      - 5.0.1
+    allOf:
+    - class:com.optimizely.ab.android.sdk.OptimizelyClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/optimizely/ab/android/sdk/OptimizelyManager;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/optimizely/ab/android/sdk/OptimizelyClient;

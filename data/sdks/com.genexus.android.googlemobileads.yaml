@@ -1,0 +1,25 @@
+id: com.genexus.android.googlemobileads
+name: GeneXus Google Mobile Ads
+category: advertising
+website: https://github.com/genexuslabs/AndroidFlexibleClient
+i18n:
+  en:
+    company: GeneXus
+    description: GeneXus Android FlexibleClient component
+  zh-CN:
+    company: GeneXus
+    description: GeneXus Android FlexibleClient 组件
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.genexus.android.ads.google.GoogleMobileAdsProvider$AdsViewController
+variants:
+  standard:
+    sources:
+      com.genexus.android:GoogleMobileAds:
+      - 2.6.8
+    allOf:
+    - class:com.genexus.android.ads.google.GoogleMobileAdsModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/genexus/android/ads/google/GoogleMobileAdsModule;->initialize(Landroid/content/Context;)V

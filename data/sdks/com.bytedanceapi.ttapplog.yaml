@@ -1,0 +1,25 @@
+id: com.bytedanceapi.ttapplog
+name: ByteDance AppLog
+category: analytics
+icon: icon/bytedance.svg
+website: https://open.bytedance.com/
+i18n:
+  en:
+    company: ByteDance
+    description: TTSDK of Bytedance
+  zh-CN:
+    company: 字节跳动
+    description: 字节跳动 TTSDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.pandora.applog.AppLogEngine
+variants:
+  standard:
+    sources:
+      com.bytedanceapi:ttapplog:
+      - 1.4.0.3
+      com.bytedanceapi:ttsdk-ttapplog:
+      - 1.17.100.3
+    allOf:
+    - class:com.pandora.applog.AppLogEngineManager

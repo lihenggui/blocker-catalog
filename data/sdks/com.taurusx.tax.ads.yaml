@@ -1,0 +1,44 @@
+id: com.taurusx.tax.ads
+name: TaurusX Ads
+category: advertising
+v2RuleId: 507
+components:
+  com.taurusx.tax.core.TaurusXProvider: null
+  com.taurusx.tax.mraid.MraidBrowser: null
+  com.taurusx.tax.mraid.MraidVideoPlayerActivity: null
+  com.taurusx.tax.ui.AppOpenAdActivity: null
+  com.taurusx.tax.ui.AppOpenNativeAdActivity: null
+  com.taurusx.tax.ui.TaurusxH5Activity: null
+  com.taurusx.tax.ui.TaxVideoActivity: null
+  com.taurusx.tax.ui.TaxVideoListActivity: null
+  com.taurusx.tax.ui.TaxWebViewActivity: null
+  com.taurusx.tax.utils.webview.TaxBrowserActivity: null
+variants:
+  standard:
+    sources:
+      com.taurusx.tax:ads:
+      - 1.12.2
+      - 1.12.3
+      - 1.13.1
+      - 1.14.1
+      - 1.15.2
+      - 1.16.1
+      - 1.16.2
+      - 1.16.3
+      - 1.16.4
+      - 1.17.1
+      - 1.17.2
+      - 1.17.3
+      - 1.18.1
+      - 1.18.2
+      - 1.18.3
+      - 1.18.4
+      - 1.18.6
+      - 1.18.7
+      - 1.19.1
+      - 1.20.1
+    allOf:
+    - class:com.taurusx.tax.api.TaurusXAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/taurusx/tax/api/TaurusXAds;->init(Landroid/content/Context;Ljava/lang/String;)V

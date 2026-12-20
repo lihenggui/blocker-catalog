@@ -1,0 +1,26 @@
+id: com.fsryan.tools.logging.android.urbanairship
+name: FSRyan Urban Airship Logging
+category: logging
+website: https://github.com/ryansgot/logging
+i18n:
+  en:
+    description: Logging for Analytics events and Developer events on Dalvik or ART with Urban Airship
+      destinations
+  zh-CN:
+    description: 用于在 Dalvik 或 ART 上记录分析事件与开发者事件并上报至 Urban Airship 的日志库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.fsryan.tools.logging.android.urbanairship.UrbanAirshipEventLogger
+variants:
+  standard:
+    sources:
+      com.fsryan.tools:logging-android-urbanairship:
+      - 0.4.2
+      com.fsryan.tools:logging-android-urbanairship-debug:
+      - 0.4.0
+    allOf:
+    - class:com.fsryan.tools.logging.android.urbanairship.FSUrbanAirshipUtil
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/fsryan/tools/logging/android/urbanairship/UrbanAirshipEventLogger;->initialize(Landroid/content/Context;)V

@@ -1,0 +1,28 @@
+id: com.webengage.we.personalization
+name: WebEngage Personalization
+category: marketing
+icon: icon/webengage.svg
+website: https://www.webengage.com
+i18n:
+  en:
+    company: WebEngage
+    description: WebEngage Personalization SDK for delivering real-time personalized in-app banners and
+      UI content.
+  zh-CN:
+    company: WebEngage
+    description: WebEngage 个性化营销 SDK，用于在应用内实时展示个性化横幅与定制内容。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.personalization.data.WECampaignData
+  - class:com.webengage.personalization.g
+variants:
+  standard:
+    sources:
+      com.webengage:we-personalization:
+      - 1.3.0
+    allOf:
+    - class:com.webengage.personalization.WEPersonalization
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/webengage/personalization/WEPersonalization;->init()V

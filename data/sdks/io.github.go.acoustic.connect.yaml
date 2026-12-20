@@ -1,0 +1,26 @@
+id: io.github.go.acoustic.connect
+name: Acoustic Connect
+category: analytics
+icon: icon/acoustic.svg
+website: https://github.com/go-acoustic/Android_Maven
+i18n:
+  en:
+    company: Acoustic
+    description: Acoustic Connect core behavioral analytics and event capture SDK for Android.
+  zh-CN:
+    company: Acoustic
+    description: Acoustic Connect Android 核心客户行为分析与事件采集 SDK。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.acoustic.connect.android.connectmod.util.ScreenUtil
+variants:
+  standard:
+    sources:
+      io.github.go-acoustic:connect:
+      - 10.4.48
+    allOf:
+    - class:com.acoustic.connect.android.connectmod.Connect
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/acoustic/connect/android/connectmod/Connect;->init(Landroid/app/Application;)V

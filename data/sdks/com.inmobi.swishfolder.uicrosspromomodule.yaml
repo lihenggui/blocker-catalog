@@ -1,0 +1,24 @@
+id: com.inmobi.swishfolder.uicrosspromomodule
+name: Swish Cross Promo
+category: advertising
+icon: icon/inmobi.svg
+website: https://www.inmobi.com
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Swish Folder UI module for serving cross-promotion ad placements across partner
+      apps.
+  zh-CN:
+    company: InMobi
+    description: InMobi Swish Folder 交叉推广界面模块，用于在合作应用间展示交叉推广广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.inmobi.uicrosspromomodule.CrossPromoFragment
+variants:
+  standard:
+    sources:
+      com.inmobi.swishfolder:uiCrossPromoModule:
+      - 1.9.0.1
+    allOf:
+    - class:com.inmobi.uicrosspromomodule.CrossPromo

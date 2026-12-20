@@ -1,0 +1,25 @@
+id: com.mobilefuse.sdk.mobilefuse.sdk.vast
+name: MobileFuse VAST
+category: advertising
+website: https://developers.mobilefuse.com/
+i18n:
+  en:
+    company: MobileFuse
+    description: MobileFuse Android SDK - Vast
+  zh-CN:
+    company: MobileFuse
+    description: MobileFuse Android SDK - Vast 模块
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mobilefuse.sdk.vast.VastAdRenderer
+variants:
+  standard:
+    sources:
+      com.mobilefuse.sdk:mobilefuse-sdk-vast:
+      - 1.9.2
+    allOf:
+    - class:com.mobilefuse.sdk.vast.VastAdRenderer
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/mobilefuse/sdk/vast/VastAdRenderer;-><init>(Landroid/content/Context;Lcom/mobilefuse/sdk/AdRendererConfig;Lcom/mobilefuse/sdk/AdRendererListener;)V

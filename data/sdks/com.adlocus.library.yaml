@@ -1,0 +1,18 @@
+id: com.adlocus.library
+name: AdLocus
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adlocus.getlocus.cpsdk.old.g
+v2RuleId: 368
+variants:
+  standard:
+    sources:
+      com.adlocus:library:
+      - 3.9.13
+    allOf:
+    - class:com.adlocus.getlocus.cpsdk.main.GetLocusADService
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/adlocus/getlocus/cpsdk/main/GetLocusReceiverService;->onStartCommand(Landroid/content/Intent;II)I

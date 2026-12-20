@@ -1,0 +1,14 @@
+id: com.segment.analytics.kotlin.destinations.amplitude
+name: Segment Amplitude Destination
+category: analytics
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:amplitude:
+      - 1.6.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.amplitude.AmplitudeSession
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/amplitude/AmplitudeSession;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

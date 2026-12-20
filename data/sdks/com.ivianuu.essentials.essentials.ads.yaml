@@ -1,0 +1,20 @@
+id: com.ivianuu.essentials.essentials.ads
+name: Essentials Ads
+category: advertising
+website: https://github.com/IVIanuu/essentials/
+i18n:
+  en:
+    description: Utilities for my apps
+  zh-CN:
+    description: 应用通用工具库
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.ivianuu.essentials.ads.AdBannerConfigKt$AdBanner$2$1
+variants:
+  standard:
+    sources:
+      com.ivianuu.essentials:essentials-ads:
+      - 0.0.1-dev1096
+    allOf:
+    - class:com.ivianuu.essentials.ads.AdBannerConfig

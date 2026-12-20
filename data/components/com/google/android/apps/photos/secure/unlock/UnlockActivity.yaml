@@ -1,0 +1,9 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Handles device-unlock gating by monitoring USER_PRESENT and SCREEN_OFF events, checking
+      caller identity, and dispatching a target Intent or fallback URI per unlock_mode.
+    disableEffect: Prevents launching protected actions that require unlocking the device first.
+  zh-CN:
+    description: 处理锁屏解锁流程，监听 USER_PRESENT 和 SCREEN_OFF 事件、校验调用方身份，并根据 unlock_mode 跳转至目标 Intent 或备用 URI。
+    disableEffect: 会导致需要先解锁设备才能继续的受保护跳转无法完成。

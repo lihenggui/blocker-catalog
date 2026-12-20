@@ -1,0 +1,23 @@
+id: com.truelayer.payments.core
+name: TrueLayer Payments
+category: payments
+website: https://github.com/TrueLayer/truelayer-android-sdk
+i18n:
+  en:
+    description: TrueLayer Android SDK for https://truelayer.com
+  zh-CN:
+    description: 面向 https://truelayer.com 的 TrueLayer Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.truelayer.payments.core.network.mandates.api.MandatesApiImpl
+variants:
+  standard:
+    sources:
+      com.truelayer.payments:core:
+      - 3.9.1
+    allOf:
+    - class:com.truelayer.payments.core.TrueLayerCore
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/truelayer/payments/core/TrueLayerCore$Companion;->init(Landroid/content/Context;Lcom/truelayer/payments/analytics/TrueLayerAnalytics;Lcom/truelayer/payments/core/domain/configuration/TrueLayerConfiguration;)Lcom/truelayer/payments/core/domain/utils/Outcome;

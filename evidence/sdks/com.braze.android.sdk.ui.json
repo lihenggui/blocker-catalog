@@ -1,0 +1,350 @@
+{
+  "groups": [
+    {
+      "module": "com.braze:android-sdk-ui",
+      "namespace": "com.braze.ui",
+      "declarations": [
+        "class:com.braze.ui.inappmessage.BrazeInAppMessageManager",
+        "instance:Lcom/braze/BrazeActivityLifecycleCallbackListener;->registerOnApplication(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.braze.ui.BrazeWebViewActivity",
+        "component:activity:com.braze.ui.activities.BrazeFeedActivity",
+        "component:activity:com.braze.ui.activities.ContentCardsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.braze.ui.widget.BaseCardView": "0ccddf74764b6fe47cb9a753877fe63b8647f2e6e851d67f9e6aebd1c83f525e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+              "Lcom/braze/models/cards/Card;->logClick()Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "36.0.0": "99ba86721ea1cc01e898afc6d5aed77f5105c1d8492381689763e12fec96c4e3"
+      }
+    },
+    {
+      "module": "com.braze:android-sdk-ui",
+      "namespace": "com.braze.ui",
+      "declarations": [
+        "class:com.braze.ui.inappmessage.BrazeInAppMessageManager",
+        "instance:Lcom/braze/BrazeActivityLifecycleCallbackListener;->registerOnApplication(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.braze.ui.BrazeWebViewActivity",
+        "component:activity:com.braze.ui.activities.ContentCardsActivity"
+      ],
+      "versions": {
+        "39.0.0": "263c6bf5838d340032538b146dea03be36b618b3e0b7a60a1dee308fc787a66c",
+        "40.0.0": "f252d301ab0ceaaf60bda285c3100ea447b7208929c5dfdf232b855e8f079b22",
+        "40.0.1": "f252d301ab0ceaaf60bda285c3100ea447b7208929c5dfdf232b855e8f079b22",
+        "40.0.2": "ce8ff1332de81aa962c268bfd590b0db9af90223dee9ad09cd63bcdd2128c3d6",
+        "40.1.0": "1f6a24749d62771d2a28f3ccde6f027a2e7f8e10c1c51447cc7e16f28ff24bbd",
+        "40.1.1": "1f6a24749d62771d2a28f3ccde6f027a2e7f8e10c1c51447cc7e16f28ff24bbd",
+        "40.2.0": "4f57a07ed57b1be4804d2b8f537ec98a488b85232be83e9efec4b45a4b0db96c",
+        "41.0.0": "4f57a07ed57b1be4804d2b8f537ec98a488b85232be83e9efec4b45a4b0db96c",
+        "41.1.0": "4f57a07ed57b1be4804d2b8f537ec98a488b85232be83e9efec4b45a4b0db96c",
+        "41.1.1": "4f57a07ed57b1be4804d2b8f537ec98a488b85232be83e9efec4b45a4b0db96c",
+        "42.0.0": "2c2df35fc16745ef82cf7266a8ba3aa9b48c3dc6ad679b87ac54403841e4643c",
+        "42.1.0": "185f65ade0c9832fb0a4701d38361d07951f8c9d87068b33f4005e2ae944ca9b",
+        "42.2.0": "bb7e26df4d5fb1cfd91df542616b3826b400417c452db2a6716455b616b28fc5",
+        "42.3.0": "65901e67b78e24d1848ee25d60148f777e25b200d9732b416e0b17bfc3e968e0",
+        "42.3.1": "364196cec87369e4e9a7cfda14384547a712d4b48b5faea33c9521bb423993f2",
+        "43.0.0": "d5376b695f438d29be54ffd3a12b0e5352506bcb5de0d75fd91af500d43fb8e5",
+        "43.1.0": "1bb542497eb3be1af345d87a51112dee22372b36959ba4fdd92be2aa8ef2f69e",
+        "43.1.1": "c48725c542d9ddb5cdd1dacbc863fc7ae38d30d2e12ca1ebe103f27e1613744d",
+        "43.2.0": "f4248569873b4405494431b003846086e3294102406498a78d879724aeb817a3",
+        "44.0.0": "e0b70510fdfa11d2a63f7ae846bc8e03173126d801a5935e6c2b544881f31c08"
+      },
+      "behaviorByVersion": {
+        "39.0.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "edf4c470d98c382f3823758cd71dfb6142289312d7f7cc7da07810541c473fcd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "40.0.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "edf4c470d98c382f3823758cd71dfb6142289312d7f7cc7da07810541c473fcd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "40.0.1": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "edf4c470d98c382f3823758cd71dfb6142289312d7f7cc7da07810541c473fcd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "40.0.2": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "40.1.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "40.1.1": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "40.2.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "41.0.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "41.1.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "41.1.1": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "84e1b3daf5fec5ce638f32cbebb54d11b3d302da5265b326b9164b06f264f785"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "42.0.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "3236d4dc0255033d423d60813097b202dfac0f995190d26b708f0cea38bc065e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "42.1.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "3236d4dc0255033d423d60813097b202dfac0f995190d26b708f0cea38bc065e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "42.2.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "3236d4dc0255033d423d60813097b202dfac0f995190d26b708f0cea38bc065e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "42.3.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "7975320afce394e6f2e294c4fe110bd258191a042ec792f79cce1de43b1f257a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "42.3.1": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "7975320afce394e6f2e294c4fe110bd258191a042ec792f79cce1de43b1f257a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "43.0.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "7975320afce394e6f2e294c4fe110bd258191a042ec792f79cce1de43b1f257a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "43.1.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "fe68da59c899cd8a2459ba71a451f9377abec50236db6e8a2bc2978487f01c41"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "43.1.1": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "fe68da59c899cd8a2459ba71a451f9377abec50236db6e8a2bc2978487f01c41"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "43.2.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "fe68da59c899cd8a2459ba71a451f9377abec50236db6e8a2bc2978487f01c41"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        },
+        "44.0.0": {
+          "classes": {
+            "com.braze.ui.widget.BaseCardView": "fe68da59c899cd8a2459ba71a451f9377abec50236db6e8a2bc2978487f01c41"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/braze/ui/widget/BaseCardView;->handleCardClick(Landroid/content/Context;Lcom/braze/models/cards/Card;Lcom/braze/ui/actions/IAction;)V",
+                "Lcom/braze/models/cards/Card;->logClick()Z"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

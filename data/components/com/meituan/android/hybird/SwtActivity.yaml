@@ -1,0 +1,11 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Runs in the pushchannelj process as a UI-less exported activity that reads from_package
+      from intent extras, checks privacy state via HadesUtils.hasPrivacy, invokes HadesReceiver, and finishes
+      immediately.
+    disableEffect: Cross-package wake or push-channel trampoline handling in the pushchannelj process
+      via HadesReceiver will be prevented.
+  zh-CN:
+    description: 在 pushchannelj 进程中作为无界面的导出页面运行，读取 Intent 中的 from_package 参数，检查隐私状态并调用 HadesReceiver 后立即关闭。
+    disableEffect: pushchannelj 进程中经由 HadesReceiver 触发的跨包拉起或推送通道中转处理将被阻止。

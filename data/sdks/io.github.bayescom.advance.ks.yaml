@@ -1,0 +1,25 @@
+id: io.github.bayescom.advance.ks
+name: Advance KS Adapter
+category: advertising
+website: https://github.com/bayescom/EasyAds-Android
+i18n:
+  en:
+    company: Bayescom
+    description: Kuaishou Alliance ad network adapter for the Bayescom Advance Android mediation SDK.
+  zh-CN:
+    company: 倍业科技
+    description: 倍业科技 Advance Android 聚合广告 SDK 的快手联盟广告渠道适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.ks.KSRenderFeedAdapter
+variants:
+  standard:
+    sources:
+      io.github.bayescom:advance-ks:
+      - 5.1.6_3376_core
+    allOf:
+    - class:com.advance.supplier.ks.AdvanceKSManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/advance/supplier/ks/KSUtil;->initAD(Lcom/advance/BaseParallelAdapter;Lcom/advance/itf/AdvanceADNInitResult;)V

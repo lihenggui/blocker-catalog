@@ -1,0 +1,25 @@
+id: com.adjust.sdk.adjust.android.meta.referrer
+name: Adjust Meta Referrer
+category: attribution
+icon: icon/adjust.svg
+website: https://www.adjust.com
+i18n:
+  en:
+    company: Adjust
+    description: Adjust plugin reading Meta install referrer data for Facebook and Instagram campaign
+      attribution.
+  zh-CN:
+    company: Adjust
+    description: Adjust Meta 安装来源插件，用于读取 Meta 推广渠道的安装归因信息。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adjust.sdk.meta.MetaReferrerClient
+v2RuleId: 82
+variants:
+  standard:
+    sources:
+      com.adjust.sdk:adjust-android-meta-referrer:
+      - 5.4.1
+    allOf:
+    - class:com.adjust.sdk.meta.AdjustMetaReferrer

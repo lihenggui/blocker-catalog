@@ -1,0 +1,28 @@
+id: io.github.maticooads.maticoo.adapter.tradplus
+name: Maticoo TradPlus Mediation Adapter
+category: advertising
+website: https://github.com/maticooads/maticooads-android-sdk
+i18n:
+  en:
+    company: zMaticoo
+    description: TradPlus mediation adapter for integrating the zMaticoo Android advertising SDK.
+  zh-CN:
+    company: zMaticoo
+    description: 用于将 zMaticoo Android 广告 SDK 接入 TradPlus 聚合的适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.maticoo.sdk.mediation.tradplus.BannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.maticoo.sdk.mediation.tradplus.InterstitialAdapter
+variants:
+  standard:
+    sources:
+      io.github.maticooads:maticoo-adapter-tradplus:
+      - 1.0.4
+    allOf:
+    - class:com.maticoo.sdk.mediation.tradplus.NativeAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/maticoo/sdk/mediation/tradplus/ZMaticooInitManager;->init(Ljava/util/Map;Lcom/maticoo/sdk/core/InitCallback;)V

@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:mobilefuse-adapter",
+      "namespace": "org.bidon.mobilefuse",
+      "declarations": [
+        "class:org.bidon.mobilefuse.MobileFuseAdapter",
+        "instance:Lorg/bidon/mobilefuse/MobileFuseAdapter;->init(Landroid/content/Context;Lorg/bidon/mobilefuse/MobileFuseParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.mobilefuse.impl.MobileFuseBannerImpl": "72eb3934daf502a239e7b117c6c3b992e0eebd70d4a4f793afe98d4ceaf8b361"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/mobilefuse/impl/MobileFuseBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/mobilefuse/impl/MobileFuseBannerImpl;->load(Lorg/bidon/mobilefuse/impl/MobileFuseBannerAuctionParams;)V",
+              "Lcom/mobilefuse/sdk/MobileFuseBannerAd;->loadAdFromBiddingToken(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.12.0.0": "e7a98558ba458a12150eb9bbf04213b60b988f40386133e6cdc732d94c86838a"
+      }
+    }
+  ]
+}

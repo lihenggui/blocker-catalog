@@ -1,0 +1,32 @@
+id: com.unity3d.ads.mediation.smaato.adapter
+name: ironSource Smaato Adapter
+category: ads-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Smaato adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 平台 Unity LevelPlay 的 Smaato 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.smaato.banner.SmaatoBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.smaato.interstitial.SmaatoInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.smaato.rewardedvideo.SmaatoRewardedVideoAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:smaato-adapter:
+      - 4.3.14
+    allOf:
+    - class:com.ironsource.adapters.smaato.SmaatoAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/smaato/SmaatoAdapter;->initSDK(Ljava/lang/String;)V

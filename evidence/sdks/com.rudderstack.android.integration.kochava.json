@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.android.integration:kochava",
+      "namespace": "com.rudderstack.android.integrations.kochava",
+      "declarations": [
+        "class:com.rudderstack.android.integrations.kochava.KochavaIntegrationFactory"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integrations.kochava.KochavaIntegrationFactory": "40db0697441c0ad94159b34673235a2edd08dddf7bf3e2fec3a13721e3f27686"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/rudderstack/android/integrations/kochava/KochavaIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/kochava/base/Tracker;->sendEvent(Lcom/kochava/base/Tracker$Event;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integrations/kochava/KochavaIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/kochava/base/Tracker;->sendEvent(Lcom/kochava/base/Tracker$Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "c358507fe76344a13b7a5ef21834fe59409175bb9f81072f7760a1b0537d12d0"
+      }
+    }
+  ]
+}

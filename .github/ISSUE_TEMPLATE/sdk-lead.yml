@@ -1,0 +1,45 @@
+name: SDK lead
+description: Report an untracked third-party Android SDK discovered in an app so it can be analyzed from its official AAR.
+title: "[SDK lead] "
+labels: ["sdk-lead"]
+body:
+  - type: input
+    id: sdk_name
+    attributes:
+      label: SDK name
+      placeholder: Example Ads SDK
+    validations:
+      required: true
+  - type: input
+    id: maven_coord
+    attributes:
+      label: Maven coordinate (if known)
+      placeholder: com.example:ads-sdk:1.2.3
+  - type: textarea
+    id: packages
+    attributes:
+      label: Observed package prefix(es) or classes
+      placeholder: |
+        com.example.ads
+        com.example.ads.AdInitProvider
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Expected Blocker scope category
+      options:
+        - Advertising / ad mediation / ad measurement
+        - Analytics / tracking / attribution / session replay / fingerprinting
+        - Push messaging
+        - Crash reporting
+        - Geofencing / proximity / background location
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Where was it observed?
+      description: App package/version and any manifest components or startup clues observed.
+    validations:
+      required: false

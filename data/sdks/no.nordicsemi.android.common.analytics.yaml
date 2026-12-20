@@ -1,0 +1,26 @@
+id: no.nordicsemi.android.common.analytics
+name: Nordic Analytics
+category: analytics
+icon: icon/nordic-semiconductor.svg
+website: https://github.com/NordicPlayground/Android-Common-Libraries
+i18n:
+  en:
+    company: Nordic Semiconductor
+    description: Nordic Android Common Libraries
+  zh-CN:
+    company: Nordic Semiconductor
+    description: Nordic Android 通用依赖库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:no.nordicsemi.android.common.analytics.NordicAnalytics$logEvent$1
+variants:
+  standard:
+    sources:
+      no.nordicsemi.android.common:analytics:
+      - 2.4.0
+    allOf:
+    - class:no.nordicsemi.android.common.analytics.NordicAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lno/nordicsemi/android/common/analytics/NordicAnalytics;-><init>(Landroid/content/Context;Lno/nordicsemi/android/common/analytics/repository/AnalyticsPermissionRepository;)V

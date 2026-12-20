@@ -1,0 +1,22 @@
+id: io.github.airwallex.airtracker
+name: AirTracker
+category: analytics
+icon: icon/airwallex.svg
+website: https://www.airwallex.com/
+i18n:
+  en:
+    company: Airwallex
+    description: Airwallex Analytics Android SDK
+  zh-CN:
+    company: Airwallex
+    description: Airwallex 统计分析 Android SDK
+variants:
+  standard:
+    sources:
+      io.github.airwallex:AirTracker:
+      - 1.0.3
+    allOf:
+    - class:com.airwallex.airtracker.Tracker
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/airwallex/airtracker/Tracker;-><init>(Lcom/airwallex/airtracker/Config;Landroid/content/Context;)V

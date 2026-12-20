@@ -1,0 +1,100 @@
+id: com.tencent.tpns.oppo
+name: OPPO Push
+category: push-notifications
+icon: icon/tencent-cloud.svg
+website: https://cloud.tencent.com/product/tpns
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Push Notification Service (TPNS) vendor channel plugin for delivering push notifications
+      via OPPO Push.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯移动推送（TPNS）厂商通道插件，用于通过 OPPO 推送通道下发消息通知。
+additionalPackages:
+- com.heytap.msp.push
+- com.heytap.msp.push.service
+v2RuleId: 36
+components:
+  com.heytap.msp.push.service.CompatibleDataMessageCallbackService: null
+  com.heytap.msp.push.service.DataMessageCallbackService: null
+  com.heytap.msp.push.service.DataMessageReceivingService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: OPPO Push (Heytap MCS) service that receives incoming push data messages from the
+          ColorOS push channel.
+        disableEffect: May prevent the app from receiving OPPO Push data messages.
+      zh-CN:
+        description: OPPO 推送（Heytap MCS）数据消息接收服务，用于接收来自 ColorOS 系统通道的推送数据消息。
+        disableEffect: 禁用后可能导致应用无法接收 OPPO 推送数据消息。
+variants:
+  heytap-manager:
+    sources:
+      com.tencent.tpns:oppo:
+      - 1.4.4.12-release
+      com.umeng.umsdk:oppo-push:
+      - 3.7.1
+      - 4.3.1
+    allOf:
+    - class:com.heytap.mcssdk.PushService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/heytap/msp/push/HeytapPushManager;->init(Landroid/content/Context;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/heytap/msp/push/HeytapPushManager;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/heytap/msp/push/callback/ICallBackResultService;)V
+    - route: explicit
+      entryPoint: method:Lcom/heytap/msp/push/HeytapPushManager;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/heytap/msp/push/callback/ICallBackResultService;)V
+  initialize:
+    sources:
+      com.umeng.umsdk:oppo-push:
+      - 3.5.3
+    allOf:
+    - class:com.heytap.mcssdk.PushService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->init(Landroid/content/Context;Z)Lcom/heytap/mcssdk/PushService;
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/heytap/msp/push/callback/ICallBackResultService;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/heytap/msp/push/callback/ICallBackResultService;)V
+  initialize-active:
+    sources:
+      com.umeng.umsdk:oppo-push:
+      - 3.7.1
+      - 4.3.1
+    allOf:
+    - class:com.heytap.mcssdk.PushService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->active(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->init(Landroid/content/Context;Z)Lcom/heytap/mcssdk/PushService;
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->innerInit(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/heytap/msp/push/callback/ICallBackResultService;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/mcssdk/PushService;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/heytap/msp/push/callback/ICallBackResultService;)V
+  standard:
+    sources:
+      com.tencent.tpns:oppo:
+      - 1.4.3.7-release
+      - 1.4.3.8-release
+      - 1.4.3.9-release
+      - 1.4.4.1-release
+      - 1.4.4.10-release
+      - 1.4.4.11-release
+      - 1.4.4.12-release
+      - 1.4.4.2-release
+      - 1.4.4.3-release
+      - 1.4.4.4-release
+      - 1.4.4.5-release
+      - 1.4.4.6-release
+      - 1.4.4.7-release
+      - 1.4.4.8-release
+      - 1.4.4.9-release
+      com.umeng.umsdk:oppo-push:
+      - 3.5.3
+    allOf:
+    - class:com.heytap.mcssdk.PushService

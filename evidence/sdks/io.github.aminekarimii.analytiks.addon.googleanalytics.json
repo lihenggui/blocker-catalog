@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.aminekarimii:analytiks-addon-googleanalytics",
+      "namespace": "com.analytiks.addon.googleanalytics",
+      "declarations": [
+        "class:com.analytiks.addon.googleanalytics.GoogleAnalyticsClient",
+        "instance:Lcom/analytiks/addon/googleanalytics/GoogleAnalyticsClient;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.analytiks.addon.googleanalytics.GoogleAnalyticsClient": "b88b63ba73710f461a2850a03aa94cbb5c82e87139799a478ced1e41a6fafdd8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/analytiks/addon/googleanalytics/GoogleAnalyticsClient;->logEvent(Ljava/lang/String;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "858d5c015be66f4f13871456796659283547be789f2339c6b17aaf3d2996bbf0"
+      }
+    }
+  ]
+}

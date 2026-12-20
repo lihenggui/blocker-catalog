@@ -1,0 +1,24 @@
+id: com.google.ads.mediation.mytarget
+name: MyTarget Mediation
+category: advertising
+icon: icon/google-ads.svg
+website: https://developers.google.com/admob/android/mediation/mytarget
+i18n:
+  en:
+    company: Google
+    description: The MyTarget mediation adapter is a library that handles communication between the Google
+      Mobile Ads SDK and the MyTarget SDK.
+  zh-CN:
+    company: 谷歌
+    description: MyTarget 广告聚合适配器库，用于处理 Google Mobile Ads SDK 与 MyTarget SDK 之间的通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mytarget.MyTargetMediationAdapter
+variants:
+  standard:
+    sources:
+      com.google.ads.mediation:mytarget:
+      - 5.52.5.0
+    allOf:
+    - class:com.google.ads.mediation.mytarget.MyTargetMediationAdapter

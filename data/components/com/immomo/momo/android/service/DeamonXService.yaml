@@ -1,0 +1,11 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Keep-alive helper service in the :im process that exchanges deamonxservice.foreground
+      and xservice.foreground local broadcasts to maintain foreground daemon state for XServiceX.
+    disableEffect: Stops the foreground daemon helper service in the :im process without removing core
+      IM handling in XServiceX.
+  zh-CN:
+    description: 运行在 :im 进程中的保活辅助服务，通过 LocalBroadcastManager 收发 deamonxservice.foreground 与 xservice.foreground
+      广播以维持 XServiceX 的前台守护状态。
+    disableEffect: 停用 :im 进程中用于配合保活的前台守护辅助服务，不影响 XServiceX 本身的 IM 逻辑。

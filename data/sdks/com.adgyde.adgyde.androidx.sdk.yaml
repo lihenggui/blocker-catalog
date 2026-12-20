@@ -1,0 +1,30 @@
+id: com.adgyde.adgyde.androidx.sdk
+name: AdGyde
+category: analytics
+website: https://github.com/AdGyde/AdGydeAndroidSampleApp
+i18n:
+  en:
+    description: AdGyde Attribution and Analytics Android SDK with Android X Support.
+  zh-CN:
+    description: 支持 AndroidX 的 AdGyde 归因与分析 Android SDK。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adgyde.android.agi$aga
+  - class:com.adgyde.android.agq
+- kind: behavior-analytics
+  allOf:
+  - class:com.adgyde.android.AdGyde
+  - class:com.adgyde.android.age
+variants:
+  standard:
+    sources:
+      com.adgyde:adgyde-androidx-sdk:
+      - 4.1.12
+    allOf:
+    - class:com.adgyde.android.AdGyde
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adgyde/android/AdGyde;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/adgyde/android/AdGyde;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,0 +1,25 @@
+id: io.github.cms3102.ap.sdk
+name: Adappter AP SDK
+category: advertising
+website: https://github.com/cms3102/ApSdk
+components:
+  com.sinest.adappterap.presentation.EggBagActivity: null
+  com.sinest.adappterap.presentation.advertisement.custom.CustomAdActivity: null
+  com.sinest.adappterap.presentation.dialog.EggBagFullDialogActivity: null
+  com.sinest.adappterap.presentation.dialog.EggPointActivity: null
+  com.sinest.adappterap.presentation.dialog.EvolvedEggDialogActivity: null
+  com.sinest.adappterap.presentation.dialog.OpenEggActivity: null
+  com.sinest.adappterap.presentation.dialog.SeasonHelpActivity: null
+  com.sinest.adappterap.presentation.dialog.SeasonTicketActivity: null
+  com.sinest.adappterap.presentation.egg.EggBagActivity: null
+variants:
+  standard:
+    sources:
+      io.github.cms3102:ap-sdk:
+      - 0.3.7
+      - 0.4.3
+    allOf:
+    - class:com.sinest.adappterap.ApClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sinest/adappterap/ApClient;->initialize(Landroid/app/Activity;Ljava/lang/String;)V

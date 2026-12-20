@@ -1,0 +1,20 @@
+id: com.cooladata.android.android.sdk
+name: Cooladata Android SDK
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cooladata.android.CoolaDataTracker
+v2RuleId: 399
+variants:
+  standard:
+    sources:
+      com.cooladata.android:android-sdk:
+      - 2.4.2
+      com.cooladata.android:cooladata-sdk:
+      - '2.4'
+    allOf:
+    - class:com.cooladata.android.CoolaDataTracker
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/cooladata/android/CoolaDataTracker;->setup(Landroid/content/Context;Lcom/cooladata/android/CoolaDataTrackerOptions;)V

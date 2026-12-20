@@ -1,0 +1,26 @@
+id: org.bidon.bidon.sdk
+name: Bidon
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon open-source in-app ad mediation SDK for managing multi-network bidding and waterfall
+      ad auctions.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源应用内广告聚合 SDK，用于管理多广告网络的实时竞价与瀑布流竞拍。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:org.bidon.sdk.ads.interstitial.InterstitialAd
+variants:
+  standard:
+    sources:
+      org.bidon:bidon-sdk:
+      - 0.4.25-alpha.2
+    allOf:
+    - class:org.bidon.sdk.BidonSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/bidon/sdk/BidonSdk;->initialize(Landroid/content/Context;Ljava/lang/String;)V

@@ -1,0 +1,33 @@
+id: store.galaxy.samsung.installreferrer.samsung.galaxystore.install.referrer
+name: Samsung Galaxy Store Install Referrer
+category: attribution
+icon: icon/samsung.svg
+website: https://developer.samsung.com/galaxy-store/galaxy-store-developer-api/galaxy-store-install-referrer-api.html
+i18n:
+  en:
+    company: Samsung
+    description: Samsung Galaxy Store Install Referrer SDK for retrieving app install attribution details
+      from Galaxy Store.
+  zh-CN:
+    company: 三星
+    description: 三星应用商店安装来源归因 SDK，用于从 Galaxy Store 获取应用安装归因信息。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.samsung.android.sdk.sinstallreferrer.api.a$b$a
+variants:
+  explicit-connect:
+    sources:
+      store.galaxy.samsung.installreferrer:samsung_galaxystore_install_referrer:
+      - 4.0.0
+    allOf:
+    - class:com.samsung.android.sdk.sinstallreferrer.api.InstallReferrerClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/samsung/android/sdk/sinstallreferrer/api/InstallReferrerClient;->startConnection(Lcom/samsung/android/sdk/sinstallreferrer/api/InstallReferrerStateListener;)V
+  standard:
+    sources:
+      store.galaxy.samsung.installreferrer:samsung_galaxystore_install_referrer:
+      - 4.0.0
+    allOf:
+    - class:com.samsung.android.sdk.sinstallreferrer.api.InstallReferrerClient

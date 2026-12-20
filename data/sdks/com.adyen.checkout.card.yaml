@@ -1,0 +1,25 @@
+id: com.adyen.checkout.card
+name: Adyen Card
+category: payments
+icon: icon/adyen.svg
+website: https://github.com/Adyen/adyen-android
+i18n:
+  en:
+    company: Adyen
+    description: Adyen checkout Card component client for Adyen's Checkout API.
+  zh-CN:
+    company: Adyen
+    description: 用于 Adyen Checkout API 的 Adyen Checkout 银行卡组件客户端。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.card.internal.ui.DefaultCardDelegate$subscribeToDualBrandedAnalyticsEvents$$inlined$map$3$2
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:card:
+      - 5.12.0
+      com.adyen.checkout:card-base:
+      - 4.0.0-alpha02
+    allOf:
+    - class:com.adyen.checkout.card.CardComponent

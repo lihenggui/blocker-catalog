@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Exposes a main-process binder service that transfers live room data and last-frame bitmaps
+      via MemoryFile descriptors and finishes activities.
+    disableEffect: Breaks shared-memory room data and last-frame bitmap transfer between the main process
+      and the multi-process live broadcast process.
+  zh-CN:
+    description: 在主进程中提供跨进程服务，通过 MemoryFile 共享内存描述符传输直播间数据与尾帧位图并清理页面。
+    disableEffect: 会导致主进程与多进程直播间之间的房间数据及画面帧共享传输失效。

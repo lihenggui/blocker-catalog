@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.fancydsp:ad-jd",
+      "namespace": "com.ptg.jd",
+      "declarations": [
+        "class:com.ptg.jd.provider.JdProvider",
+        "instance:Lcom/ptg/jd/provider/JdProvider;->init(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ptg.jd.loader.JdBannerAdLoader": "0af9bad541b042e9c22a1cb90e00e2286e7e086397deb23563340b2ed4424fbe",
+          "com.ptg.jd.loader.JdFeedsAdLoader": "38889a6c49d96fe93e59ca0b0d3eb6512541e3e2ac61043007f1a1ef5a5846af"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ptg/jd/loader/JdBannerAdLoader;->loadBannerExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$NativeExpressAdListener;)V",
+              "Lcom/jd/ad/sdk/banner/JADBanner;->loadAd(Lcom/jd/ad/sdk/banner/JADBannerListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ptg/jd/loader/JdFeedsAdLoader;->loadNativeExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$NativeExpressAdListener;)V",
+              "Lcom/ptg/jd/adapter/FeedAdWrapper;->loadAd(Landroid/app/Activity;Lcom/ptg/adsdk/lib/provider/PtgAdNative$NativeExpressAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.2-r": "be08a95e57fe4e075d9ad81370eccab0ed4f6b6fed245c6ee49e6ea3805d1620"
+      }
+    }
+  ]
+}

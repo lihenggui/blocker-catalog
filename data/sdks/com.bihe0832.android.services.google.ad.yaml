@@ -1,0 +1,23 @@
+id: com.bihe0832.android.services.google.ad
+name: Google Mobile Ads Integration for Android
+category: advertising
+website: https://android.bihe0832.com/doc/
+i18n:
+  en:
+    description: Android APP Factory
+  zh-CN:
+    description: Android 应用工厂组件
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.bihe0832.android.services.google.ad.InterstitialAdManager
+variants:
+  standard:
+    sources:
+      com.bihe0832.android:services-google-ad:
+      - 6.16.11
+    allOf:
+    - class:com.bihe0832.android.services.google.ad.BannerADManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/bihe0832/android/services/google/ad/AAFGoogleAD;->initModule(Landroid/content/Context;)V

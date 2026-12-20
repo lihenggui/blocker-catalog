@@ -1,0 +1,82 @@
+id: im.arena.liveblog
+name: Arena Live Blog
+category: media
+website: https://github.com/stationfy/Arena-SDK-Android-source
+i18n:
+  en:
+    description: Integrate the live blog in real time into your Android client applications with speed
+      and efficiency.
+  zh-CN:
+    description: 将实时图文直播高效快速地集成到您的 Android 客户端应用中。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:im.arena.liveblog.LiveBlog$observePlayerVote$$inlined$observe$1
+- kind: behavior-analytics
+  allOf:
+  - class:im.arena.liveblog.LiveBlog$onItemClick$$inlined$let$lambda$1
+- kind: behavior-analytics
+  allOf:
+  - class:im.arena.liveblog.LiveBlogViewHolderPollCard
+components:
+  im.arena.liveblog.seeall.SeeAll: null
+variants:
+  standard:
+    sources:
+      im.arena:liveblog:
+      - 1.12.0
+      - 1.13.0
+      - 1.14.0
+      - 1.14.1
+      - 1.15.0
+      - 1.16.0
+    allOf:
+    - class:im.arena.liveblog.LiveBlog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;)V
+  standard-06b48b2385:
+    sources:
+      im.arena:liveblog:
+      - 1.29.0
+      - 1.30.0
+    allOf:
+    - class:im.arena.liveblog.LiveBlog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V
+  standard-0d3608fc64:
+    sources:
+      im.arena:liveblog:
+      - 1.18.0
+      - 1.19.0
+    allOf:
+    - class:im.arena.liveblog.LiveBlog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;Lim/arena/commons/LogLevel;Lim/arena/realtimedata/Environment;)V
+  standard-6f1d3d5545:
+    sources:
+      im.arena:liveblog:
+      - 1.17.0
+      - 1.20.0
+      - 1.21.0
+      - 1.22.0
+      - 1.23.0
+    allOf:
+    - class:im.arena.liveblog.LiveBlog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/app/Application;Lim/arena/realtimedata/Environment;)V
+  standard-e41aed147d:
+    sources:
+      im.arena:liveblog:
+      - 1.24.0
+      - 1.25.0
+      - 1.26.0
+      - 1.28.0
+    allOf:
+    - class:im.arena.liveblog.LiveBlog
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/liveblog/LiveBlog$Companion;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

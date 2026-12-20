@@ -1,0 +1,19 @@
+id: io.github.chenyzh.heretobase
+name: Hereto Base
+category: utilities
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hereto.library.base.EventManager
+components:
+  com.hereto.library.base.HeretoWebViewActivity: null
+variants:
+  standard:
+    sources:
+      io.github.chenyzh:HeretoBase:
+      - 1.1.0.2
+    allOf:
+    - class:com.hereto.library.base.HeretoUtils
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hereto/library/base/ContextProvider;->init(Landroid/content/Context;Ljava/lang/String;)V

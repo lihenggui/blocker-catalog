@@ -1,0 +1,31 @@
+id: com.jdroidframework.jdroid.android.google.gcm
+name: JDroid GCM
+category: push-notifications
+website: http://www.jdroidframework.com
+i18n:
+  en:
+    description: Jdroid dependency project for Google GCM
+  zh-CN:
+    description: Google GCM 的 Jdroid 依赖项目
+components:
+  com.jdroid.android.google.gcm.DefaultGcmListenerService: null
+  com.jdroid.android.google.gcm.GcmBroadcastReceiver: null
+  com.jdroid.android.google.gcm.GcmRegistrationService: null
+  com.jdroid.android.google.gcm.GcmService: null
+  com.jdroid.android.google.gcm.LocaleChangedReceiver: null
+variants:
+  standard:
+    sources:
+      com.jdroidframework:jdroid-android-google-gcm:
+      - 0.10.0
+      - 0.10.1
+      - 0.8.0
+      - 0.9.0
+      - 0.9.1
+      - 0.9.2
+      - 0.9.3
+      - 0.9.4
+      - 0.9.5
+      - 0.9.6
+    allOf:
+    - class:com.jdroid.android.google.gcm.AbstractGcmMessageResolver

@@ -1,0 +1,43 @@
+id: com.streethawk.growth
+name: StreetHawk Growth
+category: marketing
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.streethawk.library.growth.Register
+v2RuleId: 486
+components:
+  com.streethawk.library.growth.Register: null
+variants:
+  standard:
+    sources:
+      com.streethawk.phonegap:growth:
+      - 1.8.5
+      com.streethawk:growth:
+      - 1.7.10
+      - 1.7.12
+      - 1.7.13
+      - 1.7.14
+      - 1.7.15
+      - 1.7.5
+      - 1.7.8
+      - 1.7.9
+      - 1.8.0
+      - 1.8.1
+      - 1.8.10
+      - 1.8.2
+      - 1.8.3
+      - 1.8.4
+      - 1.8.5
+      - 1.8.6
+      - 1.8.7
+      - 1.8.8
+      - 1.8.9
+      - 1.8.9.3-SNAPSHOT-PHONEGAP
+    allOf:
+    - class:com.streethawk.library.growth.Growth
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/streethawk/library/growth/Register;->registerStreetHawkGrowth()V
+    - route: deferred
+      entryPoint: method:Lcom/streethawk/library/growth/Growth;->getInstance(Landroid/app/Activity;)Lcom/streethawk/library/growth/Growth;

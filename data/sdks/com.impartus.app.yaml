@@ -1,0 +1,26 @@
+id: com.impartus.app
+name: Impartus Lecture Capture
+category: video-conferencing
+website: https://www.impartus.com
+i18n:
+  en:
+    company: Impartus
+    description: Impartus mobile SDK module for embedding lecture capture, recorded classroom playback,
+      and learning content.
+  zh-CN:
+    company: Impartus
+    description: Impartus 教育视频平台 SDK 模块，用于在应用中嵌入课程录制回放与教学内容。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.impartus.lecturecapturelib.activities.HomeActivity
+variants:
+  standard:
+    sources:
+      com.impartus:app:
+      - 2.0.16
+    allOf:
+    - class:com.impartus.lecturecapturelib.vcnative.VCManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/impartus/lecturecapturelib/app/AppController;->initLibrary(Landroid/app/Application;)V

@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "io.github.beesads:adapter-tradplus",
+      "namespace": "com.beesads.mediation.adapters.tradplus",
+      "declarations": [
+        "class:com.beesads.mediation.adapters.tradplus.BannerAdapter"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beesads.mediation.adapters.tradplus.InterstitialAdapter": "c12827090ad9fcaa0ea2f105872aab988384b8455c01f36b658462df767ceb90",
+          "com.beesads.mediation.adapters.tradplus.RewardAdapter": "ac6a5490ce4306a78f5de4b008c7e16fc37a3ddafd4f739bc842b56093c19ebd"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/beesads/mediation/adapters/tradplus/InterstitialAdapter;->showAd()V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerInterstitialAd;->show(Landroid/app/Activity;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/beesads/mediation/adapters/tradplus/RewardAdapter;->showAd()V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->show(Landroid/app/Activity;Lcom/google/android/gms/ads/OnUserEarnedRewardListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "4e52af57e4530f106ad90473e3e8df8f4775a763de764f2f28705506794a7b5d"
+      }
+    }
+  ]
+}

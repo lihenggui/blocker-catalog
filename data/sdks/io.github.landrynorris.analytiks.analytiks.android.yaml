@@ -1,0 +1,22 @@
+id: io.github.landrynorris.analytiks.analytiks.android
+name: Analytiks
+category: analytics
+website: https://github.com/LandryNorris/JniUtils
+i18n:
+  en:
+    description: Analytics logger for Koltin Multiplatform
+  zh-CN:
+    description: 面向 Kotlin Multiplatform 的统计分析日志库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.github.landrynorris.analytiks.Analytiks
+variants:
+  standard:
+    sources:
+      io.github.landrynorris.analytiks:analytiks-android:
+      - 0.1.0
+      io.github.landrynorris.analytiks:analytiks-android-debug:
+      - 0.1.0
+    allOf:
+    - class:io.github.landrynorris.analytiks.Analytiks

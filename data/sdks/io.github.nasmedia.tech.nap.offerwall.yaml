@@ -1,0 +1,44 @@
+id: io.github.nasmedia.tech.nap.offerwall
+name: NAP Offerwall
+category: offerwall
+v2RuleId: 508
+components:
+  com.nasmedia.nap.ui.activity.BenefitsReceivedActivity: null
+  com.nasmedia.nap.ui.activity.DetailActivity: null
+  com.nasmedia.nap.ui.activity.InAppBrowserActivity: null
+  com.nasmedia.nap.ui.activity.InappBrowserActivity: null
+  com.nasmedia.nap.ui.activity.NapActivity: null
+  com.nasmedia.nap.ui.activity.OfferwallListActivity: null
+  com.nasmedia.nap.ui.activity.RequestActivity: null
+  com.nasmedia.nap.ui.activity.WebViewActivity: null
+variants:
+  init:
+    sources:
+      io.github.nasmedia-tech:nap-offerwall:
+      - 0.1.6
+    allOf:
+    - class:com.nasmedia.nap.ui.activity.WebViewActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/nasmedia/nap/Nap;->init(Landroid/content/Context;IIILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/nasmedia/nap/NapSDK;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      io.github.nasmedia-tech:nap-offerwall:
+      - 0.0.1
+      - 0.0.17
+      - 0.0.2
+      - 0.0.20
+      - 0.0.21
+      - 0.0.28
+      - 0.0.34
+      - 0.1.0
+      - 0.1.1
+      - 0.1.2
+      - 0.1.3
+      - 0.1.4
+      - 0.1.5
+      - 0.1.6
+    allOf:
+    - class:com.nasmedia.nap.ui.activity.WebViewActivity

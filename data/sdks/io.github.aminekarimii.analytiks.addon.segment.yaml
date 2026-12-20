@@ -1,0 +1,23 @@
+id: io.github.aminekarimii.analytiks.addon.segment
+name: Analytiks Segment Integration
+category: analytics
+website: https://github.com/aminekarimii/analytiks
+i18n:
+  en:
+    description: Segment provider add-on for the Analytiks unified Android analytics library.
+  zh-CN:
+    description: Analytiks 统一 Android 分析库的 Segment 接入插件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analytiks.segment.SegmentAnalyticsClient
+variants:
+  standard:
+    sources:
+      io.github.aminekarimii:analytiks-addon-segment:
+      - 1.1.0
+    allOf:
+    - class:com.analytiks.segment.SegmentAnalyticsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analytiks/segment/SegmentAnalyticsClient;->initialize(Landroid/content/Context;)V

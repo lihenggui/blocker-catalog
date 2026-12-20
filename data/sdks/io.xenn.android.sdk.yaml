@@ -1,0 +1,29 @@
+id: io.xenn.android.sdk
+name: Xennio Android SDK
+category: analytics
+website: https://xenn.io
+i18n:
+  en:
+    company: Xenn.io
+    description: Xenn.io Customer Data Platform Android SDK for real-time behavior tracking, attribution,
+      and audience segmentation.
+  zh-CN:
+    company: Xenn.io
+    description: Xenn.io 客户数据平台 Android SDK，支持实时用户行为追踪、渠道归因与受众分群。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.xenn.android.event.SDKEventProcessorHandler
+- kind: behavior-analytics
+  allOf:
+  - class:io.xenn.android.event.EventProcessorHandler
+variants:
+  standard:
+    sources:
+      io.xenn:android-sdk:
+      - 3.2.12
+    allOf:
+    - class:io.xenn.android.Xennio
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/xenn/android/Xennio;->configure(Landroid/content/Context;Lio/xenn/android/common/XennConfig;)V

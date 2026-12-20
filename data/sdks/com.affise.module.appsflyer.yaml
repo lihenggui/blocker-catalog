@@ -1,0 +1,23 @@
+id: com.affise.module.appsflyer
+name: AppsFlyer Attribution Integration for Affise
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library AppsFlyer Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库 AppsFlyer 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.affise.attribution.module.appsflyer.usecase.AppsFlyerUseCaseImpl
+variants:
+  standard:
+    sources:
+      com.affise:module-appsflyer:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.appsflyer.usecase.AppsFlyerUseCase

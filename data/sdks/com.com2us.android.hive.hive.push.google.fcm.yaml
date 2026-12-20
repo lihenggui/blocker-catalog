@@ -1,0 +1,43 @@
+id: com.com2us.android.hive.hive.push.google.fcm
+name: Hive Google FCM Push
+category: push-notifications
+website: https://developers.hiveplatform.ai/
+i18n:
+  en:
+    company: Com2uS
+    description: Hive SDK provides various functions required to serve mobile games to global users.
+  zh-CN:
+    company: Com2uS
+    description: Hive SDK 提供面向全球用户运营移动游戏所需的多种功能。
+components:
+  com.hive.push.google.fcm.MessagingService: null
+variants:
+  standard:
+    sources:
+      com.com2us.android.hive:hive-push-google-fcm:
+      - 25.2.2
+      - 25.8.2
+      - 25.9.0
+      - 26.0.0
+      - 26.0.1
+      - 26.1.0
+      - 26.1.2
+      - 26.1.3
+      - 26.1.4
+      - 26.2.0
+      - 26.3.0
+      - 26.3.1
+      - 26.3.2
+      - 26.3.3
+      - 26.3.4
+      - 26.3.5
+      - 26.3.6
+      - 26.4.0
+      - 26.5.0
+      - 26.6.0
+      - 26.7.0
+    allOf:
+    - class:com.hive.push.google.fcm.Fcm
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.hive.push.google.fcm.GoogleFcmInitializer

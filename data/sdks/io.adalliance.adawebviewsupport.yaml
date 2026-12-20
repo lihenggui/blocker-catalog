@@ -1,0 +1,18 @@
+id: io.adalliance.adawebviewsupport
+name: AdA WebView Support
+category: advertising
+i18n:
+  en:
+    description: Ads from adalliance for android
+  zh-CN:
+    description: 面向 Android 的 adalliance 广告库
+variants:
+  standard:
+    sources:
+      io.adalliance:adawebviewsupport:
+      - 0.0.1
+    allOf:
+    - class:io.adalliance.adawebviewsupport.AdAWebViewSupport
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lio/adalliance/adawebviewsupport/AdAWebViewSupport;-><init>(Landroid/webkit/WebView;Ljava/lang/String;Landroid/content/Context;)V

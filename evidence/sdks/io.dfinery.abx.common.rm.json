@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "io.dfinery:abx-common-rm",
+      "namespace": "com.igaworks.v2.core",
+      "declarations": [
+        "class:com.igaworks.v2.core.AdBrixRm",
+        "method:Lcom/igaworks/v2/core/application/AbxActivityHelper;->initializeSdk(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/igaworks/v2/core/application/AbxActivityHelper;->initializeSdk(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/igaworks/v2/core/AdBrixRm$InitializeSdkListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.igaworks.v2.core.AdBrixRm": "db824e5292559c71a42102f3c9feda2a492d3dde43d576dab88254faa7efebef",
+          "com.igaworks.v2.core.j": "39a1706f50b8a8e88954f74ce0688fefcfc013685444c148726bb82b4d1c787e"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/igaworks/v2/core/j;->a(Lcom/android/installreferrer/api/InstallReferrerClient;)V",
+              "Lcom/android/installreferrer/api/ReferrerDetails;->getInstallReferrer()Ljava/lang/String;"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/igaworks/v2/core/AdBrixRm;->setAge(I)V",
+              "Lcom/igaworks/v2/core/AdBrixRm;->saveUserProperties(Lcom/igaworks/v2/core/AdBrixRm$UserProperties;)V",
+              "Lcom/igaworks/v2/core/b;->a(Lcom/igaworks/v2/core/AdBrixRm$UserProperties;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/igaworks/v2/core/AdBrixRm;->event(Ljava/lang/String;Lcom/igaworks/v2/core/AdBrixRm$AttrModel;J)V",
+              "Lcom/igaworks/v2/core/b;->a(Lcom/igaworks/v2/core/q/b/b;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.2301": "eadc2625adb78f7930cedb6d709722401521210863020cbf82ada5aa9c0643f4"
+      }
+    }
+  ]
+}

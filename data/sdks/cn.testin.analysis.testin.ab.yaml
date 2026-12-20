@@ -1,0 +1,32 @@
+id: cn.testin.analysis.testin.ab
+name: Testin A/B Testing SDK
+category: analytics
+icon: icon/testin.svg
+website: https://github.com/haibin80s/testin-ab
+i18n:
+  en:
+    company: Testin
+    description: Ab test sdk for android
+  zh-CN:
+    company: 云测
+    description: 面向 Android 的 A/B 测试 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.testin.analysis.TestinJavaScriptInteface
+components:
+  cn.testin.analysis.TesterActivity: null
+  cn.testin.analysis.db.TestinABContentProvider: null
+variants:
+  standard:
+    sources:
+      cn.testin.analysis:testin-ab:
+      - 4.2.4
+      - 4.2.5
+    allOf:
+    - class:cn.testin.analysis.TestinApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/testin/analysis/TestinApi;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcn/testin/analysis/TestinApi;->init(Landroid/content/Context;Ljava/lang/String;Lcn/testin/analysis/TestinConfig;)V

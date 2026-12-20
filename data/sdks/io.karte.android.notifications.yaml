@@ -1,0 +1,50 @@
+id: io.karte.android.notifications
+name: KARTE Notifications
+category: notifications
+website: https://github.com/plaidev/karte-android-sdk
+i18n:
+  en:
+    company: PLAID
+    description: Notifications module for KARTE Android SDK
+  zh-CN:
+    company: PLAID
+    description: KARTE Android SDK 的推送通知模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.notifications.internal.MessageClickTracker
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.notifications.internal.track.ClickTracker
+components:
+  io.karte.android.notifications.MessageReceiveActivity: null
+  io.karte.android.notifications.MessageReceiver: null
+variants:
+  standard:
+    sources:
+      io.karte.android:notifications:
+      - 2.10.0
+      - 2.11.0
+      - 2.12.0
+      - 2.13.0
+      - 2.14.0
+      - 2.15.0
+      - 2.16.0
+      - 2.17.0
+      - 2.18.0
+      - 2.19.0
+      - 2.3.0
+      - 2.4.0
+      - 2.5.0
+      - 2.6.0
+      - 2.7.0
+      - 2.7.1
+      - 2.7.2
+      - 2.8.0
+      - 2.9.0
+      - 2.9.1
+    allOf:
+    - class:io.karte.android.notifications.Notifications
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/notifications/Notifications;->configure(Lio/karte/android/KarteApp;)V

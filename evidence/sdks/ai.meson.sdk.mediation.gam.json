@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "ai.meson.sdk.mediation:gam",
+      "namespace": "ai.meson.mediation.adapters.gam",
+      "declarations": [
+        "class:ai.meson.mediation.adapters.gam.GAMSDKAdapter",
+        "instance:Lai/meson/mediation/adapters/gam/GAMSDKAdapter;->initOnAdLoad(Lai/meson/sdk/adapters/AdapterSdkConfiguration;)Ljava/lang/Error;"
+      ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.gam.GAMBannerAdapter": "7131cf04b99b86012510de7ed8943117bbf8dfccc437534287b60a63f40362f6",
+          "ai.meson.mediation.adapters.gam.GAMNativeAdapter": "c07965c8cef8a2e615510cb01883e8affa2b15135dfc20b63c5193d9baf079b0",
+          "ai.meson.mediation.adapters.gam.GAMRewardedAdapter": "fdd57bf0204c2f6107fab393456e9a6f7d0c3f54e340569650f9c3ddc54ff0a0"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/gam/GAMBannerAdapter;->createBanner(Ljava/lang/String;Lai/meson/sdk/adapters/AdapterAdConfiguration;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/gam/GAMNativeAdapter;->createAndLoadNativeAd(Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/gam/GAMRewardedAdapter;->createRewardedAd(Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "22.6.0.0-beta1": "afe3cfa59d720702966b609f53fdfca3cee5ce737e2098c1cffc4d7958dc5e84"
+      }
+    }
+  ]
+}

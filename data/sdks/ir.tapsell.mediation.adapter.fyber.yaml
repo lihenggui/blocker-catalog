@@ -1,0 +1,31 @@
+id: ir.tapsell.mediation.adapter.fyber
+name: Fyber Mediation Adapter
+category: ad-mediation
+website: https://tapsell.ir
+i18n:
+  en:
+    company: Tapsell
+    description: Fyber adapter module for Tapsell mediation library
+  zh-CN:
+    company: Tapsell
+    description: Tapsell 广告聚合库的 Fyber 适配器模块
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.fyber.a$c
+variants:
+  standard:
+    sources:
+      ir.tapsell.mediation.adapter:fyber:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:fyber-flutter:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:fyber-reactnative:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:fyber-unity:
+      - 1.0.2-beta08
+    allOf:
+    - class:ir.tapsell.mediation.adapter.fyber.FyberInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/fyber/FyberInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

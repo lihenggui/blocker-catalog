@@ -1,0 +1,129 @@
+{
+  "groups": [
+    {
+      "module": "com.bigossp:admob-mediation-customize",
+      "namespace": "com.google.ads.mediation.bigoads",
+      "declarations": [
+        "class:com.google.ads.mediation.bigoads.BigoAdsInitializer",
+        "method:Lcom/google/ads/mediation/bigoads/BigoAdsInitializer;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.bigoads.BigoAdsCustomEvent": "493efa3376846e2717bd59b9c53c0ac4f64a6d7f8e8bbcd4d58154b7a6d0672b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->requestBannerAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/customevent/CustomEventBannerListener;Ljava/lang/String;Lcom/google/android/gms/ads/AdSize;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Landroid/os/Bundle;)V",
+              "Lsg/bigo/ads/api/BannerAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.0.2.0": "b5d200a11004df669c6e7649408ca0472bd4abda4c37c214344f46dab359927f"
+      }
+    },
+    {
+      "module": "com.bigossp:admob-mediation-lite",
+      "namespace": "com.google.ads.mediation.bigoads",
+      "declarations": [
+        "class:com.google.ads.mediation.bigoads.BigoAdsInitializer",
+        "method:Lcom/google/ads/mediation/bigoads/BigoAdsInitializer;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.bigoads.BigoAdsCustomEvent": "41f01aadc3ceec0991c81fd543b6c1ad32560bef988016169ce2c772b1ff6191"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->initWithSlotAndRequestAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/MediationAdConfiguration;Landroid/webkit/ValueCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.0.0.1": "53d2835e94b3c0716af75cfe972c51f342ed6f0c0ab664ed62af251714e1b903"
+      }
+    },
+    {
+      "module": "com.bigossp:admob-mediation-spec-lite",
+      "namespace": "com.google.ads.mediation.bigoads",
+      "declarations": [
+        "class:com.google.ads.mediation.bigoads.BigoAdsInitializer",
+        "method:Lcom/google/ads/mediation/bigoads/BigoAdsInitializer;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.bigoads.BigoAdsCustomEvent": "41f01aadc3ceec0991c81fd543b6c1ad32560bef988016169ce2c772b1ff6191"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->initWithSlotAndRequestAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/MediationAdConfiguration;Landroid/webkit/ValueCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.0.0.1": "53d2835e94b3c0716af75cfe972c51f342ed6f0c0ab664ed62af251714e1b903"
+      }
+    },
+    {
+      "module": "com.bigossp:admob-mediation-spec",
+      "namespace": "com.google.ads.mediation.bigoads",
+      "declarations": [
+        "class:com.google.ads.mediation.bigoads.BigoAdsInitializer",
+        "method:Lcom/google/ads/mediation/bigoads/BigoAdsInitializer;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.bigoads.BigoAdsCustomEvent": "dfa7fd55d26c6881a0572cda51c7d7932bc59949f717364f9cfb03e68800d661"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->initWithSlotAndRequestAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/MediationAdConfiguration;Landroid/webkit/ValueCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.3.0.0": "8c8bdba75f8e7a1f70896424da0dc614c9bf08c21bdbcc8a0fd27cda294507db"
+      }
+    },
+    {
+      "module": "com.bigossp:admob-mediation",
+      "namespace": "com.google.ads.mediation.bigoads",
+      "declarations": [
+        "class:com.google.ads.mediation.bigoads.BigoAdsInitializer",
+        "method:Lcom/google/ads/mediation/bigoads/BigoAdsInitializer;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.bigoads.BigoAdsCustomEvent": "dfa7fd55d26c6881a0572cda51c7d7932bc59949f717364f9cfb03e68800d661"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->loadBannerAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/google/ads/mediation/bigoads/BigoAdsCustomEvent;->initWithSlotAndRequestAd(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/MediationAdConfiguration;Landroid/webkit/ValueCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.3.0.0": "8c8bdba75f8e7a1f70896424da0dc614c9bf08c21bdbcc8a0fd27cda294507db"
+      }
+    }
+  ]
+}

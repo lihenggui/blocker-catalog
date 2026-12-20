@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.liveperson.android:lp_messaging_sdk",
+      "namespace": "com.liveperson.messaging.sdk",
+      "declarations": [
+        "class:com.liveperson.messaging.sdk.api.LivePerson",
+        "method:Lcom/liveperson/messaging/sdk/api/LivePerson;->initialize(Landroid/content/Context;Lcom/liveperson/infra/InitLivePersonProperties;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.liveperson.messaging.sdk.api.LivePerson": "8347555857f4716b2376a8bfbfd396fa4830152a2652b6b591e5cbdc408bdd6c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/liveperson/messaging/sdk/api/LivePerson;->handlePushMessage(Landroid/content/Context;Ljava/util/Map;Ljava/lang/String;Z)Lcom/liveperson/infra/model/PushMessage;",
+              "Lcom/liveperson/infra/analytics/support/LPAnalyticsFacadeWrapper;->trackHandlePushMessage(Lcom/liveperson/infra/analytics/LPAPIVersion;Landroid/content/Context;Ljava/lang/String;ZLcom/liveperson/infra/model/PushMessage;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.25.0": "838a2a888d93ef8d75953c78b6c59b678c87dc43d7702bd0474aa5ca5a55adb2"
+      }
+    }
+  ]
+}

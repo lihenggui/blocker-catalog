@@ -1,0 +1,35 @@
+id: com.appodeal.ads.sdk.networks.vungle
+name: Vungle Adapter
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Vungle network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: Appodeal SDK 广告聚合的 Vungle 网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.mrec.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.rewarded_video.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.vungle.video.a
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:vungle:
+      - 3.0.1.0
+    allOf:
+    - class:com.appodeal.ads.adapters.vungle.VungleNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/vungle/VungleNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

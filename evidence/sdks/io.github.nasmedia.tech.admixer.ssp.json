@@ -1,0 +1,537 @@
+{
+  "groups": [
+    {
+      "module": "io.github.nasmedia-tech:admixer-ssp",
+      "namespace": "com.nasmedia.admixerssp",
+      "declarations": [
+        "class:com.nasmedia.admixerssp.common.AdMixer",
+        "instance:Lcom/nasmedia/admixerssp/common/AdMixer;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
+      ],
+      "components": [
+        "component:activity:com.nasmedia.admixerssp.common.videoads.InterstitialVideoAdActivity"
+      ],
+      "versions": {
+        "1.0.21": "f8da73de9e3f566f44ae834a0c856aac8b8663eec9888ca885a9250047f262fc",
+        "1.0.21_alpha": "ce430baf1c84229f83efe7801588a893098b357cfa79a257f7bd7d63b59dc604",
+        "1.0.22": "d342c0dbf42c1af5e79a6d31b33a3641d0c5c3fda2aa444b9f0c1c4b5cb95095",
+        "1.0.23": "395d09bb1f1004231ae37c15506cc71ff3ddd6363ffe42ff23aaa03cad7e3d32",
+        "1.0.24": "28b93be77a30cf54ef070949cfe91e3df03745dae4f8c2e8800d867e782dcd84",
+        "1.0.25": "7489148aa6db9a5191c6cc8fd78c12944425430992da8a4838c8e6c102db9a2d",
+        "1.0.7": "f5e0447a15e2c9c16be5fecd6cc7f0c7b611b80278c4ed0becae12c56eda4afd"
+      },
+      "behaviorByVersion": {
+        "1.0.21": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "9a436b675b697211b9a7aaba01dc3f932d27ccca29261a198e760d1e4438d6d5",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "858dee584b6c28e965e5d4b35c63b03a32d6423d9890cdde61b593951f161a97"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "1.0.21_alpha": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "a185e8a8f0ef3463584261450baeefdd95fac77caca5f77e6c64c3fc9f901cd8",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "3e66244f8ee50f31a495efb0cb8286d6dd52e61d59ebcec7f4f4d7d455c58ced"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "1.0.22": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "626d57ef696007e039ba4d943eca4ec601a7b9753738314ff9d354ca14595676",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "57a469407d20ffe88b1baabe10fa5b1f334f4b1e9b4b9b220c8f67eb85b86ee4"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "1.0.23": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "457ee98d1fdf2eca43c785d3a04f3546a5fe59fe93f40d5a51ae9c60a7554dbd",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "7eb93fab67b0a62124cb475f56931e0da5aef35d98cdb7955c630abba57982f8"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "1.0.24": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "08ad6cbdf0e0045316de6be9c1ddf3d9721a092e6d72871059047477fe7730d2",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "680ada804b17c649545b10c4797e2e2221c83847abc3a55ccab872e7dad32a29"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "1.0.25": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "0dbf500529a9b6b3ca8352c39df1c8e84b66bdeb4103a564199718d07bd0912c",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "292b4ad35f209af6f5b41a425e9fb16730dd7bda8467677fb87add51793c563e"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "1.0.7": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "2144330125813f03de4b62006485f51b48a3820ddcdd2d7b8b70fd18949cefa5",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "4949caf596d9fef70458179d62b8f07629cdd80b3ca29eede7ce6f4195d332bd"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.nasmedia-tech:admixer-ssp",
+      "namespace": "com.nasmedia.admixerssp",
+      "declarations": [
+        "class:com.nasmedia.admixerssp.common.AdMixer",
+        "instance:Lcom/nasmedia/admixerssp/common/AdMixer;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
+      ],
+      "components": [
+        "component:activity:com.nasmedia.admixerssp.ads.ReportWebViewActivity",
+        "component:activity:com.nasmedia.admixerssp.common.staticads.InterstitialAdActivity",
+        "component:activity:com.nasmedia.admixerssp.common.videoads.InterstitialVideoAdActivity",
+        "component:provider:com.nasmedia.admixerssp.ads.AdMixerFileProvider"
+      ],
+      "versions": {
+        "2.0.0": "20083e318f2a89cdbcc91891a05af6994eff9f3bcddb70f1234b7ab2dfd9739d",
+        "2.0.1": "0f5d375351758f7b69da7b7d576da671a506975f555f15c5109898d91c061af2",
+        "2.1.0": "5aa8da0373de0158643dea6d4af63b6a12232822440dce0e77f2c00ea85c06e0",
+        "2.1.1": "257d471698677c551c1786af559969bf16f1c53599e173f15cb836887f98377f"
+      },
+      "behaviorByVersion": {
+        "2.0.0": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "cb7224da7bd6fba2dbbb437715b43173ee2906f0ee850762500055fbea16f7a6",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "44b625d1a04b193a8202f7aa2155fc8ce252da59518b36d72df10648dd872917"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.0.1": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "3fa0d54313c91b2f5f399cb8cf4030485c8381837b9da0d39beb71b8aa79f9ea",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "412aaa59a4b1032937d3ed74c4e2b1f2af15506d9e8276cb1f2ee02e92677fd1"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.1.0": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "b8b389991f76971b495614694d0862bae5c07fc33b144ef9fb561ff8f4df8f71",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "0b832b92a5ba3a81b22097c3b8f5ca6a461c25b8d4742f95e13343b9b68ed589"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.1.1": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "8668ed97d5a66b07948c609d5548d173d97759b5d6cfb28f12d49c70ace6a813",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "4d244b0adf7c15e708a6273e6f9fe50d3a9191d724c4af723c73f8edec6f1e12"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.nasmedia-tech:admixer-ssp",
+      "namespace": "com.nasmedia.admixerssp",
+      "declarations": [
+        "class:com.nasmedia.admixerssp.common.AdMixer",
+        "instance:Lcom/nasmedia/admixerssp/common/AdMixer;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
+      ],
+      "components": [
+        "component:activity:com.nasmedia.admixerssp.ads.ReportWebViewActivity",
+        "component:activity:com.nasmedia.admixerssp.common.staticads.InterstitialAdActivity",
+        "component:activity:com.nasmedia.admixerssp.common.videoads.InterstitialVideoAdActivity"
+      ],
+      "versions": {
+        "2.1.2": "0a884050c6a29a93b746dbfae07a44a07a8183235838617773bb4d9e994dfaba",
+        "2.1.3": "f7e6efece5ec764cfcf33df8c964dace306765801f7105205d7031b25cfaf180",
+        "2.2.0": "19ae7bc0dacfb96bc991a3a8990760da96882300577a875a6c9f7233786317a0",
+        "2.2.1": "630549b31a70a24e8cce5c275048331b98fc955ce8d8f83da0556252b670634d",
+        "2.2.2": "16a833f5998062b8cb86067af821bfc99d7b126007ae302318c8288e9ced736a",
+        "2.3.0": "244c96f3a199f012c3403d67951e48c33c55408dde1d683db26db9a481f02d13",
+        "2.3.1": "28b2883c0541db40eb853a03710a2cd697688eb14d98dfaf116599436bfcabf9",
+        "2.3.2": "010c1036d3e8cdb812c0ce1dbf104293ed008b275b838ffb9034db28f50ebab8",
+        "2.3.3": "bee0fc19c3a8fbfd089ecb697b9756a2bcfb1454802f7454d3263717384b9e0c",
+        "2.4.0": "22846135ba7fdd3b7596869fb174c31e1bf16efcb9684aaca5b8c8e30f2495e3"
+      },
+      "behaviorByVersion": {
+        "2.1.2": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "8668ed97d5a66b07948c609d5548d173d97759b5d6cfb28f12d49c70ace6a813",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "4d244b0adf7c15e708a6273e6f9fe50d3a9191d724c4af723c73f8edec6f1e12"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.1.3": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "6c44f1b816b0852df6e42fe3044f90a8515735c778b7e94a3a448f1547434582",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "0c8883e60233ad9146617ec8c0113df2cfbe63ef8339fc79cbcad182585e071b"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.2.0": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "39463f1d1ca4415049e86764e9c8fa26d4e5d0896b9d6c8f5c3bc3ccfa5bb1a0",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "661cb82a020674333a9a08db84b2cfa4d79df4b6f4e55601622c7ff16588cf32"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.2.1": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "6193bd53684e9f376640c2d81ff7ee70297bbeaf991a3357bea937525ee1608e",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "83521ea4ed4a7779a4af15df1ed6d7ef995d190269ed2d2adae36da2b129f119"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.2.2": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "537064f896dd50d6f9ffe561850619d52a93c245f246b4ef200c670197aa751b",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "d214f3b2cd1d7416bf08b5c07779b8f3067b8d0f0b68609398f3f4b679965a7c"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.3.0": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "aab52861e8dca99db1a8da7b591c1e36e536f3d3b46d5ae9abe8460e122c052e",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "626113e14feaee201001bfd79d57a26e35b30b2b535c557478ac1794295d9bfa"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.3.1": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "c2d84a67a44a65e8aff7e11c79597de0de0437ffa17b21bcfeedfc49a8a64209",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "0ba028251cb70d515795c4909fd5f0e7ba1c8a4fec2553c9e1713aef26a4077d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.3.2": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "3f1f1fb0f1bfb658507d41a68194e7b4fefa2f050cd448c32d9792e84ece45f1",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "4dc85c5ddf6a05b1c3a675fb773d9eb65fa5beab84394c1918bd0f0bf0785e75"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.3.3": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "d8db457cceeb987e0291bc294745fb80dd60401cec31306d1fe3be229489125f",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "82bc0dbfc80bcee2c35a0868255268deffef626048baa86d86b541990e7316d9"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        },
+        "2.4.0": {
+          "classes": {
+            "com.nasmedia.admixerssp.ads.InterstitialAdView": "b78e470dae9f21c94db7fca7f217dbcd156cc991c235fe42554b5973b1e5798d",
+            "com.nasmedia.admixerssp.ads.InterstitialRewardVideoAdView": "124c18bd9b27c0633da0e039d0219cc24743abbb2368171cf2d8399a72a800de"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/nasmedia/admixerssp/ads/InterstitialRewardVideoAdView;->loadAdapter(Lcom/nasmedia/admixerssp/mediation/AdAdapter;Landroid/content/Context;)Z",
+                "Lcom/nasmedia/admixerssp/mediation/AdAdapter;->loadRewardInterstitialAd(Landroid/content/Context;Landroid/widget/RelativeLayout;)Z"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: kz.btsd.amplitude.flutter.release
+name: Amplitude Flutter
+category: analytics
+v2RuleId: 149
+variants:
+  standard:
+    sources:
+      kz.btsd:amplitude_flutter_release:
+      - 1.1.7
+      kz.btsd:did_amplitude_flutter:
+      - 1.1.8
+    allOf:
+    - class:com.amplitude.amplitude_flutter.AmplitudeFlutterPlugin
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/amplitude_flutter/AmplitudeFlutterPlugin;->registerWith(Lio/flutter/plugin/common/PluginRegistry$Registrar;)V

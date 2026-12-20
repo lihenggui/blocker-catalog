@@ -1,0 +1,42 @@
+id: com.medallia.digital.android.sdk
+name: Medallia Digital
+category: analytics
+website: https://github.com/medallia/digital-android-sdk
+i18n:
+  en:
+    company: Medallia
+    description: Collect real-time customer feedback across digital channels, including web, mobile and
+      in-app
+  zh-CN:
+    company: Medallia
+    description: 跨网页、移动端及应用内等数字渠道收集实时客户反馈
+components:
+  com.medallia.digital.mobilesdk.MedalliaFullFormActivity: null
+  com.medallia.digital.mobilesdk.MedalliaModalFormActivity: null
+variants:
+  standard:
+    sources:
+      com.medallia:digital-android-sdk:
+      - 4.10.0
+      - 4.11.0
+      - 4.11.1
+      - 4.11.2
+      - 4.11.3
+      - 4.2.0
+      - 4.2.1
+      - 4.3.0
+      - 4.3.1
+      - 4.4.0
+      - 4.5.0
+      - 4.5.1
+      - 4.6.0
+      - 4.6.1
+      - 4.7.1
+      - 4.8.0
+      - 4.8.1
+      - 4.9.0
+    allOf:
+    - class:com.medallia.digital.mobilesdk.MedalliaDigital
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/medallia/digital/mobilesdk/MedalliaDigital;->init(Landroid/app/Application;Ljava/lang/String;Lcom/medallia/digital/mobilesdk/MDResultCallback;)V

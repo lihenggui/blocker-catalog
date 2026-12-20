@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "io.bidmachine:ads-networks-vungle",
+      "namespace": "io.bidmachine.ads.networks.vungle",
+      "declarations": [
+        "class:io.bidmachine.ads.networks.vungle.VungleConfig",
+        "protected:Lio/bidmachine/ads/networks/vungle/VungleAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.ads.networks.vungle.VungleInterstitialAd": "00f02653a52d6096c6aaf629eee46cf274a5421e9487673da9f8e57d2d78b505",
+          "io.bidmachine.ads.networks.vungle.VungleRewardedAd": "4e8234a99f07070384aa681a22bdf88780662f7e18ca8dbc3f48c85984bce6c5"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/vungle/VungleInterstitialAd;->show(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/RendererConfiguration;)V",
+              "Lcom/vungle/ads/InterstitialAd;->play(Landroid/content/Context;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/vungle/VungleRewardedAd;->show(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/RendererConfiguration;)V",
+              "Lcom/vungle/ads/RewardedAd;->play(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.5.0.9": "b6ee0a97a35366ee141a899ed7aae6bf1e91ee35c8a1832994b0991180de38aa"
+      }
+    }
+  ]
+}

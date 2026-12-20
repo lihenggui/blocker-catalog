@@ -1,0 +1,26 @@
+id: io.kobza.android.ads.rtb
+name: Kobza RTB Ads
+category: advertising
+website: https://kobza.io
+i18n:
+  en:
+    company: Kobza
+    description: Kobza real-time bidding (RTB) module for programmatic ad bidding within Kobza mediation.
+  zh-CN:
+    company: Kobza
+    description: Kobza 实时竞价（RTB）模块，用于在 Kobza 聚合框架内进行程序化广告竞价。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.kobza.ads.mediation.adbanner.ProviderRtb
+additionalPackages:
+- io.kobza.ads.mediation.adbanner
+components:
+  io.kobza.ads.rtb.AdActivity: null
+variants:
+  standard:
+    sources:
+      io.kobza.android:ads-rtb:
+      - 2.1.5
+    allOf:
+    - class:io.kobza.ads.rtb.RTBAd

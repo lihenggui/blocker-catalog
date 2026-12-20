@@ -1,0 +1,29 @@
+id: app.lexilabs.basic.basic.ads.android
+name: Basic Ads
+category: advertising
+website: https://github.com/LexiLabs-App/basic-ads
+i18n:
+  en:
+    description: Easily integrate Google Ads (AdMob) into your Kotlin Multiplatform Mobile (KMP / KMM)
+      project
+  zh-CN:
+    description: 在 Kotlin Multiplatform Mobile（KMP / KMM）项目中轻松集成 Google Ads（AdMob）
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:app.lexilabs.basic.ads.InterstitialAdHandler
+- kind: ad-mediation
+  allOf:
+  - class:app.lexilabs.basic.ads.RewardedAdHandler
+variants:
+  standard:
+    sources:
+      app.lexilabs.basic:basic-ads-android:
+      - 0.2.7-beta02
+      app.lexilabs.basic:basic-ads-android-debug:
+      - 0.2.7-beta02
+    allOf:
+    - class:app.lexilabs.basic.ads.BasicAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lapp/lexilabs/basic/ads/BasicAds;->initialize(Ljava/lang/Object;)V

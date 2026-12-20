@@ -1,0 +1,28 @@
+id: io.github.mobon.mobwithsdk
+name: Mobwith
+category: ads
+website: https://github.com/mobon/MobWithSDK_Android
+i18n:
+  en:
+    company: Mobon
+    description: Mobon MobWith Android advertising SDK supporting splash, interstitial, and rewarded video
+      ads.
+  zh-CN:
+    company: Mobon
+    description: Mobon MobWith Android 广告 SDK，支持开屏、插屏及激励视频等广告形式。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mobwith.sdk.MobwithBannerView
+additionalPackages:
+- com.mobwith
+variants:
+  standard:
+    sources:
+      io.github.mobon:mobwithSDK:
+      - 1.0.39
+    allOf:
+    - class:com.mobwith.sdk.MobwithBannerView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobwith/MobwithSDK;->initSDK(Landroid/content/Context;)V

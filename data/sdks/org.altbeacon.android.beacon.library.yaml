@@ -1,0 +1,66 @@
+id: org.altbeacon.android.beacon.library
+name: Android Beacon Library
+category: beacons
+website: https://altbeacon.github.io/android-beacon-library
+i18n:
+  en:
+    company: AltBeacon
+    description: Open-source Android Beacon Library (AltBeacon) providing APIs to detect and range Bluetooth
+      LE beacons.
+  zh-CN:
+    company: AltBeacon
+    description: 开源 Android Beacon Library（AltBeacon），提供低功耗蓝牙信标（BLE Beacon）扫描与测距接口。
+additionalPackages:
+- org.altbeacon.bluetooth
+components:
+  org.altbeacon.beacon.BeaconIntentProcessor: null
+  org.altbeacon.beacon.service.BeaconService: null
+  org.altbeacon.beacon.service.ScanJob: null
+  org.altbeacon.beacon.startup.StartupBroadcastReceiver: null
+  org.altbeacon.bluetooth.BluetoothTestJob: null
+variants:
+  init:
+    sources:
+      org.altbeacon:android-beacon-library:
+      - 2.21.2
+    allOf:
+    - class:org.altbeacon.beacon.BeaconManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->bind(Lorg/altbeacon/beacon/BeaconConsumer;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startMonitoring(Lorg/altbeacon/beacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startMonitoringBeaconsInRegion(Lorg/altbeacon/beacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startRangingBeacons(Lorg/altbeacon/beacon/Region;)V
+    - route: explicit
+      entryPoint: instance:Lorg/altbeacon/beacon/BeaconManager;->startRangingBeaconsInRegion(Lorg/altbeacon/beacon/Region;)V
+  standard:
+    sources:
+      io.github.zahichemaly:android-beacon-library:
+      - '2.20'
+      - 2.20.1
+      org.altbeacon:android-beacon-library:
+      - 2.20-1-g0488d78
+      - 2.20.1
+      - 2.20.2
+      - 2.20.3
+      - 2.20.4
+      - 2.20.5
+      - 2.20.6
+      - 2.20.7
+      - 2.21.0
+      - 2.21.0-beta1
+      - 2.21.0-beta2
+      - 2.21.0-beta3
+      - 2.21.0-beta4
+      - 2.21.0-beta5
+      - 2.21.0-beta5-1-gada2ce6
+      - 2.21.1
+      - 2.21.1-beta1
+      - 2.21.1-beta2
+      - 2.21.1-beta4
+      - 2.21.2
+    allOf:
+    - class:org.altbeacon.beacon.BeaconManager

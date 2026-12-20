@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.affise:module-huawei",
+      "namespace": "com.affise.attribution.module.huawei",
+      "declarations": [
+        "class:com.affise.attribution.module.huawei.oaid.OaidManager",
+        "instance:Lcom/affise/attribution/module/huawei/HuaweiModule;->start()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.affise.attribution.module.huawei.referrer.HuaweiReferrerUseCase": "7629555513f6968dce23551ccf280f82be21f64fbca4d0a45c48a008e5b2540b"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/affise/attribution/module/huawei/referrer/HuaweiReferrerUseCase;->startInstallReferrerRetrieve(Lkotlin/jvm/functions/Function0;)V",
+              "Lcom/huawei/hms/ads/installreferrer/api/InstallReferrerClient;->startConnection(Lcom/huawei/hms/ads/installreferrer/api/InstallReferrerStateListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.59": "a7755256e4726fd12f9979c4e594c93fd01f3ad41d9b66cacc3041f1fda1555f"
+      }
+    }
+  ]
+}

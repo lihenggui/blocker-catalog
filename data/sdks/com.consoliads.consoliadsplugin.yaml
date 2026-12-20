@@ -1,0 +1,38 @@
+id: com.consoliads.consoliadsplugin
+name: ConsoliAds Plugin
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.consoliads.sdk.SDK
+- kind: ad-serving
+  allOf:
+  - class:com.consoliads.sdk.SDK
+- kind: attribution
+  allOf:
+  - class:com.consoliads.sdk.SDK
+additionalPackages:
+- com.consoliads.sdk
+- com.consoliads.sdk.interstitialads
+- com.consoliads.sdk.videoads
+components:
+  com.consoliads.sdk.interstitialads.InterstitialActivity: null
+  com.consoliads.sdk.videoads.VideoActivity: null
+variants:
+  standard:
+    sources:
+      com.consoliads:consoliadsplugin:
+      - v12.1.0-mediation-v13.2.1
+    allOf:
+    - class:com.consoliads.sdk.SDK
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/consoliads/sdk/AppItUpAndroidPlugin;-><init>(Landroid/app/Activity;Ljava/lang/String;Lcom/consoliads/sdk/AppItUpDelegateInterface;Ljava/lang/Boolean;ZLcom/consoliads/sdk/SDKPlatform;)V

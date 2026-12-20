@@ -1,0 +1,28 @@
+id: io.bidapp.networks.applovinmax
+name: Bidapp AppLovin MAX
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Applovin Max adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: 适用于 Bidapp 广告聚合的 AppLovin MAX 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.applovinmax.BIDApplovinMaxBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.applovinmax.BIDApplovinMaxInterstitial
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:applovinmax:
+      - 2.4.5
+    allOf:
+    - class:io.bidapp.networks.applovinmax.BIDApplovinMaxSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/applovinmax/BIDApplovinMaxSDK;->initializeSDK(Landroid/content/Context;)V

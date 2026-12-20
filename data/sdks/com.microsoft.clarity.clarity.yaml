@@ -1,0 +1,53 @@
+id: com.microsoft.clarity.clarity
+name: Microsoft Clarity
+category: analytics
+icon: icon/microsoft.svg
+website: https://clarity.microsoft.com/
+i18n:
+  en:
+    company: Microsoft
+    description: Clarity SDK is a free, easy-to-use library that captures how people actually use your
+      application.
+  zh-CN:
+    company: 微软
+    description: Clarity SDK 是一个免费且易用的库，用于捕捉用户对应用的实际使用情况。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.clarity.Clarity
+- kind: session-replay
+  allOf:
+  - class:com.microsoft.clarity.helpers.SessionUploader
+components:
+  com.microsoft.clarity.jobs.UploadSessionJob: null
+variants:
+  standard:
+    sources:
+      com.microsoft.clarity:clarity:
+      - 3.10.0
+      - 3.3.0
+      - 3.3.1
+      - 3.4.0
+      - 3.4.1
+      - 3.4.2
+      - 3.4.3
+      - 3.4.4
+      - 3.4.5
+      - 3.4.6
+      - 3.5.0
+      - 3.5.1
+      - 3.6.0
+      - 3.6.1
+      - 3.7.0
+      - 3.8.0
+      - 3.8.1
+      - 3.8.2
+      - 3.8.3
+      - 3.9.0
+    allOf:
+    - class:com.microsoft.clarity.Clarity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/clarity/Clarity;->initialize(Landroid/app/Activity;Lcom/microsoft/clarity/ClarityConfig;)Ljava/lang/Boolean;
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/clarity/Clarity;->initialize(Landroid/content/Context;Lcom/microsoft/clarity/ClarityConfig;)Ljava/lang/Boolean;

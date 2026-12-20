@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "module": "io.datasnap:datasnap-android-sdk",
+      "namespace": "com.datasnap.android",
+      "declarations": [
+        "class:com.datasnap.android.DataSnap",
+        "method:Lcom/datasnap/android/DataSnap;->initialize(Landroid/content/Context;Lcom/datasnap/android/Config;)V"
+      ],
+      "components": [
+        "component:service:com.datasnap.android.services.GimbalService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.datasnap.android.DataSnap": "9034c95b025e9668682070f31de433587b93c189449d8cc875ba6c15179bcc7c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/datasnap/android/DataSnap;->trackEvent(Lcom/datasnap/android/events/Event;)V",
+              "Lcom/datasnap/android/DataSnap;->enqueue(Lcom/datasnap/android/controller/EventWrapper;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "8fc8e480ba751e46ff6c118a60db7a2d8777822789a5f2fa7d0afacdb780c451",
+        "2.0.1": "90eb2a560375ad3055e8a919386a38e0cfe46ea44ce90ea838d3ff426348f642"
+      }
+    }
+  ]
+}

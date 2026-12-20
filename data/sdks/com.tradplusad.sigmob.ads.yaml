@@ -1,0 +1,62 @@
+id: com.tradplusad.sigmob.ads
+name: Sigmob
+category: advertising
+icon: icon/sigmob.png
+website: https://www.sigmob.com
+i18n:
+  en:
+    company: Sigmob
+    description: Sigmob mobile advertising SDK for serving splash, rewarded video, interstitial, and native
+      ads.
+  zh-CN:
+    company: Sigmob
+    description: Sigmob 移动广告 SDK，用于在 Android 应用中投放开屏、激励视频、插屏及原生广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.sigmob.windad.newInterstitial.WindNewInterstitialAd
+additionalPackages:
+- com.sigmob.windad.newInterstitial
+v2RuleId: 459
+components:
+  com.sigmob.sdk.SigmobFileProvider: null
+  com.sigmob.sdk.base.PrivacyQueryActivity: null
+  com.sigmob.sdk.base.common.AdActivity: null
+  com.sigmob.sdk.base.common.LandscapeAdActivity: null
+  com.sigmob.sdk.base.common.LandscapeTransparentAdActivity: null
+  com.sigmob.sdk.base.common.PortraitAdActivity: null
+  com.sigmob.sdk.base.common.PortraitTransparentAdActivity: null
+  com.sigmob.sdk.base.common.TransparentAdActivity: null
+  com.sigmob.sdk.nova.ui.reward.QuickRewardVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:sigmob-ads:
+      - 4.19.4
+      - 4.19.5
+      - 4.20.0
+      - 4.22.0
+      - 4.22.1
+      - 4.23.0
+      - 4.23.2
+      - 4.24.0
+      - 4.24.1
+      - 4.24.4
+      - 4.24.6
+      - 4.24.7
+      - 4.25.11
+      - 4.25.12
+      - 4.25.14
+      - 4.25.2
+      - 4.25.21
+      - 4.25.23
+      - 4.25.80
+      - 4.25.81
+      com.yodo1.plugin.4399mob:4399mob-core-windsdk:
+      - 4.12.11
+      - 4.23.0
+    allOf:
+    - class:com.sigmob.sdk.Sigmob
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sigmob/sdk/Sigmob;->init()V

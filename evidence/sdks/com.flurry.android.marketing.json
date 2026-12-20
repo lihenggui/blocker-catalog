@@ -1,0 +1,338 @@
+{
+  "groups": [
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.android.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryInstanceIDListenerService",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "e59c82da81b904a695fdaff18d8229203baea0477e218477b2fa6b5d906e1c5f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+              "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "12.0.3": "c9ec1130c108c813210dd309dc5d8db5d7902c8f07d7b925b64f43d8a5d16b52"
+      }
+    },
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.android.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "versions": {
+        "12.1.0": "bf88c574986c49c42256621f25074f334f96eb7ec6e85dd10b01a6063a89ef9d",
+        "12.11.0": "4c02476d0be21188136bd28483266108db39a6984c6f028a9b789855f34a26e6",
+        "12.13.0": "29633a7fe8037052276eb939f4ca36e9f8487c3504c1f1956c6474088760ce52",
+        "12.2.0": "5432969135b5821390a54703748dd55daa58d18f17c120f9046dd0bc2a77a5c1",
+        "12.3.0": "c1f42aa6880f998f6daed8ee806e1f8e3eaad9d2ef0d8509fb93e2b1b9e5052a",
+        "12.4.0": "267a52331b783919ebd06325db3ad6551a8a628beb0fb8968a39f75f1894bc67",
+        "12.5.0": "f6eedb5bebe8c2dedabedde96210ca26b16ef36923d6c1491163c816d89859c0",
+        "12.7.0": "1f0a913be4acecbfc1479627565c7c302d4864c2efc8eb92b9f84268022cb2a1",
+        "12.9.0": "4f825c0ec70a8f47b01708ed59cf4eae3da8e944ab54624d5756f2432ed2765d",
+        "13.0.0": "f561179adfe129204106e931ffbdff2d2b5c42e98bd4e38fad86af11e59ec66c",
+        "13.0.1": "70247ab5442a9a1216d594d5ec6bb5c8006d18181dff974f1d857dae8d985812",
+        "13.1.0": "61b91422f608f23ee70edb79bd7c4ba329abba7bf8b389b90e1ce13ec550125a",
+        "13.2.0": "c48e9cf15733b843697d7183e60062fc8fa009c68cc20ce2c92e67f8c999087b",
+        "13.3.0": "6210938ecc4acbca0123a8a53069449548604fadcdd85adaae3e6cf90180c729"
+      },
+      "behaviorByVersion": {
+        "12.1.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "0a6c041b186112f1a3259717a8942dfb5b79081a4091ee5b78e4b61b8b5dd0ad"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.11.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.13.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.2.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "0a6c041b186112f1a3259717a8942dfb5b79081a4091ee5b78e4b61b8b5dd0ad"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.3.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.4.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.5.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.7.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "12.9.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "13.0.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "13.0.1": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9260410ecfe47edce76c06d329dd6a6505989ef8a747344f5469d05b2f479272"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "13.1.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "c708d8bba36fc4e99854419b6a0f83bcebb27493e448cdbc07bdf2b2c6539f0f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "13.2.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "3129657f00f5a09996d4b5b43e03cd310aa84be809802544d4e073a147a6be74"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/marketing/q;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "13.3.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "2e6a40aab6724f7a87dd59c9bbad367f4aae9af42884fe986c8cfabdb1ea05b2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/ek;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.flurry.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "versions": {
+        "14.0.0": "09f648956d363b97d16ebdc7c3df56bf9a12237d50deac0f04d048caf50be1f5",
+        "14.1.0": "ac358896008234fdecd0db41a4ea0a02b641367be198925fb6c2fa94fc74fe98"
+      },
+      "behaviorByVersion": {
+        "14.0.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "79f1632d63d4cc2a936f88c1d551dc3fa4ccf03e054787ca360480139e4b1346"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/ek;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        },
+        "14.1.0": {
+          "classes": {
+            "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "8656d7e2fa2716e7608201e3b5021b2589287709c6f10f59628f6952940c2765"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+                "Lcom/flurry/sdk/ek;->b(Lcom/flurry/android/marketing/messaging/notification/FlurryMessage;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.flurry.android:marketing",
+      "namespace": "com.flurry.android.marketing",
+      "declarations": [
+        "class:com.flurry.android.marketing.FlurryMarketingModule"
+      ],
+      "components": [
+        "component:activity:com.flurry.android.marketing.messaging.notification.NotificationClickedActivity",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver",
+        "component:receiver:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver",
+        "component:service:com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver": "9bdc59b582d9a58dd8ba8a9a2a736fe3bf2c063cc14229b729395be7e1d64bc8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/flurry/android/marketing/messaging/notification/NotificationClickedReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+              "Lcom/flurry/sdk/eo;->a(Landroid/content/Context;Landroid/content/Intent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "14.2.0": "8753e94e6821cd49d59e0f6b287f05e39c867ab1dfd7840709af9ca4214f5045",
+        "14.3.0": "c761c68b601d790846e3c6e8396580e80e903ad8c0fbef71af5d83e97e003752",
+        "14.4.0": "427e9784970d899d8e5bcbe705f152db270e83f4b562867abb12bb54dd8fa852"
+      }
+    }
+  ]
+}

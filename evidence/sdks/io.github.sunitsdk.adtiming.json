@@ -1,0 +1,41 @@
+{
+  "groups": [
+    {
+      "module": "io.github.sunitsdk:adtiming",
+      "namespace": "com.sunit.mediation",
+      "declarations": [
+        "class:com.sunit.mediation.loader.AdTimingAdLoader",
+        "method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize()V",
+        "method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/app/Activity;)V",
+        "method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/app/Application;)V",
+        "method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/content/Context;)V",
+        "method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/content/Context;Lcom/sunit/mediation/helper/AdTimingHelper$AdTimingInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sunit.mediation.loader.AdTimingInterstitialAdLoader$AdTimingInterstitialWrapper": "c7892d4705241c9e97e547cbf803cb7b24753bd5d3c8c0dd0cdf29715094459a",
+          "com.sunit.mediation.loader.AdTimingRewardAdLoader$AdTimingRewardWrapper": "525ae8c92eab3d95966a7bc65db6d2606e85f40d62be286acc169681840ff180"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/sunit/mediation/loader/AdTimingInterstitialAdLoader$AdTimingInterstitialWrapper;->show()V",
+              "Lcom/adtiming/mediationsdk/interstitial/AdTimingInterstitialAd;->showAd(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/sunit/mediation/loader/AdTimingRewardAdLoader$AdTimingRewardWrapper;->show()V",
+              "Lcom/adtiming/mediationsdk/video/AdTimingRewardedVideo;->showAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.6.3.1.8": "959c0df590e77faf6b25fca8b2c10bdc68fb46c06c210554b7d4c0a9342fcb91"
+      }
+    }
+  ]
+}

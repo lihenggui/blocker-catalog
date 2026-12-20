@@ -1,0 +1,21 @@
+id: io.github.mfisme.mfads.fb
+name: MFAds Facebook Adapter
+category: advertising
+website: https://github.com/mfisme/mfads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mfads.supplier.fb.FBBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.mfads.supplier.fb.FBInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.mfads.supplier.fb.FBRewardVideoAdapter
+variants:
+  standard:
+    sources:
+      io.github.mfisme:mfads-fb:
+      - 0.0.3
+    allOf:
+    - class:com.mfads.supplier.fb.FBBannerAdapter

@@ -1,0 +1,20 @@
+id: com.luszczuk.makeeventseasy.tracker.firebase.analytics
+name: Make Events Easy Firebase Analytics Tracker
+category: analytics
+website: https://github.com/michal-luszczuk/MakeEventsEasy
+i18n:
+  en:
+    description: Library simplifying events tracking inside Android apps.
+  zh-CN:
+    description: 用于简化 Android 应用内事件追踪的依赖库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.luszczuk.makeeventseasy.firebase.FirebaseAnalyticsEventTracker
+variants:
+  standard:
+    sources:
+      com.luszczuk.makeeventseasy:tracker-firebase-analytics:
+      - 0.4.0
+    allOf:
+    - class:com.luszczuk.makeeventseasy.firebase.FirebaseAnalyticsEventTracker

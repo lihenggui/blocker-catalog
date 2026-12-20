@@ -1,0 +1,26 @@
+id: com.linecorp.adsnetwork.ironsource.adapter
+name: LINE Ads Network IronSource Adapter
+category: advertising
+icon: icon/line.svg
+website: https://pages.linebiz.com/line-ads-network/
+i18n:
+  en:
+    company: LY Corporation
+    description: Line Ads Network for ironSource SDK Mediation
+  zh-CN:
+    company: LY Corporation
+    description: ironSource SDK 聚合的 Line Ads Network 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.lineadsnetwork.LineAdsNetworkCustomInterstitial
+variants:
+  standard:
+    sources:
+      com.linecorp.adsnetwork:ironsource-adapter:
+      - 1.3.0
+    allOf:
+    - class:com.ironsource.adapters.custom.lineadsnetwork.LineAdsNetworkCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/lineadsnetwork/LineAdsNetworkCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

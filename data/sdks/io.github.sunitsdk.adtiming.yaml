@@ -1,0 +1,34 @@
+id: io.github.sunitsdk.adtiming
+name: AdTiming
+category: advertising
+website: https://github.com/sunitsdk/SanSdkSample
+i18n:
+  en:
+    description: SAN Mediation Adapter for AdTiming
+  zh-CN:
+    description: 用于 AdTiming 的 SAN 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.sunit.mediation.loader.AdTimingInterstitialAdLoader$AdTimingInterstitialWrapper
+- kind: ad-mediation
+  allOf:
+  - class:com.sunit.mediation.loader.AdTimingRewardAdLoader$AdTimingRewardWrapper
+variants:
+  standard:
+    sources:
+      io.github.sunitsdk:adtiming:
+      - 6.6.3.1.8
+    allOf:
+    - class:com.sunit.mediation.loader.AdTimingAdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize()V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/sunit/mediation/helper/AdTimingHelper;->initialize(Landroid/content/Context;Lcom/sunit/mediation/helper/AdTimingHelper$AdTimingInitializationListener;)V

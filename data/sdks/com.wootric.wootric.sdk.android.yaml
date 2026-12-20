@@ -1,0 +1,22 @@
+id: com.wootric.wootric.sdk.android
+name: Wootric
+category: surveys
+v2RuleId: 252
+variants:
+  init:
+    sources:
+      com.wootric:wootric-sdk-android:
+      - 2.27.1
+    allOf:
+    - class:com.wootric.androidsdk.Wootric
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wootric/androidsdk/Wootric;->survey()V
+    - route: explicit
+      entryPoint: instance:Lcom/wootric/androidsdk/Wootric;->survey(Ljava/lang/String;)V
+  standard:
+    sources:
+      com.wootric:wootric-sdk-android:
+      - 2.27.1
+    allOf:
+    - class:com.wootric.androidsdk.Wootric

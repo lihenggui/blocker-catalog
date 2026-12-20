@@ -1,0 +1,76 @@
+{
+  "groups": [
+    {
+      "module": "io.branch.sdk.android:branch",
+      "namespace": "com.segment.analytics.android.integrations.branch",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.branch.BranchIntegration"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.branch.BranchIntegration": "b1f21b892ff6fe6cc67c3c30f80006e0016603945e817b1beab1b238e590adee"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/branch/BranchIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lio/branch/referral/Branch;->userCompletedAction(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1-RELEASE": "239732b6b4da79ecd02b83754e16c93f1a5f9a7480234af1e7b1effc6a302254"
+      }
+    },
+    {
+      "module": "io.branch.segment.analytics.android.integrations:branch",
+      "namespace": "com.segment.analytics.android.integrations.branch",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.branch.BranchIntegration"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.branch.BranchIntegration": "81bf42d0181c386062994dbe5b95e7008615ccd0a2639126179b199ba4e45764"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/branch/BranchIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lio/branch/referral/Branch;->userCompletedAction(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.2-RELEASE": "f564d2ba36b16ea7b332301fc9d22da324ea5dc3b82cd78102503f2407d27d38"
+      }
+    },
+    {
+      "module": "io.branch.segment.analytics.android.integrations:library",
+      "namespace": "com.segment.analytics.android.integrations.branch",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.branch.BranchIntegration"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.branch.BranchIntegration": "3ad4c630c7c27ef647480dfae67934aefb6bb5b437bf1884f2be38eb12f12d48"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/branch/BranchIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lio/branch/referral/util/BranchEvent;->logEvent(Landroid/content/Context;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.0-RELEASE": "bab8207885ccd661616655effbae09e7f8819eae85eb01dfeb125da254fb5dc2"
+      }
+    }
+  ]
+}

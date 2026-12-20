@@ -1,0 +1,24 @@
+id: im.arena.chat
+name: Arena Chat
+category: messaging
+website: https://github.com/stationfy/Arena-SDK-Android-source
+i18n:
+  en:
+    description: Integrate the live blog in real time into your Android client applications with speed
+      and efficiency.
+  zh-CN:
+    description: 将实时图文直播高效快速地集成到您的 Android 客户端应用中。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:im.arena.chat.viewmodel.ChatViewModel$registerAnonymous$1
+variants:
+  standard:
+    sources:
+      im.arena:chat:
+      - 1.4.0
+    allOf:
+    - class:im.arena.chat.fragment.Chat
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lim/arena/chat/fragment/Chat$Companion;->configure(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V

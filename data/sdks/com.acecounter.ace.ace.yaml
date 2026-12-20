@@ -1,0 +1,28 @@
+id: com.acecounter.ace.ace
+name: ACE
+category: analytics
+website: https://github.com/nhn/acecounter.sdk.android
+i18n:
+  en:
+    description: NHN DATA Android ACE COUNTER Module
+  zh-CN:
+    description: NHN DATA Android ACE COUNTER 统计模块
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.acecounter.ace.ACSDK
+- kind: behavior-analytics
+  allOf:
+  - class:com.acecounter.ace.ACSDK
+variants:
+  standard:
+    sources:
+      com.acecounter.ace:ACE:
+      - 02.08.01
+    allOf:
+    - class:com.acecounter.ace.ACSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/acecounter/ace/ACSDK;->configure(Lcom/acecounter/ace/AceConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/acecounter/ace/ACSDK;->configureWithCallback(Lcom/acecounter/ace/AceConfiguration;Lcom/acecounter/ace/ICallbackOfACE;)V

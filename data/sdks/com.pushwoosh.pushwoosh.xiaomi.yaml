@@ -1,0 +1,30 @@
+id: com.pushwoosh.pushwoosh.xiaomi
+name: Pushwoosh Xiaomi
+category: push-notifications
+v2RuleId: 70
+components:
+  com.pushwoosh.xiaomi.PushwooshXiaomiMessageReceiver: null
+  com.pushwoosh.xiaomi.XiaomiInitProvider: null
+variants:
+  standard:
+    sources:
+      com.pushwoosh:pushwoosh-xiaomi:
+      - 6.7.0
+      - 6.7.1
+      - 6.7.10
+      - 6.7.11
+      - 6.7.12
+      - 6.7.13
+      - 6.7.14
+      - 6.7.15
+      - 6.7.16
+      - 6.7.2
+      - 6.7.3
+      - 6.7.4
+      - 6.7.5
+      - 6.7.6
+      - 6.7.7
+      - 6.7.8
+      - 6.7.9
+    allOf:
+    - class:com.pushwoosh.xiaomi.internal.registrar.XiaomiPushRegistrar

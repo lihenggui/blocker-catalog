@@ -1,0 +1,36 @@
+id: com.lotame.cc.android.sdk
+name: Lotame Crowd Control
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.lotame.android.CrowdControl
+v2RuleId: 282
+variants:
+  standard:
+    sources:
+      com.lotame:cc-android-sdk:
+      - 2.8.0.0
+    allOf:
+    - class:com.lotame.android.CrowdControl
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;I)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;II)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;IILcom/lotame/android/CrowdControl$Protocol;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;IILcom/lotame/android/CrowdControl$Protocol;Ljava/lang/String;ZLcom/lotame/android/CrowdControl$IdType;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;IILcom/lotame/android/CrowdControl$Protocol;Z)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;IIZ)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;ILcom/lotame/android/CrowdControl$Protocol;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;ILcom/lotame/android/CrowdControl$Protocol;Lcom/lotame/android/CrowdControl$IdType;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;ILcom/lotame/android/CrowdControl$Protocol;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/lotame/android/CrowdControl;-><init>(Landroid/content/Context;IZ)V

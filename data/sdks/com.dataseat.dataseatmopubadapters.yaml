@@ -1,0 +1,31 @@
+id: com.dataseat.dataseatmopubadapters
+name: Dataseat MoPub Adapter
+category: advertising
+website: https://www.dataseat.com
+i18n:
+  en:
+    company: Dataseat
+    description: Dataseat mediation adapter connecting MoPub with Dataseat programmatic mobile advertising.
+  zh-CN:
+    company: Dataseat
+    description: Dataseat 广告聚合适配器，用于将 MoPub 接入 Dataseat 程序化移动广告平台。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mopub.mobileads.dataseat.DataseatInlineAd
+- kind: ad-mediation
+  allOf:
+  - class:com.mopub.mobileads.dataseat.DataseatInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.mopub.mobileads.dataseat.DataseatRewardedVideoAd
+variants:
+  standard:
+    sources:
+      com.dataseat:dataseatMopubAdapters:
+      - 1.0.14.1
+    allOf:
+    - class:com.mopub.mobileads.dataseat.DataseatInlineAd
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/mopub/mobileads/dataseat/DataseatAdapterConfiguration;->initializeNetwork(Landroid/content/Context;Ljava/util/Map;Lcom/mopub/common/OnNetworkInitializationFinishedListener;)V

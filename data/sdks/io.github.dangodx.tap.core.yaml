@@ -1,0 +1,24 @@
+id: io.github.dangodx.tap.core
+name: Dango Tap SDK
+category: analytics
+website: https://github.com/DangoDX
+components:
+  com.dango.unit.tap.core.internal.TapCoreInitProvider: null
+variants:
+  standard:
+    sources:
+      io.github.DangoDX:tap-core:
+      - 0.1.10
+      - 0.1.12
+      - 0.1.13
+      - 0.1.4
+      - 0.1.5
+      - 0.1.6
+      - 0.1.7
+      - 0.1.8
+      - 0.1.9
+    allOf:
+    - class:com.dango.unit.tap.core.TapSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.dango.unit.tap.core.internal.TapCoreInitProvider

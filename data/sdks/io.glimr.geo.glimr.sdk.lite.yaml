@@ -1,0 +1,31 @@
+id: io.glimr.geo.glimr.sdk.lite
+name: Glimr SDK
+category: analytics
+website: https://www.glimr.io
+i18n:
+  en:
+    description: Glimr SDK Lite - For documentation visit http://developer.glimr.io
+  zh-CN:
+    description: Glimr SDK Lite - 文档请访问 http://developer.glimr.io
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:io.glimr.sdk.audience.GLAudienceManager
+variants:
+  standard:
+    sources:
+      io.glimr.geo:glimr-sdk-lite:
+      - 3.3.5
+    allOf:
+    - class:io.glimr.sdk.engine.GLManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/glimr/sdk/engine/GLManager;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/glimr/sdk/engine/GLManager;->init(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: instance:Lio/glimr/sdk/engine/GLManager;->init(Landroid/content/Context;Ljava/lang/String;ZI)V
+    - route: explicit
+      entryPoint: instance:Lio/glimr/sdk/engine/GLManager;->init(Landroid/content/Context;Ljava/lang/String;ZILjava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lio/glimr/sdk/engine/GLManager;->init(Landroid/content/Context;Ljava/lang/String;ZILjava/lang/String;ZZZ)V

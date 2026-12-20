@@ -1,0 +1,68 @@
+id: io.github.adgocompany.unad.cn
+name: UNAD SDK
+category: advertising
+website: https://github.com/adgocompany/unad
+i18n:
+  en:
+    description: Adgosdk or unadsdk
+  zh-CN:
+    description: Adgosdk 或 unadsdk 广告 SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.unad.sdk.UNADInterstitial
+- kind: ad-serving
+  allOf:
+  - class:com.unad.sdk.UNADRewarded
+variants:
+  api-7e4dfaaf0a:
+    sources:
+      io.github.adgocompany:unadsdk:
+      - 2.6.7.1
+    allOf:
+    - class:com.unad.sdk.UNADGameAdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;Lcom/unad/sdk/UNAD$Builder;)V
+  api-ed6bd32001:
+    sources:
+      io.github.adgocompany:unad_global:
+      - 2.6.9.3
+    allOf:
+    - class:com.unad.sdk.UNAD
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;I)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;IIII)V
+  standard:
+    sources:
+      io.github.adgocompany:unad_cn:
+      - 1.0.0
+      - 1.6.9.3
+      - 2.6.8
+      - 2.6.9
+      - 2.6.9.1
+      - 2.6.9.2
+      - 2.6.9.3
+      - 2.6.9.4
+      - 2.6.9.5
+      - 2.6.9.6
+      - 2.6.9.7
+      - 2.6.9.8
+      - 2.7.0
+      - 2.7.0-alpha1
+      - 2.7.1
+      - 2.7.2
+      - unad_cn
+    allOf:
+    - class:com.unad.sdk.UNAD
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;Lcom/unad/sdk/UNAD$Builder;)V

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.bidmachine.plus:bidmachine-adapter",
+      "namespace": "io.bidmachine.plus.adapters.bidmachine",
+      "declarations": [
+        "class:io.bidmachine.plus.adapters.bidmachine.BidMachineAdapter",
+        "instance:Lio/bidmachine/plus/adapters/bidmachine/BidMachineAdapter;->init(Lio/bidmachine/plus/adapters/bidmachine/s;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.plus.adapters.bidmachine.g": "3e6bc30b4c052478173eae9c6d90c7eedfe6d463b78537e84b46f4de10aeff1f",
+          "io.bidmachine.plus.adapters.bidmachine.k": "573630ff6572ad7e72a261465eb9e1af44125945502f3da53e3c45653e7b7857",
+          "io.bidmachine.plus.adapters.bidmachine.n": "01c63be2fe0dd5d31f1d9c2e3bfb665580cb2e8885a14a3cf96d2a6aa4b8c44f"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/bidmachine/g;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lio/bidmachine/banner/BannerView;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/AdView;"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/bidmachine/k;->load(Lio/bidmachine/plus/mediation/adapter/AdLoadContext;)V",
+              "Lio/bidmachine/interstitial/InterstitialAd;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/IAd;"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/bidmachine/n;->load(Lio/bidmachine/plus/mediation/adapter/AdLoadContext;)V",
+              "Lio/bidmachine/rewarded/RewardedAd;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/IAd;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.8.0.17": "442c827caff669e9b4fe09c293d4ec9a08666706fcb8ef39b06b0270731b642e"
+      }
+    }
+  ]
+}

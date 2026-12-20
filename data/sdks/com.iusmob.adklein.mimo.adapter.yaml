@@ -1,0 +1,33 @@
+id: com.iusmob.adklein.mimo.adapter
+name: Xiaomi MiMo Ads SDK adapter
+category: advertising
+website: https://github.com/iusmob
+i18n:
+  en:
+    company: Mobius Digital
+    description: AdKlein mediation adapter connecting AdKlein ad aggregation with Xiaomi MiMo Ads.
+  zh-CN:
+    company: 杭州莫比乌斯
+    description: AdKlein 广告聚合适配器，用于将 AdKlein 聚合 SDK 对接至 小米米盟广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.mimo.adapter.banner.MimoAggrBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.mimo.adapter.interstitial.MimoAggrInterstitial
+components:
+  com.iusmob.adklein.mimo.adapter.provider.MimoFileProvider: null
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad.adapter:mimo:
+      - 2.0.2
+      - 2.1.0
+    allOf:
+    - class:com.iusmob.adklein.mimo.adapter.AggrMimoSdk
+    - class:com.iusmob.adklein.mimo.adapter.banner.MimoAggrBanner
+    - class:com.iusmob.adklein.mimo.adapter.feed.MimoAggrNativeAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iusmob/adklein/mimo/adapter/AggrMimoSdk;->init(Landroid/content/Context;)V

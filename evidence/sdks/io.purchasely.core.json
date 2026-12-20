@@ -1,0 +1,385 @@
+{
+  "groups": [
+    {
+      "module": "io.purchasely:core",
+      "namespace": "io.purchasely",
+      "declarations": [
+        "class:io.purchasely.managers.PLYEventManager",
+        "class:io.purchasely.managers.PLYManager",
+        "instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "method:Lio/purchasely/ext/Purchasely;->start()V",
+        "method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function2;)V"
+      ],
+      "components": [
+        "component:activity:io.purchasely.views.PLYActivity",
+        "component:activity:io.purchasely.views.PLYTVLinkActivity",
+        "component:activity:io.purchasely.views.PLYWebViewActivity",
+        "component:activity:io.purchasely.views.subscriptions.tv.PLYSubscriptionsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "io.purchasely.network.PLYAnalyticsRepository": "117398550d3af064b91d8cfac9a8753d33ad6e6dc20cbc1cbce9fc4ab99f9550"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.2.3": "0d488495bb1836a76b2758ba7baef6c10742e852fea76fa0fdfe5bbf2b29b235"
+      }
+    },
+    {
+      "module": "io.purchasely:core",
+      "namespace": "io.purchasely",
+      "declarations": [
+        "class:io.purchasely.managers.PLYEventManager",
+        "class:io.purchasely.managers.PLYManager",
+        "instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "instance:Lio/purchasely/managers/PLYManager;->init(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "method:Lio/purchasely/ext/Purchasely;->start()V",
+        "method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function2;)V"
+      ],
+      "components": [
+        "component:activity:io.purchasely.views.PLYActivity",
+        "component:activity:io.purchasely.views.PLYTVLinkActivity",
+        "component:activity:io.purchasely.views.PLYWebViewActivity",
+        "component:activity:io.purchasely.views.flows.PLYFlowActivity",
+        "component:activity:io.purchasely.views.subscriptions.tv.PLYSubscriptionsActivity",
+        "component:provider:io.purchasely.providers.InitializerProvider"
+      ],
+      "versions": {
+        "5.4.0": "beb230146b13274f3dfb8d3af5d7d7b049b9ef37b64e6928fe64cc60d408791c",
+        "5.4.1-beta.1": "31d2847d3fe060f1454350bb25e184a08388eff3cc92b11e6f9aaaecb70f7d0f",
+        "5.5.0": "c37e53fcb790c0b68ea75ff6b1e94e581927eef50a2e7f2238431e62ea4ef5a0",
+        "5.5.1": "25c8b49a037c3cc06aff08751efdd37c56034f9e9b7f4e78b3582ef65ac53bdf",
+        "5.6.0": "8450afb6e88254c457fbbace6d015d8a7c3c0383cf404a3a226900ff0994beec",
+        "5.7.0": "2fadf1ad493f22f8f8c786360fd53a19f477b274b408bc312124f5a1f5462b65",
+        "5.7.1": "1ce891577c928c09074b0bd5902fed4de19c503b25b8e8356667bf8b26cd6c73",
+        "5.7.2": "9b19d71eb192cb54a3b18253d76e1e0e122b510dbc470fff9c92db76c5289469",
+        "5.7.3": "546d0529d0bd18acae1d29ddca359a2e70581820a5fd89146bf29029413c0d00",
+        "5.7.4": "6432af581199ea50154631a97c2df55136d1536c8a30bfcfa77e0b35e6585de9",
+        "5.7.5": "6da183aaa613c3bf0b79618e7e3b08784c200747fc7fa2d79d2e2d67efa39eca"
+      },
+      "behaviorByVersion": {
+        "5.4.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "4113f3686ef6b6a516aa0722787a557e82f2cfa8390e5e9dd94b673735f29385"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.4.1-beta.1": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "00e7a1a26996bfc9282d8118b20355e3b396e067bb2df2d20bbaa15fadef9180"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.5.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "80557964e812250d38493282f648bf93aa3371f8a12eadf2eee1eece3db063c7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.5.1": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "951effb61548bf23e5cc0ee05d99623103272efb46d4c0e92e1bf39e6808b3c9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.6.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "4f725dbcb47cc232bd6717b98dd8e6f0620ba1d4b7b6436221b9fafe2a43e1b2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.7.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "1d697a3c1c9be14582854edda6206bd2e9150325578230be7cc29ab2cdc2c5c7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.7.1": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "3f2b66b6415df6581e801143824062b0fa43f8a24c7a3438ff571c39fd5f7f9a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.7.2": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "cad0b742a607be2511942ab9d7e195c2a336e5218d96617572ddfa98dd3aef38"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.7.3": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "9e7de44a7b9ec6e781a2583b2952e27e3b1e7d0277d6430144606c8d65c6ae0a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.7.4": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "17b95a86911fdb2961c22a3c0463475bc434bc7da85098c0ac1d1c832987127b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "5.7.5": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "56e5f4320448c9d7fb746f0d0cf9e11323be45be7f19f69823677b5fc9d89a7f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.purchasely:core",
+      "namespace": "io.purchasely",
+      "declarations": [
+        "class:io.purchasely.managers.PLYEventManager",
+        "class:io.purchasely.managers.PLYManager",
+        "instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "instance:Lio/purchasely/managers/PLYManager;->init(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+        "method:Lio/purchasely/ext/Purchasely;->start()V",
+        "method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function1;)V"
+      ],
+      "components": [
+        "component:activity:io.purchasely.views.PLYActivity",
+        "component:activity:io.purchasely.views.PLYTVLinkActivity",
+        "component:activity:io.purchasely.views.PLYWebViewActivity",
+        "component:activity:io.purchasely.views.flows.PLYFlowActivity",
+        "component:provider:io.purchasely.providers.InitializerProvider"
+      ],
+      "versions": {
+        "6.0.0": "24da98bee4cebc8ac6ac430abf8c24de5f9dfdc4ee58e620b6091539e6fda6d1",
+        "6.0.0-rc.1": "766de356dcc1cf997f77c45bb47f2ad99c7789451e30f546ea61f24556e124f8",
+        "6.0.0-rc.2": "f7d50c8f8c61d837ac1ff961b483aa10fc1af6b69cff71d1126c8f15075407d6",
+        "6.0.0-rc.3": "7c2b72f29f78cc6090fdcae94ee52d904dcc3bae39ecd29478f32f696f1fdb36",
+        "6.0.1": "2a1eb6025794ed48b099822b2a14f648b7a305683daa4bce472cc5541cac0435",
+        "6.0.2": "7435068feba211eace11ee8755b2ebec9a75d55d178e052b961456855690410e",
+        "6.1.0": "ae7f81b2734fa28cc3a99d605f12cdd5dedf4a8452046a7d9105430ecfb8c8fd",
+        "6.1.1": "4e7cde4122c2fa50352f4498cac81e3926070b850799c1c56bd37ebefb55aad4",
+        "6.2.0": "7b281fd6ba54a6a96b826c5f8821fb026fe64a1776c75746a8cbf9dc321af94a"
+      },
+      "behaviorByVersion": {
+        "6.0.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "2a2a7655f807f637fae86adda2da2b1879e66317111d6c5e2dc3551418222cd9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.0.0-rc.1": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "2a2a7655f807f637fae86adda2da2b1879e66317111d6c5e2dc3551418222cd9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.0.0-rc.2": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "2a2a7655f807f637fae86adda2da2b1879e66317111d6c5e2dc3551418222cd9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.0.0-rc.3": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "2a2a7655f807f637fae86adda2da2b1879e66317111d6c5e2dc3551418222cd9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.0.1": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "db557f7ccaa40aaaada73e208446a08decf64fc7d484fa714f551e4fc622d693"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.0.2": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "db557f7ccaa40aaaada73e208446a08decf64fc7d484fa714f551e4fc622d693"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.1.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "db557f7ccaa40aaaada73e208446a08decf64fc7d484fa714f551e4fc622d693"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.1.1": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "db557f7ccaa40aaaada73e208446a08decf64fc7d484fa714f551e4fc622d693"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        },
+        "6.2.0": {
+          "classes": {
+            "io.purchasely.network.PLYAnalyticsRepository": "a3873853cc2cbc0effd242531a1a968ca08679c507c3be13f41f0a2ac741792f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/purchasely/network/PLYAnalyticsRepository;->sendEvents(Ljava/util/List;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lio/purchasely/network/PLYAnalyticsRepository$AnalyticsApiService;->sendEvents(Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lio/purchasely/network/EventBody;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

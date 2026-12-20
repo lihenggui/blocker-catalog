@@ -1,0 +1,27 @@
+id: com.qcloud.cos.qcloud.track
+name: QCloud Track
+category: analytics
+icon: icon/tencent-cloud.svg
+website: https://cloud.tencent.com/product/cos
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Cloud COS telemetry and event tracking library used by Tencent Cloud Android
+      SDKs.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯云对象存储（COS）埋点与运行事件跟踪库，用于腾讯云 Android SDK 上报调用遥测数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tencent.qcloud.track.service.BeaconTrackService
+variants:
+  standard:
+    sources:
+      com.qcloud.cos:qcloud-track:
+      - 1.0.4
+    allOf:
+    - class:com.tencent.qcloud.track.QCloudTrackService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/qcloud/track/QCloudTrackService;->init(Landroid/content/Context;)V

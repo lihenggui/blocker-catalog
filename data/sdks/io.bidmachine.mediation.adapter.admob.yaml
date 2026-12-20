@@ -1,0 +1,26 @@
+id: io.bidmachine.mediation.adapter.admob
+name: Google Mobile Ads mediation adapter
+category: advertising-mediation
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Mediation adapter connecting BidMachine mediation with Google Mobile Ads (AdMob).
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 聚合广告适配器，用于将 BidMachine 聚合平台对接至 Google 移动广告（AdMob）。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.admob.AdMobBannerAdObject
+variants:
+  standard:
+    sources:
+      io.bidmachine.mediation:adapter.admob:
+      - 21.0.0.0
+    allOf:
+    - class:io.bidmachine.mediation.adapter.admob.AdMobNetworkAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/mediation/adapter/admob/AdMobNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V

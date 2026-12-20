@@ -1,0 +1,113 @@
+id: cloud.proxi.sdk.cloud.proxi.sdk
+name: Proxi
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.proxi.ProxiCloudSdkImpl
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.proxi.sdk.ProxiCloudSdkImpl
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.proxi.sdk.firebase.jobs.HandleFcmJob$a
+additionalPackages:
+- cloud.proxi
+- cloud.proxi.job
+- cloud.proxi.job.v23
+v2RuleId: 488
+components:
+  cloud.proxi.job.OnBootCompletedReceiver: null
+  cloud.proxi.job.v23.ProxiJobV23Service: null
+  cloud.proxi.sdk.RebootReceiver: null
+  cloud.proxi.sdk.analytics.LoadLayoutJob: null
+  cloud.proxi.sdk.analytics.LoadLayoutReceiver: null
+  cloud.proxi.sdk.analytics.SendAnalyticsJob: null
+  cloud.proxi.sdk.analytics.SendAnalyticsReceiver: null
+  cloud.proxi.sdk.fcm.jobs.HandleFcmJob: null
+  cloud.proxi.sdk.firebase.jobs.HandleFcmJob: null
+  cloud.proxi.sdk.location.GeofenceReceiver: null
+  cloud.proxi.sdk.location.HmsGeofenceReceiver: null
+  cloud.proxi.sdk.location.LocationReceiver: null
+  cloud.proxi.sdk.location.PCGeofenceReceiver: null
+  cloud.proxi.sdk.location.PCLocationReceiver: null
+  cloud.proxi.sdk.location.jobs.HandleGeofenceJob: null
+  cloud.proxi.sdk.location.jobs.HandleLocationResult: null
+  cloud.proxi.sdk.location.services.HandleCustomEventService: null
+  cloud.proxi.sdk.receivers.OnAppUpdatedReceiver: null
+  cloud.proxi.sdk.receivers.ProxiCloudCodeReceiver: null
+  cloud.proxi.sdk.services.HostApplicationInBackgroundService: null
+  cloud.proxi.sdk.services.HostApplicationInForegroundService: null
+  cloud.proxi.sdk.services.NotifyConversionStatusService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Proxi registers this service for conversion status updates.
+        disableEffect: Proxi cannot send work to this service. The effect on conversion reporting depends
+          on the SDK version.
+      zh-CN:
+        description: Proxi 为转化状态更新注册的后台服务。
+        disableEffect: 禁用后，Proxi 无法将任务交给此服务处理。对转化上报的影响取决于 SDK 版本。
+  cloud.proxi.sdk.services.PermissionService: null
+  cloud.proxi.sdk.services.ReportEventService: null
+  cloud.proxi.sdk.services.SetAdvertisingIdentifierService: null
+  cloud.proxi.sdk.services.SetLoggingService: null
+  cloud.proxi.sdk.services.UpdateSettingsService: null
+  cloud.proxi.sdk.services.UploadAnalyticsService: null
+  cloud.proxi.sdk.wifi.WifiLocationReceiver: null
+  cloud.proxi.sdk.wifi.jobs.ScanWifiJob: null
+  cloud.proxi.sdk.wifi.receivers.WiFiBackgroundReceiver: null
+variants:
+  api-38c844fb36:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 3.0.4
+      - 3.0.5
+    allOf:
+    - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+  api-38c844fb36-91f50b3005:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 2.14.1
+      - 2.14.2
+    allOf:
+    - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->create(Landroid/content/Context;Ljava/lang/String;)Lcloud/proxi/ProxiCloudSdk;
+    - route: deferred
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->getInstance()Lcloud/proxi/ProxiCloudSdk;
+  api-54c3203405:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 3.0.0-RC1
+      - 3.0.0.20
+      - 3.0.0.21
+      - 3.0.1.21
+      - 3.0.10
+      - 3.0.11
+      - 3.0.12
+      - 3.0.13
+      - 3.0.14
+      - 3.0.15
+      - 3.0.2.21
+      - 3.0.3.21
+      - 3.0.6
+      - 3.0.7
+      - 3.0.9
+    allOf:
+    - class:cloud.proxi.sdk.location.services.HandleCustomEventService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/proxi/sdk/ProxiCloudSdk;->startMonitoring()V
+  api-bdbb2b0c1c:
+    sources:
+      cloud.proxi.sdk:cloud.proxi.sdk:
+      - 2.14.3
+    allOf:
+    - class:cloud.proxi.sdk.location.GeofenceManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->create(Landroid/content/Context;Ljava/lang/String;)Lcloud/proxi/ProxiCloudSdk;
+    - route: deferred
+      entryPoint: method:Lcloud/proxi/ProxiCloudSdk;->getInstance()Lcloud/proxi/ProxiCloudSdk;

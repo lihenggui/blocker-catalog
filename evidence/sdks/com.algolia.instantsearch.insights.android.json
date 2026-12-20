@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.algolia:instantsearch-insights-android",
+      "namespace": "com.algolia.instantsearch.insights",
+      "declarations": [
+        "class:com.algolia.instantsearch.insights.Insights",
+        "method:Lcom/algolia/instantsearch/insights/InsightsKt;->registerInsights(Landroid/content/Context;Lcom/algolia/search/model/ApplicationID;Lcom/algolia/search/model/APIKey;Lcom/algolia/search/model/IndexName;Lcom/algolia/instantsearch/insights/Insights$Configuration;Lcom/algolia/search/logging/LogLevel;)Lcom/algolia/instantsearch/insights/Insights;",
+        "method:Lcom/algolia/instantsearch/insights/InsightsKt;->registerInsights(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/algolia/instantsearch/insights/Insights$Configuration;Lcom/algolia/search/logging/LogLevel;)Lcom/algolia/instantsearch/insights/Insights;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.algolia.instantsearch.insights.internal.InsightsController": "5c81b58526d1ee99862e7f9106e7f9f72ede3ea6b168889f1cf732945fdaef41"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/algolia/instantsearch/insights/internal/InsightsController;->track(Lcom/algolia/search/model/insights/InsightsEvent;)V",
+              "Lcom/algolia/instantsearch/insights/internal/cache/InsightsCache;->save(Lcom/algolia/search/model/insights/InsightsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.3.1": "5c667952629b024cca77727cc399eda5af92e759f04de987411b7416ba6e7c99"
+      }
+    }
+  ]
+}

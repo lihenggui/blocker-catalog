@@ -1,0 +1,19 @@
+id: com.liferay.mobile.liferay.push
+name: Liferay Push
+category: push-notifications
+website: https://github.com/liferay-mobile/liferay-push-android
+i18n:
+  en:
+    company: Liferay
+    description: Liferay Push Android client library for registering devices and receiving push notifications
+      from Liferay Portal.
+  zh-CN:
+    company: Liferay
+    description: Liferay Push Android 客户端库，用于设备注册并接收来自 Liferay 门户服务的推送通知。
+variants:
+  standard:
+    sources:
+      com.liferay.mobile:liferay-push:
+      - 2.0.0
+    allOf:
+    - class:com.liferay.mobile.push.PushNotificationsService

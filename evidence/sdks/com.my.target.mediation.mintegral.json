@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.my.target.mediation:mintegral",
+      "namespace": "com.my.target.mediation.mintegral",
+      "declarations": [
+        "class:com.my.target.mediation.mintegral.MintegralNativeAdAdapter",
+        "method:Lcom/my/target/mediation/mintegral/MintegralAdsHelper;->init(Landroid/content/Context;Lcom/my/target/mediation/MediationAdConfig;)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "com.my.target.mediation.mintegral.MintegralStandardAdAdapter": "23979f95c046c1ff130348b338f4583d9b3737f7a02aaac9fe729846160ddbbe"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/mintegral/MintegralStandardAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/ads/MyTargetView$AdSize;Lcom/my/target/mediation/MediationStandardAdAdapter$MediationStandardAdListener;Landroid/content/Context;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "16.5.21.0": "3398a7e4d71a54db544a6a8efcca1ad4f052977449fae16923054b9f33a5e123"
+      }
+    }
+  ]
+}

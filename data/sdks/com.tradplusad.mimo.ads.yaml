@@ -1,0 +1,46 @@
+id: com.tradplusad.mimo.ads
+name: MiMo SDK
+category: advertising
+icon: icon/xiaomi.svg
+website: https://dev.mi.com/platform/ad
+i18n:
+  en:
+    company: Xiaomi
+    description: Xiaomi MiMo mobile advertising SDK for serving splash, banner, feed, interstitial, and
+      rewarded ads.
+  zh-CN:
+    company: 小米
+    description: 小米米盟（MiMo）移动广告 SDK，用于在 Android 应用中投放开屏、横幅、信息流、插屏与激励视频广告。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity
+- kind: ad-serving
+  allOf:
+  - class:com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity
+v2RuleId: 462
+components:
+  com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivity: null
+  com.miui.zeus.mimo.sdk.ad.reward.RewardVideoAdActivityNew: null
+  com.miui.zeus.mimo.sdk.view.WebViewActivity: null
+variants:
+  api-c479ec9a6b:
+    sources:
+      com.iusmob.adklein.ad.third:mimo:
+      - 2.1.0
+    allOf:
+    - class:com.miui.zeus.mimo.sdk.MimoSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.tradplusad:mimo-ads:
+      - 5.2.1
+    allOf:
+    - class:com.miui.zeus.mimo.sdk.MimoSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/miui/zeus/mimo/sdk/MimoSdk;->init(Landroid/content/Context;Lcom/miui/zeus/mimo/sdk/MimoSdk$InitCallback;)V

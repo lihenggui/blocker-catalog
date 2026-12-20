@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Exposes an exported ContentProvider that verifies caller UID and returns account, login
+      cookie, A/B test, and device identifier parameters via a MatrixCursor.
+    disableEffect: Disabling this provider prevents authorized callers from querying Youdao Dictionary
+      account and configuration metadata via IPC.
+  zh-CN:
+    description: 提供导出的 ContentProvider 接口，在校验调用方 UID 后通过 MatrixCursor 返回账号登录态、Cookie、AB 测试及设备标识等信息。
+    disableEffect: 禁用该内容提供器将导致有权限的调用方无法通过跨进程查询获取词典账号及配置信息。

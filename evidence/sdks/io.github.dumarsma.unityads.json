@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "io.github.dumarsma:unityads",
+      "namespace": "com.onekeyads.unity",
+      "declarations": [
+        "class:com.onekeyads.unity.UnitySplashAds"
+      ],
+      "behavior": {
+        "classes": {
+          "com.onekeyads.unity.UnityRewardedAds": "a2da72a319119eb7ed876a5b658f292a192e935765fd37b06b55ec37df08f7b4",
+          "com.onekeyads.unity.UnitySplashAds": "b1e0fd7ba5fde3ab1208d15ff3f17f70e1a04350c4bbfe4c7c646fd1853e2a72"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/onekeyads/unity/UnityRewardedAds;->loadRewardedAds(Landroid/app/Activity;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/onekeyads/unity/UnitySplashAds;->loadSplash(Landroid/app/Activity;Landroid/os/Bundle;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.2": "7b31673da7ed7cc6c174b8526af119d77491972ada8b502298781e760fa1cf91"
+      }
+    }
+  ]
+}

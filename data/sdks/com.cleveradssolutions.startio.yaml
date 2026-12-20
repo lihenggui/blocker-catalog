@@ -1,0 +1,28 @@
+id: com.cleveradssolutions.startio
+name: CleverAdsSolutions Start.io Adapter
+category: advertising
+icon: icon/clever-ads-solutions.svg
+website: https://cleveradssolutions.com
+i18n:
+  en:
+    company: Clever Ads Solutions
+    description: Start.io adapter for Clever Ads Solutions Android mediation.
+  zh-CN:
+    company: Clever Ads Solutions
+    description: 适用于 Clever Ads Solutions Android 聚合的 Start.io 适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.cleversolutions.adapters.startio.StartAppAdapter$a
+variants:
+  standard:
+    sources:
+      com.cleveradssolutions:startio:
+      - 4.8.10.0
+      - 4.8.11.0
+      - 4.8.9.1
+    allOf:
+    - class:com.cleversolutions.adapters.startio.StartAppAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleversolutions/adapters/startio/StartAppAdapter;->initMain()V

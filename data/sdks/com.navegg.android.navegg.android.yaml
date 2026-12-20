@@ -1,0 +1,37 @@
+id: com.navegg.android.navegg.android
+name: Navegg Android SDK
+category: analytics
+website: https://github.com/Navegg/navegg-android
+i18n:
+  en:
+    description: Library used in the tracker users.
+  zh-CN:
+    description: 用于追踪用户的依赖库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:api.navegg.mylib.naveggUtils.connection.SendData
+components:
+  navegg.broadcast.VerifyStateConnection: null
+variants:
+  navegg-api:
+    sources:
+      com.navegg.android:navegg-android:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+    allOf:
+    - class:navegg.main.NaveggAPI
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lnavegg/main/NaveggAPI;-><init>(Landroid/content/Context;I)V
+  standard:
+    sources:
+      com.navegg.android:navegg-android:
+      - 1.0.0
+    allOf:
+    - class:api.navegg.mylib.naveggUtils.main.NaveggAPI
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lapi/navegg/mylib/naveggUtils/main/NaveggAPI;-><init>(Landroid/content/Context;I)V

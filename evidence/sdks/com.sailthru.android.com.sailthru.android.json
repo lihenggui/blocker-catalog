@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "module": "com.sailthru.android:com.sailthru.android",
+      "namespace": "com.sailthru.android.sdk",
+      "declarations": [
+        "class:com.sailthru.android.sdk.Sailthru",
+        "constructor:Lcom/sailthru/android/sdk/Sailthru;-><init>(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:receiver:com.sailthru.android.sdk.impl.receivers.SailthruNetworkReceiver",
+        "component:service:com.sailthru.android.sdk.impl.event.SailthruAppTrackService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sailthru.android.sdk.impl.api.ApiManager": "8a0f2870b69cbab48657a768b74ea9e2b6c41d24436d3c44d8398a16dfa1594b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sailthru/android/sdk/impl/api/ApiManager;->sendEvent(Lcom/sailthru/android/sdk/impl/event/Event;)Lcom/sailthru/android/sdk/impl/response/AppTrackResponse;",
+              "Lcom/sailthru/android/sdk/impl/api/ApiInterfaces$AppTrackService;->sendTags(Ljava/util/Map;)Lcom/sailthru/android/sdk/impl/response/AppTrackResponse;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "b06e91e741ce474eb2e8e1fd3cb8e4bfd0a1f46918dc174bc555bb3c7916da6f"
+      }
+    }
+  ]
+}

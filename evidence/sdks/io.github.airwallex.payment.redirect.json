@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.airwallex:payment-redirect",
+      "namespace": "com.airwallex.android.redirect",
+      "declarations": [
+        "class:com.airwallex.android.redirect.RedirectComponent",
+        "instance:Lcom/airwallex/android/redirect/RedirectComponent;->initialize(Landroid/app/Application;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.airwallex.android.redirect.RedirectComponent": "10e0ff0877b8f213fe78dd897ee68a9f6252d2dae38264f881604fe254adaaba"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/airwallex/android/redirect/RedirectComponent;->handlePaymentIntentResponse(Ljava/lang/String;Lcom/airwallex/android/core/model/NextAction;Landroidx/fragment/app/Fragment;Landroid/app/Activity;Landroid/content/Context;Lcom/airwallex/android/core/CardNextActionModel;Lcom/airwallex/android/core/Airwallex$PaymentResultListener;Ljava/lang/String;)V",
+              "Lcom/airwallex/android/core/log/AnalyticsLogger;->logPageView(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.1.1": "2938011d80cfebf69f3f9b4719881a6b8a347c4f0f8927cc082c536e0802f3d2"
+      }
+    }
+  ]
+}

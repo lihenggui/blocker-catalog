@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:inmobi-adapter",
+      "namespace": "org.bidon.inmobi",
+      "declarations": [
+        "class:org.bidon.inmobi.InmobiAdapter",
+        "instance:Lorg/bidon/inmobi/InmobiAdapter;->init(Landroid/content/Context;Lorg/bidon/inmobi/InmobiParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.inmobi.impl.InmobiBannerImpl": "83dc4aa3ec4827e94cf44ea2a9ca20273b69cc58486d39626904343bb8408422"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/inmobi/impl/InmobiBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/inmobi/impl/InmobiBannerImpl;->load(Lorg/bidon/inmobi/impl/InmobiBannerAuctionParams;)V",
+              "Lcom/inmobi/ads/InMobiBanner;->load([B)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "11.4.1.0": "10ed9d651f302a89ed3391bd448ff9b967fb629d838e74495d3bd10010a56704"
+      }
+    }
+  ]
+}

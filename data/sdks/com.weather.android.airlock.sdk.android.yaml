@@ -1,0 +1,43 @@
+id: com.weather.android.airlock.sdk.android
+name: Airlock SDK
+category: configuration
+website: https://github.com/IBM/airlock-sdk-android
+i18n:
+  en:
+    description: The Airlock SDK determines which features are enabled for a particular application based
+      on the user profile and device context (locale, location, device type, etc.).
+  zh-CN:
+    description: Airlock SDK 可根据用户画像和设备上下文（语言环境、位置、设备类型等）确定特定应用启用的功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.weather.airlock.sdk.AirlockManager
+variants:
+  standard:
+    sources:
+      com.weather.android:airlock-sdk-android:
+      - 5.4.1
+      - 5.4.2
+    allOf:
+    - class:com.weather.airlock.sdk.AirlockManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Landroid/content/Context;ILjava/lang/String;Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Landroid/content/Context;ILjava/lang/String;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Landroid/content/Context;ILjava/lang/String;ZZLjava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Lcom/ibm/airlock/common/cache/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Lcom/ibm/airlock/common/cache/Context;ILjava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Lcom/ibm/airlock/common/cache/Context;Lcom/ibm/airlock/common/cache/RuntimeLoader;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Lcom/ibm/airlock/common/cache/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/weather/airlock/sdk/AirlockManager;->initSDK(Lcom/ibm/airlock/common/cache/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/app/Activity;)V

@@ -1,0 +1,22 @@
+id: com.parousya.saas.sdk
+name: Parousya SaaS SDK
+category: beacon-marketing
+website: https://github.com/parousya/Parousya-SAAS-Android-Sample
+i18n:
+  en:
+    company: Buuuk
+    description: Parousya Automatic Check-In System (ACIS)
+  zh-CN:
+    company: Buuuk
+    description: Parousya 自动签到系统（ACIS）
+components:
+  com.parousya.android.sdk.PRSIntentService: null
+  com.parousya.android.sdk.PRSJobIntentService: null
+  com.parousya.android.sdk.SAASBootReceiver: null
+variants:
+  standard:
+    sources:
+      com.parousya.saas:sdk:
+      - 0.2.9
+    allOf:
+    - class:com.parousya.android.sdk.ParousyaSAASSDK

@@ -1,0 +1,25 @@
+id: io.karte.android.debugger
+name: Karte Debugger
+category: analytics
+website: https://github.com/plaidev/karte-android-sdk
+i18n:
+  en:
+    company: PLAID
+    description: Debugger module for KARTE Android SDK
+  zh-CN:
+    company: PLAID
+    description: KARTE Android SDK 的调试器模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.debugger.Debugger
+variants:
+  standard:
+    sources:
+      io.karte.android:debugger:
+      - 1.0.0
+    allOf:
+    - class:io.karte.android.debugger.Debugger
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/debugger/Debugger;->configure(Lio/karte/android/KarteApp;)V

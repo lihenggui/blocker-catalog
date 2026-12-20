@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.jd.ad:jdsdk",
+      "namespace": "com.jd.ad.sdk",
+      "declarations": [
+        "class:com.jd.ad.sdk.JadYunSdk",
+        "method:Lcom/jd/ad/sdk/JadYunSdk;->init(Landroid/app/Application;Lcom/jd/ad/sdk/JadYunSdkConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.jd.ad.sdk.activity.JadWebviewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.jd.ad.sdk.imp.banner.JadBanner": "cd92cb7248b89af9d055fb71694da03145588affbc9ba7fe7802f72dcb933ba6"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/jd/ad/sdk/imp/banner/JadBanner;->loadAd()V",
+              "Lcom/jd/ad/sdk/imp/banner/BannerAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.6": "74f39701bc81748a6dac9793df1f7db0e314e70140bce1ae70f01950104e280f"
+      }
+    }
+  ]
+}

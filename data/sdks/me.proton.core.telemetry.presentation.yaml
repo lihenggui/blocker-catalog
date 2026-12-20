@@ -1,0 +1,26 @@
+id: me.proton.core.telemetry.presentation
+name: Proton Product Metrics
+category: analytics
+icon: icon/proton.svg
+website: https://github.com/ProtonMail/protoncore_android
+i18n:
+  en:
+    company: Proton
+    description: Proton Core libraries for Android
+  zh-CN:
+    company: Proton
+    description: 适用于 Android 的 Proton 核心库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:me.proton.core.telemetry.presentation.ViewMeasurementsKt
+variants:
+  standard:
+    sources:
+      me.proton.core:telemetry-presentation:
+      - 33.0.0
+    allOf:
+    - class:me.proton.core.telemetry.presentation.ProductMetricsDelegate
+    initialization:
+    - route: deferred
+      entryPoint: method:Lme/proton/core/telemetry/presentation/UiComponentProductMetricsDelegateOwner$DefaultImpls;->onUiComponentCreated(Lme/proton/core/telemetry/presentation/UiComponentProductMetricsDelegateOwner;Landroidx/lifecycle/LifecycleOwner;Landroidx/activity/OnBackPressedDispatcherOwner;Landroidx/savedstate/SavedStateRegistryOwner;Lme/proton/core/presentation/utils/UiComponent;)V

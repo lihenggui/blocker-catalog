@@ -1,0 +1,35 @@
+id: com.taboola.android.sdk
+name: Taboola Android SDK
+category: advertising
+website: https://www.taboola.com
+i18n:
+  en:
+    company: Taboola
+    description: Taboola Android SDK embedding native content discovery feeds and sponsored recommendations.
+  zh-CN:
+    company: Taboola
+    description: Taboola Android SDK，用于在应用内嵌入原生内容推荐信息流与赞助推广内容。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.taboola.android.mediation.DfpCustomEventBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.taboola.android.mediation.MoPubCustomEventBanner
+v2RuleId: 193
+variants:
+  standard:
+    sources:
+      com.taboola:android-sdk:
+      - 2.0.3
+    allOf:
+    - class:com.taboola.android.api.TBPlacement
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/api/PublicApi$PublicTaboolaApi;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/taboola/android/api/TaboolaApi;
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/api/TaboolaApi;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/taboola/android/api/TaboolaApi;
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/js/PublicApi$PublicTaboolaJs;->init(Landroid/content/Context;)Lcom/taboola/android/js/TaboolaJs;
+    - route: explicit
+      entryPoint: instance:Lcom/taboola/android/js/TaboolaJs;->init(Landroid/content/Context;)Lcom/taboola/android/js/TaboolaJs;

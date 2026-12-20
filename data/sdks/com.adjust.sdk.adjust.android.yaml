@@ -1,0 +1,51 @@
+id: com.adjust.sdk.adjust.android
+name: Adjust
+category: analytics
+icon: icon/adjust.svg
+website: https://www.adjust.com
+i18n:
+  en:
+    company: Adjust
+    description: Adjust mobile measurement and attribution SDK tracking app installs, sessions, in-app
+      events, and ad revenue.
+  zh-CN:
+    company: Adjust
+    description: Adjust 移动归因与分析 SDK，用于追踪应用安装来源、活跃会话、应用内事件与广告变现收益。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adjust.sdk.ActivityHandler
+v2RuleId: 82
+components:
+  com.adjust.sdk.SystemLifecycleContentProvider: null
+variants:
+  standard:
+    sources:
+      com.adjust.sdk:adjust-android:
+      - 5.0.0
+      - 5.0.1
+      - 5.0.2
+      - 5.1.0
+      - 5.2.0
+      - 5.3.0
+      - 5.4.0
+      - 5.4.1
+      - 5.4.2
+      - 5.4.3
+      - 5.4.4
+      - 5.4.5
+      - 5.4.6
+      - 5.5.0
+      - 5.5.1
+      - 5.6.0
+      - 5.6.1
+      - 5.7.0
+      - 5.8.0
+      - 5.8.1
+    allOf:
+    - class:com.adjust.sdk.Adjust
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adjust/sdk/AdjustInstance;->initSdk(Lcom/adjust/sdk/AdjustConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/adjust/sdk/Adjust;->initSdk(Lcom/adjust/sdk/AdjustConfig;)V

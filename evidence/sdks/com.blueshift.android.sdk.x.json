@@ -1,0 +1,1029 @@
+{
+  "groups": [
+    {
+      "module": "com.blueshift:android-sdk-x",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "behavior": {
+        "classes": {
+          "com.blueshift.Blueshift": "bf6fa52a1d41d5c9feb99780dcdd0d7aefde76190ccbb02df1daad509fcbd25b",
+          "com.blueshift.batch.BulkEventManager": "61367782adcc4d3eb957362ece4ade55419321bb09f935a962117cedd7bd7202"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+              "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+              "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.3.1": "ec7aa15e8d8f93fb47a2d2a2a5b21029d82396731d05fdf0eec37945c6ce1471"
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk-x",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.inbox.BlueshiftInboxActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "3.4.0": "a4e0e68db69efa7a5cfc7bdd95822490f45c23ee15a77750e0e59bee9edfe9c2",
+        "3.4.1": "89a946d8d815d4fc0d4518a86b1d641487206b3a0eb559cd149a7554530ade03",
+        "3.4.2": "0e1768558bbdab41a8789c02d11fae23600cdb82602b8cba82440217b5dc6191",
+        "3.4.3": "39c476bf83bfeab387b4ad35b4f84dcbc407562a5a223d6811dfd14ae7c93a66",
+        "3.4.4": "cab36fc0e9c6ca579d0e20662413682fb0ea7116cb49fb85afd51640ec02685e",
+        "3.4.5": "56ad92aa658975af92d98f260bee4a0601c8e60c755f0f09d3f3715d8886d3f3",
+        "3.4.6": "b5bcc3e480e83e871bf2c831820ff7f42b78f8f9264952bc731e513e1256d0a2",
+        "3.5.0": "78220740a6da34fa8d9c5999e7658f1f8a8cc3a2f92fa7cf5ae8f874a26d3235",
+        "3.5.0-alpha01": "321b8214a144915a33e2d7b6bfe664850632d3adf32e95048acc0fbdd275fd29",
+        "3.5.1": "cd052db8a8f2a1617bcd55773024a685d051229f234351a75eb8e4dc8052f714"
+      },
+      "behaviorByVersion": {
+        "3.4.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "488e71cff21304c3b3c06c02f625df5f3f7c6e29e041491fa2dfaa849f0954ee",
+            "com.blueshift.batch.BulkEventManager": "c48491ea78c9d1fd481328cdcf3972e69de36732eec86042105940e09556f06a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "d7b2e66b9bf3952d51f9ee1d8f39b0159b32859fa77c8ff234e8cd42d0285099",
+            "com.blueshift.batch.BulkEventManager": "c48491ea78c9d1fd481328cdcf3972e69de36732eec86042105940e09556f06a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.2": {
+          "classes": {
+            "com.blueshift.Blueshift": "a75a74af83ec332dbd4491755c9747571e5c4713ca11073f2c0a920c20ad504d",
+            "com.blueshift.batch.BulkEventManager": "c48491ea78c9d1fd481328cdcf3972e69de36732eec86042105940e09556f06a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.3": {
+          "classes": {
+            "com.blueshift.Blueshift": "3a1b9d2efc138aacb4911eebe1dbbec265fbd9f3be950503c2795a2015d702f0",
+            "com.blueshift.batch.BulkEventManager": "32e7d2600fca73db00adedc388c190b055ea3dca580ac40dc5c26e9f87991ef3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.4": {
+          "classes": {
+            "com.blueshift.Blueshift": "466c73dc3eb1610043baa0c2a8dcbdf2bba4eda533cc288ca76852586f13d205",
+            "com.blueshift.batch.BulkEventManager": "999b32222208c7c1ed169e7203671a8b056a1e9db49edd7a6d400f35b17edc1c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.5": {
+          "classes": {
+            "com.blueshift.Blueshift": "4444d21969da387c3ab96d22a24099d9a03383a8cea3c12d2bdccb0ecd154496",
+            "com.blueshift.batch.BulkEventManager": "999b32222208c7c1ed169e7203671a8b056a1e9db49edd7a6d400f35b17edc1c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.6": {
+          "classes": {
+            "com.blueshift.Blueshift": "20ad4080f37811ce4a590511247fdbced0e4c13ea56008a546f6f200c195a7bb",
+            "com.blueshift.batch.BulkEventManager": "999b32222208c7c1ed169e7203671a8b056a1e9db49edd7a6d400f35b17edc1c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "7379ecfdab99d7d65ec2afb9d6a1e70f3732acb07c102b45e24797733248aaa0",
+            "com.blueshift.batch.BulkEventManager": "2a63ef9285befb7e1dd5d35943e3b38537a97b6ea9b60b8499b0b2e65646bfc4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.0-alpha01": {
+          "classes": {
+            "com.blueshift.Blueshift": "8fb5deb10c4776a1b0b112dfe074a47b9d6d3f9e9ad87ef31445fd6a5baa7050",
+            "com.blueshift.batch.BulkEventManager": "2a63ef9285befb7e1dd5d35943e3b38537a97b6ea9b60b8499b0b2e65646bfc4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "d798a3bbb6fb6ce64f00af7fd273594e92763598e2458054bed611ff5062eb35",
+            "com.blueshift.batch.BulkEventManager": "2a63ef9285befb7e1dd5d35943e3b38537a97b6ea9b60b8499b0b2e65646bfc4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk-x",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.inbox.BlueshiftInboxActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.core.schedule.network.BlueshiftNetworkChangeJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "4.0.0": "4392e1aae26b5eeec911b7cb5d01cbc7aeb351c0ad496d647d6bdc94a309686d",
+        "4.0.1": "06910b6647cd8f84de11a6fda882fe00adc61296bdd38e6404cc2b564836d9c0",
+        "4.0.2": "20754fa69574815730584b77ea115725f0fdf3f3df94171d1acc14bf18979246",
+        "4.1.0": "771be35f1429002befd418aa05c92c904f3d62470856fd0fe9ef7eb061577bf4",
+        "4.2.0": "8af0b29837bf90387fd0038e1d073c115ba81594a8c5a19a3fb3c7db5b667a4b",
+        "4.2.1": "9131cfa5909629ab05f54b86ab6e01a98390d72a59b5bcafb1dbf1ed67bd4459",
+        "4.2.3": "e22baa3295d97d042de838190a23cd1cb5a347b97c633c69d063319721cf01c6"
+      },
+      "behaviorByVersion": {
+        "4.0.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "d95aae9395034aa0b7be9fefc6cf50c202dcaeb9b9bed2a727df487cc7ff8eb8",
+            "com.blueshift.batch.BulkEventManager": "e4d5c5e4e6b0f5f434d33b2ff9c5e6d97d06eca679c5398160bce6fc78e75733"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "95e9ad530deecbd021e0e5a8e45c8f5ab4be8de3bbcf90e375aaca3504d0de7a",
+            "com.blueshift.batch.BulkEventManager": "e4d5c5e4e6b0f5f434d33b2ff9c5e6d97d06eca679c5398160bce6fc78e75733"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.2": {
+          "classes": {
+            "com.blueshift.Blueshift": "6dbd3bc0bfe93ab207d8698ca8d17fb4ff51a23b01136c8544af6c35d965e284",
+            "com.blueshift.batch.BulkEventManager": "e4d5c5e4e6b0f5f434d33b2ff9c5e6d97d06eca679c5398160bce6fc78e75733"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.1.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "33282c0610919ca476a8a6601f41cce723d3bde615eafacb4e0502536ba641cc",
+            "com.blueshift.batch.BulkEventManager": "e4d5c5e4e6b0f5f434d33b2ff9c5e6d97d06eca679c5398160bce6fc78e75733"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "eaae3511ab881f15c2dd35e0fe9b748dbc9a2735d8da19449f5a638c0b1e7a6e",
+            "com.blueshift.batch.BulkEventManager": "e4d5c5e4e6b0f5f434d33b2ff9c5e6d97d06eca679c5398160bce6fc78e75733"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "fb5138adbeea0bf49dad926014d854d7e64adc1de29bc2eacc94266413494680",
+            "com.blueshift.batch.BulkEventManager": "762da36f497da58035178f5f1c7b3047db4f460170ba51a0fb6d67788d3a7a3c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.3": {
+          "classes": {
+            "com.blueshift.Blueshift": "b438c945611f614a6a71042abc74dd183ba0d1bea7875c1da79b2300b0004f88",
+            "com.blueshift.batch.BulkEventManager": "762da36f497da58035178f5f1c7b3047db4f460170ba51a0fb6d67788d3a7a3c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk-x",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;Lcom/blueshift/Blueshift$BlueshiftCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.inbox.BlueshiftInboxActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.core.schedule.network.BlueshiftNetworkChangeJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "4.2.4": "9ad5bcd92b7de33b6ef5d7019960a0d57a49a078e04cfbb4812764f1ec09d321",
+        "4.2.5": "fcbbd06f11722f401f866aa99a8dd2152c1be65c84828ef84261507f2b4a012c"
+      },
+      "behaviorByVersion": {
+        "4.2.4": {
+          "classes": {
+            "com.blueshift.Blueshift": "1a544bf6280be5166c8f474d53f0ce12df5b67cae9bf03acd5bd3f6116c18124",
+            "com.blueshift.batch.BulkEventManager": "762da36f497da58035178f5f1c7b3047db4f460170ba51a0fb6d67788d3a7a3c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.5": {
+          "classes": {
+            "com.blueshift.Blueshift": "3cea4d1c5f9e79e5283961d244d0d1d5f5686207584afccca5b420483fba69b0",
+            "com.blueshift.batch.BulkEventManager": "762da36f497da58035178f5f1c7b3047db4f460170ba51a0fb6d67788d3a7a3c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:activity:com.blueshift.rich_push.NotificationActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "3.1.11": "7ebf288762475d72dacba47a1e8d5640b4c035349f828003717d1ff88f1e8376",
+        "3.1.12": "e0c542e50393dc4a0000d30e7ec55396c7db1d9731e783fa4edb8a635dee285b",
+        "3.2.0": "c1a0ec6fc455693ea60ecdaba234cacd8bd475bdfcea545ef730be263954f5b1",
+        "3.2.0.1": "574c956626079c1ad29420a870e500a565332891a7621ff0d5731c8be6b528a6",
+        "3.2.1": "d25af09ff7ce242069805b7d622de9dbc542542ed959470dd66fe334ddede2c5"
+      },
+      "behaviorByVersion": {
+        "3.1.11": {
+          "classes": {
+            "com.blueshift.Blueshift": "dd19268de4d296c8657f98827a463bf03966795bfd7a166f72e5ccefae539814",
+            "com.blueshift.batch.BulkEventManager": "8485e5c477bce90164a65f39da02d9df083849fd49fd095468b971fe7083f815"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.1.12": {
+          "classes": {
+            "com.blueshift.Blueshift": "331112cbbb9c71e13f29cc7c09d541e82741a8cbf0126a66a8cfc5b823f839e8",
+            "com.blueshift.batch.BulkEventManager": "8485e5c477bce90164a65f39da02d9df083849fd49fd095468b971fe7083f815"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "8b644767fae5a55b5228c4d9c5372d31796b4a90f199e476199e163bfd0e4256",
+            "com.blueshift.batch.BulkEventManager": "8485e5c477bce90164a65f39da02d9df083849fd49fd095468b971fe7083f815"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.0.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "6a91c5645e4844a42f045179d994c0e43ede7fd8575c759f9f6ea48aafad4805",
+            "com.blueshift.batch.BulkEventManager": "6629b3c3d7bfe55c99d16f744ac595aa83cf9cb144457b8494a15c33eb500dac"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "20332a1aa6e12ed3fc08a47197da9901bd4fdab9798cb04488d7d82798143869",
+            "com.blueshift.batch.BulkEventManager": "6629b3c3d7bfe55c99d16f744ac595aa83cf9cb144457b8494a15c33eb500dac"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "3.2.2": "2cf450f801c72f6cdb38c839943037c3c6dbad4f17071169c18dcdd93683c939",
+        "3.2.3": "b55fd0b46b32cad07a2e9f00b851ae1d4716552de3b6a8ca57ea7b268fc83ca6",
+        "3.2.4": "e6ce850539b5cc20e2580e44b9e136ed32429adf5b22f9b1c6de52c1ab2c50f0",
+        "3.2.5": "b244d2574ff52814c1c92b613bc6060e32baa55d8cad7689fcc49f9a2c4ce1d9",
+        "3.2.6": "6eb9e3f81257fa6472228a106a0c23352e5c3f2cd0dcd2fd8bef72d3bbe35846",
+        "3.2.7": "97920e3d6fa8fc643a7115d53f4d1be7d58f5d4713b0f986cc44ef89fa09e07a",
+        "3.2.8": "d0c1f295336717c826d1be895ec884d102bd55a23faac111598197116ba22b08",
+        "3.2.8-beta.0": "08b4639b0c3de97ac07dfe15907c0cdbbb8f75f911679c315af6906291112851"
+      },
+      "behaviorByVersion": {
+        "3.2.2": {
+          "classes": {
+            "com.blueshift.Blueshift": "6a52301e86f24088f68ba991637c1ac71c87ead753bdcca32df4515c690a3768",
+            "com.blueshift.batch.BulkEventManager": "6629b3c3d7bfe55c99d16f744ac595aa83cf9cb144457b8494a15c33eb500dac"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.3": {
+          "classes": {
+            "com.blueshift.Blueshift": "1c85b4cf8e028c2f93971d89ef05c185946bc39572e5062dd97871502aae420d",
+            "com.blueshift.batch.BulkEventManager": "4179125a2b6d9742bc411702f3d4e797590929e23824dcdce8d21e8d6b08d247"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.4": {
+          "classes": {
+            "com.blueshift.Blueshift": "3025c7b6ce3a710badf2a6761132cb630e0873fbda402199059339e55320c6ff",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.5": {
+          "classes": {
+            "com.blueshift.Blueshift": "bf03d775659bb3f50782ad806521c900e16bb905d0a99de0b3a3fd71cae15eff",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.6": {
+          "classes": {
+            "com.blueshift.Blueshift": "e86a5d44064df2e8f8812bcb1000a7764636148bddb59ac6839a5e8c3cc08a5e",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.7": {
+          "classes": {
+            "com.blueshift.Blueshift": "048eef86f95c1c3de9df9466648cea548f27bad4a65261f72ed0e08116a6a1c8",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.8": {
+          "classes": {
+            "com.blueshift.Blueshift": "c286f7e00b36a377d6d50601e230a9b8d6ecf6cf00d2b7ba28841cba7aa87677",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.8-beta.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "eb8d7eca72e8471de57d1c3014373b557e4de605e7370ddbd6f47299f534f3cd",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.blueshift:android-sdk",
+      "namespace": "com.blueshift",
+      "declarations": [
+        "class:com.blueshift.Blueshift",
+        "instance:Lcom/blueshift/Blueshift;->initialize(Lcom/blueshift/model/Configuration;)V"
+      ],
+      "components": [
+        "component:activity:com.blueshift.BlueshiftPermissionsActivity",
+        "component:activity:com.blueshift.pn.BlueshiftNotificationEventsActivity",
+        "component:receiver:com.blueshift.batch.AlarmReceiver",
+        "component:receiver:com.blueshift.receiver.NetworkChangeListener",
+        "component:receiver:com.blueshift.rich_push.ScheduledPushReceiver",
+        "component:service:com.blueshift.batch.BulkEventJobService",
+        "component:service:com.blueshift.httpmanager.request_queue.RequestQueueJobService",
+        "component:service:com.blueshift.rich_push.NotificationWorker"
+      ],
+      "versions": {
+        "3.2.8-beta.1": "4d393b8fedf6afd8014e7d504ea43739627adf3d27bfbb269014aae3b51cd203",
+        "3.3.0": "52ef5bf06a37ede6f880298fc0fbb192feea4ede9ce7192ef1249efcd65e013c",
+        "3.3.0-beta.0": "e06ca9117b34077c9b60bb39f5ba01cb02c8b4ec378f1e4b668afd713c97c22b",
+        "3.3.1": "352f4b69893a21e13ad6857b24098065906882832c66bb587f14b959e2f6396e",
+        "3.3.1-beta": "29d8c4387119d0edb41715c5b083311e37927a2be8850b9629f3eb3cde4af505"
+      },
+      "behaviorByVersion": {
+        "3.2.8-beta.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "bec820e8c139be41fa3e3bfbd3db20564986174dd1ac31c5400a85a8a3d1aaa8",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.3.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "c5eb9616be82061254ec222e71d4abb03a211dd716869952c8ce0b08608e981f",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.3.0-beta.0": {
+          "classes": {
+            "com.blueshift.Blueshift": "466f80d7cf5f7786e56a37a69e6482213fe96b86309dee26bd0d745b7351d2fd",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.3.1": {
+          "classes": {
+            "com.blueshift.Blueshift": "a1c7c4bd8e36b9acc9f088b2be07fa82d2124e8f9d749b7776a42cf5cf3b2d7c",
+            "com.blueshift.batch.BulkEventManager": "236c7c535e33e6f5197bed26b89659a8527900edf655a2df6868b8c0b21de6be"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "3.3.1-beta": {
+          "classes": {
+            "com.blueshift.Blueshift": "2b95bbc1bbde9925cf2b8994a4097e028e3b39e06d21f2fedd4b11d2b5176199",
+            "com.blueshift.batch.BulkEventManager": "4eaa892c899316ad0c8ddeeae08619711b84ad4c648c487fa16ab8b2644bba0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/Blueshift;->trackScreenView(Ljava/lang/String;Z)V",
+                "Lcom/blueshift/Blueshift;->trackEvent(Ljava/lang/String;Ljava/util/HashMap;Z)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventEnqueue(Landroid/content/Context;)V",
+                "Lcom/blueshift/batch/BulkEventManager;->scheduleBulkEventDispatchWithJobScheduler(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

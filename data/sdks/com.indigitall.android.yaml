@@ -1,0 +1,59 @@
+id: com.indigitall.android
+name: Indigitall
+category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.indigitall.android.inapp.api.InAppClient
+v2RuleId: 494
+components:
+  com.indigitall.android.inapp.HiddenInAppActivity: null
+  com.indigitall.android.inapp.receivers.InAppBootReceiver: null
+  com.indigitall.android.inapp.services.StatisticInAppService: null
+  com.indigitall.android.push.HiddenActivity: null
+  com.indigitall.android.push.receivers.BootReceiver: null
+  com.indigitall.android.push.services.StatisticService: null
+variants:
+  standard:
+    sources:
+      com.indigitall:android:
+      - 5.18.1
+    allOf:
+    - class:com.indigitall.android.Indigitall
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Lcom/indigitall/android/push/Configuration;)V
+    - route: explicit
+      entryPoint: instance:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Lcom/indigitall/android/push/Configuration;Lcom/indigitall/android/push/callbacks/InitCallBack;)V
+    - route: explicit
+      entryPoint: instance:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/indigitall/android/push/callbacks/InitCallBack;)V
+  standard-init:
+    sources:
+      com.indigitall:android:
+      - 5.24.0
+      - 5.24.1
+      - 5.24.2
+      - 5.24.3
+      - 5.24.4
+      - 5.25.0
+      - 5.25.1
+      - 5.26.0
+      - 5.26.1
+      - 5.26.2
+      - 5.26.3
+      - 6.0.0
+      - 6.0.1
+      - 6.0.2
+      - 6.0.3
+      - 6.0.4
+      - 7.0.0
+      - 7.0.1
+      - 7.0.2
+      - 7.0.3
+    allOf:
+    - class:com.indigitall.android.Indigitall
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/indigitall/android/Indigitall;->init(Landroid/content/Context;Lcom/indigitall/android/push/Configuration;)V

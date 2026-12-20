@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.aminekarimii:analytiks-addon-mixpanel",
+      "namespace": "com.analytiks.addon.mixpanel",
+      "declarations": [
+        "class:com.analytiks.addon.mixpanel.MixpanelAnalyticsClient",
+        "instance:Lcom/analytiks/addon/mixpanel/MixpanelAnalyticsClient;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.analytiks.addon.mixpanel.MixpanelAnalyticsClient": "e008fbe8cc7afe105ca34895a23d121c06343f7be9782a4ca1daa38950501d94"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/analytiks/addon/mixpanel/MixpanelAnalyticsClient;->logEvent(Ljava/lang/String;[Lcom/analytiks/core/model/Param;)V",
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "d487c7ab03e032872f14efc1dd7f384668af8485e9acc2387fc12b41ef3b45c1"
+      }
+    }
+  ]
+}

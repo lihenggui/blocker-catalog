@@ -1,0 +1,49 @@
+{
+  "groups": [
+    {
+      "module": "com.mbridge.msdk.oversea:mbridge_android_sdk",
+      "namespace": "com.mbridge.msdk",
+      "declarations": [
+        "class:com.mbridge.msdk.MBridgeSDK",
+        "class:com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider",
+        "component:provider:com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider",
+        "instance:Lcom/mbridge/msdk/system/BaseMBridgeSDK;->init(Ljava/util/Map;Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:activity:com.mbridge.msdk.activity.MBCommonActivity",
+        "component:activity:com.mbridge.msdk.config.activity.MBRewardVideoActivity",
+        "component:activity:com.mbridge.msdk.out.LoadingActivity",
+        "component:activity:com.mbridge.msdk.reward.player.MBRewardVideoActivity",
+        "component:provider:com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider",
+        "component:receiver:com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver",
+        "component:service:com.mbridge.msdk.config.activity.MBAdTaskWatchService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mbridge.msdk.foundation.same.net.wrapper.CommonAsyncHttpRequest": "2d7a1660ffa811c2f604f98b60d85720b1318a41943f69671dee276cc9682a96",
+          "com.mbridge.msdk.internal.d5.i": "6eb6f065bb4269b2f8146473d73ed5d3f4fc222f627ef8d0406bdc4ee845da0f",
+          "com.mbridge.msdk.mbnative.service.NativeProvider": "612b5960476e684572dc9bd2b6b1ecdaa17683eb1ee0c0f0071127df20f0e4f7",
+          "com.mbridge.msdk.out.MBNativeHandler": "0279e923cf96227be4b36d6329d0d96bf133b6159235cffaaa1506f3d44d60b2"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/mbridge/msdk/out/MBNativeHandler;->load()Z",
+              "Lcom/mbridge/msdk/mbnative/service/NativeProvider;->a(ILjava/lang/String;)V",
+              "Lcom/mbridge/msdk/internal/d5/i;->a(IJILjava/lang/String;)V",
+              "Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonAsyncHttpRequest;->getLoadOrSetting(ILjava/lang/String;Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonRequestParams;Lcom/mbridge/msdk/foundation/same/net/IListener;Ljava/lang/String;J)V",
+              "Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonAsyncHttpRequest;->getLoadOrSetting(ILjava/lang/String;Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonRequestParams;Lcom/mbridge/msdk/foundation/same/net/IListener;ZLjava/lang/String;J)V",
+              "Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonAsyncHttpRequest;->get(ILjava/lang/String;Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonRequestParams;Lcom/mbridge/msdk/foundation/same/net/IListener;ZZLjava/lang/String;J)V",
+              "Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonAsyncHttpRequest;->a(ILjava/lang/String;Lcom/mbridge/msdk/foundation/same/net/wrapper/CommonRequestParams;Lcom/mbridge/msdk/foundation/same/net/IListener;ZLjava/lang/String;J)V",
+              "Lcom/mbridge/msdk/internal/x3/c;->a(Ljava/lang/String;ILjava/lang/String;ZLcom/mbridge/msdk/foundation/same/net/IListener;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "17.2.31": "bfcedd0ecaca310735b91c2b3c4ee0eebca200066ca533a1b438ecffb3832f80"
+      }
+    }
+  ]
+}

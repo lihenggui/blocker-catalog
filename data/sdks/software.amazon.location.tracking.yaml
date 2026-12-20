@@ -1,0 +1,20 @@
+id: software.amazon.location.tracking
+name: Amazon Location Tracking
+category: location-tracking
+icon: icon/amazon.svg
+website: https://github.com/aws-geospatial/amazon-location-mobile-tracking-sdk-android
+i18n:
+  en:
+    company: Amazon
+    description: These utilities help you when making Amazon Location Service API calls from your Android
+      applications. This library uses the AWS SDK to call tracking APIs.
+  zh-CN:
+    company: 亚马逊
+    description: 用于在 Android 应用中调用 Amazon Location Service API 的工具库，基于 AWS SDK 调用位置跟踪 API。
+variants:
+  standard:
+    sources:
+      software.amazon.location:tracking:
+      - 1.0.0
+    allOf:
+    - class:software.amazon.location.tracking.LocationTracker

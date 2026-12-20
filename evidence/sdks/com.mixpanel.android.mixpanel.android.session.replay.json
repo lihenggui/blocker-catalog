@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.mixpanel.android:mixpanel-android-session-replay",
+      "namespace": "com.mixpanel.mixpanel_android_session_replay",
+      "declarations": [
+        "class:com.mixpanel.mixpanel_android_session_replay.SessionReplayManager",
+        "instance:Lcom/mixpanel/mixpanel_android_session_replay/SessionReplay$Companion;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;LSessionReplayConfig;)Lcom/mixpanel/mixpanel_android_session_replay/SessionReplayInstance;",
+        "instance:Lcom/mixpanel/mixpanel_android_session_replay/SessionReplayManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;LSessionReplayConfig;)Lcom/mixpanel/mixpanel_android_session_replay/SessionReplayInstance;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mixpanel.mixpanel_android_session_replay.SessionReplayInstance": "cf35fc3a1c04f5c008d919166cdf0e3434cecdb6834a572142c51ea26695667c"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/mixpanel/mixpanel_android_session_replay/SessionReplayInstance;->record()V",
+              "Lcom/mixpanel/mixpanel_android_session_replay/tracking/ScreenRecorder;->captureScreenshot(Landroid/app/Activity;)[B"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "4c11e7d7b981feaa1de5cfada35b95d40ae33321c6baf1185dce36e5503bdc98"
+      }
+    }
+  ]
+}

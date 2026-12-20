@@ -1,0 +1,987 @@
+{
+  "groups": [
+    {
+      "module": "ai.devrev.sdk:observability",
+      "namespace": "com.userexperior",
+      "declarations": [
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEEventSession",
+        "component:service:com.userexperior.services.UEScreenshotService",
+        "component:service:com.userexperior.services.UEUploadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.userexperior.UserExperior": "56a26615681a3cffc4b4e090404efe1aaf5a8c03cd9462286907359cb172b534",
+          "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "3264a85f84f667af2377b3b7e7a20a74f1c6394c34b0c10385c5e2dafedc580d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+              "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+              "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.5": "7c5ae5fbeb06e2b254fe050a19001cf9a768ea39eaf92afba65dad244229936c"
+      }
+    },
+    {
+      "module": "ai.devrev.sdk:observability",
+      "namespace": "com.userexperior",
+      "declarations": [
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Lcom/userexperior/networkmodels/eventcaptured/RevUserData;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/userexperior/networkmodels/eventcaptured/RevUserData;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEScreenshotService"
+      ],
+      "versions": {
+        "2.2.14": "3981c4a61afa74aa71cd39c2669c0073eaf13a7501b0615556290ba67cab07da",
+        "2.3.0": "8e75a6d94c6aa367b66e0198cc876ea66474c5bdfc4825d4c1a8294e7dab4225",
+        "2.3.1": "bc44b9f0ec133850af4e90ee5c75bf7e76d9dd71fe33e7b532e148525ecd409e",
+        "2.3.10": "e53a62c59a8d962099ca8b9d68a98c35cbe8ae26216292617e003ca158dcd8ad",
+        "2.3.11": "4f6307a35e85dd96fd60745f4409a4f69361bed5f8901159fb5f8473bb007488",
+        "2.3.12": "f08a5565e5e34c7f4c7c87999f2e0efb48d28af9d09fec9b3d2fcdcda91f730d",
+        "2.3.13": "6bfd1bbd93ab669aae2b201289916cf62bdeaace629ca250fee8274c09dfd42d",
+        "2.3.14": "f32895d967eb92fc3a01b49fd469e5f10a467d5ff136765ab1f02131744238d9",
+        "2.3.15": "d38abf124b8a71b0b0ad9a6c77a1791e7870ef94f2d7f8108303fb886477ebcd",
+        "2.3.2": "960349ebeff3660ad4e034b85f37bfacfe59ef4670127373b2a82d4a5bc31b73",
+        "2.3.3": "e8105c0b1fe0be618d6cd620d97afeb553f4ec135bcd411cdb8a03fea2ebe550",
+        "2.3.4": "7195212953b1af95ed1c09e4b47bf5d676e5ab33e4df8b296ccdc9aea9ebb7dc",
+        "2.3.5": "91dce3bf567c4d49675475196e7cdf48246818bcbf1cee89dd8b3801d26eba5e",
+        "2.3.6": "c87124bdf100ca98bc5b0d393689fecfdd080101132cfaec74bcb87219b14c22",
+        "2.3.7": "aeba550a71c29ae9980a4267a84363d86097b3e215217755a7a1d0cdbb6e6a7e",
+        "2.3.8": "91400962450c2ebfc537e8a924f4160d647c4155a9bedff0163380700fcd264c",
+        "2.3.9": "1982d941459f475fdaa40ebdf04fcc5a43b43e39969e47767000576c97ab935b",
+        "2.4.0": "5f13db445e5bed0879c7c12a4c1b4e1983986aea29a6f39a679122e5cf25cf44",
+        "2.4.1": "fe97c78e9f6340264293d5da8ba603767e36e40d281d0cae072a5e1075a6e627",
+        "2.4.2": "9dee19d0f8cb60a56c2605d01894427da566f51577dbd80490fa8a98037aea61"
+      },
+      "behaviorByVersion": {
+        "2.2.14": {
+          "classes": {
+            "com.userexperior.UserExperior": "55b897241c33cc80424830e2c871700ed27ead9c697b99bcc076ceaefd2ea29d",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "4f76f4dfa627f8e381cb3d80f18f08f37a7d174f6a480b9f87210c3bcdcae806"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.0": {
+          "classes": {
+            "com.userexperior.UserExperior": "480a3f86039f6d4f5ce21f99ecc3467714a944de763637657bf03d50b466f0b6",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "a8c8d1ff950a3a61b7bcfc8d0a58dcd000cc9ae7048808a68b870fab51d8cf27"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.1": {
+          "classes": {
+            "com.userexperior.UserExperior": "480a3f86039f6d4f5ce21f99ecc3467714a944de763637657bf03d50b466f0b6",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "a8c8d1ff950a3a61b7bcfc8d0a58dcd000cc9ae7048808a68b870fab51d8cf27"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.10": {
+          "classes": {
+            "com.userexperior.UserExperior": "09cc78919f63b7958ff1366fe198d203be3dd057fb7cb44e552f5b409dadb9bd",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "4a6c4268542058ed462034a9b6f54c73aff238d2511e1cbc9c578d33aa7fb3c3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.11": {
+          "classes": {
+            "com.userexperior.UserExperior": "09cc78919f63b7958ff1366fe198d203be3dd057fb7cb44e552f5b409dadb9bd",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "4a6c4268542058ed462034a9b6f54c73aff238d2511e1cbc9c578d33aa7fb3c3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.12": {
+          "classes": {
+            "com.userexperior.UserExperior": "4c796706d78a6b8372bb324985011411f01f68562031830579f32a3a8d1132d0",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "adf7a3c025cc187e7776e803a4e5817d68f634b3aea877af198d80796c9b5dae"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.13": {
+          "classes": {
+            "com.userexperior.UserExperior": "15bb482e2bed75ce233c282e38cdabdd30000164ee7e9fc377f7e5315390beb2",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "7ed2950aa3388e97a36a70ab662265da62f6de792daed3d5cc92cb5018af156b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.14": {
+          "classes": {
+            "com.userexperior.UserExperior": "4be9a9005848f9606d6b6cc2306b5c55ab2300e27f8848bcd7a8db139e7776f0",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "fe7b1b3dce8dcd3aeec6652f116b76d0c6ab09b5d63d0ddb0747580aee2fc370"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.15": {
+          "classes": {
+            "com.userexperior.UserExperior": "ce17691d8a57222cc35ef2690405890a814e5ed713228c8da53f95f304a87930",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "d1897118ac8e8079718bc208711b353191c63a3d111b5c30f8a11ae256f3d4ca"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.2": {
+          "classes": {
+            "com.userexperior.UserExperior": "4f24100dc34c62ad90fdba85f35b195f3071459bbf5a8af7c578b009d67698f7",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "294590e245b7717695d0827b10e7e0f0b8116bb1945d5f85b2b56943dd306702"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.3": {
+          "classes": {
+            "com.userexperior.UserExperior": "4778810acd0d6f7889ec277f5f62c06b002e91e5144428c163a08e73688985e7",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "63df329ba4f3eaa240d3d7cdc6067c1756fb3a0c66193241db192d2a59974383"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.4": {
+          "classes": {
+            "com.userexperior.UserExperior": "92c6f7e5704b05879613d6f65d278a08844abe76374e3693666853223d61fb2a",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "9d15d4d1da9fa0036c174f126a03b50cffe34d951d99ad501d771f074e72f0ec"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.5": {
+          "classes": {
+            "com.userexperior.UserExperior": "3f8e807215466199a86d5cb431d53b00a78fedac78324662f1d152dc1d2ff641",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "8268db8151850d74f15e46f759514be48e859a8d9e37c465273723955526f88f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.6": {
+          "classes": {
+            "com.userexperior.UserExperior": "8064d57b57c2f3cc8fbc5d870db7068533a9fe17730afb74481596aeb980e777",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "53f5228adcd6223b782dc072e7983ee61a00067ad9a0307809e1b53ea00d495f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.7": {
+          "classes": {
+            "com.userexperior.UserExperior": "9a0a00e2a5a9309ac845ad74fffd48c56d2fed3b2ace2d966211bb5d7b1d347e",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "4455ee543a401659ade006db4fa1b9621f751bb2b1e4311108e3b17ef75b742a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.8": {
+          "classes": {
+            "com.userexperior.UserExperior": "ef9ca7e77f8dd60d56b5368229460a4932a165534427c7ddafd3d16d01c2cc8f",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "e53a5cfb47cd399bc56a537c811e9b89cbbe78194f76f8fe3d790d6ab8178a6e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.9": {
+          "classes": {
+            "com.userexperior.UserExperior": "3c2e23a07faec18e15d52c852864071a2ee1abc2212a06adbc6f8c96d8770893",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "9dbf249c310dffedd90e8cb6fa02132420f3842c23670bd2d1604831e7be236e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.4.0": {
+          "classes": {
+            "com.userexperior.UserExperior": "557390fb57733e6cc1ce5a613bcb8d21c851722251a4ac567e83f66997e48208",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "052d8278eda14b21e74a27bd9a0fb5b1720407100e911e1b34d28f6c97f263f0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.4.1": {
+          "classes": {
+            "com.userexperior.UserExperior": "acc328ae95ab9bc097e6096f1eff5a5e5b70cdcb39db920335c0b8d832801517",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "b16b9a6ac12f0aa86f2dbd4f8a928661658e4e7bd8297470c7004e40b4b16d2f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "2.4.2": {
+          "classes": {
+            "com.userexperior.UserExperior": "348bcb88581c74d2d7e707aefcdc54f0ed7dda690638b1033042a59968e7729a",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "517f1c85547dd725aafc8636f3e5bde3773d277a7b0799114f5941422e20008c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lcom/userexperior/utilities/k;->a(Lorg/json/JSONObject;)Ljava/util/HashMap;"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.userexperior:userexperior-android",
+      "namespace": "com.userexperior",
+      "declarations": [
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEEventSession",
+        "component:service:com.userexperior.services.UEScreenshotService",
+        "component:service:com.userexperior.services.UEUploadService"
+      ],
+      "versions": {
+        "7.3.4": "a69a4986f264058efb7c3cb08ef0a7dd492c2d2cec87d422796b5ca2333c31e7",
+        "7.3.5": "c0b1cd1d12da25ca6776c9d348d22d2c76eb8ef3087679dab9d189878163de30",
+        "7.3.6": "5daa026898f259c1a374f7524a249832a47523b575bc67931692bb43c0970029",
+        "7.3.7": "39a82e8d73738b8a2058dbcd3966f45dd02a30e5cda19b34eab2c79da7d36418",
+        "7.3.8": "6b5abeec0f82565355e1d8f390c8d59f2badb2a616bfb506be5072fbcba1e645",
+        "7.3.9": "ad23957a12675f3e8cb98ecec9623c9c91c3f0c5604f873aedf427db17e1e469",
+        "7.4.0": "cecaa2257a2a640515c6809f70c2b21f55ab6cf40ee7e8840c08ac3785267f42",
+        "7.4.1": "6f4a0c3e7c0aee3aa5f6ea620a62c65103aa869be6f8ad552ea66e73a53ac7b8",
+        "7.4.2": "e14802a4ffc712c19f094419884e53ee55f36b6c4f60e2b19d804abc7d868af4",
+        "7.4.3": "7b7f417a643a5033dc5944140e6d3cf88e3b962eaa318c0b7e93f6e4178d408e",
+        "7.4.4": "1bf42877a3dd4c44cd00df02ebe194cc11a4ff73887a2a35573807ee1d44d77b",
+        "7.4.5": "660ea132cf8a21d8f3161844e06c1cd47fd2955738a474ee05345f97b562bf65",
+        "7.4.6": "17721e4cd48bf4707a2a5ceeab24dfc33a214d49f37f3cd70ae67b971c8f461e",
+        "7.4.7": "830c46ae804bc868d7efe7744bd04053b045b380149c168766e30a4eaaea5d65",
+        "7.4.8": "a39c95c2c13beaaeacf026c30b6198f5c90f75ad091701dd80ab4769324511f6",
+        "7.4.9": "8c9262b33bc94409490bf6f998710d40cbac3e839587524a94c50d65378c922b",
+        "7.5.0": "1e3b80591af875666b93603ec12b13a2bd77e33a6a1cdb662b57a64199b9417b"
+      },
+      "behaviorByVersion": {
+        "7.3.4": {
+          "classes": {
+            "com.userexperior.UserExperior": "65bc3a8481cee7cc0619108cb2ee090e6ca180b4aa0c2805afef609cc7d28368",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            }
+          ]
+        },
+        "7.3.5": {
+          "classes": {
+            "com.userexperior.UserExperior": "5ff2c3adc8ce86cf4ba6098241a0802c0821cbd2de5383e40e1af75f9e6611da",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            }
+          ]
+        },
+        "7.3.6": {
+          "classes": {
+            "com.userexperior.UserExperior": "7f9c4cc6d5f365d7de1da9a4f3be974024a44cb25f117eb9a8ffdb3eac0add19",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            }
+          ]
+        },
+        "7.3.7": {
+          "classes": {
+            "com.userexperior.UserExperior": "7f9c4cc6d5f365d7de1da9a4f3be974024a44cb25f117eb9a8ffdb3eac0add19",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            }
+          ]
+        },
+        "7.3.8": {
+          "classes": {
+            "com.userexperior.UserExperior": "e61240833283af0c2afac2494890d32eeb1962a362e1e1c8cda53da13c3c63de",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            }
+          ]
+        },
+        "7.3.9": {
+          "classes": {
+            "com.userexperior.UserExperior": "2e9ef80bec4065c89eb65fb4516ffd091c83f7027eb8138a287ad32541afe739",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "10be8f339898588bce2f051af80ae2bff999e1049c5108af53a40100bfb54e59"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.0": {
+          "classes": {
+            "com.userexperior.UserExperior": "da70083a867a4484f1fb7b89b2358baf3a11670f0b33651d883d16c8202869b1",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "da867dee6a0b15820e238c9f4cfa641410041196e7990a6c8fddc919d4445e26"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.1": {
+          "classes": {
+            "com.userexperior.UserExperior": "da70083a867a4484f1fb7b89b2358baf3a11670f0b33651d883d16c8202869b1",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "da867dee6a0b15820e238c9f4cfa641410041196e7990a6c8fddc919d4445e26"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.2": {
+          "classes": {
+            "com.userexperior.UserExperior": "688b825421322b88353872fa45766cf9bf9b13c1e55055396d6c3bdc23484690",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "5fe01cddc08ae428aacd23cf159723c845f329a8834f90f8c5291c7d0d46ad03"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.3": {
+          "classes": {
+            "com.userexperior.UserExperior": "52ddab7facd5b194e96aa715d6beaae6ad9cbffd37b3cc046cca2ab66549892b",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "45da5eac6da11d9dfff39e64572013267398d894bddb5ded5acb47bab27022a7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.4": {
+          "classes": {
+            "com.userexperior.UserExperior": "608552a823f5188b4646e811a2b06f6d5043728108b8b41669b89b1d85be78b9",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "8de0a872787c65b6c9c574136725890c9c3b005c5dc5c2559f4941d215fb4f79"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.5": {
+          "classes": {
+            "com.userexperior.UserExperior": "b9bb3cbf6e0a593b6e428ff0e54c6c3c354a87922c039eb9a5ffd764b944e4cd",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "f0677071f84b3cf8ea2589294a5590a725f24b5fa046112c2ad59e200d9c8ff5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.6": {
+          "classes": {
+            "com.userexperior.UserExperior": "0dbdd22b237146ed3a66287308d0d6f773791cdc470a965facfa31e71cf2edd0",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "699016af1f85734c00eaed1b91fa7f86000289ee24b6fca5733538cde268ffb0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.7": {
+          "classes": {
+            "com.userexperior.UserExperior": "aa6aa939df99ae99018c8dad92f29a8192b0faeb2e8a2e3366e74ef3075b91f7",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "5c1aa160801247a682b7a56480619d5535df36b9873013cb98b38a223aade49b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.8": {
+          "classes": {
+            "com.userexperior.UserExperior": "e8ceed24a7b0fa4ed2d94b452fd84653378d3bf0f7a7a889cf0a8c77a4cbec9f",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "870d6d11b56b4545a6827d731fd3d78654c16bc0d801cab4e94abdea3c193d77"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.4.9": {
+          "classes": {
+            "com.userexperior.UserExperior": "ae4ad50d67583a893560426624d5973007cb3d7bf0ac29e71b04eaeb99920623",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "496eb912c9c57074ceb71b1f5ebfde4d1b0b296a0c47b70025ce3723aecd2060"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.5.0": {
+          "classes": {
+            "com.userexperior.UserExperior": "e53dbf107fdeaeedc974e12828a0128b54bcf534a2370ac174170d87045bc3a4",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "07cce8d4079e5c52e9fe5e0e086c221f77033da80cd51f9869d3d7c5dbaf0743"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.userexperior:userexperior-android",
+      "namespace": "com.userexperior",
+      "declarations": [
+        "class:com.userexperior.UserExperior",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.userexperior.ui.UEConsentActivity",
+        "component:provider:com.userexperior.provider.UEContentProvider",
+        "component:service:com.userexperior.services.UEEventSession",
+        "component:service:com.userexperior.services.UEScreenshotService"
+      ],
+      "versions": {
+        "7.5.1": "c669274aff51384eff3e86ce02e30be8e2164fe2b7de2b9b0e59422a85b469cb",
+        "7.5.2": "44d38ea5afa28ca95ebfc43cba387089fe02c91bb683066276caeb808afd56d4",
+        "7.5.3": "fd349a16c2085d8951b7df5a52afc8fb6d501d2c1eb766ca789b5c8447306abf"
+      },
+      "behaviorByVersion": {
+        "7.5.1": {
+          "classes": {
+            "com.userexperior.UserExperior": "9ff5f404529d962c7b9a171a0f2f5b69b8c1dd0532b0e64e33dab319ee80f940",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "6cc05f8b872cab70e376be0db9c755d08d33a9efa26547d5443391fc379f12b6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.5.2": {
+          "classes": {
+            "com.userexperior.UserExperior": "20ad8c8d0ba4bfc75647759fa32caaa6ce030abdace12f389138e395662fbdee",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "bff0abc38b33f2b5505b3b17b26906d54d7f72292086e450b0fe9ec987165cc9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "7.5.3": {
+          "classes": {
+            "com.userexperior.UserExperior": "516b9e2aad2b8004e0ef30a21d4649150abc6e5a95945247b888b396abe96e27",
+            "com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel": "93d1b5a2f2861536a2b7fe2175540c4f6420800c86dc6a2f1da8402546ee3d50"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/userexperior/UserExperior;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+                "Lcom/userexperior/services/recording/i;->c(Ljava/lang/String;Ljava/util/HashMap;J)V"
+              ]
+            },
+            {
+              "kind": "session-replay",
+              "path": [
+                "Lcom/userexperior/external/displaycrawler/internal/model/view/FlutterTextureViewModel;->generateViewBitmap(Landroid/os/Handler;)Landroid/graphics/Bitmap;",
+                "Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

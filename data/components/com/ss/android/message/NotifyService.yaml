@@ -1,0 +1,11 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Exported ByteDance Push daemon service in the :push process handling PUSH_SERVICE intents
+      while invoking AliveKeeperProxy keep-alive and PushLifeManager hooks.
+    disableEffect: Disabling stops the persistent :push service and its AliveKeeperProxy keep-alive logic,
+      which may stop non-vendor ByteDance push delivery in the background.
+  zh-CN:
+    description: 运行在 :push 进程的字节跳动推送导出后台服务，处理 PUSH_SERVICE 请求并调用 AliveKeeperProxy 保活与 PushLifeManager
+      生命周期钩子。
+    disableEffect: 禁用后将停止 :push 常驻服务及其 AliveKeeperProxy 保活逻辑，可能导致后台无法接收非厂商通道的字节推送。

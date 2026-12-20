@@ -1,0 +1,23 @@
+id: io.github.playtech.ezpush.ezpushsdk
+name: EZPush (Playtech)
+category: push-notifications
+website: https://github.com/Playtech-EzPush/Android-SDK
+i18n:
+  en:
+    description: SDK for connecting Android devices to EzPush services for registering devices and receiving
+      push notifications
+  zh-CN:
+    description: 用于将 Android 设备连接到 EzPush 服务以注册设备并接收推送通知的 SDK
+components:
+  com.playtech.ezpushsdk.gcm.RefreshIntentService: null
+  com.playtech.ezpushsdk.sdk.services.WorkerService: null
+variants:
+  standard:
+    sources:
+      io.github.playtech-ezpush:ezpushsdk:
+      - 1.0.0
+    allOf:
+    - class:com.playtech.ezpushsdk.sdk.EzPushTag
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/playtech/ezpushsdk/EzCloudServer;->initApplication(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

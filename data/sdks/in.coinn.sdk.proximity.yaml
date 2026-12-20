@@ -1,0 +1,27 @@
+id: in.coinn.sdk.proximity
+name: Coinn
+category: proximity
+website: https://bitbucket.org/coinmobile/clientsdk
+i18n:
+  en:
+    description: Coinn SDK to identify merchants in proximity
+  zh-CN:
+    description: 用于识别附近商户的 Coinn SDK
+components:
+  in.coinn.client.pushNotifications.MyGcmListenerService: null
+  in.coinn.client.pushNotifications.MyInstanceIDListenerService: null
+  in.coinn.client.pushNotifications.NotificationClickReceiver: null
+  in.coinn.client.pushNotifications.PushLibraryBroadcastReceiver: null
+  in.coinn.client.pushNotifications.RegistrationIntentService: null
+  in.coinn.client.service.LocateMe: null
+  in.coinn.client.ui.CoinnScreen: null
+variants:
+  standard:
+    sources:
+      in.coinn.sdk:proximity:
+      - 0.0.1
+    allOf:
+    - class:in.coinn.client.Coinn
+    initialization:
+    - route: explicit
+      entryPoint: method:Lin/coinn/client/network/CoinnClient;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lin/coinn/client/network/sdk/CoinnEnvironment;)V

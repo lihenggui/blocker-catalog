@@ -1,0 +1,33 @@
+id: io.bidmachine.ads.networks.gam.dynamic
+name: BidMachine Google Ad Manager Dynamic Adapter
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine mediation adapter connecting the BidMachine programmatic ad SDK with Google
+      Ad Manager Dynamic.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 广告聚合适配器，用于将 BidMachine 程序化广告 SDK 对接至 Google Ad Manager 动态出价。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam_dynamic.GAMBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam_dynamic.GAMInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.gam_dynamic.GAMRewardedAd
+variants:
+  standard:
+    sources:
+      io.bidmachine:ads.networks.gam_dynamic:
+      - 3.8.0.0
+    allOf:
+    - class:io.bidmachine.ads.networks.gam_dynamic.GAMAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/gam_dynamic/GAMAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V

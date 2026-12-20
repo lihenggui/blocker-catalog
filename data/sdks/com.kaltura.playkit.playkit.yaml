@@ -1,0 +1,23 @@
+id: com.kaltura.playkit.playkit
+name: Kaltura PlayKit
+category: media
+website: https://github.com/kaltura/playkit-android/
+i18n:
+  en:
+    description: 'PlayKit: Kaltura Player SDK'
+  zh-CN:
+    description: PlayKit：Kaltura 播放器 SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.kaltura.playkit.ads.DefaultAdvertisingControllerImpl
+variants:
+  standard:
+    sources:
+      com.kaltura.playkit:playkit:
+      - 5.0.2
+    allOf:
+    - class:com.kaltura.playkit.PlayKitManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kaltura/playkit/PlayKitManager;->registerPlugins(Landroid/content/Context;[Lcom/kaltura/playkit/PKPlugin$Factory;)V

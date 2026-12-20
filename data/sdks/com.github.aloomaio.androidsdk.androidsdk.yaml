@@ -1,0 +1,38 @@
+id: com.github.aloomaio.androidsdk.androidsdk
+name: Alooma Android SDK
+category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.github.aloomaio.androidsdk.aloomametrics.InstallReferrerReceiver
+- kind: audience-profiling
+  allOf:
+  - class:com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI
+  - class:com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI$PeopleImpl
+  - class:com.github.aloomaio.androidsdk.aloomametrics.AnalyticsMessages
+  - class:com.github.aloomaio.androidsdk.aloomametrics.AnalyticsMessages$Worker
+- kind: behavior-analytics
+  allOf:
+  - class:com.github.aloomaio.androidsdk.aloomametrics.AnalyticsMessages$Worker$AnalyticsMessageHandler
+  - class:com.github.aloomaio.androidsdk.aloomametrics.ServerMessage
+- kind: session-replay
+  allOf:
+  - class:com.github.aloomaio.androidsdk.viewcrawler.ViewCrawler$ViewCrawlerHandler
+  - class:com.github.aloomaio.androidsdk.viewcrawler.ViewSnapshot
+v2RuleId: 409
+variants:
+  standard:
+    sources:
+      com.github.aloomaio.androidsdk:androidsdk:
+      - 6.0.3
+    allOf:
+    - class:com.github.aloomaio.androidsdk.aloomametrics.AloomaAPI
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;
+    - route: deferred
+      entryPoint: method:Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Z)Lcom/github/aloomaio/androidsdk/aloomametrics/AloomaAPI;

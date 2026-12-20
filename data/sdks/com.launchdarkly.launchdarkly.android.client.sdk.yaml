@@ -1,0 +1,28 @@
+id: com.launchdarkly.launchdarkly.android.client.sdk
+name: LaunchDarkly Android SDK
+category: feature-flags
+icon: icon/launchdarkly.svg
+website: https://github.com/launchdarkly/android-client-sdk
+i18n:
+  en:
+    company: LaunchDarkly
+    description: Official LaunchDarkly SDK for Android
+  zh-CN:
+    company: LaunchDarkly
+    description: 适用于 Android 的 LaunchDarkly 官方 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.launchdarkly.sdk.android.ComponentsImpl$EventProcessorBuilderImpl$DefaultEventProcessorWrapper
+variants:
+  standard:
+    sources:
+      com.launchdarkly:launchdarkly-android-client-sdk:
+      - 5.8.0
+    allOf:
+    - class:com.launchdarkly.sdk.android.LDClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/launchdarkly/sdk/android/LDClient;->init(Landroid/app/Application;Lcom/launchdarkly/sdk/android/LDConfig;Lcom/launchdarkly/sdk/LDContext;)Ljava/util/concurrent/Future;
+    - route: explicit
+      entryPoint: method:Lcom/launchdarkly/sdk/android/LDClient;->init(Landroid/app/Application;Lcom/launchdarkly/sdk/android/LDConfig;Lcom/launchdarkly/sdk/LDContext;I)Lcom/launchdarkly/sdk/android/LDClient;

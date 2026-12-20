@@ -1,0 +1,31 @@
+id: com.ibm.pi.pi.beacon
+name: IBM Presence Insights Beacon SDK
+category: analytics
+icon: icon/ibm.svg
+website: https://github.com/presence-insights/pi-clientsdk-android
+i18n:
+  en:
+    company: IBM
+    description: A library that allows for easy integration with IBM Presence Insights service available
+      on Bluemix. This module provides an easy to use interface with beacons.
+  zh-CN:
+    company: IBM
+    description: 用于便捷集成 Bluemix 上 IBM Presence Insights 服务的库。该模块提供易用的信标交互接口。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ibm.pi.beacon.PIBeaconSensorService
+components:
+  com.ibm.pi.beacon.PIBeaconSensorService: null
+  com.ibm.pi.beacon.onBootComplete: null
+variants:
+  standard:
+    sources:
+      com.ibm.pi:pi-beacon:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.ibm.pi.beacon.PIBeaconData
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/ibm/pi/beacon/PIBeaconSensor;->getInstance(Landroid/content/Context;Lcom/ibm/pi/core/PIAPIAdapter;)Lcom/ibm/pi/beacon/PIBeaconSensor;

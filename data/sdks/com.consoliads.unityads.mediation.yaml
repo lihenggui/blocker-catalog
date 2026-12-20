@@ -1,0 +1,25 @@
+id: com.consoliads.unityads.mediation
+name: Unity Ads Mediation Adapter
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.unityads.CAUnityAdsRewardedVideo
+variants:
+  standard:
+    sources:
+      com.consoliads:unityads-mediation:
+      - 4.3.0_v13_1.0
+    allOf:
+    - class:com.consoliads.mediation.unityads.CAUnityAdsManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/unityads/CAUnityAdsManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Lcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

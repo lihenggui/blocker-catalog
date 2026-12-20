@@ -1,0 +1,24 @@
+id: com.firework.feature.player.common
+name: Firework Player Common
+category: video
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Shared player UI and analytics foundation used across Firework Android video commerce
+      players.
+  zh-CN:
+    company: Firework
+    description: Firework Android 视频电商播放器的公共基础与行为统计模块。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.player.common.widget.playpause.PlayInteractionTrackingViewModel
+variants:
+  standard:
+    sources:
+      com.firework.feature.player:common:
+      - 6.21.0
+    allOf:
+    - class:com.firework.player.common.ShareContentHelper

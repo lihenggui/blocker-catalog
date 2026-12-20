@@ -1,0 +1,26 @@
+id: io.appinfra.appsferry.analytics
+name: Appsferry Analytics
+category: analytics
+website: https://developers.appinfra.io
+i18n:
+  en:
+    description: 'Appinfra develop kit: appsferry-analytics'
+  zh-CN:
+    description: Appinfra 开发套件：appsferry-analytics 统计分析模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appsferry.analytics.AfAnalytics
+  - class:com.appsferry.analytics.reporter.Reporter
+variants:
+  standard:
+    sources:
+      io.appinfra:appsferry-analytics:
+      - 0.0.1-beta01
+    allOf:
+    - class:com.appsferry.analytics.AfAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appsferry/analytics/auto/BasicAnalytics;->init()V
+    - route: explicit
+      entryPoint: method:Lcom/appsferry/analytics/AfAnalytics;->init()V

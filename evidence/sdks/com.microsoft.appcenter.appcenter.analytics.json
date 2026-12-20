@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.microsoft.appcenter:appcenter-analytics",
+      "namespace": "com.microsoft.appcenter.analytics",
+      "declarations": [
+        "class:com.microsoft.appcenter.analytics.Analytics",
+        "instance:Lcom/microsoft/appcenter/analytics/Analytics;->onConfigurationUpdated(Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lcom/microsoft/appcenter/analytics/Analytics;->onStarted(Landroid/content/Context;Lcom/microsoft/appcenter/channel/Channel;Ljava/lang/String;Ljava/lang/String;Z)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.microsoft.appcenter.analytics.Analytics": "1c966bf6ed96e9b5c89da9c6d6743abd7853495a1569b1013df020df31004158"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/microsoft/appcenter/analytics/Analytics;->trackEventAsync(Ljava/lang/String;Ljava/util/List;Lcom/microsoft/appcenter/analytics/AnalyticsTransmissionTarget;I)V",
+              "Lcom/microsoft/appcenter/analytics/Analytics;->post(Ljava/lang/Runnable;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.0.6": "8e1cad3cc84fc0fb92d891d117cb73b21da93078d56f2a1f92af6363cbce7e76"
+      }
+    }
+  ]
+}

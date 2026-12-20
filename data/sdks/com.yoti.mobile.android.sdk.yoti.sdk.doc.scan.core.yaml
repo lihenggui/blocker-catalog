@@ -1,0 +1,26 @@
+id: com.yoti.mobile.android.sdk.yoti.sdk.doc.scan.core
+name: Yoti Document Scan Core
+category: identity-verification
+website: https://github.com/getyoti
+i18n:
+  en:
+    company: Yoti
+    description: Yoti Document Scan Core SDK for capturing and verifying identity documents in Android
+      apps.
+  zh-CN:
+    company: Yoti
+    description: Yoti 证件扫描核心 SDK，用于在 Android 应用中拍摄并核验身份证件信息。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yoti.mobile.android.documentcapture.domain.analytics.DocumentInformationAnalyticsTrackerHelper
+variants:
+  standard:
+    sources:
+      com.yoti.mobile.android.sdk:yoti-sdk-doc-scan-core:
+      - 4.1.0
+    allOf:
+    - class:com.yoti.mobile.android.documentcapture.view.DocumentScreen
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/yoti/mobile/android/documentcapture/di/DocumentCaptureCoreSession;-><init>(Landroid/content/Context;Lcom/yoti/mobile/android/documentcapture/di/IDocumentSelectionDependenciesProvider;Lcom/yoti/mobile/android/documentcapture/di/IDocumentScanDependenciesProvider;Lcom/yoti/mobile/android/documentcapture/di/IDocumentUploadDependenciesProvider;Lcom/yoti/mobile/android/yotisdkcore/core/view/DocumentCaptureConfiguration;)V

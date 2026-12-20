@@ -1,0 +1,26 @@
+id: io.github.airwallex.payment.redirect
+name: Airwallex Payment Redirect
+category: payments
+icon: icon/airwallex.svg
+website: https://github.com/airwallex/airwallex-payment-android
+i18n:
+  en:
+    company: Airwallex
+    description: Airwallex Android SDK module handling browser-based redirect and e-wallet payment flows.
+  zh-CN:
+    company: Airwallex
+    description: Airwallex（空中云汇）Android 支付 SDK 的重定向支付模块，用于处理跳转及电子钱包支付流程。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.airwallex.android.redirect.RedirectComponent
+variants:
+  standard:
+    sources:
+      io.github.airwallex:payment-redirect:
+      - 6.1.1
+    allOf:
+    - class:com.airwallex.android.redirect.RedirectComponent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/airwallex/android/redirect/RedirectComponent;->initialize(Landroid/app/Application;)V

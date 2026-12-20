@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-oppo",
+      "namespace": "com.tradplus.ads.oppo",
+      "declarations": [
+        "class:com.tradplus.ads.oppo.OppoInitManager",
+        "instance:Lcom/tradplus/ads/oppo/OppoInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.oppo.OppoInterstitial": "839a4d2e2dcbd220dc5b9e7a8d8f60173d9776f6b447e6b3516ff0204b30d92c",
+          "com.tradplus.ads.oppo.OppoInterstitialVideo": "f3a2e0edf163db57d2455697d33563d853de751358e15d7c2ee4fd04d35a18d2",
+          "com.tradplus.ads.oppo.OppoSplash": "026f01c359b020a89f5edf08a247ee42b5f0ab2a1e47b806c41eaa8b678858cf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/oppo/OppoInterstitial;->showAd()V",
+              "Lcom/heytap/msp/mobad/api/ad/InterstitialAd;->showAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/oppo/OppoInterstitialVideo;->showAd()V",
+              "Lcom/heytap/msp/mobad/api/ad/RewardVideoAd;->showAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/oppo/OppoSplash;->showAd()V",
+              "Lcom/heytap/msp/mobad/api/ad/HotSplashAd;->showAd(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "79.14.0.0.1": "1d5f5f78a94acd0da13cfe2d3e78d006b24e12e1df330d863fa21dcab40830e4"
+      }
+    }
+  ]
+}

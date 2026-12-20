@@ -1,0 +1,23 @@
+id: io.odeeo.odeeo.sdk
+name: Odeeo SDK
+category: advertising
+website: https://github.com/odeeo/odeeo-android-sdk
+i18n:
+  en:
+    description: Odeeo Android SDK
+  zh-CN:
+    description: 适用于 Android 的 Odeeo SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.odeeo.sdk.AdUnit
+variants:
+  standard:
+    sources:
+      io.odeeo:odeeo-sdk:
+      - 3.5.6
+    allOf:
+    - class:io.odeeo.sdk.OdeeoSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/odeeo/sdk/OdeeoSDK;->initialize(Landroid/content/Context;Ljava/lang/String;)V

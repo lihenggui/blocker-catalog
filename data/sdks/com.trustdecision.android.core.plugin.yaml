@@ -1,0 +1,19 @@
+id: com.trustdecision.android.core.plugin
+name: Bugly (TrustDecision)
+category: crash-reporting
+website: https://github.com/trustdecision/trustdevice-android
+i18n:
+  en:
+    company: TrustDecision
+    description: TrustDecision core crash-reporting plugin capturing runtime exceptions for TrustDevice
+      risk SDKs.
+  zh-CN:
+    company: 同盾科技
+    description: 同盾科技（TrustDecision）核心崩溃插件，用于捕获 TrustDevice 风控 SDK 的运行时异常。
+variants:
+  standard:
+    sources:
+      com.trustdecision.android:core-plugin:
+      - 1.2.1
+    allOf:
+    - class:com.trustdecision.android.bugly.Bugly

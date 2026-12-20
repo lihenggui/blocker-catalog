@@ -1,0 +1,33 @@
+id: io.github.bugrpt.bugrpt
+name: Bugrpt
+category: crash-reporting
+website: https://github.com/bugrpt/bugrpt
+i18n:
+  en:
+    company: NetEase
+    description: NetEase Bugrpt crash reporting SDK for capturing Java and NDK exceptions on Android.
+  zh-CN:
+    company: 网易
+    description: 网易云捕（Bugrpt）Android 崩溃上报 SDK，用于捕获 Java 与 NDK 异常。
+variants:
+  explicit-init:
+    sources:
+      io.github.bugrpt:bugrpt:
+      - 4.3.12
+    allOf:
+    - class:com.netease.nis.bugrpt.CrashHandler
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/netease/nis/bugrpt/CrashHandler;->init(Landroid/content/Context;Lcom/netease/nis/bugrpt/user/UserStrategy;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/netease/nis/bugrpt/CrashHandler;->agentInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/netease/nis/bugrpt/CrashHandler;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/netease/nis/bugrpt/CrashHandler;->init(Landroid/content/Context;Lcom/netease/nis/bugrpt/user/UserStrategy;)V
+  standard:
+    sources:
+      io.github.bugrpt:bugrpt:
+      - 4.3.12
+    allOf:
+    - class:com.netease.nis.bugrpt.CrashHandler

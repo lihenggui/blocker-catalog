@@ -1,0 +1,38 @@
+id: com.ironsource.adapters.unityadsadapter
+name: Unity Ads Adapter (ironSource)
+category: ads-mediation
+icon: icon/unity3d.svg
+website: https://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Unity LevelPlay (ironSource) mediation adapter connecting LevelPlay ad mediation with
+      Unity Ads.
+  zh-CN:
+    company: Unity
+    description: Unity LevelPlay（ironSource）广告聚合适配器，用于将 LevelPlay 聚合平台对接至 Unity Ads。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.unityads.UnityAdsAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:unityads-adapter:
+      - 4.3.55
+    allOf:
+    - class:com.ironsource.adapters.unityads.UnityAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/unityads/UnityAdsAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/unityads/UnityAdsAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+  standard-5e8cd1eb33:
+    sources:
+      com.ironsource.adapters:unityadsadapter:
+      - 5.2.0
+    allOf:
+    - class:com.ironsource.adapters.unityads.UnityAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/unityads/UnityAdsAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V

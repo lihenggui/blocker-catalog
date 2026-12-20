@@ -1,0 +1,25 @@
+id: com.kochava.tracker.engagement
+name: Kochava Engagement
+category: engagement
+website: https://www.kochava.com
+i18n:
+  en:
+    company: Kochava
+    description: Kochava Tracker optional engagement feature
+  zh-CN:
+    company: Kochava
+    description: Kochava Tracker 可选互动功能模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kochava.tracker.engagement.push.internal.JobProcessPushOpen
+variants:
+  standard:
+    sources:
+      com.kochava.tracker:engagement:
+      - 5.7.0
+    allOf:
+    - class:com.kochava.tracker.engagement.EngagementApi
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/kochava/tracker/engagement/Engagement;->startModule(Landroid/content/Context;)V

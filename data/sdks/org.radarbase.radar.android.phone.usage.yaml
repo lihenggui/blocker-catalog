@@ -1,0 +1,35 @@
+id: org.radarbase.radar.android.phone.usage
+name: Radar Phone Usage
+category: usage-analytics
+website: https://github.com/RADAR-base/radar-commons-android
+i18n:
+  en:
+    company: RADAR-base
+    description: Phone usage statistics plugin for RADAR passive remote monitoring app
+  zh-CN:
+    company: RADAR-base
+    description: 用于 RADAR 被动远程监控应用的手机使用情况统计插件
+components:
+  org.radarbase.passive.phone.usage.PhoneUsageService: null
+variants:
+  standard:
+    sources:
+      org.radarbase:radar-android-phone-usage:
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.2.5
+      - 1.4.1
+      - 1.5.1
+      - 1.5.3
+      - 1.6.0
+      - 1.6.5
+    allOf:
+    - class:org.radarbase.passive.phone.usage.PhoneUsageManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/radarbase/passive/phone/usage/PhoneUsageManager;->start(Ljava/util/Set;)V

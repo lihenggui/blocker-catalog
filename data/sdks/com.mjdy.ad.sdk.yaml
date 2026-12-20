@@ -1,0 +1,82 @@
+id: com.mjdy.ad.sdk
+name: MJ Ad SDK
+category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mobjump.mjadsdk.MJAd
+- kind: ad-mediation
+  allOf:
+  - class:com.mobjump.mjadsdk.adapters.GDTAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.mobjump.mjadsdk.adapters.MBAdapter
+components:
+  com.mobjump.mjadsdk.AdActivity: null
+  com.mobjump.mjadsdk.FMAdActivity: null
+  com.mobjump.mjadsdk.FMInstallActivity: null
+  com.mobjump.mjadsdk.FMInstallJumpActivity: null
+  com.mobjump.mjadsdk.FMWebActivity: null
+  com.mobjump.mjadsdk.provider.MJFileProvider: null
+  com.mobjump.mjadsdk.service.SafeService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: The MJ ad SDK runs this service in a separate process named :safe.
+        disableEffect: The SDK cannot start this service. Other components in the same process can still
+          run.
+      zh-CN:
+        description: MJ 广告 SDK 在名为 :safe 的独立进程中运行此服务。
+        disableEffect: 禁用后，SDK 无法启动此服务。同一进程中的其他组件仍可运行。
+variants:
+  api-5a1c1ba21a:
+    sources:
+      com.mjdy.ad:sdk:
+      - 2.3.6
+      - 2.3.6.2
+      - 2.3.7
+      - 2.3.8
+      - 2.3.9
+      - 2.4.0
+      com.mjdy.ad:sdk_core:
+      - 2.3.6
+    allOf:
+    - class:com.mobjump.mjadsdk.MJAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mobjump/mjadsdk/bean/MJSdkConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.mjdy.ad:base:
+      - 1.8.9
+      - 1.9.0
+      - 1.9.1
+      - 1.9.2
+      - 1.9.3
+      - 1.9.4
+      com.mjdy.ad:sdk:
+      - 2.2.6
+      - 2.2.6.1
+      - 2.2.6.1.db
+      - 2.2.7
+      - 2.2.8
+      - 2.2.9
+      - 2.3.0
+      - 2.3.0.1.db
+      - 2.3.0.db
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+      - 2.3.4
+      - 2.3.5
+    allOf:
+    - class:com.mobjump.mjadsdk.MJAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V

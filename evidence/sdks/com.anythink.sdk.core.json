@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "com.anythink.sdk:core",
+      "namespace": "com.anythink.sdk.core",
+      "declarations": [
+        "class:com.anythink.core.api.ATInitializationProvider",
+        "class:com.anythink.core.api.ATSDK",
+        "component:provider:com.anythink.core.api.ATInitializationProvider",
+        "method:Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/anythink/core/api/ATNetworkConfig;)V",
+        "method:Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/anythink/core/api/ATNetworkConfig;Lcom/anythink/core/api/ATSDKInitListener;)V",
+        "method:Lcom/anythink/core/api/ATSDK;->start()V"
+      ],
+      "components": [
+        "component:activity:com.anythink.core.activity.AnyThinkGdprAuthActivity",
+        "component:activity:com.anythink.core.basead.ui.web.WebLandPageActivity",
+        "component:activity:com.anythink.core.common.inner.ui.ATLandscapeActivity",
+        "component:activity:com.anythink.core.common.inner.ui.ATLandscapeTranslucentActivity",
+        "component:activity:com.anythink.core.common.inner.ui.ATPortraitActivity",
+        "component:activity:com.anythink.core.common.inner.ui.ATPortraitTranslucentActivity",
+        "component:activity:com.anythink.core.common.inner.ui.activity.ATMixSplashActivity",
+        "component:provider:com.anythink.core.api.ATInitializationProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.anythink.core.api.ATSDK": "dbdcc3f305e971d28eb55fa811ac4657acd647633027e007780bef8041ceca9e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/anythink/core/api/ATNetworkConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.6.22.1": "08805ae29497e6f753f2f7cec2d73f9a9081f5ba9b6372acaeb6e796853a4c23"
+      }
+    }
+  ]
+}

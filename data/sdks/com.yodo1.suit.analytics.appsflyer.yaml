@@ -1,0 +1,35 @@
+id: com.yodo1.suit.analytics.appsflyer
+name: AppsFlyer (Yodo1)
+category: analytics
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-Suit-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 Suit analytics adapter integrating AppsFlyer mobile attribution and event tracking.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 Suit 分析适配器，用于集成 AppsFlyer 移动归因与事件追踪。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yodo1.plugin.dmp.appsflyer.Yodo1AnalyticsForAppsflyer
+variants:
+  standard:
+    sources:
+      com.yodo1.suit.analytics:appsflyer:
+      - 6.10.1.1
+      - 6.11.0.0
+      - 6.11.0.5
+      - 6.11.0.6
+      - 6.11.0.7
+      - 6.12.2.0
+      - 6.7.0.1
+      - 6.8.2.0
+      - 6.9.2.0
+      - 6.9.2.3
+    allOf:
+    - class:com.yodo1.plugin.dmp.appsflyer.Yodo1AnalyticsForAppsflyer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/appsflyer/Yodo1AnalyticsForAppsflyer;->onApplicationCreate(Landroid/app/Application;)V

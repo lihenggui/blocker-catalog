@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-smaato",
+      "namespace": "com.tradplus.ads.smaato",
+      "declarations": [
+        "class:com.tradplus.ads.smaato.SmaatoBanner"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.smaato.SmaatoBanner": "940a664284c38587b81067ded95b81b72a37a471a14423db31e9604fe509066b",
+          "com.tradplus.ads.smaato.SmaatoInterstitial": "fc4ce33d474d375513c739df767e68cf26e03d7dea73ecd1f759c24e67d23ab1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/smaato/SmaatoBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/smaato/sdk/banner/widget/BannerView;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/banner/ad/BannerAdSize;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/smaato/SmaatoInterstitial;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/smaato/sdk/interstitial/Interstitial;->loadAd(Ljava/lang/String;Lcom/smaato/sdk/interstitial/EventListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "38.66.4.42.1.1.100": "68bf6e84936d742106051feac2d80aafdb11c6e1b881ad0109552e01e0d8d0d7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+id: cn.alvince.droidprism.ezprism
+name: EZPrism
+category: analytics
+website: https://github.com/alvince/android-zanpakuto
+i18n:
+  en:
+    description: Easy prism log component
+  zh-CN:
+    description: 便捷的 Prism 日志组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.alvince.droidprism.internal.Instrumentation$emitExposeEventIfNotTooFrequent$2$1
+variants:
+  standard:
+    sources:
+      cn.alvince.droidprism:ezprism:
+      - 0.0.2
+    allOf:
+    - class:cn.alvince.droidprism.EZPrism

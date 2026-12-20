@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.cleveradssolutions:amazonad",
+      "namespace": "com.cleversolutions.adapters.amazonad",
+      "declarations": [
+        "class:com.cleversolutions.adapters.amazonad.AmazonAdapter",
+        "instance:Lcom/cleversolutions/adapters/amazonad/AmazonAdapter;->initMain()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cleversolutions.adapters.amazonad.AZBannerAgent": "1b1d4cdcc3516ba82b995b7a60c801fb0446f755fbaf293e8e03944f5bf369f6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/cleversolutions/adapters/amazonad/AZBannerAgent;->showAd()V",
+              "Lcom/amazon/device/ads/AdLayout;->showAd()Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.0.0.0": "051d69c2326a19407671fef99c08067b31f0355fd547b46dab19809d4c8a777f"
+      }
+    }
+  ]
+}

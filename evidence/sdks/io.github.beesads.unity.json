@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.github.beesads:unity",
+      "namespace": "com.beesads.sdk.unity",
+      "declarations": [
+        "class:com.beesads.sdk.unity.UnityAds",
+        "method:Lcom/beesads/sdk/unity/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/beesads/sdk/listener/OnSdkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beesads.sdk.unity.ad.BannerAd": "52cc6f02c4930856238a11a49aeeb06b2f88605a380a25f15fefe4cdbbb6aec0",
+          "com.beesads.sdk.unity.ad.InterstitialAd": "594c4243eed58e1b99a88b6ac46e167c78e85ae1ddd295778cd02cc49ac58c7f",
+          "com.beesads.sdk.unity.ad.NativeAd": "edd918e48e734c226185a2fb5895c438b534cb2c5a46e6c891c462ff55f46680"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/beesads/sdk/unity/ad/BannerAd;->loadBannerAd(Landroid/app/Activity;Lcom/google/android/gms/ads/AdSize;Ljava/lang/String;)V",
+              "Lcom/beesads/sdk/BeesSdk;->loadBannerAd(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdSize;Lcom/beesads/sdk/listener/BeesBannerAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/beesads/sdk/unity/ad/InterstitialAd;->loadInterstitialAd(Landroid/app/Activity;Ljava/lang/String;)V",
+              "Lcom/beesads/sdk/BeesSdk;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Lcom/beesads/sdk/listener/BeesInterstitialAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/beesads/sdk/unity/ad/NativeAd;->loadNativeAd(Landroid/app/Activity;Ljava/lang/String;)V",
+              "Lcom/beesads/sdk/BeesSdk;->loadNativeAd(Landroid/content/Context;Ljava/lang/String;Lcom/beesads/sdk/listener/BeesNativeAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "817dbe9d1baf553cbe534ac72b6c997aff3b30eda3499b8bd9052525bf8ca2df"
+      }
+    }
+  ]
+}

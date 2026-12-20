@@ -1,0 +1,39 @@
+id: io.bidapp.networks.mytarget
+name: MyTarget
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: VK (ex. MyTrget) ads adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: Bidapp 广告聚合的 VK（原 MyTarget）广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.mytarget.BIDMyTargetInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.mytarget.BIDMyTargetRewarded
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:mytarget:
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.1.0
+      - 2.0.0
+      - 2.0.2
+      - 2.1.0
+      - 2.2.0
+      - 2.2.5
+      - 2.3.0
+      - 2.3.5
+    allOf:
+    - class:io.bidapp.networks.mytarget.BIDMyTargetSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/mytarget/BIDMyTargetSDK;->initializeSDK(Landroid/content/Context;)V

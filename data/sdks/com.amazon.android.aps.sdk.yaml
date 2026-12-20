@@ -1,0 +1,62 @@
+id: com.amazon.android.aps.sdk
+name: Amazon Publisher Services
+category: ads
+icon: icon/amazon.svg
+website: https://aps.amazon.com/aps/solutions-for-mobile-app-developers
+i18n:
+  en:
+    company: Amazon
+    description: The Amazon Publisher Services SDK helps publishers increase revenue by enabling incremental
+      bidding alongside your waterfall
+  zh-CN:
+    company: 亚马逊
+    description: Amazon Publisher Services SDK 通过在瀑布流模式之外启用增量竞价，帮助发布商提升收益。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion
+additionalPackages:
+- com.amazon.device.ads
+components:
+  com.amazon.aps.ads.activity.ApsInterstitialActivity: null
+  com.amazon.device.ads.DTBInterstitialActivity: null
+variants:
+  api-4ac1092c8c:
+    sources:
+      com.amazon.android:aps-sdk:
+      - 10.0.0
+      - 10.1.0
+      - 10.1.1
+      - 11.0.0
+      - 11.0.1
+      - 11.0.2
+      - 11.0.4
+      - 11.1.0
+      - 11.1.1
+      - 11.1.2
+      - 11.2.0
+      - 11.2.1
+      - 11.3.0
+      - 11.3.1
+      - 12.0.0
+      - 12.0.1
+      - 12.0.2
+      - 12.0.3
+    allOf:
+    - class:com.amazon.aps.ads.Aps
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
+  api-7d06ee47a0:
+    sources:
+      com.amazon.android:aps-sdk:
+      - 9.10.4
+    allOf:
+    - class:com.amazon.aps.ads.Aps
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V

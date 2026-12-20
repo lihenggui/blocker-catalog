@@ -1,0 +1,362 @@
+{
+  "groups": [
+    {
+      "module": "com.cleverpush:cleverpush",
+      "namespace": "com.cleverpush",
+      "declarations": [
+        "class:com.cleverpush.service.StoredNotificationsService",
+        "instance:Lcom/cleverpush/CleverPush;->init()V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationOpenedListenerBase;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationReceivedListenerBase;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Lcom/cleverpush/listener/SubscribedListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationOpenedListenerBase;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;Z)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;Z)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/NotificationOpenedListenerBase;Lcom/cleverpush/listener/SubscribedListener;ZLcom/cleverpush/listener/InitializeListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/SubscribedListener;)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/NotificationReceivedListenerBase;Lcom/cleverpush/listener/SubscribedListener;Z)V",
+        "instance:Lcom/cleverpush/CleverPush;->init(Ljava/lang/String;Lcom/cleverpush/listener/SubscribedListener;)V"
+      ],
+      "components": [
+        "component:activity:com.cleverpush.NotificationOpenedActivity",
+        "component:activity:com.cleverpush.PermissionActivity",
+        "component:activity:com.cleverpush.banner.WebViewActivity",
+        "component:activity:com.cleverpush.inbox.InboxDetailActivity",
+        "component:activity:com.cleverpush.stories.StoryDetailActivity",
+        "component:receiver:com.cleverpush.GeofenceBroadcastReceiver",
+        "component:service:com.cleverpush.service.CarouselNotificationIntentService",
+        "component:service:com.cleverpush.service.CleanUpService",
+        "component:service:com.cleverpush.service.CleverPushFcmListenerService",
+        "component:service:com.cleverpush.service.CleverPushGeofenceTransitionsIntentService",
+        "component:service:com.cleverpush.service.CleverPushHmsListenerService",
+        "component:service:com.cleverpush.service.NotificationDismissIntentService"
+      ],
+      "versions": {
+        "1.35.1": "ee85d085b6b8152f0153b51cf8ca9591c197d7a00b060c8cb866dc6bc62e86c9",
+        "1.35.16": "07fcddecb551a28032fce696800363a1b596b8ba58a7ca40ec3aebc2577fdaed",
+        "1.35.17": "a4a491eea08dc295bc7ce87cc72f1b3682bb35777b9aca8f2c57e5919a776433",
+        "1.35.18": "ca4cc0ef10829db20544a24add6ee4fbaaba6e13d68171f190d3b11cb18d895c",
+        "1.35.19": "98b7e3c5b4aa4522bc1ab0cdd9ec21bd02de4e8cd10974ba783e52916358d890",
+        "1.35.20": "c64911e604a47c8b5600b9aa0cb33c5c0e19b89f296da1ff548c7b78fedce36d",
+        "1.35.21": "c93dc93df760d0fdb02c977f66b2bf2b3d192177204b4beb67a4c0339fcd4bd0",
+        "1.35.22": "c2e19e2930cfc8dbfab58b4a49a2351f764993106da5879d79369fedbf979a36",
+        "1.35.23": "a5e2dadf9095c4e8220b380bb88d5aec18498938718338afa58c7c89220595ad",
+        "1.35.25": "fec177ca1f71220d4cde58eecf5afa1b14df43eca3a673220ff5e694fb3e1ab3",
+        "1.35.26": "d729316c4734603faaab5208ff3b4978838f047ddf1decdb0fc6cfd8157d70c1",
+        "1.35.27": "5bec35634dbd9e8cf6258ddba1adf081ab0955e6d4411c2773bb0c6c8a7ca24b",
+        "1.35.28": "ab485a5a598dc1cf5d6e5bdf50c732c8c5764284b960de6a44dd474cd02d4df7",
+        "1.35.29": "f4c649a1f6954f569088e8c866960ac13783231f47f2cf56e1465ec42513e2e4",
+        "1.35.30": "dcb39d3d32d3913a267fcbf4419216cf65308815239e9313a25b2b275ba54348",
+        "1.35.31": "fe4ff6f3f84244e26bd2b11f14e0d1b498414bae965500a38d08e2374ede13e0",
+        "1.35.32": "f42224ec86f819aa008cdad20a4974931948b565e7b8e4cdd5b7efc98175c4d3",
+        "1.35.33": "2bea8b713fc7d953cd20cdd6d0dbba40e8989b2cd6aa2f6c74332c3961f140ca",
+        "1.35.34": "896999802679e6b0a7609ad8ea96f46edb4d86c78833f7f9ed7dceeb2204d2fc",
+        "1.35.35": "a0746677c1ddd3b75fde5892fd18b76c37e651ef246a13072ee88d0c04e29628",
+        "1.35.36": "a252dddc6c4949cec35de821bbbbe8490a771fde5a7e2558839ce58b14da4a9f"
+      },
+      "behaviorByVersion": {
+        "1.35.1": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "f5f98d13c6e82bad3bd9b117b0e451d67639db9e0e5520358f615251c3ad9df0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.16": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "672ecefd357c5b15bb593494c81167bc84d6e5d0a1295d295ce7f80a468b5f7d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.17": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "672ecefd357c5b15bb593494c81167bc84d6e5d0a1295d295ce7f80a468b5f7d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.18": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "addba068fc7fc021687b1a42e2443ac493e8f637c4be5b2cf10ebb955c352f63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.19": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "addba068fc7fc021687b1a42e2443ac493e8f637c4be5b2cf10ebb955c352f63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.20": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "a730a635dfa1f0a2ceadcdd28a11ea27c13efcc7bd5abca196461326c9880bb9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.21": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "9735f3c400ca67ce0c261011210a50018e10b9957affc16f240c11ba0cf519b6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.22": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "9735f3c400ca67ce0c261011210a50018e10b9957affc16f240c11ba0cf519b6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.23": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "9735f3c400ca67ce0c261011210a50018e10b9957affc16f240c11ba0cf519b6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.25": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "03bbd6c32cefa5b1a77123118d233636da12f8a7ef225c8210bba8e74f4ae373"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.26": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "e54eff9915b690a91aaddd0bc9c1522d15682c6c902dc1ca61c66418db0519c4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.27": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "e54eff9915b690a91aaddd0bc9c1522d15682c6c902dc1ca61c66418db0519c4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.28": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "e54eff9915b690a91aaddd0bc9c1522d15682c6c902dc1ca61c66418db0519c4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.29": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "e54eff9915b690a91aaddd0bc9c1522d15682c6c902dc1ca61c66418db0519c4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.30": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "fb0c79850dc740a08365b527945992eb7b5809f9934974fb818fa825e93bab09"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.31": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "34dc668a6b403f6632282074794410a4824a04baf319381a02b1559a96330868"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.32": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "27a140e9faf3947f789e56af03b062f8858034ea6b2b0fc283c54d0508a261f9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.33": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "d788b867ee20febdd946c023589808192a0cdff51e2de0a1b097d886e9024c15"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.34": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "d788b867ee20febdd946c023589808192a0cdff51e2de0a1b097d886e9024c15"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.35": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "890d3f8c9360c8ecec18ac68bbb3c20e4507736d54b003d31c070e071e55d7fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        },
+        "1.35.36": {
+          "classes": {
+            "com.cleverpush.banner.AppBannerModule": "890d3f8c9360c8ecec18ac68bbb3c20e4507736d54b003d31c070e071e55d7fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cleverpush/banner/AppBannerModule;->handleBannerTrackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/cleverpush/database/TableBannerTrackEventDao;->insert(Lcom/cleverpush/database/TableBannerTrackEvent;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

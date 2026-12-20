@@ -1,0 +1,50 @@
+id: com.jetbeep.jetbeepsdk
+name: JetBeep
+category: location
+website: https://github.com/github_username/ProjectName
+i18n:
+  en:
+    description: This library allows you to interact with iBeacons
+  zh-CN:
+    description: 用于与 iBeacon 设备交互的库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.jetbeep.model.network.api.jetbeep.wrapper.WrapperAppEvents
+components:
+  com.jetbeep.background.BeaconReceiver: null
+  com.jetbeep.background.OnForceStopService: null
+  com.jetbeep.background.lollipop.AlarmReceiver: null
+  com.jetbeep.background.lollipop.LollipopScannerService: null
+  com.jetbeep.btutils.BluetoothStateChangedReceiver: null
+variants:
+  standard:
+    sources:
+      com.jetbeep:jetbeepsdk:
+      - 1.11.10
+      - 1.11.11
+      - 1.11.12
+      - 1.11.13
+      - 1.11.14
+      - 1.11.15
+      - 1.11.16
+      - 1.11.17
+      - 1.11.18
+      - 1.11.19
+      - 1.11.20
+      - 1.11.21
+      - 1.11.22
+      - 1.11.23
+      - 1.11.4
+      - 1.11.5
+      - 1.11.6
+      - 1.11.7
+      - 1.11.8
+      - 1.11.9
+    allOf:
+    - class:com.jetbeep.JetBeepSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/jetbeep/JetBeepSDK;->init(Landroid/app/Application;Ljava/lang/String;Lcom/jetbeep/OfflineConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/jetbeep/JetBeepSDK;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/jetbeep/JetBeepRegistrationType;Z)V

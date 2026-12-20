@@ -1,0 +1,22 @@
+id: io.sugo.android.sugo.android.wxj.module
+name: Sugo WXJ Module
+category: analytics
+website: https://github.com/Datafruit/sugo-android-sdk
+i18n:
+  en:
+    company: Sugo
+    description: Sugo Android analytics integration module supporting Weex/WXJ hybrid container event
+      collection.
+  zh-CN:
+    company: 数果科技
+    description: 数果科技（Sugo）WXJ 扩展模块，用于支持 Weex/WXJ 容器中的行为事件采集。
+variants:
+  standard:
+    sources:
+      io.sugo.android:sugo-android-wxj-module:
+      - 1.0.3
+    allOf:
+    - class:io.sugo.android.wxj.WXJManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/sugo/android/wxj/WXJManager;->init()V

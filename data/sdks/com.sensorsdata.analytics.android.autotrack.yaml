@@ -1,0 +1,30 @@
+id: com.sensorsdata.analytics.android.autotrack
+name: Sensors Analytics AutoTrack
+category: analytics
+icon: icon/sensorsdata.png
+website: https://www.sensorsdata.cn
+i18n:
+  en:
+    company: Sensors Data
+    description: Sensors Analytics Android AutoTrack module automatically capturing app launches, page
+      views, and UI clicks.
+  zh-CN:
+    company: 神策数据
+    description: 神策分析 Android 全埋点模块，自动采集应用启动、页面浏览与控件点击等用户行为事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.autotrack.aop.SensorsDataAutoTrackHelper
+v2RuleId: 4
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:autoTrack:
+      - 0.3.5
+      com.sensorsdata.analytics.android:autoTrack-Beta:
+      - 0.2.6
+    allOf:
+    - class:com.sensorsdata.analytics.android.autotrack.core.SensorsAutoTrackAPI
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/sensorsdata/analytics/android/autotrack/core/SensorsAutoTrackAPI;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V

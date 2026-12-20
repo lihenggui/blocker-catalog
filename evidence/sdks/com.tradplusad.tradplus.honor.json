@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-honor",
+      "namespace": "com.tradplus.ads.honor",
+      "declarations": [
+        "class:com.tradplus.ads.honor.HonorInitManager",
+        "instance:Lcom/tradplus/ads/honor/HonorInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.honor.HonorBanner": "b5d164923a6d293919a452d3393736828bc37a2ab2c40d87f37233c12c73a19a",
+          "com.tradplus.ads.honor.HonorNative": "aad2afbb60b31616ea853cecd837c72f001581d128521933027c55ccd40feb6f",
+          "com.tradplus.ads.honor.HonorSplash": "faa81669eda9b6e5dc65122266ebcb7bb10bcdc7d54622e636b2589954686a69"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/honor/HonorBanner;->request(Landroid/content/Context;)V",
+              "Lcom/hihonor/adsdk/banner/api/BannerAdLoad;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/honor/HonorNative;->request(Landroid/content/Context;)V",
+              "Lcom/hihonor/adsdk/picturetextad/PictureTextAdLoad;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/honor/HonorSplash;->request()V",
+              "Lcom/hihonor/adsdk/splash/SplashAdLoad;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "80.14.0.0.1": "f8174f71dfa5659ce83f99cc4ab8eb0aba3f90c86c11830580d633769209b371"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+id: net.mediascope.mediatagsdk
+name: Mediatag SDK
+category: analytics
+website: https://github.com/MEDIASCOPE-JSC/media-tag-sdk-android
+i18n:
+  en:
+    description: Mediatag Android SDK fullRelease
+  zh-CN:
+    description: Mediatag Android SDK 完整发布版
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:net.mediascope.mediatagsdk.Mediatag
+variants:
+  standard:
+    sources:
+      net.mediascope:mediatagsdk:
+      - 1.0.11
+    allOf:
+    - class:net.mediascope.mediatagsdk.Mediatag
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/mediascope/mediatagsdk/Mediatag;->activate(Lnet/mediascope/mediatagsdk/MediatagConfiguration;)V

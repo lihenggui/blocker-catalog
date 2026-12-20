@@ -1,0 +1,25 @@
+id: co.moengage.push.amp
+name: MoEngage Push Amp
+category: push-notifications
+v2RuleId: 285
+components:
+  com.moengage.pushamp.internal.PushAmpSyncJob: null
+variants:
+  api-a0fced2398:
+    sources:
+      com.moengage:push-amp:
+      - 5.2.2
+    allOf:
+    - class:com.moengage.pushamp.internal.PushAmpHandlerImpl
+  standard:
+    sources:
+      co.moengage:push-amp:
+      - 4.4.0
+      - 4.5.2
+      - 4.6.0
+      - 5.2.0
+      - 5.2.2
+      - 6.0.0
+      - 6.5.1
+    allOf:
+    - class:com.moengage.pushamp.internal.PushAmpController

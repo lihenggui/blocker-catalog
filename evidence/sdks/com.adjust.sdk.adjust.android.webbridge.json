@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.adjust.sdk:adjust-android-webbridge",
+      "namespace": "com.adjust.sdk.webbridge",
+      "declarations": [
+        "class:com.adjust.sdk.webbridge.AdjustBridge",
+        "instance:Lcom/adjust/sdk/webbridge/AdjustBridgeInstance;->initSdk(Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adjust.sdk.webbridge.AdjustBridgeInstance": "15cd414b8eca24bb9196af927b0d8b87bf6ac3671f92d0fc358e1fb8a6ef53a9"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/adjust/sdk/webbridge/AdjustBridgeInstance;->setReferrer(Ljava/lang/String;)V",
+              "Lcom/adjust/sdk/Adjust;->setReferrer(Ljava/lang/String;Landroid/content/Context;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adjust/sdk/webbridge/AdjustBridgeInstance;->trackEvent(Ljava/lang/String;)V",
+              "Lcom/adjust/sdk/Adjust;->trackEvent(Lcom/adjust/sdk/AdjustEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.4.1": "61befed7362ed30d337e84a3611214038419e95aacacfdd13430e68794fc36ce"
+      }
+    }
+  ]
+}

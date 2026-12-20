@@ -1,0 +1,206 @@
+{
+  "groups": [
+    {
+      "module": "com.vungle.android:publisher-sdk-android",
+      "namespace": "com.vungle.warren",
+      "declarations": [
+        "class:com.vungle.warren.Vungle",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.vungle.warren.ui.VungleActivity",
+        "component:provider:com.vungle.warren.utility.VungleProvider",
+        "component:receiver:com.vungle.warren.NetworkProviderReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vungle.warren.AdLoader": "f8db91bd29680d48d8b499fb249e9e8278cf639430edaba724c33716ea52cdbc"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+              "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.9.1": "c9791d17522e655dc9da28d6b31d15d15338ed5cdad753a944f4742312fbe36a"
+      }
+    },
+    {
+      "module": "com.vungle:publisher-sdk-android",
+      "namespace": "com.vungle.warren",
+      "declarations": [
+        "class:com.vungle.warren.Vungle",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.vungle.warren.ui.VungleActivity",
+        "component:provider:com.vungle.warren.utility.VungleProvider"
+      ],
+      "versions": {
+        "6.10.1": "6f22c3b75e5b2497f4f485954d8d275aa7d5de790a0dc5b94c8f9fd81ef1222b",
+        "6.10.2": "ed96a972640a29f13dbf0b0f8b88d2ce57b2e409df96af779efeb5667958fd53",
+        "6.10.3": "dea8399e42f66796fda511013bf4cf4838f8e59f7712f41d77043ec40765fb15",
+        "6.10.4": "fb74f727fba62267b08c110c40f6adfad58afcf8a75e1553870d492d5c1f5e2f",
+        "6.10.5": "99afc19b8f413c45c1b0d41d7c7db03bcf6497afde41b97766c8f04902fdd78d",
+        "6.11.0": "01bd7f37e345b4c405c16e1b35fc27784265957bb2ab50f293f6e4fe4fe45658",
+        "6.12.0": "b48ad0672dd38be64c0703b5011835ae1d769000f8f870b652150c857970a5d2",
+        "6.12.1": "5f84c190479838c57b580da2af6e5447f2c7c0b36e13e42f8754bb53ceadc5dc"
+      },
+      "behaviorByVersion": {
+        "6.10.1": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "2de026a598b1faa629072b0959aa6006cacae6b413a2d00f4cf9a06fd190dd9a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+                "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+              ]
+            }
+          ]
+        },
+        "6.10.2": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "054b1482da87eb08d85dbb9f408fad96336f29391a9aa3f48f634770ade7297d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+                "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+              ]
+            }
+          ]
+        },
+        "6.10.3": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "054b1482da87eb08d85dbb9f408fad96336f29391a9aa3f48f634770ade7297d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+                "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+              ]
+            }
+          ]
+        },
+        "6.10.4": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "2de026a598b1faa629072b0959aa6006cacae6b413a2d00f4cf9a06fd190dd9a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+                "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+              ]
+            }
+          ]
+        },
+        "6.10.5": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "054b1482da87eb08d85dbb9f408fad96336f29391a9aa3f48f634770ade7297d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+                "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+              ]
+            }
+          ]
+        },
+        "6.11.0": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "a64ccba1264941ddd97ba24ad7c6fce7b09be93581fad1e66838d91dc3c79793"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->loadAd(Lcom/vungle/warren/AdLoader$Operation;)V",
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;)V"
+              ]
+            }
+          ]
+        },
+        "6.12.0": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "bc59d961ea469036501b526a55851682287d08ca07b2701276b437e810e611e3"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->loadAd(Lcom/vungle/warren/AdLoader$Operation;)V",
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;)V"
+              ]
+            }
+          ]
+        },
+        "6.12.1": {
+          "classes": {
+            "com.vungle.warren.AdLoader": "22d2fcdbaf8743f1e0b866a4d58c771f125d1e406a4d2931619def808afb7359"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/vungle/warren/AdLoader;->loadAd(Lcom/vungle/warren/AdLoader$Operation;)V",
+                "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.vungle:publisher-sdk-android",
+      "namespace": "com.vungle.warren",
+      "declarations": [
+        "class:com.vungle.warren.Vungle",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;Lcom/vungle/warren/VungleSettings;)V",
+        "method:Lcom/vungle/warren/Vungle;->init(Ljava/util/Collection;Ljava/lang/String;Landroid/content/Context;Lcom/vungle/warren/InitCallback;)V"
+      ],
+      "components": [
+        "component:activity:com.vungle.warren.ui.VungleActivity",
+        "component:provider:com.vungle.warren.utility.VungleProvider",
+        "component:receiver:com.vungle.warren.NetworkProviderReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vungle.warren.AdLoader": "f8db91bd29680d48d8b499fb249e9e8278cf639430edaba724c33716ea52cdbc"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/vungle/warren/AdLoader;->fetchAdMetadata(Lcom/vungle/warren/AdLoader$Operation;Lcom/vungle/warren/model/Placement;Lcom/vungle/warren/AdLoader$DownloadCallback;)V",
+              "Lcom/vungle/warren/VungleApiClient;->requestAd(Ljava/lang/String;Ljava/lang/String;ZLcom/google/gson/JsonObject;)Lcom/vungle/warren/network/Call;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.9.1": "4403807684838ee0364ff54c4307ed19f8f2fdc415ddd2ef223a7da99da13e27"
+      }
+    }
+  ]
+}

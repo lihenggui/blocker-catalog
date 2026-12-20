@@ -1,0 +1,29 @@
+id: com.audienceproject.userreport
+name: UserReport
+category: surveys
+website: https://www.userreport.com/
+i18n:
+  en:
+    description: Brings UserReport capabilities in native Android application – Surveys and Audience Measurement
+  zh-CN:
+    description: 在原生 Android 应用中提供 UserReport 功能——问卷调查与受众测量
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.audienceproject.userreport.InAppEventsTrack
+variants:
+  standard:
+    sources:
+      com.audienceproject:userreport:
+      - 1.0.0.11
+    allOf:
+    - class:com.audienceproject.userreport.UserReport
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/audienceproject/userreport/UserReport;
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/audienceproject/userreport/models/User;Lcom/audienceproject/userreport/models/Settings;Lcom/audienceproject/userreport/interfaces/SurveyInvoker;)Lcom/audienceproject/userreport/UserReport;
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/audienceproject/userreport/models/User;Lcom/audienceproject/userreport/models/Settings;Lcom/audienceproject/userreport/interfaces/SurveyInvoker;Ljava/lang/Boolean;)Lcom/audienceproject/userreport/UserReport;
+    - route: explicit
+      entryPoint: method:Lcom/audienceproject/userreport/UserReport;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/audienceproject/userreport/UserReport;

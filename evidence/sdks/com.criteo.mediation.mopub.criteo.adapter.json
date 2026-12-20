@@ -1,0 +1,70 @@
+{
+  "groups": [
+    {
+      "module": "com.criteo.mediation.mopub:criteo-adapter-development",
+      "namespace": "com.criteo.mediation.mopub",
+      "declarations": [
+        "class:com.criteo.mediation.mopub.CriteoBannerAdapter",
+        "instance:Lcom/criteo/mediation/mopub/b;->b(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.criteo.mediation.mopub.CriteoInterstitialAdapter": "3dd586c391aad3ad3f685b8269f304f2d40683fb8fdcabdb0d87d8d2b8266b32",
+          "com.criteo.mediation.mopub.advancednative.CriteoNativeAdapter": "01988cf486eec92834555509206861b4a2973cb238e497ae7f81115d4a6048bf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/criteo/mediation/mopub/CriteoInterstitialAdapter;->load(Landroid/content/Context;Lcom/mopub/mobileads/AdData;)V",
+              "Lcom/criteo/publisher/CriteoInterstitial;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/criteo/mediation/mopub/advancednative/CriteoNativeAdapter;->loadNativeAd(Landroid/content/Context;Lcom/mopub/nativeads/CustomEventNative$CustomEventNativeListener;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/criteo/publisher/advancednative/CriteoNativeLoader;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.6.0.0-20220124.0456": "aac8cd2207046bc079bd02debeb1c2e5886a7cd76ee0ec800d936070f35a7fa9"
+      }
+    },
+    {
+      "module": "com.criteo.mediation.mopub:criteo-adapter",
+      "namespace": "com.criteo.mediation.mopub",
+      "declarations": [
+        "class:com.criteo.mediation.mopub.CriteoBannerAdapter",
+        "instance:Lcom/criteo/mediation/mopub/b;->b(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.criteo.mediation.mopub.CriteoInterstitialAdapter": "1f76013cdd861fded01c6ad7eecab589f1736cf659375f66472ed6107c443606",
+          "com.criteo.mediation.mopub.advancednative.CriteoNativeAdapter": "01988cf486eec92834555509206861b4a2973cb238e497ae7f81115d4a6048bf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/criteo/mediation/mopub/CriteoInterstitialAdapter;->load(Landroid/content/Context;Lcom/mopub/mobileads/AdData;)V",
+              "Lcom/criteo/publisher/CriteoInterstitial;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/criteo/mediation/mopub/advancednative/CriteoNativeAdapter;->loadNativeAd(Landroid/content/Context;Lcom/mopub/nativeads/CustomEventNative$CustomEventNativeListener;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/criteo/publisher/advancednative/CriteoNativeLoader;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.6.0.0": "4d950898a0ea6810332efee91aeb9e5d5126c0bc97b7eab3045af55afb745818"
+      }
+    }
+  ]
+}

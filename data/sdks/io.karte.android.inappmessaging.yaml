@@ -1,0 +1,25 @@
+id: io.karte.android.inappmessaging
+name: Karte In-App Messaging
+category: in-app-messaging
+website: https://github.com/plaidev/karte-android-sdk
+i18n:
+  en:
+    company: PLAID
+    description: Inappmessaging module for KARTE Android SDK
+  zh-CN:
+    company: PLAID
+    description: KARTE Android SDK 的 Inappmessaging 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.inappmessaging.InAppMessaging
+variants:
+  standard:
+    sources:
+      io.karte.android:inappmessaging:
+      - 2.24.0
+    allOf:
+    - class:io.karte.android.inappmessaging.InAppMessagingConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/karte/android/inappmessaging/InAppMessaging;->configure(Lio/karte/android/KarteApp;)V

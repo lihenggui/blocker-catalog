@@ -1,0 +1,22 @@
+id: cn.qhplus.emo.push
+name: EmoPush
+category: push
+website: https://github.com/cgspine/emo
+i18n:
+  en:
+    description: Emo android library.
+  zh-CN:
+    description: Emo Android 库。
+components:
+  cn.qhplus.emo.push.honor.HonorPushService: null
+  cn.qhplus.emo.push.huawei.HwPushService: null
+  cn.qhplus.emo.push.mi.MiPushMessageReceiver: null
+  cn.qhplus.emo.push.vivo.VivoPushMessageReceiver: null
+variants:
+  standard:
+    sources:
+      cn.qhplus.emo:push:
+      - 0.12.0
+      - 0.14.0
+    allOf:
+    - class:cn.qhplus.emo.push.EmoPush

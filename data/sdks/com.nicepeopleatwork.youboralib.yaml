@@ -1,0 +1,20 @@
+id: com.nicepeopleatwork.youboralib
+name: Youbora
+category: video-analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.npaw.youbora.lib6.infinity.Infinity
+v2RuleId: 410
+variants:
+  standard:
+    sources:
+      com.nicepeopleatwork:youboralib:
+      - 6.7.32-alpha1
+    allOf:
+    - class:com.npaw.youbora.lib6.infinity.Infinity
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/npaw/youbora/lib6/plugin/Plugin;->fireInit()V
+    - route: deferred
+      entryPoint: instance:Lcom/npaw/youbora/lib6/plugin/Plugin;->fireInit(Ljava/util/Map;)V

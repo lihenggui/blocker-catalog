@@ -1,0 +1,26 @@
+id: org.bidon.vungle.adapter
+name: Bidon Vungle Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Liftoff
+      Monetize (Vungle).
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Liftoff Monetize（Vungle）。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.vungle.impl.VungleBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:vungle-adapter:
+      - 7.7.9.0
+    allOf:
+    - class:org.bidon.vungle.VungleAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/vungle/VungleAdapter;->init(Landroid/content/Context;Lorg/bidon/vungle/VungleParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

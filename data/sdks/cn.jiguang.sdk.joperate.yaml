@@ -1,0 +1,37 @@
+id: cn.jiguang.sdk.joperate
+name: Jiguang JOperate
+category: analytics
+icon: icon/jiguang.svg
+website: https://github.com/jpush/jpush-docs
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) JOperate SDK for user behavior analytics, segmentation, and lifecycle
+      operations.
+  zh-CN:
+    company: 极光
+    description: 极光精细化运营（JOperate）SDK，用于用户行为分析、人群分群与全生命周期运营。
+variants:
+  api-ea65ad2c6d:
+    sources:
+      cn.jiguang.sdk:joperate:
+      - 2.0.8
+      - 2.0.9
+      - 2.2.0
+    allOf:
+    - class:cn.jiguang.joperate.api.JOperateInterface
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/joperate/api/JOperateInterface;->initialize()V
+  standard:
+    sources:
+      cn.jiguang.sdk:joperate:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.5
+    allOf:
+    - class:cn.jiguang.joperate.api.JOperateInterface
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/joperate/api/JOperateInterface;->init()V

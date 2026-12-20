@@ -1,0 +1,69 @@
+id: com.applovin.axon.sdk
+name: AppLovin Axon
+category: advertising
+icon: icon/applovin.svg
+website: https://www.applovin.com
+i18n:
+  en:
+    company: AppLovin
+    description: AppLovin Axon Android SDK powering ad delivery, targeting optimization, and monetization
+      workflows.
+  zh-CN:
+    company: AppLovin
+    description: AppLovin Axon Android 广告 SDK，用于广告投放优化与应用内商业化变现。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.applovin.impl.SessionTracker
+additionalPackages:
+- com.applovin.impl
+- com.applovin.ui
+components:
+  com.applovin.ui.AxonDebuggerActivity: null
+  com.applovin.ui.AxonEventsListActivity: null
+v2RuleId: 101
+sharedComponents:
+- com.applovin.sdk.AppLovinInitProvider
+variants:
+  api-1d18d259a4:
+    sources:
+      com.applovin:axon-sdk:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+    allOf:
+    - class:com.applovin.sdk.Axon
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/Axon;->initialize(Ljava/lang/String;Lcom/applovin/sdk/Axon$InitializationListener;)V
+    - route: deferred
+      entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance()Lcom/applovin/sdk/Axon;
+  api-a93813cfb1:
+    sources:
+      com.applovin:axon-sdk:
+      - 1.0.4
+      - 1.0.6
+      - 1.1.0
+    allOf:
+    - class:com.applovin.sdk.Axon
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/Axon;->initialize(Lcom/applovin/sdk/AxonInitializationConfiguration;Lcom/applovin/sdk/Axon$InitializationListener;)V
+    - route: deferred
+      entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance()Lcom/applovin/sdk/Axon;
+  standard:
+    sources:
+      com.applovin:axon-sdk:
+      - 1.2.0
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+      - 1.3.3
+    allOf:
+    - class:com.applovin.sdk.Axon
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/Axon;->initialize(Lcom/applovin/sdk/AxonInitializationConfiguration;Lcom/applovin/sdk/Axon$InitializationListener;)V
+    - route: deferred
+      entryPoint: method:Lcom/applovin/sdk/Axon;->getInstance(Landroid/content/Context;)Lcom/applovin/sdk/Axon;

@@ -1,0 +1,42 @@
+id: com.tenqube.lgpay
+name: LG Pay
+category: payments
+website: https://github.com/TENQUBE/visual-third-party
+i18n:
+  en:
+    company: Tenqube
+    description: Tenqube Visual SDK third-party integration module for LG Pay card transaction and promotional
+      content.
+  zh-CN:
+    company: Tenqube
+    description: Tenqube Visual SDK 的 LG Pay 集成模块，用于交易数据与推广内容联动。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tenqube.visual_third.ui.TransactionPopupActivity
+components:
+  com.tenqube.visual_third.parser.catcher.NotiCatcher: null
+  com.tenqube.visual_third.parser.catcher.SMSCatcher: null
+  com.tenqube.visual_third.parser.catcher.SmsMmsService: null
+  com.tenqube.visual_third.ui.NotiIntroActivity: null
+  com.tenqube.visual_third.ui.VisualPermissionActivity: null
+  com.tenqube.visual_third.ui.VisualWebActivity: null
+variants:
+  standard:
+    sources:
+      com.tenqube:lgpay:
+      - 1.4.1
+      - 1.4.2
+      - 1.4.3
+      - 1.4.5
+      - 1.4.6
+      - 1.4.7
+      - 1.4.8
+      - 1.4.9
+      - 1.5.0
+      - 1.5.1
+    allOf:
+    - class:com.tenqube.visual_third.SyncService
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/tenqube/visual_third/manager/AdManager;->getInstance(Landroid/content/Context;)Lcom/tenqube/visual_third/manager/AdManager;

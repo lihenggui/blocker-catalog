@@ -1,0 +1,16 @@
+id: com.leanplum.leanplum.push
+name: Leanplum Push
+category: push-notifications
+additionalPackages:
+- com.leanplum
+v2RuleId: 60
+components:
+  com.leanplum.LeanplumJobStartReceiver: null
+  com.leanplum.LeanplumLocalPushListenerService: null
+variants:
+  standard:
+    sources:
+      com.leanplum:leanplum-push:
+      - 7.8.0
+    allOf:
+    - class:com.leanplum.LeanplumPushService

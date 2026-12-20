@@ -1,0 +1,74 @@
+id: net.kidoz.sdk.kidoz.android.native
+name: Kidoz
+category: advertising
+website: https://kidoz.net
+i18n:
+  en:
+    company: Kidoz
+    description: KIDOZ SDK provides effective quality monetization that is fully COPPA and GDPR compliant.
+  zh-CN:
+    company: Kidoz
+    description: KIDOZ SDK 提供完全符合 COPPA 和 GDPR 规范的高效优质变现方案。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.kidoz.sdk.api.ads.fullscreen.interstitial.InterstitialManager
+- kind: ad-serving
+  allOf:
+  - class:com.kidoz.sdk.api.ads.fullscreen.rewarded.RewardedManager
+- kind: ad-serving
+  allOf:
+  - class:net.kidoz.ads.fullscreen.interstial.KidozInterstitialAd$Companion
+components:
+  com.kidoz.sdk.api.ui_views.interstitial.KidozAdActivity: null
+variants:
+  api-21977ae37e:
+    sources:
+      net.kidoz.sdk:kidoz-android-native:
+      - 9.1.0
+      - 9.1.1
+      - 9.1.2
+    allOf:
+    - class:com.kidoz.sdk.api.KidozSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/Kidoz;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/kidoz/sdk/api/SDKInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  api-993f289ffe:
+    sources:
+      net.kidoz.sdk:kidoz-android-native:
+      - 9.0.0
+      - 9.0.1
+      - 9.0.2
+    allOf:
+    - class:com.kidoz.sdk.api.KidozSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/kidoz/sdk/api/KidozSDK;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  api-eea12df935:
+    sources:
+      net.kidoz.sdk:kidoz-android-native:
+      - 10.0.2
+      - 10.0.3
+      - 10.0.4
+      - 10.0.5
+      - 10.1.0
+      - 10.1.1
+      - 10.1.2
+      - 10.1.3
+      - 10.1.4
+      - 10.1.5
+      - 10.1.6
+      - 10.1.7
+      - 10.1.8
+      - 10.1.9
+    allOf:
+    - class:net.kidoz.sdk.Kidoz
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/kidoz/sdk/Kidoz$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lnet/kidoz/sdk/KidozInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lnet/kidoz/sdk/Kidoz;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lnet/kidoz/sdk/KidozInitializationListener;)V

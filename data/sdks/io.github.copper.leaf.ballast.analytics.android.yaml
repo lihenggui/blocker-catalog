@@ -1,0 +1,25 @@
+id: io.github.copper.leaf.ballast.analytics.android
+name: Ballast Analytics
+category: analytics
+website: https://github.com/copper-leaf/ballast
+i18n:
+  en:
+    description: Automatically track Inputs analytics
+  zh-CN:
+    description: 自动跟踪输入分析数据
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.copperleaf.ballast.analytics.AnalyticsInterceptor$start$1$2
+variants:
+  standard:
+    sources:
+      io.github.copper-leaf:ballast-analytics-android:
+      - 4.2.1
+      io.github.copper-leaf:ballast-analytics-android-debug:
+      - 4.2.1
+    allOf:
+    - class:com.copperleaf.ballast.analytics.AnalyticsTracker
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/copperleaf/ballast/analytics/AnalyticsInterceptor;->start(Lcom/copperleaf/ballast/BallastInterceptorScope;Lkotlinx/coroutines/flow/Flow;)V

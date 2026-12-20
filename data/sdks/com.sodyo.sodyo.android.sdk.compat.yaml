@@ -1,0 +1,36 @@
+id: com.sodyo.sodyo.android.sdk.compat
+name: Sodyo SDK
+category: engagement
+website: https://bitbucket.org/sodyodevteam/sodyosdk-android
+i18n:
+  en:
+    company: Sodyo
+    description: Sodyo Android SDK enabling camera-based visual marker scanning and interactive offline-to-online
+      engagement.
+  zh-CN:
+    company: Sodyo
+    description: Sodyo Android SDK，支持通过摄像头扫描专属视觉标识以触发互动营销内容。
+additionalPackages:
+- com.sodyo.sdk
+components:
+  com.sodyo.app_sdk.activities.ChatBotActivity: null
+  com.sodyo.app_sdk.activities.ColorMatrixSettingsActivity: null
+  com.sodyo.app_sdk.activities.FileScanActivity: null
+  com.sodyo.app_sdk.activities.SettingsActivity: null
+  com.sodyo.app_sdk.activities.SodyoAdActivity: null
+  com.sodyo.app_sdk.activities.TroubleshootInfoActivity: null
+  com.sodyo.app_sdk.activities.TroubleshootScreenshotActivity: null
+  com.sodyo.app_sdk.activities.WebViewActivity: null
+  com.sodyo.sdk.SodyoScannerActivity: null
+variants:
+  standard:
+    sources:
+      com.sodyo:sodyo-android-sdk:
+      - 3.70.00
+      com.sodyo:sodyo-android-sdk-compat:
+      - 3.54.20
+      - 3.54.21
+      - 3.54.22
+      - 3.54.23
+    allOf:
+    - class:com.sodyo.app_sdk.data.DataManager

@@ -1,0 +1,31 @@
+id: com.cleveradssolutions.cas.vast
+name: CAS VAST
+category: ads
+icon: icon/clever-ads-solutions.svg
+website: https://github.com/cleveradssolutions/CAS-Android
+i18n:
+  en:
+    company: Clever Ads Solutions
+    description: Clever Ads Solutions Android own vast mediation.
+  zh-CN:
+    company: Clever Ads Solutions
+    description: Clever Ads Solutions 自有的 Android VAST 广告聚合。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.cleversolutions.ads.android.vastplayer.OwnFactoryAgent
+- kind: ad-serving
+  allOf:
+  - class:com.cleversolutions.ads.android.vastplayer.InterstitialBridge
+components:
+  com.cleversolutions.ads.android.vastplayer.AdPlayerActivity: null
+variants:
+  standard:
+    sources:
+      com.cleveradssolutions:cas-vast:
+      - 1.3.0
+    allOf:
+    - class:com.cleversolutions.ads.android.vastplayer.VASTPlayerView
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleversolutions/ads/android/vastplayer/VASTProvider;->initMain()V

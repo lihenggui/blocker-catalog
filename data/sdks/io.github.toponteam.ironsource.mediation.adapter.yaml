@@ -1,0 +1,27 @@
+id: io.github.toponteam.ironsource.mediation.adapter
+name: TopOn IronSource Mediation Adapter
+category: advertising
+icon: icon/topon.svg
+website: https://www.toponad.net/
+i18n:
+  en:
+    company: TopOn
+    description: Custom mediation adapter for integrating the TopOn ad network into ironSource LevelPlay
+      on Android.
+  zh-CN:
+    company: TopOn
+    description: 用于在 Android 端将 TopOn 广告平台接入 ironSource 聚合的自定义适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.topon.TopOnCustomBanner
+variants:
+  standard:
+    sources:
+      io.github.toponteam:ironsource-mediation-adapter:
+      - 1.0.5
+    allOf:
+    - class:com.ironsource.adapters.custom.topon.TopOnCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/topon/TopOnCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

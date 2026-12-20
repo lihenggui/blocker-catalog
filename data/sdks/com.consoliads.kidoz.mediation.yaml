@@ -1,0 +1,30 @@
+id: com.consoliads.kidoz.mediation
+name: Kidoz Mediation Adapter
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.kidoz.CAKidozInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.kidoz.CAKidozRewardedVideo
+variants:
+  standard:
+    sources:
+      com.consoliads:Kidoz-mediation:
+      - v8.9.2
+      com.consoliads:kidoz-mediation:
+      - 8.9.1_v13_1.0
+    allOf:
+    - class:com.consoliads.mediation.kidoz.CAKidozManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/kidoz/CAKidozManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

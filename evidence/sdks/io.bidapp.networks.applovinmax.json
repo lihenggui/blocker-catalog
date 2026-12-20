@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "io.bidapp.networks:applovinmax",
+      "namespace": "io.bidapp.networks.applovinmax",
+      "declarations": [
+        "class:io.bidapp.networks.applovinmax.BIDApplovinMaxSDK",
+        "instance:Lio/bidapp/networks/applovinmax/BIDApplovinMaxSDK;->initializeSDK(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.applovinmax.BIDApplovinMaxBanner": "a581960511e9e771005369b197a4208ba46702f7d40e18a55b59187db74af3b1",
+          "io.bidapp.networks.applovinmax.BIDApplovinMaxInterstitial": "70861becc58dcead60382ddc5ea937302b6abcd983c09f2ddb418a9bd3431961"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/applovinmax/BIDApplovinMaxBanner;->load(Ljava/lang/Object;)V",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/applovinmax/BIDApplovinMaxInterstitial;->load(Ljava/lang/Object;)V",
+              "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.4.5": "6fe6b49ae023fa65a13f4c8e3a28e6ce251d699f018594e11acc8cca00646f8b"
+      }
+    }
+  ]
+}

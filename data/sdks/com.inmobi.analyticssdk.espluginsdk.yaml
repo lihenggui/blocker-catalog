@@ -1,0 +1,29 @@
+id: com.inmobi.analyticssdk.espluginsdk
+name: InMobi Event Sync Plugin
+category: analytics
+icon: icon/inmobi.svg
+i18n:
+  en:
+    company: InMobi
+    description: Swish Analytics SDK
+  zh-CN:
+    company: InMobi
+    description: Swish Analytics 统计分析 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.espluginsdk.EventSync
+  - class:com.swish.espluginsdk.EventSyncPlugin
+  - class:com.swish.espluginsdk.network.EventSyncRequestManager
+components:
+  com.swish.espluginsdk.schedule.ScheduleRetryJob: null
+variants:
+  standard:
+    sources:
+      com.inmobi.analyticssdk:esPluginSDK:
+      - 1.7.0
+    allOf:
+    - class:com.swish.espluginsdk.EventSyncPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/espluginsdk/EventSyncPlugin;->init()V

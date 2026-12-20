@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin.destinations:quantcast",
+      "namespace": "com.segment.analytics.kotlin.destinations.quantcast",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.destinations.quantcast.QuantcastDestination",
+        "instance:Lcom/segment/analytics/kotlin/destinations/quantcast/QuantcastDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.destinations.quantcast.QuantcastDestination": "7b6f989ed711904c9326b5ad6265c6276f47f65ec5c01f8e42273573637fec75"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/kotlin/destinations/quantcast/QuantcastDestination;->track(Lcom/segment/analytics/kotlin/core/TrackEvent;)Lcom/segment/analytics/kotlin/core/BaseEvent;",
+              "Lcom/segment/analytics/kotlin/destinations/quantcast/QuantcastDestination;->quantcastLogEvent(Ljava/lang/String;)V",
+              "Lcom/quantcast/measurement/service/QuantcastClient;->logEvent(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "7d7d03371a6ef4d3f7486cc9b51e6400ab67197c570291e5a4ba5eb284033b98"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+id: com.mixpanel.android.mixpanel.android
+name: Mixpanel
+category: analytics
+icon: icon/mixpanel.svg
+website: https://mixpanel.com
+i18n:
+  en:
+    company: Mixpanel
+    description: Mixpanel Android product analytics SDK tracking user events, funnels, retention, and
+      user profiles.
+  zh-CN:
+    company: Mixpanel
+    description: Mixpanel Android 产品分析 SDK，用于追踪用户事件、转化漏斗、留存与用户画像数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mixpanel.android.mpmetrics.MixpanelAPI
+v2RuleId: 143
+variants:
+  api-566da3f530:
+    sources:
+      com.mixpanel.android:mixpanel-android:
+      - 8.2.0
+    allOf:
+    - class:com.mixpanel.android.mpmetrics.MixpanelAPI
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZLcom/mixpanel/android/mpmetrics/MixpanelOptions;)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZLorg/json/JSONObject;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZZ)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;
+  standard:
+    sources:
+      com.github.aloomaio:alooma-mixpanel-android:
+      - 4.5.3
+      com.mixpanel.android:mixpanel-android-experimental:
+      - 4.6.1-EXPERIMENTAL
+    allOf:
+    - class:com.mixpanel.android.mpmetrics.MixpanelAPI
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;

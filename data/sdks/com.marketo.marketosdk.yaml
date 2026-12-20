@@ -1,0 +1,16 @@
+id: com.marketo.marketosdk
+name: Marketo
+category: marketing
+v2RuleId: 438
+variants:
+  standard:
+    sources:
+      com.marketo:MarketoSDK:
+      - 0.8.13
+      com.marketo:marketo_plugin:
+      - 2.1.0
+    allOf:
+    - class:com.marketo.Marketo
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/marketo/Marketo;->getInstance(Landroid/content/Context;)Lcom/marketo/Marketo;

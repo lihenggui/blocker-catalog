@@ -1,0 +1,83 @@
+id: cn.jiguang.sdk.ad.third.octopus
+name: Octopus Ads
+category: advertising
+website: https://www.octopusmobile.com
+i18n:
+  en:
+    company: Octopus Mobile
+    description: Octopus Mobile advertising SDK for serving splash, banner, feed, and rewarded ads in
+      Android apps.
+  zh-CN:
+    company: 章鱼移动
+    description: 章鱼移动（Octopus）广告 SDK，用于在 Android 应用中投放开屏、横幅、信息流与激励视频广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.octopus.ad.topon.OctopusATBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.octopus.ad.topon.OctopusATInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.octopus.ad.topon.OctopusATRewardVideoAdapter
+v2RuleId: 476
+components:
+  com.octopus.ad.AdActivity: null
+  com.octopus.ad.DownloadService: null
+  com.octopus.ad.OctopusProvider: null
+  com.octopus.ad.TransparentActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Octopus uses this translucent screen to pass activity events and results to its ad
+          SDK.
+        disableEffect: Ad interactions that rely on this screen may fail to return a result to the app.
+      zh-CN:
+        description: Octopus 通过此半透明页面将页面事件和操作结果传给广告 SDK。
+        disableEffect: 禁用后，依赖此页面的广告交互可能无法向应用返回结果。
+  com.octopus.ad.internal.activity.BrowserAdActivity: null
+  com.octopus.ad.internal.activity.DownloadDialogActivity: null
+  com.octopus.ad.internal.activity.EndingPageActivity: null
+  com.octopus.ad.internal.activity.StopoverDialogActivity: null
+  com.octopus.ad.utils.AndroidOPermissionActivity: null
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.third:octopus:
+      - 1.5.8.7
+      - 1.5.9.13
+      - 1.6.0.2
+      - 1.6.1.1
+      - 1.6.1.8
+      - 1.6.2.0
+      - 1.6.2.2
+      - 1.6.3.6
+      - 1.6.3.8
+      - 2.5.10.5
+      - 2.5.11.17
+      - 2.5.9.23
+      - 2.6.1.8
+      - 2.6.10.10
+      - 2.6.3.10
+      - 2.6.5.10
+      com.tradplusad:octopus-ads:
+      - 1.5.9.1
+      - 1.5.9.13
+      - 1.5.9.16
+      - 1.6.0.2
+      - 1.6.0.5_1
+      io.github.adgocompany:octopus_ad_sdk:
+      - 1.5.9.16
+      - 1.5.9.5
+      io.github.adsplusteam:octopus:
+      - 1.5.8.9
+      - 1.5.9.16
+    allOf:
+    - class:com.octopus.ad.Octopus
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;)V
+    - route: explicit
+      entryPoint: method:Lcom/octopus/ad/Octopus;->init(Landroid/content/Context;Ljava/lang/String;Lcom/octopus/ad/OctopusAdSdkController;Ljava/lang/String;)V

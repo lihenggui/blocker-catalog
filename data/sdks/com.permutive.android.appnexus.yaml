@@ -1,0 +1,20 @@
+id: com.permutive.android.appnexus
+name: Permutive AppNexus
+category: advertising
+website: https://developer.permutive.com/page/the-permutive-android-sdk
+i18n:
+  en:
+    description: Permutive SDK for the Android platform
+  zh-CN:
+    description: 适用于 Android 平台的 Permutive SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.permutive.android.appnexus.AdViewUtils$setPermutiveAdListener$1$1$onAdImpression$1$1
+variants:
+  standard:
+    sources:
+      com.permutive.android:appnexus:
+      - 1.6.1
+    allOf:
+    - class:com.permutive.android.appnexus.AdViewUtils

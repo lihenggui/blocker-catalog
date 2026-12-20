@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.iusmob.adklein.ad.adapter:ks",
+      "namespace": "com.iusmob.adklein.ks.adapter",
+      "declarations": [
+        "class:com.iusmob.adklein.ks.adapter.AggrKsSdk",
+        "method:Lcom/iusmob/adklein/ks/adapter/AggrKsSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.iusmob.adklein.ks.adapter.feed.KsAggrNativeAd": "e4b7f9d2d7876b8c0a810f6b220a6893c0f6a299408b83d0c783f6c6c400e2a3",
+          "com.iusmob.adklein.ks.adapter.reward.KsAggrRewardVideo": "5dabf570d59a6193795c6568f6f3426fc5c5b7e05d1e236895b22ab718f73644"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/ks/adapter/feed/KsAggrNativeAd;->load()V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadNativeAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$NativeAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/ks/adapter/reward/KsAggrRewardVideo;->load()V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.0": "56fd88263eb0245c25d7a4c06b3c8772b8f7a04101cfb04517cd9ae3156ba823"
+      }
+    }
+  ]
+}

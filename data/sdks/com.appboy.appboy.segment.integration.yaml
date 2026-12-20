@@ -1,0 +1,34 @@
+id: com.appboy.appboy.segment.integration
+name: Appboy Segment Integration
+category: analytics
+icon: icon/braze.svg
+website: http://github.com/appboy/appboy-segment-android
+i18n:
+  en:
+    company: Braze
+    description: Appboy Integration for Segment Android Analytics
+  zh-CN:
+    company: Braze
+    description: 面向 Segment Android 统计分析的 Appboy 集成组件
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+- kind: audience-profiling
+  allOf:
+  - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+variants:
+  standard:
+    sources:
+      com.appboy:appboy-segment-integration:
+      - 7.0.0
+      com.braze:braze-segment-android:
+      - 16.0.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.appboy.AppboyIntegration
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/android/integrations/appboy/AppboyIntegration;->onActivityStarted(Landroid/app/Activity;)V

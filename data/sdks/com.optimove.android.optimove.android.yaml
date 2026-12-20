@@ -1,0 +1,49 @@
+id: com.optimove.android.optimove.android
+name: Optimove SDK
+category: analytics
+website: https://github.com/optimove-tech/Optimove-SDK-Android
+i18n:
+  en:
+    description: Optimove official Android SDK
+  zh-CN:
+    description: Optimove 官方 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimove.android.main.event_handlers.EventDecorator
+components:
+  com.optimove.android.optimobile.OptimobileInitProvider: null
+  com.optimove.android.optimobile.PushOpenInvisibleActivity: null
+  com.optimove.android.optimobile.RequestNotificationPermissionActivity: null
+variants:
+  standard:
+    sources:
+      com.optimove.android:optimove-android:
+      - 7.11.1
+      - 7.12.0
+      - 7.12.1
+      - 7.12.2
+      - 7.12.3
+      - 7.12.4
+      - 7.12.5
+      - 7.13.0
+      - 7.13.1
+      - 7.14.0
+      - 7.15.0
+      - 7.15.1
+      - 7.15.2
+      - 7.16.0
+      - 7.17.0
+      - 7.17.1
+      - 7.17.2
+      - 7.18.0
+      - 7.19.0
+      - 7.19.1
+      - 7.6.0
+    allOf:
+    - class:com.optimove.android.Optimove
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/optimove/android/Optimove;->initialize(Landroid/app/Application;Lcom/optimove/android/OptimoveConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/optimove/android/optimobile/Optimobile;->initialize(Landroid/app/Application;Lcom/optimove/android/OptimoveConfig;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,0 +1,23 @@
+id: com.rudderstack.android.integration.appcenter
+name: RudderStack App Center Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-appcenter-android
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's Native SDK Integration support for App Center.
+  zh-CN:
+    company: RudderStack
+    description: RudderStack 对 App Center 原生 SDK 的集成支持。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integrations.appcenter.AppcenterIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:appcenter:
+      - 1.0.1
+    allOf:
+    - class:com.rudderstack.android.integrations.appcenter.AppcenterIntegrationFactory

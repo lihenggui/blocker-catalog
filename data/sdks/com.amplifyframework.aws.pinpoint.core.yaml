@@ -1,0 +1,24 @@
+id: com.amplifyframework.aws.pinpoint.core
+name: AWS Pinpoint Core
+category: analytics
+icon: icon/amazon.svg
+website: https://github.com/aws-amplify/amplify-android
+i18n:
+  en:
+    description: Amplify Framework for Android - Shared Core Implementation for Amazon Pinpoint
+  zh-CN:
+    description: Amplify Framework for Android：Amazon Pinpoint 共享核心实现
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplifyframework.pinpoint.core.SessionClient
+variants:
+  standard:
+    sources:
+      com.amplifyframework:aws-pinpoint-core:
+      - 2.27.4
+    allOf:
+    - class:com.amplifyframework.pinpoint.core.AnalyticsClient
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/amplifyframework/pinpoint/core/AnalyticsClient;-><init>(Landroid/content/Context;JZLaws/sdk/kotlin/services/pinpoint/PinpointClient;Lcom/amplifyframework/pinpoint/core/TargetingClient;Lcom/amplifyframework/pinpoint/core/database/PinpointDatabase;Ljava/lang/String;Lcom/amplifyframework/pinpoint/core/data/AndroidAppDetails;Lcom/amplifyframework/pinpoint/core/data/AndroidDeviceDetails;Lcom/amplifyframework/pinpoint/core/SessionClient;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/amplifyframework/pinpoint/core/models/SDKInfo;Lcom/amplifyframework/pinpoint/core/EventRecorder;)V

@@ -1,0 +1,24 @@
+id: com.dlocal.android.data.collector
+name: dLocal Data Collector
+category: analytics
+website: https://bitbucket.org/dlocal-public/data-collector-sdk-android
+i18n:
+  en:
+    company: dLocal
+    description: dLocal Data Collector SDK gathering device and session telemetry for cross-border payment
+      fraud prevention.
+  zh-CN:
+    company: dLocal
+    description: dLocal 数据采集 SDK，用于收集设备与会话遥测信息以支持跨境支付风控与反欺诈。
+variants:
+  standard:
+    sources:
+      com.dlocal.android:data-collector:
+      - 1.0.3
+    allOf:
+    - class:com.dlocal.datacollector.DLCollector
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dlocal/datacollector/DLCollector$Companion;->setUp(Landroid/content/Context;Lcom/dlocal/datacollector/api/DLSettings;)V
+    - route: explicit
+      entryPoint: method:Lcom/dlocal/datacollector/DLCollector;->setUp(Landroid/content/Context;Lcom/dlocal/datacollector/api/DLSettings;)V

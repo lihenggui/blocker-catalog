@@ -1,0 +1,18 @@
+id: com.growingio.android.compose
+name: GrowingIO Compose
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.compose.ComposeAndroidView
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android:compose:
+      - 4.4.3
+    allOf:
+    - class:com.growingio.android.compose.GrowingCompose
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/growingio/android/compose/ComposeAutotrackProvider;->setup(Lcom/growingio/android/sdk/TrackerContext;)V

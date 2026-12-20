@@ -1,0 +1,27 @@
+id: com.segment.analytics.kotlin.destinations.comscore
+name: Segment Comscore Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android analytics events to Comscore measurement.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 分析事件转发至 Comscore 统计监测平台。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.comscore.ComscoreDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:comscore:
+      - 1.5.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.comscore.ComscoreDestination
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/comscore/ComscoreAnalytics$DefaultComscoreAnalytics;->start(Landroid/content/Context;Ljava/lang/String;Lcom/comscore/PublisherConfiguration;)V

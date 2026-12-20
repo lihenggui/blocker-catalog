@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.mobgen.halo.android:halo-analytics",
+      "namespace": "com.mobgen.halo.android.analytics",
+      "declarations": [
+        "class:com.mobgen.halo.android.analytics.HaloAnalyticsApi",
+        "instance:Lcom/mobgen/halo/android/analytics/HaloAnalyticsApi$Builder;->build()Lcom/mobgen/halo/android/analytics/HaloAnalyticsApi;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mobgen.halo.android.analytics.AnalyticsInterceptor": "bc2572c0fc4362edc668e82143b2077a5e535bf98209d7166c3ef246d95ac794"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mobgen/halo/android/analytics/AnalyticsInterceptor;->intercept(Lokhttp3/Interceptor$Chain;)Lokhttp3/Response;",
+              "Lokhttp3/Request;->method()Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.9.3": "1ba7f1650505bfddf77726bb90bcc8b5c9a8b966ae24800ca1721cffee2203f3"
+      }
+    }
+  ]
+}

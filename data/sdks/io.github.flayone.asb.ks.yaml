@@ -1,0 +1,25 @@
+id: io.github.flayone.asb.ks
+name: AdServerBid KS Adapter
+category: advertising
+website: https://github.com/flayone/OaidProject
+i18n:
+  en:
+    company: Bayescom
+    description: Kuaishou Alliance ad network adapter for the Bayescom AdServerBid Android mediation SDK.
+  zh-CN:
+    company: 倍业科技
+    description: 倍业科技 AdServerBid Android 服务端竞价聚合 SDK 的快手联盟广告适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.asb.supplier.ks.KSSplashAdapter
+variants:
+  standard:
+    sources:
+      io.github.flayone:ASB-ks:
+      - '1.0_3340'
+    allOf:
+    - class:com.asb.supplier.ks.KSUtil
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/asb/supplier/ks/KSUtil;->initAD(Lcom/bayes/adserverbid/core/ASBBaseSupAdapter;)Z

@@ -1,0 +1,22 @@
+id: com.emarsys.mobile.engage
+name: Emarsys Mobile Engage
+category: customer-engagement
+website: https://github.com/emartech/android-emarsys-sdk
+i18n:
+  en:
+    company: Emarsys
+    description: Mobile-engage module of the EmarsysSDK
+  zh-CN:
+    company: Emarsys
+    description: EmarsysSDK 的 Mobile-engage 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.emarsys.mobileengage.event.DefaultEventServiceInternal
+variants:
+  standard:
+    sources:
+      com.emarsys:mobile-engage:
+      - 3.10.0
+    allOf:
+    - class:com.emarsys.mobileengage.MobileEngageInternal

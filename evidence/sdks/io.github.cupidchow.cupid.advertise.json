@@ -1,0 +1,47 @@
+{
+  "groups": [
+    {
+      "module": "io.github.cupidchow:cupid-advertise",
+      "namespace": "com.android.cupid.module.advertise",
+      "declarations": [
+        "class:com.android.cupid.module.advertise.InterstitialAdManager"
+      ],
+      "components": [
+        "component:activity:com.android.cupid.module.advertise.AdTestActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.android.cupid.module.advertise.AdBannerView": "c3df147d6143ef25a6475ff437646f95951fa0f93d3baa022ed62afd21230908",
+          "com.android.cupid.module.advertise.InterstitialAdManager": "e18e961b02831571414fc214b0a009f34a1dd99b663802d461d7e064f63d1c0b",
+          "com.android.cupid.module.advertise.NativeFullScreenAdView": "ba5c060efc24c19ab5b644968be78f53c41202467a39c891074c725ff6b2a0fc"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/android/cupid/module/advertise/AdBannerView;->requestAd()V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/android/cupid/module/advertise/InterstitialAdManager;->loadInterstitialAd(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/android/cupid/module/advertise/NativeFullScreenAdView;->loadNativeAd(Landroid/content/Context;Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAds(Lcom/google/android/gms/ads/AdRequest;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.8-RELEASE": "b3e75a2d2342d9fa88ae407c9b3f0f685b023454906ab214244bae6f5f87da69"
+      }
+    }
+  ]
+}

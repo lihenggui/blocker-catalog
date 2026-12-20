@@ -1,0 +1,642 @@
+{
+  "groups": [
+    {
+      "module": "com.fyber:fairbid-sdk",
+      "namespace": "com.fyber.fairbid.sdk",
+      "declarations": [
+        "class:com.fyber.fairbid.sdk.mediation.FairBidListenerHandler",
+        "class:com.fyber.fairbid.sdk.placements.PlacementsHandler",
+        "class:com.fyber.fairbid.sdk.session.UserSessionManager",
+        "method:Lcom/fyber/fairbid/sdk/extensions/unity3d/UnityHelper;->start(Ljava/lang/String;ILjava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.fyber.fairbid.sdk.testsuite.views.TestSuiteActivity",
+        "component:provider:com.fyber.fairbid.internal.UncaughtExceptionHandlerContentProvider"
+      ],
+      "versions": {
+        "3.57.0": "1bbeb9b4bd9e5d2626469eaaf43b0bfd1b236c5d266a0763f740e652836aba27",
+        "3.57.1": "4f8d4441f7463597c88f561eea8f3818725f062aed229b635ffd6bb971de2328",
+        "3.58.0": "019f031909693fcc34de7c9d387635b274248698617cbe6b561ed46d4e42b613",
+        "3.58.1": "d2166407397481c0178b53782c0d71bfbaa4c489aa79ceb219c1bb8af9a3acbf",
+        "3.58.2": "c7c8cd0dec68a0da0d77e9f1e1048e89b94f1c62cb19f5ee3672041eac8d569a",
+        "3.59.0": "f75fa192116523e56e539d63703b8639ed04c8de535caa8fae0f0e2ea7d788af",
+        "3.60.0": "89de7b35b13b42ff075676321f4a14abb9a4c9a8f23139ad57e1fa42e6d9600d",
+        "3.61.0": "9318d21bbab967f65ed221c5f9911505be5b2059742e766f6466fbf5c15fe18e",
+        "3.62.0": "091c38c4ec9d373624dc50deccafe030a797658f685edacb32723756c73fe44b",
+        "3.63.0": "236fc632306e49fe1320073c291e6902374f4039c70638d0c3590cf03c3af2e5",
+        "3.63.1": "ee82b8b1a92ec41c0274a5b71e8d1a22252848080535c3f8c424bc09c0de2b2a",
+        "3.63.2": "88cc659cab77f30222697f2c94c264c4a68bd6b63b83147d5f9986ffa1bf250e",
+        "3.64.0": "ac83872807bdbba5e8589aceb7b98ad8cb785550834abe6ce26fa030f1a5755c",
+        "3.65.0": "aeb91529a8c3e684870cccac555603bbfe2882f9962aa81a02e64a25404ff238",
+        "3.65.1": "b26b08ad29a87a1d75c907ea8cdd532699101cff18c082423c602322c8747f35",
+        "3.66.0": "17393dae64274fe2f40e94ac3c5e214b99c0e475fee473bf9051591e932e973e",
+        "3.66.1": "4aa7da3a562d2bdac9ff451346ffb035e478f8bbc76ba513b4ec687b8187cb28",
+        "3.66.2": "daac4642629cad8af129eddd0370872aa0b3b8863974c37d25e4f9e21c0be86b",
+        "3.67.0": "58338fc1570db779421e936f06245ed268f26261cd163962fe4378674d61f041",
+        "3.68.0": "80d85f00eea71993d3ca05ebe895577a6419cd162c598520279f8fa7475f7664"
+      },
+      "behaviorByVersion": {
+        "3.57.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "790ed1840e3a6bcbba99e5f818131581ca95ecbf7266f54b15328647320b428b",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "08fecc47d3e14c5b322e8a38123f5998cdb1aa585eca4d10d6c39fa833142333",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "35564e59bcac9540870ee9343a919290f85efa0caaecf110ce8cff772a28d645"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.57.1": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "d49bbeb2f26fa6fa0b65c6be3f474ce43acf716b515ec00a88f878a0d5dd650c",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "f068fcd3a1823a5faf0db9abf1a0e720f40366f444f76a80f7874436d0e968e2",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "9c299827730f0052437c71693314e382307bc566850dcf0abe9df526977cd655"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.58.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "46af8d4e4f570f622c57c9cdf768c4d50b0225ef38b9f716f3ecde9763171e0b",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "cf65d568b33801025b70284b5bd9c867246baf834e62b58f80eadbde3b2ed434",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "e612d8d317b3a853bdaa561cec5cafb8543022744b340ad2f556d84bd6647913"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.58.1": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "9d31428b8098df01c8c2e9dcf31ee8d7102bbdda064a782ce80f3f2d1ccd0056",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "e4092802f81f3ca74d41ca22c845076757578c3f3644c98efa3a261f8af11ace",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "3ad1c79b2071366e035a91853d20662672280e5440dd9269260e537dcbc64f5a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.58.2": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "d58529ff01d9b1a2df2962ef5fdc4ef6eba63870ee90b67927a1a0c69545c104",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "3b18543f57ffafd639b46623fcbfa74d7d3fd488cc722e7f5b85ee95690c8ccd",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "6dbf3e2ddf7244cfa48445171a502efe24717ed0ca558c847d9a54969f61fdc4"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.59.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "d4214f2a80cc03caaeb939d44b9c6c769cdaf74b7cecfb3cf9a3b65327edef2e",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "a87d1f77d57de6f100779306faa99e5905c285e966fd759e4f17316ddc83bd1c",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "28fbdd1240f94b71144dae3ef8f77eca4399ac7c3556ae4d50b08ab651478350"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.60.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "70c4775838866c96870dd305bdb1f6ba3f07b9ba7822376b3cae011a28b3b6a9",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "d8da98cde899e9d4204ee6340a885515c55d84c6b7529b1b095321c906d77bd9",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "85501da84c8ea44f2e01e492311761cee903bfc284bef99a35a39d69467aea41"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.61.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "bbb5ae7c17afbd3f91cde982a524c2fd3c962d6c497a5df7c5123a5f43f3a045",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "420b43b132a343894f76d53b72613cd65eedcf12372dcc591dba534ced2e3aa9",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "4f56b345809446d30e2e29ed747bdbae620c1234c37f88e0b4e32ec6dbd67e4e"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.62.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "22ad3e9081be186301f08533e26da15d97c618988fbd9da96ca8af238f147d89",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "da6a854090dc0eb160f5db651c19075c20f7aa6e01b3a3ccc6dfbf0f51b050d2",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "72a5e6e1f904992d7938b66403507ecb9e5ad81e1b10716aacee804604932997"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.63.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "d310c78e0dba5d9dbf912dae6bdb8cfefce8189c11c1c6e55db2d1fc482ec577",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "0558b785007cd02b8f081dba3dc3b77e5f10e94d4d76bc6926a5cacf18497108",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "54e1c13dbdeb0c3d53934b1b3919174a392c2d762669468a2fa1b07524dcf5ec"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.63.1": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "8ecb1e9cd7d3078f9cbd5753bf26c298742700f42aa36c8c9775b9e6da32c098",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "e026c05f3b8598ea65778c26f6b93e641d200f4725f7b04619b5d2f8e37748d6",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "24ddf94d12cffa873cc0795625d831f6a8a53e040166e7f3eb86b6b37d78ba17"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.63.2": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "86b739b15cce065887339d1436cd21c8011efbbf1af7fdd1bda3dac354b07cf7",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "d3cc1284b699481a34d282eb00b47777203167602d9384fe95ec284d6950937a",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "e3e23bb28f8a2a76e546fd8aacf6c0f82cc285f90902b9e352624396f4c0d8c7"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.64.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "ef1908c658ae3e990ccc479886e30e992308ac640437da343647a5c290ff3ae3",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "7ca0b77df26216fe6a4cb0df6bc0be856438c5413f8ea201e0e03b242ecdab84",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "85c066be0c58aad4781e671068a11f2f807d96e2690ad404509d9704ec768bb9"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.65.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "1798a2c985dc2959e624db7d6afb32c5acf8b22f97aa114fb7ff2ba32cb2d13a",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "634baad3ebeefd6a6ae70e7d4ec55fc4651ee5da7250a3ce548a433e30efc675",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "c915e23c4ee9d0fd319e05ff161ef68c0448e80689dae92e66c31c79c2be9dc2"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.65.1": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "4a3f915c96cfde40ce21d9b25355461ef7eafa496faa0c83d19a90f354ef3a95",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "b0d2a9bd9b34014964b82f2b5382dfbb062fb4cbc3b2d2fd3f53a15c705897c4",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "c915e23c4ee9d0fd319e05ff161ef68c0448e80689dae92e66c31c79c2be9dc2"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.66.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "2d942b07c1cf7e700cecb54149e20e958b5d9ca443477307643785df208fd44b",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "4fcbae209c41a83af244cf0564b82deed5987c6ca67e24532c760d5687506bc4",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "648935edd9c57b31cd3efc49cfddf9ba65bd1431c4d1743da0213da042172140"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.66.1": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "bc448e606141e1ca8461d1fe434f178cf4b1ec326ff9c1d779cfbdeb4148f47a",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "004903a6122ab7fa5ae7bac1153f651d00c3f86c49911e134461c31f2012de07",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "772d038a4145ea40a43d968861eaf04bf31c0e8087f92c4c27946f82b65d7862"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.66.2": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "ac866232c10f93d100e211f86d04a14a8840f6d65aa533a2f33736d4d514fcb9",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "b8749222b8c0e6173c0b9ec08355ea7fb70155db22604ecee8ae8a2c71c5998a",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "772d038a4145ea40a43d968861eaf04bf31c0e8087f92c4c27946f82b65d7862"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.67.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "7c4016a3f5fd214ac325e05a7f66799d4eddfc26148074165e376c1f54c2fe7e",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "bb3e2b62c31a4543f4bebb4c5d194f2b03e51550da9e65c699cf4d48dbad9880",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "529e0bb9c89d68b73ed92178a2fb4780080f88640d9783fdb9921df366028fb9"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        },
+        "3.68.0": {
+          "classes": {
+            "com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter": "deb85b0188a9456a34df23eb9edb5a0033499d86e6227c9445adc4c99aa7304e",
+            "com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter": "d186c5f154922556dd587977b02c0a4109a73ec6a71df83a9f76d160031cdb50",
+            "com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter": "f26dee17a41545a77d3c7e2931f677d85b0ff2d2f7fda632c9d6de819d9b592b"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/applovin/AppLovinAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/ironsource/IronSourceAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadISDemandOnlyBanner(Landroid/app/Activity;Lcom/ironsource/mediationsdk/demandOnly/ISDemandOnlyBannerLayout;Ljava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/fyber/fairbid/sdk/mediation/adapter/meta/MetaAdapter;->performNetworkFetch(Lcom/fyber/fairbid/common/lifecycle/FetchOptions;)Lcom/fyber/fairbid/common/concurrency/SettableFuture;",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

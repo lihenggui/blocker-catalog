@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.amplifyframework:aws-analytics-pinpoint",
+      "namespace": "com.amplifyframework.analytics.pinpoint",
+      "declarations": [
+        "class:com.amplifyframework.analytics.pinpoint.AWSPinpointAnalyticsPlugin",
+        "instance:Lcom/amplifyframework/analytics/pinpoint/AWSPinpointAnalyticsPlugin;->configure(Lcom/amplifyframework/core/configuration/AmplifyOutputsData;Landroid/content/Context;)V",
+        "instance:Lcom/amplifyframework/analytics/pinpoint/AWSPinpointAnalyticsPlugin;->configure(Lorg/json/JSONObject;Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amplifyframework.analytics.pinpoint.AWSPinpointAnalyticsPluginBehavior": "2053faf4061ba6dc072f4cd8bf1025b36fd2bd416df676ac7fba58344e40c940"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amplifyframework/analytics/pinpoint/AWSPinpointAnalyticsPluginBehavior;->recordEvent(Ljava/lang/String;)V",
+              "Lcom/amplifyframework/pinpoint/core/AnalyticsClient;->recordEvent(Lcom/amplifyframework/pinpoint/core/models/PinpointEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.27.4": "214a7af43a5cb0185bdf5a29dc27a4ffa65313f83d77dde0416b5bd3346e0e9a"
+      }
+    }
+  ]
+}

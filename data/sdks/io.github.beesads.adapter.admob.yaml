@@ -1,0 +1,33 @@
+id: io.github.beesads.adapter.admob
+name: BeesAds AdMob Adapter
+category: advertising-mediation
+website: https://beesads.gitbook.io/documentation/shi-yong-zhi-nan/deng-lu-bing-jin-ru-beesads
+i18n:
+  en:
+    description: Bees ads android sdk
+  zh-CN:
+    description: Bees 广告 Android SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.admob.internal.zzc
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.admob.internal.zzf
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.admob.internal.zzh
+additionalPackages:
+- com.beesads.admobsdk
+variants:
+  standard:
+    sources:
+      io.github.beesads:adapter-admob:
+      - 1.1.2
+    allOf:
+    - class:com.beesads.mediation.adapters.admob.AdmobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/beesads/admobsdk/AdmobCustomEventManager;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcom/beesads/mediation/adapters/admob/AdmobAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

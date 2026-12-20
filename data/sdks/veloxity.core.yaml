@@ -1,0 +1,15 @@
+id: veloxity.core
+name: Veloxity Core
+category: sdk
+v2RuleId: 449
+components:
+  net.veloxity.sdk.core.deviceId.CoreDeviceIdProvider: null
+variants:
+  standard:
+    sources:
+      net.veloxity.sdk:veloxity-core:
+      - 1.0.0
+    allOf:
+    - class:net.veloxity.sdk.core.api.VeloxityCore
+    - class:net.veloxity.sdk.core.api.VeloxityCoreApi
+    - class:net.veloxity.sdk.core.deviceId.CoreDeviceIdProvider

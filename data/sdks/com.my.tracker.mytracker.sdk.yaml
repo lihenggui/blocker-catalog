@@ -1,0 +1,18 @@
+id: com.my.tracker.mytracker.sdk
+name: MyTracker
+category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.my.tracker.MyTracker
+v2RuleId: 195
+variants:
+  standard:
+    sources:
+      com.my.tracker:mytracker-sdk:
+      - 3.4.2
+    allOf:
+    - class:com.my.tracker.MyTracker
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/my/tracker/MyTracker;->initTracker(Ljava/lang/String;Landroid/app/Application;)V

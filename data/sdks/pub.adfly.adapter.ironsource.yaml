@@ -1,0 +1,29 @@
+id: pub.adfly.adapter.ironsource
+name: AdFly IronSource Adapter
+category: ad-mediation
+website: https://adfly.co
+i18n:
+  en:
+    company: AdFly
+    description: AdFly mediation adapter connecting ironSource LevelPlay with the AdFly mobile advertising
+      network.
+  zh-CN:
+    company: AdFly
+    description: AdFly 广告聚合适配器，用于将 ironSource LevelPlay 接入 AdFly 移动广告网络。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.adfly.AdFlyCustomInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.adfly.AdFlyCustomRewardedVideo
+variants:
+  standard:
+    sources:
+      pub.adfly:adapter-ironsource:
+      - 0.14.3.0
+    allOf:
+    - class:com.ironsource.adapters.custom.adfly.AdFlyCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/adfly/AdFlyCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

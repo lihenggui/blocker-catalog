@@ -1,0 +1,22 @@
+id: com.cuneytayyildiz.simplegcm
+name: SimpleGCM
+category: push-notifications
+website: https://github.com/Swisyn/SimpleGCM
+i18n:
+  en:
+    description: Android Library for simplest GCM integration
+  zh-CN:
+    description: 提供最简 GCM 集成方式的 Android 库
+components:
+  com.cuneytayyildiz.simplegcm.GcmPackageReplacedReceiver: null
+  com.cuneytayyildiz.simplegcm.GcmRegistrationService: null
+  com.cuneytayyildiz.simplegcm.NetworkStateReceiver: null
+  com.cuneytayyildiz.simplegcm.SimpleGcmListenerService: null
+  com.cuneytayyildiz.simplegcm.SimpleInstanceIDListenerService: null
+variants:
+  standard:
+    sources:
+      com.cuneytayyildiz:simplegcm:
+      - '1.0'
+    allOf:
+    - class:com.cuneytayyildiz.simplegcm.SimpleGcm

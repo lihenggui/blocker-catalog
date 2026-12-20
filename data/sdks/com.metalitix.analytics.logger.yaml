@@ -1,0 +1,26 @@
+id: com.metalitix.analytics.logger
+name: Metalitix Analytics
+category: analytics
+website: https://github.com/Aircards/metalitix-arcore-logger
+i18n:
+  en:
+    description: Metalitix® data logging script for ARCore-based 3D and XR experiences. Unlock spatial
+      analytics for your 3D scene.
+  zh-CN:
+    description: 面向基于 ARCore 的 3D 与 XR 体验的 Metalitix® 数据记录脚本，为 3D 场景提供空间分析能力
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.metalitix.analytics.logger.api.implementation.MetalitixLoggerImpl
+variants:
+  standard:
+    sources:
+      com.metalitix.analytics:logger:
+      - '0.17'
+    allOf:
+    - class:com.metalitix.analytics.logger.Metalitix
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/metalitix/analytics/logger/Metalitix$Companion;->getLogger(Landroid/content/Context;Ljava/lang/String;)Lcom/metalitix/analytics/logger/api/MetalitixLogger;
+    - route: explicit
+      entryPoint: instance:Lcom/metalitix/analytics/logger/Metalitix$Companion;->getLogger(Landroid/content/Context;Ljava/lang/String;Lcom/metalitix/analytics/logger/api/implementation/MetalitixLoggerOptions;)Lcom/metalitix/analytics/logger/api/MetalitixLogger;

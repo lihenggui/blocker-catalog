@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Handles DELETE_NOTIFICATION broadcasts by marking affected conversations as notified
+      up to max_message_id in MessageTable.
+    disableEffect: Dismissing Signal notifications will not mark those threads as notified, which may
+      cause repeated alerts.
+  zh-CN:
+    description: 处理 DELETE_NOTIFICATION 广播并在 MessageTable 中将对应会话截至 max_message_id 的消息标记为已通知的接收器。
+    disableEffect: 清除 Signal 通知时不会将会话标记为已通知，可能导致后续重复提醒。

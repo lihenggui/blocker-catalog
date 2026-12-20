@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.bidmachine.plus:applovin-max-adapter",
+      "namespace": "io.bidmachine.plus.adapters.applovinmax",
+      "declarations": [
+        "class:io.bidmachine.plus.adapters.applovinmax.AppLovinMaxAdapter",
+        "instance:Lio/bidmachine/plus/adapters/applovinmax/AppLovinMaxAdapter;->init(Lio/bidmachine/plus/adapters/applovinmax/k;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.plus.adapters.applovinmax.e": "46c871e2db5a1cf192d63c8e2647f74b06640e07bd9650bd4d767891c43e6071",
+          "io.bidmachine.plus.adapters.applovinmax.g": "d81851ee4028d95c3c84f0286ba24f7ab1e2b278ce23489964dedd809d9f3cdf",
+          "io.bidmachine.plus.adapters.applovinmax.i": "7588ac03bf59478bca44749ab055f03d3f36788340c3c8eaa38149c1619e0897"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/applovinmax/e;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/applovinmax/g;->load(Lio/bidmachine/plus/mediation/adapter/AdLoadContext;)V",
+              "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/plus/adapters/applovinmax/i;->load(Lio/bidmachine/plus/mediation/adapter/AdLoadContext;)V",
+              "Lcom/applovin/mediation/ads/MaxRewardedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "13.6.4.19": "a5444702298c737d9e9b441ef30f6c7d8b471f2f70f3de5f6195228833c5684d"
+      }
+    }
+  ]
+}

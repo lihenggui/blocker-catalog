@@ -1,0 +1,73 @@
+id: com.complycube.complycube.sdk
+name: ComplyCube
+category: identity-verification
+website: https://www.complycube.com
+i18n:
+  en:
+    description: This SDK provides a set of UI screens that guides you through the ComplyCube identity
+      verification process, which includes collecting client ID documents, proof of address documents,
+      and biometric…
+  zh-CN:
+    description: 提供一组引导用户完成 ComplyCube 身份验证流程的 UI 界面，涵盖收集客户身份证件、地址证明文件及生物特征信息等。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.complycube.sdk.presentation.common.BaseSdkViewModel
+- kind: behavior-analytics
+  allOf:
+  - class:com.complycube.sdk.presentation.common.D
+  - class:com.complycube.sdk.presentation.eid.g
+- kind: behavior-analytics
+  allOf:
+  - class:com.complycube.sdk.presentation.common.E
+  - class:com.complycube.sdk.presentation.document.g2
+- kind: behavior-analytics
+  allOf:
+  - class:com.complycube.sdk.presentation.common.K
+  - class:com.complycube.sdk.presentation.proofofaddress.t1
+- kind: behavior-analytics
+  allOf:
+  - class:com.complycube.sdk.w0
+components:
+  com.complycube.sdk.SdkInitializer: null
+  com.complycube.sdk.presentation.MainSdkActivity: null
+  com.complycube.sdk.presentation.eid.EidAuthActivity: null
+  com.complycube.sdk.presentation.eid.EidRedirectReceiverActivity: null
+variants:
+  standard:
+    sources:
+      com.complycube:complycube-sdk:
+      - 1.4.11
+      - 1.4.23
+      - 1.4.24
+      - 1.4.25
+      - 1.4.26
+      - 1.5.0
+      - 1.5.1
+      - 1.5.2
+      - 1.5.3
+      - 1.5.4
+      - 1.5.5
+      - 1.5.6
+      - 1.5.7
+      - 1.6.0
+      - 1.6.1
+      - 1.6.2
+      - 1.7.0
+      - 1.7.1
+      - 1.7.2
+      - 1.8.0
+      - 1.8.1
+      com.complycube:sdk:
+      - 1.1.5
+    allOf:
+    - class:com.complycube.sdk.ComplyCubeSdk
+  standard-486ddd41cd:
+    sources:
+      com.complycube:sdk:
+      - 1.1.5-debug
+    allOf:
+    - class:com.complycube.sdk.ComplyCubeSdk
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/complycube/sdk/analytics/SegmentKt;->initAnalytics(Landroid/content/Context;)Lcom/segment/analytics/Analytics;

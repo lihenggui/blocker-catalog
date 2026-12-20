@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-bigo",
+      "namespace": "com.tradplus.ads.bigo",
+      "declarations": [
+        "class:com.tradplus.ads.bigo.BigoInitManager",
+        "instance:Lcom/tradplus/ads/bigo/BigoInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.bigo.BigoBanner": "8f9a6de34fcbf02b393c6d5fea39e62a2edf54b9080c5887ea404053920adf26",
+          "com.tradplus.ads.bigo.BigoNative": "56d5c0b38f945ef933f235076c667a0d0c2886134e35fb31b5a0c9bc59e2ce7c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/bigo/BigoBanner;->requestBanner()V",
+              "Lsg/bigo/ads/api/BannerAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/bigo/BigoNative;->requestNative(Landroid/content/Context;)V",
+              "Lsg/bigo/ads/api/NativeAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "57.14.0.0.1": "a254c768c7d655435f52cb935b464d803f83336c32c71edb4d0aa9f59d9fadc5"
+      }
+    }
+  ]
+}

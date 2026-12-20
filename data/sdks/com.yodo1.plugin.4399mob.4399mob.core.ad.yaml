@@ -1,0 +1,28 @@
+id: com.yodo1.plugin.4399mob.4399mob.core.ad
+name: WindMill Ads
+category: advertising
+icon: icon/yodo1.svg
+website: https://developers.yodo1.com
+i18n:
+  en:
+    company: Yodo1
+    description: 4399Mob core advertising SDK (WindMill-based) packaged by Yodo1 MAS for mobile game monetization.
+  zh-CN:
+    company: 游道易
+    description: 由游道易 Yodo1 MAS 封装的 4399Mob 核心广告 SDK，用于移动游戏广告变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.windmill.sdk.banner.WMBannerView
+variants:
+  standard:
+    sources:
+      com.yodo1.plugin.4399mob:4399mob-core-ad:
+      - 3.2.0
+    allOf:
+    - class:com.windmill.sdk.WindMillAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/windmill/sdk/WindMillAd;->startWithAppId(Landroid/content/Context;Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: instance:Lcom/windmill/sdk/WindMillAd;->startWithAppId(Landroid/content/Context;Ljava/lang/String;Lcom/windmill/sdk/WMAdConfig;)Z

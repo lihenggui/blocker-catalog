@@ -1,0 +1,38 @@
+id: ir.tapsell.plus.tapsell.plus.sdk.android
+name: Tapsell Plus
+category: advertising
+website: https://tapsell.org
+i18n:
+  en:
+    company: Tapsell
+    description: Tapsell Plus ad mediation and serving SDK for monetizing Android apps across Tapsell
+      and third-party ad networks.
+  zh-CN:
+    company: Tapsell
+    description: Tapsell Plus 移动广告与聚合 SDK，用于在 Android 应用中对接 Tapsell 及多家第三方广告网络变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.plus.adNetworks.tapsell.TapsellNativeVideo
+- kind: ad-serving
+  allOf:
+  - class:ir.tapsell.plus.adNetworks.tapsell.TapsellRewardedVideoAd
+variants:
+  api-3db59cdd9e:
+    sources:
+      ir.tapsell.plus:tapsell-plus-sdk-android-ic:
+      - 2.2.2
+    allOf:
+    - class:ir.tapsell.plus.TapsellPlus
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/tapsell/plus/TapsellPlus;->initialize(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/plus/TapsellPlusInitListener;)V
+  standard:
+    sources:
+      ir.tapsell.plus:tapsell-plus-sdk-android:
+      - 2.3.2
+    allOf:
+    - class:ir.tapsell.plus.TapsellPlusManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/tapsell/plus/TapsellPlus;->initialize(Landroid/content/Context;Ljava/lang/String;Lir/tapsell/plus/TapsellPlusInitListener;)V

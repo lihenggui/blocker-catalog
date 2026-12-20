@@ -1,0 +1,31 @@
+id: com.github.pleomax00.wigzosdk
+name: Wigzo SDK
+category: marketing
+website: https://github.com/pleomax00/wigzosdks
+i18n:
+  en:
+    description: A wigzo library for real time segmentation handling.
+  zh-CN:
+    description: 用于实时用户分群处理的 Wigzo 库。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:wigzo.sdk.model.UserProfile
+components:
+  wigzo.sdk.ProxyActivity: null
+  wigzo.sdk.WigzoInstanceIDListenerService: null
+  wigzo.sdk.WigzoRegistrationIntentService: null
+variants:
+  standard:
+    sources:
+      com.github.pleomax00:wigzosdk:
+      - 1.0.3
+      - 1.0.4
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+    allOf:
+    - class:wigzo.sdk.WigzoSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lwigzo/sdk/WigzoSDK;->initializeWigzoData(Landroid/content/Context;Ljava/lang/String;)Lwigzo/sdk/WigzoSDK;

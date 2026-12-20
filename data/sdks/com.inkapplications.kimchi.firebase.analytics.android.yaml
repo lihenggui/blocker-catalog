@@ -1,0 +1,22 @@
+id: com.inkapplications.kimchi.firebase.analytics.android
+name: Firebase Analytics Adapter
+category: analytics
+website: https://kimchi.inkapplications.com
+i18n:
+  en:
+    description: Firebase Analytics adapter for Kimchi Logger
+  zh-CN:
+    description: Kimchi Logger 的 Firebase Analytics 适配器
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:kimchi.bridge.firebase.analytics.FirebaseAnalyticsAdapter
+variants:
+  standard:
+    sources:
+      com.inkapplications.kimchi-firebase:analytics-android:
+      - 2.0.0
+      com.inkapplications.kimchi-firebase:analytics-android-debug:
+      - 2.0.0
+    allOf:
+    - class:kimchi.bridge.firebase.analytics.FirebaseAnalyticsAdapter

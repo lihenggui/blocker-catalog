@@ -1,0 +1,23 @@
+id: com.appodeal.ads.sdk.networks.notsy
+name: Appodeal Notsy Adapter
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Notsy network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: Appodeal SDK 聚合的 Notsy 广告网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.notsy.interstitial.a
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:notsy:
+      - 3.0.1.1
+    allOf:
+    - class:com.appodeal.ads.adapters.notsy.NotsyNetwork

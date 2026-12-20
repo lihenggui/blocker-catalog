@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin.destinations:appsflyer",
+      "namespace": "com.segment.analytics.kotlin.destinations.appsflyer",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.destinations.appsflyer.AppsFlyerDestination",
+        "instance:Lcom/segment/analytics/kotlin/destinations/appsflyer/AppsFlyerDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.destinations.appsflyer.AppsFlyerDestination": "10de1fdab415a0c76712161215e4fbd778ba74782e401bb8e25a1f13fe3bc69c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/kotlin/destinations/appsflyer/AppsFlyerDestination;->track(Lcom/segment/analytics/kotlin/core/TrackEvent;)Lcom/segment/analytics/kotlin/core/BaseEvent;",
+              "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.0": "b5bafee00762b5b6b03800971f39c574178959fe9beb70fd375b182e0192ff95"
+      }
+    }
+  ]
+}

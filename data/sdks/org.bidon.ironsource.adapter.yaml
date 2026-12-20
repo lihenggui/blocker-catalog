@@ -1,0 +1,25 @@
+id: org.bidon.ironsource.adapter
+name: Bidon IronSource Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with ironSource.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 ironSource。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.ironsource.impl.IronSourceInterstitialImpl
+variants:
+  standard:
+    sources:
+      org.bidon:ironsource-adapter:
+      - 9.6.0.0
+    allOf:
+    - class:org.bidon.ironsource.IronSourceAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/ironsource/IronSourceAdapter;->init(Landroid/content/Context;Lorg/bidon/ironsource/IronSourceParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

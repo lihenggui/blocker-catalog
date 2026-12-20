@@ -1,0 +1,26 @@
+id: io.github.bootpay.core
+name: Bootpay
+category: payments
+website: https://github.com/bootpay/android
+i18n:
+  en:
+    company: Bootpay
+    description: Official Bootpay Android SDK for payment gateway integration, identity verification,
+      and checkout analytics.
+  zh-CN:
+    company: Bootpay
+    description: Bootpay 官方 Android SDK，提供支付网关集成、身份验证与结账统计功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:kr.co.bootpay.core.analytics.AnalyticsPresenter
+variants:
+  standard:
+    sources:
+      io.github.bootpay:core:
+      - 0.0.1
+    allOf:
+    - class:kr.co.bootpay.core.Bootpay
+    initialization:
+    - route: explicit
+      entryPoint: method:Lkr/co/bootpay/core/BootpayAnalytics;->init(Landroid/content/Context;Ljava/lang/String;)V

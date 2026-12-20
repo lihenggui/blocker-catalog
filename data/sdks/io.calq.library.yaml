@@ -1,0 +1,27 @@
+id: io.calq.library
+name: Calq
+category: analytics
+website: https://github.com/Calq/Client-Android
+i18n:
+  en:
+    description: Android client for Calq analytics platform
+  zh-CN:
+    description: Calq 统计分析平台的 Android 客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.calq.android.CalqClient
+variants:
+  standard:
+    sources:
+      io.calq:library:
+      - 1.1.2
+    allOf:
+    - class:io.calq.android.CalqClient
+    initialization:
+    - route: deferred
+      entryPoint: method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;)Lio/calq/android/CalqClient;
+    - route: deferred
+      entryPoint: method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;Ljava/lang/String;)Lio/calq/android/CalqClient;
+    - route: deferred
+      entryPoint: method:Lio/calq/android/CalqClient;->getOrCreateClient(Landroid/content/Context;Ljava/lang/String;Lio/calq/android/LocalConfig;)Lio/calq/android/CalqClient;

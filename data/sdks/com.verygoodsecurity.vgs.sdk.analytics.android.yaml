@@ -1,0 +1,21 @@
+id: com.verygoodsecurity.vgs.sdk.analytics.android
+name: VGS Analytics
+category: analytics
+website: https://github.com/verygoodsecurity/vgs-sdk-analytics
+i18n:
+  en:
+    description: Kotlin Multiplatform module that shares the client SDK's analytics implementation between
+      supported platforms like Android, iOS and Web.
+  zh-CN:
+    description: Kotlin Multiplatform 模块，用于在 Android、iOS 和 Web 等受支持平台之间共享客户端 SDK 的分析实现。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.verygoodsecurity.sdk.analytics.VGSSharedAnalyticsManager$capture$1
+variants:
+  standard:
+    sources:
+      com.verygoodsecurity:vgs-sdk-analytics-android:
+      - 1.0.1
+    allOf:
+    - class:com.verygoodsecurity.sdk.analytics.VGSSharedAnalyticsManager

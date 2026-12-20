@@ -1,0 +1,26 @@
+id: com.extscreen.sdk.player.manager
+name: ESKit Player Manager
+category: media
+website: http://extscreen.com
+i18n:
+  en:
+    company: ExtScreen
+    description: ESKit (ExtScreen) Player Manager SDK for media playback and ad serving inside Android
+      TV mini-programs.
+  zh-CN:
+    company: 扩展屏
+    description: 扩展屏（ESKit）播放器管理 SDK，用于电视小程序场景下的视频播放与广告投放。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:eskit.sdk.support.player.manager.manager.ADPlayerManager
+variants:
+  standard:
+    sources:
+      com.extscreen.sdk:player-manager:
+      - 3.1.2
+    allOf:
+    - class:eskit.sdk.support.player.manager.manager.PlayerManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Leskit/sdk/support/player/manager/manager/PlayerManager;->init(Leskit/sdk/support/player/manager/manager/PlayerConfiguration;)V

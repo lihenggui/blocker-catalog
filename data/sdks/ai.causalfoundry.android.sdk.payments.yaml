@@ -1,0 +1,21 @@
+id: ai.causalfoundry.android.sdk.payments
+name: CausalFoundry Payments Analytics
+category: analytics
+icon: icon/causalfoundry.svg
+website: https://github.com/causalfoundry/android-sdk
+i18n:
+  en:
+    description: Causal Foundry Android SDK for tracking Payments related activites in an app.
+  zh-CN:
+    description: Causal Foundry Android SDK，用于跟踪应用中的支付相关活动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.causalfoundry.android.sdk.payments.CFPaymentsEvent
+variants:
+  standard:
+    sources:
+      ai.causalfoundry.android.sdk:payments:
+      - 1.2.3
+    allOf:
+    - class:ai.causalfoundry.android.sdk.payments.CFPaymentsEvent

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:huawei-mediation",
+      "namespace": "com.consoliads.mediation.huawei",
+      "declarations": [
+        "class:com.consoliads.mediation.huawei.CAHuaweiManager",
+        "instance:Lcom/consoliads/mediation/huawei/CAHuaweiManager;->initialize(Landroid/app/Activity;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.huawei.CAHuaweiBanner": "b6a7ebf16ed38575711d353b751d28ae983b7b91e0cc545de7453877a3afc68a",
+          "com.consoliads.mediation.huawei.CAHuaweiInterstitial": "2a60470b73108141a391ad1f2843489dce0f3f7931177aec464c1376af8a8b65",
+          "com.consoliads.mediation.huawei.CAHuaweiRewarded": "878e986557276c32c2dcf6b3e4c18ac141c221b4709cbf38e94bc4425c153b63"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/huawei/CAHuaweiBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/huawei/hms/ads/banner/BannerView;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/huawei/CAHuaweiInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/huawei/hms/ads/InterstitialAd;->loadAd(Lcom/huawei/hms/ads/AdParam;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/huawei/CAHuaweiRewarded;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/huawei/hms/ads/reward/RewardAd;->loadAd(Lcom/huawei/hms/ads/AdParam;Lcom/huawei/hms/ads/reward/RewardAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.4.55.302_v13_1.0": "54e44e75cb3216efaf228147eaca66b1b981143503afffe12f7851a64a2ed656"
+      }
+    }
+  ]
+}

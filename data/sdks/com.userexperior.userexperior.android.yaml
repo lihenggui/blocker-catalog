@@ -1,0 +1,80 @@
+id: com.userexperior.userexperior.android
+name: UserExperior
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.userexperior.UserExperior
+- kind: session-replay
+  allOf:
+  - class:com.userexperior.external.displaycrawler.internal.model.view.FlutterTextureViewModel
+v2RuleId: 443
+components:
+  com.userexperior.provider.UEContentProvider: null
+  com.userexperior.services.UEEventSession: null
+  com.userexperior.services.UEScreenshotService: null
+  com.userexperior.services.UEUploadService: null
+  com.userexperior.ui.UEConsentActivity: null
+variants:
+  api-ee4d73cdf3:
+    sources:
+      ai.devrev.sdk:observability:
+      - 1.1.5
+      com.userexperior:userexperior-android:
+      - 7.3.4
+      - 7.3.5
+      - 7.3.6
+      - 7.3.7
+      - 7.3.8
+      - 7.3.9
+      - 7.4.0
+      - 7.4.1
+      - 7.4.2
+      - 7.4.3
+      - 7.4.4
+      - 7.4.5
+      - 7.4.6
+      - 7.4.7
+      - 7.4.8
+      - 7.4.9
+      - 7.5.0
+      - 7.5.1
+      - 7.5.2
+      - 7.5.3
+    allOf:
+    - class:com.userexperior.UserExperior
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      ai.devrev.sdk:observability:
+      - 2.2.14
+      - 2.3.0
+      - 2.3.1
+      - 2.3.10
+      - 2.3.11
+      - 2.3.12
+      - 2.3.13
+      - 2.3.14
+      - 2.3.15
+      - 2.3.2
+      - 2.3.3
+      - 2.3.4
+      - 2.3.5
+      - 2.3.6
+      - 2.3.7
+      - 2.3.8
+      - 2.3.9
+      - 2.4.0
+      - 2.4.1
+      - 2.4.2
+    allOf:
+    - class:com.userexperior.UserExperior
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Lcom/userexperior/networkmodels/eventcaptured/RevUserData;)V
+    - route: explicit
+      entryPoint: method:Lcom/userexperior/UserExperior;->startRecording(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/userexperior/networkmodels/eventcaptured/RevUserData;)V

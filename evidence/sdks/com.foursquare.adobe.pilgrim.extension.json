@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.foursquare:adobe-pilgrim-extension",
+      "namespace": "com.foursquare.pilgrimsdk.adobe",
+      "declarations": [
+        "class:com.foursquare.pilgrimsdk.adobe.PilgrimExtension",
+        "instance:Lcom/foursquare/pilgrimsdk/adobe/PilgrimExtension$Companion;->registerExtension()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.foursquare.pilgrimsdk.adobe.PilgrimExtensionNotificationHandler": "9ce2a01e8a0f70b3bda04976ce77ca2c92622602c32dbb3d22764c48afde83eb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/foursquare/pilgrimsdk/adobe/PilgrimExtensionNotificationHandler;->handleGeofenceEventNotification(Landroid/content/Context;Lcom/foursquare/pilgrim/PilgrimSdkGeofenceEventNotification;)V",
+              "Lcom/adobe/marketing/mobile/MobileCore;->dispatchEvent(Lcom/adobe/marketing/mobile/Event;Lcom/adobe/marketing/mobile/ExtensionErrorCallback;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.2.0": "68eddf58ec0e0f819e5e1e1640538fdfa86140177b22884bfffc8e9655290374"
+      }
+    }
+  ]
+}

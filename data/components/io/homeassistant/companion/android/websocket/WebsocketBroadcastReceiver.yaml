@@ -1,0 +1,11 @@
+recommendToBlock: false
+lastUpdateTime: '2026-12-18T22:51:16Z'
+i18n:
+  en:
+    description: Receives system boot, app update, alarm, and Bluetooth connection broadcasts and calls
+      WebsocketManager.start() to ensure the Home Assistant WebSocket worker is scheduled.
+    disableEffect: Background WebSocket notifications and real-time event listeners may not resume
+      automatically after device reboot, app update, or system events until the app is opened.
+  zh-CN:
+    description: 接收系统启动、应用更新、闹钟变化和蓝牙连接等广播，并调用 WebsocketManager.start() 确保 Home Assistant WebSocket 后台任务处于调度状态。
+    disableEffect: 设备重启、应用更新或系统事件发生后，后台 WebSocket 通知与实时事件监听可能不会自动恢复，需手动打开应用。

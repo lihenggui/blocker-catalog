@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.adcollider:sdk",
+      "namespace": "com.adcollider.sdk",
+      "declarations": [
+        "class:com.adcollider.sdk.AdCollider",
+        "method:Lcom/adcollider/sdk/AdCollider;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/adcollider/sdk/AdCollider;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adcollider.sdk.views.AdView": "16835f79c5a20e1e3a0a4d93f1b0f47ff77582d042599e22e57366c8bb85f802"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adcollider/sdk/views/AdView;->requestAd()V",
+              "Lcom/adcollider/sdk/network/AdRequestQueue;->add(Lcom/adcollider/sdk/volley/Request;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.1": "511d8559600317811016540e0f677347dac389f35bf3e7a3cee854fab7e15a27"
+      }
+    }
+  ]
+}

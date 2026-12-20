@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.datadoghq:dd-sdk-android-webview",
+      "namespace": "com.datadog.android.webview",
+      "declarations": [
+        "class:com.datadog.android.webview.WebViewTracking",
+        "method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;)V",
+        "method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;F)V",
+        "method:Lcom/datadog/android/webview/WebViewTracking;->enable(Landroid/webkit/WebView;Ljava/util/List;FLcom/datadog/android/api/SdkCore;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.datadog.android.webview.internal.storage.WebViewDataWriter": "ecdedb8e493d06c66f58cb32c9f33ca60de5a1a0eb382ff827435fa8d7b68943"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/datadog/android/webview/internal/storage/WebViewDataWriter;->write(Lcom/datadog/android/api/storage/EventBatchWriter;Lcom/google/gson/JsonObject;Lcom/datadog/android/api/storage/EventType;)Z",
+              "Lcom/datadog/android/api/storage/EventBatchWriter;->write(Lcom/datadog/android/api/storage/RawBatchEvent;[BLcom/datadog/android/api/storage/EventType;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.23.0": "b7afe380c54d8c95610a514ade6cc06f8eef0017e17a66086b782a10066d4c0b"
+      }
+    }
+  ]
+}

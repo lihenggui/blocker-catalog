@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.integration.kotlin:firebase",
+      "namespace": "com.rudderstack.integration.kotlin.firebase",
+      "declarations": [
+        "class:com.rudderstack.integration.kotlin.firebase.FirebaseIntegration",
+        "instance:Lcom/rudderstack/integration/kotlin/firebase/FirebaseIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.integration.kotlin.firebase.FirebaseIntegration": "d6eb9d84410aa4feb2040d9dd9fffa60798f7a4b9656bdb6f215196b852acefc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/firebase/FirebaseIntegration;->track(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/rudderstack/integration/kotlin/firebase/FirebaseIntegration;->handleCustomEvent(Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V",
+              "Lcom/rudderstack/integration/kotlin/firebase/FirebaseIntegration;->makeFirebaseEvent(Ljava/lang/String;Landroid/os/Bundle;Lkotlinx/serialization/json/JsonObject;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "3bdbb3d445841e79e9d8dcaba72875e9b60243b7ecf7571e24de68d18a1263b4"
+      }
+    }
+  ]
+}

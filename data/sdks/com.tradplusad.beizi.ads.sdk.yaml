@@ -1,0 +1,54 @@
+id: com.tradplusad.beizi.ads.sdk
+name: BeiZi Ads
+category: advertising
+website: https://www.adscope.com.cn
+i18n:
+  en:
+    company: BeiZi
+    description: BeiZi (AdScope) mobile advertising SDK for splash, native, interstitial, and rewarded
+      video monetization.
+  zh-CN:
+    company: 倍孜
+    description: 倍孜（BeiZi / AdScope）移动广告 SDK，提供开屏、原生、插屏与激励视频广告变现能力。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.beizi.ad.internal.view.AdWebView
+v2RuleId: 458
+components:
+  com.beizi.ad.AdActivity: null
+  com.beizi.ad.DownloadService: null
+  com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity: null
+  com.beizi.ad.internal.activity.BeiZiInterstitialActivity: null
+  com.beizi.ad.internal.activity.BeiZiRewardVideoActivity: null
+  com.beizi.ad.internal.activity.DownloadAppInfoActivity: null
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.third:beizi_ad_sdk:
+      - 3.4.20.20
+      - 3.4.20.32
+      - 3.4.20.35
+      - 3.5.0.22
+      - 3.5.0.33
+      - 3.5.0.43
+      com.tradplusad:beizi-ads:
+      - 3.4.20.15
+      com.tradplusad:beizi-ads-sdk:
+      - 3.4.20.15
+      - 3.4.20.23
+      - 3.4.20.34
+      - 3.4.20.37
+      - 3.5.0.31
+      - 3.5.0.43
+      - 3.5.0.5
+      - 3.5.0.9
+    allOf:
+    - class:com.beizi.ad.BeiZi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V
+    - route: explicit
+      entryPoint: method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

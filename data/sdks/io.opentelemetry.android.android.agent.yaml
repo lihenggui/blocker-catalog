@@ -1,0 +1,11 @@
+id: io.opentelemetry.android.android.agent
+name: OpenTelemetry Android Agent
+category: observability
+v2RuleId: 421
+variants:
+  standard:
+    sources:
+      io.opentelemetry.android:android-agent:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.agent.OtelRumConfigExtensionsKt

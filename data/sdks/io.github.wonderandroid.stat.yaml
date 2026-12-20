@@ -1,0 +1,24 @@
+id: io.github.wonderandroid.stat
+name: Wonder Stat
+category: analytics
+website: https://github.com/wonderAndroid/UnionSdkPublish
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.wonder.stat.core.StatAgent
+variants:
+  standard:
+    sources:
+      io.github.wonderandroid:stat:
+      - 1.3.6
+    allOf:
+    - class:com.wonder.stat.StatSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/wonder/stat/StatSdk;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/wonder/stat/StatSdk;->init(Landroid/content/Context;I)V
+    - route: explicit
+      entryPoint: method:Lcom/wonder/stat/StatSdk;->preInit(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/wonder/stat/StatSdk;->preInit(Landroid/content/Context;I)V

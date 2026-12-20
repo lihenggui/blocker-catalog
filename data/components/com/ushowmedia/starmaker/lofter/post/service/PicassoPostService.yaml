@@ -1,0 +1,11 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: IntentService that handles post.service.action.POST intents to encode post images to
+      Base64 and enqueue a PublishTask with post metadata.
+    disableEffect: Disabling this service prevents image posts submitted via PicassoPostService from being
+      encoded and published.
+  zh-CN:
+    description: 处理 post.service.action.POST 意图的 IntentService，负责将发布图片进行 Base64 编码并结合图文信息创建 PublishTask
+      上传任务。
+    disableEffect: 禁用该服务会导致通过 PicassoPostService 提交的图片动态无法编码并发布。

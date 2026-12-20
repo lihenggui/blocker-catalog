@@ -1,0 +1,186 @@
+{
+  "groups": [
+    {
+      "module": "ru.mail.libnotify:libnotify-firebase",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:activity:ru.mail.libnotify.ui.activities.NotifyStartActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.20": "b7dd88b8f58f5723248b65a95640413a0285c9b6a351c0ea923ecddc4818ae0c"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-firebase",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.6": "46a07c3494f5091c215b040f993be4cd786f727f524bad073830be45e6d19a28"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-huawei",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:activity:ru.mail.libnotify.ui.activities.NotifyStartActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.20": "6ad38a46646a590c7c858ed1acb63e471cf3497e5bce3ea7b56d20f68634f739"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-huawei",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.6": "17c0b399295f97a0717966a7fe25322be2a68a59e92cc5ea559e61cc50e3578f"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-platform-firebase",
+      "namespace": "ru.mail.libnotify.platform.firebase",
+      "declarations": [
+        "class:ru.mail.libnotify.api.FirebasePlatformManager"
+      ],
+      "components": [
+        "component:service:ru.mail.libnotify.api.GcmMessageHandlerService"
+      ],
+      "versions": {
+        "0.2.25": "fd77de51e5e91fa59d61916ed7eee4160b910e8f51c24f45306a4e6c82395dbf"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-platform-firebase",
+      "namespace": "ru.mail.libnotify.platform.firebase",
+      "declarations": [
+        "class:ru.mail.libnotify.api.FirebasePlatformManager"
+      ],
+      "components": [
+        "component:service:ru.mail.libnotify.gcm.GcmMessageHandlerService"
+      ],
+      "versions": {
+        "0.2.8": "f58009bea581b993fca4973dd1dc41307b8373f3d8b1e141ea0971463e227a15"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-platform-huawei",
+      "namespace": "ru.mail.libnotify.api.huawei",
+      "declarations": [
+        "class:ru.mail.libnotify.api.HuaweiPlatformManager"
+      ],
+      "components": [
+        "component:service:ru.mail.libnotify.api.HcmMessageHandlerService"
+      ],
+      "versions": {
+        "0.2.25": "5ec77427b7992a1e6411e0a26032e477bcd900a6d4f1209e13e82ea8c08b8074"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-platform-huawei",
+      "namespace": "ru.mail.libnotify.api.huawei",
+      "declarations": [
+        "class:ru.mail.libnotify.api.HuaweiPlatformManager"
+      ],
+      "components": [
+        "component:service:ru.mail.libnotify.gcm.HcmMessageHandlerService"
+      ],
+      "versions": {
+        "0.2.9": "dcff26fdc5e2f5cdb83c465c9708b6b0129fc35ec1c922c208667996e0752943"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify-rustore",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:activity:ru.mail.libnotify.ui.activities.NotifyStartActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.20": "f13f6671c08acba7e81f6fb0b25213d58739a43b5022bbe89f64940d815603f9"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:activity:ru.mail.libnotify.ui.activities.NotifyStartActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.25": "166c19297b261a3a4c12c11fb631c1eccf93ae3228302d926a26c93c355bc1c3"
+      }
+    },
+    {
+      "module": "ru.mail.libnotify:libnotify",
+      "namespace": "ru.mail.libnotify",
+      "declarations": [
+        "class:ru.mail.libnotify.api.NotificationFactory",
+        "class:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:ru.mail.libnotify.ui.activities.NewImageAndTextActivity",
+        "component:provider:ru.mail.libnotify.utils.NotifyInitProvider",
+        "component:receiver:ru.mail.libnotify.utils.InstallReferrerReceiver"
+      ],
+      "versions": {
+        "0.2.9": "ad5f05205a5163b8181a12a8ce050a9d26287be5ecdec63836fb250fcbfcc32b"
+      }
+    }
+  ]
+}

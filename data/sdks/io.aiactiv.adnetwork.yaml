@@ -1,0 +1,25 @@
+id: io.aiactiv.adnetwork
+name: AIACTIV Ad Network
+category: advertising
+website: http://aiactiv.io
+i18n:
+  en:
+    description: Ads Framework from Aiactiv
+  zh-CN:
+    description: Aiactiv 提供的广告框架
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.aiactiv.adnetwork.ads.AdViewController
+variants:
+  standard:
+    sources:
+      io.aiactiv:adnetwork:
+      - 0.8.1
+    allOf:
+    - class:io.aiactiv.adnetwork.ads.AdLoader
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/aiactiv/adnetwork/internal/AiactivAdNetwork$Companion;->setup(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lio/aiactiv/adnetwork/internal/AiactivAdNetwork$Companion;->setup(Landroid/content/Context;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

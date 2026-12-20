@@ -1,0 +1,85 @@
+id: com.urbanairship.android.urbanairship.core
+name: Airship
+category: push-notifications
+icon: icon/airship.svg
+website: https://www.airship.com/
+i18n:
+  en:
+    company: Airship
+    description: Core Airship mobile engagement SDK for push notifications, channel registration, and
+      app analytics on Android.
+  zh-CN:
+    company: Airship
+    description: Airship 核心移动互动 SDK，用于在 Android 应用中提供推送通知、通道注册及事件分析功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.urbanairship.analytics.data.EventManager
+v2RuleId: 147
+components:
+  com.urbanairship.actions.RateAppActivity: null
+  com.urbanairship.actions.WalletLoadingActivity: null
+  com.urbanairship.google.PlayServicesErrorActivity: null
+  com.urbanairship.locale.LocaleChangeReceiver: null
+  com.urbanairship.permission.PermissionsActivity: null
+  com.urbanairship.push.NotificationProxyActivity: null
+  com.urbanairship.push.NotificationProxyReceiver: null
+variants:
+  standard:
+    sources:
+      com.urbanairship.android:urbanairship-core:
+      - 19.9.1
+      - 20.10.0
+      - 20.10.1
+      - 20.11.0
+      - 20.11.1
+      - 20.12.0
+      - 20.12.1
+      - 20.12.2
+      - 20.7.1
+      - 20.7.2
+      - 20.7.3
+      - 20.7.4
+      - 20.8.0
+      - 20.8.1
+      - 20.8.2
+      - 20.9.0
+      - 21.0.0
+      - 21.0.1
+      - 21.0.2
+      - 21.0.3
+      - 21.1.0
+    allOf:
+    - class:com.urbanairship.PrivacyManager
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.urbanairship.AirshipInitializer
+  takeoff-v21:
+    sources:
+      com.urbanairship.android:urbanairship-core:
+      - 21.3.0
+    allOf:
+    - class:com.urbanairship.PrivacyManager
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.urbanairship.AirshipInitializer
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/Airship$OnReadyCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;Lcom/urbanairship/Airship$OnReadyCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/Airship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/Autopilot;->automaticTakeOff(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;Lcom/urbanairship/AirshipConfigOptions;Lcom/urbanairship/UAirship$OnReadyCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/urbanairship/UAirship;->takeOff(Landroid/app/Application;Lcom/urbanairship/UAirship$OnReadyCallback;)V

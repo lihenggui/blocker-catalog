@@ -1,0 +1,10 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: Keep-alive service running in a separate observer process that uses IBinder death linking
+      to detect main process exit and enforce restart intervals.
+    disableEffect: Disabling stops the separate observer process from monitoring main process exits for
+      automatic restart keep-alive.
+  zh-CN:
+    description: 运行在独立监听进程中的保活服务，利用 Binder 死亡回调监测主进程退出并按重启间隔进行进程拉活。
+    disableEffect: 禁用后将停止独立监听进程通过死亡代理监控主进程退出并触发重启保活的行为。

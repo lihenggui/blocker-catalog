@@ -1,0 +1,23 @@
+id: net.artemkv.journey3
+name: Journey3
+category: navigation
+website: https://journey3.net/
+i18n:
+  en:
+    description: Android client for Journey3 (Lightweight Anonymous Mobile Analytics)
+  zh-CN:
+    description: Journey3（轻量级匿名移动统计分析）的 Android 客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:net.artemkv.journey3.Journey
+variants:
+  standard:
+    sources:
+      net.artemkv:journey3:
+      - 1.2.0
+    allOf:
+    - class:net.artemkv.journey3.Journey
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/artemkv/journey3/Journey;->startSession(Landroid/content/Context;)V

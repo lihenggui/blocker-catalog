@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.monetization:inmobi-applovin-custom-adapter",
+      "namespace": "com.inmobi.adapters.applovin",
+      "declarations": [
+        "class:com.inmobi.adapters.applovin.ALInMobiCustomMediationAdapter",
+        "instance:Lcom/inmobi/adapters/applovin/ALInMobiCustomMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inmobi.adapters.applovin.ALInMobiCustomMediationAdapter": "27b480935fc479e686a3417df1de1ae2a6c40e8113fda971fb44502a22f24608"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/inmobi/adapters/applovin/ALInMobiCustomMediationAdapter;->loadBanner(Landroid/content/Context;JLcom/applovin/mediation/adapter/parameters/MaxAdapterResponseParameters;Lcom/applovin/mediation/MaxAdFormat;Lcom/applovin/mediation/adapter/listeners/MaxAdViewAdapterListener;)V",
+              "Lcom/inmobi/ads/InMobiBanner;->load()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "10.8.0.0": "23b1b25d262abbf6dfdaded5b38fcaf42f5b64e8bb40d1f98e575fb5c15bbdb3"
+      }
+    }
+  ]
+}

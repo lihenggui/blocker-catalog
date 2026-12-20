@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.flayone:ASB-csj",
+      "namespace": "com.asb.supplier.csj",
+      "declarations": [
+        "class:com.asb.supplier.csj.CsjUtil",
+        "method:Lcom/asb/supplier/csj/CsjUtil;->initCsj(Lcom/bayes/adserverbid/core/ASBBaseSupAdapter;Lcom/asb/supplier/csj/CsjUtil$InitListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.asb.supplier.csj.CsjSplashAdapter": "63b9a0ac78e3458138afe877f0c70dfc663f94c4ed210be6a956f8f9a42aae1a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/asb/supplier/csj/CsjSplashAdapter;->startLoad()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0_5102": "b002795ef31fd1072530baa1daa159dd9bac64752955cbcc54ebbde1edbd2f3c"
+      }
+    }
+  ]
+}

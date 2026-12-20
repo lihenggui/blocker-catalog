@@ -1,0 +1,79 @@
+id: com.explorestack.ogury.sdk
+name: Ogury
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.presage.interstitial.ui.InterstitialActivity
+additionalPackages:
+- com.ogury.analytics.activity
+- com.ogury.analytics.receiver
+- com.ogury.analytics.service
+- com.ogury.cm
+- io.presage.common
+- io.presage.common.profig.schedule
+- io.presage.interstitial.ui
+- io.presage.mraid.browser
+v2RuleId: 66
+components:
+  com.ogury.analytics.activity.SBActivity: null
+  com.ogury.analytics.receiver.AlarmReceiver: null
+  com.ogury.analytics.receiver.BluetoothReceiver: null
+  com.ogury.analytics.receiver.BootCompletedReceiver: null
+  com.ogury.analytics.receiver.CarrierConfigChangedReceiver: null
+  com.ogury.analytics.receiver.EventReminderReceiver: null
+  com.ogury.analytics.receiver.NextAlarmClockChangedReceiver: null
+  com.ogury.analytics.receiver.PackageFullyRemovedReceiver: null
+  com.ogury.analytics.receiver.TimeSetReceiver: null
+  com.ogury.analytics.receiver.UserPresentReceiver: null
+  com.ogury.analytics.service.SMJobService: null
+  com.ogury.analytics.service.SdkJobService: null
+  com.ogury.analytics.service.SdkService: null
+  com.ogury.cm.ConsentActivity: null
+  io.presage.EulaActivity: null
+  io.presage.PSD: null
+  io.presage.common.profig.schedule.ProfigAlarmReceiver: null
+  io.presage.common.profig.schedule.ProfigJobService: null
+  io.presage.common.profig.schedule.ProfigSyncIntentService: null
+  io.presage.core.activity.SBActivity: null
+  io.presage.core.receiver.AlarmReceiver: null
+  io.presage.core.receiver.BluetoothReceiver: null
+  io.presage.core.receiver.BootCompletedReceiver: null
+  io.presage.core.receiver.CarrierConfigChangedReceiver: null
+  io.presage.core.receiver.EventReminderReceiver: null
+  io.presage.core.receiver.NextAlarmClockChangedReceiver: null
+  io.presage.core.receiver.PackageFullyRemovedReceiver: null
+  io.presage.core.receiver.TimeSetReceiver: null
+  io.presage.core.receiver.UserPresentReceiver: null
+  io.presage.core.service.SMJobService: null
+  io.presage.core.service.SdkJobService: null
+  io.presage.core.service.SdkService: null
+  io.presage.interstitial.InterstitialActivity: null
+  io.presage.interstitial.InterstitialAndroid8RotableActivity: null
+  io.presage.interstitial.InterstitialAndroid8TransparentActivity: null
+  io.presage.interstitial.ui.InterstitialActivity: null
+  io.presage.interstitial.ui.InterstitialAndroid8RotableActivity: null
+  io.presage.interstitial.ui.InterstitialAndroid8TransparentActivity: null
+  io.presage.mraid.browser.Android8AndLaterShortcutActivity: null
+  io.presage.mraid.browser.ShortcutActivity: null
+  io.presage.receiver.AlarmReceiver: null
+variants:
+  standard:
+    sources:
+      com.appodeal.networks:ogury:
+      - 3.0.22
+      - 3.0.36
+      com.explorestack.ogury:sdk:
+      - 4.1.3
+      - 4.3.7
+      - 4.7.0
+      - 4.7.2
+      - 4.7.6
+      - 5.0.4
+      - 5.0.6
+      - 5.0.7
+    allOf:
+    - class:io.presage.common.PresageSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/presage/common/PresageSdk;->init(Landroid/content/Context;Ljava/lang/String;)V

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:vkads-adapter",
+      "namespace": "org.bidon.vkads",
+      "declarations": [
+        "class:org.bidon.vkads.VkAdsAdapter",
+        "instance:Lorg/bidon/vkads/VkAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/vkads/VkAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.vkads.impl.VkAdsBannerImpl": "ef313e4d13fc362ec1fde716b7108e8f6c9dc9a24933b0aaf79a5a8742136bc2"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/vkads/impl/VkAdsBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.51.2.0": "ede38d6d30d15a61e283cc80d71c8910cd9525bfa7ef90baa903601cdc791c71"
+      }
+    }
+  ]
+}

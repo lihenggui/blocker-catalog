@@ -1,0 +1,14 @@
+id: com.growingio.android.gmonitor
+name: GrowingIO GMonitor
+category: monitoring
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android:gmonitor:
+      - 2.0.0
+    allOf:
+    - class:com.growingio.android.gmonitor.GMonitor
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/growingio/android/gmonitor/GMonitor;->init(Landroid/content/Context;Lcom/growingio/android/gmonitor/utils/ILogger;Lcom/growingio/android/gmonitor/GMonitorOption;Lcom/growingio/android/gmonitor/ITracker;)V

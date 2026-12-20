@@ -1,0 +1,29 @@
+id: com.mjdy.ad.sigmob
+name: Sigmob Wind Ads
+category: advertising
+icon: icon/sigmob.png
+website: https://www.sigmob.com
+i18n:
+  en:
+    company: Sigmob
+    description: Sigmob Wind Ads SDK packaged for in-app ad serving and multi-network mediation.
+  zh-CN:
+    company: Sigmob
+    description: 面向应用内广告投放与聚合封装的 Sigmob Wind 移动广告 SDK。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.sigmob.windad.base.WindAdRequestController$5
+- kind: ad-serving
+  allOf:
+  - class:com.sigmob.windad.rewardedVideo.WindRewardedVideoAd
+variants:
+  standard:
+    sources:
+      com.mjdy.ad:sigmob:
+      - 3.4.0
+    allOf:
+    - class:com.sigmob.windad.WindAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sigmob/windad/WindAds;->startWithOptions(Landroid/content/Context;Lcom/sigmob/windad/WindAdOptions;)Z

@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-unity",
+      "namespace": "com.tradplus.ads.unity",
+      "declarations": [
+        "class:com.tradplus.ads.unity.adapter.UnityBanner"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.unity.adapter.UnityBanner": "d3283f1cdcd691856d48439104a85c1d9ef902c8e1e9199ea2d60fc26b99f2cc",
+          "com.tradplus.ads.unity.adapter.UnityInterstitial": "6128fa9aa8c616489c4429b5e0fd0661538302768a513e2f30f347f3d2f61729"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/unity/adapter/UnityBanner;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/unity3d/services/banners/BannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/unity/adapter/UnityInterstitial;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.66.4.42.1.1.100": "b05bcb6886f50f8989d2ea91a7d06515d85082dd23b94a4b1ec234fbb2897d0b"
+      }
+    }
+  ]
+}

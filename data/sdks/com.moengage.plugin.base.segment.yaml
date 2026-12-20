@@ -1,0 +1,26 @@
+id: com.moengage.plugin.base.segment
+name: MoEngage Segment Plugin
+category: analytics
+icon: icon/moengage.svg
+website: https://github.com/moengage/android-plugin-base
+i18n:
+  en:
+    company: MoEngage
+    description: Base module for MoEngage Segment Plugin
+  zh-CN:
+    company: MoEngage
+    description: MoEngage Segment 插件的基础模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.plugin.base.segment.SegmentPluginHelper
+variants:
+  standard:
+    sources:
+      com.moengage:plugin-base-segment:
+      - 2.1.0
+    allOf:
+    - class:com.moengage.plugin.base.segment.SegmentPluginHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/plugin/base/segment/SegmentPluginHelper;->initializeIntegrationHelperIfRequired(Ljava/lang/String;)V

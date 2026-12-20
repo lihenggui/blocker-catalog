@@ -1,0 +1,41 @@
+id: com.reteno.push
+name: Reteno Push
+category: push-notifications
+v2RuleId: 510
+components:
+  com.reteno.push.interceptor.click.RetenoNotificationClickedActivity: null
+  com.reteno.push.interceptor.click.RetenoNotificationClickedReceiver: null
+  com.reteno.push.receiver.AppResumeReceiver: null
+  com.reteno.push.receiver.CustomPushReceiver: null
+  com.reteno.push.receiver.NotificationChannelStateChangeReceiver: null
+  com.reteno.push.receiver.PushPermissionChangedReceiver: null
+  com.reteno.push.receiver.PushReceivedReceiver: null
+  com.reteno.push.receiver.ReceiverInAppData: null
+  com.reteno.push.receiver.ReceiverNotificationClicked: null
+  com.reteno.push.receiver.ReceiverNotificationDeleted: null
+variants:
+  standard:
+    sources:
+      com.reteno:push:
+      - 2.10.0
+      - 2.10.1
+      - 2.10.2
+      - 2.8.3
+      - 2.8.4
+      - 2.8.5
+      - 2.8.6
+      - 2.8.7
+      - 2.8.8
+      - 2.8.9
+      - 2.9.0
+      - 2.9.1
+      - 2.9.2
+      - 2.9.3
+      - 2.9.4
+      - 2.9.5
+      - 2.9.6
+      - 3.0.0-alpha01
+      - 3.0.0-alpha02
+      - 3.0.0-beta01
+    allOf:
+    - class:com.reteno.push.RetenoNotificationService

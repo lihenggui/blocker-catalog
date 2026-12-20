@@ -1,0 +1,40 @@
+id: software.amazon.aps.aps.interactive.video.ads.android
+name: Amazon Publisher Services Interactive Video Ads
+category: advertising
+icon: icon/amazon.svg
+website: https://aps.amazon.com/aps/solutions-for-advanced-tv-publishers/
+i18n:
+  en:
+    company: Amazon
+    description: Amazon Publisher Services (APS) SDK for enabling Interactive Video Ads (IVA)
+  zh-CN:
+    company: 亚马逊
+    description: 用于启用互动视频广告（IVA）的 Amazon Publisher Services（APS）SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.amazon.aps.iva.e.j
+  - class:com.amazon.aps.iva.e.k
+- kind: ad-serving
+  allOf:
+  - class:com.amazon.aps.iva.e.a
+variants:
+  standard:
+    sources:
+      software.amazon.aps:aps-interactive-video-ads-android:
+      - 1.2.173
+    allOf:
+    - class:com.amazon.aps.iva.ApsIvaSdk
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/amazon/aps/iva/ApsIvaFwEmtAdapter;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Lcom/amazon/aps/iva/ApsIvaListener;Lcom/amazon/aps/iva/types/EnvironmentData;Lcom/amazon/aps/iva/util/LogUtils$LOG_LEVEL;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/amazon/aps/iva/ApsIvaImaAdapter;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Lcom/amazon/aps/iva/ApsIvaListener;Lcom/amazon/aps/iva/types/EnvironmentData;Ljava/util/List;Lcom/amazon/aps/iva/util/LogUtils$LOG_LEVEL;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/amazon/aps/iva/ApsIvaSdkImpl;-><init>(Landroid/content/Context;Landroid/view/ViewGroup;Ljava/util/List;Lcom/amazon/aps/iva/ApsIvaListener;Lcom/amazon/aps/iva/types/EnvironmentData;Lcom/amazon/aps/iva/util/LogUtils$LOG_LEVEL;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amazon/aps/iva/ApsIvaFwEmtAdapter$ApsIvaFwEmtAdapterBuilder;->build()Lcom/amazon/aps/iva/ApsIvaFwEmtAdapter;
+    - route: explicit
+      entryPoint: instance:Lcom/amazon/aps/iva/ApsIvaImaAdapter$ApsIvaImaAdapterBuilder;->build()Lcom/amazon/aps/iva/ApsIvaImaAdapter;
+    - route: explicit
+      entryPoint: instance:Lcom/amazon/aps/iva/ApsIvaSdkImpl$ApsIvaSdkImplBuilder;->build()Lcom/amazon/aps/iva/ApsIvaSdkImpl;

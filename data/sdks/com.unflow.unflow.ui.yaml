@@ -1,0 +1,62 @@
+id: com.unflow.unflow.ui
+name: Unflow Android SDK
+category: in-app-messaging
+website: https://github.com/unflowhq/unflow-multiplatform-sdk
+i18n:
+  en:
+    company: Unflow
+    description: Unflow Android UI SDK rendering dynamic onboarding screens, feature announcements, and
+      in-app flows.
+  zh-CN:
+    company: Unflow
+    description: Unflow Android 界面 SDK，用于在应用内原生渲染动态引导页、功能公告与交互流程。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.unflow.androidsdk.ui.layout.visual.VisualMultiLayoutKt$VisualMultiPageLayout$3$2
+components:
+  com.unflow.androidsdk.PushScreenActivity: null
+  com.unflow.androidsdk.screen.ScreenActivity: null
+  com.unflow.androidsdk.screen.presentation.FullscreenActivity: null
+  com.unflow.androidsdk.screen.presentation.ModalActivity: null
+variants:
+  standard:
+    sources:
+      com.unflow:unflow-ui:
+      - 1.10.0
+      - 1.11.0
+      - 1.12.0
+      - 1.12.0-alpha
+      - 1.12.1
+      - 1.13.0
+      - 1.13.1
+      - 1.14.0
+      - 1.14.1
+      - 1.14.2
+      - 1.15.0
+      - 1.15.1
+      - 1.6.3
+      - 1.7.0
+      - 1.7.1
+      - 1.8.0
+      - 1.9.0
+      - 1.9.1
+      - 1.9.3
+    allOf:
+    - class:com.unflow.androidsdk.UnflowSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;)Lcom/unflow/androidsdk/UnflowSdk;
+    - route: explicit
+      entryPoint: instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;)Lcom/unflow/androidsdk/UnflowSdk;
+    - route: explicit
+      entryPoint: instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;Lcom/unflow/androidsdk/ui/activity/ActivityProvider;)Lcom/unflow/androidsdk/UnflowSdk;
+  standard-2ef346c2ba:
+    sources:
+      com.unflow:unflow-ui:
+      - 1.6.2
+    allOf:
+    - class:com.unflow.androidsdk.UnflowSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/unflow/androidsdk/UnflowSdk$Companion;->initialize(Landroid/app/Application;Lcom/unflow/androidsdk/UnflowSdk$Config;Lcom/unflow/analytics/AnalyticsListener;Lcom/unflow/androidsdk/ui/activity/ActivityProvider;)Lcom/unflow/androidsdk/UnflowSdk;

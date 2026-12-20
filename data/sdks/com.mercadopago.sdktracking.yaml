@@ -1,0 +1,25 @@
+id: com.mercadopago.sdktracking
+name: Mercado Pago Tracking
+category: analytics
+icon: icon/mercadopago.svg
+website: https://github.com/MatiasRomar/MPTracker
+i18n:
+  en:
+    description: Modulo de trackeo para Android que utiliza Google Analytics
+  zh-CN:
+    description: 基于 Google Analytics 的 Android 埋点追踪模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.mptracker.trackers.GATracker
+variants:
+  standard:
+    sources:
+      com.github.matiasromar:sdkTracking:
+      - '1.16'
+      com.mercadopago:sdkTracking:
+      - 1.0.0
+      com.mercadopago:tracking:
+      - 1.2.2
+    allOf:
+    - class:com.mercadopago.mptracker.MPTracker

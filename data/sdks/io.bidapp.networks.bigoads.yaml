@@ -1,0 +1,31 @@
+id: io.bidapp.networks.bigoads
+name: Bigo Ads (Bidapp)
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: BigoAds adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: 适用于 Bidapp 聚合的 BigoAds 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.bigoads.BIDBigoAdsBanner$Companion
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.bigoads.BIDBigoAdsInterstitial$Companion
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.bigoads.BIDBigoAdsRewarded$Companion
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:bigoads:
+      - 2.3.0
+    allOf:
+    - class:io.bidapp.networks.bigoads.BIDBigoAdsSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/bigoads/BIDBigoAdsSDK;->initializeSDK(Landroid/content/Context;)V

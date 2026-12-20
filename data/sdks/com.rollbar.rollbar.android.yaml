@@ -1,0 +1,22 @@
+id: com.rollbar.rollbar.android
+name: Rollbar Android
+category: error-reporting
+v2RuleId: 440
+variants:
+  init:
+    sources:
+      com.rollbar:rollbar-android:
+      - 2.0.0
+    allOf:
+    - class:com.rollbar.android.Rollbar
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/rollbar/android/Rollbar;->configure(Lcom/rollbar/notifier/config/Config;)V
+    - route: explicit
+      entryPoint: instance:Lcom/rollbar/android/Rollbar;->configure(Lcom/rollbar/notifier/config/ConfigProvider;)V
+  standard:
+    sources:
+      com.rollbar:rollbar-android:
+      - 2.0.0
+    allOf:
+    - class:com.rollbar.android.Rollbar

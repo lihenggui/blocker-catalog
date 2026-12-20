@@ -1,0 +1,23 @@
+id: com.indicative.client.android.indicative.android
+name: Indicative
+category: analytics
+website: https://github.com/Indicative/Indicative-Android
+i18n:
+  en:
+    description: Android client for Indicative's REST API
+  zh-CN:
+    description: Indicative REST API 的 Android 客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.indicative.client.android.Indicative$SendEventsTimerThread
+variants:
+  standard:
+    sources:
+      com.indicative.client.android:Indicative-Android:
+      - 1.1.0
+    allOf:
+    - class:com.indicative.client.android.Indicative
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/indicative/client/android/Indicative;->launch(Landroid/content/Context;Ljava/lang/String;)Lcom/indicative/client/android/Indicative;

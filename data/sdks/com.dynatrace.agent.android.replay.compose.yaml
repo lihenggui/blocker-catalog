@@ -1,0 +1,23 @@
+id: com.dynatrace.agent.android.replay.compose
+name: Dynatrace Session Replay Compose
+category: analytics
+icon: icon/dynatrace.svg
+website: https://dynatrace.com
+i18n:
+  en:
+    company: Dynatrace
+    description: The Dynatrace Session Replay SDK with Compose for Android.
+  zh-CN:
+    company: Dynatrace
+    description: 适用于 Android 的 Dynatrace Compose 会话回放 SDK。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.dynatrace.android.internal.api.compose.handler.DisplayEventHandler$onNavControllerNavigate$1$1
+variants:
+  standard:
+    sources:
+      com.dynatrace.agent:android-replay-compose:
+      - 8.315.1.1005
+    allOf:
+    - class:com.dynatrace.android.internal.api.compose.InstrumentorComposeApi

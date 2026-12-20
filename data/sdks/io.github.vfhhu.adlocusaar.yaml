@@ -1,0 +1,51 @@
+id: io.github.vfhhu.adlocusaar
+name: AdLocus
+category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.hyxen.adlocusaar.repository.remote.AdLocusAPI
+v2RuleId: 368
+components:
+  com.hyxen.adlocusaar.AdActivity: null
+  com.hyxen.adlocusaar.VideoAdActivity: null
+  com.hyxen.adlocusaar.geofence.GeofenceService: null
+  com.hyxen.adlocusaar.push.PushJobService: null
+  com.hyxen.adlocusaar.push.PushReceive: null
+  com.hyxen.adlocusaar.push.PushService: null
+  com.hyxen.adlocusaar.push.alarm.clock.PushAlarmReceiver: null
+  com.hyxen.adlocusaar.util.MultiProcessPreferences: null
+  com.hyxen.adlocusaar.utils.CheckLbsReceiver: null
+  com.hyxen.adlocusaar.view.BaseActivity: null
+  com.hyxen.adlocusaar.view.main.AdLocusActivity: null
+variants:
+  standard:
+    sources:
+      io.github.vfhhu:adlocusaar:
+      - 4.1.28
+      - 4.1.29
+      - 4.1.30
+      - 4.1.31
+      - 4.1.32
+      - 4.1.35
+      - 4.1.36
+      - 4.1.37
+      - 4.1.39
+      - 4.1.40
+      - 4.1.42
+      - 4.1.43
+      - 4.1.44
+      - 4.1.45
+      - 4.1.46
+      - 4.1.47
+      - 4.1.48
+      - 4.1.49
+      - 4.1.50
+      - 4.1.51
+    allOf:
+    - class:com.hyxen.adlocusaar.AdLocus
+    - class:com.hyxen.adlocusaar.AdLocusManager
+    - class:com.hyxen.adlocusaar.PushAd
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/hyxen/adlocusaar/AdLocus;->getInstance(Landroid/content/Context;)Lcom/hyxen/adlocusaar/AdLocus;

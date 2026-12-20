@@ -1,0 +1,34 @@
+id: cn.thinkingdata.android.thinkinganalyticscrashhandler
+name: Thinking Analytics Crash Handler
+category: crash-reporting
+icon: icon/thinkingdata.svg
+website: https://github.com/ThinkingDataAnalytics/android-sdk
+i18n:
+  en:
+    company: ThinkingData
+    description: ThinkingAnalytics Android SDK
+  zh-CN:
+    company: 数数科技
+    description: ThinkingAnalytics 的 Android SDK
+variants:
+  initialize:
+    sources:
+      cn.thinkingdata.android:ThinkingAnalyticsCrashHandler:
+      - 1.3.0
+    allOf:
+    - class:cn.thinkingdata.android.crash.TACrash
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/thinkingdata/android/crash/TACrash;->init(Landroid/content/Context;)Lcn/thinkingdata/android/crash/TACrash;
+    - route: explicit
+      entryPoint: instance:Lcn/thinkingdata/android/crash/TACrash;->initANRHandler()Lcn/thinkingdata/android/crash/TACrash;
+    - route: explicit
+      entryPoint: instance:Lcn/thinkingdata/android/crash/TACrash;->initJavaCrashHandler(Z)Lcn/thinkingdata/android/crash/TACrash;
+    - route: explicit
+      entryPoint: instance:Lcn/thinkingdata/android/crash/TACrash;->initNativeCrashHandler(ZZZZ)Lcn/thinkingdata/android/crash/TACrash;
+  standard:
+    sources:
+      cn.thinkingdata.android:ThinkingAnalyticsCrashHandler:
+      - 1.3.0
+    allOf:
+    - class:cn.thinkingdata.android.crash.TACrash

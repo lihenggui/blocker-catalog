@@ -1,0 +1,73 @@
+{
+  "groups": [
+    {
+      "module": "io.github.wgt-ads:core",
+      "namespace": "com.wgt.ads.core",
+      "declarations": [
+        "class:com.wgt.ads.core.AdsSdk",
+        "instance:Lcom/wgt/ads/core/AdsSdk;->initialize(Lcom/wgt/ads/core/ad/listener/OnSdkInitializationListener;)V",
+        "method:Lcom/wgt/ads/core/AdsSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSdkInitializationListener;)V"
+      ],
+      "versions": {
+        "1.0.0": "d8884c93f1f625321662e7c44478fbd7e8ad8a73bbe11a67df07d4d92eac4e52",
+        "1.0.1": "546d15810073e7f935c658b4d67cf77ce0b0e9c2bba59973d75783fb8d99afbc"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.wgt.ads.core.AdsSdk": "cd7a9db792a0e578742f3bee116767eafa84c87bc886beea0f1023937a628b0c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/wgt/ads/core/AdsSdk;->loadSplashAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V",
+                "Lcom/wgt/ads/core/loader/AdsSplashLoader;->loadAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "com.wgt.ads.core.AdsSdk": "fedd8d2533cc0296a24a03c56f994d6c66feeaa5c2ae4e04c94b7131b53a94d2"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/wgt/ads/core/AdsSdk;->loadSplashAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V",
+                "Lcom/wgt/ads/core/loader/AdsSplashLoader;->loadAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.wgt-ads:core",
+      "namespace": "org.wgt.ads.core",
+      "declarations": [
+        "class:org.wgt.ads.core.AdsSdk",
+        "instance:Lorg/wgt/ads/core/AdsSdk;->initialize(Lorg/wgt/ads/core/AdsSdkSettings;Lorg/wgt/ads/core/listener/OnInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:org.wgt.ads.core.manager.AdsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.wgt.ads.core.AdsSdk": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.1.0": "7ccbab1952a63bcdd2c7dcff82b363e51872f84636236fe1a5b69a79620dad94",
+        "1.1.1": "e6b3482cd49eb7da37b68de6c990f48f6e319407e9b2a65bd374a122dd8aee2d",
+        "1.1.2": "82713dc1fc43d8e2825eeaa27c8c0ba6abb3f1f8ae0138df7dc001c7093b18f5",
+        "1.1.3": "a98e36929663a26a6273ce6da373954c7b56f72888c6b691f0cf9f2b3f0a4fb6",
+        "1.1.4": "8a9eeb9068f72fead694cba5935fbf28da8c4a98beeb55a350f4d95027e731e5",
+        "1.1.5": "c2fd42dad5a720cdb5d5529b209318032287cd61bd8e33dc9a7460cdb87c52e3",
+        "1.1.6": "dc9947dc9334e52207a6cb849b700d85d8dc997ef278e4a0254c9c3907707f9e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+id: com.segment.analytics.android.integrations.flurry
+name: Segment Flurry Integration
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-android-integration-flurry
+i18n:
+  en:
+    company: Twilio
+    description: Flurry Integration for Segment Android Analytics
+  zh-CN:
+    company: Twilio
+    description: Segment Android Analytics 的 Flurry 集成
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.flurry.FlurryIntegration
+variants:
+  standard:
+    sources:
+      com.segment.analytics.android.integrations:flurry:
+      - 4.0.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.flurry.FlurryIntegration

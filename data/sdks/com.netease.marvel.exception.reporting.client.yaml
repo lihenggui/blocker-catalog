@@ -1,0 +1,25 @@
+id: com.netease.marvel.exception.reporting.client
+name: Marvel Exception Reporting
+category: crash-reporting
+website: https://netease.im
+i18n:
+  en:
+    description: Netease marvel module.
+  zh-CN:
+    description: NetEase（网易）Marvel 模块
+variants:
+  initialize:
+    sources:
+      com.netease.marvel:exception-reporting-client:
+      - 1.0.16
+    allOf:
+    - class:com.netease.marvel.exception.reporting.client.ExceptionReportingClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/netease/marvel/exception/reporting/client/ExceptionReportingClient;->start(Lcom/netease/marvel/exception/reporting/client/UserInfo;)V
+  standard:
+    sources:
+      com.netease.marvel:exception-reporting-client:
+      - 1.0.16
+    allOf:
+    - class:com.netease.marvel.exception.reporting.client.ExceptionReportingClient

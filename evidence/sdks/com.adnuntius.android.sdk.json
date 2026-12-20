@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.adnuntius.android:sdk",
+      "namespace": "com.adnuntius.android.sdk",
+      "declarations": [
+        "class:com.adnuntius.android.sdk.AdnuntiusAdWebView"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adnuntius.android.sdk.ad.AdClient": "16a1bae992fbf4575d606dc662b972ed978139ecb20ed34bef2b7bb9c59f5c11"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adnuntius/android/sdk/ad/AdClient;->request(Lcom/adnuntius/android/sdk/AdRequest;Lcom/adnuntius/android/sdk/ad/AdResponseHandler;)V",
+              "Lcom/adnuntius/android/sdk/http/HttpClient;->postJsonRequest(Ljava/lang/String;Ljava/lang/String;Lcom/adnuntius/android/sdk/http/HttpResponseHandler;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.7.3": "6483e3ddd33169abfb9cfbf995285087f532bba39f12f20f0f3eb4b13c91e734"
+      }
+    }
+  ]
+}

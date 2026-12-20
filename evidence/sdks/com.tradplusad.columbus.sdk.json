@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:columbus-sdk",
+      "namespace": "com.zeus.gmc.sdk.mobileads.columbus",
+      "declarations": [
+        "class:com.zeus.gmc.sdk.mobileads.columbus.ad.AdGlobalSdk",
+        "method:Lcom/zeus/gmc/sdk/mobileads/columbus/ad/AdGlobalSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/zeus/gmc/sdk/mobileads/columbus/ad/AdGlobalSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:activity:com.zeus.gmc.sdk.mobileads.columbus.ad.interstitialad.ColumbusActivity",
+        "component:activity:com.zeus.gmc.sdk.mobileads.columbus.ad.videoads.player.GMCAdActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.zeus.gmc.sdk.mobileads.columbus.ad.videoads.RewardedVideoAd": "4eafcbcaa2b36e89a204ef0514443775356b0da9d1e367440c1119805d3447d1"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/zeus/gmc/sdk/mobileads/columbus/ad/videoads/RewardedVideoAd;->loadAd()V",
+              "Lcom/zeus/gmc/sdk/mobileads/columbus/ad/videoads/VideoAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.2.9.0": "219367ae440690df8245abb22eb7a545dfb03235e84d4f290732e6df5ac0e2cd"
+      }
+    }
+  ]
+}

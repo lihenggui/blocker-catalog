@@ -1,0 +1,143 @@
+{
+  "groups": [
+    {
+      "module": "ir.smartech.intrack:android-sdk",
+      "namespace": "ir.intrack.android.sdk",
+      "declarations": [
+        "class:ir.intrack.android.sdk.InTrack",
+        "method:Lir/intrack/android/sdk/InTrack;->init(Lir/intrack/android/sdk/InTrackConfig;)V"
+      ],
+      "components": [
+        "component:activity:ir.intrack.android.sdk.InTrackPushTrampolineActivity"
+      ],
+      "versions": {
+        "1.2.5": "cb3f8045ae8d8ac7f99ee02db10248d12da9ff3921a3cf70d807c0ecaa641924",
+        "2.0.0": "9659505abd7ec85e4b762fd9e88c9813098d282744454d8dfb33042880c7c550",
+        "2.1.0": "b209ce364cd8eae59114540fa35dca6ec107a8bcbb7159088600498fe67f7491",
+        "2.2.0": "e7743f87d56a262755dcf15faed69626dd2dea84b0a7fa3e0f0ccd89ad5584ff"
+      },
+      "behaviorByVersion": {
+        "1.2.5": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": null,
+            "sdk.main.core.EventQueue": null
+          },
+          "paths": []
+        },
+        "2.0.0": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980",
+            "sdk.main.core.EventQueue": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lir/intrack/android/sdk/EventQueue;->recordEvent(Lir/intrack/android/sdk/Event;)V",
+                "Lir/intrack/android/sdk/InTrackStore;->addEvent(Lir/intrack/android/sdk/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.0": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": "1921dbd625abcd22fa06a3ed27c7e57d1c2c41d36ed8ecb0e51e874d6b576980",
+            "sdk.main.core.EventQueue": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lir/intrack/android/sdk/EventQueue;->recordEvent(Lir/intrack/android/sdk/Event;)V",
+                "Lir/intrack/android/sdk/InTrackStore;->addEvent(Lir/intrack/android/sdk/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.0": {
+          "classes": {
+            "ir.intrack.android.sdk.EventQueue": "2ff0674d0e429cea13f270da82957c616374ea628da3d8d630f46f708ef2bee0",
+            "sdk.main.core.EventQueue": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lir/intrack/android/sdk/EventQueue;->recordEvent(Lir/intrack/android/sdk/Event;)V",
+                "Lir/intrack/android/sdk/InTrackStore;->addEvent(Lir/intrack/android/sdk/Event;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "ir.smartech.intrack:android-sdk",
+      "namespace": "ir.intrack.android.sdk",
+      "declarations": [
+        "class:ir.intrack.android.sdk.InTrack",
+        "method:Lsdk/main/core/CoreProxy;->init(Lsdk/main/core/Config;)V"
+      ],
+      "components": [
+        "component:activity:sdk.main.core.PushTrampolineActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "ir.intrack.android.sdk.EventQueue": null,
+          "sdk.main.core.EventQueue": "dcd48db3960f86ba05db9efb7ae064fd704822c74a150bffb70c590e2ea54af9"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsdk/main/core/EventQueue;->recordEvent(Lsdk/main/core/Event;)V",
+              "Lsdk/main/core/SharedPref;->addEvent(Lsdk/main/core/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.3": "63aeba24c563ab9c1e00a119d5043ecf07d07c7133d4f712e5680312e4527b09",
+        "2.6.4": "62ada39daefb9356026dd1af1f373fa96dc62670fc42af3983b792b45d3a6171",
+        "2.6.5": "b089cde9e638986d6ebcedcc2cda35049aa8c9cb215f7b6628d8a2181a60b7a5",
+        "2.6.6": "1c43da6b27b299d7e88392011535f37ad0904946b4902176d9a012eb9b195e07"
+      }
+    },
+    {
+      "module": "ir.smartech.intrack:android-sdk",
+      "namespace": "ir.intrack.android.sdk",
+      "declarations": [
+        "class:ir.intrack.android.sdk.InTrack",
+        "method:Lsdk/main/core/CoreProxy;->init(Lsdk/main/core/Config;)V"
+      ],
+      "components": [
+        "component:activity:sdk.main.core.PushTrampolineActivity",
+        "component:receiver:sdk.main.core.pushmessaging.DismissNotificationReceiver",
+        "component:service:sdk.main.core.pushmessaging.TimerNotificationService"
+      ],
+      "behavior": {
+        "classes": {
+          "ir.intrack.android.sdk.EventQueue": null,
+          "sdk.main.core.EventQueue": "e5b6e1fa2fa2aa8ced6580ad00aae27cdc6c6a1e1fc6510d9a7fa22386ab78a6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsdk/main/core/EventQueue;->recordEvent(Lsdk/main/core/Event;)V",
+              "Lsdk/main/core/SharedPref;->addEvent(Lsdk/main/core/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1": "619499fd413b7fc8035742006147b9d6498fa5bfa1b00d1aece5ae9c41ab3fcb",
+        "3.0.2": "05ed80ae1a30105d582d3b35fda20cd0b78e189e629033c89f9a88d1fb1e932c",
+        "3.0.3": "9336ab81e3e80ccbd9fba8f0fef0a0afde318fbe0b42e5fb759df0c232ec2ac3",
+        "3.0.5": "fef81e0d90b853fc397e7d256ed2ba53e8597008f252bce86795cb27137c9b66",
+        "3.0.6": "1fe9d0c71f1c2168b02c3279ec869899881833df06a28e785b81eb90972082e2",
+        "3.1.1": "318f3eb8dea6c3ff1f9ac2a491e0742930e694d2b16dbf9dc861a4eceb6309e9"
+      }
+    }
+  ]
+}

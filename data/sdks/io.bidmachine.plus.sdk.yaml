@@ -1,0 +1,21 @@
+id: io.bidmachine.plus.sdk
+name: BidMachine SDK
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.plus.BannerAdPositioning
+  - class:io.bidmachine.plus.PositionedBannerAd
+v2RuleId: 379
+variants:
+  standard:
+    sources:
+      io.bidmachine.plus:sdk:
+      - 0.1.2
+    allOf:
+    - class:io.bidmachine.plus.BannerAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/plus/BidMachine;->initialize(Lio/bidmachine/plus/InitializationConfig;)V
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/plus/BidMachine;->initialize(Lio/bidmachine/plus/InitializationConfig;Lio/bidmachine/plus/InitializationCallback;)V

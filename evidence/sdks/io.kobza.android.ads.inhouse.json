@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "module": "io.kobza.android:ads-inhouse",
+      "namespace": "io.kobza.ads.inhouse",
+      "declarations": [
+        "class:io.kobza.ads.inhouse.InHouseAd",
+        "class:io.kobza.ads.inhouse.InHouseVideoAd",
+        "method:Lio/kobza/ads/inhouse/InHouse;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V"
+      ],
+      "components": [
+        "component:activity:io.kobza.ads.inhouse.InHouseActivity",
+        "component:provider:io.kobza.ads.inhouse.provider.Provider",
+        "component:receiver:io.kobza.ads.inhouse.receiver.InstallTrackerReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "io.kobza.ads.interstitialads.ProviderInHouse": "ec8bf3fcb80731739c6b716ac6ee60402e5afc634f23944c8befc6fbdfbca873"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/kobza/ads/interstitialads/ProviderInHouse;->showAd(Ljava/lang/String;)V",
+              "Lio/kobza/ads/inhouse/InterstitialAd;->showAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.5": "deb3578a194bdee103a1b7c0c89c9f85e815553984e36103c257f1fd1c20aaac"
+      }
+    }
+  ]
+}

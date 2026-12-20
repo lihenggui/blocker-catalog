@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "io.github.mfisme:mfads-core",
+      "namespace": "com.mfads.core",
+      "declarations": [
+        "class:com.mfads.core.MFAdBaseAdspot",
+        "method:Lcom/mfads/MFAds;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mfads/MFAds;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mfutils/callback/InitCallBack;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mfads.core.EABaseSupplierAdapter": "b7ac79faaac021954fd17f65c4004ae3baa76f6e2dd958b48761dc7a6090ffe4",
+          "com.mfads.core.MFAdBaseAdspot": "47c5f4618356e47527f350f02e50063abb75409c075476726737e82ff886b284"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mfads/core/MFAdBaseAdspot;->runOrderSuppliers()V",
+              "Lcom/mfads/core/EABaseSupplierAdapter;->loadAndShow()V",
+              "Lcom/mfads/core/EABaseSupplierAdapter;->startAdapterADLoad()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.15": "e788f4416281dc27d5a5e300eb2c3f617b8aa114edb2be33e656e16dcca42216"
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+id: io.github.sberid.sberidsdk
+name: SberID SDK
+category: authentication
+website: https://github.com/SberID/android-sdk
+i18n:
+  en:
+    company: Sber
+    description: Official Sber ID Android SDK for OAuth authorization code sign-in and authentication
+      analytics.
+  zh-CN:
+    company: Sber
+    description: Sber ID 官方 Android SDK，用于快速集成 Sber ID 授权登录与认证事件统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:sberid.sdk.auth.analytics.SberIDAnalyticsPlugin
+- kind: behavior-analytics
+  allOf:
+  - class:sberid.sdk.auth.view.SberIDButton
+additionalPackages:
+- sberid.sdk.init
+components:
+  sberid.sdk.auth.view.activity.WebViewActivity: null
+variants:
+  standard:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 2.4.2
+      - 2.4.3
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lsberid/sdk/auth/analytics/SberIDAnalyticsPlugin;->initPlugin(Landroid/content/Context;)V
+    - route: deferred
+      entryPoint: instance:Lsberid/sdk/auth/analytics/YandexMetricPlugin;->initPlugin(Landroid/content/Context;)V
+  standard-000f9d388b:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 3.5.0
+      - 3.5.1
+      - 4.0.0
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Z)V
+  standard-3c9930d461:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 3.0.0
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+  standard-5cd44832ab:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 3.3.0
+      - 3.3.1
+      - 3.3.2
+      - 3.3.3
+      - 3.3.4
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+  standard-6943d53ec5:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 3.2.0
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+  standard-a43b6a5064:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 3.3.5
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+  standard-b6c41220b0:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 3.4.0
+      - 3.4.1
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Z)V
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+  standard-e3be36925b:
+    sources:
+      io.github.sberid:SberIdSDK:
+      - 4.1.0
+      - 4.2.0
+      - 4.2.1
+      - 4.2.2
+      - 4.2.3
+    allOf:
+    - class:sberid.sdk.auth.login.SberIDLoginManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Z)V

@@ -1,0 +1,18 @@
+id: io.github.space0o0.ads.bd
+name: EasyAds Baidu Adapter
+category: advertising
+website: https://github.com/space0o0/ads
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.easyads.supplier.baidu.BDNativeExpressAdapter
+variants:
+  standard:
+    sources:
+      io.github.space0o0:ads-bd:
+      - 0.0.3
+    allOf:
+    - class:com.easyads.supplier.baidu.BDBannerAdapter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/easyads/supplier/baidu/BDUtil;->initBDAccount(Lcom/easyads/core/EABaseSupplierAdapter;)V

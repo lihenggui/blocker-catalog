@@ -1,0 +1,17 @@
+id: org.mongodb.stitch.android.services.fcm
+name: MongoDB Stitch FCM
+category: push-notifications
+icon: icon/mongodb.svg
+website: https://github.com/mongodb/stitch-android-sdk
+i18n:
+  en:
+    description: MongoDB Stitch Android/Java SDK - Android FCM Service
+  zh-CN:
+    description: MongoDB Stitch Android/Java SDK - Android FCM 服务模块
+variants:
+  standard:
+    sources:
+      org.mongodb:stitch-android-services-fcm:
+      - 4.0.0
+    allOf:
+    - class:com.mongodb.stitch.android.services.fcm.FcmServiceClient

@@ -1,0 +1,48 @@
+id: com.tradplusad.tradplus.mopub
+name: MoPub
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with MoPub.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 MoPub。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mopub.MoPubTwitterBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mopub.MoPubTwitterInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-mopub:
+      - 3.7.0.30
+      - 3.7.0.40
+      - 3.7.0.50
+      - 3.7.0.51
+      - 3.7.0.60
+      - 3.7.1.0
+      - 3.7.2.0
+      - 3.7.2.20
+      - 3.7.3.0
+      - 3.7.4.0
+      - 3.7.4.10
+      - 3.7.4.20
+      - 3.7.4.21
+      - 3.7.4.22
+      - 3.7.6.0
+      - 3.7.6.30
+      - 3.7.7.0
+      - 3.7.7.01
+      - 3.7.7.02
+      - 3.7.7.21
+    allOf:
+    - class:com.tradplus.ads.mopub.MopubInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mopub/MopubInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

@@ -1,0 +1,61 @@
+id: com.tencent.tpns.tpns
+name: Tencent Mobile Push (TPNS)
+category: push
+icon: icon/tencent-cloud.svg
+website: https://cloud.tencent.com/product/tpns
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Push Notification Service (TPNS) SDK for delivering push notifications and maintaining
+      persistent push channels on Android.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯移动推送（TPNS）Android SDK，用于为应用提供消息推送与长连接通道服务。
+capabilities:
+- kind: push-messaging
+  allOf:
+  - class:com.tencent.android.tpush.XGPushManager
+additionalPackages:
+- com.tencent.android.tpush
+- com.tencent.android.tpush.inappmessage
+- com.tencent.android.tpush.rpc
+- com.tencent.android.tpush.service
+- com.tencent.tpns.baseapi.base
+- com.tencent.tpns.mqttchannel.services
+v2RuleId: 9
+components:
+  com.tencent.android.tpush.InnerTpnsActivity: null
+  com.tencent.android.tpush.SettingsContentProvider: null
+  com.tencent.android.tpush.TpnsActivity: null
+  com.tencent.android.tpush.XGPushProvider: null
+  com.tencent.android.tpush.XGPushReceiver: null
+  com.tencent.android.tpush.XGVipPushKAProvider: null
+  com.tencent.android.tpush.inappmessage.InAppMessageActivity: null
+  com.tencent.android.tpush.rpc.XGRemoteService: null
+  com.tencent.android.tpush.service.XGVipPushService: null
+  com.tencent.tpns.baseapi.base.SettingsContentProvider: null
+  com.tencent.tpns.mqttchannel.services.MqttService: null
+variants:
+  standard:
+    sources:
+      com.tencent.tpns:tpns:
+      - 1.4.4.14-release
+    allOf:
+    - class:com.tencent.android.tpush.XGPushManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.tencent.android.tpush.XGPushProvider
+    - route: automatic
+      entryPoint: component:provider:com.tencent.android.tpush.XGVipPushKAProvider
+    - route: explicit
+      entryPoint: method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;JLcom/tencent/android/tpush/XGIOperateCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;JLcom/tencent/android/tpush/XGPushManager$AccountInfo;Lcom/tencent/android/tpush/XGIOperateCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;Lcom/tencent/android/tpush/XGIOperateCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/tencent/android/tpush/XGIOperateCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/android/tpush/XGPushManager;->startPushService(Landroid/content/Context;)V

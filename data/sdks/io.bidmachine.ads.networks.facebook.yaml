@@ -1,0 +1,33 @@
+id: io.bidmachine.ads.networks.facebook
+name: BidMachine Facebook Audience Network Adapter
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine mediation adapter connecting the BidMachine programmatic ad SDK with Meta
+      Audience Network.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 广告聚合适配器，用于将 BidMachine 程序化广告 SDK 对接至 Meta Audience Network。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.facebook.FacebookBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.facebook.FacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.facebook.FacebookRewarded
+variants:
+  standard:
+    sources:
+      io.bidmachine:ads.networks.facebook:
+      - 1.9.5.11
+    allOf:
+    - class:io.bidmachine.ads.networks.facebook.FacebookConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/facebook/FacebookAdapter;->onInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;)Z

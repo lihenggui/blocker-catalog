@@ -1,0 +1,32 @@
+id: com.yodo1.mas.plugin.xiaomi.ad
+name: MiMo Ads
+category: advertising
+icon: icon/xiaomi.svg
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Xiaomi
+    description: Xiaomi MiMo Ads SDK plugin packaged by Yodo1 MAS for mobile game ad monetization.
+  zh-CN:
+    company: 小米
+    description: 由游道易 Yodo1 MAS 封装的小米米盟广告插件，用于移动游戏广告变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.xiaomi.ad.mediation.jingdong.JingdongAdBannerNewAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.xiaomi.ad.mediation.toutiao.ToutiaoAdSplashAdapter
+additionalPackages:
+- com.xiaomi.ad.mediation.jingdong
+- com.xiaomi.ad.mediation.toutiao
+variants:
+  standard:
+    sources:
+      com.yodo1.mas.plugin:xiaomi-ad:
+      - 1.9.0
+    allOf:
+    - class:com.xiaomi.ad.mediation.mimonew.MiMoNewSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/xiaomi/ad/mediation/mimonew/MiMoNewSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/ad/mediation/mimonew/MIMOAdSdkConfig;Lcom/xiaomi/ad/mediation/internal/config/IMediationConfigInitListener;)V

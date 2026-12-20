@@ -1,0 +1,36 @@
+id: net.donky.donky.core
+name: Donky
+category: messaging
+v2RuleId: 498
+components:
+  net.donky.core.DonkyBootCompletedReceiver: null
+  net.donky.core.DonkyBroadcastReceiver: null
+  net.donky.core.DonkyIntentService: null
+  net.donky.core.fcm.PushMessagingService: null
+  net.donky.core.gcm.DonkyGCMRegistrationService: null
+  net.donky.core.gcm.DonkyGcmBroadcastReceiver: null
+  net.donky.core.gcm.DonkyGcmIntentService: null
+  net.donky.core.gcm.DonkyInstanceIDService: null
+variants:
+  standard:
+    sources:
+      net.donky:donky-core:
+      - 2.1.0.16
+      - 2.2.0.0
+      - 2.2.0.1
+      - 2.2.0.2
+      - 2.2.0.3
+      - 2.3.0.0
+      - 2.3.0.1
+      - 2.4.0.0
+      - 2.7.0.1
+      - 2.7.0.2
+      - 2.7.0.3
+      - 2.7.0.4
+      - 2.7.0.5
+      - 2.7.0.6
+      - 2.7.0.7
+      - 2.7.0.8
+      - 2.8.0.0
+    allOf:
+    - class:net.donky.core.DonkyCore

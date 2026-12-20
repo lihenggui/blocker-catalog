@@ -1,0 +1,14 @@
+id: com.esri.arcgisruntime.arcgis.android
+name: ArcGIS Runtime SDK for Android
+category: mapping
+v2RuleId: 315
+variants:
+  standard:
+    sources:
+      com.esri.arcgisruntime:arcgis-android:
+      - 100.15.8
+    allOf:
+    - class:com.esri.arcgisruntime.geometry.GeometryEngine
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/esri/arcgisruntime/ArcGISRuntimeEnvironment;->initialize()V

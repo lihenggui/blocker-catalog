@@ -1,0 +1,27 @@
+id: io.appmetrica.analytics.analytics.screenshot
+name: AppMetrica Screenshot
+category: analytics
+icon: icon/appmetrica.svg
+website: https://appmetrica.yandex.com
+i18n:
+  en:
+    company: Yandex
+    description: AppMetrica module detecting user screenshot actions as analytics events on Android.
+  zh-CN:
+    company: Yandex
+    description: AppMetrica 截屏检测模块，用于捕获用户在 Android 设备上的截屏行为并上报统计事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.appmetrica.analytics.screenshot.impl.v
+v2RuleId: 161
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics-screenshot:
+      - 7.8.0
+    allOf:
+    - class:io.appmetrica.analytics.screenshot.internal.ScreenshotClientModuleEntryPoint
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/appmetrica/analytics/screenshot/internal/ScreenshotClientModuleEntryPoint;->onActivated()V

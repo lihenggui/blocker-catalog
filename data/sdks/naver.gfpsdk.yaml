@@ -1,0 +1,72 @@
+id: naver.gfpsdk
+name: NAVER GFP Ad SDK
+category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.naver.gfpsdk.mediation.GfpBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.naver.gfpsdk.mediation.GfpRewardedAdAdapter
+- kind: ad-serving
+  allOf:
+  - class:com.naver.gfpsdk.o
+v2RuleId: 502
+components:
+  com.naver.gfpsdk.GfpInitProvider: null
+  com.naver.gfpsdk.debugger.file.GfpAdDebuggerFileProvider: null
+  com.naver.gfpsdk.inspector.file.GfpAdInspectorFileProvider: null
+  com.naver.gfpsdk.internal.debugger.ui.adlogs.GfpAdDebuggerAdLogActivity: null
+  com.naver.gfpsdk.internal.debugger.ui.cachedads.GfpAdDebuggerCachedAdDetailActivity: null
+  com.naver.gfpsdk.internal.debugger.ui.main.GfpAdDebuggerMainActivity: null
+  com.naver.gfpsdk.internal.inspector.ui.adlogs.GfpAdInspectorAdLogActivity: null
+  com.naver.gfpsdk.internal.inspector.ui.main.GfpAdInspectorMainActivity: null
+variants:
+  api-8a636fa070:
+    sources:
+      com.naver.gfpsdk:nam-core:
+      - 8.10.0
+      - 8.10.1
+      - 8.10.2
+      - 8.10.3
+      - 8.11.0
+      - 8.11.1
+      - 8.12.0
+      - 8.13.0
+      - 8.14.0
+      - 8.15.0
+      - 8.15.1
+      - 8.16.0
+      - 8.17.0
+      - 8.17.1
+      - 8.17.2
+      - 8.18.0
+      - 8.18.1
+      - 8.19.0
+      - 8.4.2
+      - 8.8.4
+      - 8.9.0
+    allOf:
+    - class:com.naver.gfpsdk.UnifiedAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V
+  standard:
+    sources:
+      com.naver.gfpsdk:gfpsdk-core:
+      - 4.3.0
+      - 4.3.0-alpha.3
+      - 4.3.0-beta.1
+    allOf:
+    - class:com.naver.gfpsdk.GfpRewardedAdManager
+    - class:com.naver.gfpsdk.GfpSdk
+    - class:com.naver.gfpsdk.GfpVideoAdManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.naver.gfpsdk.GfpInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/naver/gfpsdk/GfpSdk;->initialize(Landroid/content/Context;Lcom/naver/gfpsdk/GfpSdk$InitializationCallback;)V

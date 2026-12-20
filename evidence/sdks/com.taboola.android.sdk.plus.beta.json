@@ -1,0 +1,43 @@
+{
+  "groups": [
+    {
+      "module": "com.taboola:android-sdk-plus-beta",
+      "namespace": "com.taboola.android.plus",
+      "declarations": [
+        "class:com.taboola.android.plus.core.SdkPlusCore",
+        "class:com.taboola.android.plus.shared.SdkPlusContextProvider",
+        "component:provider:com.taboola.android.plus.shared.SdkPlusContextProvider"
+      ],
+      "components": [
+        "component:activity:com.taboola.android.plus.notifications.scheduled.TaboolaUnlockActivity",
+        "component:provider:com.taboola.android.plus.shared.SdkPlusContextProvider",
+        "component:receiver:com.taboola.android.plus.home.screen.widget.TBHomeScreenWidget",
+        "component:receiver:com.taboola.android.plus.notifications.push.OcambaPushReceiver",
+        "component:receiver:com.taboola.android.plus.notifications.push.PushNotificationsStateReceiver",
+        "component:receiver:com.taboola.android.plus.notifications.scheduled.ScheduledNotificationStateReceiver",
+        "component:receiver:com.taboola.android.plus.shared.OnApplicationUpdatedReceiver",
+        "component:service:com.taboola.android.plus.core.RemoteConfigRefreshJob",
+        "component:service:com.taboola.android.plus.home.screen.widget.TBWidgetService",
+        "component:service:com.taboola.android.plus.home.screen.widget.job.WidgetRefreshJob",
+        "component:service:com.taboola.android.plus.notifications.scheduled.TBNotificationRefreshJob"
+      ],
+      "behavior": {
+        "classes": {
+          "com.taboola.android.plus.notifications.scheduled.TBScheduledNotificationAnalyticsManager": "c7476c5f5007d45869ed33caac5614c8023b860d9a717a96d0c030b7c351b1e0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/taboola/android/plus/notifications/scheduled/TBScheduledNotificationAnalyticsManager;->sendUserNotificationEngagementGroupPromotedEvent(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/taboola/android/plus/notifications/scheduled/TBScheduledNotificationAnalyticsManager;->sendEvent(Lcom/taboola/android/plus/common/EventProperties;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.0.rc9": "3b5d45e5971eb0dfb14f848a96e7162d3a299b61a94d4ee577e2c67a305457fe"
+      }
+    }
+  ]
+}

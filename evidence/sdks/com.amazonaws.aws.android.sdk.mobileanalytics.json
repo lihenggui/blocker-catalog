@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "module": "com.amazonaws:aws-android-sdk-mobileanalytics",
+      "namespace": "com.amazonaws.services.mobileanalytics",
+      "declarations": [
+        "class:com.amazonaws.services.mobileanalytics.AmazonMobileAnalyticsClient",
+        "method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;",
+        "method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsCallback;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;",
+        "method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsConfig;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;",
+        "method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Lcom/amazonaws/regions/Regions;Lcom/amazonaws/auth/AWSCredentialsProvider;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsConfig;Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsCallback;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;",
+        "method:Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;->getOrCreateInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/MobileAnalyticsManager;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amazonaws.mobileconnectors.amazonmobileanalytics.internal.event.DefaultEventClient": "1aee32e804374cf8a6552139d3ab7b473e5554532995f48bd45a1649a1e78273"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/internal/event/DefaultEventClient;->recordEvent(Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/AnalyticsEvent;)V",
+              "Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/internal/event/DefaultEvent;->createFromEvent(Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/internal/core/AnalyticsContext;Ljava/lang/String;JLcom/amazonaws/mobileconnectors/amazonmobileanalytics/internal/event/InternalEvent;)Lcom/amazonaws/mobileconnectors/amazonmobileanalytics/internal/event/DefaultEvent;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.20.1": "d3b5b82b269f7ef79510f5c07031770ffff43fd628a1f7dc3b1fb08a70a083b4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+id: io.catappult.appcoins.ads
+name: AppCoins Ads
+category: advertising
+website: https://github.com/Catappult/appcoins-sdk/appcoins-ads
+i18n:
+  en:
+    company: Catappult
+    description: AppCoins Billing SDK
+  zh-CN:
+    company: Catappult
+    description: AppCoins 计费 SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.asf.appcoins.sdk.ads.repository.AppcoinsAdvertisementRepository
+components:
+  com.asf.appcoins.sdk.ads.poa.SDKPoAService: null
+variants:
+  standard:
+    sources:
+      io.catappult:appcoins-ads:
+      - 0.6.7.0
+      - 0.6.7.2
+      - 0.7.3.0
+      - 0.7.4.0
+      - 0.8.0.0
+      - 0.8.0.1
+      - 0.8.0.2
+      - 0.8.0.3
+    allOf:
+    - class:com.asf.appcoins.sdk.ads.AppCoinsAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/asf/appcoins/sdk/ads/poa/manager/PoAManager;->init(Landroid/content/Context;Lcom/asf/appcoins/sdk/ads/poa/PoAServiceConnector;I)V

@@ -1,0 +1,77 @@
+{
+  "groups": [
+    {
+      "module": "com.github.mrkenitvnn:myG-develop",
+      "namespace": "vn.myg",
+      "declarations": [
+        "class:vn.myg.gamesdk.MYGMobileSdk",
+        "instance:Lvn/myg/gamesdk/MYGMobileSdk;->create(Landroid/app/Activity;Lvn/myg/gamesdk/config/MobileSdkConfig;Lvn/myg/gamesdk/callback/MYGConnectFinished;)V"
+      ],
+      "components": [
+        "component:activity:vn.myg.gamesdk.common.OpenWebviewActivity",
+        "component:activity:vn.myg.gamesdk.features.auth.AuthActivity",
+        "component:activity:vn.myg.gamesdk.features.payment.PaymentActivity",
+        "component:activity:vn.myg.gamesdk.features.payment.banking.PaymentBankingActivity",
+        "component:activity:vn.myg.gamesdk.features.user.UserActivity",
+        "component:receiver:vn.myg.gamesdk.features.notification.MyGNotifiListener",
+        "component:receiver:vn.myg.gamesdk.features.tracking.InstallReceiver",
+        "component:service:vn.myg.gamesdk.features.notification.GCMNotificationIntentService"
+      ],
+      "behavior": {
+        "classes": {
+          "vn.myg.gamesdk.MYGMobileSdk": "2de33d7bec924552676874c0d7d676194171d75ebc49d28e4b0249e4d1941a5d"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lvn/myg/gamesdk/MYGMobileSdk;->setUpAfterHaveServerConfig(Lvn/myg/network/entities/mobile/ServerConfig;)V",
+              "Lcom/google/ads/conversiontracking/AdWordsConversionReporter;->reportWithConversionId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.4": "6750e7ad0f89a898cf08aac48cbb545ba0fd47debb00d89b2f69776e37aec805"
+      }
+    },
+    {
+      "module": "com.github.mrkenitvnn:myG-sdk",
+      "namespace": "vn.myg",
+      "declarations": [
+        "class:vn.myg.gamesdk.MYGMobileSdk",
+        "instance:Lvn/myg/gamesdk/MYGMobileSdk;->create(Landroid/app/Activity;Lvn/myg/gamesdk/config/MobileSdkConfig;Lvn/myg/gamesdk/callback/MYGConnectFinished;)V"
+      ],
+      "components": [
+        "component:activity:vn.myg.gamesdk.common.OpenWebviewActivity",
+        "component:activity:vn.myg.gamesdk.features.auth.AuthActivity",
+        "component:activity:vn.myg.gamesdk.features.payment.PaymentActivity",
+        "component:activity:vn.myg.gamesdk.features.payment.banking.PaymentBankingActivity",
+        "component:activity:vn.myg.gamesdk.features.payment.iap.PaymentIapActivity",
+        "component:activity:vn.myg.gamesdk.features.payment.payment_web.PaymentWebActivity",
+        "component:activity:vn.myg.gamesdk.features.user.UserActivity",
+        "component:receiver:vn.myg.gamesdk.features.notification.MyGNotifiListener",
+        "component:receiver:vn.myg.gamesdk.features.tracking.InstallReceiver",
+        "component:service:vn.myg.gamesdk.features.notification.MyGFirebaseInstanceIDService",
+        "component:service:vn.myg.gamesdk.features.notification.MyGFirebaseMessagingService"
+      ],
+      "behavior": {
+        "classes": {
+          "vn.myg.gamesdk.MYGMobileSdk": "d869caa40f23c9aef7f096fff2737d2046f028dfece92906f39f41de28ef9182"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lvn/myg/gamesdk/MYGMobileSdk;->setUpAfterHaveServerConfig(Lvn/myg/network/entities/mobile/ServerConfig;)V",
+              "Lcom/google/ads/conversiontracking/AdWordsConversionReporter;->reportWithConversionId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.9.0": "61efd6e5ae16635d5a0cf6eef8f64a6dd83563de806cd83fab7323dd35fdcf43"
+      }
+    }
+  ]
+}

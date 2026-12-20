@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.mediation:mediation-sdk",
+      "namespace": "com.unity3d.mediation",
+      "declarations": [
+        "class:com.unity3d.mediation.UnityMediationSDKModuleInitializer",
+        "initializer:com.unity3d.mediation.UnityMediationSDKModuleInitializer",
+        "method:Lcom/unity3d/mediation/UnityMediation;->initialize(Lcom/unity3d/mediation/InitializationConfiguration;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.InterstitialAd": "74f0fbf4d95f3f6e22357884872529ab0bbfa4a1dac6d25aa6ebddc0dd623967",
+          "com.unity3d.mediation.g": "6a0f02e4e2c6734abbe31706f457b0061449b7d086e0e8169c89cbb215c72b09",
+          "com.unity3d.mediation.i0": "3952875d742dd1e09073897a1d596401c6edb4c52adbed767daa5e2690a57f82"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/i0;->a(Lcom/unity3d/mediation/mediationadapter/AdNetwork;)Lcom/unity3d/mediation/waterfallservice/a;",
+              "Lcom/unity3d/mediation/mediationadapter/MediationAdaptersManager;->getInterstitialAdAdapterForAdNetwork(Lcom/unity3d/mediation/mediationadapter/AdNetwork;)Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialAdapter;"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/unity3d/mediation/InterstitialAd;->show(Lcom/unity3d/mediation/IInterstitialAdShowListener;)V",
+              "Lcom/unity3d/mediation/g;->a(Lcom/unity3d/mediation/ad/f;Lcom/unity3d/mediation/mediationadapter/ad/IMediationAdShowListener;)V",
+              "Lcom/unity3d/mediation/mediationadapter/ad/IMediationAd;->show(Landroid/content/Context;Lcom/unity3d/mediation/mediationadapter/ad/IMediationAdShowListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "f5242bedefd85aa6689e1b9119148274e4d087877a64454a08af598b9fa7e444"
+      }
+    }
+  ]
+}

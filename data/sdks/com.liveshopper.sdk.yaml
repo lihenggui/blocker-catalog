@@ -1,0 +1,33 @@
+id: com.liveshopper.sdk
+name: LiveShopper SDK
+category: mobile-insights
+website: https://github.com/liveshopper/liveshopper-sdk-android
+i18n:
+  en:
+    company: LiveShopper
+    description: The real time insight platform for mobile apps.
+  zh-CN:
+    company: LiveShopper
+    description: 面向移动应用的实时洞察平台。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.liveshopper.sdk.LiveShopperSDK$TrackingImpl
+components:
+  com.liveshopper.sdk.internal.app.LSInitProvider: null
+  com.liveshopper.sdk.internal.app.LSJobScheduler: null
+  com.liveshopper.sdk.internal.location.LSLocationReceiver: null
+variants:
+  standard:
+    sources:
+      com.liveshopper.sdk:sdk:
+      - 0.0.1
+      - 0.0.2
+    allOf:
+    - class:com.liveshopper.sdk.LiveShopperSDK
+    - class:com.liveshopper.sdk.internal.services.TrackingService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/liveshopper/sdk/LiveShopper;->initialize(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/liveshopper/sdk/LiveShopperSDK;->initialize(Ljava/lang/String;)V

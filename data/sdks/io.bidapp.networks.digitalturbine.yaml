@@ -1,0 +1,28 @@
+id: io.bidapp.networks.digitalturbine
+name: Digital Turbine
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Digital Turbine adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: 适用于 Bidapp 聚合的 Digital Turbine 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.digitalturbine.BIDDigitalTurbineBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.digitalturbine.BIDDigitalTurbineFullscreen
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:digitalturbine:
+      - 2.4.5
+    allOf:
+    - class:io.bidapp.networks.digitalturbine.BIDDigitalTurbineSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/digitalturbine/BIDDigitalTurbineSDK;->initializeSDK(Landroid/content/Context;)V

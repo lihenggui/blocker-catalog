@@ -1,0 +1,68 @@
+id: io.adrop.adrop.ads
+name: Adrop Ads
+category: advertising
+website: https://github.com/OpenRhapsody/adrop-ads-android
+i18n:
+  en:
+    company: OpenRhapsody
+    description: Adrop mobile advertising SDK for serving banner, native, interstitial, splash, and rewarded
+      ads in Android apps.
+  zh-CN:
+    company: OpenRhapsody
+    description: Adrop 移动广告 SDK，支持在 Android 应用中投放横幅、原生、插屏、开屏与激励视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.banner.AdropBannerHost
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.banner.AdropQuestBannerHost
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.interstitial.AdropInterstitialAdWebView
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.nativeAd.AdropNativeAd
+- kind: ad-serving
+  allOf:
+  - class:io.adrop.ads.popupAd.AdropPopupAdAdapter
+components:
+  io.adrop.ads.banner.AdropQuestActivity: null
+  io.adrop.ads.interstitial.AdropInterstitialAdActivity: null
+  io.adrop.ads.popupAd.AdropPopupAdActivity: null
+  io.adrop.ads.rewardedAd.AdropRewardedAdActivity: null
+  io.adrop.ads.splash.AdropSplashAdActivity: null
+variants:
+  standard:
+    sources:
+      io.adrop:adrop-ads:
+      - 1.10.0
+      - 1.10.1
+      - 1.10.2
+      - 1.10.3
+      - 1.10.4
+      - 1.10.5
+      - 1.10.6
+      - 1.11.0
+      - 1.11.1
+      - 1.11.2
+      - 1.12.0
+      - 1.12.1
+      - 1.12.2
+      - 1.13.0
+      - 1.14.0
+      - 1.15.0
+      - 1.16.0
+      - 1.3.15
+      - 1.9.1
+      - 1.9.2
+      - 1.9.2-alpha.0
+    allOf:
+    - class:io.adrop.ads.Adrop
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/adrop/ads/Adrop;->initialize(Landroid/app/Application;Z)V
+    - route: explicit
+      entryPoint: method:Lio/adrop/ads/Adrop;->initialize(Landroid/app/Application;Z[Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/adrop/ads/Adrop;->initialize(Landroid/app/Application;Z[Ljava/lang/String;Ljava/lang/String;)V

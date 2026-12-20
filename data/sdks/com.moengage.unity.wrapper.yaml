@@ -1,0 +1,30 @@
+id: com.moengage.unity.wrapper
+name: MoEngage Unity Wrapper
+category: analytics
+icon: icon/moengage.svg
+website: https://github.com/moengage/MoEngage-Unity-SDK
+i18n:
+  en:
+    company: MoEngage
+    description: Wrapper SDK for unity framework support on MoEngage Platform
+  zh-CN:
+    company: MoEngage
+    description: 用于在 MoEngage 平台上支持 Unity 框架的封装 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.unity.wrapper.MoEAndroidWrapper
+variants:
+  standard:
+    sources:
+      com.moengage:unity-wrapper:
+      - 3.2.0
+    allOf:
+    - class:com.moengage.unity.wrapper.MoEAndroidWrapper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/unity/wrapper/MoEAndroidWrapper;->initialize(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/unity/wrapper/MoEInitializer;->initialiseDefaultInstance(Landroid/content/Context;Lcom/moengage/core/MoEngage$Builder;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/unity/wrapper/MoEInitializer;->initialiseDefaultInstance(Landroid/content/Context;Lcom/moengage/core/MoEngage$Builder;Lcom/moengage/core/model/SdkState;)V

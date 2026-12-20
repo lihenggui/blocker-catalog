@@ -1,0 +1,91 @@
+id: com.bigossp.bigo.ads
+name: BIGO Ads
+category: advertising
+icon: icon/bigo.svg
+website: https://www.bigoads.com
+i18n:
+  en:
+    company: BIGO
+    description: BIGO Ads core mobile advertising SDK for serving banner, native, interstitial, splash,
+      and rewarded video ads.
+  zh-CN:
+    company: BIGO
+    description: BIGO Ads 核心移动广告 SDK，用于在 Android 应用中投放横幅、原生、插屏、开屏与激励视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:sg.bigo.ads.ad.banner.BigoAdView
+- kind: ad-serving
+  allOf:
+  - class:sg.bigo.ads.controller.loader.AbstractAdLoader
+v2RuleId: 506
+components:
+  sg.bigo.ads.ad.splash.AdSplashActivity: null
+  sg.bigo.ads.ad.splash.LandscapeAdSplashActivity: null
+  sg.bigo.ads.api.AdActivity: null
+  sg.bigo.ads.api.CompanionAdActivity: null
+  sg.bigo.ads.api.LandingStyleableActivity: null
+  sg.bigo.ads.api.LandscapeAdActivity: null
+  sg.bigo.ads.api.LandscapeCompanionAdActivity: null
+  sg.bigo.ads.api.PopupAdActivity: null
+  sg.bigo.ads.controller.form.AdFormActivity: null
+  sg.bigo.ads.controller.provider.BigoAdsProvider: null
+  sg.bigo.ads.core.mraid.MraidVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.bigossp:bigo-ads:
+      - 5.10.0
+      - 5.10.1
+      - 5.2.0
+      - 5.2.1
+      - 5.3.0
+      - 5.4.0
+      - 5.5.0
+      - 5.5.1
+      - 5.5.2
+      - 5.6.1
+      - 5.6.2
+      - 5.7.0
+      - 5.7.1
+      - 5.8.0
+      - 5.8.1
+      - 5.8.2
+      - 5.9.0
+      - 6.0.0
+      - 6.0.1
+      - 6.1.0
+      com.bigossp:bigo-ads-customize:
+      - 4.0.2
+      com.bigossp:bigo-ads-lite:
+      - 5.0.0
+      - 5.0.1
+      com.bigossp:bigo-ads-spec:
+      - 5.10.0
+      - 5.10.1
+      - 5.2.0
+      - 5.2.1
+      - 5.3.0
+      - 5.4.0
+      - 5.5.0
+      - 5.5.1
+      - 5.5.2
+      - 5.6.1
+      - 5.6.2
+      - 5.7.0
+      - 5.7.1
+      - 5.8.0
+      - 5.8.1
+      - 5.8.2
+      - 5.9.0
+      - 6.0.0
+      - 6.0.1
+      - 6.1.0
+      com.bigossp:bigo-ads-spec-lite:
+      - 5.0.0
+      - 5.0.1
+    allOf:
+    - class:sg.bigo.ads.api.AdLoader
+    initialization:
+    - route: explicit
+      entryPoint: method:Lsg/bigo/ads/BigoAdSdk;->initialize(Landroid/content/Context;Lsg/bigo/ads/api/AdConfig;Lsg/bigo/ads/BigoAdSdk$InitListener;)V

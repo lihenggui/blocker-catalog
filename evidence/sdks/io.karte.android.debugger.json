@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.karte.android:debugger",
+      "namespace": "io.karte.android.debugger",
+      "declarations": [
+        "class:io.karte.android.debugger.Debugger",
+        "instance:Lio/karte/android/debugger/Debugger;->configure(Lio/karte/android/KarteApp;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.karte.android.debugger.Debugger": "c2bf5275779b015d41c7b599e1680dec565a41323555a4db7942f4c48dea1c72"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/karte/android/debugger/Debugger;->intercept$lambda$0(Lio/karte/android/tracking/client/TrackRequest;Lio/karte/android/debugger/Debugger;)V",
+              "Lio/karte/android/tracking/client/TrackRequest;->getJson()Lorg/json/JSONObject;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "a68eba72605aef3f2f82e23150a6ffb8a526b70c87fecb0d1ae771b3db2f70a7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.indicative.client.android:Indicative-Android",
+      "namespace": "com.indicative.client.android",
+      "declarations": [
+        "class:com.indicative.client.android.Indicative",
+        "method:Lcom/indicative/client/android/Indicative;->launch(Landroid/content/Context;Ljava/lang/String;)Lcom/indicative/client/android/Indicative;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.indicative.client.android.Indicative$SendEventsTimerThread": "ca4f2e2a8610779f17be90329a342eb4f2196d5265120dc086df4c742f9eb1b5"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/indicative/client/android/Indicative$SendEventsTimerThread;->run()V",
+              "Lcom/indicative/client/android/Indicative;->sendAllEvents(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "8a085eb379ca058d44d97583be30645e49dafcaf93cbaa954e4deabcf0c8d2c3"
+      }
+    }
+  ]
+}

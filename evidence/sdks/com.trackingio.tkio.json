@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.trackingio:tkio",
+      "namespace": "com.reyun.tracking",
+      "declarations": [
+        "class:com.reyun.tracking.sdk.Tracking",
+        "method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Lcom/reyun/tracking/sdk/InitParameters;)V",
+        "method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/reyun/tracking/sdk/Tracking;->initWithKeyAndChannelId(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.reyun.tracking.sdk.Tracking": "13ded29ba34f1aa2d3d6b75bdf58745cdc776aa8af3dd7f7e67633638393aa08"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/reyun/tracking/sdk/Tracking;->addRecordToDbase(Ljava/lang/String;Lorg/json/JSONObject;I)J",
+              "Lcom/reyun/tracking/utils/ReYunDatabaseUtil;->insert(Landroid/content/ContentValues;)J"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.8.2": "8528b165100f82b71cf30afe5ce8f10cf87fa6494d94f31186834e52c779440a"
+      }
+    }
+  ]
+}

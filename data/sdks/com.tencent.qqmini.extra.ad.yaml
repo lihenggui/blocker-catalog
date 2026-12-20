@@ -1,0 +1,66 @@
+id: com.tencent.qqmini.extra.ad
+name: Tencent QQ Mini Game Ads
+category: advertising
+icon: icon/tencent-cloud.svg
+website: https://q.qq.com
+i18n:
+  en:
+    company: Tencent
+    description: Tencent QQ Mini Game advertising extension SDK providing rewarded, banner, and interstitial
+      ad integrations.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯 QQ 小游戏广告扩展 SDK，为小游戏提供激励视频、横幅及插屏广告集成能力。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tencent.qqmini.ad.proxyimpl.AdProxyDefault$BannerAdView
+- kind: ad-mediation
+  allOf:
+  - class:com.tencent.qqmini.ad.proxyimpl.AdProxyDefault$RewardVideoView
+v2RuleId: 8
+components:
+  com.tencent.qqmini.ad.RewardvideoLandscapeADActivity1: null
+  com.tencent.qqmini.ad.RewardvideoLandscapeADActivity2: null
+  com.tencent.qqmini.ad.RewardvideoLandscapeADActivity3: null
+  com.tencent.qqmini.ad.RewardvideoLandscapeADActivity4: null
+  com.tencent.qqmini.ad.RewardvideoLandscapeADActivity5: null
+  com.tencent.qqmini.ad.RewardvideoPortraitADActivity1: null
+  com.tencent.qqmini.ad.RewardvideoPortraitADActivity2: null
+  com.tencent.qqmini.ad.RewardvideoPortraitADActivity3: null
+  com.tencent.qqmini.ad.RewardvideoPortraitADActivity4: null
+  com.tencent.qqmini.ad.RewardvideoPortraitADActivity5: null
+  com.tencent.qqmini.ad.SDKCustomADActivity1: null
+  com.tencent.qqmini.ad.SDKCustomADActivity2: null
+  com.tencent.qqmini.ad.SDKCustomADActivity3: null
+  com.tencent.qqmini.ad.SDKCustomADActivity4: null
+  com.tencent.qqmini.ad.SDKCustomADActivity5: null
+variants:
+  standard:
+    sources:
+      com.tencent.qqmini:extra_ad:
+      - 1.71.3.5_automotive
+      - 1.71.4
+      - 1.71.4_mp
+      - 1.71.5
+      - 1.71.5.1_mp
+      - 1.71.5.2_mp
+      - 1.71.5.3
+      - 1.71.5.3_automotive
+      - 1.71.5.3_support_ITC
+      - 1.71.5.4_support_ITC
+      - 1.71.5.5_support_ITC
+      - 1.71.5.6
+      - 1.71.5_mp
+      - 1.71.6.1_support_ITC
+      - 1.71.6.2_support_ITC
+      - 1.71.6.3_support_ITC
+      - 1.71.6.4_support_ITC
+      - 1.71.6.5
+      - 1.71.6_support_ITC
+      - 1.71.7
+    allOf:
+    - class:com.tencent.qqmini.ad.proxyimpl.AdProxyDefault
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/tencent/qqmini/ad/proxyimpl/AdProxyDefault;-><init>()V

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-csj-ad-adapter",
+      "namespace": "com.windmill.toutiao",
+      "declarations": [
+        "class:com.windmill.toutiao.TouTiaoNIAdapter",
+        "instance:Lcom/windmill/toutiao/TouTiaoAdapterProxy;->initializeADN(Landroid/content/Context;Ljava/util/Map;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.windmill.toutiao.TouTiaoBannerAdapter": "bdfe9e010e7f58b6b6237278ca2a925b67dd1159be5765f8140bf0329f853aa2",
+          "com.windmill.toutiao.TouTiaoRewardVideoAdapter": "5218a4eb8b492ca4bf6732c4e78f66519623021a2f81532edee7377d03bcdd03",
+          "com.windmill.toutiao.TouTiaoSplashAdAdapter": "07dfa39bf966e13857b3ce781cb3d6cd1e818119ab20ca3699a3b13b61ac7956"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/toutiao/TouTiaoBannerAdapter;->loadAd(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/toutiao/TouTiaoRewardVideoAdapter;->loadAd(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadRewardVideoAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$RewardVideoAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/toutiao/TouTiaoSplashAdAdapter;->loadAd(Landroid/app/Activity;Landroid/view/ViewGroup;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.7.0.5": "cf93b46559605dda2e49466ae7037bf20ff16baa0174841196abb1ca55f52b89"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+id: com.yodo1.suit.bridge.advert
+name: Yodo1 MAS Bridge
+category: advertising
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-Suit-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 Suit advertising bridge module connecting Yodo1 Suit with Yodo1 MAS monetization.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 Suit 广告桥接模块，用于连接 Yodo1 Suit 与 Yodo1 MAS 广告变现服务。
+variants:
+  standard:
+    sources:
+      com.yodo1.suit.bridge:advert:
+      - 3.18.10
+    allOf:
+    - class:com.yodo1.mas.bridge.open.UnityYodo1Mas
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/mas/bridge/open/UnityYodo1Mas;->initSDK(Landroid/app/Activity;Ljava/lang/String;)V

@@ -1,0 +1,30 @@
+id: com.inmobi.analyticssdk.moepluginsdk
+name: MoEngage Plugin SDK
+category: analytics
+icon: icon/inmobi.svg
+i18n:
+  en:
+    company: InMobi
+    description: Swish Analytics SDK
+  zh-CN:
+    company: InMobi
+    description: Swish Analytics 统计分析 SDK
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.swish.moepluginsdk.MoEngagePlugin
+  - class:com.swish.moepluginsdk.util.MoEngageEvent
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.moepluginsdk.MoEngagePlugin
+  - class:com.swish.moepluginsdk.util.MoEngageEvent
+variants:
+  standard:
+    sources:
+      com.inmobi.analyticssdk:moePluginSDK:
+      - 1.7.0
+    allOf:
+    - class:com.swish.moepluginsdk.MoEngagePlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/moepluginsdk/MoEngagePlugin;->init()V

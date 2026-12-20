@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.growingio.android:analytics-ga",
+      "namespace": "com.growingio.android.analytics.google",
+      "declarations": [
+        "class:com.growingio.android.analytics.google.GoogleAnalyticsInjector"
+      ],
+      "behavior": {
+        "classes": {
+          "com.growingio.android.analytics.google.GoogleAnalyticsAdapter": "6f60ab5b76adda39f49061d70588d57d7761b6fafb408260c6d3b345a0a58053",
+          "com.growingio.android.analytics.google.GoogleAnalyticsAdapter$3": "e6d6fc5a592622827811c287de839de4e54fa97f6e64f4287c4e8be7c9c3aaff"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/growingio/android/analytics/google/GoogleAnalyticsAdapter$3;->run()V",
+              "Lcom/growingio/android/analytics/google/GoogleAnalyticsAdapter;->access$300(Lcom/growingio/android/analytics/google/GoogleAnalyticsAdapter;Lcom/growingio/android/sdk/track/events/base/BaseEvent$BaseBuilder;Lcom/growingio/android/analytics/google/model/TrackerInfo;)V",
+              "Lcom/growingio/android/analytics/google/GoogleAnalyticsAdapter;->newAnalyticsEvent(Lcom/growingio/android/sdk/track/events/base/BaseEvent$BaseBuilder;Lcom/growingio/android/analytics/google/model/TrackerInfo;)V",
+              "Lcom/growingio/android/analytics/google/GoogleAnalyticsAdapter;->postAnalyticsEvent(Lcom/growingio/android/analytics/google/model/AnalyticsEvent;)V",
+              "Lcom/growingio/android/sdk/track/TrackMainThread;->postGEventToTrackMain(Lcom/growingio/android/sdk/track/middleware/GEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.4.0": "0517d5a264544e5f8258fff167d9945bf79b84f0939adeefc311d33709a4f2ea"
+      }
+    }
+  ]
+}

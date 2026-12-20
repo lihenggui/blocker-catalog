@@ -1,0 +1,226 @@
+id: com.mercadopago.android.px.checkout
+name: Mercado Pago Checkout
+category: payments
+icon: icon/mercadopago.svg
+website: https://github.com/mercadopago/px-android
+i18n:
+  en:
+    company: Mercado Pago
+    description: MercadoPago Android Checkout
+  zh-CN:
+    company: Mercado Pago
+    description: MercadoPago Android 收银台支付组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadopago.android.px.tracking.internal.MPTracker
+components:
+  com.mercadopago.android.px.internal.di.PxCheckoutInitProvider:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Prepares Mercado Pago checkout's network and session services when the app starts.
+        disableEffect: Checkout may fail to open if its network or session services are not ready.
+      zh-CN:
+        description: 应用启动时初始化 Mercado Pago 支付页面所需的网络和会话服务。
+        disableEffect: 网络或会话服务尚未就绪时，支付页面可能无法打开。
+  com.mercadopago.android.px.internal.features.ErrorActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows payment errors and the recovery options for a failed payment.
+        disableEffect: Users may not see the payment error or available recovery options.
+      zh-CN:
+        description: 显示支付失败的错误信息和可用的后续处理选项。
+        disableEffect: 用户可能无法查看支付错误或可用的后续处理选项。
+  com.mercadopago.android.px.internal.features.IssuersActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Lists eligible card issuers so users can choose one for the payment.
+        disableEffect: Users may not be able to choose a card issuer for the payment.
+      zh-CN:
+        description: 列出符合条件的发卡机构，供用户选择。
+        disableEffect: 用户可能无法为这笔付款选择发卡机构。
+  com.mercadopago.android.px.internal.features.PaymentTypesActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Lets users choose a payment type for the selected payment method.
+        disableEffect: Users may not be able to choose a payment type for the selected method.
+      zh-CN:
+        description: 供用户为所选付款方式选择支付类型。
+        disableEffect: 用户可能无法为所选付款方式选择支付类型。
+  com.mercadopago.android.px.internal.features.SecurityCodeActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Collects the card security code needed to continue a payment.
+        disableEffect: Users may not be able to enter the security code needed to continue.
+      zh-CN:
+        description: 收集继续付款所需的银行卡安全码。
+        disableEffect: 用户可能无法输入继续付款所需的安全码。
+  com.mercadopago.android.px.internal.features.TermsAndConditionsActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows the terms and conditions for payment.
+        disableEffect: Users may not be able to review the payment terms.
+      zh-CN:
+        description: 显示付款条款和条件。
+        disableEffect: 用户可能无法查看付款条款。
+  com.mercadopago.android.px.internal.features.bank_deal_detail.BankDealDetailActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows details for the selected bank offer.
+        disableEffect: Users may not be able to review the selected bank offer's details.
+      zh-CN:
+        description: 显示所选银行优惠的详情。
+        disableEffect: 用户可能无法查看所选银行优惠的详情。
+  com.mercadopago.android.px.internal.features.bank_deals.BankDealsActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Lists bank offers available for the current payment.
+        disableEffect: Users may not be able to view or choose a bank offer while paying.
+      zh-CN:
+        description: 列出当前付款可用的银行优惠。
+        disableEffect: 用户可能无法在付款时查看或选择银行优惠。
+  com.mercadopago.android.px.internal.features.business_result.BusinessPaymentResultActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows the result of a payment in Mercado Pago checkout.
+        disableEffect: Users may not see the result screen for the payment.
+      zh-CN:
+        description: 在 Mercado Pago 支付页面中显示付款结果。
+        disableEffect: 用户可能无法看到这笔付款的结果页面。
+  com.mercadopago.android.px.internal.features.cardvault.CardVaultActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Collects card details to save a payment card to the user's Mercado Pago account.
+        disableEffect: Users may not be able to add a payment card to their Mercado Pago account.
+      zh-CN:
+        description: 收集银行卡信息，以便将支付卡保存到用户的 Mercado Pago 账户。
+        disableEffect: 用户可能无法将支付卡添加到 Mercado Pago 账户。
+  com.mercadopago.android.px.internal.features.checkout.CheckoutActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Opens Mercado Pago checkout and resumes it when a payment link returns users to the
+          app.
+        disableEffect: Users may not be able to open checkout or return to it from a payment link.
+      zh-CN:
+        description: 打开 Mercado Pago 支付页面，并在用户通过支付链接返回应用时恢复页面。
+        disableEffect: 用户可能无法打开支付页面，或无法通过支付链接返回后继续付款。
+  com.mercadopago.android.px.internal.features.guessing_card.GuessingCardActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Collects card and identity details to identify a card for payment or to save it.
+        disableEffect: Users may not be able to identify a card for payment or to save it.
+      zh-CN:
+        description: 收集银行卡和身份信息，以识别用于付款或保存的银行卡。
+        disableEffect: 用户可能无法识别用于付款或保存的银行卡。
+  com.mercadopago.android.px.internal.features.guessing_card.card_association_result.CardAssociationResultErrorActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows an error when card linking fails.
+        disableEffect: Users may not see why card linking failed or what to do next.
+      zh-CN:
+        description: 银行卡关联失败时显示错误信息。
+        disableEffect: 用户可能无法查看关联失败的原因或后续操作。
+  com.mercadopago.android.px.internal.features.guessing_card.card_association_result.CardAssociationResultSuccessActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Confirms that a card has been linked to the user's Mercado Pago account.
+        disableEffect: Users may not see confirmation after linking a card.
+      zh-CN:
+        description: 确认银行卡已关联到用户的 Mercado Pago 账户。
+        disableEffect: 用户可能无法看到银行卡关联成功的确认信息。
+  com.mercadopago.android.px.internal.features.installments.InstallmentsActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Lets users choose an installment plan for a payment.
+        disableEffect: Users may not be able to choose an installment plan.
+      zh-CN:
+        description: 供用户为这笔付款选择分期方案。
+        disableEffect: 用户可能无法选择分期方案。
+  com.mercadopago.android.px.internal.features.payer_information.PayerInformationActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Collects payer information required to make a payment.
+        disableEffect: Users may not be able to enter the payer information required for payment.
+      zh-CN:
+        description: 收集付款所需的付款人信息。
+        disableEffect: 用户可能无法填写付款所需的付款人信息。
+  com.mercadopago.android.px.internal.features.payment_methods.PaymentMethodsActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows payment methods available for the current payment.
+        disableEffect: Users may not be able to view or select payment methods.
+      zh-CN:
+        description: 显示这笔付款可用的付款方式。
+        disableEffect: 用户可能无法查看或选择付款方式。
+  com.mercadopago.android.px.internal.features.payment_result.PaymentResultActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows the result of a Mercado Pago payment.
+        disableEffect: The payment result page may not open.
+      zh-CN:
+        description: 显示 Mercado Pago 付款结果。
+        disableEffect: 付款结果页面可能无法打开。
+  com.mercadopago.android.px.internal.features.payment_vault.PaymentVaultActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows available payment methods for users to choose from.
+        disableEffect: Users may not be able to select an available payment method.
+      zh-CN:
+        description: 显示可供用户选择的付款方式。
+        disableEffect: 用户可能无法选择可用的付款方式。
+  com.mercadopago.android.px.internal.features.plugins.PaymentProcessorActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Opens a payment provider's screen and returns its result to Mercado Pago checkout.
+        disableEffect: The app may not be able to open the payment provider's screen or receive its result.
+      zh-CN:
+        description: 打开支付服务页面，并将返回结果交给 Mercado Pago 支付页面。
+        disableEffect: 应用可能无法打开支付服务页面，或无法接收该页面返回的结果。
+  com.mercadopago.android.px.internal.features.review_and_confirm.ReviewAndConfirmActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Shows the payment summary for users to review and confirm before paying.
+        disableEffect: Users may not be able to review or confirm the payment details.
+      zh-CN:
+        description: 付款前显示付款摘要，供用户核对并确认。
+        disableEffect: 用户可能无法核对或确认付款信息。
+  com.mercadopago.android.px.internal.features.review_payment_methods.ReviewPaymentMethodsActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Lets users review and confirm their selected payment methods.
+        disableEffect: Users may not be able to review or confirm their selected payment methods.
+      zh-CN:
+        description: 供用户查看并确认已选择的付款方式。
+        disableEffect: 用户可能无法查看或确认已选择的付款方式。
+variants:
+  standard:
+    sources:
+      com.mercadopago.android.px:checkout:
+      - 4.53.2
+    allOf:
+    - class:com.mercadopago.android.px.internal.view.ComponentManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.mercadopago.android.px.internal.di.PxCheckoutInitProvider

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:mobilefuse-adapter",
+      "namespace": "com.ironsource.adapters.mobilefuse",
+      "declarations": [
+        "class:com.ironsource.adapters.mobilefuse.MobileFuseAdapter",
+        "instance:Lcom/ironsource/adapters/mobilefuse/MobileFuseAdapter;->initSdk(Lorg/json/JSONObject;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.mobilefuse.banner.MobileFuseBannerAdapter": "816b120b9922c05af9c65ae08ddfc5c34e75820f5c68acbb2da1e49e721180c2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/mobilefuse/banner/MobileFuseBannerAdapter;->loadBannerForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+              "Lcom/mobilefuse/sdk/MobileFuseBannerAd;->loadAdFromBiddingToken(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.7": "a0434d7903b294ed958a1aec4f35a3b5b9fa14be3c1a895d586dfa354061df8c"
+      }
+    }
+  ]
+}

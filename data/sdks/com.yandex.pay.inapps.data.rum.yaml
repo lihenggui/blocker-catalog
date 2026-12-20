@@ -1,0 +1,24 @@
+id: com.yandex.pay.inapps.data.rum
+name: Yandex Pay in-app RUM reporting
+category: analytics
+icon: icon/yandex.svg
+website: https://github.com/yandexmobile/yandex-pay-classic-android
+i18n:
+  en:
+    company: Yandex
+    description: Yandex Pay SDK for Android
+  zh-CN:
+    company: Yandex
+    description: Android 端 Yandex Pay 支付 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.inapps.data.rum.RumReporterImpl
+  - class:com.yandex.pay.inapps.data.rum.RumReporterImpl$sendEvent$2
+variants:
+  standard:
+    sources:
+      com.yandex.pay.inapps:data-rum:
+      - 1.1.0
+    allOf:
+    - class:com.yandex.pay.inapps.data.rum.RumReporterImpl

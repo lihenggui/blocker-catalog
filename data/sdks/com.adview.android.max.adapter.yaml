@@ -1,0 +1,25 @@
+id: com.adview.android.max.adapter
+name: AppLovin MAX AdView Adapter
+category: advertising
+website: https://www.adview.com
+i18n:
+  en:
+    company: AdView
+    description: AdView mediation adapter connecting AppLovin MAX with the AdView mobile advertising network.
+  zh-CN:
+    company: AdView
+    description: AdView 广告聚合适配器，用于将 AppLovin MAX 接入 AdView 移动广告平台。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.applovin.mediation.adapters.AdVgMediationAdapter
+variants:
+  standard:
+    sources:
+      com.adview:android-max-adapter:
+      - 4.4.5
+    allOf:
+    - class:com.applovin.mediation.adapters.AdVgMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/mediation/adapters/AdVgMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

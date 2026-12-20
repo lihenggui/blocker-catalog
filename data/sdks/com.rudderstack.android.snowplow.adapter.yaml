@@ -1,0 +1,29 @@
+id: com.rudderstack.android.snowplow.adapter
+name: RudderStack Snowplow Adapter
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-snowplow-migrator-android-sdk
+i18n:
+  en:
+    description: Snowplow adapter SDK which would help you in sending data to your specified destinations
+      via using Rudderstack core Android SDK
+  zh-CN:
+    description: Snowplow 适配器 SDK，可帮助您通过 RudderStack 核心 Android SDK 将数据发送到指定目标端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.snowplow.adapter.RSTracker
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.snowplow:adapter:
+      - 1.0.0.beta.1
+    allOf:
+    - class:com.rudderstack.android.snowplow.adapter.RSTracker
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/snowplow/adapter/configuration/NetworkConfiguration;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Lcom/rudderstack/android/snowplow/adapter/configuration/NetworkConfiguration;[Lcom/rudderstack/android/snowplow/adapter/configuration/Configuration;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/android/snowplow/adapter/RSTracker;->createTracker(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/rudderstack/android/snowplow/adapter/RSTracker;

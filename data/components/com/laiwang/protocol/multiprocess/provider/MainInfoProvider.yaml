@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Internal Laiwang protocol content provider that exposes main-process PID, authentication
+      context and headers, organization ID, and response routing over IPC calls.
+    disableEffect: Breaks main-process IPC queries for PID, authentication headers, and organization context
+      used by multi-process protocol components.
+  zh-CN:
+    description: 来往协议主进程内部内容提供器，通过 IPC 调用向其他进程提供主进程 PID、认证上下文与请求头、组织 ID 及响应分发。
+    disableEffect: 禁用后多进程协议组件将无法通过跨进程调用获取主进程 PID、认证信息及组织上下文。

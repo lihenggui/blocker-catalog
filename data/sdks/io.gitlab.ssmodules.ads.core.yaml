@@ -1,0 +1,20 @@
+id: io.gitlab.ssmodules.ads.core
+name: SS Ads Core
+category: advertising
+website: https://gitlab.com/ssmodules/ads/ads-manager
+i18n:
+  en:
+    description: Core ad mediation
+  zh-CN:
+    description: 核心广告聚合模块
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.ss.library.ad.core.loader.BaseLoader
+variants:
+  standard:
+    sources:
+      io.gitlab.ssmodules.ads:core:
+      - 1.0.5
+    allOf:
+    - class:com.ss.library.ad.core.loader.BaseLoader

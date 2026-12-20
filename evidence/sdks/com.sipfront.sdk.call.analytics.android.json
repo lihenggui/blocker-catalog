@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "com.sipfront.sdk:call-analytics-android-debug",
+      "namespace": "com.sipfront.sdk",
+      "declarations": [
+        "class:com.sipfront.sdk.CallAnalytics",
+        "method:Lcom/sipfront/sdk/CallAnalytics;->init(Lcom/sipfront/sdk/SessionParams;Lcom/sipfront/sdk/json/config/SdkConfig;)Z",
+        "method:Lcom/sipfront/sdk/CallAnalytics;->init(Ljava/lang/String;Lcom/sipfront/sdk/json/config/SdkConfig;)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sipfront.sdk.CallAnalytics": "3469e1aafe0ade6f481db506fdc8d15b99db05b141ad516bf0e0d04141544044"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sipfront/sdk/CallAnalytics;->sendSip(Lcom/sipfront/sdk/json/message/SipMessage;)V",
+              "Lco/touchlab/stately/collections/ConcurrentMutableList;->add(Ljava/lang/Object;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.9": "0401cc677f723d680242cecf469ee974d8b6dffa78d60b6d2bb7ee7175099ee6"
+      }
+    },
+    {
+      "module": "com.sipfront.sdk:call-analytics-android",
+      "namespace": "com.sipfront.sdk",
+      "declarations": [
+        "class:com.sipfront.sdk.CallAnalytics",
+        "method:Lcom/sipfront/sdk/CallAnalytics;->init(Lcom/sipfront/sdk/SessionParams;Lcom/sipfront/sdk/json/config/SdkConfig;)Z",
+        "method:Lcom/sipfront/sdk/CallAnalytics;->init(Ljava/lang/String;Lcom/sipfront/sdk/json/config/SdkConfig;)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sipfront.sdk.CallAnalytics": "cf38e6c3c425bdf256f645a5f5ef8f33446c77877e7902dd019131f86ad86b87"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sipfront/sdk/CallAnalytics;->sendSip(Lcom/sipfront/sdk/json/message/SipMessage;)V",
+              "Lcom/sipfront/sdk/network/client/MqttClient;->sendMessage$call_analytics_release(Lcom/sipfront/sdk/json/message/base/BaseMessage;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.9": "7030f4c8d559e3b67dd8a7c025450396ef0c6245810bbb8783c44b320bba4d38"
+      }
+    }
+  ]
+}

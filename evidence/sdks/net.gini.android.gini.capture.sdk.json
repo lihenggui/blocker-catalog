@@ -1,0 +1,319 @@
+{
+  "groups": [
+    {
+      "module": "net.gini.android:gini-capture-sdk",
+      "namespace": "net.gini.android.capture",
+      "declarations": [
+        "class:net.gini.android.capture.GiniCapture",
+        "instance:Lnet/gini/android/capture/tracking/useranalytics/UserAnalytics;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:net.gini.android.capture.camera.CameraActivity"
+      ],
+      "versions": {
+        "3.17.0": "2670867be26b8360fdb271ea6d1308990a420e3a0a790d80704d4d00587bc4b3",
+        "3.18.0": "01c744649125a797379f70079a04868cef92c36c58a165bc1fc73046274781f6",
+        "3.18.1": "710c8301dfe1e9b8d0509220958e4aa16885fc436a82441abfa514d6190a1695",
+        "3.19.0": "bb6ed958e36554813ae0d1344f405ed3b4824cce2b57310a4ff351d9e8dd8cc3",
+        "3.19.1": "c8d02c4deb6095c5d7fb225fdf66ab9195c50a3a13ec160c7412ee1109d5f87f",
+        "3.19.2": "70d2e464b6eba98d96a65ebf6e678b3086b599a0574fd17b0ca2a6920f06b0ff",
+        "3.20.0": "89013c64c9f6130a7b42039174555dcffa6c90b154639d1f36dbc7bd28680900",
+        "3.20.1": "1b71720b4c70dedfe95723b4298144e5c228eacd581d549282da83ad0aba7f13",
+        "3.21.0": "70cee137b2b56d13fd00d4c58073951121b78f2d8d94409f918c5e6a2658bf86",
+        "3.21.1": "10c6eab9b423b17aac1018e07566532bc9f4c0f9f22167ed101f950afdaf89b8",
+        "4.0.0": "4ccf1084586430732936afd9b1d490eb931d5c965ce7f7d8eb21287d0c3c96b5",
+        "4.0.1": "9caf04101de351a9189825524a94783bf269848a774b95c1b8a18d551a3e9196",
+        "4.1.0": "0e49a6c05337ad7b4899def547d971808fa5064298d3bbb01899ad7fedb14879",
+        "4.2.0": "3b2174882efca82dc1519a1d7b94d06621f2f327553d4ab7065689306f1bcba0",
+        "4.3.0": "3f6e4f46d5ebe5bea287f0c5b84e68a88b9214e4b940f42175b6f350b6d4cb8e",
+        "4.3.1": "aa8cfd218ab52756c6ca4a122ed565e83871f95273d123b381323fc2edb312b0",
+        "4.4.0": "a907f7d50029188b0b0af8458504337725e69afc1290f2097a6b8312578893bf",
+        "4.5.0": "9237c678f874fb26c65080c46dd483179c66f875c3002906cdec8e38a6b690d0",
+        "4.6.0": "65f9bb3efa5c483294fa3e77a49ad6963dfc24b01ae1510137ae756b204721ba",
+        "4.7.0": "2fa16234b94abe78c53eb56f66505ab1f36b69e60ca2a5f5a2b6639797b9ffbe"
+      },
+      "behaviorByVersion": {
+        "3.17.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "30b91b375ca0d4295182fb6abb3c1cc65291668746fd96cd48b65d02f0f62905"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRoot;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.18.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "fec9b51942e1411238f3eb3cd0216485a51e37bb43d138a22b9de2d30a89de06"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.18.1": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "8d875fb05093853c5c174be962a54290f095f6c697095e85b754358c4dabc859"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.19.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "22a7e47ed0b533641bb342bffa974886fe1db6a4373d787011e22021ac0c846a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.19.1": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "663bb93386bc1f1f7b6fc8f9e790ec0c8c2617ba5e3730546463a0f45d1871e1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.19.2": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "ab55d2aa880d2ec3bb8cf9709eea933cb86ddc533a631bbb2465577bb5b4182b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.20.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "475dd276c43610672c7c43fe168b15c433178906c4e86cae36202c77d3fb7a13"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.20.1": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "1c77261f9e4ad3166ce21b98e78bd37d15f9c2d59e02bd829c6729c91ca9572c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.21.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "fe1062b99d69c20475a0701af1cca77774c0bcd5046831b729d5fce67ba3564c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "3.21.1": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "4497027cdc38520c7dad53a4b340321ed857564fbf8a061de0b6c975d5fd420b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.0.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "9d9a51c652abd9828e6942313461eab27b52c6639e2122afa4a6447b7659422d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.0.1": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "d0f0a99ad79006a4b1cc3492a71ed3c2635513421f9b3c11b2a897bb395272b8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.1.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "ef879369f42a3d8e042d4073fee84e5dfb121ba15961e20b588a8dee00ad6d78"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "6242305df08b4ccfd8bad161d7937879906f18be372dcdfff2cfc647039f00b5"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.3.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "d370d2fb234b15ebbaa6baaf76d0161024925c4eaa4580ed73541263fcd90676"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.3.1": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "b6e1889cc6188b6e123b8505f1f6be56b91b20e652d4093f861183023c397281"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.4.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "760e761581635bc4e9c5b4ff1bd9c14c464f677547cea34bba092a6ce3e419d0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.5.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "11241bfed22e33b8a024c8fbdcebb1742ee1583f85ba15d1580bf93275a6eaeb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.6.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "41c0d60ed7e4b25cc5cd4566c88caed09640a290ac8e1769e785c12cc8dc3e6d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        },
+        "4.7.0": {
+          "classes": {
+            "net.gini.android.capture.tracking.useranalytics.tracker.AmplitudeUserAnalyticsEventTracker": "b0e2d7a4bcf6aad2254aaab93ca7768a73b260399c0aded2889b8931a47bdcbc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lnet/gini/android/capture/tracking/useranalytics/tracker/AmplitudeUserAnalyticsEventTracker;->sendEventsToAmplitudeApi()V",
+                "Lnet/gini/android/capture/internal/network/NetworkRequestsManager;->sendEvents(Lnet/gini/android/capture/internal/network/AmplitudeRootModel;Ljava/util/UUID;)Ljersey/repackaged/jsr166e/CompletableFuture;"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "groups": [
+    {
+      "module": "br.com.flowsense:sdk",
+      "namespace": "com.flowsense.flowsensesdk",
+      "declarations": [
+        "class:com.flowsense.flowsensesdk.FlowsenseSDK",
+        "method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/app/Application;)V",
+        "method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/app/Application;Z)V",
+        "method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/content/Context;)V",
+        "method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;ZLandroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.flowsense.flowsensesdk.PushNotification.IntermediateActivity",
+        "component:receiver:com.flowsense.flowsensesdk.LocationService.GeofenceBroadcastReceiver",
+        "component:receiver:com.flowsense.flowsensesdk.PushNotification.CarrousselClick",
+        "component:receiver:com.flowsense.flowsensesdk.Receivers.AppUpgradeReceiver",
+        "component:receiver:com.flowsense.flowsensesdk.Receivers.BootCompletedReceiver",
+        "component:receiver:com.flowsense.flowsensesdk.Receivers.ConnectedToWifiReceiver",
+        "component:receiver:com.flowsense.flowsensesdk.Receivers.NotificationDismissed",
+        "component:service:com.flowsense.flowsensesdk.DailyJobs.AliveAlarmIntent",
+        "component:service:com.flowsense.flowsensesdk.DailyJobs.AliveIntent",
+        "component:service:com.flowsense.flowsensesdk.DailyJobs.AliveScheduler",
+        "component:service:com.flowsense.flowsensesdk.LocationService.CheckInAlarmIntent",
+        "component:service:com.flowsense.flowsensesdk.LocationService.CheckInJobIntent",
+        "component:service:com.flowsense.flowsensesdk.LocationService.CheckInScheduler",
+        "component:service:com.flowsense.flowsensesdk.LocationService.GeofenceIntent",
+        "component:service:com.flowsense.flowsensesdk.LocationService.GetGeofencesJobIntent",
+        "component:service:com.flowsense.flowsensesdk.LocationService.GetInstantLocation",
+        "component:service:com.flowsense.flowsensesdk.LocationService.JobIntent",
+        "component:service:com.flowsense.flowsensesdk.LocationService.JobSchedulerService",
+        "component:service:com.flowsense.flowsensesdk.LocationService.LocationIntent",
+        "component:service:com.flowsense.flowsensesdk.PushNotification.FCM.FSFirebaseService"
+      ],
+      "versions": {
+        "5.0.0.6": "fca954ba91b5166e05a6c1cca3354c0e443d429600b214d8daacd91f39ea033c",
+        "5.0.1": "929796a2a37e3cd57d1c553289b0312c2ecf71ba647bcbd6fb6d22b0bb18ee2a",
+        "5.0.2": "9613471cbe838004b2a20bdaae9d2c3af4fbc75e1464a2de5eb2f4b4235b9c16",
+        "5.0.3": "a60d759b3af79e5a54e96213885082d01d8bf97455dc49846c7f85120eb011d9",
+        "5.0.4": "40965f2dc76935dda3d323f234a54ddef2221cd1bf2943728d6da2086336f895",
+        "5.0.5": "78f7188f3933f626b2838978b6c6568178761deedafde02e3866df5c148c63e1",
+        "5.0.6": "e2565c6bcfc43a6b1ca74bd7ac07d667e5cb0fd78e707896d81d8f1ce24a3c51",
+        "5.0.7": "1444db2c620b830114371877a5b60e67710b78ecc2f3c9c300f84e0816693b28",
+        "5.0.8": "de011c8bc48104cec3e491f6e498c3d0768cbfa739e89279ab9f4eb8530cd37e",
+        "5.0.9": "685bff0d9fafb2ea21c049da63a96dc9437e860d22d7e158fd6c460e9740db41",
+        "5.1.0": "ae8af156fa52502f3aa2aeadb7a66b3a661fab93751e669761b7dee1da5366b8",
+        "5.1.1": "2a2bba4c53744fb73566314e6176c70f09173e9785c5e34c49c89d7a6093d423",
+        "5.2.0": "9483598b0774d5760633afb56b38af06693ac5a45a3fa89d57f5940fa10a83a1"
+      },
+      "behaviorByVersion": {
+        "5.0.0.6": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "fbd4ead6c5a5ff015dee0d8f21fc424f83281a85e5047cb9f9a25fdd933ca6cc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.1": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "1e73cdeb707c526bcfec8e0255ec62bf83df28f76f8571e49715a3f60c9c1db2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.2": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "ca4082fb6dc9a162e25006c2575684248ad78801581ab83f5eb6c8cdc1b2beab"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.3": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "4c94557c3873f5d798aca3a224e32353e8fcaab955421f5d0ebbf3a1183c67d4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.4": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "18d9cf273f3ce268ba3a2e97c820834da7d4e6e87f3cc7ee045f7fca338ea386"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.5": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "bdea8358820251498341b9aeb40895db2fc5f558a1abd9a4c1e8651f31739a41"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.6": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "4691bcf45bd6c3c268105cb026357a6b8cd99feaf465348d6c9ee579a3723bd9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.7": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "9cda97daa713be6d4a093d242cad7ff30dcd9bcdd6ed1414b39cdda6317edd7b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.8": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "99619d77e734027e32def5e5f909aa1f1d6adffc54ce6cf8864810bad322ec69"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.0.9": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "cfefa5eb823362a3d8fdad026a436dda6e028c27f77fe0a485de21c0c0aea46e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.1.0": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "cbadef818783daa7e0da16ca5f2f482e7622ce1f6d05bc97c19e404c160b420d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+              ]
+            }
+          ]
+        },
+        "5.1.1": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "c7afd0d18da2676a7e628a370449477b23224e1a664d013a2abe7c75631aae5b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->sendAll(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.0": {
+          "classes": {
+            "com.flowsense.flowsensesdk.InAppEvent.InAppEvent": "0a5b820bd63b2b2dc79b6d942e6d3cccd0a29d69cb3b92c2323823690ad42486"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->saveAndSendInAppMessageEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/flowsense/flowsensesdk/InAppEvent/InAppEvent;->sendAll(Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+id: io.kobza.android.ads.inhouse
+name: Kobza In-House Ads
+category: advertising
+website: https://kobza.io
+i18n:
+  en:
+    company: Kobza
+    description: Kobza in-house ads module for serving publisher house ads and cross-promotion campaigns.
+  zh-CN:
+    company: Kobza
+    description: Kobza 自有广告模块，用于展示开发者自有广告与交叉推广素材。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.kobza.ads.interstitialads.ProviderInHouse
+additionalPackages:
+- io.kobza.ads.interstitialads
+components:
+  io.kobza.ads.inhouse.InHouseActivity: null
+  io.kobza.ads.inhouse.provider.Provider: null
+  io.kobza.ads.inhouse.receiver.InstallTrackerReceiver: null
+variants:
+  standard:
+    sources:
+      io.kobza.android:ads-inhouse:
+      - 2.1.5
+    allOf:
+    - class:io.kobza.ads.inhouse.InHouseAd
+    - class:io.kobza.ads.inhouse.InHouseVideoAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/kobza/ads/inhouse/InHouse;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V

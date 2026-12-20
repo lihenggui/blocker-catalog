@@ -1,0 +1,28 @@
+id: com.bidstack.adapters.admob.adapter
+name: Bidstack AdMob Adapter
+category: ad-mediation
+website: https://www.bidstack.com/
+i18n:
+  en:
+    company: Bidstack
+    description: Bidstack mediation adapter connecting Google AdMob with Bidstack mobile ad demand.
+  zh-CN:
+    company: Bidstack
+    description: Bidstack 广告聚合适配器，用于将 Google AdMob 对接至 Bidstack 广告源。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bidstack.adapter.BidstackMediationInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.bidstack.adapter.BidstackMediationRewarded
+variants:
+  standard:
+    sources:
+      com.bidstack.adapters:admob-adapter:
+      - 2.5.0
+    allOf:
+    - class:com.bidstack.adapter.BidstackAdapterImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/bidstack/adapter/BidstackAdapterImpl;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

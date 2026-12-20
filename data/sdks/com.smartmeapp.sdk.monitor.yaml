@@ -1,0 +1,34 @@
+id: com.smartmeapp.sdk.monitor
+name: Smartme Analytics Monitor
+category: analytics
+website: https://gitlab.com/smartme/monitor
+i18n:
+  en:
+    company: Smartme Analytics
+    description: Smartme Analytics Monitor SDK for passive mobile audience measurement and app usage monitoring.
+  zh-CN:
+    company: Smartme Analytics
+    description: Smartme Analytics 监测 SDK，用于移动受众调研与被动式应用使用行为监测。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.smartme.analytics.monitor.domain.audio.AudioRepositoryImp$sendLogsAudio$2
+- kind: behavior-analytics
+  allOf:
+  - class:com.smartme.analytics.monitor.domain.usage.AppUsageRepositoryImp$sendLogsApps$2
+components:
+  com.smartme.analytics.monitor.components.receivers.BootReceiver: null
+  com.smartme.analytics.monitor.components.services.AppUsageService: null
+  com.smartme.analytics.monitor.components.services.AudioListenerService: null
+  com.smartme.analytics.monitor.components.services.LocationUpdatesService: null
+  com.smartme.analytics.monitor.components.services.RegisterReceiverService: null
+variants:
+  standard:
+    sources:
+      com.smartmeapp.sdk:monitor:
+      - 0.1.0
+    allOf:
+    - class:com.smartme.analytics.monitor.Monitor
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/smartme/analytics/monitor/Monitor;->initialize([Lcom/smartme/analytics/monitor/classes/MonitorRequest;)V

@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "io.gamedock.sdk:gamedock-sdk-ads",
+      "namespace": "io.gamedock.sdk.ads",
+      "declarations": [
+        "class:io.gamedock.sdk.ads.GamedockAds",
+        "method:Lio/gamedock/sdk/ads/GamedockAds;->initialize(Landroid/content/Context;Ljava/util/ArrayList;Lio/gamedock/sdk/ads/utils/settings/Settings;Lio/gamedock/sdk/ads/providers/init/OnGamedockAdsInitializationCompleted;)V"
+      ],
+      "components": [
+        "component:activity:io.gamedock.sdk.ads.core.ui.GamedockAdsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "io.gamedock.sdk.ads.core.banner.BannerAdView": "a7611970a21e8e23338f2d7d035965e954a7566aaa19a4a6b1bca3030c50b071"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lio/gamedock/sdk/ads/core/banner/BannerAdView;->loadHTML(Lio/gamedock/sdk/ads/core/banner/BannerAd;Landroid/widget/RelativeLayout;)V",
+              "Lio/gamedock/sdk/ads/core/base/web/AdWebView;->loadDataWithBaseURL(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.2.0": "e5ab782879b3112d30c6c5686c73ac7af4681e5572be08dce2ffba86bd7d456d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+id: io.github.weloopteam.weloop
+name: WeLoop
+category: push-notifications
+website: https://weloop.io
+i18n:
+  en:
+    company: WeLoop
+    description: WeLoop Android SDK for collecting in-app user feedback, customer support requests, and
+      notification updates.
+  zh-CN:
+    company: WeLoop
+    description: WeLoop Android SDK，用于收集应用内用户反馈、处理客服支持请求并接收通知更新。
+components:
+  com.weloop.weloop.PushReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.WeLoopTeam:weloop:
+      - 1.1.4
+      - 1.1.7
+      - 2.0.0
+      - 2.0.1
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5
+    allOf:
+    - class:com.weloop.weloop.WeLoop

@@ -1,0 +1,31 @@
+id: com.usebutton.android.sdk
+name: Button
+category: commerce
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.usebutton.sdk.internal.events.EventTracker
+v2RuleId: 351
+components:
+  com.usebutton.sdk.internal.InstallCardActivity: null
+  com.usebutton.sdk.internal.InstallSheetActivity: null
+  com.usebutton.sdk.internal.WebViewActivity: null
+  com.usebutton.sdk.internal.receivers.InstallNotificationReceiver: null
+  com.usebutton.sdk.internal.receivers.LocaleChangedReceiver: null
+  com.usebutton.sdk.internal.widget.FullScreenWidgetActivity: null
+variants:
+  standard:
+    sources:
+      com.usebutton:android-sdk:
+      - 6.30.0
+      - 7.0.0
+      - 7.1.0
+      - 7.1.1
+      - 7.2.0
+    allOf:
+    - class:com.usebutton.sdk.Button
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/usebutton/sdk/Button;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/usebutton/sdk/Button;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/usebutton/sdk/Button$OnConfigureListener;)V

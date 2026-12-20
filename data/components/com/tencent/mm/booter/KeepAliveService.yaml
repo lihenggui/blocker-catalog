@@ -1,0 +1,11 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: JobService in the :push process gated by keepaliveserviceswitch that schedules periodic
+      keep-alive jobs and delays publishing PushKeepAliveEvent.
+    disableEffect: Disabling stops JobScheduler-based periodic keep-alive wakeups in the :push process
+      while leaving CoreService intact.
+  zh-CN:
+    description: 运行在 :push 进程中并受 keepaliveserviceswitch 开关控制的 JobService，负责调度周期性保活任务并延迟发布 PushKeepAliveEvent
+      事件。
+    disableEffect: 禁用后仅停止 :push 进程中基于 JobScheduler 的周期性保活唤醒，不影响 CoreService 本身运行。

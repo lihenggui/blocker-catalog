@@ -1,0 +1,29 @@
+id: com.netease.nimlib.analyze
+name: Netease NIM Analyze
+category: analytics
+website: https://yunxin.163.com
+i18n:
+  en:
+    company: NetEase
+    description: NetEase Yunxin NIM analytics and telemetry reporting module collecting IM SDK quality
+      and usage metrics.
+  zh-CN:
+    company: 网易
+    description: 网易云信（NIM）数据分析与质量上报模块，用于采集即时通讯 SDK 的运行状态与统计指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.netease.nimlib.analyze.b.a
+  - class:com.netease.nimlib.analyze.common.b.b
+  - class:com.netease.nimlib.analyze.common.d.b
+  - class:com.netease.nimlib.analyze.protocol.a
+variants:
+  standard:
+    sources:
+      com.netease.nimlib:analyze:
+      - 1.0.0
+    allOf:
+    - class:com.netease.nimlib.analyze.sdk.DCClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/nimlib/analyze/sdk/DCClient;->init(Landroid/content/Context;Lcom/netease/nimlib/analyze/sdk/model/ProductInfo;)V

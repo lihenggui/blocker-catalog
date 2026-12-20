@@ -1,0 +1,103 @@
+{
+  "groups": [
+    {
+      "module": "com.adobe.marketing.mobile:analytics",
+      "namespace": "com.adobe.marketing.mobile.analytics",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.analytics.internal.AnalyticsExtension",
+        "method:Lcom/adobe/marketing/mobile/Analytics;->registerExtension()V"
+      ],
+      "versions": {
+        "2.0.0": "f304c5b5d4b9fe49b3c041ea5dbe24ad09dafdc5ee3c00d88b9920ad0f5bdc2d",
+        "2.0.1": "c030b23b2244b87151417c3b21a54f2cb599fc2b21c35a8a5b5ce9194e645ea1",
+        "2.0.2": "7cd4bb5e66dc6fcc2d9975e641439974cccb90af1843fc6e08be37f70458b92b",
+        "2.0.3": "031b7f5f2f10bbd8d52bdb1dcfcaf7145c58d493da90fea6ec97f3e83703fab5"
+      },
+      "behaviorByVersion": {
+        "2.0.0": {
+          "classes": {
+            "com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase": "ace8a3ae216fe730ac81147b1ede550b35084688b056c1140ef13869fe0aceeb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsDatabase;->queue$analytics_phoneRelease(Ljava/lang/String;JLjava/lang/String;Z)V",
+                "Lcom/adobe/marketing/mobile/services/DataQueue;->add(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
+              ]
+            }
+          ]
+        },
+        "2.0.1": {
+          "classes": {
+            "com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase": "3ba83ea0b3551740eeb0a2b6b257766f2cce98a19436481f74cb2912f85039d7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsDatabase;->queue$analytics_phoneRelease(Ljava/lang/String;JLjava/lang/String;Z)V",
+                "Lcom/adobe/marketing/mobile/services/DataQueue;->add(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
+              ]
+            }
+          ]
+        },
+        "2.0.2": {
+          "classes": {
+            "com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase": "3ba83ea0b3551740eeb0a2b6b257766f2cce98a19436481f74cb2912f85039d7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsDatabase;->queue$analytics_phoneRelease(Ljava/lang/String;JLjava/lang/String;Z)V",
+                "Lcom/adobe/marketing/mobile/services/DataQueue;->add(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
+              ]
+            }
+          ]
+        },
+        "2.0.3": {
+          "classes": {
+            "com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase": "3ba83ea0b3551740eeb0a2b6b257766f2cce98a19436481f74cb2912f85039d7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsDatabase;->queue$analytics_phoneRelease(Ljava/lang/String;JLjava/lang/String;Z)V",
+                "Lcom/adobe/marketing/mobile/services/DataQueue;->add(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.adobe.marketing.mobile:analytics",
+      "namespace": "com.adobe.marketing.mobile.analytics",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.analytics.internal.AnalyticsExtension",
+        "protected:Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsExtension;->onRegistered()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase": "e768040b416d69a000ccab624dcffb89f7a79cc0842e0b6a1870424b8cdbab79"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsDatabase;->queue$analytics_phoneRelease(Ljava/lang/String;JLjava/lang/String;Z)V",
+              "Lcom/adobe/marketing/mobile/services/DataQueue;->add(Lcom/adobe/marketing/mobile/services/DataEntity;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.0": "0f240bd3bbe429209fc28e6c0457f3f6b44c1f9726488f919e7c331486f0291b",
+        "3.0.1": "a41c8af82b79854bd557d078fa003c3585bf7edf65e1617a7944d4d0f71ca49f",
+        "3.0.2": "cf17cd4452227da7df8eff9d5d26141247d43abf3cbfb74cc2af78fc2f4b6d3e"
+      }
+    }
+  ]
+}

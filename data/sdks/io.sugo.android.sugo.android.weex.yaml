@@ -1,0 +1,23 @@
+id: io.sugo.android.sugo.android.weex
+name: Sugo Weex Android
+category: analytics
+website: https://github.com/Datafruit/sugo-android-sdk
+i18n:
+  en:
+    company: Sugo
+    description: Sugo Android analytics plugin for tracking user behavior events inside Apache Weex hybrid
+      pages.
+  zh-CN:
+    company: 数果科技
+    description: 数果科技（Sugo）Weex 适配插件，用于采集 Apache Weex 混合页面中的用户行为事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.sugo.android.weex.SugoWeexModule
+variants:
+  standard:
+    sources:
+      io.sugo.android:sugo-android-weex:
+      - 1.0.0
+    allOf:
+    - class:io.sugo.android.weex.SugoWeexModule

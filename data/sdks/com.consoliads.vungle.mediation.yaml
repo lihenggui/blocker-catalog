@@ -1,0 +1,30 @@
+id: com.consoliads.vungle.mediation
+name: ConsoliAds Vungle Mediation
+category: ad-mediation
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.vungle.CAVungleAds
+variants:
+  standard:
+    sources:
+      com.consoliads:vungle-mediation:
+      - 6.12.0_v13_1.0
+      - v6.10.2
+      - v6.10.2-1.0
+      - v6.10.2-1.1
+      - v6.10.2-1.2
+      - v6.12.0-1.0
+    allOf:
+    - class:com.consoliads.mediation.vungle.CAVungleManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/vungle/CAVungleManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

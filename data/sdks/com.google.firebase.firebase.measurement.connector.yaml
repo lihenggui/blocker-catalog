@@ -1,0 +1,20 @@
+id: com.google.firebase.firebase.measurement.connector
+name: Firebase Analytics Connector
+category: analytics
+icon: icon/firebase.svg
+website: https://firebase.google.com/docs/analytics
+i18n:
+  en:
+    company: Google
+    description: Internal connector bridging Firebase Analytics event measurement with other Firebase
+      Android SDKs.
+  zh-CN:
+    company: 谷歌
+    description: Firebase Analytics 内部连接器，用于将分析事件与其它 Firebase Android SDK 打通。
+variants:
+  standard:
+    sources:
+      com.google.firebase:firebase-measurement-connector:
+      - 24.0.0
+    allOf:
+    - class:com.google.firebase.analytics.connector.AnalyticsConnector

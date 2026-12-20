@@ -1,0 +1,25 @@
+id: com.yazantarifi.shake.reporter
+name: Shake Reporter
+category: crash-reporting
+website: https://github.com/Yazan98/Shake-Reporter-Kt
+i18n:
+  en:
+    description: Shake Reporting To Report Android Crashes, Application Requests
+  zh-CN:
+    description: 摇一摇上报工具，用于上报 Android 崩溃与应用请求
+components:
+  com.yazantarifi.android.reporter.screens.ShakeReporterScreen: null
+variants:
+  standard:
+    sources:
+      com.yazantarifi:shake-reporter:
+      - 1.0.0
+      - 1.1.0
+      - 1.1.1
+    allOf:
+    - class:com.yazantarifi.android.reporter.ShakeReporter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yazantarifi/android/reporter/ShakeReporter;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/yazantarifi/android/reporter/ShakeReporter;->init(Landroid/content/Context;Lcom/yazantarifi/android/reporter/ShakeReporterCallback;)V

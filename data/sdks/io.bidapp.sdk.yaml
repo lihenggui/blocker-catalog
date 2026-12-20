@@ -1,0 +1,31 @@
+id: io.bidapp.sdk
+name: Bidapp
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: bidapp - The perfect solution for boosting your monetization income!
+  zh-CN:
+    company: bidapp
+    description: bidapp —— 提升应用变现收益的理想解决方案。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.sdk.adapters.c
+- kind: ad-serving
+  allOf:
+  - class:io.bidapp.sdk.l
+- kind: behavior-analytics
+  allOf:
+  - class:io.bidapp.sdk.analytics.e$a$a
+variants:
+  standard:
+    sources:
+      io.bidapp:sdk:
+      - 2.6.0
+    allOf:
+    - class:io.bidapp.sdk.BidappAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bidapp/sdk/BidappAds;->start(Ljava/lang/String;Lio/bidapp/sdk/BIDConfiguration;Landroid/content/Context;)V

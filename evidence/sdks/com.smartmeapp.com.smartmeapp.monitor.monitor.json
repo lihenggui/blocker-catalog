@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.smartmeapp.com.smartmeapp.monitor:monitor",
+      "namespace": "com.smartmeapp.monitor",
+      "declarations": [
+        "class:com.smartmeapp.monitor.Smartme",
+        "method:Lcom/smartmeapp/monitor/Smartme;->startService()V"
+      ],
+      "components": [
+        "component:receiver:com.smartmeapp.monitor.receivers.BootReceiver",
+        "component:receiver:com.smartmeapp.monitor.receivers.ScreenReceiver",
+        "component:receiver:com.smartmeapp.monitor.receivers.ShutdownReceiver",
+        "component:service:com.smartmeapp.monitor.services.AppsLaunchedService",
+        "component:service:com.smartmeapp.monitor.services.LocationUpdatesService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.smartmeapp.monitor.services.AppsLaunchedService": "571e95e109e8f55f39d33155c588ffad1479746522938c65c786ecb9891dae61"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/smartmeapp/monitor/services/AppsLaunchedService;->addNewLogs(Lcom/j256/ormlite/dao/Dao;)V",
+              "Lretrofit2/Call;->enqueue(Lretrofit2/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0": "62fe3d2c602f5ec023b49cf2e799c5a99ec82fcacca1e20e447b41e2c490e154"
+      }
+    }
+  ]
+}

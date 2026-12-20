@@ -1,0 +1,20 @@
+id: io.github.gamedevturbo.ad.core
+name: Eyu Ad Core
+category: advertising
+website: https://github.com/GameDevTurbo/EyuAndroidTool
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.eyu.opensdk.ad.EyuAdManager
+variants:
+  standard:
+    sources:
+      io.github.GameDevTurbo:ad-core:
+      - 1.9.29
+    allOf:
+    - class:com.eyu.opensdk.ad.EyuAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/eyu/opensdk/ad/EyuAdManager;->preInit(Landroid/content/Context;Lcom/eyu/opensdk/ad/AdConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/eyu/opensdk/ad/core/SdkInitializer;->init(Landroid/app/Activity;Lcom/eyu/opensdk/ad/AdConfig;Ljava/lang/Runnable;)V

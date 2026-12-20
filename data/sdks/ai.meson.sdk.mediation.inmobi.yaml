@@ -1,0 +1,32 @@
+id: ai.meson.sdk.mediation.inmobi
+name: InMobi Mediation Adapter
+category: advertising
+website: https://meson.ai/
+i18n:
+  en:
+    company: Meson
+    description: InMobi Adapter acts a bridge between Meson SDK and inmobi SDK and handles all ad lifecycle
+      within the adapter and communicates back to Meson SDK.
+  zh-CN:
+    company: Meson
+    description: InMobi 适配器作为 Meson SDK 与 InMobi SDK 之间的桥梁，在适配器内部处理所有广告生命周期并与 Meson SDK 通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.inmobi.InMobiBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.inmobi.InMobiInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.inmobi.InMobiRewardedAdapter
+variants:
+  standard:
+    sources:
+      ai.meson.sdk.mediation:inmobi:
+      - 10.6.7.0-beta1
+    allOf:
+    - class:ai.meson.mediation.adapters.inmobi.InMobiSDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/inmobi/InMobiSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

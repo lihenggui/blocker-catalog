@@ -1,0 +1,20 @@
+id: com.onliquid.liquid.mixpanel
+name: Liquid Mixpanel
+category: analytics
+website: https://github.com/lqd-io/liquid-events-interceptor-android
+i18n:
+  en:
+    description: Forward events to Liquid from mixpanel and localytics
+  zh-CN:
+    description: 将 Mixpanel 和 Localytics 的事件转发至 Liquid
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:onliquid.com.liquidmixpanel.Interceptor
+variants:
+  standard:
+    sources:
+      com.onliquid:liquid-mixpanel:
+      - '0.2'
+    allOf:
+    - class:onliquid.com.liquidmixpanel.Interceptor

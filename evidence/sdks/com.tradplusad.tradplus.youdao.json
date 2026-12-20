@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-youdao",
+      "namespace": "com.tradplus.ads.youdao",
+      "declarations": [
+        "class:com.tradplus.ads.youdao.TPYouDaoInit",
+        "instance:Lcom/tradplus/ads/youdao/TPYouDaoInit;->youDaoInit(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.youdao.YouDaoInterstitialAds": "c8cd1b6be7e7b5c2c540b744183bc09b6d97a5fdbd2e2d1dec1ed52f925ab5f8",
+          "com.tradplus.ads.youdao.YouDaoNativeAds": "c887b7fb48c56392c6a00708e4f6d381514872deb65eef52b03550015e5c6b52",
+          "com.tradplus.ads.youdao.YouDaoSplashInterstitialAds": "db3bf17e693924d9997a03e3c4e1c8f60996ee0ab2ca3652cd8af28c3c40e170"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/youdao/YouDaoInterstitialAds;->loadInterstitial(Landroid/content/Context;Lcom/tradplus/ads/mobileads/CustomEventInterstitial$CustomEventInterstitialListener;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/youdao/sdk/nativeads/YouDaoInterstitial;->load(Lcom/youdao/sdk/nativeads/RequestParameters;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/youdao/YouDaoNativeAds;->loadCustomAd(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/youdao/sdk/nativeads/YouDaoNative;->makeRequest()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/youdao/YouDaoSplashInterstitialAds;->loadInterstitial(Landroid/content/Context;Lcom/tradplus/ads/mobileads/CustomEventInterstitial$CustomEventInterstitialListener;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/youdao/sdk/nativeads/YouDaoInterstitial;->load(Lcom/youdao/sdk/nativeads/RequestParameters;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "25.66.4.42.1.1.100": "6ce3cc5f2ae2887410634e7c322a4c0d655e4c1025cbf32e626e7e530ad1fac2"
+      }
+    }
+  ]
+}

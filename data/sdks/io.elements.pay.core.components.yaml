@@ -1,0 +1,32 @@
+id: io.elements.pay.core.components
+name: Elements Pay Components
+category: payments
+website: https://github.com/elementspay/Elements-Android-Demo
+i18n:
+  en:
+    company: Elements.io
+    description: Elements Pay Components Core module.
+  zh-CN:
+    company: Elements.io
+    description: Elements Pay 组件核心模块。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.elements.pay.components.analytics.AnalyticsDispatcher
+components:
+  io.elements.pay.components.analytics.AnalyticsDispatcher: null
+variants:
+  standard:
+    sources:
+      io.elements.pay:core-components:
+      - 1.0.0-beta01
+      - 1.0.0-beta02
+      - 1.0.0-beta03
+      - 1.0.0-beta04
+      - 1.0.0-beta05
+      - 1.0.0-beta06
+      - 1.0.0-beta07
+      - 1.0.0-beta08
+      - 1.0.0-beta09
+    allOf:
+    - class:io.elements.pay.components.PaymentComponent

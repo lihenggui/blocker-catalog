@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.dynatrace.agent:android-replay-compose",
+      "namespace": "com.dynatrace.android.internal.api.compose",
+      "declarations": [
+        "class:com.dynatrace.android.internal.api.compose.InstrumentorComposeApi"
+      ],
+      "behavior": {
+        "classes": {
+          "com.dynatrace.android.internal.api.compose.handler.DisplayEventHandler$onNavControllerNavigate$1$1": "ca415a2918fc854f0c7b27c606f17f101be0e309f25a561743e3e79302cf0eba"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/dynatrace/android/internal/api/compose/handler/DisplayEventHandler$onNavControllerNavigate$1$1;->invoke()V",
+              "Lcom/dynatrace/android/sessionreplay/tracking/TrackingApi;->trackComposeDisplay(Landroid/view/View;Landroid/view/Window;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.315.1.1005": "f835f6287ddd1e54c026ea19a11a9b971316d4a1cfaf76ec44f9fda1ce2f6507"
+      }
+    }
+  ]
+}

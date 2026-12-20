@@ -1,0 +1,73 @@
+id: io.bidmachine.rendering
+name: BidMachine Rendering
+category: ad-rendering
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine ad rendering module displaying interactive rich-media, MRAID, and video ad
+      creatives.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 广告渲染模块，用于展示富媒体、MRAID 及视频类互动广告素材。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.bidmachine.rendering.ad.fullscreen.FullScreenAd
+additionalPackages:
+- io.bidmachine.iab.mraid
+- io.bidmachine.iab.vast.activity
+v2RuleId: 379
+components:
+  io.bidmachine.iab.mraid.MraidActivity: null
+  io.bidmachine.iab.vast.activity.VastActivity: null
+  io.bidmachine.rendering.ad.fullscreen.FullScreenActivity: null
+  io.bidmachine.rendering.ad.view.ExpandActivity: null
+variants:
+  standard:
+    sources:
+      io.bidmachine:rendering:
+      - 0.14.0
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.2.1
+      - 2.3.0
+      - 2.3.1
+      - 2.4.0
+      - 2.5.0
+      - 2.5.1
+      - 2.5.2
+      - 3.4.0
+      io.bidmachine:rendering-beta:
+      - 0.8.0
+    allOf:
+    - class:io.bidmachine.rendering.Rendering
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bidmachine/rendering/Rendering;->initialize(Landroid/content/Context;)V
+  standard-04c2984580:
+    sources:
+      io.bidmachine:rendering:
+      - 3.6.0
+      - 3.6.0-beta.4
+      - 3.6.1
+      - 3.7.0
+      - 3.7.1
+      - 3.8.0
+    allOf:
+    - class:io.bidmachine.rendering.Rendering
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/rendering/Rendering;->initialize(Landroid/content/Context;Lio/bidmachine/rendering/utils/NetworkRequestBuilder;Lkotlin/jvm/functions/Function0;)V
+  standard-11a0a51fc2:
+    sources:
+      io.bidmachine:rendering:
+      - 3.5.0
+      - 3.5.1
+    allOf:
+    - class:io.bidmachine.rendering.Rendering
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/rendering/Rendering;->initialize(Landroid/content/Context;Lkotlin/jvm/functions/Function0;)V

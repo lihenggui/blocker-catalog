@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "pub.adfly:adapter-ironsource",
+      "namespace": "com.ironsource.adapters.custom.adfly",
+      "declarations": [
+        "class:com.ironsource.adapters.custom.adfly.AdFlyCustomAdapter",
+        "instance:Lcom/ironsource/adapters/custom/adfly/AdFlyCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.adfly.AdFlyCustomInterstitial": "5bfc725ef24feda3e4950169b5c9b1e384bf0a33366b3bf5327a8bdce88a84e6",
+          "com.ironsource.adapters.custom.adfly.AdFlyCustomRewardedVideo": "e2d5d9e9429ef0d0fcc04e040fad240dc5c5a18e5743df99a6647b415c3f385c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/adfly/AdFlyCustomInterstitial;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/app/Activity;Lcom/ironsource/mediationsdk/adunit/adapter/listener/InterstitialAdListener;)V",
+              "Lcom/adfly/sdk/interstitial/InterstitialAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/adfly/AdFlyCustomRewardedVideo;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/app/Activity;Lcom/ironsource/mediationsdk/adunit/adapter/listener/RewardedVideoAdListener;)V",
+              "Lcom/adfly/sdk/rewardedvideo/RewardedVideoAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.14.3.0": "dd61677f5bd60fc14d00629d72bcca9a78c4ba038bf6beb5538cd96783db5a5b"
+      }
+    }
+  ]
+}

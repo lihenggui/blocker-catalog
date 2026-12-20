@@ -1,0 +1,13 @@
+recommendToBlock: true
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Short-lived service in the :web process that fetches WebSettings.getDefaultUserAgent()
+      to populate AdPlatformSpec's cached User-Agent for ad requests, then stops itself; its caller explicitly
+      catches SecurityException and IllegalStateException.
+    disableEffect: Stops background :web process wakeup for ad User-Agent prewarming; does not break browsing
+      or core features.
+  zh-CN:
+    description: 运行在 :web 进程的短生命周期服务，仅用于读取 WebSettings.getDefaultUserAgent() 并写入 AdPlatformSpec 供广告请求缓存
+      UA 后自行停止；调用方已显式捕获 SecurityException 与 IllegalStateException。
+    disableEffect: 禁用后阻止后台拉起 :web 进程预热广告 UA，不影响正常浏览与核心功能。

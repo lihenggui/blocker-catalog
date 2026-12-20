@@ -1,0 +1,39 @@
+id: io.github.mobon.calladsdk
+name: Mobon Call Ad SDK
+category: advertising
+website: https://github.com/mobon/CallAdSDK
+i18n:
+  en:
+    company: Mobon
+  zh-CN:
+    company: Mobon
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mobon.call.sdk.CallAdView
+components:
+  com.mobon.call.sdk.DetailActivity: null
+variants:
+  standard:
+    sources:
+      io.github.mobon:CallAdSDK:
+      - 0.9.0
+      - 0.9.1
+      - 0.9.10
+      - 0.9.11
+      - 0.9.12
+      - 0.9.13
+      - 0.9.14
+      - 0.9.2
+      - 0.9.3
+      - 0.9.4
+      - 0.9.5
+      - 0.9.6
+      - 0.9.7
+      - 0.9.8
+      - 0.9.9
+    allOf:
+    - class:com.mobon.call.sdk.CallAdSDK
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/mobon/call/sdk/CallAdSDK;->get(Landroid/content/Context;)Lcom/mobon/call/sdk/CallAdSDK;

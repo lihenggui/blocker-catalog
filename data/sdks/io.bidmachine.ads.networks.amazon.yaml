@@ -1,0 +1,48 @@
+id: io.bidmachine.ads.networks.amazon
+name: Amazon Ads Adapter
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine mediation adapter connecting the BidMachine programmatic ad SDK with Amazon
+      Publisher Services.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 广告聚合适配器，用于将 BidMachine 程序化广告 SDK 对接至 亚马逊广告（APS）。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.ads.networks.amazon.AmazonAdapter$AmazonLoader
+variants:
+  standard:
+    sources:
+      io.bidmachine:ads-networks-amazon:
+      - 3.5.0.18
+      io.bidmachine:ads.networks.amazon:
+      - 2.6.0.12
+      - 2.6.0.13
+      - 2.7.0.13
+      - 3.0.0.13
+      - 3.0.1.13
+      - 3.0.1.14
+      - 3.1.0.14
+      - 3.1.1.14
+      - 3.1.1.15
+      - 3.2.0.15
+      - 3.2.0.16
+      - 3.2.1.16
+      - 3.2.1.17
+      - 3.3.0.17
+      - 3.4.0.17
+      - 3.4.0.18
+      - 3.5.0.18
+      - 3.5.0.19
+      - 3.5.0.20
+      - 3.5.1.18
+    allOf:
+    - class:io.bidmachine.ads.networks.amazon.AmazonConfig
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/ads/networks/amazon/AmazonAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V

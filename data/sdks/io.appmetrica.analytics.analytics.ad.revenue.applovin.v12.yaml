@@ -1,0 +1,28 @@
+id: io.appmetrica.analytics.analytics.ad.revenue.applovin.v12
+name: AppMetrica AppLovin Ad Revenue
+category: analytics
+icon: icon/appmetrica.svg
+website: https://appmetrica.yandex.com
+i18n:
+  en:
+    company: Yandex
+    description: AppMetrica module automatically collecting impression-level ad revenue data from AppLovin
+      MAX.
+  zh-CN:
+    company: Yandex
+    description: AppMetrica 广告收益采集模块，用于自动上报来自 AppLovin MAX 的展示级广告收益。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.appmetrica.analytics.adrevenue.applovin.v12.impl.b
+v2RuleId: 161
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics-ad-revenue-applovin-v12:
+      - 7.8.0
+    allOf:
+    - class:io.appmetrica.analytics.adrevenue.applovin.v12.internal.AppLovinClientModuleEntryPoint
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/appmetrica/analytics/adrevenue/applovin/v12/internal/AppLovinClientModuleEntryPoint;->initClientSide(Lio/appmetrica/analytics/modulesapi/internal/client/ClientContext;)V

@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:fyber",
+      "namespace": "com.google.ads.mediation.fyber",
+      "declarations": [
+        "class:com.google.ads.mediation.fyber.FyberMediationAdapter",
+        "instance:Lcom/google/ads/mediation/fyber/FyberMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "versions": {
+        "8.5.0.0": "d908135789a3f03d688f3a961a8776fb141b8428b5c700bb0c7ffa00bad777ca",
+        "8.5.1.0": "993d9a6851ba99f13360154d088e7718ea0215090e6517df2b9cc326fbfa68c2"
+      },
+      "behaviorByVersion": {
+        "8.5.0.0": {
+          "classes": {
+            "com.google.ads.mediation.fyber.FyberRewardedVideoRenderer": "bdad952b68ad41987a7282520124a27c54162c09089cc79bf06c9172de163e28"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/fyber/FyberRewardedVideoRenderer;->loadRtbAd(Lcom/google/android/gms/ads/mediation/MediationRewardedAdConfiguration;)V",
+                "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->loadAd(Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "8.5.1.0": {
+          "classes": {
+            "com.google.ads.mediation.fyber.FyberRewardedVideoRenderer": "15e2aaad2509ca846a69213dfe767454680077fd929cad1ef19dc0158678ebb5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/fyber/FyberRewardedVideoRenderer;->loadRtbAd(Lcom/google/android/gms/ads/mediation/MediationRewardedAdConfiguration;)V",
+                "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->loadAd(Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

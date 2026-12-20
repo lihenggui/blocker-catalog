@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "module": "com.userleap:segment",
+      "namespace": "com.userleap.segment",
+      "declarations": [
+        "class:com.userleap.segment.SprigIntegration",
+        "constructor:Lcom/userleap/segment/SprigIntegration;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.userleap.segment.SprigIntegration": "49eeb2daaf8ef109266d3d974bcd444a50af8ed57f929cbc6d41d5e4345bebc6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/userleap/segment/SprigIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/userleap/Sprig;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.7.5": "b7902fa4a581253d4acc0146cf03c02d6c8d20c7702f0022efd8bc7e76d38b46"
+      }
+    },
+    {
+      "module": "com.userleap:userleap-android-sdk-segment",
+      "namespace": "com.userleap.segment",
+      "declarations": [
+        "class:com.userleap.segment.SprigIntegration",
+        "constructor:Lcom/userleap/segment/SprigIntegration;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/segment/analytics/integrations/Logger;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.userleap.segment.SprigIntegration": "49eeb2daaf8ef109266d3d974bcd444a50af8ed57f929cbc6d41d5e4345bebc6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/userleap/segment/SprigIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/userleap/Sprig;->track(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.7.1": "b7902fa4a581253d4acc0146cf03c02d6c8d20c7702f0022efd8bc7e76d38b46"
+      }
+    }
+  ]
+}

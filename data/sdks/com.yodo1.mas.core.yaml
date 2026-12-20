@@ -1,0 +1,87 @@
+id: com.yodo1.mas.core
+name: Yodo1 MAS
+category: advertising
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 MAS (Managed Ad Services) core SDK for mobile game ad monetization and mediation.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 MAS（托管广告服务）核心 SDK，用于移动游戏广告变现与聚合管理。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.yodo1.mas.banner.Yodo1MasBannerAdView
+components:
+  com.yodo1.mas.appopenad.ui.Yodo1MasAppOpenContainerActivity: null
+  com.yodo1.mas.debugger.config.Yodo1MasDebuggerAdsConfigActivity: null
+  com.yodo1.mas.debugger.integration.Yodo1MasDebuggerIntegrationActivity: null
+  com.yodo1.mas.debugger.integration.detail.Yodo1MasDebuggerIntegrationDetailActivity: null
+  com.yodo1.mas.debugger.main.Yodo1MasDebuggerActivity: null
+variants:
+  api-2edbadfefa:
+    sources:
+      com.yodo1.mas:core:
+      - 4.16.1
+      - 4.17.0
+      - 4.17.1
+      - 4.18.0
+      - 4.18.1
+    allOf:
+    - class:com.yodo1.mas.Yodo1Mas
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Lcom/yodo1/mas/Yodo1Mas$InitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/mas/UnityYodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/mas/UntiyYodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  api-bb7020dc89:
+    sources:
+      com.yodo1.mas:core:
+      - 4.11.0
+      - 4.12.0
+      - 4.13.0
+      - 4.13.1
+      - 4.13.2
+      - 4.14.0
+      - 4.14.1
+      - 4.14.2
+      - 4.14.3
+      - 4.15.0
+      - 4.15.1
+      - 4.15.1-beta.2
+      - 4.15.2-beta.1
+      - 4.16.0
+    allOf:
+    - class:com.yodo1.mas.Yodo1Mas
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Lcom/yodo1/mas/Yodo1Mas$InitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/mas/UntiyYodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  api-cd91454781:
+    sources:
+      com.yodo1.mas:core:
+      - 4.10.1
+    allOf:
+    - class:com.yodo1.mas.Yodo1Mas
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->init(Landroid/app/Activity;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->init(Landroid/app/Activity;Ljava/lang/String;Lcom/yodo1/mas/Yodo1Mas$InitListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/Yodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Lcom/yodo1/mas/Yodo1Mas$InitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/mas/UntiyYodo1Mas;->init(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/mas/UntiyYodo1Mas;->initMas(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

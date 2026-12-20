@@ -1,0 +1,26 @@
+id: org.bidon.unityads.adapter
+name: Bidon Unity Ads Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Unity
+      Ads.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Unity Ads。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.unityads.impl.UnityAdsBanner
+variants:
+  standard:
+    sources:
+      org.bidon:unityads-adapter:
+      - 4.20.1.0
+    allOf:
+    - class:org.bidon.unityads.UnityAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/unityads/UnityAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/unityads/UnityAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

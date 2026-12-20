@@ -1,0 +1,38 @@
+id: com.tink.link.ui
+name: Tink Link UI
+category: banking
+website: https://github.com/tink-ab/tink-link-android
+i18n:
+  en:
+    company: Tink
+    description: A library for connecting your app to Tink
+  zh-CN:
+    company: Tink
+    description: 用于将应用连接到 Tink 的库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tink.link.ui.analytics.network.AnalyticsService
+components:
+  com.tink.link.ui.TinkLinkUiActivity: null
+variants:
+  standard:
+    sources:
+      com.tink:link-ui:
+      - 0.14.10
+      - 0.14.11
+      - 0.14.6
+      - 0.14.7
+      - 0.14.8
+      - 0.14.9
+      - 0.15.0
+      - 0.15.1
+      - 0.15.2
+      - 0.15.3
+      - 0.15.4
+      - 0.16.0
+    allOf:
+    - class:com.tink.link.ui.TinkLinkUiActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tink/link/ui/analytics/TinkLinkTracker;->initialize(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/tink/link/ui/analytics/models/AppInfo;Lcom/tink/link/ui/CredentialsOperation;)V

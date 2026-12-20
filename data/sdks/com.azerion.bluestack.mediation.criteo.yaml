@@ -1,0 +1,23 @@
+id: com.azerion.bluestack.mediation.criteo
+name: BlueStack Criteo Adapter
+category: ad-mediation
+website: https://www.azerion.com/
+i18n:
+  en:
+    description: BlueStack-Criteo mediation for Criteo publisher SDK.
+  zh-CN:
+    description: 适用于 Criteo 发布商 SDK 的 BlueStack-Criteo 聚合。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.madvertise.mediation.criteo.BluestackBiddingHBCriteo
+variants:
+  standard:
+    sources:
+      com.azerion:bluestack-mediation-criteo:
+      - 4.6.4
+    allOf:
+    - class:com.madvertise.mediation.criteo.BluestackCriteoInit
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/madvertise/mediation/criteo/BluestackCriteoInit;-><init>(Ljava/lang/String;Landroid/content/Context;Lorg/json/JSONArray;)V

@@ -1,0 +1,67 @@
+id: com.amazonaws.aws.android.sdk.pinpoint
+name: Amazon Pinpoint
+category: analytics
+icon: icon/amazon.svg
+website: https://github.com/aws/aws-sdk-android
+i18n:
+  en:
+    company: Amazon
+    description: The AWS Android SDK for Amazon Pinpoint module holds the client classes that are used
+      for communicating with Amazon Pinpoint Service
+  zh-CN:
+    company: 亚马逊
+    description: AWS Android SDK 的 Amazon Pinpoint 模块，包含用于与 Amazon Pinpoint 服务通信的客户端类。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amazonaws.mobileconnectors.pinpoint.analytics.AnalyticsClient
+additionalPackages:
+- com.amazonaws.mobileconnectors.pinpoint
+- com.amazonaws.mobileconnectors.pinpoint.analytics
+- com.amazonaws.mobileconnectors.pinpoint.targeting.notification
+components:
+  com.amazonaws.mobileconnectors.pinpoint.targeting.notification.PinpointNotificationActivity: null
+variants:
+  init:
+    sources:
+      com.amazonaws:aws-android-sdk-pinpoint:
+      - 2.81.1
+    allOf:
+    - class:com.amazonaws.services.pinpoint.AmazonPinpoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/analytics/SessionClient;->startSession()V
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerDeviceToken(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerDeviceToken(Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amazonaws/mobileconnectors/pinpoint/targeting/notification/NotificationClient;->registerGCMDeviceToken(Ljava/lang/String;)V
+  standard:
+    sources:
+      com.amazonaws:aws-android-sdk-pinpoint:
+      - 2.67.0
+      - 2.68.0
+      - 2.69.0
+      - 2.70.0
+      - 2.71.0
+      - 2.72.0
+      - 2.73.0
+      - 2.74.0
+      - 2.75.0
+      - 2.75.1
+      - 2.75.2
+      - 2.76.0
+      - 2.76.1
+      - 2.77.0
+      - 2.77.1
+      - 2.78.0
+      - 2.79.0
+      - 2.80.0
+      - 2.81.0
+      - 2.81.1
+    allOf:
+    - class:com.amazonaws.services.pinpoint.AmazonPinpoint
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/amazonaws/mobileconnectors/pinpoint/PinpointManager;-><init>(Lcom/amazonaws/mobileconnectors/pinpoint/PinpointConfiguration;)V

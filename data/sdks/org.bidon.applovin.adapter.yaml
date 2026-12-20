@@ -1,0 +1,25 @@
+id: org.bidon.applovin.adapter
+name: Bidon AppLovin Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with AppLovin.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 AppLovin。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.applovin.impl.ApplovinInterstitialImpl
+variants:
+  standard:
+    sources:
+      org.bidon:applovin-adapter:
+      - 13.6.4.0
+    allOf:
+    - class:org.bidon.applovin.ApplovinAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/applovin/ApplovinAdapter;->init(Landroid/content/Context;Lorg/bidon/applovin/ApplovinParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

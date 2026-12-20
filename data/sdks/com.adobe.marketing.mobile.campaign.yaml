@@ -1,0 +1,48 @@
+id: com.adobe.marketing.mobile.campaign
+name: Adobe Campaign
+category: marketing
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Campaign Standard mobile extension supporting personalized push notifications and
+      in-app campaigns.
+  zh-CN:
+    company: Adobe
+    description: Adobe Campaign Standard 移动端扩展，用于个性化消息推送与应用内营销活动触达。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.campaign.CampaignExtension
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:campaign:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+    allOf:
+    - class:com.adobe.marketing.mobile.campaign.CampaignExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/campaign/CampaignExtension;->onRegistered()V
+  standard-cbe3c8f503:
+    sources:
+      com.adobe.marketing.mobile:campaign:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+      - 2.0.6
+    allOf:
+    - class:com.adobe.marketing.mobile.campaign.CampaignExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Campaign;->registerExtension()V

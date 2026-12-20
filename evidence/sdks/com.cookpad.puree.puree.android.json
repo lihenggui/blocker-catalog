@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.cookpad.puree:puree-android",
+      "namespace": "com.cookpad.puree",
+      "declarations": [
+        "class:com.cookpad.puree.Puree",
+        "class:com.cookpad.puree.PureeInitializer",
+        "initializer:com.cookpad.puree.PureeInitializer",
+        "instance:Lcom/cookpad/puree/Puree;->build()Lcom/cookpad/puree/PureeLogger;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cookpad.puree.PureeLogger$postLog$1": "2c45dab6294fff2118377848dc4c3f2ff4e8a7b04f6828802b1e038c16c55962"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cookpad/puree/PureeLogger$postLog$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/cookpad/puree/output/PureeOutput;->emit(Lkotlinx/serialization/json/JsonObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "a70e5ff502eca33e499e25e99bf10c5ee54f1d0610dc5687f141228fd22f0c18"
+      }
+    }
+  ]
+}

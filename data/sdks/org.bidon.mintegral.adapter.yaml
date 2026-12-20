@@ -1,0 +1,25 @@
+id: org.bidon.mintegral.adapter
+name: Bidon Mintegral Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Mintegral.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Mintegral。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.mintegral.impl.MintegralBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:mintegral-adapter:
+      - 17.1.81.0
+    allOf:
+    - class:org.bidon.mintegral.MintegralAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/mintegral/MintegralAdapter;->init(Landroid/content/Context;Lorg/bidon/mintegral/MintegralInitParam;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

@@ -1,0 +1,39 @@
+id: com.eyeofcloud.ab.android.sdk
+name: Eyeofcloud Android SDK
+category: experimentation
+website: https://github.com/eyeofcloud/android-sdk
+i18n:
+  en:
+    company: Eyeofcloud
+    description: The Android SDK for Eyeofcloud Feature Experimentation, Eyeofcloud Full Stack (legacy),
+      and Eyeofcloud Rollouts
+  zh-CN:
+    company: 云眼
+    description: 适用于 Eyeofcloud Feature Experimentation、Eyeofcloud Full Stack（旧版）和 Eyeofcloud Rollouts
+      的 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.eyeofcloud.ab.android.sdk.EyeofcloudClient
+variants:
+  standard:
+    sources:
+      com.eyeofcloud.ab:android-sdk:
+      - 3.13.4
+    allOf:
+    - class:com.eyeofcloud.ab.android.sdk.EyeofcloudClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Lcom/eyeofcloud/ab/android/sdk/EyeofcloudStartListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Ljava/lang/Integer;)Lcom/eyeofcloud/ab/android/sdk/EyeofcloudClient;
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Ljava/lang/Integer;Lcom/eyeofcloud/ab/android/sdk/EyeofcloudStartListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Ljava/lang/Integer;ZZ)Lcom/eyeofcloud/ab/android/sdk/EyeofcloudClient;
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Ljava/lang/String;)Lcom/eyeofcloud/ab/android/sdk/EyeofcloudClient;
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Ljava/lang/String;Z)Lcom/eyeofcloud/ab/android/sdk/EyeofcloudClient;
+    - route: explicit
+      entryPoint: instance:Lcom/eyeofcloud/ab/android/sdk/EyeofcloudManager;->initialize(Landroid/content/Context;Ljava/lang/String;ZZ)Lcom/eyeofcloud/ab/android/sdk/EyeofcloudClient;

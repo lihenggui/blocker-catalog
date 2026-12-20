@@ -1,0 +1,476 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-klevin",
+      "namespace": "com.tradplus.ads.klevin",
+      "declarations": [
+        "class:com.tradplus.ads.klevin.KlevinInitManager",
+        "instance:Lcom/tradplus/ads/klevin/KlevinInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "versions": {
+        "44.12.1.10.1": "baa9099d556b32349783d27eeaf092d82bcf3d30c02cf645a76f8c7f1047bf3c",
+        "44.12.2.0": "42da95a03ca98ad5a883113b63379da2644f81ad26ec3503c596e5cfc9b25099",
+        "44.12.2.0.1": "7215c1baf1bb4b1ca60928d209efa97e52cec6414c71def583a3e5d236c23f05",
+        "44.12.2.10.1": "29a98e7b1f09e0b51177aae606439807f6f212e7029a7805af1379a5dff7beeb",
+        "44.12.3.0": "67b15644bbab3bfb093e82a003d2b5a643c222335e9e87715185dd1dd5c731c1",
+        "44.12.3.0.1": "4564ed7a0ca995a0a8d592011310a99b336e67c417fbd8812e1788a6e3147fe5",
+        "44.12.4.0": "ba7833fbf7f50ec871169eb2648b92169dea0bab5dfee4ba2ea1c3ee5af713e5",
+        "44.12.4.0.1": "4ddbc7b772e87ee1397049d9f5db1905bee7ec8a187eb1414aff983c331d9475",
+        "44.12.4.10": "665ea23042d39be1926c377062de1ab973c1684be2255ba6feef8f74f343a801",
+        "44.12.4.10.1": "8531707d43eead35609f2c9aa84cc4fda59790e6d671bd889ba0b556cbbcceb3",
+        "44.12.4.20": "13fcfd938883fad4f8dc7dc39cd0fd1be96e3cb8aa3eb2a76314b27e2f3b7f56",
+        "44.12.4.20.1": "1b68da0693e9c3d47358de9aac1c6385ab0d58d906f7703369849074d52acaf3",
+        "44.12.5.0": "fcd37e8099661253d4222e255f658a284b49efd67325f32328ddbdf2cb6b5d1f",
+        "44.12.5.0.1": "29e289daccae402f4220bdc84272471e17e07a2a0ec8a7eccd1e8e07c2cb188d",
+        "44.12.5.10": "ea83c050c0dc27ebf6b7994f0cca060aea90ee23090d616dc763115f11998619",
+        "44.12.5.10.1": "ffa493f6daab40e86e7b20a73430bd456ea4d6a9953660218011e819fad39f2c",
+        "44.12.6.0": "583a5faf833664903a17dc7f6b721c6fca0d5f7dde021bbc9d46ff1f507bb4b5",
+        "44.12.6.0.1": "c486223e27673e62d1148e072be039aff3c2534f3e52f2fee1d1a031e2a1c776",
+        "44.12.6.10": "d6dc1dc9f3315f084b72e26eca4f23b493322bc6c948db67838dd2d6d8fc03e4",
+        "44.12.6.10.1": "46502418278509db0fa48f5c5a1f061d4e0d814f74b6eb4fe09d607f11a5cc7a"
+      },
+      "behaviorByVersion": {
+        "44.12.1.10.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "4d987c0d422ac62b43e410f3760c9669838bd74118daec578ae09d91706a8243",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "6e5e7f0cfd60426b3915894f8bc7e37107d6e55e6135e50f0eb5d9b3152894b3"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.2.0": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "4d987c0d422ac62b43e410f3760c9669838bd74118daec578ae09d91706a8243",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "6e5e7f0cfd60426b3915894f8bc7e37107d6e55e6135e50f0eb5d9b3152894b3"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.2.0.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "4d987c0d422ac62b43e410f3760c9669838bd74118daec578ae09d91706a8243",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "6e5e7f0cfd60426b3915894f8bc7e37107d6e55e6135e50f0eb5d9b3152894b3"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.2.10.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.3.0": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.3.0.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.4.0": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.4.0.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.4.10": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.4.10.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.4.20": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.4.20.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.5.0": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.5.0.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.5.10": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.5.10.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.6.0": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.6.0.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.6.10": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        },
+        "44.12.6.10.1": {
+          "classes": {
+            "com.tradplus.ads.klevin.KlevinInterstitial": "995acc3eb0eb6894872cf425ae8589ca9c10fa9970cf87949842bcf9be8cdf44",
+            "com.tradplus.ads.klevin.KlevinInterstitialVideo": "3044760390507f1471971e283acdc360a84615cb15c08cd5473432bfe3734669"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitial;->requestInterstitial()V",
+                "Lcom/tencent/klevin/ads/ad/InterstitialAd;->load(Lcom/tencent/klevin/ads/ad/InterstitialAdRequest;Lcom/tencent/klevin/ads/ad/InterstitialAd$InterstitialAdLoadListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/tradplus/ads/klevin/KlevinInterstitialVideo;->requestInterstitialVideo()V",
+                "Lcom/tencent/klevin/ads/ad/RewardAd;->load(Lcom/tencent/klevin/ads/ad/RewardAdRequest;Lcom/tencent/klevin/ads/ad/RewardAd$RewardAdLoadListener;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

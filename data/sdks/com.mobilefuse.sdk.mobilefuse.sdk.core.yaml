@@ -1,0 +1,41 @@
+id: com.mobilefuse.sdk.mobilefuse.sdk.core
+name: MobileFuse SDK Core
+category: advertising
+website: https://developers.mobilefuse.com/
+i18n:
+  en:
+    company: MobileFuse
+    description: MobileFuse Android SDK - Core
+  zh-CN:
+    company: MobileFuse
+    description: MobileFuse Android SDK 核心模块
+additionalPackages:
+- com.mobilefuse.sdk
+- com.mobilefuse.sdk.experimental
+components:
+  com.mobilefuse.sdk.MobileFuseFullscreenActivity: null
+  com.mobilefuse.sdk.MobileFuseFullscreenTransparentActivity: null
+  com.mobilefuse.sdk.MobileFuseSdkInitProvider: null
+  com.mobilefuse.sdk.experimental.NativeInterstitialActivity: null
+variants:
+  standard:
+    sources:
+      com.mobilefuse.sdk:mobilefuse-sdk-core:
+      - 1.9.3
+    allOf:
+    - class:com.mobilefuse.sdk.MobileFuse
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.mobilefuse.sdk.MobileFuseSdkInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/MobileFuse;->init()V
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/MobileFuse;->init(Landroid/content/Context;II)V
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/MobileFuse;->init(Landroid/content/Context;IILcom/mobilefuse/sdk/SdkInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/MobileFuse;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/MobileFuse;->init(Landroid/content/Context;Ljava/lang/String;Lcom/mobilefuse/sdk/SdkInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mobilefuse/sdk/MobileFuse;->init(Lcom/mobilefuse/sdk/SdkInitListener;)V

@@ -1,0 +1,20 @@
+id: io.userfeeds.widget.analytics.firebase
+name: Userfeeds Widget Firebase Analytics
+category: analytics
+website: https://github.com/Userfeeds/Android-Widgets
+i18n:
+  en:
+    description: Userfeeds Android Widgets SDK
+  zh-CN:
+    description: Userfeeds Android 微件（Widgets）SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.userfeeds.widget.analytics.firebase.FirebaseAnalyticsEventLogger
+variants:
+  standard:
+    sources:
+      io.userfeeds.widget:analytics-firebase:
+      - 0.0.15
+    allOf:
+    - class:io.userfeeds.widget.analytics.firebase.FirebaseAnalyticsEventLogger

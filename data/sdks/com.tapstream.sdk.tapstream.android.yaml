@@ -1,0 +1,18 @@
+id: com.tapstream.sdk.tapstream.android
+name: Tapstream
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tapstream.sdk.Tapstream
+v2RuleId: 267
+variants:
+  standard:
+    sources:
+      com.tapstream.sdk:tapstream-android:
+      - 4.0.0
+    allOf:
+    - class:com.tapstream.sdk.AndroidApiClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tapstream/sdk/Tapstream;->create(Landroid/app/Application;Lcom/tapstream/sdk/Config;)V

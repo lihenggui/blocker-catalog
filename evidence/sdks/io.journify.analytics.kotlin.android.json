@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.journify.analytics.kotlin:android",
+      "namespace": "io.journify.analytics",
+      "declarations": [
+        "class:io.journify.analytics.kotlin.android.plugins.AndroidLifecycle",
+        "method:Lio/journify/analytics/kotlin/android/AndroidAnalyticsKt;->Journify(Ljava/lang/String;Landroid/content/Context;)Lio/journify/analytics/kotlin/core/Journify;",
+        "method:Lio/journify/analytics/kotlin/android/AndroidAnalyticsKt;->Journify(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lio/journify/analytics/kotlin/core/Journify;"
+      ],
+      "behavior": {
+        "classes": {
+          "io.journify.analytics.kotlin.android.utilities.DeepLinkUtils": "d298cc60b30c3dd7b836bc64d3228faf62af59de590efd1c6c1271165a78aedd"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/journify/analytics/kotlin/android/utilities/DeepLinkUtils;->trackDeepLinkFrom(Ljava/lang/String;Landroid/content/Intent;)V",
+              "Lio/journify/analytics/kotlin/core/Journify;->track(Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.8": "7ca3a9b4f3b95c4d8bfa3e33eaa1f0645f5b84a6d5374c7b82d18884c66c18e0"
+      }
+    }
+  ]
+}

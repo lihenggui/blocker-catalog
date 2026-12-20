@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "module": "io.github.gybguohao:zofferwall",
+      "namespace": "com.mili.zofferwall",
+      "declarations": [
+        "class:com.mili.zofferwall.ZOfferwall",
+        "method:Lcom/mili/zofferwall/ZOfferwall;->initSdk(Landroid/content/Context;Lcom/mili/zofferwall/OnZOfferwallListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mili.zofferwall.b.a": "51b14e6bd129a557576bae5824cdf389f10518c44aa6e02dd3577f36ec118f4c",
+          "com.mili.zofferwall.b.d": "738d6e2d6d1a98779925b894176549de1a02598d7e7e39097f5209ab3954f704",
+          "com.mili.zofferwall.b.f": "acef1a073b0a58783292f7197a714959e32e09d1ae2e393005bacf2fa5c4c43d",
+          "com.mili.zofferwall.b.g": "a5c00f4e4e0571fdf8417bc327c93bb7bbd04cc3ede6742b3af971af1c4560b4",
+          "com.mili.zofferwall.b.h": "3d835f654b2f3b18a98e58fad22ed7a357042ba60b51bf620dd7cc3e8662d6bf"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mili/zofferwall/b/a;->c(Lcom/mili/zofferwall/ZOfferwallOption;)V",
+              "Lio/adjoe/sdk/Adjoe;->getOfferwallIntent(Landroid/content/Context;)Landroid/content/Intent;"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mili/zofferwall/b/d;->c(Lcom/mili/zofferwall/ZOfferwallOption;)V",
+              "Lcom/ironsource/mediationsdk/IronSource;->showOfferwall()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mili/zofferwall/b/f;->c(Lcom/mili/zofferwall/ZOfferwallOption;)V",
+              "Lcom/spin/ok/gp/OkSpin;->openOfferWall(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mili/zofferwall/b/g;->c(Lcom/mili/zofferwall/ZOfferwallOption;)V",
+              "Lcom/tapjoy/TJPlacement;->showContent()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mili/zofferwall/b/h;->c(Lcom/mili/zofferwall/ZOfferwallOption;)V",
+              "Lcom/tapr/sdk/TRPlacement;->showSurveyWall(Lcom/tapr/sdk/SurveyListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.4": "15995484346f80ffd5acda1760995c5b202b997de2318657755bdbd960a94233"
+      }
+    }
+  ]
+}

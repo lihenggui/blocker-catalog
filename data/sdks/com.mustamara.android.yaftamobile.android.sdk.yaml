@@ -1,0 +1,23 @@
+id: com.mustamara.android.yaftamobile.android.sdk
+name: Yafta Mobile
+category: advertising
+website: http://developer.mustamara.com/yaftamobile/android-sdk/get-started/
+i18n:
+  en:
+    company: Mustamara Labs
+    description: YaftaMobile Android SDK by Mustamara Labs for serving programmatic banner and interstitial
+      mobile ads.
+  zh-CN:
+    company: Mustamara Labs
+    description: Mustamara Labs 旗下 YaftaMobile Android 广告 SDK，用于展示程序化横幅与插屏广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mustamara.yaftamobile.sdk.ads.interstitial.YaftaMobileInterstitial
+variants:
+  standard:
+    sources:
+      com.mustamara.android:yaftamobile-android-sdk:
+      - 3.0.0
+    allOf:
+    - class:com.mustamara.yaftamobile.sdk.ads.banner.YaftaMobileBannerView

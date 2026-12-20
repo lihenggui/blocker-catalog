@@ -1,0 +1,19 @@
+id: com.dxmdp.android.adbuilder
+name: DMP Ad Builder
+category: advertising
+website: https://github.com/IDX-services/idx-dmp-android-sdk
+i18n:
+  en:
+    description: IDX DMP Google Ad builder
+  zh-CN:
+    description: IDX DMP Google 广告构建器
+variants:
+  standard:
+    sources:
+      com.dxmdp.android:adbuilder:
+      - 2.4.8
+    allOf:
+    - class:com.dxmdp.android.adbuilder.DMPAdBuilder
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/dxmdp/android/adbuilder/DMPAdBuilder;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

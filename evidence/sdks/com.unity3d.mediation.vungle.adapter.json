@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.mediation:vungle-adapter",
+      "namespace": "com.unity3d.mediation.vungleadapter",
+      "declarations": [
+        "class:com.unity3d.mediation.vungleadapter.VungleModuleInitializer",
+        "class:com.unity3d.mediation.vungleadapter.vungle.VungleAds",
+        "initializer:com.unity3d.mediation.vungleadapter.VungleModuleInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.vungleadapter.BannerAdapter$createBannerAd$1": "aa5ac3c3d52012665d8bb348a1c2ef1fb476f77b9ac53b1a786b5da6d4aee1ac",
+          "com.unity3d.mediation.vungleadapter.InterstitialAdapter$1": "7e5a08e32327bfdc0b60d7502324c890ecb01c0b08b6b9862a5bf9c263dd8322",
+          "com.unity3d.mediation.vungleadapter.RewardedAdapter$1": "b0f61dad1eaa0bfa4bb75b419ad627aa7c7fbb27b7a77b66c6fe202b1bd7b3e6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/vungleadapter/BannerAdapter$createBannerAd$1;->access$loadBanner(Lcom/unity3d/mediation/vungleadapter/BannerAdapter$createBannerAd$1;Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/banner/IMediationBannerListener;)V",
+              "Lcom/unity3d/mediation/vungleadapter/BannerAdapter$createBannerAd$1;->loadBanner(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/banner/IMediationBannerListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/vungleadapter/InterstitialAdapter$1;->loadAd(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+              "Lcom/unity3d/mediation/vungleadapter/vungle/IVungleInterstitialAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/vungleadapter/RewardedAdapter$1;->loadAd(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V",
+              "Lcom/unity3d/mediation/vungleadapter/vungle/IVungleRewardedAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "cd9ec27fdc8388f9b3a4cd4a5266ad12dd19c6dc577dde82baf8eb2e96a467b4"
+      }
+    }
+  ]
+}

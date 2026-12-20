@@ -1,0 +1,29 @@
+id: io.github.blackfireteam.msimsdk.imsdk.push.fcm.de4
+name: MSIM FCM Push
+category: push-notifications
+website: https://github.com/blackfireteam/imsdk_android
+i18n:
+  en:
+    description: MSIMSDK for Android
+  zh-CN:
+    description: 适用于 Android 的 MSIMSDK
+variants:
+  api-cbe45f06da:
+    sources:
+      io.github.blackfireteam.msimsdk:msimsdk-push-fcm:
+      - 1.0-alpha250
+      - 1.0-alpha253
+    allOf:
+    - class:com.masonsoft.imsdk.push.fcm.IMFirebaseMessagingService
+  standard:
+    sources:
+      io.github.blackfireteam.msimsdk:imsdk-push-fcm-de4:
+      - 1.1-beta0
+      - 1.1-beta20
+      - 1.1-beta22
+      - 1.1-beta5
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+    allOf:
+    - class:com.masonsoft.imsdk.push.fcm.FcmPushChannelManager

@@ -1,0 +1,24 @@
+id: co.adcel.android.adcel.ads.mediation.banner
+name: AdCel Banner Mediation Adapters
+category: advertising
+website: https://adcel.co
+i18n:
+  en:
+    company: AdCel
+    description: AdCel banner mediation module managing banner ad network adapters.
+  zh-CN:
+    company: AdCel
+    description: AdCel 横幅广告聚合模块，用于管理各第三方广告网络的横幅广告适配器。
+variants:
+  api-4835b3f19d:
+    sources:
+      co.adcel.android:ads-mediation-banner:
+      - 2.1.5
+    allOf:
+    - class:co.adcel.ads.mediation.adbanner.ProviderGAM
+  standard:
+    sources:
+      co.adcel.android:adcel-ads-mediation-banner:
+      - 2.0.6
+    allOf:
+    - class:co.adcel.ads.mediation.adbanner.ProviderAdMob

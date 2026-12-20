@@ -1,0 +1,31 @@
+id: com.zftlive.android.library.feature.android.tencent
+name: Tencent Bugly and MTA Integration
+category: analytics
+i18n:
+  en:
+    description: Android develop framework,include basic base classes/widgets/tools/common abstract
+  zh-CN:
+    description: Android 开发框架，包含基础基类、控件、工具及通用抽象
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.zftlive.android.library.tencent.mta.MTAStatService
+variants:
+  standard:
+    sources:
+      com.zftlive.android.library:feature-android-tencent:
+      - 1.0.0
+    allOf:
+    - class:com.zftlive.android.library.tencent.bugly.BuglyReport
+    - class:com.zftlive.android.library.tencent.mta.MTAStatService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;J)V

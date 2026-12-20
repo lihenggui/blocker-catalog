@@ -1,0 +1,26 @@
+id: com.openrhapsody.adrop.ads
+name: Adrop Ads
+category: advertising
+website: https://github.com/OpenRhapsody/adrop-ads-android
+i18n:
+  en:
+    company: OpenRhapsody
+    description: Adrop mobile advertising SDK for serving banner, native, interstitial, splash, and rewarded
+      ads in Android apps.
+  zh-CN:
+    company: OpenRhapsody
+    description: Adrop 移动广告 SDK，支持在 Android 应用中投放横幅、原生、插屏、开屏与激励视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.openrhapsody.ads.banner.AdropBanner
+variants:
+  standard:
+    sources:
+      com.openrhapsody:adrop-ads:
+      - 0.2.1
+    allOf:
+    - class:com.openrhapsody.ads.Adrop
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/openrhapsody/ads/Adrop;->initialize(Landroid/app/Application;Z)V

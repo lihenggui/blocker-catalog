@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:233",
+      "namespace": "com.yodo1.mas.mediation.ly233",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.ly233.Yodo1Mas233Adapter",
+        "instance:Lcom/yodo1/mas/mediation/ly233/Yodo1Mas233Adapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.ly233.Yodo1Mas233InterstitialAdapter": "d3341130f080531996d0c2daf07f15755dad2efc4ccb583b707eac10269cb211",
+          "com.yodo1.mas.mediation.ly233.Yodo1Mas233RewardAdapter": "516c50e8dee420cf0594383858d42f787747c5855f5927c52967e84917ea706e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/ly233/Yodo1Mas233InterstitialAdapter;->showInterstitialAdvertFromActivity(Landroid/app/Activity;)V",
+              "Lcom/meta/android/mpg/cm/api/IMetaAdApi;->showInterstitialAd(ILcom/meta/android/mpg/cm/api/IAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/ly233/Yodo1Mas233RewardAdapter;->showRewardAdvertFromActivity(Landroid/app/Activity;)V",
+              "Lcom/meta/android/mpg/cm/api/IMetaAdApi;->showVideoAd(ILcom/meta/android/mpg/cm/api/IAdCallback$IVideoIAdCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "a468a0e147c08af051c26f1f70b5b46c10541b1221656106e1f8dd49b7f365ce"
+      }
+    }
+  ]
+}

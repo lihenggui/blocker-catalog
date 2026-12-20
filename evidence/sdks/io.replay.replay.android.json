@@ -1,0 +1,97 @@
+{
+  "groups": [
+    {
+      "module": "io.replay:replay-android",
+      "namespace": "io.replay.framework",
+      "declarations": [
+        "class:io.replay.framework.ReplayActivity",
+        "method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;)V",
+        "method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Lio/replay/framework/Config;)V",
+        "method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lio/replay/framework/ReplayIO;->start()V"
+      ],
+      "components": [
+        "component:service:io.replay.framework.ReplayWatchdogService"
+      ],
+      "versions": {
+        "0.9.1": "ecc0adb7394d0eacc4e442f4560edc63b473d59a3429554f84f32ea31b9ffef2",
+        "0.9.2": "9e557029d257dbac72e4a0d960f9ac0727ba7268d3adc0081b55c7b6589a52f0",
+        "0.9.4": "3cfb007c8b061858bc51db8f20b5ed1768531daf1a48553daf1d437d5fffc77a",
+        "0.9.5": "62ee915103844c7cc9f62d4f3d2c34fcc511527afea6df38d4b5be2093294b28",
+        "0.9.6": "3fd637287ee038f623103df9eb01c20fa0e8b4c222961c55cc4289cb17fb7340"
+      },
+      "behaviorByVersion": {
+        "0.9.1": {
+          "classes": {
+            "io.replay.framework.ReplayIO": "03cefdc2b1bf1d45da29b85bda250d6abe5d13be5b3bcbbf1d0197d795b2c4d7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/replay/framework/ReplayIO;->track(Ljava/lang/String;[Ljava/lang/Object;)V",
+                "Lio/replay/framework/QueueLayer;->enqueueEvent(Ljava/lang/String;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "0.9.2": {
+          "classes": {
+            "io.replay.framework.ReplayIO": "03cefdc2b1bf1d45da29b85bda250d6abe5d13be5b3bcbbf1d0197d795b2c4d7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/replay/framework/ReplayIO;->track(Ljava/lang/String;[Ljava/lang/Object;)V",
+                "Lio/replay/framework/QueueLayer;->enqueueEvent(Ljava/lang/String;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "0.9.4": {
+          "classes": {
+            "io.replay.framework.ReplayIO": "ed08340e6f6d15973c056a6df756205819f0de8da5fc8dbeb4ff3075214ecfd6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/replay/framework/ReplayIO;->track(Ljava/lang/String;[Ljava/lang/Object;)V",
+                "Lio/replay/framework/QueueLayer;->enqueueEvent(Ljava/lang/String;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "0.9.5": {
+          "classes": {
+            "io.replay.framework.ReplayIO": "ed08340e6f6d15973c056a6df756205819f0de8da5fc8dbeb4ff3075214ecfd6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/replay/framework/ReplayIO;->track(Ljava/lang/String;[Ljava/lang/Object;)V",
+                "Lio/replay/framework/QueueLayer;->enqueueEvent(Ljava/lang/String;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "0.9.6": {
+          "classes": {
+            "io.replay.framework.ReplayIO": "ed08340e6f6d15973c056a6df756205819f0de8da5fc8dbeb4ff3075214ecfd6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lio/replay/framework/ReplayIO;->track(Ljava/lang/String;[Ljava/lang/Object;)V",
+                "Lio/replay/framework/QueueLayer;->enqueueEvent(Ljava/lang/String;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

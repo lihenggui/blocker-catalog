@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.genexus.android:GoogleMobileAds",
+      "namespace": "com.genexus.android.ads.google",
+      "declarations": [
+        "class:com.genexus.android.ads.google.GoogleMobileAdsModule",
+        "instance:Lcom/genexus/android/ads/google/GoogleMobileAdsModule;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.genexus.android.ads.google.GoogleMobileAdsProvider$AdsViewController": "a12e9e1e525b8ebd584798f6de4739e41a0a4feb8429f8c35f4bd5bd7445888e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/genexus/android/ads/google/GoogleMobileAdsProvider$AdsViewController;->requestAdView(Z)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.8": "6214e3292329523691843f9c40e0fbb1b64b40605bda8fc4a18e843fc53f9b3a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:facebook",
+      "namespace": "com.appodeal.ads.adapters.meta",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.meta.MetaNetwork",
+        "instance:Lcom/appodeal/ads/adapters/meta/MetaNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.meta.banner.a": "b742ac86122199d1c8e5ae9446bc6313620486994d8712e4d97e99b4789ef61e",
+          "com.appodeal.ads.adapters.meta.interstitial.a": "eebdd2f59083f723f6f223068c36b198cf3ceab0e20444023fe451d1191b8855",
+          "com.appodeal.ads.adapters.meta.native_ad.a": "756b770d3be50b4ee70270112b4cc116bcfb917296004a949fd8b156df275f9b",
+          "com.appodeal.ads.adapters.meta.rewarded_video.a": "9dceac7edc147a6a1c1e05d1eba10a37e1e81e9ac5ee9f612e773a19e2aef250"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/meta/banner/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/meta/interstitial/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/meta/native_ad/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/facebook/ads/NativeAdBase;->loadAd(Lcom/facebook/ads/NativeAdBase$NativeLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/meta/rewarded_video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "dd0620ef4207cfa68f2dc28a6e1368425d269b6ada9341d376bf968663aff2a7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+id: cn.jiguang.sdk.ad.third.kuaishoubase
+name: Kuaishou Ad SDK
+category: advertising
+icon: icon/kuaishou.svg
+website: https://u.kuaishou.com
+i18n:
+  en:
+    company: Kuaishou
+    description: Kuaishou Alliance mobile advertising base SDK redistributed for in-app ad serving and
+      monetization.
+  zh-CN:
+    company: 快手
+    description: 快手联盟移动广告基础 SDK，用于 Android 应用内广告投放与商业化变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.kwad.components.ad.interstitial.a
+additionalPackages:
+- com.kwad.auth.login
+- com.kwad.components.ad.interstitial
+v2RuleId: 16
+components:
+  com.kwad.auth.login.KwadRouteHandlerActivity: null
+  com.kwad.sdk.api.proxy.VideoWallpaperService: null
+  com.kwad.sdk.api.proxy.app.AdSdkFileProvider: null
+  com.kwad.sdk.api.proxy.app.AdWebViewActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$ChannelDetailActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$DeveloperConfigActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$EpisodeDetailActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity1: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity10: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity11: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity12: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity13: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity14: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity15: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity16: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity17: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity18: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity2: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity3: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity4: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity5: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity6: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity7: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity8: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivity9: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivitySingleInstance1: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivitySingleInstance2: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivitySingleInstance3: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivitySingleTop1: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivitySingleTop2: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$FragmentActivitySingleTop3: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$GoodsPlayBackActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$KsTrendsActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivitySingleInstance1: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivitySingleInstance2: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivitySingleTask1: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivitySingleTask2: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivitySingleTop1: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$LandscapeFragmentActivitySingleTop2: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$ProfileHomeActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$ProfileVideoDetailActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$RequestInstallPermissionActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$TubeDetailActivity: null
+  com.kwad.sdk.api.proxy.app.BaseFragmentActivity$TubeProfileActivity: null
+  com.kwad.sdk.api.proxy.app.DownloadService: null
+  com.kwad.sdk.api.proxy.app.FeedDownloadActivity: null
+  com.kwad.sdk.api.proxy.app.FileDownloadService$SeparateProcessService: null
+  com.kwad.sdk.api.proxy.app.FileDownloadService$SharedMainProcessService: null
+  com.kwad.sdk.api.proxy.app.KSRewardLandScapeVideoActivity: null
+  com.kwad.sdk.api.proxy.app.KsFullScreenLandScapeVideoActivity: null
+  com.kwad.sdk.api.proxy.app.KsFullScreenVideoActivity: null
+  com.kwad.sdk.api.proxy.app.KsRewardVideoActivity: null
+  com.kwad.sdk.api.proxy.app.PayResultActivity: null
+  com.kwad.sdk.api.proxy.app.ServiceProxyRemote: null
+  com.kwad.sdk.api.proxy.app.WebPageActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Kuaishou delegates this screen to a page handler that the ad SDK loads at runtime.
+        disableEffect: Links in Kuaishou ads may fail to open in the app.
+      zh-CN:
+        description: 快手广告 SDK 通过此页面打开链接，页面内容由运行时加载的模块处理。
+        disableEffect: 禁用后，快手广告中的链接可能无法在应用内打开。
+variants:
+  api-b630df1f0a:
+    sources:
+      cn.jiguang.sdk.ad.third:kuaishoubase:
+      - 3.3.61
+      - 3.3.63
+      - 3.3.66
+      - 3.3.69
+      - 3.3.71
+      - 3.3.76
+      - 4.12.20.1
+      - 4.4.20.1
+      - 4.6.30.1
+      - 4.9.20.1
+      - 4.9.20.5
+      - 5.1.20.1
+      - 5.4.10.2
+      - 5.9.10.1
+      com.tradplusad:ksad-ads:
+      - 3.3.71
+      - 3.3.72
+      - 3.3.74
+      - 3.3.75
+      - 3.3.76.5
+      - 4.11.30.1
+      - 4.12.20.1
+      - 4.4.20.1
+      - 4.6.10.1
+      - 4.6.30.1
+      - 4.7.20.1
+      - 4.8.10.1
+      - 4.9.20.1
+      - 4.9.20.5
+      - 5.1.20.1
+      - 5.3.20.1
+      - 5.4.10.2
+      - 5.5.10.1
+      - 5.6.10.1
+      - 5.7.20.1
+      com.yodo1.plugin.4399:4399-kssdk-ad:
+      - 3.3.72
+      - 4.12.20.1
+      - 4.4.20.1
+      com.yodo1.plugin.4399mob:4399mob-ks-ad:
+      - 3.3.76.5
+      com.yodo1.plugin.uc:kssdk-ad:
+      - 3.3.63
+      - 5.3.20.1
+      - 5.7.20.1
+      io.github.adgocompany:kssdk-ct:
+      - 3.3.67
+      - 3.3.74
+      io.github.adsplusteam:kssdk:
+      - 3.3.63
+      - 3.3.75
+    allOf:
+    - class:com.kwad.sdk.api.KsAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kwad/sdk/api/KsAdSDK;->init(Landroid/content/Context;Lcom/kwad/sdk/api/SdkConfig;)Z
+    - route: explicit
+      entryPoint: method:Lcom/kwad/sdk/api/KsAdSDK;->start()V
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.third:kuaishoubase:
+      - 3.3.321
+      - 3.3.40
+      - 3.3.42
+      - 3.3.44
+      - 3.3.55
+      - 3.3.57
+      com.deepleaper:kssdk-ad:
+      - 3.3.19-publishRelease-ba5d2484b
+      com.iusmob.adklein.ad.third:ks:
+      - 2.1.0
+      com.yodo1.mas.plugin:vivo-ks-ad:
+      - 3.3.23
+      com.yodo1.plugin.4399mob:4399mob-ks-ad:
+      - 3.3.55.2
+      com.yodo1.plugin.vivo:vivo-ks-ad:
+      - 3.3.23
+      io.github.adgocompany:kssdk-ct:
+      - 3.3.53
+      io.github.adsplusteam:kssdk:
+      - 3.3.53
+      - 3.3.57
+      io.github.flayone:advance-kslib:
+      - 3.5.0_3353
+    allOf:
+    - class:com.kwad.sdk.api.KsAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kwad/sdk/api/KsAdSDK;->init(Landroid/content/Context;Lcom/kwad/sdk/api/SdkConfig;)Z

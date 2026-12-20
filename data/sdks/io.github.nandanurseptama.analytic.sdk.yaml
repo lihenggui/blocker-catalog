@@ -1,0 +1,26 @@
+id: io.github.nandanurseptama.analytic.sdk
+name: DivX Analytic SDK
+category: analytics
+website: https://github.com/nandanurseptama/com.divx.analytic_sdk
+i18n:
+  en:
+    description: Analytic SDK Wrapper
+  zh-CN:
+    description: 统计分析 SDK 封装层
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.divx.analytic_sdk.AnalyticSDK
+- kind: behavior-analytics
+  allOf:
+  - class:com.divx.analytic_sdk.AnalyticSDK
+variants:
+  standard:
+    sources:
+      io.github.nandanurseptama:analytic-sdk:
+      - 1.0.0
+    allOf:
+    - class:com.divx.analytic_sdk.AnalyticSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/divx/analytic_sdk/AnalyticSDK$Companion;->getInstance(Lcom/divx/analytic_sdk/models/Config;)Lcom/divx/analytic_sdk/AnalyticSDK;

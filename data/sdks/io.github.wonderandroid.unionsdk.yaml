@@ -1,0 +1,35 @@
+id: io.github.wonderandroid.unionsdk
+name: WonderAndroid Union SDK
+category: advertising
+website: https://github.com/wonderAndroid/UnionSdkPublish
+variants:
+  standard:
+    sources:
+      io.github.wonderandroid:unionsdk:
+      - 3.8.6.5_1
+      - 3.8.6.6
+      - 3.8.6.8
+      - 3.8.6.9
+      - 3.8.6.9_1
+      - 3.8.6.9_2
+      - 3.8.7.0
+      - 3.8.7.1
+      - 3.8.7.2
+      - 3.8.7.3
+      - 3.8.7.4
+      - 3.8.7.5
+      - 3.8.7.6
+      - 3.8.7.7
+      - 3.8.7.8
+      - 3.8.7.9
+      - 3.8.8.0
+      - 3.8.8.1
+      - 3.8.8.2
+      - 3.8.8.3
+    allOf:
+    - class:com.wonder.unionsdk.platform.SdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wonder/unionsdk/platform/SdkManager;->init()V
+    - route: explicit
+      entryPoint: method:Lcom/wonder/unionsdk/UnionSdkUtils;->init(Ljava/lang/String;)V

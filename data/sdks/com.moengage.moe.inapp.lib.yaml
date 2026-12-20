@@ -1,0 +1,25 @@
+id: com.moengage.moe.inapp.lib
+name: MoEngage In-App
+category: in-app-messaging
+icon: icon/moengage.svg
+website: https://www.moengage.com
+i18n:
+  en:
+    company: MoEngage
+    description: MoEngage In-App messaging module triggering and rendering targeted in-app popups and
+      campaigns.
+  zh-CN:
+    company: MoEngage
+    description: MoEngage 应用内消息模块，用于触发并展示定向应用内弹窗与营销活动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.inapp.InAppManager
+v2RuleId: 285
+variants:
+  standard:
+    sources:
+      com.moengage:moe-inapp-lib:
+      - 2.0.03
+    allOf:
+    - class:com.moengage.inapp.InAppManager

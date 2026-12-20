@@ -1,0 +1,23 @@
+id: io.github.phaserep.paep.sdk
+name: PAEP Ads SDK
+category: advertising
+website: https://github.com/phaserep/paep-android-sdk
+i18n:
+  en:
+    description: PAEP adx library
+  zh-CN:
+    description: PAEP adx 基础库
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:kr.co.paep.paepsdk.PaepAdInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:kr.co.paep.paepsdk.PaepAdView
+variants:
+  standard:
+    sources:
+      io.github.phaserep:paep-sdk:
+      - 1.3.5
+    allOf:
+    - class:kr.co.paep.paepsdk.PaepAdView

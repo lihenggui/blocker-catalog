@@ -1,0 +1,59 @@
+id: com.theoplayer.theoplayer.sdk.android.core
+name: THEOplayer
+category: media
+website: https://www.theoplayer.com
+i18n:
+  en:
+    company: THEOplayer
+    description: THEOplayer Android core SDK for low-latency adaptive video streaming, DRM playback, and
+      video ad insertion.
+  zh-CN:
+    company: THEOplayer
+    description: THEOplayer Android 核心视频播放器 SDK，支持低延迟自适应流媒体播放、DRM 与视频广告插播。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.theoplayer.android.api.ads.LinearAdPlayer
+components:
+  com.theoplayer.android.api.fullscreen.FullScreenActivity: null
+  com.theoplayer.android.internal.cache.CacheService: null
+  com.theoplayer.android.internal.pip.PiPActivity: null
+variants:
+  standard:
+    sources:
+      com.theoplayer.theoplayer-sdk-android:core:
+      - 11.10.0
+      - 11.10.1
+      - 11.10.2
+      - 11.11.0
+      - 11.12.0
+      - 11.12.1
+      - 11.13.0
+      - 11.14.0
+      - 11.14.1
+      - 11.15.0
+      - 11.15.1
+      - 11.16.0
+      - 11.16.1
+      - 11.17.0
+      - 11.5.0
+      - 11.5.1
+      - 11.5.2
+      - 11.5.3
+      - 11.5.4
+      - 11.6.0
+      - 11.6.1
+      - 11.7.0
+      - 11.8.0
+      - 11.8.1
+      - 11.9.0
+      - 11.9.1
+    allOf:
+    - class:com.theoplayer.android.api.THEOplayerView
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/theoplayer/android/api/THEOplayerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/theoplayer/android/api/THEOplayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/theoplayer/android/api/THEOplayerView;-><init>(Landroid/content/Context;Lcom/theoplayer/android/api/THEOplayerConfig;)V

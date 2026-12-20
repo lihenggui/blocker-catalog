@@ -1,0 +1,27 @@
+id: io.bidmachine.ads.admob
+name: BidMachine AdMob Mediation Adapter
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine mediation adapter connecting the BidMachine programmatic ad SDK with Google
+      AdMob.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 广告聚合适配器，用于将 BidMachine 程序化广告 SDK 对接至 Google AdMob。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.bidmachine.BidMachineCustomEventBanner
+variants:
+  standard:
+    sources:
+      io.bidmachine:ads-admob:
+      - 1.0.2
+    allOf:
+    - class:com.google.ads.mediation.bidmachine.BidMachineCustomEventBanner
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/google/ads/mediation/bidmachine/BidMachineMediationRewardedAdAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/MediationAdRequest;Ljava/lang/String;Lcom/google/android/gms/ads/reward/mediation/MediationRewardedVideoAdListener;Landroid/os/Bundle;Landroid/os/Bundle;)V

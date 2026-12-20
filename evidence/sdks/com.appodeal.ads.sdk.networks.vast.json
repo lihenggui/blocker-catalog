@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:vast",
+      "namespace": "com.appodeal.ads.adapters.vast",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.vast.VASTNetwork",
+        "instance:Lcom/appodeal/ads/adapters/vast/VASTNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.vast.rewarded_video.b": "1cc1bd75e76e7202d4e5796c5b155ede10e5d3cd5ff62953bf2e49f05eab283b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/vast/rewarded_video/b;->performVastRequest(Landroid/content/Context;Lcom/appodeal/ads/unified/UnifiedFullscreenAdParams;Lcom/appodeal/ads/unified/vast/UnifiedVastNetworkParams;Lcom/appodeal/ads/unified/UnifiedFullscreenAdCallback;Ljava/lang/String;)V",
+              "Lcom/appodeal/ads/unified/tasks/S2SAdTask;->requestVast(Landroid/content/Context;Ljava/lang/String;Lcom/appodeal/ads/unified/vast/UnifiedVastNetworkParams;Lcom/appodeal/ads/unified/UnifiedAdCallback;Lcom/appodeal/ads/unified/tasks/S2SAdTask$Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "3afb95571a4dcf73c9051d80e1f48ae003f72a79a24c89b39012c8efc37c4ece"
+      }
+    }
+  ]
+}

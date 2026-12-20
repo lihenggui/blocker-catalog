@@ -1,0 +1,25 @@
+id: com.tenqube.webui
+name: Tenqube Web UI
+category: ui
+website: https://github.com/TENQUBE/visual-android-sdk
+i18n:
+  en:
+    company: Tenqube
+    description: Visual Web Library
+  zh-CN:
+    company: Tenqube
+    description: Visual Web 视图库
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tenqube.webui.UiServiceImpl
+variants:
+  standard:
+    sources:
+      com.tenqube:webui:
+      - 1.0.5
+    allOf:
+    - class:com.tenqube.webui.UIService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tenqube/webui/UIServiceBuilder;->build()Lcom/tenqube/webui/UIService;

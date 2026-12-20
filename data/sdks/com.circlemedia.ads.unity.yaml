@@ -1,0 +1,29 @@
+id: com.circlemedia.ads.unity
+name: CircleMedia Unity Adapter
+category: ads
+website: https://circle-media.gitbook.io/documentation/
+i18n:
+  en:
+    description: Circle media ads android sdk
+  zh-CN:
+    description: Circle 媒体广告 Android SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ccmedia.ads.unity.ad.BannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.ccmedia.ads.unity.ad.InterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.ccmedia.ads.unity.ad.NativeAd
+variants:
+  standard:
+    sources:
+      com.circlemedia.ads:unity:
+      - 1.0.0
+    allOf:
+    - class:com.ccmedia.ads.unity.UnityAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ccmedia/ads/unity/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/ccmedia/ads/callback/InitializationCallback;)V

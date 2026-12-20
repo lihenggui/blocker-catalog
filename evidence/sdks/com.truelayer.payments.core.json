@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.truelayer.payments:core",
+      "namespace": "com.truelayer.payments.core",
+      "declarations": [
+        "class:com.truelayer.payments.core.TrueLayerCore",
+        "instance:Lcom/truelayer/payments/core/TrueLayerCore$Companion;->init(Landroid/content/Context;Lcom/truelayer/payments/analytics/TrueLayerAnalytics;Lcom/truelayer/payments/core/domain/configuration/TrueLayerConfiguration;)Lcom/truelayer/payments/core/domain/utils/Outcome;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.truelayer.payments.core.network.mandates.api.MandatesApiImpl": "565f388776c700527129665ade96d9172fde1ef6dc018e50ddef1c0e4631b293"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/truelayer/payments/core/network/mandates/api/MandatesApiImpl;->submitConsent(Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/truelayer/payments/analytics/TrueLayerAnalytics;->track(Lcom/truelayer/payments/analytics/events/AnalyticsEvents;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.9.1": "43984c071f3253d1bc103b09cd81fd42b6016b272c811b647836e6324234b049"
+      }
+    }
+  ]
+}

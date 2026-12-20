@@ -1,0 +1,13 @@
+id: com.sensorsdata.analytics.android.encrypt
+name: Sensors Analytics Encryption
+category: security
+v2RuleId: 4
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:encrypt:
+      - 0.3.5
+      com.sensorsdata.analytics.android:encrypt-Beta:
+      - 0.2.6
+    allOf:
+    - class:com.sensorsdata.analytics.android.sdk.encrypt.impl.SAEncryptAPI

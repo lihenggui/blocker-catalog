@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "net.kidoz.sdk:kidoz-android-ironsource-adapter",
+      "namespace": "com.ironsource.adapters.custom.kidoz",
+      "declarations": [
+        "class:com.ironsource.adapters.custom.kidoz.KidozCustomAdapter",
+        "instance:Lcom/ironsource/adapters/custom/kidoz/KidozCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.kidoz.KidozCustomRewardedVideo": "3132098abee0e4e3579e672a8598dff5fda0ad2f91082df0681137fec78df5f7"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/kidoz/KidozCustomRewardedVideo;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/app/Activity;Lcom/ironsource/mediationsdk/adunit/adapter/listener/RewardedVideoAdListener;)V",
+              "Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedAd;->load(Landroid/app/Activity;Lcom/kidoz/sdk/api/ads/fullscreen/rewarded/RewardedAdCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.3.0": "73192b239691bc9f7a77f60928f041e55602d69a3a9c1d3875461194288bf8a1"
+      }
+    }
+  ]
+}

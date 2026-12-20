@@ -1,0 +1,22 @@
+id: com.dataseat.dataseatadmobadapters
+name: Dataseat AdMob Adapter
+category: advertising
+website: https://github.com/Dataseat/Dataseat-SDK-Android
+i18n:
+  en:
+    company: Dataseat
+    description: Dataseat SDK Admob Mediation Adapters
+  zh-CN:
+    company: Dataseat
+    description: Dataseat SDK 的 AdMob 聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.dataseat.admob.DataseatCustomEvent
+variants:
+  standard:
+    sources:
+      com.dataseat:dataseatAdmobAdapters:
+      - 1.0.14.1
+    allOf:
+    - class:com.dataseat.admob.DataseatCustomEvent

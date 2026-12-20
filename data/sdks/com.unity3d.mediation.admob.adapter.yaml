@@ -1,0 +1,32 @@
+id: com.unity3d.mediation.admob.adapter
+name: Unity Mediation AdMob Adapter
+category: advertising
+icon: icon/unity3d.svg
+website: https://github.com/Unity-Technologies/mz-mediation-sdk-android
+i18n:
+  en:
+    company: Unity
+    description: Unity Mediation adapter connecting Unity Mediation SDK with Google AdMob.
+  zh-CN:
+    company: Unity
+    description: Unity Mediation 广告聚合适配器，用于将 Unity Mediation SDK 对接至 Google AdMob。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.admobadapter.admob.AdmobBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.admobadapter.admob.AdmobInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.mediation.admobadapter.admob.AdmobRewardedAd
+variants:
+  standard:
+    sources:
+      com.unity3d.mediation:admob-adapter:
+      - 1.1.0
+    allOf:
+    - class:com.unity3d.mediation.admobadapter.admob.AdmobMobileAds
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.unity3d.mediation.admobadapter.AdmobModuleInitializer

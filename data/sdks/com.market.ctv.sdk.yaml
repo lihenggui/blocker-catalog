@@ -1,0 +1,52 @@
+id: com.market.ctv.sdk
+name: MobFox CTV SDK
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:a.a.a.h.j.b
+- kind: ad-serving
+  allOf:
+  - class:a.b.a.i.j.b
+- kind: ad-serving
+  allOf:
+  - class:com.mobfox.sdk.presentation.adsdisplayer.ImaVastPlayer
+additionalPackages:
+- a.a.a.h.j
+- a.b.a.i.j
+components:
+  com.market.ctv.presentation.AdActivity: null
+  com.mobfox.sdk.presentation.AdActivity: null
+variants:
+  api-461de8b16d:
+    sources:
+      com.market:ctv-sdk:
+      - 0.9.6
+    allOf:
+    - class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/market/ctv/CtvSdk$Companion;->init(Lcom/market/ctv/Configuration;)V
+  api-6aa742ce5c:
+    sources:
+      com.market:ctv-sdk:
+      - 0.9.4
+      - 0.9.5
+    allOf:
+    - class:com.market.ctv.presentation.adsdisplayer.AdManagerImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/market/ctv/MobFoxSdk$Companion;->init(Lcom/market/ctv/Configuration;)V
+  api-cd6ed86fb7:
+    sources:
+      com.market:ctv-sdk:
+      - 0.1.1
+      - 0.9.0
+      - 0.9.1
+      - 0.9.2
+      - 0.9.3
+    allOf:
+    - class:com.mobfox.sdk.MobFoxSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mobfox/sdk/MobFoxSdk$Companion;->init(Lcom/mobfox/sdk/Configuration;)V

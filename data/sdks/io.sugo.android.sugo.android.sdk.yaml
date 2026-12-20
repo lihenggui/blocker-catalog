@@ -1,0 +1,80 @@
+id: io.sugo.android.sugo.android.sdk
+name: Sugo Analytics
+category: analytics
+website: https://github.com/Datafruit/sugo-android-sdk
+i18n:
+  en:
+    company: Sugo
+    description: Sugo (Datafruit) Android analytics SDK for user behavior tracking, visual event binding,
+      and session analytics.
+  zh-CN:
+    company: 数果科技
+    description: 数果科技（Sugo）Android 分析 SDK，用于用户行为埋点、可视化圈选与会话分析。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.sugo.android.http.SGHttpUtil
+- kind: behavior-analytics
+  allOf:
+  - class:io.sugo.android.data.AnalyticsMessageHandler
+- kind: session-replay
+  allOf:
+  - class:io.sugo.android.socket.sockethandle.SocketEventHandle
+  - class:io.sugo.android.viewcrawler.snapshot.ViewSnapshot2
+components:
+  io.sugo.android.initialize.lifecycle.SugoContentProvider: null
+variants:
+  api-68399ac420:
+    sources:
+      io.sugo.android:sugo-android-sdk:
+      - 3.1.0
+    allOf:
+    - class:io.sugo.android.viewcrawler.Caller
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V
+  api-e1a3fdf3b0:
+    sources:
+      io.sugo.android:sugo-android-sdk:
+      - 3.0.10
+      - 3.0.11
+      - 3.0.3
+      - 3.0.4
+      - 3.0.5
+    allOf:
+    - class:io.sugo.android.viewcrawler.Caller
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/metrics/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/metrics/SGConfig;)V
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/metrics/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/metrics/SGConfig;Lio/sugo/android/metrics/InitSugoCallback;)V
+  standard:
+    sources:
+      io.sugo.android:sugo-android-sdk:
+      - 3.2.0
+      - 3.2.1
+      - 3.2.10
+      - 3.2.11
+      - 3.2.17
+      - 3.2.19
+      - 3.2.2
+      - 3.2.4
+      - 3.2.5
+      - 3.2.6
+      - 3.2.7
+      - 3.2.8
+      - 3.3.3
+      - 3.4.0
+    allOf:
+    - class:io.sugo.android.viewcrawler.Caller
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/common/config/SugoConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lio/sugo/android/callmethod/SugoAPI;->startSugo(Landroid/content/Context;Lio/sugo/android/common/config/SugoConfiguration;Lio/sugo/android/callmethod/interfaceclass/InitSugoCallback;)V

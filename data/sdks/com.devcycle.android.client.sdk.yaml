@@ -1,0 +1,27 @@
+id: com.devcycle.android.client.sdk
+name: DevCycle
+category: feature-flags
+website: https://github.com/DevCycleHQ/android-client-sdk
+i18n:
+  en:
+    company: DevCycle
+    description: The DevCycle Android Client SDK uses our Client SDK APIs to perform all user segmentation
+      and bucketing for the SDK, providing fast response times using our globally distributed edge workers
+      all…
+  zh-CN:
+    company: DevCycle
+    description: DevCycle Android 客户端 SDK 通过客户端 SDK API 完成用户分群与分桶，并借助全球分布的边缘计算节点提供快速响应……
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.devcycle.sdk.android.api.DevCycleClient
+variants:
+  standard:
+    sources:
+      com.devcycle:android-client-sdk:
+      - 2.1.0
+    allOf:
+    - class:com.devcycle.sdk.android.api.DevCycleClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/devcycle/sdk/android/api/DevCycleClient$DevCycleClientBuilder;->build()Lcom/devcycle/sdk/android/api/DevCycleClient;

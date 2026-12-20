@@ -1,0 +1,27 @@
+id: com.segment.analytics.kotlin.destinations.adjust
+name: Segment Adjust Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android analytics events to Adjust for attribution.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 分析事件转发至 Adjust 归因平台。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.adjust.AdjustDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:adjust:
+      - 1.0.4
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.adjust.AdjustDestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/adjust/AdjustDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V

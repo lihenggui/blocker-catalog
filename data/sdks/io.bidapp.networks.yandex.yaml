@@ -1,0 +1,31 @@
+id: io.bidapp.networks.yandex
+name: Yandex Ads
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Yandex ads adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: Bidapp 广告聚合的 Yandex 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.yandex.BIDYandexBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.yandex.BIDYandexInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.yandex.BIDYandexRewarded
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:yandex:
+      - 2.4.0
+    allOf:
+    - class:io.bidapp.networks.yandex.BIDYandexSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/yandex/BIDYandexSDK;->initializeSDK(Landroid/content/Context;)V

@@ -1,0 +1,20 @@
+id: io.github.phaserep.addon.admob
+name: PAEP AdMob Adapter
+category: advertising
+website: https://github.com/phaserep/paep-android-sdk
+i18n:
+  en:
+    description: PAEP adx library Addon ADMOB
+  zh-CN:
+    description: PAEP adx 库的 AdMob 扩展组件
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:kr.co.paep.paepsdk.addon_admob.AdmobAdView
+variants:
+  standard:
+    sources:
+      io.github.phaserep:addon-admob:
+      - 1.0.6
+    allOf:
+    - class:kr.co.paep.paepsdk.addon_admob.AdmobAdView

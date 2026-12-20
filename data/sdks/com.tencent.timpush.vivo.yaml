@@ -1,0 +1,39 @@
+id: com.tencent.timpush.vivo
+name: Tencent Push VIVO Adapter
+category: push-notifications
+icon: icon/tencent-cloud.svg
+website: https://github.com/tencentyun/TIMSDK
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Cloud Chat (TIMPush) vendor push adapter routing offline notifications via vivo
+      Push.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯云即时通信（TIMPush）厂商推送适配器，用于通过vivo 推送通道下发离线通知。
+variants:
+  standard:
+    sources:
+      com.tencent.timpush:vivo:
+      - 8.0.6896
+      - 8.0.6897
+      - 8.1.6103
+      - 8.1.6107
+      - 8.1.6902
+      - 8.1.6906
+      - 8.2.6325
+      - 8.3.6498
+      - 8.4.6667
+      - 8.5.6864
+      - 8.6.7019
+      - 8.7.7201
+      - 8.8.7357
+      - 8.8.7375
+      - 8.9.7537
+      - 8.9.7543
+      - 9.0.7652
+      - 9.1.7753-beta01
+      - 9.1.7753-beta02
+      - 9.1.7754
+    allOf:
+    - class:com.tencent.timpush.vivo.TIMPushVIVOConstants

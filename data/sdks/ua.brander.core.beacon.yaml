@@ -1,0 +1,33 @@
+id: ua.brander.core.beacon
+name: Brander Beacon
+category: analytics
+website: https://code.branderstudio.com/mobile/beaconanalytics
+i18n:
+  en:
+    description: Beacons analytics functionality for our all Android applications
+  zh-CN:
+    description: 面向所有 Android 应用的 Beacons 分析功能
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ua.brander.beacon.data.repository.CustomerRepository
+  - class:ua.brander.beacon.metricsAnalysis.ComePassAnalyzer
+- kind: behavior-analytics
+  allOf:
+  - class:ua.brander.beacon.data.repository.CustomerRepository
+  - class:ua.brander.beacon.metricsAnalysis.SpecialBeaconsAnalyzer
+- kind: behavior-analytics
+  allOf:
+  - class:ua.brander.beacon.data.repository.MetricRepository
+variants:
+  standard:
+    sources:
+      ua.brander.core:beacon:
+      - 1.0.5
+    allOf:
+    - class:ua.brander.beacon.BeaconScanner
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lua/brander/beacon/BeaconAnalysis;-><init>(Landroid/content/Context;Lua/brander/beacon/Config;)V
+    - route: explicit
+      entryPoint: instance:Lua/brander/beacon/BeaconAnalysis;->start(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

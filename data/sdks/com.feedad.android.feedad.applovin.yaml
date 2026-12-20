@@ -1,0 +1,25 @@
+id: com.feedad.android.feedad.applovin
+name: FeedAd AppLovin
+category: advertising
+website: https://feedad.com
+i18n:
+  en:
+    company: FeedAd
+    description: Plugin that integrates the FeedAd SDK with Applovin MAX
+  zh-CN:
+    company: FeedAd
+    description: 将 FeedAd SDK 与 AppLovin MAX 集成的插件
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.feedad.android.applovin.FeedAdMediationAdapter
+variants:
+  standard:
+    sources:
+      com.feedad.android:feedad-applovin:
+      - 1.1.0
+    allOf:
+    - class:com.feedad.android.applovin.FeedAdMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/feedad/android/applovin/FeedAdMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

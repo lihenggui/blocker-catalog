@@ -1,0 +1,28 @@
+id: ai.systema.systema.sdk.android
+name: Systema SDK
+category: analytics
+website: https://bitbucket.org/systema-ai/systema-sdk
+i18n:
+  en:
+    company: Systema
+    description: Systema AI Mobile SDK lets you easily integrate the Systema AI REST APIs with your mobile
+      apps.
+  zh-CN:
+    company: Systema
+    description: Systema AI Mobile SDK 可助您轻松将 Systema AI REST API 集成到移动应用中。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.systema.client.internal.TrackerImpl
+variants:
+  standard:
+    sources:
+      ai.systema:systema-sdk-android:
+      - 0.1.3
+    allOf:
+    - class:ai.systema.android.SystemaAIClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/systema/android/SystemaAIClient;->initialize(Ljava/lang/String;Ljava/lang/String;Lai/systema/enums/EnvironmentType;Lai/systema/helper/logging/SystemaLogLevel;Ljava/util/Map;Ljava/util/Map;Landroid/content/Context;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lai/systema/android/SystemaAIClient;->initialize(Ljava/lang/String;Ljava/lang/String;Lai/systema/enums/EnvironmentType;Lai/systema/helper/logging/SystemaLogLevel;Ljava/util/Map;Ljava/util/Map;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V

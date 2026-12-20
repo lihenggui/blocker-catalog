@@ -1,0 +1,322 @@
+{
+  "groups": [
+    {
+      "module": "com.iterable:iterableapi",
+      "namespace": "com.iterable.iterableapi",
+      "declarations": [
+        "class:com.iterable.iterableapi.IterableApi",
+        "method:Lcom/iterable/iterableapi/IterableApi;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/iterable/iterableapi/IterableApi;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/iterable/iterableapi/IterableConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.iterable.iterableapi.IterableTrampolineActivity",
+        "component:receiver:com.iterable.iterableapi.IterablePushActionReceiver",
+        "component:service:com.iterable.iterableapi.IterableFirebaseMessagingService"
+      ],
+      "versions": {
+        "3.10.0": "f249bc57afb4ff709992a03f50f2718d8918374d1bb1fe706d4fa14eba835f7e",
+        "3.10.1": "ea42bd6758c80e7c977f944352d117b564718d7d048e1c6bf777c63acacdd937",
+        "3.11.0": "f95e21047d532998ab46ef24f54eb8339c6e16110ad42a0d6ce7cea0d9a7264d",
+        "3.11.1": "9f13436926cd86abd9f51dcf2b6efb6184c321063a4a6f54b99f5c00ea4946cb",
+        "3.5.14": "f747d3a4f4ab1f798ad3570426aa23b5a5e2a062a0afec40b96f70d9c9607a06",
+        "3.5.15": "5bcccb023acf045d27015435cec0dc00efc4b9aa2d930d5ae490081738356759",
+        "3.5.16": "80edcd37d35c53fe49fd64958bcff1a2d58ffe49e436a6b6937df070f4c982d5",
+        "3.6.0": "223eac508e93306390dc5adc484e7caf7f89ef80498167b16fa789ca41cb769a",
+        "3.6.0-beta1": "e7c83215385bedd86ccedd234bb47e8a58c874c117424d88c948da8a214f45d0",
+        "3.6.0-beta2": "072c861656817591a30b76232c26a78ffbbb98acf15f7d15ae6a18cb58021f2e",
+        "3.6.0-beta3": "86eb6901aea5577aaf89ab7e5762f8d8f6e8690ff56d1b2c27160189c809f50c",
+        "3.6.1": "613b9b6e82cbdefe6567f150ba7a7e553947c9dfbf78f9d18996508f10cde31b",
+        "3.6.2": "d9fa286bbbbee8ea4fc0ff492a073a0a04de4d6f9331e185c9c00c4a2de47471",
+        "3.6.3": "8345644eec1bf53f1846b5952dbd90f2d5037ceaf3cd8857b88c2c905e422436",
+        "3.6.4": "fe5e3a744f1986ce4a67758e203f6782cf234d86c7deffa1b5f70586a2a02fe3",
+        "3.6.5": "6be2dec9d5e11353a016c81150377e8fa8d1a0b03e0aeda523acfe6991674222",
+        "3.6.6": "00d8260ea7679fd4fbb67b7fc0f722b1353f1355e609a1d9c2aa63658f416e87",
+        "3.7.0": "7d4251e327a9b336132f82ebd7241314b91fd51f2933762c7eac67200d84536d",
+        "3.8.0": "95c2ec708c38a146e3e5f7e871ae1db3a17e1ef40078718784800627f365ac48",
+        "3.9.0": "7cdb0eb6a5b7fd9a5be032629ff90d6a9e37fe94e24241b98c7d6a8fe43e0202"
+      },
+      "behaviorByVersion": {
+        "3.10.0": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "3ad7fe81ef79cb57df0fee5c8e36bbbf61d8c76c66503ac0f711784fbbfec133"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.10.1": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "3ad7fe81ef79cb57df0fee5c8e36bbbf61d8c76c66503ac0f711784fbbfec133"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.11.0": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "e390c4cb1b85f22eabf42534f2a0211a7baaaa8dfd9acd68cd373b6f2040160e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->dispatchPendingAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Lcom/iterable/iterableapi/IterableActionRunner$ActionDispatchResult;",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.11.1": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "e390c4cb1b85f22eabf42534f2a0211a7baaaa8dfd9acd68cd373b6f2040160e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->dispatchPendingAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Lcom/iterable/iterableapi/IterableActionRunner$ActionDispatchResult;",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.14": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.15": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.16": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.0": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.0-beta1": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "e8d5f352e16169d3cae52e93f3484ef94e896a79e523167fd6b3400e85d39363"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.0-beta2": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "27ee9d1c36f13ea982f4c8bba6fecf08914eff39ecf0e82a2f2a484f73378a9f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.0-beta3": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.1": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.2": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.3": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.4": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "f5ca86abf91b70f1031d3e4797f6d052a8f8296a64f9a6673ece4cda9e7760fa"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.5": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "cd6b77757d814be3f911d6135d32e296cad3ed146b854f27459ac5c082a20ffb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.6.6": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "cd6b77757d814be3f911d6135d32e296cad3ed146b854f27459ac5c082a20ffb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.7.0": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "3ad7fe81ef79cb57df0fee5c8e36bbbf61d8c76c66503ac0f711784fbbfec133"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.8.0": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "3ad7fe81ef79cb57df0fee5c8e36bbbf61d8c76c66503ac0f711784fbbfec133"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.9.0": {
+          "classes": {
+            "com.iterable.iterableapi.IterablePushNotificationUtil": "3ad7fe81ef79cb57df0fee5c8e36bbbf61d8c76c66503ac0f711784fbbfec133"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/iterable/iterableapi/IterablePushNotificationUtil;->executeAction(Landroid/content/Context;Lcom/iterable/iterableapi/IterablePushNotificationUtil$PendingAction;)Z",
+                "Lcom/iterable/iterableapi/IterableApi;->trackPushOpen(IILjava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

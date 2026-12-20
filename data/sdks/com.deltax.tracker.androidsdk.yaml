@@ -1,0 +1,23 @@
+id: com.deltax.tracker.androidsdk
+name: DeltaX Tracker
+category: analytics
+website: https://bitbucket.org/deltaxadcloud/dxmobilesdk
+i18n:
+  en:
+    description: This is the Android Plugin for DeltaX's Mobile SDK
+  zh-CN:
+    description: DeltaX Mobile SDK 的 Android 插件。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.deltax.tracker.DXUtils
+variants:
+  standard:
+    sources:
+      com.deltax.tracker:AndroidSDK:
+      - 1.3.2
+    allOf:
+    - class:com.deltax.tracker.DeltaXLibrary
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/deltax/tracker/DeltaXLibrary;->initTrackerInstance(Ljava/lang/String;Landroid/content/Context;)V

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.unflow:shared-android",
+      "namespace": "com.unflow.multiplatformsdk",
+      "declarations": [
+        "class:com.unflow.multiplatformsdk.UnflowSdk",
+        "instance:Lcom/unflow/multiplatformsdk/UnflowSdk;->setup(Lcom/unflow/multiplatformsdk/UnflowSdk$Config;Lcom/unflow/multiplatformsdk/db/DatabaseDriverFactory;Lcom/unflow/multiplatformsdk/settings/SettingsFactory;Lcom/unflow/analytics/AnalyticsListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unflow.multiplatformsdk.event.usecase.FlushAnalyticsUseCase$invoke$1": "2ae97142205245f3427a824f34659872cf327f4f6ae6620a42179fb19b79a04c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/unflow/multiplatformsdk/event/usecase/FlushAnalyticsUseCase$invoke$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/unflow/multiplatformsdk/event/domain/EventRepository;->flush(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.15.1": "951915a7105878e6b7aff1ec870f0073c619a935b6ff1fdc4092c3f13dd70c74"
+      }
+    }
+  ]
+}

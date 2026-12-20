@@ -1,0 +1,26 @@
+id: com.inmobi.monetization.inmobi.applovin.custom.adapter
+name: InMobi AppLovin Adapter
+category: ad-mediation
+icon: icon/inmobi.svg
+website: http://www.inmobi.com/sdk/downloads
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Custom Adapter for AppLovin MAX mediation
+  zh-CN:
+    company: InMobi
+    description: AppLovin MAX 广告聚合的 InMobi 自定义适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.inmobi.adapters.applovin.ALInMobiCustomMediationAdapter
+variants:
+  standard:
+    sources:
+      com.inmobi.monetization:inmobi-applovin-custom-adapter:
+      - 10.8.0.0
+    allOf:
+    - class:com.inmobi.adapters.applovin.ALInMobiCustomMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/adapters/applovin/ALInMobiCustomMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

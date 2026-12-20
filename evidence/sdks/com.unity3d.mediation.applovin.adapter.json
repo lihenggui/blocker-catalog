@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.mediation:applovin-adapter",
+      "namespace": "com.unity3d.mediation.applovinadapter",
+      "declarations": [
+        "class:com.unity3d.mediation.applovinadapter.ApplovinModuleInitializer",
+        "class:com.unity3d.mediation.applovinadapter.applovin.AppLovinAds",
+        "initializer:com.unity3d.mediation.applovinadapter.ApplovinModuleInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.applovinadapter.InterstitialAdapter$1": "b9684218a0cbb0d2d6883570858acd12748d1a81b7b34435588d7f3488bceae9",
+          "com.unity3d.mediation.applovinadapter.RewardedAdapter$1": "8cea60f2598909e3911114c2058a9213b37eb03716f2c7eccbae8f3820696ef2",
+          "com.unity3d.mediation.applovinadapter.applovin.AppLovinBannerAd": "fb157a765257018612cdbf7a82c74b2621d76a6eded3329a5edae530582fdd80"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/applovinadapter/InterstitialAdapter$1;->loadAd(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+              "Lcom/unity3d/mediation/applovinadapter/applovin/IAppLovinInterstitialAd;->loadAd(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/applovinadapter/RewardedAdapter$1;->loadAd(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V",
+              "Lcom/unity3d/mediation/applovinadapter/applovin/IAppLovinRewardedAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/applovinadapter/applovin/AppLovinBannerAd;->loadAd(Lcom/unity3d/mediation/mediationadapter/ad/banner/IMediationBannerListener;)V",
+              "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "ec20b5046125cdeffea65cf2ae950eb9ad656a0bd23379cc7e1a7eb26f60f2ff"
+      }
+    }
+  ]
+}

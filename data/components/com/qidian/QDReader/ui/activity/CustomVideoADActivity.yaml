@@ -1,0 +1,13 @@
+recommendToBlock: false
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Qidian Reader full-screen custom video splash advertisement activity launched from SplashActivity.agreePrivacyOrTryModeAction
+      when a cached video ad zip is active, playing the video via MediaPlayer with skip and share controls.
+    disableEffect: Disabling this activity via PackageManager may cause an uncaught ActivityNotFoundException
+      crash on app launch when a cached custom video splash ad is triggered, because SplashActivity does
+      not wrap its startActivity call in try/catch.
+  zh-CN:
+    description: 起点读书的自定义开屏视频广告页面，在 SplashActivity.agreePrivacyOrTryModeAction 检测到已缓存的视频广告压缩包且配置开启时启动，通过
+      MediaPlayer 播放全屏视频广告并提供进入应用与分享操作。
+    disableEffect: 由于 SplashActivity 启动该页面时未用 try/catch 捕获异常，若通过 PackageManager 停用此组件，当本地存在激活的自定义视频开屏广告缓存时可能导致冷启动崩溃。

@@ -1,0 +1,56 @@
+id: com.appnexus.opensdk.appnexus.sdk
+name: Xandr Mobile Ads SDK
+category: advertising
+icon: icon/microsoft.svg
+website: https://www.xandr.com
+i18n:
+  en:
+    company: Microsoft
+    description: Xandr (formerly AppNexus) Mobile Advertising SDK for serving programmatic banner, native,
+      interstitial, and video ads.
+  zh-CN:
+    company: 微软
+    description: 微软 Xandr（原 AppNexus）移动广告 SDK，提供程序化横幅、原生、插屏及视频广告投放能力。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appnexus.opensdk.mediatedviews.AdMobBanner
+components:
+  com.appnexus.opensdk.AdActivity: null
+variants:
+  api-c086b293ff:
+    sources:
+      com.appnexus.opensdk:appnexus-sdk:
+      - 9.10.0
+      - 9.10.1
+      - 9.11-beta20
+      - 9.11-beta21
+      - 9.11-beta22
+      - 9.11-beta30
+      - 9.11.0
+      - 9.11.1
+      - 9.11.1-beta47
+      - 9.11.2-beta50
+      - 9.11.2-beta51
+      - 9.12.0
+      - 9.13.0
+      - 9.13.0-beta72
+      - 9.14.0
+      - 9.5.0
+      - 9.6.0
+      - 9.7.0
+      - 9.8.0
+      - 9.9.0
+    allOf:
+    - class:com.appnexus.opensdk.NativeAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appnexus/opensdk/XandrAd;->init(ILandroid/content/Context;ZLcom/appnexus/opensdk/InitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/appnexus/opensdk/XandrAd;->init(ILandroid/content/Context;ZZLcom/appnexus/opensdk/InitListener;)V
+  standard:
+    sources:
+      com.appnexus.opensdk:appnexus-sdk-alpha:
+      - '3.0'
+    allOf:
+    - class:com.appnexus.opensdk.NativeAdSDK

@@ -1,0 +1,21 @@
+id: io.github.shabinder.jndcrash
+name: NDCrash
+category: crash-reporting
+website: https://github.com/Shabinder/jndcrash
+i18n:
+  en:
+    description: SoundBound NDK Crash Helper
+  zh-CN:
+    description: SoundBound NDK 崩溃辅助组件
+variants:
+  standard:
+    sources:
+      io.github.shabinder:jndcrash:
+      - 1.0.0
+    allOf:
+    - class:ru.ivanarh.jndcrash.NDCrash
+    initialization:
+    - route: explicit
+      entryPoint: method:Lru/ivanarh/jndcrash/NDCrash;->initializeInProcess(Ljava/lang/String;Lru/ivanarh/jndcrash/NDCrashUnwinder;)Lru/ivanarh/jndcrash/NDCrashError;
+    - route: explicit
+      entryPoint: method:Lru/ivanarh/jndcrash/NDCrash;->initializeOutOfProcess(Landroid/content/Context;Ljava/lang/String;Lru/ivanarh/jndcrash/NDCrashUnwinder;Ljava/lang/Class;)Lru/ivanarh/jndcrash/NDCrashError;

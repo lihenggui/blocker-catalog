@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "io.github.tempo-platform:tempo-android-ironsource-adapter",
+      "namespace": "com.ironsource.adapters.custom.tempo",
+      "declarations": [
+        "class:com.ironsource.adapters.custom.tempo.TempoCustomAdapter"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.tempo.TempoCustomInterstitial": "c2036bb1422c7d83fb17cc3bef1256c0698ee1e3024d9e0a7f7a8da62cc728df",
+          "com.ironsource.adapters.custom.tempo.TempoCustomRewardedVideo": "c7e587be24940c55eafa1cf5e243d4c040e2d02bd6b32ed34e24c7367f4d80e2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/tempo/TempoCustomInterstitial;->showAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Lcom/ironsource/mediationsdk/adunit/adapter/listener/InterstitialAdListener;)V",
+              "Lcom/tempoplatform/ads/InterstitialView;->showAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/tempo/TempoCustomRewardedVideo;->showAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Lcom/ironsource/mediationsdk/adunit/adapter/listener/RewardedVideoAdListener;)V",
+              "Lcom/tempoplatform/ads/RewardedView;->showAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.8.0": "62e84b1bb9558b27bc6961f5d73881a5b292248c0408604a2cb45d3e66667ec9"
+      }
+    }
+  ]
+}

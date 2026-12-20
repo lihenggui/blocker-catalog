@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin:android",
+      "namespace": "com.segment.analytics",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.android.plugins.AndroidContextPlugin",
+        "method:Lcom/segment/analytics/kotlin/android/AndroidAnalyticsKt;->Analytics(Ljava/lang/String;Landroid/content/Context;)Lcom/segment/analytics/kotlin/core/Analytics;",
+        "method:Lcom/segment/analytics/kotlin/android/AndroidAnalyticsKt;->Analytics(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/segment/analytics/kotlin/core/Analytics;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.android.plugins.AndroidLifecyclePlugin": "f7d01d30d2c9e2b01a9a6641c2cc6f813371f5960c6b4dfd52a0dcabf2cdaa31"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/kotlin/android/plugins/AndroidLifecyclePlugin;->trackApplicationLifecycleEvents$android_release()V",
+              "Lcom/segment/analytics/kotlin/core/Analytics;->track$default(Lcom/segment/analytics/kotlin/core/Analytics;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.20.0": "33a395d9908f2242bd93db66f48d0cef10730f5edabe6c3f57e969792228c49e"
+      }
+    }
+  ]
+}

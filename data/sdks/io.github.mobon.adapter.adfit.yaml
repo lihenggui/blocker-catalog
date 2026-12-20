@@ -1,0 +1,25 @@
+id: io.github.mobon.adapter.adfit
+name: AdFit Mediation Adapter
+category: advertising
+website: https://github.com/mobon/adapter-adfit
+i18n:
+  en:
+    company: Mobon
+    description: Mobon SDK Adpater
+  zh-CN:
+    company: Mobon
+    description: Mobon SDK 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mobon.adfit_sdk.AdfitAdapter
+variants:
+  standard:
+    sources:
+      io.github.mobon:adapter-adfit:
+      - 1.0.9
+    allOf:
+    - class:com.mobon.adfit_sdk.AdfitAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mobon/adfit_sdk/AdfitAdapter;->init(Ljava/lang/String;I)V

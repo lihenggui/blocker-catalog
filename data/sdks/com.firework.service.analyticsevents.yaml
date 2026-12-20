@@ -1,0 +1,24 @@
+id: com.firework.service.analyticsevents
+name: Firework Analytics Events
+category: analytics
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Firework analytics events service for dispatching user interaction and video engagement
+      telemetry.
+  zh-CN:
+    company: Firework
+    description: Firework 分析事件服务模块，用于上报用户交互与视频观看遥测事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.analyticsevents.internal.a
+variants:
+  standard:
+    sources:
+      com.firework.service:analyticsEvents:
+      - 6.21.0
+    allOf:
+    - class:com.firework.analyticsevents.AnalyticsEvent

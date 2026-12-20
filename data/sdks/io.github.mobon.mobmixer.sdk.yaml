@@ -1,0 +1,27 @@
+id: io.github.mobon.mobmixer.sdk
+name: MobMixer
+category: ads
+website: https://github.com/mobon/MobMixerSDKSample
+i18n:
+  en:
+    company: Mobon
+    description: Mobon MobMixer mobile advertising SDK for displaying in-app ads on Android.
+  zh-CN:
+    company: Mobon
+    description: Mobon MobMixer Android 移动广告 SDK，用于在应用中展示广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mobmixer.sdk.AdBannerView
+variants:
+  standard:
+    sources:
+      io.github.mobon:mobmixer-sdk:
+      - 1.0.2
+    allOf:
+    - class:com.mobmixer.sdk.AdBannerView
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/mobmixer/sdk/AdBannerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mobmixer/sdk/AdBannerView;-><init>(Landroid/content/Context;Ljava/lang/String;)V

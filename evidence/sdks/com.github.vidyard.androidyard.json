@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.github.vidyard:androidyard",
+      "namespace": "com.vidyard.Androidyard",
+      "declarations": [
+        "class:com.vidyard.Androidyard.VidyardPlayer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vidyard.Androidyard.AnalyticsComposer": "e9d4de5124e185f93c969ce2a0e9dac227c5ed39abd5d40446c3af8661c392ea"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/vidyard/Androidyard/AnalyticsComposer;->sendStartEvent(Ljava/util/HashMap;Lorg/json/JSONObject;)V",
+              "Lokhttp3/Call;->execute()Lokhttp3/Response;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "e01e61cd558113719de197c55e310a48b99e9e385cee2932530418dd08146515"
+      }
+    }
+  ]
+}

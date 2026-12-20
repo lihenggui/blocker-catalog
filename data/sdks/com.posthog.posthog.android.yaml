@@ -1,0 +1,26 @@
+id: com.posthog.posthog.android
+name: PostHog Android
+category: analytics
+icon: icon/posthog.svg
+website: https://github.com/postHog/posthog-android
+i18n:
+  en:
+    company: PostHog
+    description: SDK for posthog.com
+  zh-CN:
+    company: PostHog
+    description: 适用于 posthog.com 的 SDK
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.posthog.android.replay.PostHogReplayIntegration$addView$1$2$listener$2
+variants:
+  standard:
+    sources:
+      com.posthog:posthog-android:
+      - 3.19.1
+    allOf:
+    - class:com.posthog.android.PostHogAndroid
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/posthog/android/PostHogAndroid$Companion;->setup(Landroid/content/Context;Lcom/posthog/android/PostHogAndroidConfig;)V

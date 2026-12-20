@@ -1,0 +1,335 @@
+{
+  "groups": [
+    {
+      "module": "com.moengage:realtime-trigger",
+      "namespace": "com.moengage.rtt",
+      "declarations": [
+        "class:com.moengage.rtt.MoERttHelper"
+      ],
+      "components": [
+        "component:receiver:com.moengage.rtt.internal.RttReceiver",
+        "component:service:com.moengage.rtt.internal.RttIntentService",
+        "component:service:com.moengage.rtt.internal.RttSyncJob"
+      ],
+      "versions": {
+        "3.2.0": "f594c8a95978e946b82fd9c9d8044288d4eed66fe8daad8146b5eb92321d039b",
+        "3.3.0": "be00b075305601f9c69955b85819a88b54e4195731ca03b4fb7efa9c54f94a8a",
+        "3.4.0": "93f9a091767387bc8fb66bb54fb2b0cc07050d8924daa3682229842b4576279c"
+      },
+      "behaviorByVersion": {
+        "3.2.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "de5836850fc76629546dac509ec16b415822e6548eb59248cd746ddb91c519fc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.3.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "de5836850fc76629546dac509ec16b415822e6548eb59248cd746ddb91c519fc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "af7bfd6b91abae8d589f94778edabf23a6f60ffb8e3dd731219de01f0304dfaf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.moengage:realtime-trigger",
+      "namespace": "com.moengage.rtt",
+      "declarations": [
+        "class:com.moengage.rtt.MoERttHelper"
+      ],
+      "components": [
+        "component:receiver:com.moengage.rtt.internal.RttReceiver",
+        "component:service:com.moengage.rtt.internal.RttIntentService"
+      ],
+      "versions": {
+        "3.4.1": "51754e1b0d1ecfc2d9f56231ae3d937b071320103c9733a75c7b9280d0e3a781",
+        "3.4.2": "a5c0be8de2021b1b418645c0e27fc35b9d40d870a7b12896f429c97482a59eae",
+        "3.5.0": "df6f591bf1007ba1c855baf4c5126a53a379b3e57e02cdb04b1d41e6006a7f00",
+        "4.0.0": "360b78cb1b30f235514ec9313f25a6fbd21e7c60829077e788d5179ec97fc525",
+        "4.0.1": "b727f9cfd33559a4ba3fd464b2aa556b856dc2feafd818e4c660413e5b3029a4",
+        "4.1.0": "416c3cbf4cfcd984c7b4f63b01bd1a64532a7f225b59453e662154bfb92f61e3",
+        "4.1.1": "360c62ac0b0adb29af1a7fac70f44e9588ef0455a17d14d5b3058bfdbdd74b18",
+        "4.2.0": "f75c35282d3486ca4b25bf82fdc2da58a09bfcec9b6482f5bb2eef7b57469191",
+        "4.2.1": "10d9b560d76cb5fcf1df2772775731d9bd49e57d38622c0ed007454d5374e4fc",
+        "4.2.2": "16f2cf1f33ce0164b3f38f4a0e43eea0047851a9c15fcff6ff5f79023dd8e1e4",
+        "4.3.0": "45f8a68c3d31011b734a9b6bc3bdb90a795169ef5adeba275592cd3cdf72e19f",
+        "4.4.0": "1ebd56886f6a80e23bb58abded28cbdde74616208294034d1203418b167df806",
+        "4.5.0": "b9587948ecce578e794c00951e472dd91d6098dc5ed84f8f152180a7ac3f4f73",
+        "4.5.1": "2de5751ba79d576378e02b3680014f850431fdb2d012c2042a084f91edac4ab3",
+        "5.0.0": "2acd402872fe72f0033e995d8e05cf42548b68a0f7da57fccc672e1f978c71bb",
+        "5.0.1": "1afe3fb49252f34f2e3c5b2132d54efc150eb040b346714e6e645cf8dd1d0f44",
+        "5.0.2": "b249d244ed0923e744338bd64b64928f1cad54e620d308157e0b323b0bffb3b6"
+      },
+      "behaviorByVersion": {
+        "3.4.1": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "af7bfd6b91abae8d589f94778edabf23a6f60ffb8e3dd731219de01f0304dfaf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.4.2": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "af7bfd6b91abae8d589f94778edabf23a6f60ffb8e3dd731219de01f0304dfaf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.5.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "af7bfd6b91abae8d589f94778edabf23a6f60ffb8e3dd731219de01f0304dfaf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "af7bfd6b91abae8d589f94778edabf23a6f60ffb8e3dd731219de01f0304dfaf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.0.1": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "927449cc1f84249d2d263877f56d83686c151db75cabb299963b871850229e47"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.1.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "927449cc1f84249d2d263877f56d83686c151db75cabb299963b871850229e47"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.1.1": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "927449cc1f84249d2d263877f56d83686c151db75cabb299963b871850229e47"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "927449cc1f84249d2d263877f56d83686c151db75cabb299963b871850229e47"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.1": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "5c936af6ea8f7e9e5899e0325f08a46eb92a5a5de13e3a2d404be66c538e009c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.2": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "5c936af6ea8f7e9e5899e0325f08a46eb92a5a5de13e3a2d404be66c538e009c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.3.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "02c89ce0397cc3673d97ec2a2a1597b34c208470c9e389957ffdd2aae421a66f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.4.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "02c89ce0397cc3673d97ec2a2a1597b34c208470c9e389957ffdd2aae421a66f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.5.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "02c89ce0397cc3673d97ec2a2a1597b34c208470c9e389957ffdd2aae421a66f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.5.1": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "02c89ce0397cc3673d97ec2a2a1597b34c208470c9e389957ffdd2aae421a66f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "5.0.0": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "937575b6801b55b7dbb0ce95b4ca34447c488b1c38a252fbbf44ad0d8050512b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
+              ]
+            }
+          ]
+        },
+        "5.0.1": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "937575b6801b55b7dbb0ce95b4ca34447c488b1c38a252fbbf44ad0d8050512b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
+              ]
+            }
+          ]
+        },
+        "5.0.2": {
+          "classes": {
+            "com.moengage.rtt.internal.StatsTrackerKt": "937575b6801b55b7dbb0ce95b4ca34447c488b1c38a252fbbf44ad0d8050512b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/moengage/rtt/internal/StatsTrackerKt;->logOfflineScheduledEvent(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;Lcom/moengage/rtt/internal/model/TriggerCampaign;)V",
+                "Lcom/moengage/core/analytics/MoEAnalyticsHelper;->trackEvent(Landroid/content/Context;Ljava/lang/String;Lcom/moengage/core/Properties;Ljava/lang/String;)Lcom/moengage/core/task/MoETask;"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

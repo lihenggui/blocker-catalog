@@ -1,0 +1,43 @@
+id: com.datadoghq.dd.sdk.android
+name: Datadog Android SDK
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: Datadog monitoring library for Android applications.
+  zh-CN:
+    company: Datadog
+    description: 面向 Android 应用的 Datadog 监控库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.android.core.internal.data.upload.DataUploadTask
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.android.rum.tracking.NavigationViewTrackingStrategy$AdvancedMonitorDecorator
+- kind: crash-reporting
+  allOf:
+  - class:com.datadog.android.error.internal.DatadogExceptionHandler
+variants:
+  core-v3:
+    sources:
+      com.datadoghq:dd-sdk-android-core:
+      - 3.17.0
+    allOf:
+    - class:com.datadog.android.core.InternalSdkCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/Datadog;->initialize(Landroid/content/Context;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)Lcom/datadog/android/api/SdkCore;
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/Datadog;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)Lcom/datadog/android/api/SdkCore;
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android:
+      - 1.19.3
+    allOf:
+    - class:com.datadog.android.Datadog
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/Datadog;->initialize(Landroid/content/Context;Lcom/datadog/android/core/configuration/Credentials;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)V

@@ -1,0 +1,22 @@
+id: com.yandex.android.appmetricapush.plugin
+name: AppMetrica Push Plugin
+category: push-notifications
+icon: icon/appmetrica.svg
+website: http://appmetrica.yandex.com/
+i18n:
+  en:
+    company: Yandex
+    description: Yandex AppMetrica Push plugin integrating push notification delivery and campaign tracking
+      with AppMetrica.
+  zh-CN:
+    company: Yandex
+    description: Yandex AppMetrica 推送插件，用于集成推送通知下发与推送效果归因统计。
+variants:
+  standard:
+    sources:
+      com.yandex.android:appmetricapush-plugin:
+      - 2.2.0
+      - 2.2.1
+      - 2.3.0
+    allOf:
+    - class:com.yandex.metrica.push.plugin.MetricaPushPluginMessagingService

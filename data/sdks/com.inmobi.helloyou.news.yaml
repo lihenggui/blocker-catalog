@@ -1,0 +1,31 @@
+id: com.inmobi.helloyou.news
+name: Swish News
+category: news
+icon: icon/inmobi.svg
+website: https://www.inmobi.com
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Swish Hello You news module for rendering curated news feeds with behavioral analytics.
+  zh-CN:
+    company: InMobi
+    description: InMobi Swish Hello You 资讯模块，用于展示精选新闻内容流并采集阅读行为数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.inmobi.helloyou.analytics.AnalyticsHelperKt
+components:
+  com.inmobi.helloyou.news.NewsBingeActivity: null
+  com.inmobi.helloyou.news.NewsListActivity: null
+  com.inmobi.helloyou.news.ReadActivity: null
+  com.inmobi.helloyou.widget.HelloYouWidgetProvider: null
+variants:
+  standard:
+    sources:
+      com.inmobi.helloyou:news:
+      - 9.0.1
+    allOf:
+    - class:com.inmobi.helloyou.SwishNewsSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/helloyou/SwishNewsSDK;->init(Landroid/app/Application;Ljava/lang/String;Lcom/inmobi/analytics/moengage/MoEngageNotification;Ljava/lang/String;Lcom/inmobi/contractinterfaces/HelloYouCallback;Lcom/inmobi/contractinterfaces/PrivacyDialogListener;Lcom/inmobi/contractinterfaces/CountryCallback;Lcom/inmobi/contractinterfaces/WidgetCallbacks;Z)V

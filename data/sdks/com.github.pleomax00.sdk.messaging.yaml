@@ -1,0 +1,20 @@
+id: com.github.pleomax00.sdk.messaging
+name: Wigzo Messaging
+category: push-notifications
+website: https://github.com/pleomax00/wigzo_mobile_stack
+i18n:
+  en:
+    description: A wigzo library for real time segmentation handling.
+  zh-CN:
+    description: 用于实时用户分群处理的 Wigzo 库。
+components:
+  wigzo.android.sdk.messaging.ProxyActivity: null
+  wigzo.android.sdk.messaging.WigzoMessaging: null
+  wigzo.android.sdk.messaging.WigzoMessagingService: null
+variants:
+  standard:
+    sources:
+      com.github.pleomax00:sdk-messaging:
+      - 1.0.0
+    allOf:
+    - class:wigzo.android.sdk.messaging.WigzoMessaging

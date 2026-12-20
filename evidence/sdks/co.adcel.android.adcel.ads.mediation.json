@@ -1,0 +1,60 @@
+{
+  "groups": [
+    {
+      "module": "co.adcel.android:adcel-ads-mediation",
+      "namespace": "co.adcel.ads.mediation",
+      "declarations": [
+        "class:co.adcel.ads.mediation.LogService",
+        "method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V",
+        "method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V",
+        "method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "co.adcel.ads.mediation.AdMediationSDK": null,
+          "co.adcel.ads.mediation.nativeads.AdCelNative": "aaec843a111096c6354337b7e672115e4c5777a91c18a1fdaac400e1202611f7"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lco/adcel/ads/mediation/nativeads/AdCelNative;->loadAd()V",
+              "Lco/adcel/ads/mediation/nativeads/NativeAdProvider;->loadAd(Ljava/lang/String;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.6": "82d83708a674cd4501b0601ad6ab72dd2d43cc0d2c9d36112c2e163dc6ce33da"
+      }
+    },
+    {
+      "module": "co.adcel.android:ads-mediation",
+      "namespace": "co.adcel.ads.mediation",
+      "declarations": [
+        "class:co.adcel.ads.mediation.AdMediationSDK",
+        "method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V",
+        "method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V",
+        "method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "co.adcel.ads.mediation.AdMediationSDK": "c44cfb7909ddb5f825827515a5abdee9767791157dd0f4b0bba2900f9151dd5e",
+          "co.adcel.ads.mediation.nativeads.AdCelNative": null
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lco/adcel/ads/mediation/AdMediationSDK;->loadNativeAd(Landroid/content/Context;Ljava/lang/String;Lco/adcel/ads/mediation/nativeads/NativeAds$AdLoadListener;)V",
+              "Lco/adcel/ads/mediation/Mediation;->loadNativeAd(Landroid/content/Context;Ljava/lang/String;Lco/adcel/ads/mediation/nativeads/NativeAds$AdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.5": "931ac650892cc4ce944cc9f5a65944f58f1bff28d917be3e7efb2c24c3aba66a"
+      }
+    }
+  ]
+}

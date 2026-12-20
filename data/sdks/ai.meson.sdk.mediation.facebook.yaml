@@ -1,0 +1,32 @@
+id: ai.meson.sdk.mediation.facebook
+name: Meta Audience Network Mediation Adapter
+category: advertising
+website: https://meson.ai/
+i18n:
+  en:
+    company: Meson
+    description: Facebook Adapter acts a bridge between Meson SDK and facebook SDK and handles all ad
+      lifecycle within the adapter and communicates back to Meson SDK.
+  zh-CN:
+    company: Meson
+    description: Facebook 适配器作为 Meson SDK 与 Facebook SDK 之间的桥梁，在适配器内部处理所有广告生命周期并与 Meson SDK 通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.fan.FANBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.fan.FANInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.fan.FANRewardedAdapter
+variants:
+  standard:
+    sources:
+      ai.meson.sdk.mediation:facebook:
+      - 6.16.0.0-beta1
+    allOf:
+    - class:ai.meson.mediation.adapters.fan.FANSDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/fan/FANSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

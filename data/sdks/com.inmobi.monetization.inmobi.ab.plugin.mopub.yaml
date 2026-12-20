@@ -1,0 +1,26 @@
+id: com.inmobi.monetization.inmobi.ab.plugin.mopub
+name: InMobi MoPub Adapter
+category: ad-mediation
+icon: icon/inmobi.svg
+website: http://www.inmobi.com/sdk/downloads
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Ad Network and Rendering Framework
+  zh-CN:
+    company: InMobi
+    description: InMobi 广告网络与渲染框架
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.inmobi.plugin.mopub.IMABCustomEventBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.inmobi.plugin.mopub.IMABCustomEventInterstitial
+variants:
+  standard:
+    sources:
+      com.inmobi.monetization:inmobi-AB-plugin-mopub:
+      - 1.1.9
+    allOf:
+    - class:com.inmobi.plugin.mopub.IMAudienceBidder

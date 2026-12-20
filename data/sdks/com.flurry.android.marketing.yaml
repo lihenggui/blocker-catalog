@@ -1,0 +1,44 @@
+id: com.flurry.android.marketing
+name: Flurry Marketing
+category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver
+additionalPackages:
+- com.flurry.android.marketing
+- com.flurry.android.marketing.messaging.FCM
+- com.flurry.android.marketing.messaging.notification
+v2RuleId: 57
+components:
+  com.flurry.android.marketing.messaging.FCM.FlurryInstanceIDListenerService: null
+  com.flurry.android.marketing.messaging.FCM.FlurryMessageListenerService: null
+  com.flurry.android.marketing.messaging.notification.NotificationCancelledReceiver: null
+  com.flurry.android.marketing.messaging.notification.NotificationClickedActivity: null
+  com.flurry.android.marketing.messaging.notification.NotificationClickedReceiver: null
+variants:
+  standard:
+    sources:
+      com.flurry.android:marketing:
+      - 12.0.3
+      - 12.1.0
+      - 12.11.0
+      - 12.13.0
+      - 12.2.0
+      - 12.3.0
+      - 12.4.0
+      - 12.5.0
+      - 12.7.0
+      - 12.9.0
+      - 13.0.0
+      - 13.0.1
+      - 13.1.0
+      - 13.2.0
+      - 13.3.0
+      - 14.0.0
+      - 14.1.0
+      - 14.2.0
+      - 14.3.0
+      - 14.4.0
+    allOf:
+    - class:com.flurry.android.marketing.FlurryMarketingModule

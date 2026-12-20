@@ -1,0 +1,28 @@
+id: com.appsflyer.segment.android.integration
+name: Segment AppsFlyer Integration
+category: analytics
+icon: icon/appsflyer.svg
+website: http://bitbucket.org/appsflyer/appsflyer-android-sdk
+i18n:
+  en:
+    company: AppsFlyer
+    description: AppsFlyer Integration for Segment Android Analytics
+  zh-CN:
+    company: AppsFlyer
+    description: 适用于 Segment Android 统计分析的 AppsFlyer 集成组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration
+variants:
+  standard:
+    sources:
+      com.appsflyer:segment-android-integration:
+      - 6.15.0
+      com.appsflyer:segment-android-integration-beta:
+      - 6.15.0-rc4
+    allOf:
+    - class:com.segment.analytics.android.integrations.appsflyer.AppsflyerIntegration
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/android/integrations/appsflyer/AppsflyerIntegration;->startAppsFlyer(Landroid/content/Context;)V

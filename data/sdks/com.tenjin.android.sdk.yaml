@@ -1,0 +1,18 @@
+id: com.tenjin.android.sdk
+name: Tenjin
+category: attribution
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tenjin.android.TenjinSDK
+v2RuleId: 266
+variants:
+  standard:
+    sources:
+      com.tenjin:android-sdk:
+      - 1.16.7
+    allOf:
+    - class:com.tenjin.android.TenjinSDK
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/tenjin/android/TenjinSDK;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/tenjin/android/TenjinSDK;

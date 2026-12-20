@@ -1,0 +1,45 @@
+id: co.adcel.android.adcel.ads.mediation
+name: AdCel Ads Mediation
+category: advertising
+website: https://adcel.co
+i18n:
+  en:
+    company: AdCel
+    description: AdCel mobile ad mediation SDK orchestrating demand across multiple third-party ad networks.
+  zh-CN:
+    company: AdCel
+    description: AdCel 移动广告聚合 SDK，用于在多个第三方广告网络间调度广告变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:co.adcel.ads.mediation.AdMediationSDK
+- kind: ad-mediation
+  allOf:
+  - class:co.adcel.ads.mediation.nativeads.AdCelNative
+variants:
+  api-6296658d79:
+    sources:
+      co.adcel.android:ads-mediation:
+      - 2.1.5
+    allOf:
+    - class:co.adcel.ads.mediation.AdMediationSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V
+  standard:
+    sources:
+      co.adcel.android:adcel-ads-mediation:
+      - 2.0.6
+    allOf:
+    - class:co.adcel.ads.mediation.LogService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/mediation/AdCel;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V

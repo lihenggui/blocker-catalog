@@ -1,0 +1,20 @@
+id: com.contentsquare.android.internal.core
+name: Contentsquare Core
+category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.contentsquare.proto.sessionreplay.v1.EventPayloadKt$Dsl
+additionalPackages:
+- com.contentsquare.proto.sessionreplay.v1
+v2RuleId: 484
+variants:
+  standard:
+    sources:
+      com.contentsquare.android.internal:core:
+      - 4.38.1
+    allOf:
+    - class:com.contentsquare.android.core.CoreModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/contentsquare/android/core/CoreModule$Companion;->init(Landroid/content/Context;Lcom/contentsquare/android/core/system/DeviceInfo;)Lcom/contentsquare/android/core/CoreModule;

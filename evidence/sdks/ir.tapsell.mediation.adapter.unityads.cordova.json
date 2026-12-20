@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "ir.tapsell.mediation.adapter:unityads-cordova",
+      "namespace": "ir.tapsell.mediation.adapter.unityads",
+      "declarations": [
+        "class:ir.tapsell.mediation.adapter.unityads.UnityAdsInitializer",
+        "instance:Lir/tapsell/mediation/adapter/unityads/UnityAdsInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "ir.tapsell.mediation.adapter.unityads.a$d": "e45a5d2be9cc67a37b58012305792c5e3c0e8b80c5480929ae954060d93bcbc6",
+          "ir.tapsell.mediation.adapter.unityads.e$b": "5beb2f4a5b14b1a3cd28e2061b38676a49caf357a3e2caac5d67cd74bf480a9d",
+          "ir.tapsell.mediation.adapter.unityads.g": "5bcd3ab24be4267d497ebffd670ba0496ad51fa8f4e49e8aa0b3422afe198dab"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/unityads/a$d;->invoke()Ljava/lang/Object;",
+              "Lcom/unity3d/services/banners/BannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/unityads/e$b;->invoke()Ljava/lang/Object;",
+              "Lcom/unity3d/ads/UnityAds;->show(Landroid/app/Activity;Ljava/lang/String;Lcom/unity3d/ads/UnityAdsShowOptions;Lcom/unity3d/ads/IUnityAdsShowListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lir/tapsell/mediation/adapter/unityads/g;->invoke()Ljava/lang/Object;",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0-beta03": "1f0bd0f80aa741a6ea2561e7eaae2a8d45b954c38d16ba7135564e0c1f67611d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Exposes the exported IAlipayInsideService binder interface and verifies the calling UID's
+      package via VendorChecker before serving requests.
+    disableEffect: Verified external callers or system vendors will be unable to bind to IAlipayInsideService.
+  zh-CN:
+    description: 提供导出的 IAlipayInsideService 跨进程绑定接口，在提供服务前通过 VendorChecker 校验调用方 UID 对应的包名。
+    disableEffect: 已授权的外部调用方或系统厂商将无法绑定并调用 IAlipayInsideService 接口。

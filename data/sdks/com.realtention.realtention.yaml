@@ -1,0 +1,50 @@
+id: com.realtention.realtention
+name: Realtention
+category: push-notifications
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.realtention.data.remote.RemoteRepository
+components:
+  com.realtention.PopupActivity: null
+variants:
+  standard:
+    sources:
+      com.realtention:realtention:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.10
+      - 1.0.11
+      - 1.0.12
+      - 1.0.13
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+    allOf:
+    - class:com.realtention.services.RealtentionMessagingService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZ)Lcom/realtention/Realtention;
+  standard-8d94ec677a:
+    sources:
+      com.realtention:realtention:
+      - 1.0.15
+    allOf:
+    - class:com.realtention.services.RealtentionMessagingService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/realtention/Realtention;
+  standard-c3863b95cf:
+    sources:
+      com.realtention:realtention:
+      - 1.0.14
+    allOf:
+    - class:com.realtention.services.RealtentionMessagingService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/realtention/Realtention$Companion;->createInstance(Landroid/content/Context;ZZLjava/lang/String;Ljava/lang/String;)Lcom/realtention/Realtention;

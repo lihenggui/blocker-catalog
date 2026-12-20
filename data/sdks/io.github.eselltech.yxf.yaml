@@ -1,0 +1,36 @@
+id: io.github.eselltech.yxf
+name: YXF Ads SDK
+category: advertising
+website: https://github.com/eselltech/YXFSDKSimple
+i18n:
+  en:
+    description: EsellTech YXF Android advertising SDK for displaying and managing ads on Android screens.
+  zh-CN:
+    description: EsellTech YXF（易信发）Android 广告 SDK，用于应用与终端屏幕的广告展示及投放管理。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.esell.yxf.SupportTrackReportListener
+- kind: ad-serving
+  allOf:
+  - class:com.esell.yxf.Yxf
+- kind: device-fingerprinting
+  allOf:
+  - class:com.esell.yxf.Utils
+  - class:com.esell.yxf.Yxf
+components:
+  com.esell.yxf.Yxf$CheckNonArrivalAdReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.eselltech:yxf:
+      - 1.2.0
+    allOf:
+    - class:com.esell.yxf.Yxf
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/esell/yxf/Yxf;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/esell/yxf/Yxf;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/esell/yxf/Yxf;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V

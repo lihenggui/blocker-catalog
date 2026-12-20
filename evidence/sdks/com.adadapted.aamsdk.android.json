@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.adadapted:aamsdk-android",
+      "namespace": "com.adadapted.library",
+      "declarations": [
+        "class:com.adadapted.library.AdAdapted",
+        "instance:Lcom/adadapted/library/AdAdapted;->start(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adadapted.library.view.AndroidWebView": "21b3010c32f876d2ee480127d7f6460d9c23cea64e75dd51f2d42b16cd21bd63"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adadapted/library/view/AndroidWebView;->loadAd(Lcom/adadapted/library/ad/Ad;)V",
+              "Lcom/adadapted/library/view/AndroidWebView;->loadUrl(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.3": "695403106deabf80dcfde609c1f14f611cd8d43840ac0242a32e0fc913e96bad"
+      }
+    }
+  ]
+}

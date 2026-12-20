@@ -1,0 +1,23 @@
+id: cn.rongcloud.sdk.im.push
+name: RongCloud Push
+category: push-notifications
+icon: icon/rongcloud.svg
+website: https://www.rongcloud.cn
+i18n:
+  en:
+    company: RongCloud
+    description: RongCloud Android SDK
+  zh-CN:
+    company: 融云
+    description: 融云（RongCloud）Android SDK
+variants:
+  standard:
+    sources:
+      cn.rongcloud.sdk:im_push:
+      - 0.0.0.0.10
+      - 0.0.0.0.11
+    allOf:
+    - class:io.rong.push.PushManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/rong/push/RongPushClient;->init(Landroid/content/Context;Ljava/lang/String;Z)V

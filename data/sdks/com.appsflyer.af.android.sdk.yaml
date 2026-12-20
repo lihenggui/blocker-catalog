@@ -1,0 +1,43 @@
+id: com.appsflyer.af.android.sdk
+name: AppsFlyer
+category: attribution
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appsflyer.share.CrossPromotionHelper
+v2RuleId: 46
+variants:
+  standard:
+    sources:
+      com.appsflyer:af-android-sdk:
+      - 6.17.0
+      com.appsflyer:af-android-sdk-alpha:
+      - 6.11.1-rc1-sm
+      com.appsflyer:af-android-sdk-beta:
+      - 6.17.0-rc3
+    allOf:
+    - class:com.appsflyer.AppsFlyerLib
+    - class:com.appsflyer.PurchaseHandler
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Landroid/content/Context;Ljava/lang/String;Lcom/appsflyer/attribution/AppsFlyerRequestListener;)V
+  v7:
+    sources:
+      com.appsflyer:af-android-sdk:
+      - 7.0.4
+    allOf:
+    - class:com.appsflyer.AppsFlyerLib
+    - class:com.appsflyer.PurchaseHandler
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->init(Ljava/lang/String;Lcom/appsflyer/share/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start()V
+    - route: explicit
+      entryPoint: instance:Lcom/appsflyer/AppsFlyerLib;->start(Lcom/appsflyer/share/attribution/AppsFlyerRequestListener;)V

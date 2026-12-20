@@ -1,0 +1,20 @@
+id: com.tradplusad.m.router
+name: TradPlus Mediation Router
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: Internal routing module used by the TradPlus ad mediation SDK to dispatch ad network
+      adapter requests.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告 SDK 的内部路由模块，用于分发各广告平台适配器请求。
+variants:
+  standard:
+    sources:
+      com.tradplusad:m-router:
+      - 7.7.10.1
+    allOf:
+    - class:com.media.tool.router.MMediationFactory

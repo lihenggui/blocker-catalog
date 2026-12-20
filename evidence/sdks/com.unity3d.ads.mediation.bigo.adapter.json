@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:bigo-adapter",
+      "namespace": "com.ironsource.adapters.bigo",
+      "declarations": [
+        "class:com.ironsource.adapters.bigo.BigoAdapter",
+        "instance:Lcom/ironsource/adapters/bigo/BigoAdapter;->initSdk(Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.bigo.banner.BigoBannerAdapter": "787cf500a1078529e9b9bd661e44f53a8f30f0c4af287975f70bcd4ddae164f3",
+          "com.ironsource.adapters.bigo.interstitial.BigoInterstitialAdapter": "029c01455d2df241c111d23014f67212d742bb1d100e1caea70e12d96e04b20f",
+          "com.ironsource.adapters.bigo.rewardedvideo.BigoRewardedVideoAdapter": "9354d124e1ede42f76b54c64b8fa4bc205ce89414f7b0275fa284cbd61249985"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/bigo/banner/BigoBannerAdapter;->loadBannerForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+              "Lsg/bigo/ads/api/BannerAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/bigo/interstitial/BigoInterstitialAdapter;->loadInterstitialForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lsg/bigo/ads/api/InterstitialAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/bigo/rewardedvideo/BigoRewardedVideoAdapter;->loadRewardedVideoForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+              "Lsg/bigo/ads/api/RewardVideoAdLoader;->loadAd(Lsg/bigo/ads/api/b;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.9": "147c6e98e36d5767d506730b3bd924e04f6e23c731fe44b26fea92d7779a709a"
+      }
+    }
+  ]
+}

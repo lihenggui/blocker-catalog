@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "io.gitlab.motrack-org:io.gitlab.motrack-org",
+      "namespace": "com.motrack.sdk",
+      "declarations": [
+        "class:com.motrack.sdk.GooglePlayServicesClient",
+        "instance:Lcom/motrack/sdk/MotrackInstance;->onCreate(Lcom/motrack/sdk/MotrackConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.motrack.sdk.ActivityHandler": "292b8c5bd53a81b30e73670ad97c00a8daca32adb54b56392263f0ce6167a9a7",
+          "com.motrack.sdk.AttributionHandler": "1e76aa66778694d1bbfa9882ea0a32ea8a21ece9f71fca9d38fc3287f4171d7d"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/motrack/sdk/AttributionHandler;->sendAttributionRequestI()V",
+              "Lcom/motrack/sdk/AttributionHandler;->buildAndGetAttributionPackage()Lcom/motrack/sdk/ActivityPackage;",
+              "Lcom/motrack/sdk/PackageBuilder;->buildAttributionPackage(Ljava/lang/String;)Lcom/motrack/sdk/ActivityPackage;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/motrack/sdk/ActivityHandler;->trackEventI(Lcom/motrack/sdk/MotrackEvent;)V",
+              "Lcom/motrack/sdk/PackageBuilder;->buildEventPackage(Lcom/motrack/sdk/MotrackEvent;Z)Lcom/motrack/sdk/ActivityPackage;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "1093ed2288faa665cb1cbe1f854b3339540e8ecc9610e7ce45922e9271d04e65"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.github.lanace:arbiter-android-sdk",
+      "namespace": "com.kakaoenterprise.arbiter_sdk",
+      "declarations": [
+        "class:com.kakaoenterprise.arbiter_sdk.KepArbiter",
+        "instance:Lcom/kakaoenterprise/arbiter_sdk/KepArbiter$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;",
+        "method:Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kakaoenterprise.arbiter_sdk.KepArbiter": "5e880617b096f03cecb162b9475b5b24e425195b2f06e75af38a26d2a1cc97b3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;->logEvents(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/kakaoenterprise/arbiter_sdk/events/EventBatchQueue;->enqueue(Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.2": "f95d1cbf8dffd701d083ddab770f7369568370c5877dd7b2efeb17ec052adb1c"
+      }
+    }
+  ]
+}

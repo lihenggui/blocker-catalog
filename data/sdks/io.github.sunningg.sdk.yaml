@@ -1,0 +1,18 @@
+id: io.github.sunningg.sdk
+name: Yunxi SDK
+category: analytics
+website: https://github.com/sunningg/fuzzy-tribble
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.yunxi.sdk.YxSdkManager
+variants:
+  standard:
+    sources:
+      io.github.sunningg:sdk:
+      - 1.0.1
+    allOf:
+    - class:cn.yunxi.sdk.YxSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/yunxi/sdk/YxSdkManager;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

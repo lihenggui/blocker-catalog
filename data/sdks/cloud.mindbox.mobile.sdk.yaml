@@ -1,0 +1,51 @@
+id: cloud.mindbox.mobile.sdk
+name: Mindbox
+category: customer-engagement
+website: https://github.com/mindbox-cloud/android-sdk
+i18n:
+  en:
+    company: Mindbox
+    description: Mindbox Android SDK for customer data collection, mobile push notifications, in-app messages,
+      and event tracking.
+  zh-CN:
+    company: Mindbox
+    description: Mindbox Android SDK，用于采集客户行为事件并支持移动推送通知与应用内消息触达。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.mindbox.mobile_sdk.managers.WorkerDelegate
+components:
+  cloud.mindbox.mobile_sdk.inapp.presentation.actions.PushActivationActivity: null
+variants:
+  standard:
+    sources:
+      cloud.mindbox:mobile-sdk:
+      - 2.13.3
+      - 2.13.4
+      - 2.13.5
+      - 2.13.5-rc
+      - 2.14.0
+      - 2.14.0-rc
+      - 2.14.1
+      - 2.14.2
+      - 2.14.3
+      - 2.14.4
+      - 2.14.5
+      - 2.14.6-rc
+      - 2.15.0
+      - 2.15.0-rc
+      - 2.15.1
+      - 2.15.2
+      - 2.15.3
+      - 2.15.4
+      - 2.15.5
+      - 2.16.0-rc
+    allOf:
+    - class:cloud.mindbox.mobile_sdk.managers.MindboxEventManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mobile_sdk/Mindbox;->init(Landroid/app/Activity;Lcloud/mindbox/mobile_sdk/MindboxConfiguration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mobile_sdk/Mindbox;->init(Landroid/app/Application;Lcloud/mindbox/mobile_sdk/MindboxConfiguration;Ljava/util/List;)V
+    - route: explicit
+      entryPoint: instance:Lcloud/mindbox/mobile_sdk/Mindbox;->init(Landroid/content/Context;Lcloud/mindbox/mobile_sdk/MindboxConfiguration;Ljava/util/List;)V

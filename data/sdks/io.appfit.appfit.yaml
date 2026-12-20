@@ -1,0 +1,26 @@
+id: io.appfit.appfit
+name: AppFit
+category: analytics
+website: https://appfit.io
+i18n:
+  en:
+    company: Uptech
+    description: AppFit lightweight product analytics SDK for tracking user events and product metrics
+      in Kotlin Android apps.
+  zh-CN:
+    company: Uptech
+    description: AppFit 轻量级产品分析 SDK，用于在 Kotlin Android 应用中追踪用户事件与产品核心指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.appfit.appfit.AppFit
+variants:
+  standard:
+    sources:
+      io.appfit:appfit:
+      - 1.0.0
+    allOf:
+    - class:io.appfit.appfit.AppFit
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lio/appfit/appfit/AppFit;-><init>(Landroid/content/Context;Lio/appfit/appfit/AppFitConfiguration;Lio/appfit/appfit/networking/Digestible;)V

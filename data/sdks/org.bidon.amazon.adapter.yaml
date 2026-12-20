@@ -1,0 +1,48 @@
+id: org.bidon.amazon.adapter
+name: Bidon Amazon Ads Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Amazon
+      Publisher Services.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 亚马逊广告（APS）。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.amazon.impl.AmazonBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.amazon.impl.AmazonBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:amazon-adapter:
+      - 0.10.0.0
+      - 0.11.0.0
+      - 0.7.5.0
+      - 0.7.6.0
+      - 0.7.7.0
+      - 0.7.8.0
+      - 0.7.9.0
+      - 0.8.0.0
+      - 0.8.1.0
+      - 0.9.0.0
+      - 11.0.1.0
+      - 11.1.1.0
+      - 11.1.2.0
+      - 11.2.0.0
+      - 11.2.1.0
+      - 11.3.0.0
+      - 12.0.0.0
+      - 12.0.1.0
+      - 12.0.2.0
+      - 12.0.3.0
+    allOf:
+    - class:org.bidon.amazon.AmazonAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/amazon/AmazonAdapter;->init(Landroid/content/Context;Lorg/bidon/amazon/AmazonParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

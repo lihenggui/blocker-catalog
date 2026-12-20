@@ -1,0 +1,26 @@
+id: cc.flightdeck.flightdeck.kotlin
+name: Flightdeck
+category: event-bus
+website: https://github.com/Flightdeck/flightdeck-kotlin
+i18n:
+  en:
+    company: Flightdeck
+    description: Flightdeck Kotlin tracking SDK for recording structured user events and product analytics
+      in Android apps.
+  zh-CN:
+    company: Flightdeck
+    description: Flightdeck Kotlin 事件追踪 SDK，用于在 Android 应用中记录结构化用户行为与产品分析数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cc.flightdeck.kotlinlib.Flightdeck
+variants:
+  standard:
+    sources:
+      cc.flightdeck:flightdeck-kotlin:
+      - 1.0.7
+    allOf:
+    - class:cc.flightdeck.kotlinlib.Flightdeck
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcc/flightdeck/kotlinlib/Flightdeck$Companion;->getInstance(Lcc/flightdeck/kotlinlib/Configuration;)Lcc/flightdeck/kotlinlib/Flightdeck;

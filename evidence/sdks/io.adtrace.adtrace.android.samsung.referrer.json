@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "io.adtrace:adtrace-android-samsung-referrer",
+      "namespace": "io.adtrace.sdk.samsung",
+      "declarations": [
+        "class:io.adtrace.sdk.samsung.AdTraceSamsungReferrer"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.samsung.SamsungReferrerClient": "0bb19d18c1edc48374cc36ae717d0235f7d7fd9a83a78c39195d6dba172b1b74",
+          "io.adtrace.sdk.samsung.Util": "519f5b53d0a2c7ac9d164b5babbe8eae0d2dce30108151ab7faa35dd9d59264c"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/samsung/Util;->getSamsungInstallReferrerDetails(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Lio/adtrace/sdk/samsung/SamsungReferrerClient;->getReferrer(Landroid/content/Context;Lio/adtrace/sdk/ILogger;J)Lcom/samsung/android/sdk/sinstallreferrer/api/ReferrerDetails;",
+              "Lcom/samsung/android/sdk/sinstallreferrer/api/InstallReferrerClient;->startConnection(Lcom/samsung/android/sdk/sinstallreferrer/api/InstallReferrerStateListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.5.0": "075808db64c7d82f471fd8d53eb1929990d00a86b3d8361c87fb1ff3616ef000"
+      }
+    },
+    {
+      "module": "io.adtrace:android-sdk-plugin-samsung",
+      "namespace": "io.adtrace.sdk.samsung",
+      "declarations": [
+        "class:io.adtrace.sdk.samsung.AdTraceSamsungReferrer"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.samsung.SamsungReferrerClient": "0bb19d18c1edc48374cc36ae717d0235f7d7fd9a83a78c39195d6dba172b1b74",
+          "io.adtrace.sdk.samsung.Util": "519f5b53d0a2c7ac9d164b5babbe8eae0d2dce30108151ab7faa35dd9d59264c"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/samsung/Util;->getSamsungInstallReferrerDetails(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Lio/adtrace/sdk/samsung/SamsungReferrerClient;->getReferrer(Landroid/content/Context;Lio/adtrace/sdk/ILogger;J)Lcom/samsung/android/sdk/sinstallreferrer/api/ReferrerDetails;",
+              "Lcom/samsung/android/sdk/sinstallreferrer/api/InstallReferrerClient;->startConnection(Lcom/samsung/android/sdk/sinstallreferrer/api/InstallReferrerStateListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.1": "075808db64c7d82f471fd8d53eb1929990d00a86b3d8361c87fb1ff3616ef000"
+      }
+    }
+  ]
+}

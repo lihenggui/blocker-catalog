@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.iusmob.adklein.ad.third:mg",
+      "namespace": "com.mgmi",
+      "declarations": [
+        "class:com.mgmi.ssp.MGTVAdFactory",
+        "instance:Lcom/mgmi/ssp/MGTVAdFactory;->init(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mgmi.notification.NotificationTempActivity",
+        "component:receiver:com.mgmi.notification.NotificationReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mgmi.ads.api.a.e": "64419acd798216ae3de1fcac671ae49ff8e5258b12886a34c215c0afbd282d5c",
+          "com.mgmi.reporter.a": "9ad184b9292772499523f766214e3626c1cb9086c49df929ee184bff70f24c3d",
+          "com.mgmi.reporter.a$1": "83f78fbc703f40da8b3f7df77eb9d9fd3f6d612312f468bccc50a287e46b7f99"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/mgmi/ads/api/a/e;->a(Lcom/mgmi/ads/api/a/c;)V",
+              "Lcom/mgmi/ads/api/a/e;->a(Lcom/mgmi/ads/api/a/c;Lcom/mgmi/ads/api/a/e$b;Ljava/lang/String;)V",
+              "Lcom/mgadplus/netlib/a/e;->a(Landroid/content/Context;Lcom/mgadplus/netlib/a/a;Lcom/mgadplus/netlib/base/c;)V"
+            ]
+          },
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/mgmi/reporter/a$1;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+              "Lcom/mgmi/reporter/a;->a(Landroid/content/Context;Ljava/lang/String;Lcom/mgmi/reporter/ConvertionType;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/mgmi/reporter/a;->a(Landroid/content/Context;Lcom/mgmi/reporter/g;Lcom/mgmi/reporter/ConvertionType;)V",
+              "Lcom/mgadplus/netlib/a/e;->a(Lcom/mgmi/net/a/a;Lcom/mgadplus/netlib/base/c;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.0": "0c9b1f6677aa97d43ca82aad17327ef75ca4c52fd09ac7e3c434e45235e7737d"
+      }
+    }
+  ]
+}

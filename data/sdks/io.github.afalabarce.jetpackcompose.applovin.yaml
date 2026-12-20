@@ -1,0 +1,20 @@
+id: io.github.afalabarce.jetpackcompose.applovin
+name: Jetpack Compose AppLovin
+category: advertising
+website: https://github.com/afalabarce/jetpackcompose-admob
+i18n:
+  en:
+    description: Another Project for Jetpack Compose Composable Library (for applovin publishers)
+  zh-CN:
+    description: 面向 AppLovin 发布商的 Jetpack Compose 可组合组件库项目
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.github.afalabarce.jetpackcompose.ads.applovin.AdsComposablesKt$AppLovinAdvertView$1$1
+variants:
+  standard:
+    sources:
+      io.github.afalabarce:jetpackcompose-applovin:
+      - 1.7.4
+    allOf:
+    - class:io.github.afalabarce.jetpackcompose.ads.applovin.AdsComposablesKt

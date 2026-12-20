@@ -1,0 +1,29 @@
+id: com.inmobi.swishfolder.attributionsdk
+name: Swish Attribution SDK
+category: attribution
+icon: icon/inmobi.svg
+website: https://www.inmobi.com
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Swish Folder attribution module for tracking app install referrals and promotional
+      conversions.
+  zh-CN:
+    company: InMobi
+    description: InMobi Swish Folder 归因模块，用于追踪应用安装来源与推广转化。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.inmobi.attributionsdk.repo.repository.AttributionRepositoryImpl
+variants:
+  standard:
+    sources:
+      com.inmobi.swishfolder:attributionSDK:
+      - 1.9.0.1
+    allOf:
+    - class:com.inmobi.attributionsdk.AttributionSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/attributionsdk/AttributionSDK$Builder;->build()Lcom/inmobi/attributionsdk/AttributionSDK;
+    - route: explicit
+      entryPoint: instance:Lcom/inmobi/attributionsdk/AttributionSDK$Companion;->build(Landroid/app/Application;)Lcom/inmobi/attributionsdk/AttributionSDK;

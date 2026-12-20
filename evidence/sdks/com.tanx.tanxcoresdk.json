@@ -1,0 +1,422 @@
+{
+  "groups": [
+    {
+      "module": "com.tanx.core:TanxCoreSDK",
+      "namespace": "com.alimm.tanx.core",
+      "declarations": [
+        "class:com.alimm.tanx.core.TanxCoreSdk",
+        "instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V",
+        "method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.alimm.tanx.core.ad.browser.TanxBrowserActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": null,
+          "com.alimm.tanx.core.ad.splash.model.SplashAdModel": "ab9cff213e86e5b56290611b7369d35b360570abf99c95e4c083151b5e66fdc4"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/alimm/tanx/core/ad/splash/model/SplashAdModel;->sendRequest(ZLcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/loader/ITanxRequestLoader$ITanxRequestListener;J)V",
+              "Lcom/alimm/tanx/core/ad/model/BaseModel;->sendRequest(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/loader/ITanxRequestLoader$ITanxRequestListener;J)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.6": "6becaacd7f310f3c3eb93ef88951bfb843d2299a293442c13d7940903f95b220"
+      }
+    },
+    {
+      "module": "com.tanx.ui:TanxCoreSDK",
+      "namespace": "com.alimm.tanx.core",
+      "declarations": [
+        "class:com.alimm.tanx.core.TanxCoreSdk",
+        "instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V",
+        "method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/ad/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.alimm.tanx.core.ad.browser.TanxBrowserActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": null,
+          "com.alimm.tanx.core.ad.splash.model.SplashAdModel": "ab9cff213e86e5b56290611b7369d35b360570abf99c95e4c083151b5e66fdc4"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/alimm/tanx/core/ad/splash/model/SplashAdModel;->sendRequest(ZLcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/loader/ITanxRequestLoader$ITanxRequestListener;J)V",
+              "Lcom/alimm/tanx/core/ad/model/BaseModel;->sendRequest(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/loader/ITanxRequestLoader$ITanxRequestListener;J)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.10": "586704324c83e070446ada65d0621d976a63e7589909ea1ee4370e010a8c3ef9",
+        "1.0.11": "891d0c183a63189d51a7e4904551dfbd34c3eb66f1f9b814ceb8ad9d2f5d7ac4"
+      }
+    },
+    {
+      "module": "com.tanx:TanxCoreSDK",
+      "namespace": "com.alimm.tanx.core",
+      "declarations": [
+        "class:com.alimm.tanx.core.TanxCoreSdk",
+        "instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V",
+        "instance:Lcom/alimm/tanx/core/TanxCoreManager;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxCoreConfig;Lcom/alimm/tanx/core/TanxInitListener;)V",
+        "method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxCoreInstanceConfig;Lcom/alimm/tanx/core/TanxInitListener;)V",
+        "method:Lcom/alimm/tanx/core/TanxCoreSdk;->init(Landroid/app/Application;Lcom/alimm/tanx/core/config/TanxConfig;Lcom/alimm/tanx/core/TanxInitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.alimm.tanx.core.ad.ad.template.rendering.reward.RewardPortraitActivity",
+        "component:activity:com.alimm.tanx.core.ad.ad.template.rendering.reward.RewardVideoPortraitActivity",
+        "component:activity:com.alimm.tanx.core.ad.ad.template.rendering.table.screen.TableScreenPortraitActivity",
+        "component:activity:com.alimm.tanx.core.ad.browser.TanxBrowserActivity"
+      ],
+      "versions": {
+        "3.7.17": "643121548d2f0279298b1057e83c79271384c43862f0524096a0493737a7618e",
+        "3.7.19": "8f7a7d7b099ecb8383eb8c76045d6a5abe81be986c065a333360f9f04b27c1f7",
+        "3.7.20": "568e8b212be396eb417ac58a469294fcdf40ff82cdc42ebfae86b29298b08c41",
+        "3.7.21": "da7588c4492e68cbec8feb5abb8650e6e15cabfd235407578e5613fa9b139e5c",
+        "3.7.22": "cbd5e7626f5060e79f6b53c531a2affa2845d8021c15a5634a047dadc970c662",
+        "3.7.23": "ba91ebf4606002c88a1ea1c20ee53eda22c3244e0af2a9ee74f2a7466dd527db",
+        "3.7.23.1": "b0d341511a54429f0fc8e2c8730ad8635535dd2e0f2890cd120c2c6db827646c",
+        "3.7.24": "3dbb24481a2befbc58218b0ddc0b1392e9ae783e8080ddc16f26304c67e7909a",
+        "3.7.25": "7d27cef88ca57bae3e06e68f5680e656d1662c63d443b2340700fe25aff9ceb2",
+        "3.7.26": "1485fa579b91b639062114c62ada709f115fbfa6d1cec5b32ebe8178136583b7",
+        "3.7.27": "e88e34956c4ce3f131f2fb9b6f21a738d7b0c806716df1e2272ea6a39edf2d8d",
+        "3.7.28": "6ba3a3cb7513f19d308cdd8cbb2694e987204a061739af39c5252cb497b22a39",
+        "3.7.29": "75a7cd42317d6487870189211ee7a079b58a0347093930ed6f4960390226312d",
+        "3.7.29-kotlin1.4.20": "c19407f727ceb11058bc09fb5c85c75ee17c65ed6b78d305f59de58b5e54320c",
+        "3.7.30": "6300629eef58b0b690d4a613f5f4c39f8ea013398d7cc25682ecf94cf531868e",
+        "3.7.31": "e501480891e3467ab78b9cd909bd1c31211f42287eae45ffa7febeda83fdf7bd",
+        "3.7.32": "0886b34dc06403d969d94fbfa473f866a47cd6c297f43f76ed805f0377a9b79a",
+        "3.7.33": "046b8058511dff156526f1bd39332a13e0ab7f7a2df29e5efc5d4835a443b132",
+        "3.7.34": "9ebda51359beb1f29cb163ce614fc5b25811db5887af330302535ea3a2685452",
+        "3.7.36": "caf5878e869f78ed8777e0a44656eaf54001a49afea23c3fd7c5c5ea3ebb5539",
+        "3.7.37": "5df182597b171803a4cac1eb907449b224bd5affe416785b35ecaee0dfe1b05f"
+      },
+      "behaviorByVersion": {
+        "3.7.17": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "482aea6643416d65e3e3dc8d0a1c5c5224794aad7ce389c037fff2f9b7c7c219",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.19": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "ab7906d88e8cd9d3a82ac96ff55246241b8004e5d625783d052cdfc6d7fc8639",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.20": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "06c1356d5b464c761c089e0fdc70308f9ba4ae4d83eb83e1b05c0f75be4c34c6",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.21": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "9050d1663779e0782b61c284295614683da78a5223e4345812e7a084562e1f45",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.22": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "5467be37fe5b6fb1755cb90c183fcfd0e3b6d429f230cf9145a70b64e4092f92",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.23": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "4b907e6c807e9099f3fee7b8ed8e7e903b8f301fd2bceaa5a9298946053341c0",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.23.1": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "abd4c2aaf5a957d73a32e014d5ec517866362984e002f24ae0d0ff9cb3034523",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.24": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "abd4c2aaf5a957d73a32e014d5ec517866362984e002f24ae0d0ff9cb3034523",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.25": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "0b8a5519d340ac0dadac889606b6cd7163c0790535399a58bdbbd650c94be30d",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.26": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "f994c321c503da6f47ba4dcd2e446a4040305d7a25ce11caf9eb223a85ece48a",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.27": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "0282e3ba33d248ed5dcb0ad7871b5564b002a2bb43c6ae22ba5d87b26d145656",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.28": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "859b705b777264ce7b837ca8343b7fec71dc35ae8c563361f8f68270c880001e",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.29": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "f402ca6f7f195e240d07e6a71e22bde004dae07ddd90ce2a68b4dac46414bbd4",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.29-kotlin1.4.20": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "48e308a124ab15d45bfe34f3d2dbfac1784c5c180bc0e330e492b82022ca3857",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.30": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "ada9feb3ded54f02353816c83327f96141a7175fb886c110081f7ad667ad078e",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.31": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "062bd6ddc1e2ef21ad6602dd5d76f44e067e57b17b9a00d096660f215050508a",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.32": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "2d79995e06c3e9bdefe8325e599cf599d03f76c573e67e88067ff65389395a73",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.33": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "79cf496b5fd79c70feb67765f26a4b5dcaf8112d04dcb210f320ea6beee85c08",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.34": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "61c44b191be41c43a7d0c8f0e761451cfe1856483b32acf362e5b8503f0c3a73",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.36": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "a17e2cc7a00ebb4eb69fa6805fc9e68d4bab0cf31c97df4b96450d88d9105ba7",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        },
+        "3.7.37": {
+          "classes": {
+            "com.alimm.tanx.core.ad.loader.NewTanxAdLoader": "3cb5c95d3a916b169737cbd3e63f9a2359610870fa0a3925d4c268fd800f3d6f",
+            "com.alimm.tanx.core.ad.splash.model.SplashAdModel": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->loadTableScreenAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V",
+                "Lcom/alimm/tanx/core/ad/loader/NewTanxAdLoader;->tableScreenAdAdExecute(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

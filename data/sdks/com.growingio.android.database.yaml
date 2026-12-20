@@ -1,0 +1,39 @@
+id: com.growingio.android.database
+name: GrowingIO Event Database
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.database.EventDataManager
+v2RuleId: 483
+components:
+  com.growingio.android.database.EventDataContentProvider: null
+variants:
+  standard:
+    sources:
+      com.growingio.android:database:
+      - 3.5.2
+      - 3.5.3
+      - 3.5.4
+      - 4.0.0
+      - 4.1.0
+      - 4.2.0
+      - 4.3.0
+      - 4.3.1
+      - 4.3.2
+      - 4.4.0
+      - 4.4.1
+      - 4.4.2
+      - 4.4.3
+      - 4.5.0
+      - 4.5.1
+      - 4.5.2
+      - 4.5.2-volvo
+      - 4.5.3
+      - 4.5.4
+      - 4.6.0
+    allOf:
+    - class:com.growingio.android.database.EventDataManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.growingio.android.database.EventDataContentProvider

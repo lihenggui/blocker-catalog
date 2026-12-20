@@ -1,0 +1,38 @@
+id: io.persona3.android.pms.mobile.ad.sdk
+name: Persona Mobile Ad SDK
+category: advertising
+website: https://github.com/persona-3/android-sdk
+i18n:
+  en:
+    description: Testing Mobile Ad SDK (Deprecated)
+  zh-CN:
+    description: 测试用移动广告 SDK（已弃用）
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.persona3.android.pms.ads.workers.AdClickWorker$doWork$2
+variants:
+  api-17a9a97e32:
+    sources:
+      io.github.HarshitPersona:personaadsdk:
+      - 0.0.23
+      io.persona3.android.pms:mobile-ad-sdk:
+      - 0.0.12
+    allOf:
+    - class:io.persona3.android.pms.ads.PersonaAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/persona3/android/pms/ads/PersonaAdSDK$Companion;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/persona3/android/pms/ads/PersonaAdSDK;->initialize(Landroid/content/Context;)V
+  standard:
+    sources:
+      io.persona3.android:mobile-ad-sdk:
+      - 0.0.1
+      io.persona3:mobile-ad-sdk:
+      - 0.0.3
+    allOf:
+    - class:io.persona3.android.pms.ads.PersonaAdSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/persona3/android/pms/ads/PersonaAdSDK$Companion;->initialize(Landroid/content/Context;)V

@@ -1,0 +1,28 @@
+id: com.taptap.android.payment.android
+name: TapTap Payment Tracking
+category: analytics
+website: https://developer.taptap.cn/docs/sdk
+i18n:
+  en:
+    company: TapTap
+    description: TapTap SDK payment tracking module for reporting in-app purchase events and game monetization
+      metrics.
+  zh-CN:
+    company: TapTap
+    description: TapTap SDK 支付追踪模块，用于上报游戏内购事件与商业化数据指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.payment.track.BaseAndroidTracker
+variants:
+  standard:
+    sources:
+      com.taptap.android.payment:android:
+      - 1.0.0-alpha.0
+      com.taptap.android.payment:track:
+      - 1.0.6
+    allOf:
+    - class:com.taptap.payment.track.TrackManager
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/taptap/payment/track/tds/TapTdsTracker;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,0 +1,29 @@
+id: io.sugo.android.sugo.xwalkview.support
+name: Sugo XWalkView Support
+category: analytics
+website: https://github.com/Datafruit/sugo-android-sdk
+i18n:
+  en:
+    company: Sugo
+    description: Sugo Android analytics plugin for tracking user events and visual bindings inside Crosswalk
+      XWalkView.
+  zh-CN:
+    company: 数果科技
+    description: 数果科技（Sugo）XWalkView 适配模块，用于在 Crosswalk WebView 中采集行为与可视化埋点数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.sugo.android.xwalk.SugoXWalkViewEventListener
+- kind: session-replay
+  allOf:
+  - class:io.sugo.android.xwalk.SugoXWalkViewSupport
+  - class:io.sugo.android.xwalk.SugoXWalkViewSupport$1
+variants:
+  standard:
+    sources:
+      io.sugo.android:sugo-xwalkview-support:
+      - 2.2.0
+      io.sugo.android:sugo-xwalkview_support:
+      - 2.0.0
+    allOf:
+    - class:io.sugo.android.xwalk.SugoXWalkViewSupport

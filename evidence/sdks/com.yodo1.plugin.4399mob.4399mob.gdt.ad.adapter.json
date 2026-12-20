@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-gdt-ad-adapter",
+      "namespace": "com.windmill.gdt",
+      "declarations": [
+        "class:com.windmill.gdt.GDTNIAdapter",
+        "instance:Lcom/windmill/gdt/GDTAdapterProxy;->initializeADN(Landroid/content/Context;Ljava/util/Map;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.windmill.gdt.GDTBannerAdapter": "00263ebca2f3114313e003c8232cc73073cb98adba8b3d83ab616a1aecba2f72",
+          "com.windmill.gdt.GDTRewardVideoAdapter": "d7564132953f4954660d63354549024c4996b9cc87101116d2bfe703f963583f"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/gdt/GDTBannerAdapter;->loadAd(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/windmill/gdt/GDTRewardVideoAdapter;->loadAd(Landroid/app/Activity;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/qq/e/ads/rewardvideo/RewardVideoAD;->loadAD()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.542.1412": "598fdb90c15d222a7b7b41903acaa601b7a05b6a4c0c95ddd2781ef69105931c"
+      }
+    }
+  ]
+}

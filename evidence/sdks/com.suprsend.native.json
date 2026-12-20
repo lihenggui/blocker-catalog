@@ -1,0 +1,778 @@
+{
+  "groups": [
+    {
+      "module": "com.suprsend:android",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.SSApi",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "0.1.2": "99ac859c964039893e5a126f8d379c2bf5e26e5d8a7fa28df527567340189ad8",
+        "0.1Beta10": "208f41e25a413e6a2116bec0d7b6c9a63652c9a8c048ac8092db4fa1de224855",
+        "0.1Beta9": "e74d2709ebc6c7e69faaa90ebb9316a41a5f23860992db78258a0a4c8b9bf40e",
+        "android-flutter-0.1.1": "45b2d34a9aa699f8bc5647f96a76892d522cb2ef7188e1b4db46a96fb43c9f4b",
+        "android-rn-0.1.1": "862d46b217013bf182f46954eba5f6d1f3ac0c582d6b4d1b8c146b9438674d1c"
+      },
+      "behaviorByVersion": {
+        "0.1.2": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "d512508425662ba26d6a2db85f8925c088af15489ae241548f6b1104329c4e89",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1Beta10": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "db2914d86cd2283c6d4b2855ab1b0a2bd0acade26f33e19701fa70ecfbed98f6",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1Beta9": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "db2914d86cd2283c6d4b2855ab1b0a2bd0acade26f33e19701fa70ecfbed98f6",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "android-flutter-0.1.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "d512508425662ba26d6a2db85f8925c088af15489ae241548f6b1104329c4e89",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "android-rn-0.1.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "d512508425662ba26d6a2db85f8925c088af15489ae241548f6b1104329c4e89",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.suprsend:native",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.notification.NotificationVo",
+        "instance:Lapp/suprsend/SuprSend$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lapp/suprsend/SuprSend$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Lapp/suprsend/AppInfo;Lapp/suprsend/ClientInfo;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "0.1.14": "76f9e1a9b2dde732b99ad86e03ca48a66b339264dfedc5096950f58c9b38fe7e",
+        "0.1.15": "58cba264dd44ea8bf236412d61ef9a5fb3a0ba101b06e8523ced48acc93d96d3",
+        "0.1.16": "0faf1bf73529fd5a100ff24ae340c412cadc5ebedbaca851c88151430674583a",
+        "0.1.17": "3215fa9f8b718524aaebafe310667adfd94a2b60564ec603cb18ea6ae10ffa23",
+        "0.1.18": "470d12ff9d9d324a6a61b2254e895ef1b531e91e067144166810423e44ad6709",
+        "2.0.3": "6c7737209f13a8d029c956f5eb4dc7fbe940dbe96045d431b289e963ce94628a"
+      },
+      "behaviorByVersion": {
+        "0.1.14": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "2ada55488bee6771e8289de8a4511c52b4fd542b01310cf76100584f5482a0a9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->trackEvent(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "0.1.15": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "c4e92f611d5f71c79f0e05e6f32aa1a4fa691677e2b2bf0b023f97a91944f540"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->track(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "0.1.16": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "d7c529f9ee99702571fb7d738118ab49294636b54c7735b1f07da750ab2b0acd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->track(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "0.1.17": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "d7c529f9ee99702571fb7d738118ab49294636b54c7735b1f07da750ab2b0acd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->track(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "0.1.18": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "93ec8b2a781764f0a24f20dd4997e718213a6bf5cf56f7a6632d678cd9e1b659"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->track(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "2.0.3": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "d7c529f9ee99702571fb7d738118ab49294636b54c7735b1f07da750ab2b0acd"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->track(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.suprsend:native",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.notification.NotificationVo",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "1.0.1": "cd25cd7e84a5084211255470fc7f725e607457e11a426907ee6ce22deea988f8",
+        "1.0.2": "a1cf04307a9930a0f163c453202ea3b9b62256974e83db6712004caea138b8bf",
+        "1.0.3": "1f03b42ba6738588d0c264ace061148e2304a409e580ec47b678b3d48f3146ab",
+        "1.1.0": "f757d929587d8f55deeff7fb80d61691e94dbeb839a4af45c763aa1128e61865"
+      },
+      "behaviorByVersion": {
+        "1.0.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2220dee9de788b57b288ec97864fb45e74261912faa48e7bee2535507cdb8882",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2220dee9de788b57b288ec97864fb45e74261912faa48e7bee2535507cdb8882",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.0.3": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "7e15d2e050368a68cc3574fb60e759bc36a18e5b3d826ebfa0687a95c2e27e8b",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.1.0": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "f56839befaec0671438b96cbae8a156bff6dd913d07e905688f5f331e94d36e5",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.suprsend:native",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.notification.NotificationVo",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "1.2.0": "4e3c140a329ea4e397e786f7345da8634534b374550027ac132be89666017439",
+        "1.2.1": "5b347be213ab080cfd21c5cc2e471dac816610ff90f365bb7a915f81c7fde75e",
+        "1.2.2": "9d6af4918b50015e883b394829e759db064b73705e036201f839d95548379305",
+        "1.2.3": "ad72f75e0af57e7d8e79d3edd75dd15bcfe27541892271b5262f12c688ccd131",
+        "1.2.7": "86e5066a7b560df844306d6ca406b68a44072e347b06445e0748b73d9c826453",
+        "1.2.8": "441da9ffa5350fa2270c3d462fde8bda4259b890bd7b08a522c19a8c568aaf9e",
+        "1.2.9": "75f39b70d24dfb123106b58923b8dc9ca2456b28e481f91ab6b462f5d4f367d8"
+      },
+      "behaviorByVersion": {
+        "1.2.0": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "52d0a196d08388b392cf8a770c51f511c24cd46aecf47881d931888a7c0c4215",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "fc478d43be03afac26f4c01180337e2a9c2d0c867d0311a4e4c32ce9224ecc50",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.2": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2946ff139a1d5b5c0ad63d0a2d609d593942b48602092fe90272b6bc220c7411",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.3": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2946ff139a1d5b5c0ad63d0a2d609d593942b48602092fe90272b6bc220c7411",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.7": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "fc478d43be03afac26f4c01180337e2a9c2d0c867d0311a4e4c32ce9224ecc50",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.8": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "49d53767ae1c5cdae0c578f3900a8996818e2b3d8572d70b06949ea3b8d3499c",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.9": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "49d53767ae1c5cdae0c578f3900a8996818e2b3d8572d70b06949ea3b8d3499c",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.suprsend:native",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.notification.NotificationVo",
+        "instance:Lapp/suprsend/SuprSend$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Lapp/suprsend/AppInfo;Lapp/suprsend/ClientInfo;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "2.0.0": "387205587cdbbdef444b8b65db2661bb0fe11544d694c06bad83a8eba29ce7c3",
+        "2.0.1": "90f8d83bd376ca189b94e5e74b4eaacaed270342313d26500278c04a3be2910d",
+        "2.0.2": "171a0e3898bf874865f60caeb0fbd4731f1787af1698df8c4dfac4f2d2a7c918"
+      },
+      "behaviorByVersion": {
+        "2.0.0": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "0c7f050aab2179cd2d66b1ca0eaa1e703f13759b06cee269f5d7dcf64705ffb2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->trackEvent(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "2.0.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "0c7f050aab2179cd2d66b1ca0eaa1e703f13759b06cee269f5d7dcf64705ffb2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->trackEvent(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        },
+        "2.0.2": {
+          "classes": {
+            "app.suprsend.SSApiInternal": null,
+            "app.suprsend.SuprSend$trackEventAsync$1": "1a607cd4316608f290638dee930aca49b6d5a9cbad9bd9c04b0b36096f6a4974"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SuprSend$trackEventAsync$1;->run()V",
+                "Lapp/suprsend/SuprSend;->trackEvent(Ljava/lang/String;)Lapp/suprsend/model/ApiResponse;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.suprsend:rn",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.SSApi",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "0.1.10": "8ec081cc982add54c5eedfbf8349166b8d880d9675a6a2d0bcf48430dcb6a1f9",
+        "0.1.3": "560e463f6ea3666f22adc2249c1fded61f441b54db6975bfa8b7318d5d6d5fe6",
+        "0.1.4": "cc8cd00a128f722d27db0b4a2f44023422e989101c76cd2dc98d07215b543c59",
+        "0.1.5": "4e16318cdae31ed830f963db597a4334acf2d6fba574b35f718c52c60436253a",
+        "0.1.6": "cbe09dabcc3ce7aecdf689bf9705160ce78a72f1b698dbe76ad0518f10015e1d",
+        "0.1.7": "ad874f8e3000772be48db686fcce5515fd27e42452ea3d1fdf7e4d02f6403174",
+        "0.1.8": "64782d978a653343f5ed33c02cb750597dc6c08291afad79ad35bd29c3f335ae",
+        "0.1.9": "48eca6f7c887c3a353af95b420d6ae3095aec10f39d8fe46f97e252ad6701c96",
+        "1.0.1": "96f6c3788fccf5a38440b709ce58da808b93886f42172734828cdd62ee28a1a5",
+        "1.0.2": "9f38aa8b6a8c16a0734bc8877a869b5cbec2c27fd11d7fcb6c3122d62f1705f9",
+        "1.0.3": "209eb304a42c9160a7ad50b4fd3346dc77f1953fbe36429f682e94cdf99d35ad",
+        "1.1.0": "3938dddeca83835501e66cb5482a7512a69956aebde24c45bf5797a630e3aa3b"
+      },
+      "behaviorByVersion": {
+        "0.1.10": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "3f66428409eb1d8bac0de0b5e5347a217ab0ab0939805fb10ae9e5c04c8edac5",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.3": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "d512508425662ba26d6a2db85f8925c088af15489ae241548f6b1104329c4e89",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.4": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "69e7f4b2ef5b39d991f1889609444bc427d2beded7f9f0442c8c8d5ad77fe752",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.5": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "69e7f4b2ef5b39d991f1889609444bc427d2beded7f9f0442c8c8d5ad77fe752",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.6": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "69e7f4b2ef5b39d991f1889609444bc427d2beded7f9f0442c8c8d5ad77fe752",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.7": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "69e7f4b2ef5b39d991f1889609444bc427d2beded7f9f0442c8c8d5ad77fe752",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.8": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "69e7f4b2ef5b39d991f1889609444bc427d2beded7f9f0442c8c8d5ad77fe752",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "0.1.9": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "69e7f4b2ef5b39d991f1889609444bc427d2beded7f9f0442c8c8d5ad77fe752",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2220dee9de788b57b288ec97864fb45e74261912faa48e7bee2535507cdb8882",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2220dee9de788b57b288ec97864fb45e74261912faa48e7bee2535507cdb8882",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.0.3": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "7e15d2e050368a68cc3574fb60e759bc36a18e5b3d826ebfa0687a95c2e27e8b",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.1.0": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "f56839befaec0671438b96cbae8a156bff6dd913d07e905688f5f331e94d36e5",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.suprsend:rn",
+      "namespace": "app.suprsend",
+      "declarations": [
+        "class:app.suprsend.SSApi",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "instance:Lapp/suprsend/SSApi$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:app.suprsend.notification.NotificationRedirectionActivity",
+        "component:receiver:app.suprsend.notification.SSNotificationDismissBroadcastReceiver"
+      ],
+      "versions": {
+        "1.2.0": "6521cb458a73eaf49afee2f51ff0704133aa5cc36e3ca76e986e422d93cc1b18",
+        "1.2.1": "b0e44f5d89300e7385d1dabf085d44eaaeafbb894d8e50428d5ed43e2fa9afdc",
+        "1.2.3": "23f9ebf604850c85226699da6cd4886e88500c00c4216c0710bb5dbb1ef647c5",
+        "1.2.7": "43ca85c593200313fd7ef6dc5704ae764806dc4da50060be45e63cac88a5e6b3"
+      },
+      "behaviorByVersion": {
+        "1.2.0": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "52d0a196d08388b392cf8a770c51f511c24cd46aecf47881d931888a7c0c4215",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.1": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "fc478d43be03afac26f4c01180337e2a9c2d0c867d0311a4e4c32ce9224ecc50",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.3": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "2946ff139a1d5b5c0ad63d0a2d609d593942b48602092fe90272b6bc220c7411",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        },
+        "1.2.7": {
+          "classes": {
+            "app.suprsend.SSApiInternal": "fc478d43be03afac26f4c01180337e2a9c2d0c867d0311a4e4c32ce9224ecc50",
+            "app.suprsend.SuprSend$trackEventAsync$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lapp/suprsend/SSApiInternal;->saveTrackEventPayload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+                "Lapp/suprsend/event/EventLocalDatasource;->track(Ljava/lang/String;Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.github.bayescom:advance-tanx",
+      "namespace": "com.advance.supplier.tanx",
+      "declarations": [
+        "class:com.advance.supplier.tanx.TanxUtil",
+        "method:Lcom/advance/supplier/tanx/TanxUtil;->initTanx(Lcom/advance/BaseParallelAdapter;Lcom/advance/supplier/tanx/TanxUtil$InitListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.advance.supplier.tanx.TanxNativeExpressAdapter": "eec3a5aa23b2fa53d8ddccd44416ee6a57788761f98419a1508ea0533eba6001",
+          "com.advance.supplier.tanx.TanxRewardAdapter": "36aa539518fa867e1d5d13b71cf924e37b3d42b598317ae71cdd6d9209409af2",
+          "com.advance.supplier.tanx.TanxSplashAdapter": "fb9b8bd27abc1acc165ca830a4fcde12f3cae0e3f87233addc0b224104a23e38"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/advance/supplier/tanx/TanxNativeExpressAdapter;->startLoadAD()V",
+              "Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader;->loadFeedAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/advance/supplier/tanx/TanxRewardAdapter;->startLoadAD()V",
+              "Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader;->loadRewardAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnRewardAdLoadListener;J)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/advance/supplier/tanx/TanxSplashAdapter;->startLoadAD()V",
+              "Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader;->loadSplashAd(Lcom/alimm/tanx/core/request/TanxAdSlot;Lcom/alimm/tanx/core/ad/listener/ITanxAdLoader$OnAdLoadListener;J)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.1.6_3710": "a2a8cec34d9d604a51b11812e191a2d2dc6814bc938a2acb15f8abb38fc31d91"
+      }
+    }
+  ]
+}

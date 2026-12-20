@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.github.bayescom:advance-tap",
+      "namespace": "com.advance.supplier.tap",
+      "declarations": [
+        "class:com.advance.supplier.tap.TapUtil",
+        "method:Lcom/advance/supplier/tap/TapUtil;->initAD(Lcom/advance/BaseParallelAdapter;Lcom/bayes/sdk/basic/itf/BYBaseCallBack;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.advance.supplier.tap.TapBannerAdapter": "cf9b188f3c28485eb82a74b66082ecc3817ef2916db1d27ce9a566a93427a1f1",
+          "com.advance.supplier.tap.TapInterstitialAdapter": "70c8f293f4f1599181727942039354b7cf919e584684c9abf1b357dac590a500",
+          "com.advance.supplier.tap.TapSplashAdapter": "c385513315094fd346375a8bbfd3c8e72e3466349dc36fe6641203a4d5a3d332"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/advance/supplier/tap/TapBannerAdapter;->loadAD()V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadBannerAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$BannerAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/advance/supplier/tap/TapInterstitialAdapter;->loadAD()V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadInterstitialAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$InterstitialAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/advance/supplier/tap/TapSplashAdapter;->loadAD()V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadSplashAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$SplashAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.1.6_3.16.3.45_core": "03a6fa31b26ee64a65a65f84b4de354607eab4a43a76603400e4b847be90aa82"
+      }
+    }
+  ]
+}

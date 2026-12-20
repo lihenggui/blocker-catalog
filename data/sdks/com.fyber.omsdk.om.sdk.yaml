@@ -1,0 +1,28 @@
+id: com.fyber.omsdk.om.sdk
+name: IAB Open Measurement SDK (Fyber)
+category: advertising
+icon: icon/iab.svg
+website: https://iabtechlab.com/standards/open-measurement-sdk/
+i18n:
+  en:
+    company: IAB Tech Lab
+    description: IAB Tech Lab Open Measurement SDK packaged for Fyber (Digital Turbine) to report ad viewability
+      and verification signals.
+  zh-CN:
+    company: IAB Tech Lab
+    description: 面向 Fyber（Digital Turbine）分发的 IAB Open Measurement SDK，用于上报广告可见度与验证信号。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.fyber.adsession.AdEvents
+v2RuleId: 344
+variants:
+  standard:
+    sources:
+      com.fyber.omsdk:om-sdk:
+      - 1.5.1
+    allOf:
+    - class:com.iab.omid.library.fyber.Omid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/fyber/Omid;->activate(Landroid/content/Context;)V

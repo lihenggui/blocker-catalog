@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.segmentify.sdk:android",
+      "namespace": "com.segmentify.segmentifyandroidsdk",
+      "declarations": [
+        "class:com.segmentify.segmentifyandroidsdk.SegmentifyManager",
+        "instance:Lcom/segmentify/segmentifyandroidsdk/SegmentifyManager;->config(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segmentify.segmentifyandroidsdk.controller.EventController": "72d3703706664178ba9a14d460aacba6c6f19b95ef9745e0027473f3c8e98a81"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segmentify/segmentifyandroidsdk/controller/EventController;->sendCustomEvent(Lcom/segmentify/segmentifyandroidsdk/model/CustomEventModel;Lcom/segmentify/segmentifyandroidsdk/utils/SegmentifyCallback;)V",
+              "Lretrofit2/Call;->enqueue(Lretrofit2/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.2.4": "ad10a6428fe83493cad31852ee44d79767c9352d4b4c8e7a1ca77e0d291e018e"
+      }
+    }
+  ]
+}

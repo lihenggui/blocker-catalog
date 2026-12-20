@@ -1,0 +1,22 @@
+id: com.affise.module.advertising
+name: Affise Advertising Module
+category: advertising
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library Advertising Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库广告模块
+variants:
+  standard:
+    sources:
+      com.affise:module-advertising:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.advertising.AdvertisingModule
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/advertising/AdvertisingModule;->start()V

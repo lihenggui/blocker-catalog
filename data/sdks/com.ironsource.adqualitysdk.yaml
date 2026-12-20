@@ -1,0 +1,18 @@
+id: com.ironsource.adqualitysdk
+name: IronSource Ad Quality
+category: ads
+v2RuleId: 166
+variants:
+  standard:
+    sources:
+      com.ironsource:adqualitysdk:
+      - 7.26.2
+      com.unity3d.ads-mediation:adquality-sdk:
+      - 7.25.0
+    allOf:
+    - class:com.ironsource.adqualitysdk.sdk.IronSourceAdQuality
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adqualitysdk/sdk/IronSourceAdQuality;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adqualitysdk/sdk/IronSourceAdQuality;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/ironsource/adqualitysdk/sdk/ISAdQualityConfig;)V

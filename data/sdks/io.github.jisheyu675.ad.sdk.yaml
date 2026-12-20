@@ -1,0 +1,18 @@
+id: io.github.jisheyu675.ad.sdk
+name: AM SDK
+category: advertising
+website: https://github.com/jisheyu675/AdaricSDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adaric.sdk.unity.MsBannerAd
+variants:
+  standard:
+    sources:
+      io.github.jisheyu675:ad_sdk:
+      - 1.0.0.1
+    allOf:
+    - class:com.adaric.sdk.AmSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adaric/sdk/AmSDK;->initAd(Landroid/content/Context;Lcom/adaric/sdk/listener/AmSdkInitializationListener;)V

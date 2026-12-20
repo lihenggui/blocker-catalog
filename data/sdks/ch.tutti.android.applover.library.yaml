@@ -1,0 +1,21 @@
+id: ch.tutti.android.applover.library
+name: AppLover
+category: engagement
+website: https://github.com/tutti-ch/applover-android
+i18n:
+  en:
+    description: Simple integration of a "please rate us on google play" dialog for Android. It is very
+      simple to use and still very customisable.
+  zh-CN:
+    description: 用于在 Android 应用中轻松集成“在 Google Play 给我们评分”弹窗的组件，简单易用且支持高度自定义。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ch.tutti.android.applover.AppLoverDialogFactory$1
+variants:
+  standard:
+    sources:
+      ch.tutti.android.applover:library:
+      - '1.1'
+    allOf:
+    - class:ch.tutti.android.applover.AppLover

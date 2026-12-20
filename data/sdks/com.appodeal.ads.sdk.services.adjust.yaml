@@ -1,0 +1,27 @@
+id: com.appodeal.ads.sdk.services.adjust
+name: Adjust
+category: analytics
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Adjust service adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: 用于 Appodeal SDK 聚合的 Adjust 服务适配器
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appodeal.ads.services.adjust.AdjustService
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.services:adjust:
+      - 3.0.1.0
+      - 3.0.1.1
+    allOf:
+    - class:com.appodeal.ads.services.adjust.AdjustService
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/appodeal/ads/services/adjust/AdjustService;->a(Lcom/appodeal/ads/modules/common/internal/service/ServiceOptions$Adjust;)Ljava/lang/Object;

@@ -1,0 +1,86 @@
+{
+  "groups": [
+    {
+      "module": "com.github.relateddigital:relateddigital-android",
+      "namespace": "com.relateddigital.relateddigital_android",
+      "declarations": [
+        "class:com.relateddigital.relateddigital_android.api.SApiClient",
+        "method:Lcom/relateddigital/relateddigital_android/RelatedDigital;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.relateddigital.relateddigital_android.inapp.findtowin.FindToWinActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.giftcatch.GiftCatchActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.inappmessages.InAppFullActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.inappmessages.InAppNotificationActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.mailsubsform.MailSubscriptionFormActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.scratchtowin.ScratchToWinActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.shaketowin.ShakeToWinActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.spintowin.SpinToWinActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.story.StoryActivity",
+        "component:activity:com.relateddigital.relateddigital_android.util.PermissionActivity",
+        "component:receiver:com.relateddigital.relateddigital_android.geofence.GeofenceAlarm",
+        "component:receiver:com.relateddigital.relateddigital_android.geofence.GeofenceBroadcastReceiver",
+        "component:receiver:com.relateddigital.relateddigital_android.push.carousel.CarouselEventReceiver",
+        "component:service:com.relateddigital.relateddigital_android.geofence.GeofenceTransitionsIntentService",
+        "component:service:com.relateddigital.relateddigital_android.push.services.RelatedDigitalFirebaseMessagingService",
+        "component:service:com.relateddigital.relateddigital_android.push.services.RelatedDigitalHuaweiMessagingService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.relateddigital.relateddigital_android.RelatedDigital": "38b65aea984b1c5dce4e808b38c921af708dd4fd7c0f346b872edfa4e9ae57d3",
+          "com.relateddigital.relateddigital_android.util.PayloadUtils": "92a5618fc821dcf4cec5698a0e4a1525a0f27b3f00c75d5bdc59505cc50338ac"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/relateddigital/relateddigital_android/util/PayloadUtils;->sendUtmParametersEvent(Landroid/content/Context;Lcom/relateddigital/relateddigital_android/model/Message;)V",
+              "Lcom/relateddigital/relateddigital_android/RelatedDigital;->sendCampaignParameters(Landroid/content/Context;Ljava/util/HashMap;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/relateddigital/relateddigital_android/RelatedDigital;->customEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/HashMap;Landroid/app/Activity;)V",
+              "Lcom/relateddigital/relateddigital_android/network/RequestHandler;->createLoggerRequest(Landroid/content/Context;Lcom/relateddigital/relateddigital_android/model/RelatedDigitalModel;Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "85217b63a881880a2e3f22e663c543fcb1c3602236c2814666c9caf17d35826d"
+      }
+    },
+    {
+      "module": "io.github.relateddigital:relateddigital-android",
+      "namespace": "com.relateddigital.relateddigital_android",
+      "declarations": [
+        "class:com.relateddigital.relateddigital_android.RelatedDigital",
+        "method:Lcom/relateddigital/relateddigital_android/RelatedDigital;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.relateddigital.relateddigital_android.inapp.InAppFullActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.InAppNotificationActivity",
+        "component:activity:com.relateddigital.relateddigital_android.inapp.MailSubscriptionFormActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.relateddigital.relateddigital_android.RelatedDigital": "ed971a53421964b67722259af2ec4d7afc4734ee7998c0885e8901daf89f12a3",
+          "com.relateddigital.relateddigital_android.util.PayloadUtils": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/relateddigital/relateddigital_android/RelatedDigital;->customEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/HashMap;Landroid/app/Activity;)V",
+              "Lcom/relateddigital/relateddigital_android/network/RequestHandler;->createLoggerRequest(Landroid/content/Context;Lcom/relateddigital/relateddigital_android/model/RelatedDigitalModel;Ljava/lang/String;Ljava/util/HashMap;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "a038eb246821bb5c47028729aec5e5c028ed025207fd03207d44e3d5ed2a22d9"
+      }
+    }
+  ]
+}

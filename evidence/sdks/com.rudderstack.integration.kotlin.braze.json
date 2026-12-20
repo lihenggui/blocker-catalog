@@ -1,0 +1,48 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.integration.kotlin:braze",
+      "namespace": "com.rudderstack.integration.kotlin.braze",
+      "declarations": [
+        "class:com.rudderstack.integration.kotlin.braze.BrazeIntegration",
+        "instance:Lcom/rudderstack/integration/kotlin/braze/BrazeIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.integration.kotlin.braze.BrazeIntegration": "88f0a4b5946e780cc0d4c0f1541a674fd45d435cea7a8ce5eb0cedd25703a1d7",
+          "com.rudderstack.integration.kotlin.braze.BrazeIntegrationKt": "c06600244ad1ea5f7530df678a886578332e6e1255f7f2916f292887a804ca72"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegration;->track(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegration;->handleInstallAttributedEvent(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/braze/BrazeUser;->setAttributionData(Lcom/braze/models/outgoing/AttributionData;)Z"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegration;->identify(Lcom/rudderstack/sdk/kotlin/core/internals/models/IdentifyEvent;)V",
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegrationKt;->access$setTraits(Lcom/braze/BrazeUser;Lcom/rudderstack/integration/kotlin/braze/IdentifyTraits;)V",
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegrationKt;->setTraits(Lcom/braze/BrazeUser;Lcom/rudderstack/integration/kotlin/braze/IdentifyTraits;)V",
+              "Lcom/braze/BrazeUser;->setEmail(Ljava/lang/String;)Z"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegration;->track(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/rudderstack/integration/kotlin/braze/BrazeIntegration;->handleCustomEvent(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/braze/Braze;->logCustomEvent(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "cd0703f4800100c8252d0ab30408c9e341259a2b5a842f76231933261a30f174"
+      }
+    }
+  ]
+}

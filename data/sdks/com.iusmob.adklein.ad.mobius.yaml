@@ -1,0 +1,36 @@
+id: com.iusmob.adklein.ad.mobius
+name: Mobius Ads
+category: advertising
+website: https://github.com/iusmob
+i18n:
+  en:
+    company: Mobius Digital
+    description: AdKlein Mobius direct advertising SDK module for serving ads from the Mobius ad network.
+  zh-CN:
+    company: 杭州莫比乌斯
+    description: AdKlein 莫比乌斯广告平台 SDK 模块，用于投放莫比乌斯广告网络的移动广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.iusmob.mobius.api.ad.MobiusAdBanner
+- kind: ad-serving
+  allOf:
+  - class:com.iusmob.mobius.api.ad.MobiusAdNative
+- kind: ad-serving
+  allOf:
+  - class:com.iusmob.mobius.api.ad.MobiusAdSplash
+components:
+  com.iusmob.mobius.api.ad.views.MobiusAdWebActivity: null
+  com.iusmob.mobius.api.ad.views.MobiusRewardVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad:mobius:
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+    allOf:
+    - class:com.iusmob.mobius.api.ad.MobiusAdApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iusmob/mobius/api/ad/MobiusAdApi;->init(Landroid/app/Application;Ljava/lang/String;)V

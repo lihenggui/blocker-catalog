@@ -1,0 +1,24 @@
+id: com.gumlet.gumlet.insights.sdk.exoplayer.collector
+name: Gumlet Insights
+category: analytics
+website: https://github.com/gumlet/gumlet-insights-sdk-exoplayer
+i18n:
+  en:
+    description: Core Gumlet library used to send data to Gumlet Insights dashboard. It collects data
+      from Gumlet Collector Exoplayer and sends it to our backend.
+  zh-CN:
+    description: 核心 Gumlet 库，用于从 Gumlet Collector ExoPlayer 采集数据并发送至后端，以供 Gumlet Insights 仪表盘使用。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.gumlet.insights.GumletAdInsights
+variants:
+  standard:
+    sources:
+      com.gumlet.gumlet-insights-sdk-exoplayer:collector:
+      - 1.0.3
+    allOf:
+    - class:com.gumlet.insights.GumletInsights
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/gumlet/insights/GumletInsights;-><init>(Lcom/gumlet/insights/GumletInsightsConfig;Landroid/content/Context;Lcom/gumlet/insights/data/DeviceInformationProvider;)V

@@ -1,0 +1,32 @@
+id: io.github.kevenzxd.adsdk
+name: Kevenzxd Ads SDK
+category: advertising
+website: https://github.com/kevenzxd/AdSdk
+i18n:
+  en:
+    description: Add an AdSdk manager for publishers.
+  zh-CN:
+    description: 为发行商提供 AdSdk 管理器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.adsdk.android.a.c.g.a$a
+- kind: ad-serving
+  allOf:
+  - class:com.adsdk.android.a.c.g.b
+components:
+  com.adsdk.android.consent.ConsentActivity: null
+variants:
+  standard:
+    sources:
+      io.github.kevenzxd:adsdk:
+      - 2.0.2-Tools
+      io.github.kevenzxd:adsdk-game:
+      - 2.6.0
+      io.github.kevenzxd:adsdk-tools:
+      - 2.6.0
+    allOf:
+    - class:com.adsdk.android.AdSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adsdk/android/AdSdkManager;->initial(Landroid/app/Application;Ljava/lang/String;Lcom/adsdk/android/AdSdkInitSuccess;)V

@@ -1,0 +1,25 @@
+id: org.bidon.taurusx.adapter
+name: Bidon TaurusX Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with TaurusX.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 TaurusX。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.taurusx.impl.TaurusXBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:taurusx-adapter:
+      - 1.16.3.0
+    allOf:
+    - class:org.bidon.taurusx.TaurusXAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/taurusx/TaurusXAdapter;->init(Landroid/content/Context;Lorg/bidon/taurusx/TaurusXParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

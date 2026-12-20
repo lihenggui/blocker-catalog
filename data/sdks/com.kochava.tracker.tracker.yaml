@@ -1,0 +1,31 @@
+id: com.kochava.tracker.tracker
+name: Kochava Tracker
+category: analytics
+website: https://www.kochava.com
+i18n:
+  en:
+    company: Kochava
+    description: Kochava Android Tracker SDK
+  zh-CN:
+    company: Kochava
+    description: Kochava Android 追踪归因 SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.kochava.tracker.profile.internal.Profile
+variants:
+  standard:
+    sources:
+      com.kochava.tracker:tracker:
+      - 5.7.0
+    allOf:
+    - class:com.kochava.tracker.TrackerApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/Tracker;->startWithAppGuid(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/Tracker;->startWithPartnerName(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/TrackerApi;->startWithAppGuid(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/kochava/tracker/TrackerApi;->startWithPartnerName(Landroid/content/Context;Ljava/lang/String;)V

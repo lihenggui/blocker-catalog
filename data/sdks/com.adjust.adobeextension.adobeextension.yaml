@@ -1,0 +1,27 @@
+id: com.adjust.adobeextension.adobeextension
+name: Adjust Adobe Extension
+category: analytics
+icon: icon/adjust.svg
+website: https://github.com/adjust/android_adobe_extension
+i18n:
+  en:
+    company: AppLovin
+    description: This is the Android Adobe Mobile Extension of Adjust.
+  zh-CN:
+    company: AppLovin
+    description: Adjust 的 Android 端 Adobe Mobile 扩展。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.adjust.adobeextension.AdjustSdkApiHandler$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.adjust.adobeextension.AdjustAdobeExtensionInternal
+  - class:com.adjust.adobeextension.AdjustSdkApiHandler
+variants:
+  standard:
+    sources:
+      com.adjust.adobeextension:adobeextension:
+      - 3.0.0
+    allOf:
+    - class:com.adjust.adobeextension.AdjustAdobeExtensionConfig

@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.braintreepayments.api:braintree-core",
+      "namespace": "com.braintreepayments.api.core",
+      "declarations": [
+        "class:com.braintreepayments.api.core.BraintreeClient",
+        "constructor:Lcom/braintreepayments/api/core/BraintreeClient;-><init>(Landroid/content/Context;Lcom/braintreepayments/api/core/IntegrationType;Lcom/braintreepayments/api/core/Authorization;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;Lcom/braintreepayments/api/core/SdkComponent;Lcom/braintreepayments/api/core/BraintreeHttpClient;Lcom/braintreepayments/api/core/BraintreeGraphQLClient;Lcom/braintreepayments/api/core/ConfigurationLoader;Lcom/braintreepayments/api/sharedutils/ManifestValidator;Lcom/braintreepayments/api/core/MerchantRepository;Lcom/braintreepayments/api/core/AnalyticsClient;)V",
+        "constructor:Lcom/braintreepayments/api/core/BraintreeClient;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Lcom/braintreepayments/api/core/IntegrationType;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.braintreepayments.api.core.AnalyticsClient": "2515666e07dda60ef0e24c1b20666cbef17dd0fccd70d8b649ecd54ee5d7a1eb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/braintreepayments/api/core/AnalyticsClient;->sendEvent(Ljava/lang/String;Lcom/braintreepayments/api/core/AnalyticsEventParams;Z)V",
+              "Lcom/braintreepayments/api/core/AnalyticsEventRepository;->addEvent(Lcom/braintreepayments/api/core/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.13.0": "ff75498efb2dbf8103d35e42600150795b39370b4d7c9bfdee1a7cde46b828ad"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.paypal.android:core-payments",
+      "namespace": "com.paypal.android.corepayments",
+      "declarations": [
+        "class:com.paypal.android.corepayments.CoreConfig",
+        "constructor:Lcom/paypal/android/corepayments/analytics/AnalyticsService;-><init>(Landroid/content/Context;Lcom/paypal/android/corepayments/CoreConfig;)V",
+        "constructor:Lcom/paypal/android/corepayments/analytics/AnalyticsService;-><init>(Landroid/content/Context;Lcom/paypal/android/corepayments/CoreConfig;Lkotlinx/coroutines/CoroutineDispatcher;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.paypal.android.corepayments.TrackingEventsAPI": "6307094172e365f14d65ab4dea2477babfda031ebfbc7b27b04942e3d61fba18"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/paypal/android/corepayments/TrackingEventsAPI;->sendEvent(Lcom/paypal/android/corepayments/analytics/AnalyticsEventData;Lcom/paypal/android/corepayments/analytics/DeviceData;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/paypal/android/corepayments/RestClient;->send(Lcom/paypal/android/corepayments/APIRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "6ce7987dfad14c107c5185fe9c4518d8908445e5154186e614203f6a1a042aa9"
+      }
+    }
+  ]
+}

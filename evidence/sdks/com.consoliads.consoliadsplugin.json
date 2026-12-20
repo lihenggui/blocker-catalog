@@ -1,0 +1,47 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:consoliadsplugin",
+      "namespace": "com.consoliads.consoliadsplugin",
+      "declarations": [
+        "class:com.consoliads.sdk.SDK",
+        "constructor:Lcom/consoliads/sdk/AppItUpAndroidPlugin;-><init>(Landroid/app/Activity;Ljava/lang/String;Lcom/consoliads/sdk/AppItUpDelegateInterface;Ljava/lang/Boolean;ZLcom/consoliads/sdk/SDKPlatform;)V"
+      ],
+      "components": [
+        "component:activity:com.consoliads.sdk.interstitialads.InterstitialActivity",
+        "component:activity:com.consoliads.sdk.videoads.VideoActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.sdk.SDK": "71f76214551ebec190ef5fbc98e246957dc23f76dc34e688460cc0a0b507b82b"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/consoliads/sdk/SDK;->onBannerAdImpression(Lcom/consoliads/sdk/model/BaseCampaign;Ljava/lang/String;)V",
+              "Lcom/consoliads/sdk/a;->c(Lcom/consoliads/sdk/model/BaseCampaign;Ljava/lang/String;Z)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/consoliads/sdk/SDK;->loadInterstitial(Ljava/lang/String;)V",
+              "Lcom/consoliads/sdk/d;->h()V"
+            ]
+          },
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/consoliads/sdk/SDK;->reDirectUserToBrowser(Lcom/consoliads/sdk/model/BaseCampaign;Ljava/lang/String;Landroid/view/View;Ljava/lang/Boolean;Lcom/consoliads/sdk/videoads/RedirectUserListener;)V",
+              "Lcom/consoliads/sdk/model/BaseCampaign;->getAttribution_link()Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "v12.1.0-mediation-v13.2.1": "8167a7e4f121c327066c1b82cd139fc91c88871f14c20f15c95fc17e15c7a59a"
+      }
+    }
+  ]
+}

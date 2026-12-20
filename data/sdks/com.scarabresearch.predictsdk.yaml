@@ -1,0 +1,18 @@
+id: com.scarabresearch.predictsdk
+name: Emarsys Predict
+category: personalization
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.emarsys.predict.Session$1
+v2RuleId: 281
+variants:
+  standard:
+    sources:
+      com.scarabresearch:predictsdk:
+      - 1.0.6
+    allOf:
+    - class:com.emarsys.predict.RecommendationRequest
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/emarsys/predict/Session;->initialize(Lcom/emarsys/predict/Storage;)V

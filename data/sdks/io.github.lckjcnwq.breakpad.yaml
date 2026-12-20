@@ -1,0 +1,19 @@
+id: io.github.lckjcnwq.breakpad
+name: Breakpad (Wufanguitar)
+category: crash-reporting
+website: https://github.com/lckjcnWq/library_breakPad/
+i18n:
+  en:
+    description: A simple library to detect native crash.
+  zh-CN:
+    description: 用于检测原生崩溃的简洁库。
+variants:
+  standard:
+    sources:
+      io.github.lckjcnWq:breakpad:
+      - 1.0.0
+    allOf:
+    - class:com.wufanguitar.breakpad.BreakpadDumper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/wufanguitar/breakpad/BreakpadDumper;->initBreakpad(Ljava/lang/String;)V

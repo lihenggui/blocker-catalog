@@ -1,0 +1,53 @@
+{
+  "groups": [
+    {
+      "module": "org.wordpress:analytics",
+      "namespace": "org.wordpress.android.analytics",
+      "declarations": [
+        "class:org.wordpress.android.analytics.AnalyticsTracker",
+        "constructor:Lorg/wordpress/android/analytics/AnalyticsTrackerMixpanel;-><init>(Landroid/content/Context;Ljava/lang/String;)V",
+        "constructor:Lorg/wordpress/android/analytics/AnalyticsTrackerNosara;-><init>(Landroid/content/Context;)V",
+        "method:Lorg/wordpress/android/analytics/AnalyticsTracker;->init(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "org.wordpress.android.analytics.AnalyticsTrackerMixpanel": "8482193a36744e5a7b5737a852534ddd8cb6df14d372f32d20b62f258dead799",
+          "org.wordpress.android.analytics.AnalyticsTrackerNosara": "7c31d063a796acd3ecbb1e6b45632c4d2c0789a7803d0256eb3e0b97d3ba9a73"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lorg/wordpress/android/analytics/AnalyticsTrackerMixpanel;->refreshMetadata(ZZZIIILjava/lang/String;Ljava/lang/String;)V",
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI$People;->set(Lorg/json/JSONObject;)V"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lorg/wordpress/android/analytics/AnalyticsTrackerNosara;->refreshMetadata(ZZZIIILjava/lang/String;Ljava/lang/String;)V",
+              "Lcom/automattic/android/tracks/TracksClient;->registerUserProperties(Lorg/json/JSONObject;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lorg/wordpress/android/analytics/AnalyticsTrackerMixpanel;->trackMixpanelEventForInstructions(Lorg/wordpress/android/analytics/AnalyticsTrackerMixpanelInstructionsForStat;Ljava/util/Map;)V",
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lorg/wordpress/android/analytics/AnalyticsTrackerNosara;->track(Lorg/wordpress/android/analytics/AnalyticsTracker$Stat;Ljava/util/Map;)V",
+              "Lcom/automattic/android/tracks/TracksClient;->track(Ljava/lang/String;Ljava/lang/String;Lcom/automattic/android/tracks/TracksClient$NosaraUserType;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.0": "3a756c4dadd5e44452c30cd488926c10b542dc942dd41fb5779b60c05a368c07"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+id: ir.tapsell.mediation.adapter.applovin
+name: AppLovin Mediation Adapter (Tapsell)
+category: ad-mediation
+website: https://tapsell.ir
+i18n:
+  en:
+    company: Tapsell
+    description: Applovin adapter module for Tapsell mediation library
+  zh-CN:
+    company: Tapsell
+    description: 适用于 Tapsell 广告聚合库的 AppLovin 适配器模块
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.applovin.b$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.applovin.g$c
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.applovin.s$d
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.applovin.u$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.applovin.x$a
+variants:
+  standard:
+    sources:
+      ir.tapsell.mediation.adapter:applovin:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:applovin-cordova:
+      - 1.0.0-beta03
+      ir.tapsell.mediation.adapter:applovin-flutter:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:applovin-reactnative:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:applovin-unity:
+      - 1.0.2-beta08
+    allOf:
+    - class:ir.tapsell.mediation.adapter.applovin.ApplovinInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/applovin/AbstractApplovinInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

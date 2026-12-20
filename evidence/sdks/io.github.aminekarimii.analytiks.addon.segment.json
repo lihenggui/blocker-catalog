@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.aminekarimii:analytiks-addon-segment",
+      "namespace": "com.analytiks.segment",
+      "declarations": [
+        "class:com.analytiks.segment.SegmentAnalyticsClient",
+        "instance:Lcom/analytiks/segment/SegmentAnalyticsClient;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.analytiks.segment.SegmentAnalyticsClient": "04c18cae3a43ea0329bfbcd95b25cca4dc411298e036b8916302deda633ab0e5"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/analytiks/segment/SegmentAnalyticsClient;->logEvent(Ljava/lang/String;)V",
+              "Lcom/segment/analytics/kotlin/core/Analytics;->track$default(Lcom/segment/analytics/kotlin/core/Analytics;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "5c44118787c5e3329454a911aa02b1f3d245e845cb73bfa5823d6b255911dd8f"
+      }
+    }
+  ]
+}

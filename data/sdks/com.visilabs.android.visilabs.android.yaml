@@ -1,0 +1,35 @@
+id: com.visilabs.android.visilabs.android
+name: Visilabs Android
+category: analytics
+website: http://visilabs.com/
+i18n:
+  en:
+    description: SDK for Visilabs' analytics and target modules.
+  zh-CN:
+    description: 适用于 Visilabs 分析与定向模块的 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.visilabs.android.Visilabs
+variants:
+  standard:
+    sources:
+      com.visilabs.android:visilabs-android:
+      - '2.5'
+    allOf:
+    - class:com.visilabs.android.Visilabs
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Landroid/content/Context;)Lcom/visilabs/android/Visilabs;
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;)Lcom/visilabs/android/Visilabs;
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;I)Lcom/visilabs/android/Visilabs;
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;ILjava/lang/String;)Lcom/visilabs/android/Visilabs;
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;)Lcom/visilabs/android/Visilabs;
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)Lcom/visilabs/android/Visilabs;
+    - route: explicit
+      entryPoint: method:Lcom/visilabs/android/Visilabs;->CreateAPI(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Z)Lcom/visilabs/android/Visilabs;

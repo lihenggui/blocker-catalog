@@ -1,0 +1,36 @@
+id: co.adcel.android.adcel.ads.rtb
+name: Adcel RTB
+category: advertising
+website: https://adcel.co
+i18n:
+  en:
+    company: AdCel
+    description: AdCel real-time bidding (RTB) module for programmatic in-app ad auctions and serving.
+  zh-CN:
+    company: AdCel
+    description: AdCel 实时竞价（RTB）模块，用于应用内程序化广告竞拍与投放。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:co.adcel.ads.mediation.adbanner.ProviderAdCel
+- kind: ad-mediation
+  allOf:
+  - class:co.adcel.ads.mediation.adbanner.ProviderRtb
+- kind: ad-serving
+  allOf:
+  - class:co.adcel.ads.rtb.RTBAd
+additionalPackages:
+- co.adcel.ads.mediation.adbanner
+components:
+  co.adcel.ads.rtb.AdActivity: null
+variants:
+  standard:
+    sources:
+      co.adcel.android:adcel-ads-rtb:
+      - 2.0.0
+      - 2.0.4
+      - 2.0.5
+      co.adcel.android:ads-rtb:
+      - 2.1.5
+    allOf:
+    - class:co.adcel.ads.rtb.RTBAd

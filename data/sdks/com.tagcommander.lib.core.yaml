@@ -1,0 +1,14 @@
+id: com.tagcommander.lib.core
+name: TagCommander Core
+category: analytics
+v2RuleId: 76
+variants:
+  standard:
+    sources:
+      com.tagcommander.lib:core:
+      - 5.4.7
+    allOf:
+    - class:com.tagcommander.lib.core.TCEventManager
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/tagcommander/lib/core/TCCoreInitialisation;-><init>(Landroid/content/Context;)V

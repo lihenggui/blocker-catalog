@@ -1,0 +1,21 @@
+id: com.adobe.marketing.mobile.places.monitor
+name: Adobe Places Monitor
+category: location
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+components:
+  com.adobe.marketing.mobile.PlacesActivity: null
+  com.adobe.marketing.mobile.PlacesGeofenceBroadcastReceiver: null
+  com.adobe.marketing.mobile.PlacesLocationBroadcastReceiver: null
+  com.adobe.marketing.mobile.PlacesMonitorOnBootReceiver: null
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:places-monitor:
+      - 2.2.3
+    allOf:
+    - class:com.adobe.marketing.mobile.PlacesMonitor
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/PlacesMonitor;->registerExtension()V

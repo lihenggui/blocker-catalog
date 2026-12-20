@@ -1,0 +1,70 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:Kidoz-mediation",
+      "namespace": "com.consoliads.mediation.kidoz",
+      "declarations": [
+        "class:com.consoliads.mediation.kidoz.CAKidozManager",
+        "instance:Lcom/consoliads/mediation/kidoz/CAKidozManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.kidoz.CAKidozInterstitial": "c88b931317c78b51bad6894aa82de011f9b532c0fb9d6a2a47a6af6147ff4b0b",
+          "com.consoliads.mediation.kidoz.CAKidozRewardedVideo": "ae8559d400c92b3237899a2e722150bc504a67f8535bfd68e2b0b1de950135db"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/kidoz/CAKidozInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/kidoz/sdk/api/KidozInterstitial;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/kidoz/CAKidozRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/kidoz/sdk/api/KidozInterstitial;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "v8.9.2": "b45b082bba52ff6de5646aeaff7fcfaf7f7b72f1b5cbfaa202f4a3140070f5e1"
+      }
+    },
+    {
+      "module": "com.consoliads:kidoz-mediation",
+      "namespace": "com.consoliads.mediation.kidoz",
+      "declarations": [
+        "class:com.consoliads.mediation.kidoz.CAKidozManager",
+        "instance:Lcom/consoliads/mediation/kidoz/CAKidozManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.kidoz.CAKidozInterstitial": "5275b65cb81f674698ac725465356290e425c635566c8cc52d2ae93697c945ec",
+          "com.consoliads.mediation.kidoz.CAKidozRewardedVideo": "a06fb6024bcc7df545cc5f083eae9f10d4cb9c4b1a4374d29da7d9fd7b7a8fa3"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/kidoz/CAKidozInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/kidoz/sdk/api/KidozInterstitial;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/kidoz/CAKidozRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+              "Lcom/kidoz/sdk/api/KidozInterstitial;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.9.1_v13_1.0": "78f7b7178ba376331d4d4b0114816f4f96993202b128eba571cbd0a2e820971d"
+      }
+    }
+  ]
+}

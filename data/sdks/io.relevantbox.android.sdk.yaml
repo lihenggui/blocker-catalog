@@ -1,0 +1,26 @@
+id: io.relevantbox.android.sdk
+name: RelevantBox Android SDK
+category: marketing
+website: https://relevantbox.io
+i18n:
+  en:
+    description: Relevantbox.io Android SDK
+  zh-CN:
+    description: 适用于 Android 的 Relevantbox.io SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.relevantbox.android.event.SDKEventProcessorHandler
+- kind: behavior-analytics
+  allOf:
+  - class:io.relevantbox.android.event.EventProcessorHandler
+variants:
+  standard:
+    sources:
+      io.relevantbox:android-sdk:
+      - 3.3.3
+    allOf:
+    - class:io.relevantbox.android.context.RBPlugin
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/relevantbox/android/RB;->configure(Landroid/content/Context;Lio/relevantbox/android/common/RBConfig;)V

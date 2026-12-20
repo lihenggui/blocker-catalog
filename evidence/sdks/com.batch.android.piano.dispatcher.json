@@ -1,0 +1,123 @@
+{
+  "groups": [
+    {
+      "module": "com.batch.android:piano-dispatcher",
+      "namespace": "com.batch.android.dispatcher.piano",
+      "declarations": [
+        "class:com.batch.android.dispatcher.piano.PianoDispatcher",
+        "class:com.batch.android.dispatcher.piano.PianoRegistrar",
+        "registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.piano.PianoRegistrar"
+      ],
+      "versions": {
+        "1.0.0": "7b365717c41ff5cce6c19a5dea65ef4937f497d091b73e2d20df577dd374e0bb",
+        "1.0.0-rc.1": "ffe2bd8d9dc6288079efcdcff0870a738e2eca59ffa248d0a0bb7be034d53d17",
+        "1.0.1": "0f1d1fd0038b3e30c23548dc725685b1e7cbeff56327e45cda17b0dae76412ad",
+        "2.0.0": "0250f82fd915caadd669581f027175f13ef7753459508e81b3960719d2e43c28"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.piano.LegacyPianoDispatcher": null,
+            "com.batch.android.dispatcher.piano.PianoDispatcher": "b8aa9c33f0b568dab844cf9f80f63fb94c6434f060357981d213f36eaa878c2e"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->buildPianoOnSiteAdsEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)Lio/piano/analytics/Event;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lio/piano/analytics/PianoAnalytics;->sendEvent(Lio/piano/analytics/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.0-rc.1": {
+          "classes": {
+            "com.batch.android.dispatcher.piano.LegacyPianoDispatcher": null,
+            "com.batch.android.dispatcher.piano.PianoDispatcher": "28bde26c5931d7f9ae934513d2268e3f5763e1663cf6f0b54ef7ff08da1ec078"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->buildPianoOnSiteAdsEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)Lio/piano/analytics/Event;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lio/piano/analytics/PianoAnalytics;->sendEvent(Lio/piano/analytics/Event;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "com.batch.android.dispatcher.piano.LegacyPianoDispatcher": null,
+            "com.batch.android.dispatcher.piano.PianoDispatcher": "63266b692bf54bfe90b07cc71d8fb9acafdaa590371ac9c87f9d3e57b2a20ff4"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->buildPianoOnSiteAdsEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)Lio/piano/analytics/Event;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lio/piano/analytics/PianoAnalytics;->sendEvent(Lio/piano/analytics/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.piano.LegacyPianoDispatcher": "09bd590d4dbdbecfbbb446735f203d0624c40e6a08c58c73e91eda891d2354b4",
+            "com.batch.android.dispatcher.piano.PianoDispatcher": "1433b48920842e4e5b53033c9f58c368363f570e3e5f1339ffb689d9bb4932a0"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/LegacyPianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/piano/LegacyPianoDispatcher;->buildPianoOnSiteAdsEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)Lio/piano/analytics/Event;"
+              ]
+            },
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->buildPianoOnSiteAdsEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)Lio/piano/android/analytics/model/Event;"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/LegacyPianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lio/piano/analytics/PianoAnalytics;->sendEvent(Lio/piano/analytics/Event;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/piano/PianoDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lio/piano/android/analytics/PianoAnalytics;->sendEvents([Lio/piano/android/analytics/model/Event;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

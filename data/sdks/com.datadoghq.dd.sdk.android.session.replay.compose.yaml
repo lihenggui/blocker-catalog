@@ -1,0 +1,23 @@
+id: com.datadoghq.dd.sdk.android.session.replay.compose
+name: Datadog Session Replay Compose
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: Session Replay Extension Support for Jetpack Compose.
+  zh-CN:
+    company: Datadog
+    description: 适用于 Jetpack Compose 的会话回放扩展支持。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.datadog.android.sessionreplay.compose.internal.mappers.semantics.ComposeViewMapper
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android-session-replay-compose:
+      - 2.23.0
+    allOf:
+    - class:com.datadog.android.sessionreplay.compose.ComposeExtensionSupport

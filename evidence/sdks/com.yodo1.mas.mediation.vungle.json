@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:vungle",
+      "namespace": "com.yodo1.mas.mediation.vungle",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.vungle.Yodo1MasVungleAdapter",
+        "instance:Lcom/yodo1/mas/mediation/vungle/Yodo1MasVungleAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.vungle.Yodo1MasVungleInterstitialAdapter": "9e4312584618092d931ce4d9b98ae301b614d3adb31e8c9870f2e8c36dd872ab"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/vungle/Yodo1MasVungleInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/yodo1/mas/interstitial/Yodo1MasInterstitialAdapterBase;->loadInterstitialAdvert(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "9d220cc4bf3cf7f29c3404c63ebeb9727ca83aef971503d48d1bf7b6d4962604"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.pangle.global:tiktok-business-android-sdk-comp",
+      "namespace": "com.tiktok",
+      "declarations": [
+        "class:com.tiktok.TikTokBusinessSdk",
+        "method:Lcom/tiktok/TikTokBusinessSdk;->initializeSdk(Lcom/tiktok/TikTokBusinessSdk$TTConfig;)V",
+        "method:Lcom/tiktok/TikTokBusinessSdk;->initializeSdk(Lcom/tiktok/TikTokBusinessSdk$TTConfig;Lcom/tiktok/TikTokBusinessSdk$TTInitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tiktok.appevents.TTAutoEventsManager": "8c4933ce4f6720a25ff8c2a7074e4f80a8b2c18faec6093e3cda9a1329553f95"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/tiktok/appevents/TTAutoEventsManager;->trackOnAppOpenEvents()V",
+              "Lcom/tiktok/appevents/TTAutoEventsManager;->trackFirstInstallEvent()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.7.0": "2df399ee48761012672560ea37144b44566a3599e0e5b517694d32e148969100",
+        "1.7.2": "b36d9650cad2a2dc861735b62d0c67fca3b17eadd62e7c4aef95836fb49358b0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.luszczuk.makeeventseasy:tracker-flurry-analytics",
+      "namespace": "com.luszczuk.makeeventseasy.flurry",
+      "declarations": [
+        "class:com.luszczuk.makeeventseasy.flurry.FlurryAnalyticsEventTracker"
+      ],
+      "behavior": {
+        "classes": {
+          "com.luszczuk.makeeventseasy.flurry.FlurryAnalyticsEventTracker": "a7b8bb2d4c5108049e1005336853a8dd0466964d92f2a477481611308e9bfda1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/luszczuk/makeeventseasy/flurry/FlurryAnalyticsEventTracker;->trackEvent(Lcom/luszczuk/makeeventseasy/flurry/FlurryEvent;)V",
+              "Lcom/flurry/android/FlurryAgent;->logEvent(Ljava/lang/String;Ljava/util/Map;)Lcom/flurry/android/FlurryEventRecordStatus;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.4.0": "ddfca7e63733b4284dc8d4787f6e2de1cd13fea66a0b7469f63a990a7456e742"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+id: com.ferhatozcelik.firebase
+name: Firebase Cloud Messaging Integration for Android
+category: push-notifications
+website: https://github.com/ferhatozcelik/ferhatozcelik-core
+i18n:
+  en:
+    description: Easy Firebase integration for Android
+  zh-CN:
+    description: 适用于 Android 的便捷 Firebase 集成
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ferhatozcelik.firebase.analytics.Analytics
+components:
+  com.ferhatozcelik.firebase.fcm.FirebaseMessagingService: null
+variants:
+  standard:
+    sources:
+      com.ferhatozcelik:firebase:
+      - 1.0.6
+      - 1.5.1
+      - 1.5.2
+      - 1.5.3
+      - 1.5.4
+    allOf:
+    - class:com.ferhatozcelik.firebase.fcm.FirebaseFCM
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ferhatozcelik/firebase/FirebaseKt;->initializeFirebase(Landroid/app/Activity;)V

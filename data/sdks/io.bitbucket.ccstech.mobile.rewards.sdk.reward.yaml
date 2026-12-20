@@ -1,0 +1,23 @@
+id: io.bitbucket.ccstech.mobile.rewards.sdk.reward
+name: Dosh Rewards SDK
+category: rewards
+website: https://bitbucket.org/ccstech/cc-rewards-android-sdk
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.dosh.poweredby.ui.tracking.ImpressionTrackerManager
+components:
+  com.dosh.poweredby.ui.DoshPushActivity: null
+  com.dosh.poweredby.ui.PoweredByChecklistActivity: null
+  com.dosh.poweredby.ui.PoweredByFeedActivity: null
+  com.dosh.poweredby.ui.PoweredByMainActivity: null
+variants:
+  standard:
+    sources:
+      io.bitbucket.ccstech.mobile.rewards.sdk:reward:
+      - 1.0.0
+    allOf:
+    - class:com.dosh.poweredby.PoweredByDosh
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dosh/poweredby/PoweredByDosh$Companion;->initialize(Ljava/lang/String;Landroid/content/Context;)Lcom/dosh/poweredby/PoweredByDosh;

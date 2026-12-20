@@ -1,0 +1,28 @@
+id: com.coilads.base
+name: CoilAds Base
+category: advertising
+website: https://coilads.com
+i18n:
+  en:
+    company: Coil Ads
+    description: Mobile advertising platform
+  zh-CN:
+    company: Coil Ads
+    description: 移动广告平台
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.coilads.base.network.retrofit.RetrofitRequestProcessor
+- kind: ad-serving
+  allOf:
+  - class:com.coilads.base.network.retrofit.RetrofitRequestProcessor
+variants:
+  standard:
+    sources:
+      com.coilads:base:
+      - 0.1.8
+    allOf:
+    - class:com.coilads.base.network.RequestManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/coilads/base/repository/Repository$Companion;->init(Landroid/content/Context;)V

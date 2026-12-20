@@ -1,0 +1,47 @@
+id: com.mapp.sdk.intelligence.android
+name: Mapp Intelligence
+category: analytics
+icon: icon/mapp.svg
+website: https://github.com/mapp-digital/mapp-intelligence-android-sdk-v5
+i18n:
+  en:
+    company: Mapp
+    description: Mapp Intelligence Android SDK for tracking activity in android application.
+  zh-CN:
+    company: Mapp
+    description: 用于追踪 Android 应用内活动数据的 Mapp Intelligence Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:webtrekk.android.sdk.core.WebtrekkImpl
+components:
+  webtrekk.android.sdk.integration.EngageIntegrationReceiver: null
+  webtrekk.android.sdk.integration.MappIntelligenceListener: null
+variants:
+  standard:
+    sources:
+      com.mapp.sdk:intelligence-android:
+      - 5.1.10
+      - 5.1.11
+      - 5.1.12-alpha01
+      - 5.1.13
+      - 5.1.13-beta01
+      - 5.1.14
+      - 5.1.14-beta01
+      - 5.1.4.2
+      - 5.1.5
+      - 5.1.5.1
+      - 5.1.5.2
+      - 5.1.5.3
+      - 5.1.6
+      - 5.1.6.1
+      - 5.1.7
+      - 5.1.7.1
+      - 5.1.7.2
+      - 5.1.8
+      - 5.1.9
+    allOf:
+    - class:webtrekk.android.sdk.Webtrekk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lwebtrekk/android/sdk/Webtrekk;->init(Landroid/content/Context;Lwebtrekk/android/sdk/Config;)V

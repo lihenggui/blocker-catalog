@@ -1,0 +1,24 @@
+id: com.crashlytics.sdk.android.answers.shim
+name: Answers Shim
+category: analytics
+website: https://fabric.io
+i18n:
+  en:
+    company: Fabric
+    description: Allow kits to send events, which will be forwarded to the Answers Kit if it is available
+  zh-CN:
+    company: Fabric
+    description: 允许各套件发送事件；若 Answers Kit 可用，事件将转发至该套件
+variants:
+  api-31de289c39:
+    sources:
+      io.branch.external.answersshim:answers-shim:
+      - 0.0.4
+    allOf:
+    - class:com.crashlytics.android.answers.shim.KitEvent
+  standard:
+    sources:
+      com.crashlytics.sdk.android:answers-shim:
+      - 0.0.6
+    allOf:
+    - class:com.crashlytics.android.answers.shim.AnswersOptionalLogger

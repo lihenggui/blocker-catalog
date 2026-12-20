@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:applovin",
+      "namespace": "com.yodo1.mas.mediation.applovin",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.applovin.Yodo1MasAppLovinAdapter",
+        "instance:Lcom/yodo1/mas/mediation/applovin/Yodo1MasAppLovinAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V",
+        "instance:Lcom/yodo1/mas/mediation/applovin/Yodo1MasAppLovinMaxAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.applovin.Yodo1MasAppLovinMaxBannerAdapter": "74f9935f41e52aac341dec9eaa13d1bcefdec64361d0b997e3b218c607168d54"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/applovin/Yodo1MasAppLovinMaxBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "0d2a4e1e9d2cf73f295c2a81c7a86ac4064bfbb7d8a38c03b80621eb8ecca9a7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+id: ai.meson.sdk.mediation.vungle
+name: Vungle Mediation Adapter
+category: advertising
+website: https://meson.ai/
+i18n:
+  en:
+    company: Meson
+    description: Vungle Adapter acts a bridge between Meson SDK and Vungle SDK and handles all ad lifecycle
+      within the adapter and communicates back to Meson SDK.
+  zh-CN:
+    company: Meson
+    description: Vungle 适配器，作为 Meson SDK 与 Vungle SDK 之间的桥梁，在适配器内处理全部广告生命周期并与 Meson SDK 通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.vungle.VungleBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.vungle.VungleInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.vungle.VungleRewardedAdapter
+variants:
+  standard:
+    sources:
+      ai.meson.sdk.mediation:vungle:
+      - 6.12.1.0-beta4
+    allOf:
+    - class:ai.meson.mediation.adapters.vungle.VungleSDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/vungle/VungleSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

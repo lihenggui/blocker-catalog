@@ -1,0 +1,27 @@
+id: com.hyperwallet.android.ui.commonui
+name: Hyperwallet Common UI
+category: payments
+website: https://github.com/hyperwallet/hyperwallet-android-ui-sdk
+i18n:
+  en:
+    company: Hyperwallet
+    description: Hyperwallet Common UI SDK for Android to integrate with the Hyperwallet Platform
+  zh-CN:
+    company: Hyperwallet
+    description: 用于集成 Hyperwallet 平台的 Android 通用 UI SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hyperwallet.android.ui.common.insight.HyperwalletInsight
+variants:
+  standard:
+    sources:
+      com.hyperwallet.android.ui:commonui:
+      - 1.0.1
+    allOf:
+    - class:com.hyperwallet.android.ui.common.intent.HyperwalletIntent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hyperwallet/android/ui/common/insight/HyperwalletInsight;->initialize(Landroid/content/Context;Lcom/hyperwallet/android/Configuration;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hyperwallet/android/ui/common/insight/HyperwalletInsight;->initialize(Landroid/content/Context;Lcom/hyperwallet/android/HyperwalletAuthenticationTokenProvider;)V

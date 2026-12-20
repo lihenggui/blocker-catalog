@@ -1,0 +1,66 @@
+id: com.sumup.merchant.sdk
+name: SumUp Merchant SDK
+category: payments
+icon: icon/sumup.svg
+website: https://developer.sumup.com
+i18n:
+  en:
+    company: SumUp
+    description: SumUp Merchant SDK enabling Android apps to accept card payments via SumUp card readers.
+  zh-CN:
+    company: SumUp
+    description: SumUp 商户支付 SDK，支持 Android 应用连接 SumUp 刷卡器受理银行卡支付。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sumup.merchant.reader.receipt.TrackingKt
+components:
+  com.sumup.merchant.reader.autoreceipt.AutoReceiptSettingsActivity: null
+  com.sumup.merchant.reader.identitylib.ui.activities.LoginActivity: null
+  com.sumup.merchant.reader.identitylib.ui.activities.ssologin.SSOLoginActivity: null
+  com.sumup.merchant.reader.receiver.ShareReceiptReceiver: null
+  com.sumup.merchant.reader.troubleshooting.ReaderTroubleshootingActivity: null
+  com.sumup.merchant.reader.troubleshooting.ui.BtTroubleshootingActivity: null
+  com.sumup.merchant.reader.ui.activities.CardReaderPageActivity: null
+  com.sumup.merchant.reader.ui.activities.CardReaderPaymentAPIDrivenPageActivity: null
+  com.sumup.merchant.reader.ui.activities.CardReaderSetupActivity: null
+  com.sumup.merchant.reader.ui.activities.PaymentSettingsActivity: null
+  com.sumup.merchant.reader.webview.ReaderWebViewActivity: null
+variants:
+  api-824f8471e9:
+    sources:
+      com.sumup:merchant-sdk:
+      - 6.0.0
+      - 6.0.0-beta-RC3
+      - 7.0.0
+      - 7.1.0
+      - 7.2.0
+    allOf:
+    - class:com.sumup.reader.sdk.di.dagger.SDKDaggerHandler
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sumup/reader/sdk/api/SumUpState;->init(Landroid/content/Context;)V
+  api-af9daf9491:
+    sources:
+      com.sumup:merchant-sdk:
+      - 4.0.0
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.1.0
+      - 4.1.1
+      - 4.2.0
+      - 4.3.0
+      - 5.0.0
+      - 5.0.1
+      - 5.0.2
+      - 5.0.3
+      - 5.0.3-alpha
+      - 5.0.4
+    allOf:
+    - class:com.sumup.merchant.reader.api.SumUpAPI
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sumup/merchant/reader/ReaderModuleCoreState;->initSDK(Landroid/content/Context;Lcom/sumup/base/analytics/model/AppConfiguration;Lcom/sumup/base/common/config/BuildConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/sumup/merchant/reader/api/SumUpState;->init(Landroid/content/Context;)V

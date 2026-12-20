@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.affise:module-subscription",
+      "namespace": "com.affise.attribution.module.subscription",
+      "declarations": [
+        "class:com.affise.attribution.module.subscription.store.StoreManager",
+        "instance:Lcom/affise/attribution/module/subscription/SubscriptionModule;->start()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.affise.attribution.module.subscription.store.billing.TransactionManager$handleSuccess$1": "efdda7201a80d5126afd036e935239daa0b8813a5f163ddc56a7f7816b2527c4"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/affise/attribution/module/subscription/store/billing/TransactionManager$handleSuccess$1;->invoke(Lcom/affise/attribution/module/subscription/store/event/OperationCallback;)V",
+              "Lcom/affise/attribution/events/Event;->send()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.59": "2ed7177f8c9f4f653a43815997dddb92365f30c031aaa22372ac1a11142445b7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+id: com.google.ads.mediation.mintegral
+name: Mintegral Google Mobile Ads Mediation Adapter
+category: advertising
+icon: icon/google-ads.svg
+website: https://developers.google.com/admob/android/mediation/mintegral
+i18n:
+  en:
+    company: Google
+    description: The Mintegral mediation adapter is a library that handles communication between the Google
+      Mobile Ads SDK and the Mintegral SDK.
+  zh-CN:
+    company: 谷歌
+    description: Mintegral 广告聚合适配器库，用于处理 Google Mobile Ads SDK 与 Mintegral SDK 之间的通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mintegral.rtb.MintegralRtbBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mintegral.rtb.MintegralRtbInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.mintegral.rtb.MintegralRtbRewardedAd
+variants:
+  standard:
+    sources:
+      com.google.ads.mediation:mintegral:
+      - 17.1.81.1
+      - 17.2.21.0
+    allOf:
+    - class:com.google.ads.mediation.mintegral.MintegralMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/mintegral/MintegralMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

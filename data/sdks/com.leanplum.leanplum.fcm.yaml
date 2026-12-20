@@ -1,0 +1,15 @@
+id: com.leanplum.leanplum.fcm
+name: Leanplum FCM Push
+category: push-notifications
+additionalPackages:
+- com.leanplum
+v2RuleId: 60
+components:
+  com.leanplum.LeanplumPushFirebaseMessagingService: null
+variants:
+  standard:
+    sources:
+      com.leanplum:leanplum-fcm:
+      - 7.8.0
+    allOf:
+    - class:com.leanplum.LeanplumFcmProvider

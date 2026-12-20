@@ -1,0 +1,38 @@
+id: io.github.mrocigno.big.brother.report
+name: BigBrother Report
+category: crash-reporting
+website: https://github.com/mrocigno/big-brother
+i18n:
+  en:
+    description: Report generator module for the BigBrother Android debugging library recording session
+      timelines across debugging modules.
+  zh-CN:
+    description: BigBrother Android 调试测试库的报告生成模块，用于汇总各模块数据并生成会话操作时间线报告。
+components:
+  br.com.mrocigno.bigbrother.report.ReportTask: null
+  br.com.mrocigno.bigbrother.report.crash.CrashActivity: null
+  br.com.mrocigno.bigbrother.report.crash.CrashTask: null
+  br.com.mrocigno.bigbrother.report.ui.SessionDetailsActivity: null
+variants:
+  standard:
+    sources:
+      io.github.mrocigno:big-brother-report:
+      - 0.0.1
+      - 0.0.10
+      - 0.0.11
+      - 0.0.12
+      - 0.0.2
+      - 0.0.3
+      - 0.0.4
+      - 0.0.5
+      - 0.0.6
+      - 0.0.7
+      - 0.0.8
+      - 0.0.9
+      - 1.0.0
+      - 1.1.1
+      - 1.1.2
+      - 1.2.0
+      - 1.4.0
+    allOf:
+    - class:br.com.mrocigno.bigbrother.report.ReportGenerator

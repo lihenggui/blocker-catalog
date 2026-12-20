@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.piano:analytics",
+      "namespace": "io.piano.analytics",
+      "declarations": [
+        "class:io.piano.analytics.PianoAnalytics",
+        "method:Lio/piano/analytics/PianoAnalytics;->getInstance(Landroid/content/Context;)Lio/piano/analytics/PianoAnalytics;",
+        "method:Lio/piano/analytics/PianoAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lio/piano/analytics/PianoAnalytics;"
+      ],
+      "behavior": {
+        "classes": {
+          "io.piano.analytics.avinsights.Media": "9abcb68b091dbd56a84e46f88328e9f48cc3b304ffc050fce6e1536b1e8bfb72"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/piano/analytics/avinsights/Media;->track(Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lio/piano/analytics/avinsights/Media;->sendEvents([Lio/piano/analytics/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.2.1": "731af97c842219b804f7b5714756ad6dc0b387b04defa6ce6020c3f998228114"
+      }
+    }
+  ]
+}

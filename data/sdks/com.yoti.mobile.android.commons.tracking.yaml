@@ -1,0 +1,20 @@
+id: com.yoti.mobile.android.commons.tracking
+name: Yoti Commons Tracking
+category: analytics
+website: https://github.com/getyoti
+i18n:
+  en:
+    description: Yoti common utility methods
+  zh-CN:
+    description: Yoti 通用工具方法库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yoti.mobile.android.commons.tracking.YtTrackingManager
+variants:
+  standard:
+    sources:
+      com.yoti.mobile.android:commons-tracking:
+      - 2.13.1
+    allOf:
+    - class:com.yoti.mobile.android.commons.tracking.YtTrackingManager

@@ -1,0 +1,26 @@
+id: io.bidmachine.mediation.adapter.bidmachine
+name: BidMachine mediation adapter
+category: advertising-mediation
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Mediation adapter connecting BidMachine mediation with BidMachine demand.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 聚合广告适配器，用于将 BidMachine 聚合平台对接至 BidMachine 广告源。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.bidmachine.BidMachineBannerAdObject
+variants:
+  standard:
+    sources:
+      io.bidmachine.mediation:adapter.bidmachine:
+      - 1.9.5.0
+    allOf:
+    - class:io.bidmachine.mediation.adapter.bidmachine.BidMachineNetworkAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/mediation/adapter/bidmachine/BidMachineNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V

@@ -1,0 +1,39 @@
+id: io.github.sunningg.core
+name: Yunxi Analytics
+category: analytics
+website: https://github.com/sunningg/fuzzy-tribble
+i18n:
+  en:
+    description: The official Android SDK for Yunxi Analytics.
+  zh-CN:
+    description: Yunxi Analytics 官方 Android SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cn.yunxi.analytics.android.sdk.AbstractSensorsDataAPI$3
+- kind: behavior-analytics
+  allOf:
+  - class:cn.yunxi.analytics.android.sdk.AbstractYunxiDataAPI
+components:
+  cn.yunxi.analytics.android.sdk.data.SensorsDataContentProvider: null
+  cn.yunxi.analytics.android.sdk.data.YunxiDataContentProvider: null
+variants:
+  api-51c08e39c7:
+    sources:
+      io.github.sunningg:core:
+      - 0.0.2
+      - 0.0.3
+    allOf:
+    - class:cn.yunxi.analytics.android.sdk.YXEventManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/yunxi/analytics/android/sdk/YunxiDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcn/yunxi/analytics/android/sdk/YXConfigOptions;)V
+  standard:
+    sources:
+      io.github.sunningg:core:
+      - 0.0.1
+    allOf:
+    - class:cn.yunxi.analytics.android.sdk.YXEventManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/yunxi/analytics/android/sdk/SensorsDataAPI;->startWithConfigOptions(Landroid/content/Context;Lcn/yunxi/analytics/android/sdk/YXConfigOptions;)V

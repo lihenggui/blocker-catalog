@@ -1,0 +1,48 @@
+id: com.tradplusad.tradplus.klevin
+name: Klevin
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Tencent Klevin.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 腾讯游可赢（Klevin）。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.klevin.KlevinInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.klevin.KlevinInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-klevin:
+      - 44.12.1.10.1
+      - 44.12.2.0
+      - 44.12.2.0.1
+      - 44.12.2.10.1
+      - 44.12.3.0
+      - 44.12.3.0.1
+      - 44.12.4.0
+      - 44.12.4.0.1
+      - 44.12.4.10
+      - 44.12.4.10.1
+      - 44.12.4.20
+      - 44.12.4.20.1
+      - 44.12.5.0
+      - 44.12.5.0.1
+      - 44.12.5.10
+      - 44.12.5.10.1
+      - 44.12.6.0
+      - 44.12.6.0.1
+      - 44.12.6.10
+      - 44.12.6.10.1
+    allOf:
+    - class:com.tradplus.ads.klevin.KlevinInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/klevin/KlevinInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

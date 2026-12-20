@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.explorestack:geoedge",
+      "namespace": "com.appharbr.sdk",
+      "declarations": [
+        "class:com.appharbr.sdk.engine.AppHarbr",
+        "method:Lcom/appharbr/sdk/engine/AppHarbr;->initialize(Landroid/content/Context;Lcom/appharbr/sdk/configuration/AHSdkConfiguration;Lcom/appharbr/sdk/engine/listeners/OnAppHarbrInitializationCompleteListener;)V",
+        "method:Lcom/appharbr/sdk/engine/AppHarbr;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/appharbr/sdk/engine/listeners/OnAppHarbrInitializationCompleteListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appharbr.sdk.adapter.AdQualityAdapterManager": "adf958a3d586eba63712418ef8c7dd428acc83f1d0f28dc67bac8e1f03df550f"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/appharbr/sdk/adapter/AdQualityAdapterManager;->verifyAd(Ljava/lang/Object;Lcom/appharbr/sdk/engine/adformat/AdFormat;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/appharbr/sdk/adapter/AdQualityListener;)Lcom/appharbr/sdk/adapter/VerificationStatus;",
+              "Lcom/appharbr/sdk/engine/AppHarbr;->addRewardedAd(Lcom/appharbr/sdk/engine/AdSdk;Ljava/lang/Object;Lcom/appharbr/sdk/engine/listeners/AHListener;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.11.0": "096545c79f11f59da2614a06cb5ddbe11f0838de9fc014ea25083415ae236a7c"
+      }
+    }
+  ]
+}

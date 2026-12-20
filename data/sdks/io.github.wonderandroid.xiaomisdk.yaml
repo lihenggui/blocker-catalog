@@ -1,0 +1,40 @@
+id: io.github.wonderandroid.xiaomisdk
+name: WonderAndroid Xiaomi Ads Integration
+category: advertising
+website: https://github.com/wonderAndroid/UnionSdkPublish
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.wonder.xiaomi.ad.Ad
+components:
+  com.wonder.xiaomi.ad.SplashActivity: null
+  com.wonder.xiaomi.ad.SplashHorActivity: null
+variants:
+  standard:
+    sources:
+      io.github.wonderandroid:xiaomisdk:
+      - 1.3.6.12_keychange
+      - 1.3.6.13
+      - 1.3.6.13_test
+      - 1.3.6.13_test1
+      - 1.3.6.13_test2
+      - 1.3.6.13_test3
+      - 1.3.6.13_test4
+      - 1.3.6.14
+      - 1.3.6.14_disable_ratio_test
+      - 1.3.6.14_disable_ratio_test1
+      - 1.3.6.14_test
+      - 1.3.6.14_test1
+      - 1.3.6.14_test2
+      - 1.3.6.14_test3
+      - 1.3.6.15_disable_ratio
+      - 1.3.6.15_disable_ratio_test1
+      - 1.3.6.15_disable_ratio_test2
+      - 1.3.6.15_disable_ratio_test3
+      - 1.3.6.15_disable_ratio_test4
+      - 1.3.6.16_disable_ratio
+    allOf:
+    - class:com.wonder.xiaomi.XiaomiSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/wonder/xiaomi/XiaomiSdk;->init()V

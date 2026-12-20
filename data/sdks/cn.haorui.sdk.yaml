@@ -1,0 +1,58 @@
+id: cn.haorui.sdk
+name: Adsail (Haorui)
+category: advertising
+i18n:
+  en:
+    company: Haorui
+    description: Haorui (Adsail / Huiying) mobile advertising SDK for in-app ad serving and traffic monetization
+      in China.
+  zh-CN:
+    company: 浩睿科技
+    description: 浩睿科技（汇盈 / Adsail）移动广告 SDK，面向国内应用提供应用内广告投放与流量变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:cn.haorui.sdk.platform.hr.fullscreenvideo.HRFullScreenVideoHRAdWrapper
+- kind: ad-serving
+  allOf:
+  - class:cn.haorui.sdk.platform.hr.interstitial.HRHRAdNativeWrapper
+- kind: ad-serving
+  allOf:
+  - class:cn.haorui.sdk.platform.hr.paster.HRPasterHRAdWrapper
+components:
+  cn.haorui.sdk.activity.HRAlertDialogActivity: null
+  cn.haorui.sdk.activity.HRDetailActivity: null
+  cn.haorui.sdk.activity.HRDownloadDetailActivity: null
+  cn.haorui.sdk.activity.HRNativeInterstitialActivity: null
+  cn.haorui.sdk.activity.HROpenDeepLinkActivity: null
+  cn.haorui.sdk.activity.HRRewardH5Activity: null
+  cn.haorui.sdk.activity.HRRewardVideoPlayerActivity: null
+  cn.haorui.sdk.activity.HRWebviewActivity: null
+  cn.haorui.sdk.adsail_ad.view.DownLoadDialogActivity: null
+  cn.haorui.sdk.core.service.HrLifeCycleContent: null
+  cn.haorui.sdk.core.webview.TaskCenterWebActivity: null
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.third:huiying:
+      - 1.4.11.7
+      - 1.4.15.0
+      - 1.4.16.0
+      - 1.4.16.3
+      - 1.4.16.6
+      - 1.5.0.1
+      - 1.5.1.2
+      - 1.5.1.3
+      - 1.5.3.0
+      - 1.5.3.19
+      - 1.5.3.8
+      - 1.5.5.0
+    allOf:
+    - class:cn.haorui.sdk.adsail_ad.AdNative
+    - class:cn.haorui.sdk.core.AdSdk
+    - class:cn.haorui.sdk.core.ad.AdSlot
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/haorui/sdk/core/AdSdk;->init(Landroid/content/Context;Lcn/haorui/sdk/core/HRConfig;)V
+    - route: explicit
+      entryPoint: method:Lcn/haorui/sdk/core/AdSdk;->initSdkIfNot(Landroid/content/Context;Lcn/haorui/sdk/core/domain/SdkAdInfo;)V

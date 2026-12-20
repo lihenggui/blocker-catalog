@@ -1,0 +1,731 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver",
+        "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity$FinishActivityRecevier",
+        "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity$FinishActivityRecevier"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.o.e4$a$a": null,
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+          "com.tapsdk.tapad.al$a$a": null,
+          "com.tapsdk.tapad.d$e$a": "652ee50921b86f91b9419827aee397259804fc163e63f03eab276aa0262c6434",
+          "com.tapsdk.tapad.fh$a$a": null,
+          "com.tapsdk.tapad.ih$a$a": null,
+          "com.tapsdk.tapad.jk$a$a": null,
+          "com.tapsdk.tapad.um$a$a": null,
+          "com.tapsdk.tapad.vk$a$a": null,
+          "com.tapsdk.tapad.yl$a$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+              "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.16.3.30_h2": "973e24020f44dbedea39cf912e734716ea05b60b4ef8ce2e8fe4e427e342366a"
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver",
+        "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity$FinishActivityRecevier",
+        "component:receiver:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity$FinishActivityRecevier"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.o.e4$a$a": null,
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+          "com.tapsdk.tapad.al$a$a": null,
+          "com.tapsdk.tapad.d$e$a": "4b5ff16c4dead803e558f8c7e430458208d1586dba117dd6e613bd17bb5e3d3a",
+          "com.tapsdk.tapad.fh$a$a": null,
+          "com.tapsdk.tapad.ih$a$a": null,
+          "com.tapsdk.tapad.jk$a$a": null,
+          "com.tapsdk.tapad.um$a$a": null,
+          "com.tapsdk.tapad.vk$a$a": null,
+          "com.tapsdk.tapad.yl$a$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+              "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.16.3.31": "edba4623c7f3c97ec7472876d06e168a7b487be769b0a338f13c2c5c30ca872c"
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
+      ],
+      "versions": {
+        "3.16.3.34": "0d48a001efce17ed3c7fab4ded36af74cbc00968bab69d1d92c47b196fff25e9",
+        "3.16.3.35": "bd9ab9891f67d2c377659a270f71bf87a05673b664892319a938f9835328622a",
+        "3.16.3.39": "a12fa0ec3786656b8d6ac2d7f9ccfb653f195f7bd28a8d16a43299b71983d62e",
+        "3.16.3.40": "4415fc5fad622b165431eba5aceb80aaa3747e5f5f46b53e79b127d22470e2b7",
+        "3.16.3.41": "6c24d711f1791dffa84f9636c7773f122db9f38b12f631c8e0fbcf44856e11b7",
+        "3.16.3.43": "82940a5fbddc2cbd435bfefc38c8fe0198b2912c5ccb0eaa61d14cd98aa52944",
+        "3.16.3.45": "f329868696871dd32dd0aa00b68897e07678c347fa75c59ecedff8fd38e887f7"
+      },
+      "behaviorByVersion": {
+        "3.16.3.34": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "2187684e549a736dbb69d31b21244cb1fe7de6d61fa02002a434e8fd53484cf3",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        },
+        "3.16.3.35": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "2187684e549a736dbb69d31b21244cb1fe7de6d61fa02002a434e8fd53484cf3",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        },
+        "3.16.3.39": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "d447ec3d6ef867c7fdc86e70ed7e2cabe01d659eac35ad52c6610c2f56d74780",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        },
+        "3.16.3.40": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "ced625a34be3cdb2ea245c5916a3b3dab4fa44d94debfb2d2683acd50d98384a",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        },
+        "3.16.3.41": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "4da581d5b50bf813028aec4a602136f772e8e8b721eed1569f061d65fa98e5d5",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        },
+        "3.16.3.43": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "ddd658723f7ba1a283d8edf9bf46779eb0db326b8a3e17043ab98df2a4573141",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        },
+        "3.16.3.45": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": "44e426b18cca92415ceee9b5850dbf6647f02446c27a80fc0a0ce7da66ea117f",
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+                "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.o.e4$a$a": null,
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": "133fd82f454fdba731de50fc06a102a9bec05b9ee36155f7e51f778fcbc6de5c",
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": "663b872d16beba405bebdcf7274f1eda60d990eaaf431560751f7d6ee8f0c106",
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": "1c15cea68bd0f7ab3000b08d2d37b237fd336acec021efe448f260437b07d482",
+          "com.tapsdk.tapad.al$a$a": null,
+          "com.tapsdk.tapad.d$e$a": null,
+          "com.tapsdk.tapad.fh$a$a": null,
+          "com.tapsdk.tapad.ih$a$a": null,
+          "com.tapsdk.tapad.jk$a$a": null,
+          "com.tapsdk.tapad.um$a$a": null,
+          "com.tapsdk.tapad.vk$a$a": null,
+          "com.tapsdk.tapad.yl$a$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tapsdk/tapad/adapter/TapTapADNBannerLoadRunnable;->loadAd(Landroid/content/Context;Lcom/tapsdk/tapad/group/DirichletAdRequest;Lcom/tapsdk/tapad/group/IAdIpc$IAdLoadListener;)V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadBannerAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$BannerAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tapsdk/tapad/adapter/TapTapADNInterstitialAdLoadRunnable;->loadAd(Landroid/content/Context;Lcom/tapsdk/tapad/group/DirichletAdRequest;Lcom/tapsdk/tapad/group/IAdIpc$IAdLoadListener;)V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadInterstitialAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$InterstitialAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tapsdk/tapad/adapter/TapTapADNSplashAdLoadRunnable;->loadAd(Landroid/content/Context;Lcom/tapsdk/tapad/group/DirichletAdRequest;Lcom/tapsdk/tapad/group/IAdIpc$IAdLoadListener;)V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadSplashAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$SplashAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.16.3.47": "7a0864252633cc1ba9f084e867e58089c21981aa29f69308377b70e3fce85a72"
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider"
+      ],
+      "versions": {
+        "4.1.0.11": "143c4b350141507fb0b43a5cd5267dc9a3c6d78d581d6bf5f9793bc95279d6b9",
+        "4.1.3.2": "0c9942ef6475f3bf722deabd8e806aae8cd974d85eb3e3540db568758835826a",
+        "4.2.0.8": "75c719f76362688e587cc0ec5de45eb5d37531f49044a05b812b8c7f6befe093",
+        "4.2.1.1": "e9e61f8e965c045c17643031279dc3cdc57d14f0a87e3c1a0b35745da6b17936"
+      },
+      "behaviorByVersion": {
+        "4.1.0.11": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": "533ddb2ca3cfca5a1452f0629242210ad5f69d45e7b6ed69199584efe6a050b4",
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/o/e4$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.1.3.2": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": "4a6bd9f6dd4092466672041a7421f171bde863c3a9d03cf3b3a5c7b0dee9401b",
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/fh$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.0.8": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": "74f80091eb263c40216abe590bdc528542d8c6af1fb4f88720c3fcf4d987bcfb",
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/ih$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.1.1": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": "fb438bf1eb3a7b3864aed8ee8945cacf0fc03f91810e37bdd4d33ffd479d89d2",
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/um$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:tapad-sdk",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.internal.ui.views.web.BrowserActivity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Playable_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider"
+      ],
+      "versions": {
+        "4.2.3.3": "7e78b41de73edebcb31b3dc0c823d2cc40d9cc2e61fdab207b6669cedc49bb11",
+        "4.2.3.5": "3f662321b6b50e0be09aa7e8536087b0deca62052811d103c6dba72c4758c52e",
+        "4.2.4.3": "29bb36afc467f29d4292f95fc3a62ef9410fba06443b5f1a22154708f9610838",
+        "4.2.4.8": "6af7536ebc6856957b3ab4947ad024468305ed310321a97426495cdada0f9b7b",
+        "4.2.7.3": "bbba45d1443be181b4530df5575c764a83cf6afa1b6775059e62022156fef31f",
+        "4.2.8.0": "699f1fbba704e727f06581576a6f5ac23dab7958bedccb4a41856669b50336e1"
+      },
+      "behaviorByVersion": {
+        "4.2.3.3": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": "36bf56c4d3eff719d8288119812b944edcbbd0c935f3b2105a4c8f6d35934288",
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/jk$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.3.5": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": "36bf56c4d3eff719d8288119812b944edcbbd0c935f3b2105a4c8f6d35934288",
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/jk$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.4.3": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": "ebcd421f4079bc42ffa73e424d03426a38e03f6813a77abd8727803cd37fdbfd",
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/al$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.4.8": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": "62e0edaf3402e1b350de2f1d49386fcef09702607f33a2b72db134e80daad117",
+            "com.tapsdk.tapad.yl$a$a": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/vk$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.7.3": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": "04a8724b8958f8d5077b2d4be8a55e1f0aeee3bfca531922add1821849b3658a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/yl$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "4.2.8.0": {
+          "classes": {
+            "com.tapsdk.o.e4$a$a": null,
+            "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+            "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+            "com.tapsdk.tapad.al$a$a": null,
+            "com.tapsdk.tapad.d$e$a": null,
+            "com.tapsdk.tapad.fh$a$a": null,
+            "com.tapsdk.tapad.ih$a$a": null,
+            "com.tapsdk.tapad.jk$a$a": null,
+            "com.tapsdk.tapad.um$a$a": null,
+            "com.tapsdk.tapad.vk$a$a": null,
+            "com.tapsdk.tapad.yl$a$a": "ecdcdbe0891d2cad70aac63809400010d06159b01d1227f464c7466bb125c627"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/tapsdk/tapad/yl$a$a;->onRewardVideoAdLoad(Lcom/tapsdk/tapad/TapRewardVideoAd;)V",
+                "Lcom/tapsdk/tapad/TapRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-taptap-ad",
+      "namespace": "com.tapsdk.tapad",
+      "declarations": [
+        "class:com.tapsdk.tapad.TapAdSdk",
+        "instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V",
+        "method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Interstitial_Portrait_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity",
+        "component:activity:com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity",
+        "component:provider:com.tapsdk.tapad.internal.TapADFileProvider",
+        "component:provider:com.tapsdk.tapad.internal.download.OkDownloadProvider",
+        "component:receiver:com.tapsdk.tapad.internal.ApkNotificationReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tapsdk.o.e4$a$a": null,
+          "com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable": null,
+          "com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable": null,
+          "com.tapsdk.tapad.al$a$a": null,
+          "com.tapsdk.tapad.d$e$a": "71fcea36dd9450200d3feb89abf22d914c79c5e0ec97c6fd6e99f1663b8f0e36",
+          "com.tapsdk.tapad.fh$a$a": null,
+          "com.tapsdk.tapad.ih$a$a": null,
+          "com.tapsdk.tapad.jk$a$a": null,
+          "com.tapsdk.tapad.um$a$a": null,
+          "com.tapsdk.tapad.vk$a$a": null,
+          "com.tapsdk.tapad.yl$a$a": null
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/tapsdk/tapad/d$e$a;->getBannerView()Landroid/view/View;",
+              "Lcom/tapsdk/tapad/internal/ui/views/banner/PortraitBannerView;->render(Landroid/app/Activity;Lcom/tapsdk/tapad/model/entities/AdInfo;Lcom/tapsdk/tapad/internal/DownloadPresenter;Lcom/tapsdk/tapad/TapBannerAd$BannerInteractionListener;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.16.3.22": "636e966490a3e5346950994be292f1a7e407e839a54ee2c042dc8d982ac4dc61"
+      }
+    }
+  ]
+}

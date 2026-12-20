@@ -1,0 +1,26 @@
+id: org.bidon.yandex.adapter
+name: Bidon Yandex Ads Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Yandex
+      Ads.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Yandex 广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.yandex.impl.YandexLoaderImpl
+variants:
+  standard:
+    sources:
+      org.bidon:yandex-adapter:
+      - 8.5.0.0
+    allOf:
+    - class:org.bidon.yandex.YandexAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/yandex/YandexAdapter;->init(Landroid/content/Context;Lorg/bidon/yandex/YandexParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

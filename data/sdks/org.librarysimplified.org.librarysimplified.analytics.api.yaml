@@ -1,0 +1,19 @@
+id: org.librarysimplified.org.librarysimplified.analytics.api
+name: Simplified Analytics API
+category: analytics
+website: http://github.com/NYPL-Simplified/Simplified-Android-Core
+i18n:
+  en:
+    description: Library Simplified (Analytics API)
+  zh-CN:
+    description: Library Simplified（分析 API）
+variants:
+  standard:
+    sources:
+      org.librarysimplified:org.librarysimplified.analytics.api:
+      - 7.0.2
+    allOf:
+    - class:org.nypl.simplified.analytics.api.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/nypl/simplified/analytics/api/Analytics$Companion;->create(Lorg/nypl/simplified/analytics/api/AnalyticsConfiguration;)Lorg/nypl/simplified/analytics/api/AnalyticsType;

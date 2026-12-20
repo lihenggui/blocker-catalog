@@ -1,0 +1,50 @@
+id: com.rokid.ecology.share
+name: Rokid Share
+category: sharing
+website: https://www.rokid.com
+i18n:
+  en:
+    company: Rokid
+    description: Rokid ecology sharing SDK module for sharing content across Rokid AR glasses companion
+      apps with analytics.
+  zh-CN:
+    company: Rokid
+    description: Rokid 生态分享 SDK 模块，用于 Rokid AR 眼镜配套应用的内容分享与行为统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rokid.ecology.share.track.ShareTrack
+variants:
+  standard:
+    sources:
+      com.rokid.ecology:share:
+      - 1.14.13
+      - 1.15.0
+      - 1.15.1
+      - 1.15.2
+      - 1.15.3
+      - 1.15.4
+      - 1.15.5
+      - 1.15.6
+      - 1.15.7
+      - 1.16.0
+      - 1.16.1
+      - 1.16.2
+      - 1.16.3
+      - 1.17.0
+      - 1.17.1
+      - 1.17.2
+      - 1.17.20
+      - 1.17.3
+      - 1.17.6
+      - 1.17.7
+      - 1.18.0
+      - 1.18.1
+      - 1.18.2
+      - 1.18.3
+      - 1.19.0
+      - 1.19.2
+      - 1.19.3
+      - 1.19.4
+    allOf:
+    - class:com.rokid.ecology.share.data.ShareData

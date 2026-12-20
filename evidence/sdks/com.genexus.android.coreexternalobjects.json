@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.genexus.android:CoreExternalObjects",
+      "namespace": "com.genexus.android.core.externalobjects",
+      "declarations": [
+        "class:com.genexus.android.core.externalobjects.LogAPI",
+        "instance:Lcom/genexus/android/core/externalobjects/CoreExternalObjectsModule;->initialize(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.genexus.android.core.externalobjects.analytics.AnalyticsAPIOffline": "18192e4da04994a3dae352a30caa10f0e9529d9f0c68bec0b35f8d1d5d53639a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/genexus/android/core/externalobjects/analytics/AnalyticsAPIOffline;->trackView(Ljava/lang/String;)V",
+              "Lcom/genexus/android/core/externalobjects/analytics/AnalyticsAPIOffline$Companion;->trackView(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.8": "990f7103aabf5f90590bdd87e1d23d96baffa4530f092dff51a0ea45eaf6abc4"
+      }
+    }
+  ]
+}

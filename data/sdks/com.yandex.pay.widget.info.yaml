@@ -1,0 +1,44 @@
+id: com.yandex.pay.widget.info
+name: Yandex Pay Widgets
+category: payments
+icon: icon/yandex.svg
+website: https://github.com/yandexmobile/yandex-pay-classic-android
+i18n:
+  en:
+    company: Yandex
+    description: Yandex Pay SDK for Android
+  zh-CN:
+    company: Yandex
+    description: Android 端 Yandex Pay 支付 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yandex.pay.widgets.info.api.view.YPayInfoWidgetView$handleCheckoutState$1
+components:
+  com.yandex.pay.widgets.info.internal.presentation.main.WidgetsDialogActivity: null
+variants:
+  standard:
+    sources:
+      com.yandex.pay:widget-info:
+      - 2.10.0
+      - 2.11.0
+      - 2.12.0
+      - 2.13.0
+      - 2.13.1
+      - 2.13.2
+      - 2.14.0
+      - 2.3.10
+      - 2.3.6
+      - 2.3.7
+      - 2.3.8
+      - 2.3.9
+      - 2.3.9.1
+      - 2.4.0
+      - 2.4.0-alpha
+      - 2.5.0
+      - 2.6.0
+      - 2.7.0
+      - 2.8.0
+      - 2.9.0
+    allOf:
+    - class:com.yandex.pay.widgets.info.api.view.YPayInfoWidgetView

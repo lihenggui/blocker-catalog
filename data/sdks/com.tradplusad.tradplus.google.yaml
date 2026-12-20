@@ -1,0 +1,54 @@
+id: com.tradplusad.tradplus.google
+name: TradPlus Google Mobile Ads Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Google Mobile
+      Ads (AdMob).
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Google 移动广告（AdMob）。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.google.GooglePlayServicesBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.google.GooglePlayServicesInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.google.GooglePlayServicesInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-google:
+      - 2.8.7.0
+      - 2.8.8.0
+      - 2.8.9.0
+      - 2.8.9.10
+      - 2.9.0.0
+      - 2.9.1.0
+      - 2.9.1.30
+      - 2.9.2.0
+      - 2.9.2.10
+      - 2.9.3.0
+      - 2.9.3.10
+      - 2.9.4.0
+      - 2.9.5.0
+      - 2.9.6.0
+      - 2.9.6.10
+      - 2.9.6.20
+      - 2.9.7.10
+      - 2.9.8.0
+      - 2.9.9.0
+      - 2.9.9.10
+    allOf:
+    - class:com.tradplus.ads.google.GoogleInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/google/GoogleInitManager;->initSDK(Landroid/content/Context;Lcom/google/android/gms/ads/AdRequest;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/google/GoogleInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.myunidays:newrelik-android",
+      "namespace": "com.myunidays",
+      "declarations": [
+        "class:com.myunidays.newrelik.NewRelic",
+        "instance:Lcom/myunidays/newrelik/NewRelic;->start(Lcom/myunidays/newrelik/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.myunidays.newrelik.NewRelic": "5befdc2fdec58f2cee1f6d8b7aff61d4d49d2f429f7986843ffc3384636ae310"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/myunidays/newrelik/NewRelic;->recordCustomEvent(Ljava/lang/String;Ljava/util/Map;)Z",
+              "Lcom/newrelic/agent/android/NewRelic;->recordCustomEvent(Ljava/lang/String;Ljava/util/Map;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "03733677f3885505b3b0a7d9f6d485d4a5c1762cc8b8aab70e8947f3fc0afa04"
+      }
+    }
+  ]
+}

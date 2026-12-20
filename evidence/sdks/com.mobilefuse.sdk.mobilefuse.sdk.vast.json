@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.mobilefuse.sdk:mobilefuse-sdk-vast",
+      "namespace": "com.mobilefuse.sdk.vast",
+      "declarations": [
+        "class:com.mobilefuse.sdk.vast.VastAdRenderer",
+        "constructor:Lcom/mobilefuse/sdk/vast/VastAdRenderer;-><init>(Landroid/content/Context;Lcom/mobilefuse/sdk/AdRendererConfig;Lcom/mobilefuse/sdk/AdRendererListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mobilefuse.sdk.vast.VastAdRenderer": "f2e8d148ff86aced697a23ebc6f8bb13f7fb56aa1b927bf04227d0744a2ac5b2"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/mobilefuse/sdk/vast/VastAdRenderer;->preloadAdmImpl(Ljava/lang/String;)V",
+              "Lcom/mobilefuse/videoplayer/VideoPlayer;->loadVast(Ljava/lang/String;Lcom/mobilefuse/videoplayer/VideoPlayer$LoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.9.2": "9aa9257acf6d1f7e3112a7a59ab70a39bb7f809a24599f235182aa2eeeec6849"
+      }
+    }
+  ]
+}

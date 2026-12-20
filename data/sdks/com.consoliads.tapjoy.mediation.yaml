@@ -1,0 +1,29 @@
+id: com.consoliads.tapjoy.mediation
+name: ConsoliAds Tapjoy Mediation
+category: ad-mediation
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.tapjoy.CATapJoyRewarded
+variants:
+  standard:
+    sources:
+      com.consoliads:tapjoy-mediation:
+      - 12.10.0_v13_1.0
+      - v12.10.0-1.0
+      - v12.8.1
+      - v12.8.1-1.0
+      - v12.8.1-1.1
+    allOf:
+    - class:com.consoliads.mediation.tapjoy.CATapJoyManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/tapjoy/CATapJoyManager;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

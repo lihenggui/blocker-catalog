@@ -1,0 +1,864 @@
+{
+  "groups": [
+    {
+      "module": "com.mjdy.ad:base",
+      "namespace": "com.mobjump.mjadsdk",
+      "declarations": [
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mobjump.mjadsdk.AdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMAdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallJumpActivity",
+        "component:activity:com.mobjump.mjadsdk.FMWebActivity",
+        "component:provider:com.mobjump.mjadsdk.provider.MJFileProvider",
+        "component:service:com.mobjump.mjadsdk.service.SafeService"
+      ],
+      "versions": {
+        "1.8.9": "b53978dc58e9e193cae3e8aad395a07ca9446b085c4961ab0612acd7f87f6981",
+        "1.9.0": "13803523840ce21ed06558ce575f190bb62b9adeb593572931f801f6062f1337",
+        "1.9.1": "db957df4020715886e42270c1139e2fe6b31231124ace1954db9ae138ea00a69",
+        "1.9.2": "c65787586330b69b40c7f816e85234288009bf442bbfb1ec3f88d9fc28095b45",
+        "1.9.3": "cd760172c7f0f41a1628d78461b993077f0ed7fa14b8858450f774e3a0d77182",
+        "1.9.4": "64ce257fce622974db5a931e1c7d26a42562e4bfcc4e4bcf667e28ad07be60b1"
+      },
+      "behaviorByVersion": {
+        "1.8.9": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "fff015ecef26d69c4c87d12036c9dca8147d85b1fb2db7954e8e37b59cca97bb",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "29ada102fd62248815c1d701161e040e627ba851cf6cc95185cfa5230fb81c7c",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->preLoad(Lcom/mobjump/mjadsdk/bean/MJAdConfig;)V",
+                "Lcom/mobjump/mjadsdk/a;->a(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showFullScreenVideoAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/e/b$a;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->loadFullScreenAD()V"
+              ]
+            }
+          ]
+        },
+        "1.9.0": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "beb56c758cddae657352163575e8f5f7e932eec1583ac113316bfa9f74e5e6bf",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "c862d47df1bf7534ab86c6d68b8f6dc6742a3a01e20e1a3030b7b0681eca6126",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->preLoad(Lcom/mobjump/mjadsdk/bean/MJAdConfig;)V",
+                "Lcom/mobjump/mjadsdk/a;->a(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showFullScreenVideoAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/e/b$a;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->loadFullScreenAD()V"
+              ]
+            }
+          ]
+        },
+        "1.9.1": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "49976f8d218444dcd97a7fb583836fa762c1af9a9bd33aa94c9b2389e7eb0be6",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "22211e3cdcfac3702dc7157dc2d33f7b6633d28cbd1acf2709502fc7646e9a03",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->preLoad(Lcom/mobjump/mjadsdk/bean/MJAdConfig;)V",
+                "Lcom/mobjump/mjadsdk/a;->a(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showFullScreenVideoAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/e/b$a;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->loadFullScreenAD()V"
+              ]
+            }
+          ]
+        },
+        "1.9.2": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "91ccaf36b97b76eb02624f70f38402e1b7519ffbf78d74211821961b08a82106",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "8dab1039ba1f77a0f5005880be9ef46ff75d785a11f08e52d307dbaf2f2f9e01",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->preLoad(Lcom/mobjump/mjadsdk/bean/MJAdConfig;)V",
+                "Lcom/mobjump/mjadsdk/a;->a(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showFullScreenVideoAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/e/b$a;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->loadFullScreenAD()V"
+              ]
+            }
+          ]
+        },
+        "1.9.3": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "32dbb25d2ad7fd03e0199bc58adf6c974ffb3b61613731678c8c3c0688a0960d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "28fb260cacf01cc8c073556ab1d661650f8ec83a91f7e55a3aca9dfbc9b54f96",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->preLoad(Lcom/mobjump/mjadsdk/bean/MJAdConfig;)V",
+                "Lcom/mobjump/mjadsdk/a;->a(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showFullScreenVideoAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/e/b$a;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->loadFullScreenAD()V"
+              ]
+            }
+          ]
+        },
+        "1.9.4": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "32dbb25d2ad7fd03e0199bc58adf6c974ffb3b61613731678c8c3c0688a0960d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "28fb260cacf01cc8c073556ab1d661650f8ec83a91f7e55a3aca9dfbc9b54f96",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": null
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->preLoad(Lcom/mobjump/mjadsdk/bean/MJAdConfig;)V",
+                "Lcom/mobjump/mjadsdk/a;->a(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showFullScreenVideoAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/e/b$a;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->loadFullScreenAD()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.mjdy.ad:sdk",
+      "namespace": "com.mobjump.mjadsdk",
+      "declarations": [
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mobjump.mjadsdk.AdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMAdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallJumpActivity",
+        "component:activity:com.mobjump.mjadsdk.FMWebActivity",
+        "component:provider:com.mobjump.mjadsdk.provider.MJFileProvider",
+        "component:service:com.mobjump.mjadsdk.service.SafeService"
+      ],
+      "versions": {
+        "2.2.6": "20fe5c25d60985d9d27d729466175c56d86f933d683377623fb8d58f352e2cbd",
+        "2.2.6.1": "050ca0ce135010e193093b053c2246ef412c9a777d2b941a55681f8325b79cbb",
+        "2.2.6.1.db": "d0fb64de560a9dac804e9139a8a70a54cb0acce22aaecda498ff276d56306fca",
+        "2.2.7": "93fc1a0be6410c90c1833cd10427c576f6d1797cfa1f359c4b4dda01003fb4db",
+        "2.2.8": "c5e1a66213760f384ea91d6d8920f90f4fa7fef31d90fd5376ac4f1b2cfcefb2",
+        "2.2.9": "571abf872cc6b477e07379fe1b0ff4ccdf9ce44cd863148dd98b203b01fe1f6d",
+        "2.3.0": "2ac217b9098ae3ddf294116ab53c3f9b2691eadf0a2c2c0847a2421533bf7acb",
+        "2.3.0.1.db": "ec56b8667e5e9cd59837f3220c4df147a56a45830303d77faaef8050f9606831",
+        "2.3.0.db": "2a43ce4b3fd5e1be195e283ad5d552ceaed359a4e2adadc07fa295c7e187b5dd",
+        "2.3.1": "145d314db04225f990bbabb6225afc457e2e6e395f2fd06ba9e43b3f55bb161d",
+        "2.3.2": "3f2f0f5dd70db4ff882d5327f99a8f0c44790b21d0e8fe9b288e452279dd60dd",
+        "2.3.3": "07840f2ae5b1ed0b1f9797b620dbd26d4c6875555e42c1c547c95b70ee80fbd1",
+        "2.3.4": "787893d1b47a2866b73c2706406e446b1c3fcdf97d4d88b39f71138a7864ff94",
+        "2.3.5": "ee26eefc5787d8cb19a9ac0fd3b37153a9edd35edfe70711b2fc27a713a6fb23"
+      },
+      "behaviorByVersion": {
+        "2.2.6": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "7eb0d958fcf70ea33bd3cf59fcfbcc2dd00711b5b89548611911066a03439cae",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "218e3484ad15f4780efebb4f2778c495e49041498a43f3acbe5bb07e7f739bea",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "7c4965009fa98bd942f9488742b1eeb150ae76ec774bf534b4066222d89aedbf"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.6.1": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "7eb0d958fcf70ea33bd3cf59fcfbcc2dd00711b5b89548611911066a03439cae",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "218e3484ad15f4780efebb4f2778c495e49041498a43f3acbe5bb07e7f739bea",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "7c4965009fa98bd942f9488742b1eeb150ae76ec774bf534b4066222d89aedbf"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.6.1.db": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "91fa5b8a0b99268a095f428f10d4ee54d80524fe89a0780c079e7e15129246c0",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "6bd355ba1ecde790c6f6c7b38a4019cccfb0c5197e2ce0b386064806bdb7d72c",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "d507f89dfb7c2963077ce9260ecf462fb9b20420c76078add68d92e1ba6af263"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/g/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/g/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.7": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "a71f1e8b0a3a062c584ab4fa06e6737929c10de768294239fdd0894590f15a5a",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "7a92d0a9d5105a6bb88d2ad9ad74f60a7970d72adc8cf862b2aadd39791f1c8c",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "e24c646fc54da511b577db708f6769dd8b845b16fd93fa5c0437783c14b7373c"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.8": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "a7950510befe84d4f22ac26cbf97709e22b6c6e77a4654f8a51d250b717b4afc"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.9": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "a7950510befe84d4f22ac26cbf97709e22b6c6e77a4654f8a51d250b717b4afc"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.0": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "a7950510befe84d4f22ac26cbf97709e22b6c6e77a4654f8a51d250b717b4afc"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.0.1.db": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "045a00272cd09ef4ce2f4a90905682494625e78f18b947895e9112fadab35511",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "55e602f432d81d15a908cf2a43ebe9271f0b080fbf4981436d6ddda776b0d07b",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "579ab96c1116756a95bc3f6e30874d3a0a00de6dac5a9ef898e66b1764344453"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/g/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/g/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.0.db": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "ef210bce075d22c9ae927b6d05e20fa5f0f2e7a351531faabf63d389e4f405db",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "ac6bb9681888120991476be0c041f168aba7a3a416944c097896c7e33681d844",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "2eb59fc47eeaa9f34377e9826d1844a1a7ecda24b2fcc9692d3b0ae2edb62627"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/g/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/g/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.1": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "d2cb6e3e81284a76be9295923800fee7c4acb3607907542e5cc6d49b8edf7769"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.2": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "d2cb6e3e81284a76be9295923800fee7c4acb3607907542e5cc6d49b8edf7769"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.3": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "d2cb6e3e81284a76be9295923800fee7c4acb3607907542e5cc6d49b8edf7769"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.4": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "f265cfa63f6804d03f2c6ec35940509471bbe6768ae1202966059cc494a9c1be"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.5": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "eb14db7eee90bae4eae92f4a27683b95eaa6ce95e0b77e35e5d0697cbfc43b8d",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "b8f3e51e43befb40fbd6e7b62d6a38b83d06554ea0b06aede0c0b7357a449bad",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "3fe9da9f427c2f9a84acba38bc57f5325409f5d11f5ca97925dadd8ff903f5cb"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.mjdy.ad:sdk",
+      "namespace": "com.mobjump.mjadsdk",
+      "declarations": [
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mobjump/mjadsdk/bean/MJSdkConfig;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.mobjump.mjadsdk.AdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMAdActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallActivity",
+        "component:activity:com.mobjump.mjadsdk.FMInstallJumpActivity",
+        "component:activity:com.mobjump.mjadsdk.FMWebActivity",
+        "component:provider:com.mobjump.mjadsdk.provider.MJFileProvider",
+        "component:service:com.mobjump.mjadsdk.service.SafeService"
+      ],
+      "versions": {
+        "2.3.6": "654af5b3b8b22ae358d837432d91c12143eb56effdcd838255be9a2bd18e2052",
+        "2.3.6.2": "8ddb73540106ff63990a7e39aaca346169c2c7f6b11e9001549ad75d61b57e00",
+        "2.3.7": "428d6addc709c0c5f521de7bc8d7bcfde269b6752bdffbe40ef33822b19e4236",
+        "2.3.8": "e43fb4f2e35f4c236c008883bb81b4b0a34a838f21c47c6de466be25bf559f69",
+        "2.3.9": "03fb7e73347340cf04d07e6eb51d5c2fb2fc1b7684cc66aad3c6ab6be01d51a3",
+        "2.4.0": "8648324c8a8372310064a37486d7ae5cf79d2f6bb450897a33d0de2afca0c31d"
+      },
+      "behaviorByVersion": {
+        "2.3.6": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "a670cd7f4a290534636a1273373c2e6796e75e4fe6229b157194e5df8988a134",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "f29369c7290cac2c88655daa031d7c7ed02581f681b7753538c70757ffd9c577",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "a9d53328f049f72915a8f2ebd43dbe495fa113ffcae98e7ab2fbd7002ea72ad6"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.6.2": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "51c28fc8b8872d0d890fdfeef88f54ad909b83b48ce09a2dd14e11bb14890111",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "8eb767a7c7f78eb431eaeaa332bc9f08e7f7040befd28d562588c2f0b47f6468",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "f1f7f4381295e9ca5b81254faa69d05c6e7856b040bae5d71351fde780e0bd33"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotSplash;Lcom/bytedance/msdk/api/v2/ad/splash/GMSplashAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.7": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "51c28fc8b8872d0d890fdfeef88f54ad909b83b48ce09a2dd14e11bb14890111",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "8eb767a7c7f78eb431eaeaa332bc9f08e7f7040befd28d562588c2f0b47f6468",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "f3aa6ee189433f743933d7b045738121cfe1fea27c134da39b23b1afc74ce144"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+              ]
+            }
+          ]
+        },
+        "2.3.8": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "51c28fc8b8872d0d890fdfeef88f54ad909b83b48ce09a2dd14e11bb14890111",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "8eb767a7c7f78eb431eaeaa332bc9f08e7f7040befd28d562588c2f0b47f6468",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "f3aa6ee189433f743933d7b045738121cfe1fea27c134da39b23b1afc74ce144"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+              ]
+            }
+          ]
+        },
+        "2.3.9": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "5e194125180636872fe41a902c6dfafb7ba884f6cdab842a34d82729393f4c64",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "ef071235ed9dbecb27e68b5be14ed68ab9acb24fb543c5d1d318db526f15136a",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "229c9a4d2643e800e051e487e7d57baa474a74415413b77ff35788ced801e338"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+              ]
+            }
+          ]
+        },
+        "2.4.0": {
+          "classes": {
+            "com.mobjump.mjadsdk.MJAd": "5e194125180636872fe41a902c6dfafb7ba884f6cdab842a34d82729393f4c64",
+            "com.mobjump.mjadsdk.adapters.GDTAdapter": "ef071235ed9dbecb27e68b5be14ed68ab9acb24fb543c5d1d318db526f15136a",
+            "com.mobjump.mjadsdk.adapters.MBAdapter": "7a6c4a14af909a722e529afce3c7abc40d21a4a6fcff1ec899507085e92594ef"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/MJAd;->showAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+                "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/GDTAdapter;->showBannerAdTemplate(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/qq/e/ads/banner2/UnifiedBannerView;->loadAD()V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/mobjump/mjadsdk/adapters/MBAdapter;->showSplashAd(Lcom/mobjump/mjadsdk/f/b;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.mjdy.ad:sdk_core",
+      "namespace": "com.mobjump.mjadsdk",
+      "declarations": [
+        "class:com.mobjump.mjadsdk.MJAd",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Lcom/mobjump/mjadsdk/bean/MJSdkConfig;)V",
+        "method:Lcom/mobjump/mjadsdk/MJAd;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mobjump.mjadsdk.MJAd": "ca7b41727c6c1b43c56d2d66b4d1e65e2027768b7bfd96759440f9e2ed481aeb",
+          "com.mobjump.mjadsdk.adapters.GDTAdapter": null,
+          "com.mobjump.mjadsdk.adapters.MBAdapter": null
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mobjump/mjadsdk/MJAd;->loadAd(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V",
+              "Lcom/mobjump/mjadsdk/a;->b(Lcom/mobjump/mjadsdk/bean/MJAdConfig;Lcom/mobjump/mjadsdk/adline/interfaces/MJAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.3.6": "c3b7b692e17d5062b06137ae0781d34675e7914f88c3b3ea40093246a5a83e4a"
+      }
+    }
+  ]
+}

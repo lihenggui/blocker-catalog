@@ -1,0 +1,36 @@
+id: com.tencent.testaar.huawei
+name: Tencent Push Service Huawei
+category: push-notifications
+website: https://github.com/tencentyun/TIMSDK
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Cloud Chat (TIMPush) vendor push adapter routing offline notifications via Huawei
+      HMS Push.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯云即时通信（TIMPush）厂商推送适配器，用于通过华为 HMS 推送通道下发离线通知。
+components:
+  com.tencent.timpush.huawei.HUAWEIHmsMessageService: null
+  com.tencent.timpush.huawei.TIMHuaWeiService: null
+variants:
+  api-7918bbe08d:
+    sources:
+      com.tencent.testaar:huawei:
+      - 1.1.0
+    allOf:
+    - class:com.tencent.timpush.huawei.TIMHuaWeiService
+  api-c7e927834b:
+    sources:
+      com.tencent.testaar:huawei:
+      - 1.0.1
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.1.1
+      - 1.1.2
+      - 1.2.0
+      - 1.2.1
+    allOf:
+    - class:com.tencent.timpush.huawei.TIMPushErrorBean

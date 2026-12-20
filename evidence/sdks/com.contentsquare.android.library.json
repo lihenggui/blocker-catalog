@@ -1,0 +1,354 @@
+{
+  "groups": [
+    {
+      "module": "com.contentsquare.android:library",
+      "namespace": "com.contentsquare.android",
+      "declarations": [
+        "class:com.contentsquare.android.Contentsquare",
+        "method:Lcom/contentsquare/android/Contentsquare;->start(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.SettingsActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.tutorial.ClientModeTutorialActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.deeplink.DeepLinkActivity",
+        "component:provider:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.DebugLogProvider",
+        "component:provider:com.contentsquare.android.internal.features.initialize.AutoStart",
+        "component:service:com.contentsquare.android.analytics.internal.features.clientmode.ui.overlay.OverlayService"
+      ],
+      "versions": {
+        "4.38.1": "0943141647b3022771f16a5d01773a9d2693f22e49043aca210610c03bab3452",
+        "4.43.3": "90bacdc3d784027bf39b8800e8c25cd237ce7dc0cc931f37fc2d61d8e1f33238"
+      },
+      "behaviorByVersion": {
+        "4.38.1": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": null
+          },
+          "paths": []
+        },
+        "4.43.3": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "250c6a8f12805674a0ef1abc3ca04fb1673069745c046db2fad48d5da01e229a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.contentsquare.android:library",
+      "namespace": "com.contentsquare.android",
+      "declarations": [
+        "class:com.contentsquare.android.Contentsquare",
+        "method:Lcom/contentsquare/android/Contentsquare;->start(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.SettingsActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.clientmode.ui.tutorial.ClientModeTutorialActivity",
+        "component:activity:com.contentsquare.android.analytics.internal.features.deeplink.DeepLinkActivity",
+        "component:provider:com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.DebugLogProvider",
+        "component:service:com.contentsquare.android.analytics.internal.features.clientmode.ui.overlay.OverlayService"
+      ],
+      "versions": {
+        "4.43.4": "160f0d1bdb74291a1c4e2991526c6fe74df50301a05d35ef4637e17de7192bb4",
+        "4.43.5": "97dead836e7ba1627ca4ca70c590c8af9f56fdcef74b3a319923bcbe0d2f4368",
+        "4.43.6": "880d30bde9cce57132e22383f2b048d548a7543b3d59e24ef3689b16d74a7b1d",
+        "4.43.7": "db3e9a3555dfc22881124ea3e3cf589bc01a59a029492d2c3f148052ff94fc38",
+        "4.43.8": "552b19795ddc9d5208c4e8098b51927d1c44fd68a2f59bb580bf2ce363b50195",
+        "4.44.0": "add219f96e942a10cb0241d72660b50ce1a83dea9b81f12cb0d9ca97e2a6d320",
+        "4.44.1": "aa392480dd40a3d0e1d38819e8647c4f0f5205b429ce55be37c67a7eaf7a7536",
+        "4.44.2": "5ee2a78cb2b57d8fdfa84bcb918054f4f4c74d7296f160b6ba09f38dba92579c",
+        "4.50.0": "80d590fe1f4bbf47ffc1c7c98fc1fb436f86793d9f37a061d5d37e1c0afc8367",
+        "4.51.0": "7c9bfcea9b4254f58190e952ecea87a195a683fd64da45e1b078814637ef79f9",
+        "4.51.1": "c95873f41d78a62f7601ec4500a97a1914b723da9c012c39f6fc6849f16b3bb3",
+        "4.51.2": "66f6b5f0396ddf289b02ba35fe036eb45f375a290e797daec1c9d7cafe4ced9e",
+        "4.52.0": "837de103880246c42461bb6c48292b13c90121b803f2e4a321cccf84a4bb929f",
+        "4.52.1": "819040bd7f6300d336e69d7579d9309e100104bffc1cc4d0b06e4be4340f7f79",
+        "4.52.2": "c1a6ba07181dd55cc333bcd52ee8f3cc65e4e09737268832489d62fac1541dda",
+        "4.52.3": "ea6011db63e47fdcf4052fdf1ccccc99856921a36f617e443706bb201b2ac011",
+        "4.52.4": "37aea7b04f22b5535ef86a52ecf65c254fa3f65b3324035eb94b98fc2493b4d5",
+        "4.52.5": "9226d8ae2e2f3e17e815e5bda69a317434f24f7917e96968affffd44a83bac41",
+        "4.53.0": "156974e1d3c084cbdb37eba3d0ac474c2334ba4226684aecc84d95211e87ea97"
+      },
+      "behaviorByVersion": {
+        "4.43.4": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "5660d1cde7a785ab5acfd8953bb47d5cc512247565e60517d5ee81b4018d0d52"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.43.5": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "5660d1cde7a785ab5acfd8953bb47d5cc512247565e60517d5ee81b4018d0d52"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.43.6": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "ed1f715f96a32eab44c8a66434a6fd0c1fa623217ef92f00977b4758c8974210"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.43.7": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "35d9facb4a95e186671c7e91f683efa78393c1bc81d66cb1b4b9bc7a30b3094f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.43.8": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "35d9facb4a95e186671c7e91f683efa78393c1bc81d66cb1b4b9bc7a30b3094f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.44.0": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "0f3723c361e31526453ec63c7ee6a8803acad7708ddc257f2be654637994e343"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.44.1": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "0f3723c361e31526453ec63c7ee6a8803acad7708ddc257f2be654637994e343"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.44.2": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "eae4d1494f36e978f043e068175d78ce3114d8fa924b88f2e0e2c9794782ef3c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->attemptToConsumePaEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackInteraction(ILjava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "4.50.0": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "7cb133b3fd5cee29e0fa6c5aed8053c8da7be51722fa9f3f8b2d3deb7b95ad57"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.51.0": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "9d7848ab461aedbc0850d1c6478e2eb6a8656208cdc14969e653a9a2845c7f28"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.51.1": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "744d0359a01d9a943e4f60b154b8c580f7b401f89fca149e10048eb36fc044d0"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.51.2": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "b8a5a0cb596c60204dfe9c2020dea3c1b415bec580a837b3104b63afd3ddadcc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.52.0": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "867e5813ad45eeb8e8967e21a09afefce52614377d1f978dc87021659623cb6f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.52.1": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "add416ade6d96393ab67b938d33c5b34e9d0ab9705da64c13fb62733a1e2a8b4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.52.2": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "4df3835bb63a7f80cae06fed49749602a843821847b7650bb6298c77427a4f29"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.52.3": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "d09cc4307892a19331a415028ee573c85ea7943195f37ee01c318ece7d2b43b6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.52.4": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "a6091c6dc1f3ab0823936206d174bb3859327637375f5cbc1f59801070cc1470"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.52.5": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "a6091c6dc1f3ab0823936206d174bb3859327637375f5cbc1f59801070cc1470"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "4.53.0": {
+          "classes": {
+            "com.contentsquare.android.api.csq.PaWebViewEventProcessor": "dab735350917f9739cf31a492413116e0074b533eca104b96f8cb414e0ea9c46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/contentsquare/android/api/csq/PaWebViewEventProcessor;->handleCustomEvent(Lorg/json/JSONObject;)Z",
+                "Lcom/contentsquare/android/api/csq/CsqWebViewApi;->trackCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

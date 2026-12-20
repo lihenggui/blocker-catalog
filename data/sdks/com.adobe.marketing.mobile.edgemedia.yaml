@@ -1,0 +1,30 @@
+id: com.adobe.marketing.mobile.edgemedia
+name: Adobe Experience Platform Edge Media
+category: analytics
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Experience Platform Edge Media extension streaming media playback analytics over
+      the Edge Network.
+  zh-CN:
+    company: Adobe
+    description: Adobe Experience Platform Edge Media 扩展，用于通过 Edge Network 上报音视频播放分析数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.edge.media.internal.MediaExtension
+v2RuleId: 247
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:edgemedia:
+      - 2.0.0
+      - 3.0.0
+      - 3.0.1
+    allOf:
+    - class:com.adobe.marketing.mobile.edge.media.MediaTracker
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/edge/media/internal/MediaExtension;->onRegistered()V

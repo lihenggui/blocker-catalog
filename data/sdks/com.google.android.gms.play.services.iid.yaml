@@ -1,0 +1,20 @@
+id: com.google.android.gms.play.services.iid
+name: Google Instance ID
+category: push-notifications
+icon: icon/google.svg
+website: https://developers.google.com/instance-id
+i18n:
+  en:
+    company: Google
+    description: Legacy Google Play services Instance ID library providing unique app instance identifiers
+      and security tokens.
+  zh-CN:
+    company: 谷歌
+    description: 旧版 Google Play 服务实例 ID（Instance ID）库，用于生成应用实例唯一标识与安全令牌。
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-iid:
+      - 17.0.0
+    allOf:
+    - class:com.google.android.gms.iid.InstanceID

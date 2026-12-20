@@ -1,0 +1,50 @@
+id: co.adcel.ads.inhouse
+name: AdCel In-House Ads
+category: advertising
+website: https://adcel.co
+i18n:
+  en:
+    company: AdCel
+    description: AdCel in-house ads module for serving publisher-owned house ads and cross-promotion creatives.
+  zh-CN:
+    company: AdCel
+    description: AdCel 自有广告模块，用于在应用内投放开发者自有推广与交叉推广广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:co.adcel.ads.interstitialads.ProviderInHouse
+- kind: ad-serving
+  allOf:
+  - class:co.adcel.ads.mediation.interstitialads.ProviderInHouse
+additionalPackages:
+- co.adcel.ads.interstitialads
+- co.adcel.ads.mediation.interstitialads
+components:
+  co.adcel.ads.inhouse.InHouseActivity: null
+  co.adcel.ads.inhouse.provider.AdCelProvider: null
+  co.adcel.ads.inhouse.provider.Provider: null
+  co.adcel.ads.inhouse.receiver.InstallTrackerReceiver: null
+variants:
+  adcel-in-house:
+    sources:
+      co.adcel.android:adcel-ads-inhouse:
+      - 2.0.0
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+    allOf:
+    - class:co.adcel.ads.inhouse.AdCelInHouse
+    - class:co.adcel.ads.inhouse.InHouseAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/inhouse/AdCelInHouse;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+  in-house:
+    sources:
+      co.adcel.android:ads-inhouse:
+      - 2.1.5
+    allOf:
+    - class:co.adcel.ads.inhouse.InHouse
+    - class:co.adcel.ads.inhouse.InHouseAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/adcel/ads/inhouse/InHouse;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V

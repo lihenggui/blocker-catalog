@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "module": "io.github.sambatech:player_sdk_android",
+      "namespace": "com.sambatech.player",
+      "declarations": [
+        "class:com.sambatech.player.SambaApi",
+        "instance:Lcom/sambatech/player/offline/SambaDownloadManager;->init(Landroid/app/Application;)V"
+      ],
+      "components": [
+        "component:service:com.sambatech.player.offline.SambaDownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sambatech.player.plugins.TrackingLive$SttmLive": "26da527eef8668f4ca0cc8019e8cd0256b2b4c35e2d99c7ce813e0ee359c3263"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sambatech/player/plugins/TrackingLive$SttmLive;->trackPlayEvent()V",
+              "Lcom/sambatech/player/plugins/TrackingLive$SttmLive;->sendEvents([Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.14.7": "25f82b59aef1901c6ec125ba3703065434e06ca9e347d12addaf8d3f498e224a",
+        "0.14.8": "bcf260ae8ce900f28a7412a5ec824a80f1c258c8b53014f76c464e8ea1751f2d",
+        "0.14.9": "8d0df162effc6e6c9d097e55e38ec4df183194efe803e003caa4bc0c9cd3ce41",
+        "0.15.0": "ff5ca01702eaff2b50e26ac497681dbeda5c28f342133d844969c1b625a717f5"
+      }
+    }
+  ]
+}

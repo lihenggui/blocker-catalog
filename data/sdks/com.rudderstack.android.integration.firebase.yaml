@@ -1,0 +1,26 @@
+id: com.rudderstack.android.integration.firebase
+name: RudderStack Firebase Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-firebase-android
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's Native SDK Integration support for Firebase.
+  zh-CN:
+    company: RudderStack
+    description: RudderStack 对 Firebase 原生 SDK 的集成支持。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:firebase:
+      - 3.3.0
+    allOf:
+    - class:com.rudderstack.android.integration.firebase.FirebaseIntegrationFactory

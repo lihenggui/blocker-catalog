@@ -1,0 +1,30 @@
+id: com.consoliads.inmobi.mediation
+name: ConsoliAds InMobi Mediation
+category: ad-mediation
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.inmobi.CAInmobiBannerAd$1
+variants:
+  standard:
+    sources:
+      com.consoliads:InMobiSDK-mediation:
+      - v9.2.1
+      com.consoliads:inmobi-mediation:
+      - 10.0.8_v13_1.0
+      - v10.0.8-1.0
+      - v9.2.1-1.0
+      - v9.2.1-1.1
+    allOf:
+    - class:com.consoliads.mediation.inmobi.CAInmobi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/inmobi/CAInmobi;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;Lcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

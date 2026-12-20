@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:inmobi-adapter",
+      "namespace": "com.ironsource.adapters.inmobi",
+      "declarations": [
+        "class:com.ironsource.adapters.inmobi.InMobiAdapter",
+        "instance:Lcom/ironsource/adapters/inmobi/InMobiAdapter;->initSDK(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.inmobi.banner.InMobiBannerAdapter": "ebe2ae748d57573fff48edea381478f7713f80ee18627dd9abb881307a975ce1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/inmobi/banner/InMobiBannerAdapter;->loadBannerForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+              "Lcom/ironsource/adapters/inmobi/banner/InMobiBannerAdapter;->loadBannerInternal(Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.30": "d8f3c890045c3ba728721886c7824dc3c0711ede58f3e89fe1df83bc752f9677"
+      }
+    }
+  ]
+}

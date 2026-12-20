@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.integration.kotlin:facebook",
+      "namespace": "com.rudderstack.integration.kotlin.facebook",
+      "declarations": [
+        "class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration",
+        "instance:Lcom/rudderstack/integration/kotlin/facebook/FacebookIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.integration.kotlin.facebook.FacebookIntegration": "91d0ef3a9d64eb756923dd7e4614d650a75254b54a8484918eea82a9bf6622b9"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/facebook/FacebookIntegration;->identify(Lcom/rudderstack/sdk/kotlin/core/internals/models/IdentifyEvent;)V",
+              "Lcom/facebook/appevents/AppEventsLogger$Companion;->setUserData(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/integration/kotlin/facebook/FacebookIntegration;->track(Lcom/rudderstack/sdk/kotlin/core/internals/models/TrackEvent;)V",
+              "Lcom/facebook/appevents/AppEventsLogger;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "ece3580c2460dfb699b9b3f387a5425cc8ddecc054f7de01f1188fb6b27fb144"
+      }
+    }
+  ]
+}

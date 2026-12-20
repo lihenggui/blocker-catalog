@@ -1,0 +1,20 @@
+id: io.userfeeds.ads.sdk.analytics.firebase
+name: Userfeeds Firebase Analytics
+category: analytics
+website: https://github.com/Userfeeds/android-ads-sdk
+i18n:
+  en:
+    description: Userfeeds Android Ads SDK
+  zh-CN:
+    description: Userfeeds Android 广告 SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.userfeeds.ads.sdk.analytics.firebase.FirebaseAnalyticsEventLogger
+variants:
+  standard:
+    sources:
+      io.userfeeds.ads.sdk:analytics-firebase:
+      - 0.0.8
+    allOf:
+    - class:io.userfeeds.ads.sdk.analytics.firebase.FirebaseAnalyticsEventLogger

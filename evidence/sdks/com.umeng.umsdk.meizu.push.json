@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.umeng.umsdk:meizu-push",
+      "namespace": "com.meizu.cloud.pushinternal",
+      "declarations": [
+        "class:com.meizu.cloud.pushinternal.DebugLogger"
+      ],
+      "versions": {
+        "3.8.7": "693dd1cf2c6b9863387291dddd9b0eba40f89b149e6c263ba2d382125e9cca22",
+        "4.0.2": "af37f7da842c8831a4ba40d0b6f9dcbf74d4f618b4344e3fab097a22606d3d94",
+        "4.0.7": "1d64eabdf3e0bf73934acebd0278b351d68cc95a5f73e143883fdd663bc38525",
+        "4.1.4": "14ccae11409f06ed907ab9613ce8ff66ad2351c26a440817c737e43a56ca19ce",
+        "4.2.3": "18c543d3674757bcf15739df7f4be0670e6650d5016da50dc8def2ffdc698190"
+      }
+    },
+    {
+      "module": "com.umeng.umsdk:meizu-push",
+      "namespace": "com.meizu.cloud.pushinternal",
+      "declarations": [
+        "class:com.meizu.cloud.pushinternal.DebugLogger",
+        "method:Lcom/meizu/cloud/pushsdk/PushManager;->register(Landroid/content/Context;)V",
+        "method:Lcom/meizu/cloud/pushsdk/PushManager;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:receiver:com.meizu.cloud.pushsdk.MzPushSystemReceiver",
+        "component:service:com.meizu.cloud.pushsdk.NotificationService"
+      ],
+      "versions": {
+        "4.2.7": "91d4920acc01edfdfb047d75ad731d8fe8aff4b72cc9036b56cf3e1d2b063937"
+      }
+    }
+  ]
+}

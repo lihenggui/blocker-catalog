@@ -1,0 +1,41 @@
+id: com.umeng.umsdk.meizu.push
+name: Meizu Push SDK
+category: push-notifications
+icon: icon/meizu.svg
+website: https://github.com/umeng/MultiFunctionAndroidDemo
+i18n:
+  en:
+    company: Meizu
+    description: Meizu Flyme Push SDK redistributed by Umeng+ for U-Push vendor channel delivery on Meizu
+      devices.
+  zh-CN:
+    company: 魅族
+    description: 由友盟+分发的魅族推送 SDK，用于魅族设备上的 U-Push 厂商通道消息下发。
+additionalPackages:
+- com.meizu.cloud.pushsdk
+components:
+  com.meizu.cloud.pushsdk.MzPushSystemReceiver: null
+  com.meizu.cloud.pushsdk.NotificationService: null
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:meizu-push:
+      - 4.2.7
+    allOf:
+    - class:com.meizu.cloud.pushinternal.DebugLogger
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/meizu/cloud/pushsdk/PushManager;->register(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/meizu/cloud/pushsdk/PushManager;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.umeng.umsdk:meizu-push:
+      - 3.8.7
+      - 4.0.2
+      - 4.0.7
+      - 4.1.4
+      - 4.2.3
+      - 4.2.7
+    allOf:
+    - class:com.meizu.cloud.pushinternal.DebugLogger

@@ -1,0 +1,26 @@
+id: io.github.bayescom.advance.bd
+name: Advance Baidu Adapter
+category: advertising
+website: https://github.com/bayescom/EasyAds-Android
+i18n:
+  en:
+    company: Bayescom
+    description: Baidu Union (Baiqingteng) ad network adapter for the Bayescom Advance Android mediation
+      SDK.
+  zh-CN:
+    company: 倍业科技
+    description: 倍业科技 Advance Android 聚合广告 SDK 的百度百青藤广告渠道适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.advance.supplier.baidu.BDNativeExpressAdapter
+variants:
+  standard:
+    sources:
+      io.github.bayescom:advance-bd:
+      - 5.1.6_9391_core
+    allOf:
+    - class:com.advance.supplier.baidu.AdvanceBDManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/advance/supplier/baidu/BDUtil;->initBDAccount(Lcom/advance/BaseParallelAdapter;)V

@@ -1,0 +1,18 @@
+id: io.adquiz.android.sdk
+name: AdQuiz
+category: advertising
+website: https://adquiz.io
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.adquiz.android.adUnit.rewarded.RewardedQuiz
+variants:
+  standard:
+    sources:
+      io.adquiz.android:sdk:
+      - 1.0.3
+    allOf:
+    - class:io.adquiz.android.AdQuiz
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/adquiz/android/AdQuiz;->initialize(Landroid/content/Context;Ljava/lang/String;)V

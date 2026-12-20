@@ -1,0 +1,27 @@
+id: io.appmetrica.analytics.analytics.ad.revenue.ironsource.v7
+name: AppMetrica ironSource Ad Revenue
+category: analytics
+icon: icon/appmetrica.svg
+website: https://appmetrica.yandex.com
+i18n:
+  en:
+    company: Yandex
+    description: AppMetrica module automatically collecting impression-level ad revenue data from ironSource.
+  zh-CN:
+    company: Yandex
+    description: AppMetrica 广告收益采集模块，用于自动上报来自 ironSource 的展示级广告收益。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:io.appmetrica.analytics.adrevenue.ironsource.v7.impl.c
+v2RuleId: 161
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics-ad-revenue-ironsource-v7:
+      - 7.8.0
+    allOf:
+    - class:io.appmetrica.analytics.adrevenue.ironsource.v7.internal.IronSourceClientModuleEntryPoint
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/appmetrica/analytics/adrevenue/ironsource/v7/internal/IronSourceClientModuleEntryPoint;->onActivated()V

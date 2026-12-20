@@ -1,0 +1,29 @@
+id: split.rum
+name: Split Android RUM Agent
+category: performance-monitoring
+v2RuleId: 359
+components:
+  io.split.android.rum.SplitAppStartProvider: null
+variants:
+  standard:
+    sources:
+      io.split.client:android-rum-agent:
+      - 0.1.0
+      - 0.1.0-rc1
+      - 0.1.1
+      - 0.1.1-rc1
+      - 0.2.0
+      - 0.2.0-rc1
+      - 0.2.1
+      - 0.2.2-rc1
+      - 0.3.0
+      - 0.4.0
+      - 0.4.0-rc1
+      - 0.4.1
+    allOf:
+    - class:io.split.android.rum.SplitRumAgent
+    - class:io.split.android.rum.SplitRumConfiguration
+    - class:io.split.android.rum.anr.ANRCapture
+    initialization:
+    - route: automatic
+      entryPoint: initializer:io.split.android.rum.SplitAgentInitializer

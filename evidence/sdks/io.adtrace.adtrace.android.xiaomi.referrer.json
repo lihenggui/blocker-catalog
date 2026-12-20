@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "io.adtrace:adtrace-android-xiaomi-referrer",
+      "namespace": "io.adtrace.sdk.xiaomi",
+      "declarations": [
+        "class:io.adtrace.sdk.xiaomi.AdTraceXiaomiReferrer"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.xiaomi.Util": "a2cfb7fa54e7e52564087c4e101de8b6c923b5681dabf33222af1d71e0c3d6c6",
+          "io.adtrace.sdk.xiaomi.XiaomiReferrerClient": "9ff08183f01cf8a3c26df9ac86ba7f777b85753d4daf08f9a2b77d3b3e3f53ee"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/xiaomi/Util;->getXiaomiInstallReferrerDetails(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Lio/adtrace/sdk/xiaomi/XiaomiReferrerClient;->getReferrer(Landroid/content/Context;Lio/adtrace/sdk/ILogger;J)Lcom/miui/referrer/api/GetAppsReferrerDetails;",
+              "Lcom/miui/referrer/api/GetAppsReferrerClient;->startConnection(Lcom/miui/referrer/api/GetAppsReferrerStateListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.5.0": "913c4ab22edf4900ff4c09d149cbf3ffcc642d190d391fc376739e0b0e649f7c"
+      }
+    },
+    {
+      "module": "io.adtrace:android-sdk-plugin-xiaomi",
+      "namespace": "io.adtrace.sdk.xiaomi",
+      "declarations": [
+        "class:io.adtrace.sdk.xiaomi.AdTraceXiaomiReferrer"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.xiaomi.Util": "a2cfb7fa54e7e52564087c4e101de8b6c923b5681dabf33222af1d71e0c3d6c6",
+          "io.adtrace.sdk.xiaomi.XiaomiReferrerClient": "9ff08183f01cf8a3c26df9ac86ba7f777b85753d4daf08f9a2b77d3b3e3f53ee"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/xiaomi/Util;->getXiaomiInstallReferrerDetails(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Lio/adtrace/sdk/xiaomi/XiaomiReferrerClient;->getReferrer(Landroid/content/Context;Lio/adtrace/sdk/ILogger;J)Lcom/miui/referrer/api/GetAppsReferrerDetails;",
+              "Lcom/miui/referrer/api/GetAppsReferrerClient;->startConnection(Lcom/miui/referrer/api/GetAppsReferrerStateListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.1": "913c4ab22edf4900ff4c09d149cbf3ffcc642d190d391fc376739e0b0e649f7c"
+      }
+    }
+  ]
+}

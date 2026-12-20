@@ -1,0 +1,20 @@
+id: io.aicactus.adsnetwork
+name: AICactus Ads Network
+category: ads
+website: http://aicactus.io
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.aicactus.adsnetwork.ads.AdViewController
+variants:
+  standard:
+    sources:
+      io.aicactus:adsnetwork:
+      - 1.1.0-alpha02
+    allOf:
+    - class:io.aicactus.adsnetwork.ads.AdLoader
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/aicactus/adsnetwork/internal/AicactusAdsNetwork$Companion;->setup(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lio/aicactus/adsnetwork/internal/AicactusAdsNetwork$Companion;->setup(Landroid/content/Context;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

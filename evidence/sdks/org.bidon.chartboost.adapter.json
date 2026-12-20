@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:chartboost-adapter",
+      "namespace": "org.bidon.chartboost",
+      "declarations": [
+        "class:org.bidon.chartboost.ChartboostAdapter",
+        "instance:Lorg/bidon/chartboost/ChartboostAdapter;->init(Landroid/content/Context;Lorg/bidon/chartboost/ChartboostParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.chartboost.impl.ChartboostBannerImpl": "9fd4887c0f77d6dc678252260786485526ab62e3c6c1cff2c261fc498c2be854"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/chartboost/impl/ChartboostBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.14.1.0": "a08ca227ff69cec8fa026e1164cbe077e3ed4603fc48eb33d36706c013618481"
+      }
+    }
+  ]
+}

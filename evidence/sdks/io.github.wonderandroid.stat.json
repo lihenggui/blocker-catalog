@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "io.github.wonderandroid:stat",
+      "namespace": "com.wonder.stat",
+      "declarations": [
+        "class:com.wonder.stat.StatSdk",
+        "method:Lcom/wonder/stat/StatSdk;->init(Landroid/content/Context;)V",
+        "method:Lcom/wonder/stat/StatSdk;->init(Landroid/content/Context;I)V",
+        "method:Lcom/wonder/stat/StatSdk;->preInit(Landroid/content/Context;)V",
+        "method:Lcom/wonder/stat/StatSdk;->preInit(Landroid/content/Context;I)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.wonder.stat.core.StatAgent": "161d4fdc680556273bc2d5833fd5453f4fe1363e617ad6fac01c8ac415cfc4e9"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/wonder/stat/core/StatAgent;->storeUserActionEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/LinkedHashMap;)V",
+              "Lcom/wonder/stat/db/database/DataAccess;->insertEvent(Lcom/wonder/stat/core/data/bean/Event;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.3.6": "75d0f101258ed02af4c361e419282f5e81017c9ac20f083d635cd96d084e2c3c"
+      }
+    }
+  ]
+}

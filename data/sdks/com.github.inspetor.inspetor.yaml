@@ -1,0 +1,59 @@
+id: com.github.inspetor.inspetor
+name: Inspetor
+category: developer-tools
+website: https://github.com/inspetor/inspetor-android
+i18n:
+  en:
+    description: Inspetor is an antifraud library that works tracking events from applications.
+  zh-CN:
+    description: Inspetor 是一个通过追踪应用事件来发挥作用的反欺诈库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.inspetor.InspetorResource
+components:
+  com.inspetor.InspetorProvider: null
+variants:
+  api-a3fbf01390:
+    sources:
+      com.useinspetor:inspetor:
+      - 1.0.1
+    allOf:
+    - class:com.inspetor.InspetorClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorClient;->setup(Ljava/lang/String;Z)V
+  standard:
+    sources:
+      com.github.inspetor:inspetor:
+      - 1.0.0
+      - 1.0.2
+      - 1.0.3
+      - 1.2.0
+    allOf:
+    - class:com.inspetor.InspetorConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorClient;->collect(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorResource;->setContext(Landroid/content/Context;)V
+  standard-45f8b674bf:
+    sources:
+      com.github.inspetor:inspetor:
+      - 1.4.6-beta
+    allOf:
+    - class:com.inspetor.InspetorConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorClient;->setup(Ljava/lang/String;Ljava/lang/String;ZZ)V
+  standard-6c7ea0f00a:
+    sources:
+      com.github.inspetor:inspetor:
+      - 0.0.1
+      - 0.0.2
+      - 0.0.3
+    allOf:
+    - class:com.inspetor.InspetorConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/inspetor/InspetorResource;->setContext(Landroid/content/Context;)V

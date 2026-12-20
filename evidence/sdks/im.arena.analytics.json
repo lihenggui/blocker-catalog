@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "im.arena:analytics",
+      "namespace": "im.arena.analytics",
+      "declarations": [
+        "class:im.arena.analytics.Analytics",
+        "instance:Lim/arena/analytics/Analytics$Companion;->configure(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "im.arena.analytics.Analytics": "d5625063b8ff828208ef7da466209170f2f37149a4c55dc8240d707823c035f3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lim/arena/analytics/Analytics;->dispatch$analytics_release()V",
+              "Lim/arena/analytics/repository/AnalyticsRepository;->send(Lim/arena/analytics/model/AnalyticsEvent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.21.1": "9dd733ef18af78b3d15a0804e1fdc92a615c55f44ebd5359eb05340e3e4bd3c9"
+      }
+    }
+  ]
+}

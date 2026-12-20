@@ -1,0 +1,45 @@
+id: com.ortto.androidsdk
+name: Ortto
+category: marketing
+website: https://github.com/autopilot3/ap3-push-android-sdk
+i18n:
+  en:
+    company: Ortto
+    description: Ortto (formerly Autopilot) Android SDK for customer journey tracking, push notifications,
+      and in-app messaging.
+  zh-CN:
+    company: Ortto
+    description: Ortto（原 Autopilot）Android SDK，用于客户旅程事件追踪、推送通知与应用内消息触达。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ortto.messaging.Ortto
+components:
+  com.ortto.messaging.FirebaseMessageReceiver: null
+  com.ortto.messaging.IntentPushReceiver: null
+variants:
+  standard:
+    sources:
+      com.ortto:androidsdk:
+      - 0.0.0
+      - 0.0.1
+      - 0.0.2
+      - 1.5.0
+      - 1.5.1
+      - 1.6.3
+      - 1.6.4
+      - 1.6.5
+      - 1.6.6
+      - 1.7.0
+      - 1.8.1
+      - 1.8.2
+      - 1.8.3
+      - 1.8.4
+      - 1.8.5
+      - 1.8.6
+      - 1.8.7
+    allOf:
+    - class:com.ortto.messaging.Ortto
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ortto/messaging/Ortto;->init(Lcom/ortto/messaging/OrttoConfig;Landroid/app/Application;)V

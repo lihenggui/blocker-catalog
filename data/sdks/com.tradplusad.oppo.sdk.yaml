@@ -1,0 +1,46 @@
+id: com.tradplusad.oppo.sdk
+name: OPPO Ads
+category: advertising
+icon: icon/oppo.svg
+website: https://open.oppomobile.com
+i18n:
+  en:
+    company: OPPO
+    description: OPPO mobile advertising SDK for serving splash, banner, native, interstitial, and rewarded
+      ads on Android.
+  zh-CN:
+    company: OPPO
+    description: OPPO 移动广告联盟 SDK，用于在 Android 应用中投放开屏、横幅、信息流、插屏与激励视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.heytap.msp.mobad.api.ad.BannerAd
+components:
+  com.heytap.msp.mobad.api.GDTFileProvider: null
+  com.heytap.msp.mobad.api.MobFileProvider: null
+variants:
+  standard:
+    sources:
+      com.heytap.ad:mobad:
+      - 4.2.2.000
+      com.tradplusad:oppo-sdk:
+      - 6.9.1
+      - 7.4.0
+      - 7.7.2
+      com.yodo1.mas.plugin:oppo-ad:
+      - 5.6.0
+      com.yodo1.plugin.oppo:oppo-ad:
+      - 5.6.0
+      - 7.7.2
+      - 7.9.2
+    allOf:
+    - class:com.heytap.msp.mobad.api.MobAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heytap/msp/mobad/api/InitParams;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heytap/msp/mobad/api/InitParams;Lcom/heytap/msp/mobad/api/listener/IInitListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/heytap/msp/mobad/api/MobAdManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/heytap/msp/mobad/api/listener/IInitListener;)V

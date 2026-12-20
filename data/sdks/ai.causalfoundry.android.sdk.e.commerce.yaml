@@ -1,0 +1,21 @@
+id: ai.causalfoundry.android.sdk.e.commerce
+name: CausalFoundry E-commerce Analytics
+category: analytics
+icon: icon/causalfoundry.svg
+website: https://github.com/causalfoundry/android-sdk
+i18n:
+  en:
+    description: Causal Foundry Android SDK for tracking E-commerce related activites in an app.
+  zh-CN:
+    description: Causal Foundry Android SDK，用于跟踪应用中的电子商务相关活动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.causalfoundry.android.sdk.e_commerce.CFEComEvent
+variants:
+  standard:
+    sources:
+      ai.causalfoundry.android.sdk:e_commerce:
+      - 1.2.3
+    allOf:
+    - class:ai.causalfoundry.android.sdk.e_commerce.catalog.CfEComCatalog

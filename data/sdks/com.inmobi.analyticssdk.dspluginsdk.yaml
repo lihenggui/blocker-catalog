@@ -1,0 +1,29 @@
+id: com.inmobi.analyticssdk.dspluginsdk
+name: InMobi Data Store Plugin
+category: analytics
+icon: icon/inmobi.svg
+i18n:
+  en:
+    company: InMobi
+    description: Swish Analytics SDK
+  zh-CN:
+    company: InMobi
+    description: Swish Analytics 统计分析 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.swish.dspluginsdk.DataStorePlugin
+  - class:com.swish.dspluginsdk.DataStoreSync
+  - class:com.swish.dspluginsdk.network.DataStoreRequestManager
+components:
+  com.swish.dspluginsdk.schedule.DsScheduleRetryJob: null
+variants:
+  standard:
+    sources:
+      com.inmobi.analyticssdk:dsPluginSDK:
+      - 1.7.0
+    allOf:
+    - class:com.swish.dspluginsdk.DataStorePlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/swish/dspluginsdk/DataStorePlugin;->init()V

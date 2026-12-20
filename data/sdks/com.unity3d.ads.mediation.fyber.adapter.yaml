@@ -1,0 +1,26 @@
+id: com.unity3d.ads.mediation.fyber.adapter
+name: IronSource Fyber Adapter
+category: ad-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Fyber adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: Android 平台上 Unity LevelPlay 的 Fyber 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.fyber.FyberAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:fyber-adapter:
+      - 4.3.38
+    allOf:
+    - class:com.ironsource.adapters.fyber.FyberAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/fyber/FyberAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V

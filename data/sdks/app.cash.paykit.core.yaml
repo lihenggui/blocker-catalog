@@ -1,0 +1,63 @@
+id: app.cash.paykit.core
+name: Cash App PayKit
+category: payments
+icon: icon/cashapp.svg
+website: https://github.com/cashapp/android-cash-paykit-sdk/
+i18n:
+  en:
+    company: Block
+    description: Cash App Pay SDK
+  zh-CN:
+    company: Block
+    description: Cash App Pay 的 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:app.cash.paykit.core.impl.NetworkManagerImpl
+variants:
+  standard:
+    sources:
+      app.cash.paykit:core:
+      - 1.0.7
+      - 1.0.8
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.2.1
+      - 2.3.0
+      - 2.4.0
+      - 2.5.0
+      - 2.6.0
+    allOf:
+    - class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayFactory;->create(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayFactory;->createSandbox(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;
+  standard-951b3d2f8b:
+    sources:
+      app.cash.paykit:core:
+      - 1.0.6
+    allOf:
+    - class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayKitFactory;->create(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPayKit;
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayKitFactory;->createSandbox(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPayKit;
+  standard-9a775ac07f:
+    sources:
+      app.cash.paykit:core:
+      - 3.0.0
+      - 3.1.0
+      - 3.2.0
+    allOf:
+    - class:app.cash.paykit.core.analytics.PayKitAnalyticsEventDispatcher
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayFactory;->create(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayFactory;->create(Ljava/lang/String;Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;
+    - route: deferred
+      entryPoint: instance:Lapp/cash/paykit/core/CashAppPayFactory;->createSandbox(Ljava/lang/String;)Lapp/cash/paykit/core/CashAppPay;

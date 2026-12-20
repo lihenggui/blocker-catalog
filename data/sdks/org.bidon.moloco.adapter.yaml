@@ -1,0 +1,25 @@
+id: org.bidon.moloco.adapter
+name: Bidon Moloco Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Moloco.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Moloco。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.moloco.impl.MolocoBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:moloco-adapter:
+      - 4.12.0.0
+    allOf:
+    - class:org.bidon.moloco.MolocoAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/moloco/MolocoAdapter;->init(Landroid/content/Context;Lorg/bidon/moloco/MolocoParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

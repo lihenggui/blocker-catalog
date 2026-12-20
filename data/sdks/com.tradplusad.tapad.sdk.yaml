@@ -1,0 +1,112 @@
+id: com.tradplusad.tapad.sdk
+name: TapAd
+category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tapsdk.tapad.adapter.TapTapADNBannerLoadRunnable
+- kind: ad-mediation
+  allOf:
+  - class:com.tapsdk.tapad.adapter.TapTapADNInterstitialAdLoadRunnable
+- kind: ad-mediation
+  allOf:
+  - class:com.tapsdk.tapad.adapter.TapTapADNSplashAdLoadRunnable
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.o.e4$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.al$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.d$e$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.fh$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.ih$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.jk$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.um$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.vk$a$a
+- kind: ad-serving
+  allOf:
+  - class:com.tapsdk.tapad.yl$a$a
+additionalPackages:
+- com.tapsdk.o
+v2RuleId: 477
+components:
+  com.tapsdk.tapad.internal.ApkNotificationReceiver: null
+  com.tapsdk.tapad.internal.TapADFileProvider: null
+  com.tapsdk.tapad.internal.download.OkDownloadProvider: null
+  com.tapsdk.tapad.internal.ui.views.web.BrowserActivity: null
+  com.tapsdk.tapad.stub.activity.Stub_Install_or_OpenApp_Translucent_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Landscape_Activity$FinishActivityRecevier:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Closes a TapAd landscape interstitial when it receives a dismissal broadcast.
+        disableEffect: The ad may stay open after the app asks it to close.
+      zh-CN:
+        description: 收到关闭广播后，关闭 TapAd 横屏插屏广告。
+        disableEffect: 应用请求关闭广告后，广告可能仍会显示。
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Graphic_Portrait_Activity$FinishActivityRecevier:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Closes a TapAd portrait interstitial when it receives a dismissal broadcast.
+        disableEffect: The ad may stay open after the app asks it to close.
+      zh-CN:
+        description: 收到关闭广播后，关闭 TapAd 竖屏插屏广告。
+        disableEffect: 应用请求关闭广告后，广告可能仍会显示。
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Interstitial_Video_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Playable_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Playable_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Portrait_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Standard_Landscape_Activity: null
+  com.tapsdk.tapad.stub.activity.Stub_Standard_Portrait_Activity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:tapad-sdk:
+      - 3.16.3.30_h2
+      - 3.16.3.31
+      - 3.16.3.34
+      - 3.16.3.35
+      - 3.16.3.39
+      - 3.16.3.40
+      - 3.16.3.41
+      - 3.16.3.43
+      - 3.16.3.45
+      - 3.16.3.47
+      - 4.1.0.11
+      - 4.1.3.2
+      - 4.2.0.8
+      - 4.2.1.1
+      - 4.2.3.3
+      - 4.2.3.5
+      - 4.2.4.3
+      - 4.2.4.8
+      - 4.2.7.3
+      - 4.2.8.0
+      com.yodo1.plugin.4399mob:4399mob-taptap-ad:
+      - 3.16.3.22
+    allOf:
+    - class:com.tapsdk.tapad.TapAdSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tapsdk/tapad/ITapAd;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/tapsdk/tapad/TapAdSdk;->init(Landroid/content/Context;Lcom/tapsdk/tapad/TapAdConfig;)V

@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.android.integration:adobe",
+      "namespace": "com.rudderstack.android.integrations.adobe",
+      "declarations": [
+        "class:com.rudderstack.android.integrations.adobe.AdobeIntegrationFactory"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integrations.adobe.AdobeIntegrationFactory": "2c822c36899c7303c83ae9b50342168dc2002cf8b01232729bb0739142dfab24",
+          "com.rudderstack.android.integrations.adobe.VideoAnalytics": "f8a8009c9ca6a470aa0dd76df5cd020038eb5a2501b31a7c26f838f7df6db635"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/rudderstack/android/integrations/adobe/VideoAnalytics;->trackVideoAdStarted(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/rudderstack/android/integrations/adobe/VideoAnalytics;->trackAdobeEvent(Lcom/adobe/primetime/va/simple/MediaHeartbeat$Event;Lcom/adobe/primetime/va/simple/MediaObject;Ljava/util/Map;)V",
+              "Lcom/adobe/primetime/va/simple/MediaHeartbeat;->trackEvent(Lcom/adobe/primetime/va/simple/MediaHeartbeat$Event;Lcom/adobe/primetime/va/simple/MediaObject;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integrations/adobe/AdobeIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/adobe/mobile/Analytics;->trackAction(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "58d5e1ebc439731caa7531229cdc5f718db891307f2c58751dc6509e7f5ef590"
+      }
+    }
+  ]
+}

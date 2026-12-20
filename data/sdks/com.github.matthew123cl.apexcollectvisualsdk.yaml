@@ -1,0 +1,18 @@
+id: com.github.matthew123cl.apexcollectvisualsdk
+name: Apex Visual SDK
+category: analytics
+website: https://github.com/Matthew123cl/ApexDataCollect-Android
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.chinapex.android.visual.executor.runnables.VisualTask
+variants:
+  standard:
+    sources:
+      com.github.matthew123cl:ApexCollectVisualSdk:
+      - 1.0.0.1
+    allOf:
+    - class:com.chinapex.android.visual.ApexVisualSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chinapex/android/visual/ApexVisualSdk;->initSdk(Landroid/content/Context;Lcom/chinapex/android/core/api/mode/Config;Ljava/lang/String;)V

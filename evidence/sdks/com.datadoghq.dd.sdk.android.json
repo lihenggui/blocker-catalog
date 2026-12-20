@@ -1,0 +1,73 @@
+{
+  "groups": [
+    {
+      "module": "com.datadoghq:dd-sdk-android-core",
+      "namespace": "com.datadog.android",
+      "declarations": [
+        "class:com.datadog.android.core.InternalSdkCore",
+        "method:Lcom/datadog/android/Datadog;->initialize(Landroid/content/Context;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)Lcom/datadog/android/api/SdkCore;",
+        "method:Lcom/datadog/android/Datadog;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)Lcom/datadog/android/api/SdkCore;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.datadog.android.core.internal.data.upload.DataUploadTask": "b5ae265c3c2a0ccc004f4a88b3a0a88d6aca553eac15d0cd3ec1b8ea3ed60768",
+          "com.datadog.android.error.internal.DatadogExceptionHandler": "fc5b763bc7472562ad4259e2e1fc81dda6d69f6f25db20bd3f82a971910406fa",
+          "com.datadog.android.rum.tracking.NavigationViewTrackingStrategy$AdvancedMonitorDecorator": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/datadog/android/core/internal/data/upload/DataUploadTask;->consumeBatch(Lcom/datadog/android/api/context/DatadogContext;Lcom/datadog/android/core/internal/persistence/BatchId;Ljava/util/List;[B)Lcom/datadog/android/core/internal/data/upload/UploadStatus;",
+              "Lcom/datadog/android/core/internal/data/upload/DataUploader;->upload(Lcom/datadog/android/api/context/DatadogContext;Ljava/util/List;[BLcom/datadog/android/core/internal/persistence/BatchId;)Lcom/datadog/android/core/internal/data/upload/UploadStatus;"
+            ]
+          },
+          {
+            "kind": "crash-reporting",
+            "path": [
+              "Lcom/datadog/android/error/internal/DatadogExceptionHandler;->register()V",
+              "Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.17.0": "701d77ced7e914f8c2aa85c4aa59bce5d9de9762c9d9b131b4f2c51840320ac8"
+      }
+    },
+    {
+      "module": "com.datadoghq:dd-sdk-android",
+      "namespace": "com.datadog.android",
+      "declarations": [
+        "class:com.datadog.android.Datadog",
+        "method:Lcom/datadog/android/Datadog;->initialize(Landroid/content/Context;Lcom/datadog/android/core/configuration/Credentials;Lcom/datadog/android/core/configuration/Configuration;Lcom/datadog/android/privacy/TrackingConsent;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.datadog.android.core.internal.data.upload.DataUploadTask": null,
+          "com.datadog.android.error.internal.DatadogExceptionHandler": "04915574051ee5aaef29b74a5ff90275421fb206d59a99e3166120fdaa5e9887",
+          "com.datadog.android.rum.tracking.NavigationViewTrackingStrategy$AdvancedMonitorDecorator": "5c4c572023eb29d5f5dd99c05fbe6007811c96af46f4e28cdebd9be30cab793a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/datadog/android/rum/tracking/NavigationViewTrackingStrategy$AdvancedMonitorDecorator;->sendWebViewEvent()V",
+              "Lcom/datadog/android/rum/internal/monitor/AdvancedRumMonitor;->sendWebViewEvent()V"
+            ]
+          },
+          {
+            "kind": "crash-reporting",
+            "path": [
+              "Lcom/datadog/android/error/internal/DatadogExceptionHandler;->register()V",
+              "Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.19.3": "81b1529d14493a4ec63945b2e8bff9357ebc8116321208ea617c551ce8efe5de"
+      }
+    }
+  ]
+}

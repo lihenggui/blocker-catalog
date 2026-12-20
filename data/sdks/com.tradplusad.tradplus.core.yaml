@@ -1,0 +1,25 @@
+id: com.tradplusad.tradplus.core
+name: TradPlus Core
+category: advertising
+icon: icon/tradplus.png
+website: https://www.tradplusad.com
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus Core library providing shared ad mediation orchestration, bidding, and reporting
+      utilities.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 核心基础库，提供广告聚合调度、竞价与数据上报通用能力。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.core.AdLoadManager$b
+v2RuleId: 500
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-core:
+      - 14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.core.AdMediationManager

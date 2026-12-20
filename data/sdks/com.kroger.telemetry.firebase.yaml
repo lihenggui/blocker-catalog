@@ -1,0 +1,22 @@
+id: com.kroger.telemetry.firebase
+name: Kroger Telemetry Firebase
+category: analytics
+website: https://github.com/krogerco/Telemetry-Android
+i18n:
+  en:
+    description: Telemetry is an easy-to-use unified pipeline for engineering logging and business analytics
+  zh-CN:
+    description: Telemetry 是一个易于使用的工程日志与业务分析统一管道
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kroger.telemetry.firebase.FirebaseAnalyticsRelay$special$$inlined$buildTypedRelay$1
+variants:
+  standard:
+    sources:
+      com.kroger.telemetry:firebase:
+      - 1.1.0
+      com.kroger:telemetry-firebase:
+      - 1.0.0-alpha.6
+    allOf:
+    - class:com.kroger.telemetry.firebase.FirebaseAnalyticsRelay

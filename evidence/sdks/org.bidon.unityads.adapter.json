@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:unityads-adapter",
+      "namespace": "org.bidon.unityads",
+      "declarations": [
+        "class:org.bidon.unityads.UnityAdsAdapter",
+        "instance:Lorg/bidon/unityads/UnityAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/unityads/UnityAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.unityads.impl.UnityAdsBanner": "eb4a33e25061fa63f09ee2b4566ec49b92d52397c3813b3f8849f431a60a7963"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/unityads/impl/UnityAdsBanner;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.20.1.0": "663b100219106dad8e9382848750880328c5c0fb84e153d7a015f241c4d9468d"
+      }
+    }
+  ]
+}

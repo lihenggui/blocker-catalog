@@ -1,0 +1,20 @@
+id: org.librarysimplified.org.librarysimplified.books.controller
+name: Simplified Books Controller
+category: books
+website: http://github.com/NYPL-Simplified/Simplified-Android-Core
+i18n:
+  en:
+    description: Library Simplified (Books/Profiles controller implementation)
+  zh-CN:
+    description: Library Simplified（图书/个人资料控制器实现）
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:org.nypl.simplified.books.controller.ProfileSelectionTask
+variants:
+  standard:
+    sources:
+      org.librarysimplified:org.librarysimplified.books.controller:
+      - 7.0.2
+    allOf:
+    - class:org.nypl.simplified.books.controller.Controller

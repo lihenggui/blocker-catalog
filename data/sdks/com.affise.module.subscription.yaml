@@ -1,0 +1,26 @@
+id: com.affise.module.subscription
+name: Affise Subscriptions
+category: subscriptions
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library Subscription Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库订阅模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.affise.attribution.module.subscription.store.billing.TransactionManager$handleSuccess$1
+variants:
+  standard:
+    sources:
+      com.affise:module-subscription:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.subscription.store.StoreManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/subscription/SubscriptionModule;->start()V

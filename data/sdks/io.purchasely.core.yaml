@@ -1,0 +1,88 @@
+id: io.purchasely.core
+name: Purchasely
+category: subscriptions
+website: https://github.com/Purchasely/Purchasely-Android
+i18n:
+  en:
+    company: Purchasely
+    description: Purchasely Android SDK for building no-code in-app subscription paywalls, A/B tests,
+      and subscription analytics.
+  zh-CN:
+    company: Purchasely
+    description: Purchasely Android 订阅变现 SDK，支持无代码应用内付费墙、A/B 测试与订阅行为分析。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.purchasely.network.PLYAnalyticsRepository
+components:
+  io.purchasely.providers.InitializerProvider: null
+  io.purchasely.views.PLYActivity: null
+  io.purchasely.views.PLYTVLinkActivity: null
+  io.purchasely.views.PLYWebViewActivity: null
+  io.purchasely.views.flows.PLYFlowActivity: null
+  io.purchasely.views.subscriptions.tv.PLYSubscriptionsActivity: null
+variants:
+  standard:
+    sources:
+      io.purchasely:core:
+      - 5.4.0
+      - 5.4.1-beta.1
+      - 5.5.0
+      - 5.5.1
+      - 5.6.0
+      - 5.7.0
+      - 5.7.1
+      - 5.7.2
+      - 5.7.3
+      - 5.7.4
+      - 5.7.5
+    allOf:
+    - class:io.purchasely.managers.PLYEventManager
+    - class:io.purchasely.managers.PLYManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->init(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start()V
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function2;)V
+  standard-0175920c44:
+    sources:
+      io.purchasely:core:
+      - 5.2.3
+    allOf:
+    - class:io.purchasely.managers.PLYEventManager
+    - class:io.purchasely.managers.PLYManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start()V
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function2;)V
+  standard-46344f21cf:
+    sources:
+      io.purchasely:core:
+      - 6.0.0
+      - 6.0.0-rc.1
+      - 6.0.0-rc.2
+      - 6.0.0-rc.3
+      - 6.0.1
+      - 6.0.2
+      - 6.1.0
+      - 6.1.1
+      - 6.2.0
+    allOf:
+    - class:io.purchasely.managers.PLYEventManager
+    - class:io.purchasely.managers.PLYManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->configure(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: instance:Lio/purchasely/managers/PLYManager;->init(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start()V
+    - route: explicit
+      entryPoint: method:Lio/purchasely/ext/Purchasely;->start(Lkotlin/jvm/functions/Function1;)V

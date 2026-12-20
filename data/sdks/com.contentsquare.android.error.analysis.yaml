@@ -1,0 +1,18 @@
+id: com.contentsquare.android.error.analysis
+name: Contentsquare Error Analysis
+category: analytics
+additionalPackages:
+- com.contentsquare.android
+v2RuleId: 484
+variants:
+  standard:
+    sources:
+      com.contentsquare.android.internal:error-analysis:
+      - 4.38.1
+      com.contentsquare.android:error-analysis:
+      - 4.24.1
+    allOf:
+    - class:com.contentsquare.android.error.analysis.ErrorAnalysis
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/contentsquare/android/ErrorAnalysisModule;->start(Landroid/content/Context;)V

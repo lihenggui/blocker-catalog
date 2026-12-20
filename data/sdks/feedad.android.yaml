@@ -1,0 +1,86 @@
+id: feedad.android
+name: FeedAd
+category: advertising
+website: https://feedad.com
+i18n:
+  en:
+    company: FeedAd
+    description: The Android SDK for the advertisement technology from FeedAd
+  zh-CN:
+    company: FeedAd
+    description: FeedAd 广告技术的 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.feedad.android.FeedAd
+components:
+  com.feedad.android.core.FeedAdInitContentProvider: null
+  com.feedad.android.core.FeedAdService: null
+  com.feedad.android.core.InterstitialAdActivity: null
+variants:
+  api-6fb6fe5692:
+    sources:
+      com.feedad.android:feedad-sdk:
+      - 1.5.8
+      - 1.6.0
+      - 1.6.1
+      - 1.7.0
+      - 1.7.1
+    allOf:
+    - class:com.feedad.android.FeedAd
+    - class:com.feedad.android.FeedAdView
+    - class:com.feedad.android.InterstitialAd
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.feedad.android.core.FeedAdInitContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;Lcom/feedad/android/FeedAdSdkOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;ZZ)V
+  api-a3fa1a51a9:
+    sources:
+      com.feedad.android:com.feedad.android:
+      - 1.1.12
+      - 1.1.13
+      - 1.1.14
+    allOf:
+    - class:com.feedad.android.FeedAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/app/Application;Ljava/lang/String;Z)V
+  standard:
+    sources:
+      com.feedad.android:feedad-sdk:
+      - 1.4.10
+      - 1.4.12
+      - 1.4.13
+      - 1.4.14
+      - 1.4.8
+      - 1.4.9
+      - 1.5.0
+      - 1.5.1
+      - 1.5.2
+      - 1.5.3
+      - 1.5.4
+      - 1.5.5
+      - 1.5.6
+      - 1.5.7
+    allOf:
+    - class:com.feedad.android.FeedAd
+    - class:com.feedad.android.FeedAdView
+    - class:com.feedad.android.InterstitialAd
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.feedad.android.core.FeedAdInitContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/feedad/android/FeedAd;->init(Landroid/content/Context;Ljava/lang/String;ZZ)V

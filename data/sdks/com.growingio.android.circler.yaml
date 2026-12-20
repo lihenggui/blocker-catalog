@@ -1,0 +1,16 @@
+id: com.growingio.android.circler
+name: GrowingIO Circler
+category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.growingio.android.circler.CircleScreenshot$Builder
+  - class:com.growingio.android.circler.ScreenshotProvider
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android:circler:
+      - 4.4.3
+    allOf:
+    - class:com.growingio.android.circler.CirclerService

@@ -1,0 +1,42 @@
+id: ru.rustore.sdk.push.core
+name: RuStore Push
+category: push-notifications
+icon: icon/vk.svg
+website: https://www.rustore.ru/help/en/sdk
+i18n:
+  en:
+    company: VK
+    description: RuStore Push core module providing shared transport and messaging primitives for RuStore
+      push notifications.
+  zh-CN:
+    company: VK
+    description: RuStore 推送核心模块，为 RuStore 推送服务提供基础传输与消息处理能力。
+components:
+  com.vk.push.core.deviceid.contentprovider.VkpnsDeviceIdContentProvider: null
+  com.vk.push.core.metrics.internal.presentation.SendMetricsEventJobService: null
+variants:
+  standard:
+    sources:
+      ru.rustore.sdk:push-core:
+      - 7.1.0
+      - 7.1.0-rc02
+      - 7.1.0-rc03
+      - 7.2.0
+      - 7.2.0-rc01
+      - 7.3.0
+      - 7.3.0-rc01
+      - 7.4.0
+      - 7.4.0-rc01
+      - 7.4.0-rc02
+      - 7.4.0-rc03
+      - 7.4.1
+      - 7.5.0
+      - 7.5.0-rc01
+      - 7.5.0-rc02
+      - 7.5.0-rc03
+      - 7.6.0-rc01
+      - 7.6.0-rc02
+      - 7.6.0-rc03
+      - 8.0.0-rc01
+    allOf:
+    - class:com.vk.push.core.push.PushClient

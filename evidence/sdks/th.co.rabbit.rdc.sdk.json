@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "th.co.rabbit:RDC_SDK",
+      "namespace": "th.co.rabbit",
+      "declarations": [
+        "class:th.co.rabbit.RabbitData",
+        "instance:Lth/co/rabbit/RabbitData$Companion;->initializeInstance(Landroid/content/Context;)Lth/co/rabbit/RabbitData;"
+      ],
+      "components": [
+        "component:service:th.co.rabbit.service.ClosingService"
+      ],
+      "behavior": {
+        "classes": {
+          "th.co.rabbit.RabbitData$addEvent$1": "47becdca15f11239abe6ce42fbfd0c77cbc4aadd90f2ee9f3534b2fb3ae5b200",
+          "th.co.rabbit.connector.RDCClient": "1f0dfc353c3823a9206c13559cabee952a23bdca3f4c2af20111e716a9160ac3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lth/co/rabbit/RabbitData$addEvent$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lth/co/rabbit/connector/RDCClient;->recordEvent(Lth/co/rabbit/connector/entities/RecordInfoSourcesData;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lth/co/rabbit/connector/RDCClient;->pushEvent(Ljava/util/List;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lth/co/rabbit/connector/RDCClient;->clientAPI(Lorg/json/JSONArray;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lth/co/rabbit/connector/RDCClient$clientAPI$2;-><init>(Lth/co/rabbit/connector/RDCClient;Lorg/json/JSONArray;Lkotlin/coroutines/Continuation;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.9": "f1b519d5faf653d805d0a7e13f1d1e6035d2e87ee839b653df2094c6ba624b67"
+      }
+    }
+  ]
+}

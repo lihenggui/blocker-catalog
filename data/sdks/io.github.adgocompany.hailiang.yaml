@@ -1,0 +1,24 @@
+id: io.github.adgocompany.hailiang
+name: Hailiang
+category: advertising
+website: https://github.com/adgocompany/unad
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.hailiang.advlib.topon.QMBannerAdapter
+components:
+  com.hailiang.advlib.core.CPCFileProvider: null
+  com.hailiang.advlib.ui.front.ADBrowser: null
+  com.hailiang.advlib.ui.front.InciteADActivity: null
+variants:
+  standard:
+    sources:
+      io.github.adgocompany:hailiang:
+      - 3.457.12.422x
+    allOf:
+    - class:com.hailiang.advlib.api.AiClkAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hailiang/advlib/api/AiClkAdManager;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/hailiang/advlib/api/AiClkAdManager;->init(Lcom/hailiang/advlib/core/QMConfig;)V

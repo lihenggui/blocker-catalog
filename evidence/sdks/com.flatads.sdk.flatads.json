@@ -1,0 +1,309 @@
+{
+  "groups": [
+    {
+      "module": "com.flatads.sdk:flatads",
+      "namespace": "com.flatads.sdk",
+      "declarations": [
+        "class:com.flatads.sdk.FlatAdSDK",
+        "method:Lcom/flatads/sdk/FlatAdSDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/flatads/sdk/callback/InitListener;Lcom/flatads/sdk/config/SdkConfig;)V",
+        "method:Lcom/flatads/sdk/FlatAdSDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/flatads/sdk/config/SdkConfig;Lcom/flatads/sdk/callback/InitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.flatads.sdk.core.domain.ad.common.InternalWebActivity",
+        "component:activity:com.flatads.sdk.ui.activity.DownloadManagerActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InteractiveWebActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InterstitialAdActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InterstitialLanActivity",
+        "component:activity:com.flatads.sdk.ui.activity.OpenScreenActivity",
+        "component:activity:com.flatads.sdk.ui.activity.RewardedActivity",
+        "component:activity:com.flatads.sdk.ui.activity.RewardedLanActivity",
+        "component:provider:com.flatads.sdk.util.FlatFileProvider"
+      ],
+      "versions": {
+        "1.4.15": "2c747db3d4f8e2d8dd46c09fc8ae23674c9d1e08e11bb988522bb333a413abb6",
+        "1.4.15-GP": "1b214a407803d7e456fd6902f2723b96568dd710a8daac6ea65cd3b5faf0b991",
+        "1.4.16-GP": "c4ff215f8aa38a66b3551403fab0eb20984b09b5e4b2c4fc05b0db169785b16d",
+        "1.4.17.3": "925934fe3da370ffe54298c94e02e78e1ad190d2ef13be4dc90c0546a77d856a",
+        "1.4.17.3-GP": "dcd8024b2e95d65fb27358b2cb74d47a6092d6cac6c35ac242ce1e94732085ad",
+        "1.4.18.0": "0c3d42f498161fbc74e6afa8777f0a31a76dfe0f03851267e439027a1ae989a2",
+        "1.4.18.0-GP": "2bb73c7b99eff529ad5207e12abc7eec3a2fbe2bbb7ab3d4fc4075d6f0b6c346",
+        "1.4.18.2": "dbb6018cc83d915a3054762e853b2d0eef2b9a23a9a7c2367016d4d520ecfbf9",
+        "1.4.18.2-Flat": "274da0f0fe59fef7bb4da78f0c6388441e322aeb7415883794212a7633cb71dc",
+        "1.4.18.2-Flat-GP": "dcb6cabaf64096b6d8ef9b3848ca1c4791288b1db43d8ebb11bb05e661326476",
+        "1.4.18.2-GP": "28aceec16267558775a251d4a1bfd4af50b863c6ed69b5edab8d90257a9e00f9",
+        "1.5.0.3": "ecf3e1d44a4bd7434c03a90b1765c3b1d04fa00c14a1f9253d1ddc8d03fddff8",
+        "1.5.0.3-GP": "3e9b396e6aa12239a43a51b2d4991ff3f11105cc2cb44452859a44dedc3dcd2f",
+        "1.5.2.0-Flat-L": "f0ba7b30e9771e4ee9b49f83088ee3ccb92791de13fde64b397e1f880fb5485e"
+      },
+      "behaviorByVersion": {
+        "1.4.15": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "43e400beec2ff2059a5af6636664118410e83feb26d9981cb16a6079c99a9bee"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.15-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "ef3c3bf57aa28a6a92c1d44e183078504760cc797de08b2e0d9b9153b0a4e579"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.16-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "c4dfae73b384f0ff4304dd1b1d3395b4db728c005c8c4a228d3706cc1513e35a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.17.3": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "4bbb46361845292c21a3857a745647336fd48a0f5c4aac4b5a2d813824a44695"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.17.3-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "b3c24f9c05bb6386e591659a3a2f50061cbba0b45e15457c541dd26d76caf175"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.18.0": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "d74b2ceb9ea25e79a9fc5508fbd6373b8724bf1c897fdd7e9a568cd00c1f7776"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.18.0-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "142f7f1d1dce65a18a7fbb8d20b4f89a42b8fef9402a3033218db325f357dfb3"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.18.2": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "2b62fcd767b40b9cb67319c5f551cd783cf822bf580a90a25ae04bfba3059090"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.18.2-Flat": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "d705e7f5bda03e5202f6d18043151a8895cfe7465a6c247c3341a1f6129f9cda"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.18.2-Flat-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "d705e7f5bda03e5202f6d18043151a8895cfe7465a6c247c3341a1f6129f9cda"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.4.18.2-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "c338d1ecf7c6be363fe89c2738400644d58ca8c9b2fd272a89a2dbff766b0834"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.5.0.3": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "12487981edee01deceb99b7e777d9d16befa66b1a3fbfeee6a12b82f447f6c01"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.5.0.3-GP": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "c1c0bb9afbc93edcd9a496e28fe45dee2cdbe9f61ec57dc53bd95513662749e3"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        },
+        "1.5.2.0-Flat-L": {
+          "classes": {
+            "com.flatads.sdk.ui.view.BannerAdView": "6997724aadfa49d05e2f009cf3c350b5fe4a4f7871b5feff1041a944219208cb"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+                "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.flatads.sdk:flatads",
+      "namespace": "com.flatads.sdk",
+      "declarations": [
+        "class:com.flatads.sdk.FlatAdSDK",
+        "method:Lcom/flatads/sdk/FlatAdSDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/flatads/sdk/callback/InitListener;)V",
+        "method:Lcom/flatads/sdk/FlatAdSDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/flatads/sdk/config/SdkConfig;Lcom/flatads/sdk/callback/InitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.flatads.sdk.ui.activity.DownloadManagerActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InteractiveWebActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InterstitialAdActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InterstitialLanActivity",
+        "component:activity:com.flatads.sdk.ui.activity.RewardedActivity",
+        "component:activity:com.flatads.sdk.ui.activity.RewardedLanActivity",
+        "component:provider:com.flatads.sdk.util.FlatFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flatads.sdk.ui.view.BannerAdView": "b15b8a28f547428a9a51c8cd2013c8e1be3d9daea1cf62460bf5c67c166e42b3"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+              "Lcom/flatads/sdk/builder/BaseAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.4": "b80801977db6b1b739adc1e642f28ff9b9ca324a271c54617109442af2bd98f6"
+      }
+    },
+    {
+      "module": "com.flatads.sdk:flatads",
+      "namespace": "com.flatads.sdk",
+      "declarations": [
+        "class:com.flatads.sdk.FlatAdSDK",
+        "method:Lcom/flatads/sdk/FlatAdSDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/flatads/sdk/callback/InitListener;Lcom/flatads/sdk/config/SdkConfig;)V",
+        "method:Lcom/flatads/sdk/FlatAdSDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/flatads/sdk/config/SdkConfig;Lcom/flatads/sdk/callback/InitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.flatads.sdk.core.domain.ad.common.InternalWebActivity",
+        "component:activity:com.flatads.sdk.ui.activity.DownloadManagerActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InteractiveWebActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InterstitialAdActivity",
+        "component:activity:com.flatads.sdk.ui.activity.InterstitialLanActivity",
+        "component:activity:com.flatads.sdk.ui.activity.OpenScreenActivity",
+        "component:activity:com.flatads.sdk.ui.activity.RewardedActivity",
+        "component:activity:com.flatads.sdk.ui.activity.RewardedLanActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flatads.sdk.ui.view.BannerAdView": "b8052ae8aa8fb786dbc0407ecc030951747ef7d6f1e05c9e2d10228ee768fb41"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/flatads/sdk/ui/view/BannerAdView;->loadAd()V",
+              "Lcom/flatads/sdk/channel/channel/omsdk/action/FlatBannerAction;->resetAdEvent()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.5.2.0-Flat": "350fb9bee2c1c76c518a1f48d022909b0426ded09b4bcc89764df5c0fc52f4fa"
+      }
+    }
+  ]
+}

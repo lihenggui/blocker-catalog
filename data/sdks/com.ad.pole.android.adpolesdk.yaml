@@ -1,0 +1,41 @@
+id: com.ad.pole.android.adpolesdk
+name: AdPole SDK
+category: advertising
+website: https://push-pole.com
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adpole.sdk.AdPoleRestClient
+- kind: ad-serving
+  allOf:
+  - class:com.adpole.sdk.InterstitialActivity
+components:
+  com.adpole.sdk.InterstitialActivity: null
+variants:
+  standard:
+    sources:
+      com.ad-pole.android:adpolesdk:
+      - 0.0.13
+      - 0.0.14
+      - 0.0.15
+      - 0.0.16
+      - 0.0.17
+      - 0.0.18
+      - 0.0.20
+      - 0.0.21
+      - 0.0.22
+      - 0.0.23
+      - 0.0.24
+      - 0.0.25
+      - 0.0.26
+      - 0.0.27
+      - 0.0.28
+      - 0.0.29
+      - 0.0.30
+      - 0.0.31
+      - 0.0.32
+    allOf:
+    - class:com.adpole.sdk.AdPole
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adpole/sdk/AdPole;->initialize(Landroid/content/Context;Ljava/lang/String;)V

@@ -1,0 +1,36 @@
+id: community.likeminds.likemindsfeedsx
+name: LikeMinds FeedsX
+category: social
+website: https://github.com/LikeMindsCommunity/LikeMinds-Android-Feed-SX
+i18n:
+  en:
+    company: LikeMinds
+    description: LikeMinds FeedsX Android SDK for embedding interactive in-app social feeds, posts, and
+      engagement analytics.
+  zh-CN:
+    company: LikeMinds
+    description: LikeMinds FeedsX Android SDK，用于在应用内嵌入社区信息流、发帖互动与用户行为统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.likeminds.feedsx.likes.viewmodel.LikesViewModel
+components:
+  com.likeminds.feedsx.likes.view.LMFeedLikesActivity: null
+  com.likeminds.feedsx.media.view.LMFeedMediaPickerActivity: null
+  com.likeminds.feedsx.notificationfeed.view.LMFeedNotificationFeedActivity: null
+  com.likeminds.feedsx.post.create.view.LMFeedCreatePostActivity: null
+  com.likeminds.feedsx.post.detail.view.PostDetailActivity: null
+  com.likeminds.feedsx.post.edit.view.LMFeedEditPostActivity: null
+  com.likeminds.feedsx.report.view.LMFeedReportActivity: null
+  com.likeminds.feedsx.topic.view.LMFeedTopicSelectionActivity: null
+variants:
+  standard:
+    sources:
+      community.likeminds:likemindsfeedsx:
+      - 1.8.5
+      - 10.0.0
+    allOf:
+    - class:com.likeminds.feedsx.LikeMindsFeedUI
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/likeminds/feedsx/LikeMindsFeedUI;->initLikeMindsFeedUI(Landroid/app/Application;Lcom/likeminds/feedsx/LMFeedUICallback;Lcom/likeminds/feedsx/branding/model/SetFeedBrandingRequest;)V

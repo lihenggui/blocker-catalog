@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.growingio.android:analytics-fa",
+      "namespace": "com.growingio.android.analytics.firebase",
+      "declarations": [
+        "class:com.growingio.android.analytics.firebase.FirebaseAnalyticsInjector"
+      ],
+      "behavior": {
+        "classes": {
+          "com.growingio.android.analytics.firebase.FirebaseAnalyticsProvider": "39a043706cc3d73d2093ca220c2a01cb37406a12cf586a1fd9b7af0150fd36a6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/growingio/android/analytics/firebase/FirebaseAnalyticsProvider;->lambda$new$1(Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;J)V",
+              "Lcom/growingio/android/analytics/firebase/FirebaseAnalyticsProvider;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "Lcom/growingio/android/sdk/track/events/TrackEventGenerator;->generateCustomEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.0.0": "8f9c3d1db333e988826da29413c27a2e39e8808aed64c5f7e125abf7ae82a8c5"
+      }
+    }
+  ]
+}

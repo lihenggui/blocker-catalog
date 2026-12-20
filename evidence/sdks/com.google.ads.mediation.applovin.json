@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:applovin",
+      "namespace": "com.applovin.mediation",
+      "declarations": [
+        "class:com.applovin.mediation.ApplovinAdapter",
+        "instance:Lcom/google/ads/mediation/applovin/AppLovinInitializer;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/google/ads/mediation/applovin/AppLovinInitializer$OnInitializeSuccessListener;)V"
+      ],
+      "versions": {
+        "13.6.4.2": "d0226c94032f8dc06fdce91a5c92821ffe9aa004b07f6e6d76337cf86ca21ee9",
+        "13.7.0.0": "943473df04c11fda22c9c73e382421ce5190554f97779b09d665cdc95abaaabe",
+        "13.7.1.0": "50aedaa813e782f67d6faca95dff74e768422c8edc0a0c24be183a46dcf7ef87"
+      },
+      "behaviorByVersion": {
+        "13.6.4.2": {
+          "classes": {
+            "com.google.ads.mediation.applovin.AppLovinMediationAdapter": "bad40de5ca42e4ad55cb30a8d56d494368642e25c62147ffa4ffe8e81ce17b40"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/applovin/AppLovinMediationAdapter;->loadInterstitialAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+                "Lcom/google/ads/mediation/applovin/AppLovinWaterfallInterstitialAd;->loadAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;)V"
+              ]
+            }
+          ]
+        },
+        "13.7.0.0": {
+          "classes": {
+            "com.google.ads.mediation.applovin.AppLovinMediationAdapter": "1712dc9f84a1ba559d935d9524c9ff93f499e15714ff2b71cfbd3e06a9568d74"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/applovin/AppLovinMediationAdapter;->loadInterstitialAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+                "Lcom/google/ads/mediation/applovin/AppLovinWaterfallInterstitialAd;->loadAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;)V"
+              ]
+            }
+          ]
+        },
+        "13.7.1.0": {
+          "classes": {
+            "com.google.ads.mediation.applovin.AppLovinMediationAdapter": "cad978adf0cb8ff11cd95b50df6e57b6c1a91a486702e46cd96c4975fdfe43e2"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/applovin/AppLovinMediationAdapter;->loadInterstitialAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+                "Lcom/google/ads/mediation/applovin/AppLovinWaterfallInterstitialAd;->loadAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

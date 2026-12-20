@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.snap.adkit:adkit",
+      "namespace": "com.snap.adkit.distribution",
+      "declarations": [
+        "class:com.snap.adkit.core.SnapAdKit",
+        "instance:Lcom/snap/adkit/core/SnapAdKit;->initialize(Lcom/snap/adkit/external/NetworkInitSettings;)Z"
+      ],
+      "components": [
+        "component:activity:com.snap.adkit.external.InterstitialAdsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.snap.adkit.core.SnapAdKit": "1f0e5890f2e528ef048ff0779ae419f7384c3878240bc21518473c50a728f081"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/snap/adkit/core/SnapAdKit;->loadAd(Ljava/lang/String;Lcom/snap/adkit/external/AdKitSlotType;Ljava/lang/String;)V",
+              "Lcom/snap/adkit/repository/AdKitRepository;->loadAd(Ljava/lang/String;Lcom/snap/adkit/external/SnapAdKitSlot;Lcom/snap/adkit/internal/v2;)Lcom/snap/adkit/internal/Em;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.3.4": "f830fac7ca4dee8348dc0b61565fe05b0619e4b9ae9ad7dd279da493ef98dcf5"
+      }
+    }
+  ]
+}

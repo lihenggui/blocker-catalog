@@ -1,0 +1,22 @@
+id: io.opentelemetry.android.instrumentation.anr
+name: OpenTelemetry Android ANR Instrumentation
+category: observability
+v2RuleId: 421
+variants:
+  init:
+    sources:
+      io.opentelemetry.android.instrumentation:anr:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.anr.AnrDetector
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/opentelemetry/android/instrumentation/anr/AnrDetector;->start()V
+    - route: deferred
+      entryPoint: instance:Lio/opentelemetry/android/instrumentation/anr/AnrInstrumentation;->install(Lio/opentelemetry/android/instrumentation/InstallationContext;)V
+  standard:
+    sources:
+      io.opentelemetry.android.instrumentation:anr:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.anr.AnrDetector

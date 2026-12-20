@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "com.startapp:inapp-sdk",
+      "namespace": "com.startapp.startappsdk",
+      "declarations": [
+        "class:com.startapp.sdk.adsbase.StartAppInitProvider",
+        "class:com.startapp.sdk.adsbase.StartAppSDK",
+        "component:provider:com.startapp.sdk.adsbase.StartAppInitProvider",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;Z)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/startapp/sdk/adsbase/SDKAdPreferences;Z)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V",
+        "method:Lcom/startapp/sdk/adsbase/StartAppSDK;->init(Landroid/content/Context;Ljava/lang/String;Z)V"
+      ],
+      "components": [
+        "component:activity:com.startapp.sdk.ads.interstitials.OverlayActivity",
+        "component:activity:com.startapp.sdk.ads.list3d.List3DActivity",
+        "component:activity:com.startapp.sdk.adsbase.consent.ConsentActivity",
+        "component:provider:com.startapp.sdk.adsbase.StartAppInitProvider",
+        "component:receiver:com.startapp.sdk.adsbase.remoteconfig.BootCompleteListener",
+        "component:service:com.startapp.sdk.cachedservice.BackgroundService",
+        "component:service:com.startapp.sdk.jobs.SchedulerService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.startapp.sdk.adsbase.StartAppAd": "035a0b9183e95b9e88187599164f64c95f5b238e0a6c1e9dfff15521fffe3d89"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/startapp/sdk/adsbase/StartAppAd;->showAd(Ljava/lang/String;Lcom/startapp/sdk/adsbase/adlisteners/AdDisplayListener;)Z",
+              "Lcom/startapp/sdk/adsbase/StartAppAd;->a(Ljava/lang/String;Lcom/startapp/sdk/adsbase/adlisteners/AdDisplayListener;)Z",
+              "Lcom/startapp/sdk/internal/n0;->a([Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/startapp/sdk/adsbase/StartAppAd;->load(Lcom/startapp/sdk/adsbase/model/AdPreferences;Lcom/startapp/sdk/adsbase/adlisteners/AdEventListener;)V",
+              "Lcom/startapp/sdk/adsbase/StartAppAd;->load(Lcom/startapp/sdk/adsbase/model/AdPreferences;Lcom/startapp/sdk/adsbase/adlisteners/AdEventListener;Ljava/lang/String;)V",
+              "Lcom/startapp/sdk/internal/r;->a(Lcom/startapp/sdk/adsbase/StartAppAd;Lcom/startapp/sdk/adsbase/StartAppAd$AdMode;Lcom/startapp/sdk/adsbase/model/AdPreferences;Lcom/startapp/sdk/internal/jh;Ljava/lang/String;)Lcom/startapp/sdk/adsbase/cache/CacheKey;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.4.0": "bfc88ffc50e2b0777a249c1be3ea851ddaf3bf82d5ce5a5ce05fabdff0284726"
+      }
+    }
+  ]
+}

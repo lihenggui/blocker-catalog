@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "module": "com.tencent.timpush:xiaomi-native",
+      "namespace": "com.xiaomi.push",
+      "declarations": [
+        "class:com.xiaomi.push.service.XMPushService"
+      ],
+      "versions": {
+        "5.6.2": "aa7d79dc7e04177b331f815e3aa17a2549852f5593fa8e7779d717189faf4bf2"
+      }
+    },
+    {
+      "module": "com.umeng.umsdk:xiaomi-push",
+      "namespace": "com.xiaomi.push",
+      "declarations": [
+        "class:com.xiaomi.push.service.XMPushService"
+      ],
+      "versions": {
+        "5.0.8": "5a00613f0be3119b0f7a25fef9535a7b0601850b478efc6de997fae8808f1443",
+        "5.1.2": "05b3304e96beca6b890de202583e9de4d9e105fcd6bb3ac03a47c7f7006ad6fa",
+        "5.6.2": "aa7d79dc7e04177b331f815e3aa17a2549852f5593fa8e7779d717189faf4bf2",
+        "5.9.9": "f157e89143501496cded60e3783fb2272b5779246e009416f520d5d33b829548",
+        "6.0.1": "155362588b6275a80697d3add6021c04654b11b0aac64c57dc6fd4ed61edf881",
+        "7.9.2": "4373d82771dba136138037f12cdbd069f063766a0ba08b46eaffc301cf636932"
+      }
+    },
+    {
+      "module": "com.umeng.umsdk:xiaomi-push",
+      "namespace": "com.xiaomi.push",
+      "declarations": [
+        "class:com.xiaomi.push.service.XMPushService",
+        "method:Lcom/xiaomi/mipush/sdk/MiPushClient;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/mipush/sdk/MiPushClient$MiPushClientCallback;)V",
+        "method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/mipush/sdk/PushConfiguration;)V",
+        "method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/xiaomi/mipush/sdk/MiPushClient;->registerToken(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/xiaomi/mipush/sdk/MiPushClient$UPSRegisterCallBack;)V"
+      ],
+      "components": [
+        "component:activity:com.xiaomi.mipush.sdk.NotificationClickedActivity",
+        "component:provider:com.xiaomi.push.service.logupload.LogUploadFileProvider",
+        "component:receiver:com.xiaomi.push.service.receivers.PingReceiver",
+        "component:service:com.xiaomi.mipush.sdk.MessageHandleService",
+        "component:service:com.xiaomi.mipush.sdk.PushMessageHandler",
+        "component:service:com.xiaomi.push.service.UploadLogSDKService",
+        "component:service:com.xiaomi.push.service.XMJobService",
+        "component:service:com.xiaomi.push.service.XMPushService"
+      ],
+      "versions": {
+        "7.12.4": "b6a5df34aa2fdaf813cd9d5749b800310568f2e23ce8220c030b48628b323840"
+      }
+    },
+    {
+      "module": "io.github.hebeiliang.mipush:Push",
+      "namespace": "com.xiaomi.push",
+      "declarations": [
+        "class:com.xiaomi.push.service.XMPushService"
+      ],
+      "versions": {
+        "1.0.0": "aa7d79dc7e04177b331f815e3aa17a2549852f5593fa8e7779d717189faf4bf2",
+        "2.0.0": "155362588b6275a80697d3add6021c04654b11b0aac64c57dc6fd4ed61edf881"
+      }
+    }
+  ]
+}

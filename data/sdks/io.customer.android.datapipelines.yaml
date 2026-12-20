@@ -1,0 +1,32 @@
+id: io.customer.android.datapipelines
+name: Customer.io Data Pipelines
+category: analytics
+icon: icon/customer-io.svg
+website: https://github.com/customerio/customerio-android
+i18n:
+  en:
+    company: Customer.io
+    description: Customer.io Android SDK
+  zh-CN:
+    company: Customer.io
+    description: Customer.io 的 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.customer.datapipelines.plugins.CustomerIODestination
+variants:
+  init:
+    sources:
+      io.customer.android:datapipelines:
+      - 4.6.3
+    allOf:
+    - class:io.customer.datapipelines.plugins.CustomerIODestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/customer/datapipelines/plugins/CustomerIODestination;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V
+  standard:
+    sources:
+      io.customer.android:datapipelines:
+      - 4.6.3
+    allOf:
+    - class:io.customer.datapipelines.plugins.CustomerIODestination

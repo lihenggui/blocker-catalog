@@ -1,0 +1,65 @@
+id: io.heap.autocapture.heap.autocapture.compose
+name: Heap Compose Autocapture
+category: analytics
+icon: icon/heap.svg
+website: https://heap.io
+i18n:
+  en:
+    company: Heap
+    description: Heap SDK for Android Compose autocapture
+  zh-CN:
+    company: Heap
+    description: Android Compose 自动埋点采样的 Heap SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.heap.autocapture.compose.tree.ShadowCompositionImpl
+components:
+  io.heap.autocapture.compose.HeapComposeAutocaptureContentProvider: null
+variants:
+  api-11952794c0:
+    sources:
+      io.heap.autocapture:heap-autocapture-compose:
+      - 0.8.9
+    allOf:
+    - class:io.heap.autocapture.compose.ComposeAutocaptureSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/compose/ComposeAutocaptureSDK;->register()V
+  api-c119156c88:
+    sources:
+      io.heap.autocapture:heap-autocapture-compose:
+      - 0.8.1
+      - 0.8.2
+      - 0.8.3
+      - 0.8.4
+      - 0.8.5
+      - 0.8.6
+      - 0.8.7
+      - 0.8.8
+    allOf:
+    - class:io.heap.autocapture.compose.ComposeAutocaptureSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:io.heap.autocapture.compose.HeapComposeAutocaptureContentProvider
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/compose/ComposeAutocaptureSDK;->register()V
+  standard:
+    sources:
+      io.heap.autocapture:heap-autocapture-compose:
+      - 0.8.10
+      - 0.8.11
+      - 0.8.12
+      - 0.8.13
+      - 0.9.0
+      - 0.9.1
+      - 0.9.2
+      - 0.9.3
+      - 0.9.4
+      - 0.9.5
+      - 0.9.6
+    allOf:
+    - class:io.heap.autocapture.compose.ComposeAutocaptureSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/heap/autocapture/compose/ComposeAutocaptureSDK;->register(Z)V

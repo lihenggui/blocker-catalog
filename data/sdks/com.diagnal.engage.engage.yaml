@@ -1,0 +1,48 @@
+id: com.diagnal.engage.engage
+name: Diagnal Engage
+category: customer-engagement
+website: https://engage.diagnal.com/
+i18n:
+  en:
+    description: Engage Android SDK
+  zh-CN:
+    description: 适用于 Android 的 Engage SDK
+components:
+  com.diagnal.engage.InstallReferrerReceiver: null
+  com.diagnal.engage.campaign.preview.CampaignPreviewCallbackActivity: null
+  com.diagnal.engage.messaging.FirebaseIDService: null
+  com.diagnal.engage.messaging.MessagingService: null
+  com.diagnal.engage.messaging.VideoCampaignActivity: null
+  com.diagnal.engage.messaging.huawei.HuaweiMessageService: null
+variants:
+  standard:
+    sources:
+      com.diagnal.engage:engage:
+      - 1.2.9
+      - 1.2.9-alpha1
+      - 1.2.9-alpha2
+      - 1.3.0
+      - 1.3.0-alpha2
+      - 1.3.1
+      - 1.3.2
+      - 1.3.2-alpha1
+      - 1.3.2-alpha2
+      - 1.3.3
+      - 1.3.4-alpha1
+      - 1.3.4-alpha2
+      - 1.3.4-alpha3
+      - 1.3.6
+      - 1.3.6-alpha2
+      - 1.3.6-alpha3
+      - 1.3.6-alpha4
+      - 1.3.7-alpha1
+      - 1.3.8-alpha
+      com.github.diagnal:engage:
+      - 1.1.6
+    allOf:
+    - class:com.diagnal.engage.Engage
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/diagnal/engage/Engage;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)Lcom/diagnal/engage/Engage;
+    - route: explicit
+      entryPoint: method:Lcom/diagnal/engage/Engage;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/diagnal/engage/Engage;

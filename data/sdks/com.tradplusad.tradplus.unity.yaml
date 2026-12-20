@@ -1,0 +1,26 @@
+id: com.tradplusad.tradplus.unity
+name: TradPlus Unity Ads Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Unity Ads.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Unity Ads。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.unity.adapter.UnityBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.unity.adapter.UnityInterstitial
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-unity:
+      - 5.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.unity.adapter.UnityBanner

@@ -1,0 +1,30 @@
+id: com.appnexus.opensdk.appnexus.instreamvideo
+name: AppNexus Instream Video
+category: advertising
+icon: icon/microsoft.svg
+website: https://www.xandr.com
+i18n:
+  en:
+    company: Microsoft
+    description: Xandr (AppNexus) Android instream video module delivering VAST pre-roll and mid-roll
+      video ads.
+  zh-CN:
+    company: 微软
+    description: 微软 Xandr（原 AppNexus）Android 流内视频广告模块，用于投放 VAST 贴片与中插视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.appnexus.opensdk.instreamvideo.VideoAd
+v2RuleId: 49
+variants:
+  standard:
+    sources:
+      com.appnexus.opensdk:appnexus-instreamvideo:
+      - 9.5.0-1.56
+    allOf:
+    - class:com.appnexus.opensdk.instreamvideo.VideoAd
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/appnexus/opensdk/instreamvideo/VideoAd;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    - route: deferred
+      entryPoint: constructor:Lcom/appnexus/opensdk/instreamvideo/VideoAd;-><init>(Landroid/content/Context;Ljava/lang/String;I)V

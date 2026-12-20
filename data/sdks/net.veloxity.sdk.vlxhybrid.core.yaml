@@ -1,0 +1,32 @@
+id: net.veloxity.sdk.vlxhybrid.core
+name: Vlx Hybrid
+category: analytics
+website: https://bitbucket.org/veloxity/hybrid-core
+i18n:
+  en:
+    company: Veloxity
+    description: Android SDK of Real Time Contextual Offer System for Veloxity Services.
+  zh-CN:
+    company: Veloxity
+    description: 面向 Veloxity Services 实时情境优惠系统的 Android SDK。
+components:
+  net.veloxity.sdk.hybrid_core.BootReceiver: null
+  net.veloxity.sdk.hybrid_core.VlxHybridService: null
+  net.veloxity.sdk.hybrid_core.vskor.workManager.AlarmSetReceiver: null
+  net.veloxity.sdk.hybrid_core.vskor.workManager.CalculateVSkorReceiver: null
+variants:
+  standard:
+    sources:
+      net.veloxity.sdk:vlxhybrid-core:
+      - 0.0.2
+      - 0.0.5
+      - 0.0.6
+      - 0.0.7
+      - 0.0.8
+      - 1.0.1
+      - 1.0.3
+    allOf:
+    - class:net.veloxity.sdk.hybrid_core.VlxHybrid
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/veloxity/sdk/hybrid_core/VlxHybrid;->initialize(Lnet/veloxity/sdk/hybrid_core/VlxHybridOptions;)V

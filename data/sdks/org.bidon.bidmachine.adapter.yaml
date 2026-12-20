@@ -1,0 +1,25 @@
+id: org.bidon.bidmachine.adapter
+name: Bidon BidMachine Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with BidMachine.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 BidMachine。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.bidmachine.impl.BMBannerAdImpl
+variants:
+  standard:
+    sources:
+      org.bidon:bidmachine-adapter:
+      - 3.8.0.0
+    allOf:
+    - class:org.bidon.bidmachine.BidMachineAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/bidmachine/BidMachineAdapter;->init(Landroid/content/Context;Lorg/bidon/bidmachine/BidMachineParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

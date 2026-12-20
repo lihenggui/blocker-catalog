@@ -1,0 +1,15 @@
+id: io.github.space0o0.ads.core
+name: EasyAds Core
+category: advertising
+website: https://github.com/space0o0/ads
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.easyads.core.splash.EasyAdSplash
+variants:
+  standard:
+    sources:
+      io.github.space0o0:ads-core:
+      - 0.0.3
+    allOf:
+    - class:com.easyads.core.EasyAdBaseAdspot

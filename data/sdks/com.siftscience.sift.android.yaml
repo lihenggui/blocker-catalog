@@ -1,0 +1,31 @@
+id: com.siftscience.sift.android
+name: Sift Android
+category: analytics
+website: https://github.com/SiftScience/sift-android
+i18n:
+  en:
+    description: Sift Android Beta
+  zh-CN:
+    description: Sift Android 测试版
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:siftscience.android.SiftImpl
+  - class:siftscience.android.SiftImpl$2
+  - class:siftscience.android.Uploader
+variants:
+  standard:
+    sources:
+      com.siftscience:sift-android:
+      - 1.3.0
+    allOf:
+    - class:siftscience.android.Sift
+    initialization:
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Lsiftscience/android/Sift$Config;)V
+    - route: explicit
+      entryPoint: method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Lsiftscience/android/Sift$Config;Ljava/lang/String;)V

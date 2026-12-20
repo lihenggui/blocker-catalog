@@ -1,0 +1,35 @@
+id: io.github.gybguohao.zofferwall
+name: ZOfferwall
+category: advertising
+website: https://github.com/gybguohao/zofferwall
+i18n:
+  en:
+    description: Integral third-party offerwall sdk
+  zh-CN:
+    description: Integral 第三方积分墙 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mili.zofferwall.b.a
+- kind: ad-mediation
+  allOf:
+  - class:com.mili.zofferwall.b.d
+- kind: ad-mediation
+  allOf:
+  - class:com.mili.zofferwall.b.f
+- kind: ad-mediation
+  allOf:
+  - class:com.mili.zofferwall.b.g
+- kind: ad-mediation
+  allOf:
+  - class:com.mili.zofferwall.b.h
+variants:
+  standard:
+    sources:
+      io.github.gybguohao:zofferwall:
+      - 1.0.4
+    allOf:
+    - class:com.mili.zofferwall.ZOfferwall
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mili/zofferwall/ZOfferwall;->initSdk(Landroid/content/Context;Lcom/mili/zofferwall/OnZOfferwallListener;)V

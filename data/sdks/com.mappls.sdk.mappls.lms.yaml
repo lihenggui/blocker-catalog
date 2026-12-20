@@ -1,0 +1,34 @@
+id: com.mappls.sdk.mappls.lms
+name: Mappls LMS
+category: analytics
+i18n:
+  en:
+    company: MapmyIndia
+    description: Mappls SDK for Android. https://about.mappls.com
+  zh-CN:
+    company: MapmyIndia
+    description: 适用于 Android 的 Mappls SDK（https://about.mappls.com）
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.mappls.android.lms.MapplsLMSAPI
+  - class:com.mappls.android.lms.PersistentIdentity
+- kind: audience-profiling
+  allOf:
+  - class:com.mappls.android.lms.MapplsLMSAPI$PeopleImpl
+- kind: behavior-analytics
+  allOf:
+  - class:com.mappls.android.lms.LMSMessages$Worker$AnalyticsMessageHandler
+variants:
+  standard:
+    sources:
+      com.mappls.sdk:mappls-lms:
+      - 1.0.10
+      - 1.0.9
+    allOf:
+    - class:com.mappls.android.lms.MapplsLMSManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mappls/android/lms/MapplsLMSManager;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/mappls/android/lms/MapplsLMSManager;->initialize(Landroid/content/Context;Ljava/lang/String;)V

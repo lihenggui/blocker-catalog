@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:mintegral",
+      "namespace": "com.google.ads.mediation.mintegral",
+      "declarations": [
+        "class:com.google.ads.mediation.mintegral.MintegralMediationAdapter",
+        "instance:Lcom/google/ads/mediation/mintegral/MintegralMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.mintegral.rtb.MintegralRtbBannerAd": "d7f840a114613fa902d9d72a6ea68966d1dc048f204cdfc5a7913670b53cf92b",
+          "com.google.ads.mediation.mintegral.rtb.MintegralRtbInterstitialAd": "0eea8ed9f2b31081c062f67df769dc0378a62845f1831a2db2660011342a7b0b",
+          "com.google.ads.mediation.mintegral.rtb.MintegralRtbRewardedAd": "1dc43ff50ececf17ce1fd9d014ae3cc389434044b9fe63a2473b0d7be57c988e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/mintegral/rtb/MintegralRtbBannerAd;->loadAd(Lcom/google/android/gms/ads/mediation/MediationBannerAdConfiguration;Lcom/google/ads/mediation/mintegral/MediationUtilsWrapper;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/mintegral/rtb/MintegralRtbInterstitialAd;->loadAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;)V",
+              "Lcom/google/ads/mediation/mintegral/MintegralBidNewInterstitialAdWrapper;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/mintegral/rtb/MintegralRtbRewardedAd;->loadAd(Lcom/google/android/gms/ads/mediation/MediationRewardedAdConfiguration;)V",
+              "Lcom/google/ads/mediation/mintegral/MintegralBidRewardedAdWrapper;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "17.1.81.1": "e032e4cc48ea2b0ee89c730849170ee1afc9c47ff92cfd64c1a2a943611f88ea",
+        "17.2.21.0": "4775c36c86e57d81d8afd2bc4482bc36ccdd8cde4a436829e2ba848c582c4acf"
+      }
+    }
+  ]
+}

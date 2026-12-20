@@ -1,0 +1,31 @@
+id: com.iusmob.adklein.ad.adapter.toutiao
+name: AdKlein Toutiao Adapter
+category: advertising
+website: https://github.com/iusmob
+i18n:
+  en:
+    company: Mobius Digital
+    description: AdKlein mediation adapter connecting AdKlein ad aggregation with ByteDance CSJ (Toutiao).
+  zh-CN:
+    company: 杭州莫比乌斯
+    description: AdKlein 广告聚合适配器，用于将 AdKlein 聚合 SDK 对接至 字节跳动穿山甲广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.toutiao.adapter.banner.TTAggrBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.toutiao.adapter.feed.TTAggrNativeAd
+- kind: ad-mediation
+  allOf:
+  - class:com.iusmob.adklein.toutiao.adapter.splash.TTAggrSplash
+variants:
+  standard:
+    sources:
+      com.iusmob.adklein.ad.adapter:toutiao:
+      - 2.1.0
+    allOf:
+    - class:com.iusmob.adklein.toutiao.adapter.AggrTTSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iusmob/adklein/toutiao/adapter/AggrTTSdk;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLcom/iusmob/adklein/ad/AdKleinInitConfig;)V

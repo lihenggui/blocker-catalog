@@ -1,0 +1,30 @@
+id: com.jd.ad.jdsdk
+name: JADYun
+category: advertising
+icon: icon/jd.png
+website: https://jadyun.jd.com
+i18n:
+  en:
+    company: JD.com
+    description: JD Ads (JADYun) mobile advertising SDK for serving splash, feed, banner, and interstitial
+      ads on Android.
+  zh-CN:
+    company: 京东
+    description: 京东京媒平台（JADYun）移动广告 SDK，提供开屏、信息流、横幅及插屏广告变现服务。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.jd.ad.sdk.imp.banner.JadBanner
+v2RuleId: 18
+components:
+  com.jd.ad.sdk.activity.JadWebviewActivity: null
+variants:
+  standard:
+    sources:
+      com.jd.ad:jdsdk:
+      - 1.4.6
+    allOf:
+    - class:com.jd.ad.sdk.JadYunSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/jd/ad/sdk/JadYunSdk;->init(Landroid/app/Application;Lcom/jd/ad/sdk/JadYunSdkConfig;)V

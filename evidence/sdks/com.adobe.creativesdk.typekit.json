@@ -1,0 +1,90 @@
+{
+  "groups": [
+    {
+      "module": "com.adobe.creativesdk:typekit",
+      "namespace": "com.adobe.creativesdk.typekit",
+      "declarations": [
+        "class:com.adobe.creativesdk.typekit.AdobeTypekitManager",
+        "instance:Lcom/adobe/creativesdk/typekit/AdobeTypekitManager;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.adobe.creativesdk.typekit.TypekitActivity",
+        "component:activity:com.adobe.creativesdk.typekit.TypekitFilterActivity",
+        "component:activity:com.adobe.creativesdk.typekit.TypekitFontInfoActivity",
+        "component:activity:com.adobe.creativesdk.typekit.TypekitSampleTextPicker"
+      ],
+      "versions": {
+        "0.9.1062": "3dfde25b29a689822b1971720daacfb84cbb8e720b3283e75be03adc70a78509",
+        "0.9.1186": "4289b35ad11f9d76220e2b162bde37c98c54f7ed1bc54b0bef8c2a85200d478e",
+        "0.9.1251": "45a9ae098d69c899c4c98d660ad4f9e52fb863230abdfa010b28f0e9b99d96bc"
+      },
+      "behaviorByVersion": {
+        "0.9.1062": {
+          "classes": {
+            "com.adobe.creativesdk.typekit.TypekitETSEvent": null
+          },
+          "paths": []
+        },
+        "0.9.1186": {
+          "classes": {
+            "com.adobe.creativesdk.typekit.TypekitETSEvent": "018da29b0847c69ec9dee617831eb6c8f9afab12890e554f96526755d80fbb77"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/creativesdk/typekit/TypekitETSEvent;->logAppSelectEvent(Ljava/lang/String;)V",
+                "Lcom/adobe/creativesdk/typekit/TypekitETSEvent;->endAndTrackEvent()V"
+              ]
+            }
+          ]
+        },
+        "0.9.1251": {
+          "classes": {
+            "com.adobe.creativesdk.typekit.TypekitETSEvent": "f8b87cb39216d015acc53457a1757931d7631dcd81e0caf3c0b96144e61e311e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/adobe/creativesdk/typekit/TypekitETSEvent;->logAppSelectEvent(Ljava/lang/String;)V",
+                "Lcom/adobe/creativesdk/typekit/TypekitETSEvent;->endAndTrackEvent()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.adobe.creativesdk:typekit",
+      "namespace": "com.adobe.creativesdk.typekit",
+      "declarations": [
+        "class:com.adobe.creativesdk.typekit.AdobeTypekitManager",
+        "instance:Lcom/adobe/creativesdk/typekit/AdobeTypekitManager;->init(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.adobe.creativesdk.typekit.TypekitActivity",
+        "component:activity:com.adobe.creativesdk.typekit.TypekitFilterActivity",
+        "component:activity:com.adobe.creativesdk.typekit.TypekitFontInfoActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.creativesdk.typekit.TypekitETSEvent": "f8b87cb39216d015acc53457a1757931d7631dcd81e0caf3c0b96144e61e311e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/creativesdk/typekit/TypekitETSEvent;->logAppSelectEvent(Ljava/lang/String;)V",
+              "Lcom/adobe/creativesdk/typekit/TypekitETSEvent;->endAndTrackEvent()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.9.2001-30": "cc8a1330b596fd2d22d9819808c2fbce679f5c9859ca551c1f966ed5c10eb28a",
+        "0.9.2006-5": "cd783485bc40e3da1b07a1090f002bced3f98d9b37f0f5d7bcdf1c856e80499b"
+      }
+    }
+  ]
+}

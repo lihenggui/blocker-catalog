@@ -1,0 +1,20 @@
+id: com.appodeal.ads.sdk.services.sentry.analytics
+name: Sentry
+category: analytics
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Sentry_analytics service adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: 用于 Appodeal SDK 聚合的 Sentry_analytics 服务适配器
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.services:sentry_analytics:
+      - 3.0.1.0
+      - 3.0.1.1
+    allOf:
+    - class:com.appodeal.ads.services.sentry_analytics.SentryAnalyticsService

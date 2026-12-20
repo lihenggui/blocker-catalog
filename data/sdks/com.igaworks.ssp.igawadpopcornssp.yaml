@@ -1,0 +1,60 @@
+id: com.igaworks.ssp.igawadpopcornssp
+name: AdPopcorn SSP
+category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.igaworks.ssp.common.adapter.AppLovinMaxDynamicBidAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.igaworks.ssp.common.adapter.MintegralAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.igaworks.ssp.common.adapter.PangleAdapter
+v2RuleId: 337
+components:
+  com.igaworks.ssp.debug.AdInspectorActivity: null
+  com.igaworks.ssp.part.BuildInfoActivity: null
+  com.igaworks.ssp.part.contents.activity.AdPopcornSSPContentsAdActivity: null
+  com.igaworks.ssp.part.interstitial.activity.AdPopcornSSPInterstitialActivity: null
+  com.igaworks.ssp.part.popcontents.activity.AdPopcornSSPPopContentsAdActivity: null
+  com.igaworks.ssp.part.video.activity.AdPopcornSSPRewardPlusWebViewActivity: null
+  com.igaworks.ssp.part.video.activity.AdPopcornSSPVideoActivity: null
+  com.igaworks.ssp.rewardplus.activity.AdPopcornSSPRewardAdPlusPageActivity: null
+variants:
+  standard:
+    sources:
+      com.igaworks.ssp:IgawAdPopcornSSP:
+      - 3.10.0
+      - 3.10.1
+      - 3.10.2
+      - 3.10.3
+      - 3.10.4
+      - 3.10.5
+      - 3.10.6
+      - 3.10.7
+      - 3.10.8
+      - 3.10.9
+      - 3.11.0
+      - 3.11.1
+      - 3.11.2
+      - 3.11.3
+      - 3.11.4
+      - 3.11.5
+      - 3.8.2
+      - 3.9.5
+      - 3.9.6
+      - 3.9.7
+      - 3.9.8
+    allOf:
+    - class:com.igaworks.ssp.AdPopcornSSP
+    - class:com.igaworks.ssp.SSPErrorCode
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/ssp/AdPopcornSSP;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/ssp/AdPopcornSSP;->init(Landroid/content/Context;Lcom/igaworks/ssp/SdkInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/ssp/AdPopcornSSP;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/igaworks/ssp/AdPopcornSSP;->init(Landroid/content/Context;Ljava/lang/String;Lcom/igaworks/ssp/SdkInitListener;)V

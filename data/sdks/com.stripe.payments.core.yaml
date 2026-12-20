@@ -1,0 +1,66 @@
+id: com.stripe.payments.core
+name: Stripe Android Payments
+category: payments
+icon: icon/stripe.svg
+website: https://github.com/stripe/stripe-android
+i18n:
+  en:
+    company: Stripe
+    description: The core module of Stripe Payment Android SDK
+  zh-CN:
+    company: Stripe
+    description: Stripe Payment Android SDK 的核心模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.view.DefaultCardElementAnalyticsRequestExecutor$report$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.view.PaymentAuthWebViewActivity
+  - class:com.stripe.android.view.PaymentAuthWebViewActivityViewModel
+components:
+  com.stripe.android.challenge.confirmation.IntentConfirmationChallengeActivity: null
+  com.stripe.android.challenge.passive.PassiveChallengeActivity: null
+  com.stripe.android.challenge.passive.warmer.activity.PassiveChallengeWarmerActivity: null
+  com.stripe.android.googlepaylauncher.GooglePayLauncherActivity: null
+  com.stripe.android.googlepaylauncher.GooglePayPaymentMethodLauncherActivity: null
+  com.stripe.android.googlepaylauncher.callback.StripeGooglePayPaymentDataCallbacksService: null
+  com.stripe.android.payments.StripeBrowserLauncherActivity: null
+  com.stripe.android.payments.StripeBrowserProxyReturnActivity: null
+  com.stripe.android.payments.bankaccount.ui.CollectBankAccountActivity: null
+  com.stripe.android.payments.core.authentication.threeds2.Stripe3ds2TransactionActivity: null
+  com.stripe.android.payments.paymentlauncher.PaymentLauncherConfirmationActivity: null
+  com.stripe.android.view.PaymentAuthWebViewActivity: null
+  com.stripe.android.view.PaymentRelayActivity: null
+variants:
+  standard:
+    sources:
+      com.stripe:payments-core:
+      - 21.19.0
+      - 23.10.0
+      - 23.10.1
+      - 23.11.0
+      - 23.11.1
+      - 23.12.0
+      - 23.13.0
+      - 23.13.1
+      - 23.14.0
+      - 23.15.0
+      - 23.16.0
+      - 23.17.0
+      - 23.17.1
+      - 23.18.0
+      - 23.19.0
+      - 23.20.0
+      - 23.21.0
+      - 23.22.0
+      - 23.23.0
+      - 23.24.0
+      - 23.25.0
+    allOf:
+    - class:com.stripe.android.Stripe
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/stripe/android/PaymentConfiguration;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/stripe/android/PaymentConfiguration;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,0 +1,51 @@
+id: io.github.rakutenanalytics.analytics
+name: Rakuten Analytics
+category: analytics
+icon: icon/rakuten.svg
+website: https://github.com/rakutenanalytics/android-ranalytics
+i18n:
+  en:
+    company: Rakuten
+    description: Rakuten Analytics SDK for Android providing event tracking and automatic lifecycle reporting
+      to Rakuten Analytics Tracker (RAT).
+  zh-CN:
+    company: 乐天
+    description: 乐天（Rakuten）Android 数据分析 SDK，提供事件追踪并自动向 Rakuten Analytics Tracker 上报应用生命周期事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rakuten.tech.mobile.analytics.Event
+components:
+  com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider: null
+  com.rakuten.tech.mobile.analytics.geo.receiver.LocationBroadcastReceiver: null
+variants:
+  api-5b0693f459:
+    sources:
+      io.github.rakutenanalytics:analytics:
+      - 12.0.0
+      - 13.0.0
+      - 13.0.1
+      - 13.1.0
+    allOf:
+    - class:com.rakuten.tech.mobile.analytics.Tracker
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider
+    - route: explicit
+      entryPoint: instance:Lcom/rakuten/tech/mobile/analytics/AnalyticsManager$Companion;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/rakuten/tech/mobile/analytics/AnalyticsManager;->initialize(Landroid/content/Context;)V
+  standard:
+    sources:
+      io.github.rakutenanalytics:analytics:
+      - 11.0.0
+      - 11.1.0
+      - 11.2.0
+      - 11.2.1
+      - 11.3.0
+      - 11.4.0
+    allOf:
+    - class:com.rakuten.tech.mobile.analytics.Tracker
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.rakuten.tech.mobile.analytics.AnalyticsInitContentProvider

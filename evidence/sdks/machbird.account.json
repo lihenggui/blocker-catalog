@@ -1,0 +1,369 @@
+{
+  "groups": [
+    {
+      "module": "com.apusapps:machbird",
+      "namespace": "com.machbird.library",
+      "declarations": [
+        "class:com.machbird.library.MachBirdInitProvider",
+        "class:com.machbird.library.MachBirdSDK",
+        "component:provider:com.machbird.library.MachBirdInitProvider"
+      ],
+      "components": [
+        "component:provider:com.machbird.library.MachBirdInitProvider"
+      ],
+      "versions": {
+        "2.0.0-beta01": "40a31c31e2be30c6f4747419984b1fbe9a6be1aac30fb9d07940c4bd75fc6329",
+        "2.0.0-beta02": "98bf1d20385378bbd1e4616351edb4395ff23d54e9d88e6094067692460e76ab",
+        "2.0.0-beta04": "d1a0a32752be7a1d05737c38fbd34fed91852a84a9aa4175d38d1c8ff2b19308",
+        "2.0.0-beta05": "5274d5fcdb70dde7e6000fd27b366b4a70b3bb4ca977c397fd42b8188c0ca00d",
+        "2.0.0-beta07": "7239e203584e8e300a7cf392df88455f4f8e3c77154929868eb75909b01bd1ae"
+      },
+      "behaviorByVersion": {
+        "2.0.0-beta01": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "735e50deea50c9c0ae8e9947f5f9662740bf8bce8a3f99a1abc068ae90d0c61e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.0-beta02": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "735e50deea50c9c0ae8e9947f5f9662740bf8bce8a3f99a1abc068ae90d0c61e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.0-beta04": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "1d0d56bccdfedb31dee130ca00c1baf2e0d0f6a2fb433a2dac233cfb9bcd082b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.0-beta05": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "df48946a5173cd95e3e1581ac1397989c13b3b79751ffe1f05d9af04c154f21f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.0-beta07": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "5ce1cce146d9124aa47060b8335c9ff8c4898484c3611d2d22ff86ded9b38c2d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.machbird:machbird-account",
+      "namespace": "com.machbird.library",
+      "declarations": [
+        "class:com.machbird.library.BaseMachBirdSDK",
+        "class:com.machbird.library.MachBirdInitProvider",
+        "class:com.machbird.library.MachBirdSDK",
+        "class:com.machbird.library.MachbirdSDKJSAPI",
+        "component:provider:com.machbird.library.MachBirdInitProvider"
+      ],
+      "components": [
+        "component:activity:com.machbird.library.MachBirdWebActivity",
+        "component:provider:com.machbird.library.MachBirdInitProvider"
+      ],
+      "versions": {
+        "1.0.0-beta01": "ccd8406e18649654f3ee47c3578876f98a71a280f351063691f9895671127c4c",
+        "1.0.0-rc01": "5fcb069becc667d6cd9b3270aa5ae0dbb7a4bddf75c81e89bbe9870b96b2aed5",
+        "1.0.0-rc02": "c71928ab4178decf91a37df11cb4c993c853c12abbe345090404617dd0ab0e86",
+        "1.1.0-rc01": "6c64d2eaf602886eb84492569846bd6b1bbf7bf6d5793d130b628536fae53380",
+        "1.1.0-rc03": "6cefdeca95fec2adc635852584771a998940f6c175dc42a5a8fbd2f6bdd4521a",
+        "1.1.0-rc04": "9e6743e94d115cabde55abd5c20780e57e940fc33a0ecd03896835b29db97bad",
+        "1.2.0-rc01": "70ee39d76d186ab7bb8f47174fe427e2172db8208bdefa1bd2fdd036fae82f7e",
+        "1.2.0-rc02": "d7a8906fcbb7b89dfc088471be5547279a706f0aae71a34d14bdd6bdcb53cb1e",
+        "1.2.0-rc04": "adba10a382683e0051a490fdb9dede318af9b22f5cd107ed8023f26787dc32be",
+        "1.2.0-rc05": "e254d2ea9678a5ea185a44ebac2b6e29cc93fe83125ad85b7c10956cb045e88a",
+        "1.2.0-rc06": "a490fc9c9561927ed641824a1d235d6f7694917e70ab939451be4ea827e86e1d",
+        "1.2.0-rc07": "fe99bbe09b9646c8c68da7a1c342561b5342d7f14913d4c1e34be3cde8c74058",
+        "1.2.0-rc08": "d5b3041a4864e60868d62718e45ac2cdf94999be96db514c058c28a086f4c6f7",
+        "1.2.0-rc09": "ae2c205dd8d0e456690cdfe2c1fa0b03d29ec6f393837829a82a783a16a739f9",
+        "1.2.0-rc10": "54fb8b619b421c02c4c1e9e39455544a16cefe06510378cdf0f6214aba87bd14",
+        "1.2.0-rc11": "f804661cdb01ce05b2b213cf80d738a738fb93f95a63dc302a722d18cb0b6cd2",
+        "1.2.0-rc12": "def13d2b0f4ba16a39d59ea4e88b99156fb0b5583d4ca632af5732d4d2953c2b"
+      },
+      "behaviorByVersion": {
+        "1.0.0-beta01": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "1066bce60d7818cde4e526484a2f5c07b9678835782d62babec7724a149d5de8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.0-rc01": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "c41f6307a14100a985699655a16839f7391c3b67028e403c3266bf55ce1fb72a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.0-rc02": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "c41f6307a14100a985699655a16839f7391c3b67028e403c3266bf55ce1fb72a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.0-rc01": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "c6460e2d1da10c2e6541ae854be772ba775c3bc3f8ab0ab651e680ced76cf8ab"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.0-rc03": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "427a03ce326c7719e8114438f989a6c00609e9998beedd90650595c49296ba00"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.1.0-rc04": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "4d7c7842c29a16c45416f160ba522e3e962933a1c3b36504c2956eedff7b7950"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc01": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "4b0e6be0d00871848be2bdf84c884436c69191c917c3a62cdd23c2b37f455c9b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc02": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "e438055f68dcff9090a0ac5f0af7183560b5b5f497cc5792929d62523dc3a32c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc04": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "b3ef14c5ed62c39a05bf8d313eef82ac0098578d5e9e5e3e5c36dcbe8e95ea89"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc05": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "96fdfcd059eaf2caf7ad5be3c3ed1f6e19e6ca9a5b9bcd0e95caa0549a101bc1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc06": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "dba45fd3919efcfc9ab7f8b5a2578cc06753382a285a69946a15736c64ea47db"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc07": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "75771458a6d4b9d7d9071e3136845bb99adc79bc1ed7943eab908bf05c40e45d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc08": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "e8f959f9cf2af38f9bacda2bdbaeaa259d0b5fad03ca472990a895b0907fba39"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc09": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "f519ac23f61c36bc077f59f35a3b87343865ec76467160daf5916f1137a67d02"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc10": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "b8425acfabb57e69cc47d8fbf74bc8bea5e28c94796e8a762b5e2e66f6f9cba7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc11": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "b8425acfabb57e69cc47d8fbf74bc8bea5e28c94796e8a762b5e2e66f6f9cba7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "1.2.0-rc12": {
+          "classes": {
+            "com.machbird.library.MachbirdSDKJSAPI": "b8425acfabb57e69cc47d8fbf74bc8bea5e28c94796e8a762b5e2e66f6f9cba7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/machbird/library/MachbirdSDKJSAPI;->logEvent(ILjava/lang/String;)V",
+                "Lcom/machbird/library/MachBirdSDK;->logEvent(ILandroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

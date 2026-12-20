@@ -1,0 +1,39 @@
+id: com.taboola.android.sdk.plus.beta
+name: Taboola SDK Plus
+category: content-discovery
+website: https://www.taboola.com
+i18n:
+  en:
+    company: Taboola
+    description: Taboola Android SDK Plus delivering native content recommendation feeds and sponsored
+      articles.
+  zh-CN:
+    company: Taboola
+    description: Taboola Android SDK Plus，用于在应用内展示原生内容推荐信息流与赞助广告。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taboola.android.plus.notifications.scheduled.TBScheduledNotificationAnalyticsManager
+v2RuleId: 193
+components:
+  com.taboola.android.plus.core.RemoteConfigRefreshJob: null
+  com.taboola.android.plus.home.screen.widget.TBHomeScreenWidget: null
+  com.taboola.android.plus.home.screen.widget.TBWidgetService: null
+  com.taboola.android.plus.home.screen.widget.job.WidgetRefreshJob: null
+  com.taboola.android.plus.notifications.push.OcambaPushReceiver: null
+  com.taboola.android.plus.notifications.push.PushNotificationsStateReceiver: null
+  com.taboola.android.plus.notifications.scheduled.ScheduledNotificationStateReceiver: null
+  com.taboola.android.plus.notifications.scheduled.TBNotificationRefreshJob: null
+  com.taboola.android.plus.notifications.scheduled.TaboolaUnlockActivity: null
+  com.taboola.android.plus.shared.OnApplicationUpdatedReceiver: null
+  com.taboola.android.plus.shared.SdkPlusContextProvider: null
+variants:
+  standard:
+    sources:
+      com.taboola:android-sdk-plus-beta:
+      - 2.1.0.rc9
+    allOf:
+    - class:com.taboola.android.plus.core.SdkPlusCore
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.taboola.android.plus.shared.SdkPlusContextProvider

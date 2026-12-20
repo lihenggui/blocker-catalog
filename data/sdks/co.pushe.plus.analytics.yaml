@@ -1,0 +1,15 @@
+id: co.pushe.plus.analytics
+name: Pushe Analytics
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:co.pushe.plus.analytics.PusheAnalytics
+v2RuleId: 492
+variants:
+  standard:
+    sources:
+      co.pushe.plus:analytics:
+      - 2.6.4
+    allOf:
+    - class:co.pushe.plus.analytics.PusheAnalytics

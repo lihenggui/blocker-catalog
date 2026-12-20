@@ -1,0 +1,101 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:IronSource-mediation",
+      "namespace": "com.consoliads.mediation.ironsource",
+      "declarations": [
+        "class:com.consoliads.mediation.ironsource.CASupersonicManager",
+        "instance:Lcom/consoliads/mediation/ironsource/CASupersonicManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.ironsource.CASupersonicBanner": "810bc69844f428dd84790e290f84e00344ea442d48eab0d67fa3739d925bb9c5"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/ironsource/CASupersonicBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/ironsource/mediationsdk/IronSource;->loadBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "v7.1.11": "9065ef969a48c1a63793fc159004d36ad8799943c907eafebd336788c8dd30ba"
+      }
+    },
+    {
+      "module": "com.consoliads:ironsource-mediation",
+      "namespace": "com.consoliads.mediation.ironsource",
+      "declarations": [
+        "class:com.consoliads.mediation.ironsource.CASupersonicManager",
+        "instance:Lcom/consoliads/mediation/ironsource/CASupersonicManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;)V"
+      ],
+      "versions": {
+        "7.2.4.1_v13_1.0": "8c81249b4698a0242b85edcbf6e7630af8242b3875de3df88236344464ce47fd",
+        "v7.1.13-1.2": "5191d345d03f34462fb9aec45bdb44306ab339705f8994e70fcbd9be18f721e4",
+        "v7.1.13-1.3": "bd72315dec98fd77a1fcc3f774b2dfc9d82362c1d036df115541d110ea3d687f",
+        "v7.2.4.1-1.0": "6710b83af72fe02145090009831a6582bc9b21657e8723351b8b429d2b51516a"
+      },
+      "behaviorByVersion": {
+        "7.2.4.1_v13_1.0": {
+          "classes": {
+            "com.consoliads.mediation.ironsource.CASupersonicBanner": "33c2fb42480cfd040f1145e6400a2df484a4ed10555175c2dfd3a6f62a5e03de"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/ironsource/CASupersonicBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;)V"
+              ]
+            }
+          ]
+        },
+        "v7.1.13-1.2": {
+          "classes": {
+            "com.consoliads.mediation.ironsource.CASupersonicBanner": "810bc69844f428dd84790e290f84e00344ea442d48eab0d67fa3739d925bb9c5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/ironsource/CASupersonicBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;)V"
+              ]
+            }
+          ]
+        },
+        "v7.1.13-1.3": {
+          "classes": {
+            "com.consoliads.mediation.ironsource.CASupersonicBanner": "403d117f90e245ecb2cadd1d5a9f96fb2d1bfad721df62bf0cf6c925432bdfb4"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/ironsource/CASupersonicBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;)V"
+              ]
+            }
+          ]
+        },
+        "v7.2.4.1-1.0": {
+          "classes": {
+            "com.consoliads.mediation.ironsource.CASupersonicBanner": "403d117f90e245ecb2cadd1d5a9f96fb2d1bfad721df62bf0cf6c925432bdfb4"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/ironsource/CASupersonicBanner;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/ironsource/mediationsdk/IronSource;->loadBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

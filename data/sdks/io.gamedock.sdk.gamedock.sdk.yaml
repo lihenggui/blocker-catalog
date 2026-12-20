@@ -1,0 +1,62 @@
+id: io.gamedock.sdk.gamedock.sdk
+name: GameDock SDK
+category: gaming
+website: https://gamedock.io/
+i18n:
+  en:
+    description: The Android Gamedock SDK
+  zh-CN:
+    description: Android 端 Gamedock SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.gamedock.sdk.ads.admob.AdMobManager
+- kind: behavior-analytics
+  allOf:
+  - class:io.gamedock.sdk.events.EventManager
+components:
+  io.gamedock.sdk.ads.admob.AdMobAdActivity: null
+  io.gamedock.sdk.ads.internal.GamedockAdsAdActivity: null
+  io.gamedock.sdk.pushnotifications.NotificationDismissedReceiver: null
+  io.gamedock.sdk.support.SupportActivity: null
+  io.gamedock.sdk.utils.agegate.AgeGateActivity: null
+  io.gamedock.sdk.utils.apprate.AppRateActivity: null
+  io.gamedock.sdk.utils.azerionConnect.AzerionConnectActivity: null
+  io.gamedock.sdk.utils.azerionConnect.AzerionRedirectUriReceiverActivity: null
+  io.gamedock.sdk.utils.device.InstallReferrerReceiver: null
+  io.gamedock.sdk.utils.permissions.PermissionRationaleActivity: null
+  io.gamedock.sdk.utils.permissions.air.AIRPermissionActivity: null
+  io.gamedock.sdk.utils.privacy.PrivacyPolicyActivity: null
+  io.gamedock.sdk.web.WebViewActivity: null
+variants:
+  standard:
+    sources:
+      io.gamedock.sdk:gamedock-sdk:
+      - 4.2.0
+      - 4.2.1
+      - 4.2.2
+      - 5.0.0
+      - 5.1.0
+      - 5.1.1
+      - 5.1.2
+      - 5.1.3
+      - 5.2.0
+      - 5.2.1
+      - 5.2.2
+      - 5.2.3
+      - 5.2.4
+      - 5.3.0
+      - 5.3.1
+      - 5.3.2
+      - 5.3.3
+    allOf:
+    - class:io.gamedock.sdk.GamedockSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/gamedock/sdk/GamedockSDK;->init(Landroid/app/Activity;Lio/gamedock/sdk/initialization/InitializationOptions;)V
+    - route: explicit
+      entryPoint: instance:Lio/gamedock/sdk/GamedockSDK;->init(ZZ)V
+    - route: explicit
+      entryPoint: instance:Lio/gamedock/sdk/GamedockSDK;->init(ZZLjava/util/HashMap;)V
+    - route: explicit
+      entryPoint: method:Lio/gamedock/sdk/initialization/InitializationManager;->initializeSDK(Landroid/content/Context;)V

@@ -1,0 +1,54 @@
+id: pub.adfly.adfly.sdk
+name: AdFly SDK
+category: advertising
+website: https://adfly.co/
+i18n:
+  en:
+    description: AdFly Android SDK
+  zh-CN:
+    description: AdFly 的 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.sdk.interactive.LandingPageAd
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.sdk.interactive.PopupBannerAd
+- kind: ad-serving
+  allOf:
+  - class:com.adfly.sdk.interstitial.InterstitialAd
+components:
+  com.adfly.sdk.core.activity.WebViewActivity: null
+  com.adfly.sdk.interactive.PopupBannerActivity: null
+  com.adfly.sdk.rewardedvideo.InterstitialShowActivity: null
+  com.adfly.sdk.rewardedvideo.RewardedVideoCacheActivity: null
+  com.adfly.sdk.rewardedvideo.SspRewardVideoShowActivity: null
+variants:
+  standard:
+    sources:
+      pub.adfly:adfly-sdk:
+      - 0.13.0
+      - 0.14.0
+      - 0.14.1
+      - 0.14.2
+      - 0.14.3
+      - 0.14.4
+      - 0.14.5
+      - 0.15.0
+      - 0.16.0
+      - 0.17.0-beta01
+      - 0.18.0-beta01
+      - 0.18.0-beta02
+      - 0.19.0-beta01
+      - 0.20.0
+      - 0.20.0-beta01
+      - 0.20.1
+      - 0.21.0-beta01
+      - 0.22.0-beta01
+      - 0.22.1-beta01
+      - 0.22.2-beta01
+    allOf:
+    - class:com.adfly.sdk.core.AdFlySdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adfly/sdk/core/AdFlySdk;->initialize(Landroid/app/Application;Lcom/adfly/sdk/core/SdkConfiguration;Lcom/adfly/sdk/core/SdkInitializationListener;)V

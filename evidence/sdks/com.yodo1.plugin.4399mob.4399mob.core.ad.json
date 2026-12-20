@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.plugin.4399mob:4399mob-core-ad",
+      "namespace": "com.windmill.sdk",
+      "declarations": [
+        "class:com.windmill.sdk.WindMillAd",
+        "instance:Lcom/windmill/sdk/WindMillAd;->startWithAppId(Landroid/content/Context;Ljava/lang/String;)Z",
+        "instance:Lcom/windmill/sdk/WindMillAd;->startWithAppId(Landroid/content/Context;Ljava/lang/String;Lcom/windmill/sdk/WMAdConfig;)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "com.windmill.sdk.banner.WMBannerView": "268ca141907d715dca15be50da76bb08f8bdedfe93d6b8da52f41e1227c04375"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/windmill/sdk/banner/WMBannerView;->loadAd(Lcom/windmill/sdk/banner/WMBannerAdRequest;)V",
+              "Lcom/windmill/sdk/banner/b;->loadAd(Lcom/windmill/sdk/banner/WMBannerAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.2.0": "b4fa52562f9ec430aefebbcbc5ca6ef637640df13468789571a6c52a021ef29d"
+      }
+    }
+  ]
+}

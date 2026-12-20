@@ -1,0 +1,33 @@
+id: com.azerion.azerion.sdk.ads.core
+name: Azerion Ads
+category: advertising
+website: https://www.azerion.com/
+i18n:
+  en:
+    company: Azerion
+    description: The Azerion Android Core SDK
+  zh-CN:
+    company: Azerion
+    description: Azerion Android 核心 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.sdk.ads.mediation.adapter.AzerionMediationBannerAd
+components:
+  com.azerion.sdk.ads.core.ui.AzerionAdsActivity: null
+  com.azerion.sdk.ads.fullscreenad.AzerionAdsActivity: null
+variants:
+  standard:
+    sources:
+      com.azerion:azerion-sdk-ads-core:
+      - 1.0.1
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+    allOf:
+    - class:com.azerion.sdk.ads.AzerionAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/azerion/sdk/ads/AzerionAds;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/utils/settings/Settings;Lcom/azerion/sdk/ads/initialization/OnAzerionAdsInitializationCompleted;)V
+    - route: explicit
+      entryPoint: method:Lcom/azerion/sdk/ads/internal/InternalAzerionAds;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/utils/settings/Settings;Lcom/azerion/sdk/ads/initialization/OnAzerionAdsInitializationCompleted;)V

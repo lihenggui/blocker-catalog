@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:tradplus",
+      "namespace": "com.yodo1.mas.mediation.tradplus",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.tradplus.Yodo1MasTradPlusAdapter",
+        "instance:Lcom/yodo1/mas/mediation/tradplus/Yodo1MasTradPlusAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.tradplus.Yodo1MasTradPlusInterstitialAdapter": "37b35a0711d46578dfe386ca29b367ff776dbde474976017a40d51e75c539de5",
+          "com.yodo1.mas.mediation.tradplus.Yodo1MasTradPlusRewardAdapter": "7045d3e5212d10208a8950ee36b7869d6b8ac9e2a2a18410ca19c04eb34ad379"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/tradplus/Yodo1MasTradPlusInterstitialAdapter;->showInterstitialAdvertFromActivity(Landroid/app/Activity;)V",
+              "Lcom/tradplus/ads/open/interstitial/TPInterstitial;->showAd(Landroid/app/Activity;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/tradplus/Yodo1MasTradPlusRewardAdapter;->showRewardAdvertFromActivity(Landroid/app/Activity;)V",
+              "Lcom/tradplus/ads/open/reward/TPReward;->showAd(Landroid/app/Activity;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.14.2": "089e74ca0dec166ebedc8e288d5364b1f6f19a9032ba01a0ef1465288e47c848"
+      }
+    }
+  ]
+}

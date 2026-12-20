@@ -1,0 +1,23 @@
+id: com.orhanobut.tracklytics.tracklytics.runtime
+name: Tracklytics
+category: analytics
+website: https://github.com/orhanobut/tracklytics
+i18n:
+  en:
+    description: Android analytics tracklytics
+  zh-CN:
+    description: Android 埋点统计分析库 Tracklytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.orhanobut.tracklytics.TracklyticsAspect
+variants:
+  standard:
+    sources:
+      com.orhanobut.tracklytics:tracklytics-runtime:
+      - 2.1.0
+    allOf:
+    - class:com.orhanobut.tracklytics.Tracklytics
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/orhanobut/tracklytics/Tracklytics;->init(Lcom/orhanobut/tracklytics/EventSubscriber;)Lcom/orhanobut/tracklytics/Tracklytics;

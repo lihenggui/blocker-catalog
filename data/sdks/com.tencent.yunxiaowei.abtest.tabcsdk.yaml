@@ -1,0 +1,27 @@
+id: com.tencent.yunxiaowei.abtest.tabcsdk
+name: TABC SDK
+category: ab-testing
+icon: icon/tencent-cloud.svg
+website: https://cloud.tencent.com
+i18n:
+  en:
+    company: Tencent
+    description: Tencent A/B testing and feature experimentation SDK for managing experiment assignments
+      and metric reporting.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯 A/B 测试实验 SDK，用于管理实验分流配置与效果指标上报。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tencent.mtt.tabcsdk.ABTestApi
+variants:
+  standard:
+    sources:
+      com.tencent.yunxiaowei.abtest:tabcsdk:
+      - 1.0.0
+    allOf:
+    - class:com.tencent.mtt.tabcsdk.ABTestApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tencent/mtt/tabcsdk/ABTestApi;->init(Landroid/content/Context;Lcom/tencent/mtt/tabcsdk/entity/ABTestConfig;)V

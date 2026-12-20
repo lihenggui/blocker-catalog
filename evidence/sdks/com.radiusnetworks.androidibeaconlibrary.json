@@ -1,0 +1,21 @@
+{
+  "groups": [
+    {
+      "module": "com.radiusnetworks:AndroidIBeaconLibrary",
+      "namespace": "com.radiusnetworks.ibeacon",
+      "declarations": [
+        "class:com.radiusnetworks.ibeacon.IBeaconManager",
+        "instance:Lcom/radiusnetworks/ibeacon/IBeaconManager;->bind(Lcom/radiusnetworks/ibeacon/IBeaconConsumer;)V",
+        "instance:Lcom/radiusnetworks/ibeacon/IBeaconManager;->startMonitoringBeaconsInRegion(Lcom/radiusnetworks/ibeacon/Region;)V",
+        "instance:Lcom/radiusnetworks/ibeacon/IBeaconManager;->startRangingBeaconsInRegion(Lcom/radiusnetworks/ibeacon/Region;)V"
+      ],
+      "components": [
+        "component:service:com.radiusnetworks.ibeacon.IBeaconIntentProcessor",
+        "component:service:com.radiusnetworks.ibeacon.service.IBeaconService"
+      ],
+      "versions": {
+        "0.7.6": "7f05fbf954fca87d748295fbf538874c4636f84c7db063a36aa4be5744d217d3"
+      }
+    }
+  ]
+}

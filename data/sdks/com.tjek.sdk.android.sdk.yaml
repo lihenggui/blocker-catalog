@@ -1,0 +1,27 @@
+id: com.tjek.sdk.android.sdk
+name: Tjek SDK
+category: shopping
+website: https://github.com/tjek/tjek-android-sdk
+i18n:
+  en:
+    description: SDK for interacting with the different Tjek services from within your own apps.
+  zh-CN:
+    description: 用于在自有应用中与各项 Tjek 服务交互的 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tjek.sdk.TjekSDK
+variants:
+  standard:
+    sources:
+      com.tjek.sdk:android-sdk:
+      - 6.0.0
+      - 6.0.1
+      - 6.0.2
+    allOf:
+    - class:com.tjek.sdk.TjekSDK
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.tjek.sdk.TjekSDKInitializer
+    - route: explicit
+      entryPoint: instance:Lcom/tjek/sdk/TjekSDK;->initialize(Landroid/content/Context;)Lcom/tjek/sdk/TjekSDK;

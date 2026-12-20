@@ -1,0 +1,21 @@
+id: com.parse.parse.gcm.android
+name: Parse GCM
+category: push-notifications
+website: https://github.com/parse-community/Parse-SDK-Android
+i18n:
+  en:
+    description: Parse Android GCM support.
+  zh-CN:
+    description: Parse Android 的 GCM 推送支持。
+components:
+  com.parse.gcm.ParseGCMJobService: null
+variants:
+  standard:
+    sources:
+      com.parse:parse-gcm-android:
+      - 1.17.0
+      - 1.17.1
+      - 1.17.2
+      - 1.17.3
+    allOf:
+    - class:com.parse.gcm.ParseGCM

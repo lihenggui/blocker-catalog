@@ -1,0 +1,62 @@
+id: com.facebook.android.audience.network.sdk
+name: Facebook Audience Network
+category: advertising
+icon: icon/facebook.svg
+website: https://www.facebook.com/audiencenetwork/
+i18n:
+  en:
+    company: Meta
+    description: Meta Audience Network Android SDK for serving banner, native, interstitial, and rewarded
+      video ads.
+  zh-CN:
+    company: Meta
+    description: Meta Audience Network 移动广告 SDK，用于在 Android 应用中投放横幅、原生、插屏与激励视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.NativeAdBase
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.NativeAdsManager
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.RewardedInterstitialAd
+- kind: ad-serving
+  allOf:
+  - class:com.facebook.ads.RewardedVideoAd
+v2RuleId: 22
+components:
+  com.facebook.ads.AudienceNetworkActivity: null
+  com.facebook.ads.AudienceNetworkContentProvider: null
+  com.facebook.ads.internal.ipc.AdsMessengerService: null
+  com.facebook.ads.internal.ipc.AdsProcessPriorityService: null
+  com.facebook.ads.internal.ipc.RemoteANActivity: null
+variants:
+  api-33a17698a0:
+    sources:
+      com.appodeal.networks:facebook:
+      - 5.5.0
+      com.facebook.android:audience-network-sdk:
+      - 6.20.0
+      - 6.21.0
+      - 6.22.0
+    allOf:
+    - class:com.facebook.ads.NativeAd
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.facebook.ads.AudienceNetworkContentProvider
+    - route: explicit
+      entryPoint: instance:Lcom/facebook/ads/AudienceNetworkAds$InitSettingsBuilder;->initialize()V
+    - route: explicit
+      entryPoint: method:Lcom/facebook/ads/AudienceNetworkAds;->initialize(Landroid/content/Context;)V
+  api-51049764cc:
+    sources:
+      com.facebook.android:audience-network-sdk:
+      - 4.10.0
+      - 4.10.1
+      - 4.11.0
+      - 4.12.0
+      - 4.12.1
+      - 4.13.0
+    allOf:
+    - class:com.facebook.ads.NativeAd

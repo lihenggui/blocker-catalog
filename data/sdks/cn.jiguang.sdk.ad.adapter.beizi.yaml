@@ -1,0 +1,27 @@
+id: cn.jiguang.sdk.ad.adapter.beizi
+name: Beizi Ads Adapter
+category: advertising
+icon: icon/jiguang.svg
+website: https://gitee.com/jiguang-official/adjg-sdk-android
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) ADJg mediation adapter connecting Jiguang ad aggregation with
+      BeiZi Ads.
+  zh-CN:
+    company: 极光
+    description: 极光广告聚合（ADJg）适配器，用于将极光广告聚合 SDK 对接至 倍孜广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.beizi.NativeAdLoader
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.adapter:beizi:
+      - 5.2.1.6.05161
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.beizi.NativeAdLoader
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/beizi/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V

@@ -1,0 +1,39 @@
+id: com.umeng.umsdk.vivo.umengaccs
+name: Umeng Vivo Push Adapter
+category: push-notifications
+icon: icon/umeng.svg
+website: https://github.com/umeng/MultiFunctionAndroidDemo
+i18n:
+  en:
+    company: Alibaba
+    description: Umeng+ U-Push vendor channel adapter routing Umeng push notifications through vivo Push.
+  zh-CN:
+    company: 阿里巴巴
+    description: 友盟+ U-Push 厂商通道适配器，用于通过vivo 推送通道下发推送消息。
+components:
+  org.android.agoo.vivo.PushMessageReceiverImpl: null
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:vivo-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.vivo.VivoRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/vivo/VivoRegister;->register(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.umeng.umsdk:vivo-umengaccs:
+      - 1.1.0
+      - 1.1.2
+      - 1.1.4
+      - 1.1.5
+      - 1.1.6
+      - 1.2.0
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.vivo.VivoRegister

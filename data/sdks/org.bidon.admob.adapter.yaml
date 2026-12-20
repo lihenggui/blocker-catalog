@@ -1,0 +1,29 @@
+id: org.bidon.admob.adapter
+name: Bidon AdMob Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Google
+      AdMob.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Google AdMob。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.admob.impl.AdmobBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.admob.impl.AdmobBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:admob-adapter:
+      - 25.5.0.0
+    allOf:
+    - class:org.bidon.admob.AdmobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/admob/AdmobAdapter;->init(Landroid/content/Context;Lorg/bidon/admob/AdmobInitParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

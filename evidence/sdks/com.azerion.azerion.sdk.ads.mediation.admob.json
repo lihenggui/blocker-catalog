@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.azerion:azerion-sdk-ads-mediation-admob",
+      "namespace": "com.azerion.sdk.ads.mediation.admob",
+      "declarations": [
+        "class:com.azerion.sdk.ads.mediation.admob.AdMobMediationAdapter",
+        "instance:Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationAdapter;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/MediationInitializationCompletedCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.azerion.sdk.ads.mediation.admob.AdMobMediationAdapter": "9fc0e64e53c8391d5fef75d471ea810f8c0f72d15b03edc88ae4fa10e7123297",
+          "com.azerion.sdk.ads.mediation.admob.AdMobMediationBannerAd": "da508650731f4d204266b20ad3133edcb81950e71004dec8475ad11df7c949c2",
+          "com.azerion.sdk.ads.mediation.admob.AdMobMediationInterstitialAd": "1f316c32e30c2c1badf97bca7cf252f2e357c0c7ea131623aae1c040b84cb571"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationAdapter;->loadRewardedVideoAd(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/rewarded/MediationRewardedVideoAdRequest;Lcom/azerion/sdk/ads/mediation/rewarded/MediationRewardedVideoListener;)V",
+              "Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationRewardedVideoAd;->requestRewardedVideoAd(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/rewarded/MediationRewardedVideoAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationBannerAd;->requestBannerAd(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/banner/MediationBannerAdRequest;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationInterstitialAd;->requestInterstitialAd(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/interstitial/MediationInterstitialAdRequest;)V",
+              "Lcom/azerion/sdk/ads/mediation/admob/AdMobMediationInterstitialAd;->loadInterstitialAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "a9adecbff22a1ee01c33ad3184402720645a721ee3e7c2b998817323ab48db72"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+id: cn.com.analysys.analysys.allgro
+name: Analysys Allgro
+category: analytics
+website: https://github.com/analysys/ans-android-sdk
+i18n:
+  en:
+    company: Analysys
+    description: Analysys Argo (易观方舟) all-in-one Android SDK bundling core analytics, visual tracking,
+      and push tracking.
+  zh-CN:
+    company: 易观
+    description: 易观方舟（Analysys Argo）全功能 Android SDK，整合核心事件分析、可视化埋点与推送统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analysys.allgro.plugin.ViewClickProbe
+variants:
+  standard:
+    sources:
+      cn.com.analysys:analysys-allgro:
+      - 4.5.18
+    allOf:
+    - class:com.analysys.allgro.AnalysysProbe
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/allgro/AnalysysProbe;->init()V

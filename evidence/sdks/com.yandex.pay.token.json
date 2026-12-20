@@ -1,0 +1,306 @@
+{
+  "groups": [
+    {
+      "module": "com.yandex.pay:token",
+      "namespace": "com.yandex.pay.token",
+      "declarations": [
+        "class:com.yandex.pay.token.YPay",
+        "protected:Lcom/yandex/pay/token/presentation/main/YPayTokenActivity;->onCreate(Landroid/os/Bundle;)V"
+      ],
+      "components": [
+        "component:activity:com.yandex.pay.token.presentation.main.YPayTokenActivity"
+      ],
+      "versions": {
+        "2.0.0": "27d25a1ad7e1e6aaca1b461d90be321321caacad2da20babf4737b8a09d48068",
+        "2.1.0": "611c6e69d5f413d46fa20f688cc78ed64f55ab82ba6d07596df42b6457d335c1",
+        "2.1.0-alpha01": "44ecff8a3afbf96a31b135037ff9fa77c19c0f02edd5f52e894008cdbb521c4e",
+        "2.3.0-alpha02": "f9466dbe8e4a874032f0f83f29873ac43653ee6fc32e0570885855c44e58a42e",
+        "2.3.0-alpha03": "dcce1853bfb98675065922086b8ccca4c28df63158d2270f2ab25dbeab9c471d",
+        "2.3.10": "afcda074796415c3f6083e3fd09fd67ccd87d1e07f2742866bceaee1ae9d1cf3",
+        "2.3.3": "6f8cdce73ab86d8fbd5b77953e1e54e7af0374dd4b0f072cdcf0c0efcba7d34d",
+        "2.3.4": "a0589d29bd64f2a4125d9dc03b45517a0ef3b606e1a052808409c8f361d75044",
+        "2.3.5": "bcb508d2a38130e57a665b51b4c03d27a871ed8909b91ead3e005019fe632236",
+        "2.3.6": "1d202a3ebf2b60e4c33cf2a1c3532da219a41aaf6b767eadbed289c160e91a77",
+        "2.3.7": "6a0806a0d788e5a3024f941d9fb0ba49b78d8353c9437392358fe6c1479f0bfb",
+        "2.3.8": "39bb826e9a8074aa6737d4577a67484f7d641c67e999e69edfef4f452b2731d1",
+        "2.3.9": "99b77eb7d7b04d1b56d924e13bcdc50bb1afdbab46c103a00083455d6f737c33",
+        "2.3.9.1": "99ac4c2569626f185394178bd73ac7f5b3543035faab87bb3e75bb906052bbac"
+      },
+      "behaviorByVersion": {
+        "2.0.0": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "f0fdb26648c434caddd06e941459cf10efc4adfc03c78897ac002b3e407173ec",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/network/metrica/Event;)V",
+                "Lcom/yandex/metrica/IReporter;->reportEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.0": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "f0fdb26648c434caddd06e941459cf10efc4adfc03c78897ac002b3e407173ec",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/network/metrica/Event;)V",
+                "Lcom/yandex/metrica/IReporter;->reportEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.1.0-alpha01": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "f0fdb26648c434caddd06e941459cf10efc4adfc03c78897ac002b3e407173ec",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/network/metrica/Event;)V",
+                "Lcom/yandex/metrica/IReporter;->reportEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.0-alpha02": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "640afd5f9306b01ba81111931db21a4c2cbcb2c41fdc0b96cc1164cded4bef08",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.0-alpha03": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "6bd399a7d2edce37c2b376e69f36653a2c2c9def48ca82a2146e1abae9624b96",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.10": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "16346c8efb7f394e899c1ae45043827f3900d8a9eb887ea1c307e2ad9fb0b8d3",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "f5eb78a617fc5d5244569b28231d795ba4ee4a56191cf56053d01fa9ae361ee8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.3": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "915cf17b5d2a7f118e43ad96f1f113f165630b620a1459df2c4a47ae7ac9558a",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "499b6ba4068ed7912775bc3327ed07f2ed028b2a72152b5bcbaae0ec99f86327"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.4": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "a8140e28041ef373cb2b1628630012f58623d6841952d0d023fe590bb9ff89f2",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "05116d1a521d74e92f6c759067f8921584c122a4f7f43330e939b4d5dbb51a22"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.5": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "a8140e28041ef373cb2b1628630012f58623d6841952d0d023fe590bb9ff89f2",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "05116d1a521d74e92f6c759067f8921584c122a4f7f43330e939b4d5dbb51a22"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.6": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "43aded315b8cc3adb0d93a3ac8b5e026b114f7ae0c2e1453b708359aa7e791f1",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "f5eb78a617fc5d5244569b28231d795ba4ee4a56191cf56053d01fa9ae361ee8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.7": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "43aded315b8cc3adb0d93a3ac8b5e026b114f7ae0c2e1453b708359aa7e791f1",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "f5eb78a617fc5d5244569b28231d795ba4ee4a56191cf56053d01fa9ae361ee8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.8": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "43aded315b8cc3adb0d93a3ac8b5e026b114f7ae0c2e1453b708359aa7e791f1",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "f5eb78a617fc5d5244569b28231d795ba4ee4a56191cf56053d01fa9ae361ee8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.9": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "16346c8efb7f394e899c1ae45043827f3900d8a9eb887ea1c307e2ad9fb0b8d3",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "f5eb78a617fc5d5244569b28231d795ba4ee4a56191cf56053d01fa9ae361ee8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        },
+        "2.3.9.1": {
+          "classes": {
+            "com.yandex.pay.token.data.metrica.MetricaImpl": "16346c8efb7f394e899c1ae45043827f3900d8a9eb887ea1c307e2ad9fb0b8d3",
+            "com.yandex.pay.token.presentation.features.onboarding.LoginOnBoardingViewModel$collectAuthEvents$1$1": "f5eb78a617fc5d5244569b28231d795ba4ee4a56191cf56053d01fa9ae361ee8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/data/metrica/MetricaImpl;->send(Lcom/yandex/pay/core/analytics/api/Event;)V",
+                "Lcom/yandex/pay/core/analytics/api/MetricaReporter;->sendEvent(Lcom/yandex/pay/core/analytics/api/Event;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/pay/token/presentation/features/onboarding/LoginOnBoardingViewModel$collectAuthEvents$1$1;->emit(Lcom/yandex/pay/feature/auth/api/model/AuthFeatureEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+                "Lcom/yandex/pay/core/network/metrica/Metrica;->send(Lcom/yandex/pay/core/analytics/api/Event;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

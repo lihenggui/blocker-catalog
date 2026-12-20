@@ -1,0 +1,28 @@
+id: com.datadoghq.dd.sdk.android.session.replay
+name: Datadog Session Replay
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: The Session Replay feature to use with the Datadog monitoring library for Android applications.
+  zh-CN:
+    company: Datadog
+    description: 配合 Android 应用 Datadog 监控库使用的会话回放功能模块。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.datadog.android.sessionreplay.internal.recorder.callback.RecorderWindowCallback
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android-session-replay:
+      - 2.23.0
+    allOf:
+    - class:com.datadog.android.sessionreplay.SessionReplay
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/sessionreplay/SessionReplay;->enable(Lcom/datadog/android/sessionreplay/SessionReplayConfiguration;)V
+    - route: explicit
+      entryPoint: method:Lcom/datadog/android/sessionreplay/SessionReplay;->enable(Lcom/datadog/android/sessionreplay/SessionReplayConfiguration;Lcom/datadog/android/api/SdkCore;)V

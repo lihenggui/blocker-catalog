@@ -1,0 +1,23 @@
+id: in.payu.payu.sdk
+name: PayU Android SDK
+category: payments
+icon: icon/payu.svg
+website: https://github.com/payu-intrepos/payu-payment-param-helper-android
+i18n:
+  en:
+    company: PayU
+    description: Android sdk for PayU India payment gateways
+  zh-CN:
+    company: PayU
+    description: 面向 PayU India 支付网关的 Android SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.payu.india.Tasks.V2ApiTask
+variants:
+  standard:
+    sources:
+      in.payu:payu-sdk:
+      - 7.9.0
+    allOf:
+    - class:com.payu.india.Payu.Payu

@@ -1,0 +1,11 @@
+recommendToBlock: true
+i18n:
+  en:
+    description: BroadcastReceiver in the :push process that tracks wakeup alarm launch counts, resets
+      MMBoot_Bump intervals, and publishes PushKeepAliveEvent under keepaliveserviceswitch.
+    disableEffect: Disabling stops periodic alarm-bumper keep-alive wakeups without disrupting core message
+      transport in CoreService.
+  zh-CN:
+    description: 运行在 :push 进程中的闹钟广播接收器，在 keepaliveserviceswitch 开启时统计唤醒计数、重置 MMBoot_Bump 间隔并发布 PushKeepAliveEvent
+      保活事件。
+    disableEffect: 禁用后仅停止通过定时闹钟触发的周期性唤醒保活，不影响 CoreService 的正常消息收发。

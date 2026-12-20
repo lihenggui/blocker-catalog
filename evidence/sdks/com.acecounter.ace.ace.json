@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.acecounter.ace:ACE",
+      "namespace": "com.acecounter.ace",
+      "declarations": [
+        "class:com.acecounter.ace.ACSDK",
+        "method:Lcom/acecounter/ace/ACSDK;->configure(Lcom/acecounter/ace/AceConfiguration;)V",
+        "method:Lcom/acecounter/ace/ACSDK;->configureWithCallback(Lcom/acecounter/ace/AceConfiguration;Lcom/acecounter/ace/ICallbackOfACE;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.acecounter.ace.ACSDK": "fc6827b7a789426f242dca12f53957a4b527f718893001d59498710c439c575e"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/acecounter/ace/ACSDK;->setInstallReferrer(Ljava/lang/String;)V",
+              "Lcom/acecounter/android/acetm/common/internal/hmr;->b(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/acecounter/ace/ACSDK;->send(Lcom/acecounter/ace/acone/parameter/IACParamsBuilder;)V",
+              "Lcom/acecounter/android/acetm/common/internal/hkm;->a(Landroid/content/Context;Ljava/lang/String;Lcom/acecounter/ace/ICallbackOfACE;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "02.08.01": "cfabd81ee5533cc91687ff16d89ebd7b50a9fcdaef43ca67971429c771236694"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "groups": [
+    {
+      "module": "io.github.eselltech:yxf",
+      "namespace": "com.esell.yxf",
+      "declarations": [
+        "class:com.esell.yxf.Yxf",
+        "instance:Lcom/esell/yxf/Yxf;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V",
+        "instance:Lcom/esell/yxf/Yxf;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V",
+        "instance:Lcom/esell/yxf/Yxf;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V"
+      ],
+      "components": [
+        "component:receiver:com.esell.yxf.Yxf$CheckNonArrivalAdReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.esell.yxf.SupportTrackReportListener": "06159e5696d7fc612267a5680a8ca10a9281dfe02cbfbad4c007d01a1125ca26",
+          "com.esell.yxf.Utils": "9a043973476233dca71f891e9170212e6d50cbc22e904341a06cd4ae4a482d7a",
+          "com.esell.yxf.Yxf": "6547a86430d38c547f5c121f5c5cd845a1c2cf53157d932723ad4ff8ca567680"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/esell/yxf/SupportTrackReportListener;->onAdPlayEnd(Lcom/esell/component_widget/CarouselView;Ljava/util/List;Lcom/esell/component_widget/AD;)V",
+              "Lcom/esell/yxf/SupportTrackReportListener;->dynamicReport(Lcom/esell/component_widget/AD;)V",
+              "Lcom/esell/component_common/net/INetRequest;->get(Ljava/lang/String;Lcom/esell/component_common/net/INetRequest$OnNetRequestListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/esell/yxf/Yxf;->getNormalAdList(Lcom/esell/yxf/OnAdListener;)V",
+              "Lcom/esell/component_common/net/INetRequest;->post(Ljava/lang/String;Landroidx/collection/ArrayMap;Lcom/esell/component_common/net/INetRequest$OnNetRequestListener;)V"
+            ]
+          },
+          {
+            "kind": "device-fingerprinting",
+            "path": [
+              "Lcom/esell/yxf/Yxf;->initHelper(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/esell/yxf/OnInitListener;)V",
+              "Lcom/esell/yxf/Utils;->getOnlYDeviceId(Landroid/content/Context;)Ljava/lang/String;",
+              "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.0": "9afc99e40d57754672d91b7bc475a7a4f9c5cfb60c92e7d23a70953934d9dc4e"
+      }
+    }
+  ]
+}

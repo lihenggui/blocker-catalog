@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "module": "com.clevertap.android:clevertap-directcall-sdk",
+      "namespace": "com.clevertap.android.directcall",
+      "declarations": [
+        "class:com.clevertap.android.directcall.DCCoreFactory"
+      ],
+      "components": [
+        "component:activity:com.clevertap.android.directcall.ui.DirectCallingActivity",
+        "component:receiver:com.clevertap.android.directcall.receivers.CallNotificationActionReceiver",
+        "component:receiver:com.clevertap.android.directcall.receivers.PhoneStateReceiver",
+        "component:service:com.clevertap.android.directcall.fcm.FcmSigSockService",
+        "component:service:com.clevertap.android.directcall.services.CallNotificationService",
+        "component:service:com.clevertap.android.directcall.services.JobSchedulerSocketService"
+      ],
+      "versions": {
+        "0.0.1": "455a3f2e93be8a28c37f2fd098f94525e04a86f66d8f885ca2996c395f72d7f7"
+      }
+    }
+  ]
+}

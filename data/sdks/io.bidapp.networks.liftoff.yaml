@@ -1,0 +1,28 @@
+id: io.bidapp.networks.liftoff
+name: Liftoff Monetize
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Liftoff adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: Bidapp 聚合的 Liftoff 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.liftoff.BIDLiftoffBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.liftoff.BIDLiftoffFullscreen
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:liftoff:
+      - 2.4.1
+    allOf:
+    - class:io.bidapp.networks.liftoff.BIDLiftoffSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/liftoff/BIDLiftoffSDK;->initializeSDK(Landroid/content/Context;)V

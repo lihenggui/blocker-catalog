@@ -1,0 +1,26 @@
+id: com.unity3d.ads.mediation.inmobi.adapter
+name: IronSource InMobi Adapter
+category: ad-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Inmobi adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: Android 平台上 Unity LevelPlay 的 InMobi 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.inmobi.banner.InMobiBannerAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:inmobi-adapter:
+      - 4.3.30
+    allOf:
+    - class:com.ironsource.adapters.inmobi.InMobiAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/inmobi/InMobiAdapter;->initSDK(Landroid/content/Context;Ljava/lang/String;)V

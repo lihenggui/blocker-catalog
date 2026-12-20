@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.firework.feature.player:livestream",
+      "namespace": "com.firework.player.pager.livestreamplayer",
+      "declarations": [
+        "class:com.firework.player.pager.livestreamplayer.Livestream"
+      ],
+      "behavior": {
+        "classes": {
+          "com.firework.player.pager.livestreamplayer.internal.replay.ReplayViewModel": "e0f27ee8dc928e90cf6f8432fb2214bded75d3a070751ce098aa0b8cd923f491"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/firework/player/pager/livestreamplayer/internal/replay/ReplayViewModel;->trackActiveWatch()V",
+              "Lcom/firework/datatracking/EventTracker;->track(Lcom/firework/datatracking/TrackingEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.21.0": "60f792a57456c1d589642cae112495e3e9550e308e28407e24df742f616a83f5"
+      }
+    }
+  ]
+}

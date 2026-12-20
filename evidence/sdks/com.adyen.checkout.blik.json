@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "com.adyen.checkout:blik-base",
+      "namespace": "com.adyen.checkout.blik",
+      "declarations": [
+        "class:com.adyen.checkout.blik.BlikComponent"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adyen.checkout.blik.internal.ui.DefaultBlikDelegate$getTrackedSubmitFlow$1": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "4.0.0-alpha02": "72978af0942cb15af94a13ac4defa317b631333bf42c2b7edb51faee88787399"
+      }
+    },
+    {
+      "module": "com.adyen.checkout:blik",
+      "namespace": "com.adyen.checkout.blik",
+      "declarations": [
+        "class:com.adyen.checkout.blik.BlikComponent"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adyen.checkout.blik.internal.ui.DefaultBlikDelegate$getTrackedSubmitFlow$1": "3459fa11e367faabbeff9b703a22136b5071ab003ca22742b2b0a1b4ce5129e2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adyen/checkout/blik/internal/ui/DefaultBlikDelegate$getTrackedSubmitFlow$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/adyen/checkout/components/core/internal/analytics/AnalyticsManager;->trackEvent(Lcom/adyen/checkout/components/core/internal/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.12.0": "4802d7703539ebe11e2cf597c118605357d8e92a9040f512bbfec9798a742960"
+      }
+    }
+  ]
+}

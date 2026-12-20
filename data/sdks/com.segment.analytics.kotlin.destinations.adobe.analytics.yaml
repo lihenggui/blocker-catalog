@@ -1,0 +1,27 @@
+id: com.segment.analytics.kotlin.destinations.adobe.analytics
+name: Segment Adobe Analytics Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android analytics events to Adobe Analytics.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 分析事件转发至 Adobe Analytics。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.adobeanalytics.AdobeAnalyticsDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:adobe-analytics:
+      - 1.0.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.adobeanalytics.AdobeAnalyticsDestination
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/adobeanalytics/DefaultAnalyticsClient;->initAdobeMobileCore(Ljava/lang/String;Landroid/app/Application;Z)V

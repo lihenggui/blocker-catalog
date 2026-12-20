@@ -1,0 +1,34 @@
+id: com.appcarry.sdk
+name: Appcarry
+category: attribution
+website: https://github.com/appcarry/sdk-android
+i18n:
+  en:
+    company: Appcarry
+    description: Appcarry android sdk for meauring all your app performarnce and ad marketing
+  zh-CN:
+    company: Appcarry
+    description: 用于衡量应用整体性能与广告营销效果的 Appcarry Android SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.appcarry.sdk.AppcarryCore$i
+- kind: behavior-analytics
+  allOf:
+  - class:com.appcarry.sdk.AppcarryCore
+variants:
+  standard:
+    sources:
+      com.appcarry:sdk:
+      - 1.0.9
+    allOf:
+    - class:com.appcarry.sdk.AppcarryCore
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->init(Ljava/lang/String;Lcom/appcarry/sdk/interfaces/AppCarryConversionListener;Landroid/content/Context;)Lcom/appcarry/sdk/Appcarry;
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/appcarry/sdk/AppcarryCore;->start(Landroid/content/Context;Ljava/lang/String;Lcom/appcarry/sdk/interfaces/AppcarryRequestListener;)V

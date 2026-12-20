@@ -1,0 +1,25 @@
+id: io.journify.analytics.clevertap.journify
+name: CleverTap Journify Plugin
+category: analytics
+website: https://github.com/journifyio/clevertap-journify-android
+i18n:
+  en:
+    company: Journify
+    description: Capture & sync customer data to any marketing tool.
+  zh-CN:
+    company: Journify
+    description: 采集客户数据并同步至任意营销工具。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:io.journify.analytics.clevertap.ClevertapPlugin
+- kind: behavior-analytics
+  allOf:
+  - class:io.journify.analytics.clevertap.ClevertapPlugin
+variants:
+  standard:
+    sources:
+      io.journify.analytics:clevertap-journify:
+      - 1.0.3
+    allOf:
+    - class:io.journify.analytics.clevertap.ClevertapPlugin

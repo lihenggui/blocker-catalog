@@ -1,0 +1,465 @@
+{
+  "groups": [
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/auth/analytics/SberIDAnalyticsPlugin;->initPlugin(Landroid/content/Context;)V",
+        "instance:Lsberid/sdk/auth/analytics/YandexMetricPlugin;->initPlugin(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "versions": {
+        "2.4.2": "f84e2f9be9e2952430df9b411ac5b0df5ebee8438a59c753d8ed701ff7fc4444",
+        "2.4.3": "91488e2939413c274a1f349e8554e3dd5424909b7b4edf19b99d95d2ece86c51"
+      },
+      "behaviorByVersion": {
+        "2.4.2": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": "411791e96ba9714780e9226450101bdc15f155bca12d6090e7ee43ee27c2091e",
+            "sberid.sdk.auth.view.SberIDButton": "e9f1edce496fbddd56b33eaf8e13435eeeb4cd71ac62309b1c1e6365f101051d"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/analytics/SberIDAnalyticsPlugin;->sendOtherAuth(Ljava/lang/String;ZLjava/lang/Boolean;)V",
+                "Lsberid/sdk/auth/analytics/YandexMetricPlugin;->sendEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "2.4.3": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": "f7588e3dea7b7ec94ce8e65b0080b3fb2e3e1eeaffb83e579b8f37865c6ae3f2",
+            "sberid.sdk.auth.view.SberIDButton": "e08f3f4a452de270c0aa3b28801f085bc2efbff87373f074e01d45737c205f0b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/analytics/SberIDAnalyticsPlugin;->sendOtherAuth(Ljava/lang/String;ZLjava/lang/Boolean;)V",
+                "Lsberid/sdk/auth/analytics/YandexMetricPlugin;->sendEvent(Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": "d98b0d3d40aeb50de8f4a5e080582d8e5d8d134a62f0d40b865b2844646fd7dd",
+          "sberid.sdk.auth.view.SberIDButton": "ba9833b531cf6069e6ab0c5bf25ed93e8a21e960547a343e1f97ca23511bddb6"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsberid/sdk/auth/analytics/SberIDAnalyticsPlugin;->sendOtherAuth(Ljava/lang/String;ZLjava/lang/Boolean;)V",
+              "Lsberid/sdk/auth/analytics/YandexMetricPlugin;->sendEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+              "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.0": "fd34cac8a5d648b1773385e3abeb84ea13421e86a69d0f86a2aad0382eb49ac2"
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V",
+        "instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+          "sberid.sdk.auth.view.SberIDButton": "6b9b1946a3f865ec59b31dd7b0fd0b273b6496e9a9ef5dfcac90931754cf5ba0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+              "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.2.0": "917913e28b5b14b70dc7f2b9fbfc28f6908195cfbaa0e8e25456b1cbd9b4024c"
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V",
+        "instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "versions": {
+        "3.3.0": "cc94078beb20be29d6cafaf7926612fa239a100b381eb3f5ddf51be0d57c2f9c",
+        "3.3.1": "2b9c8246608d910f1d42d60f3a447eeb94022e1997e3e62b20a8e3e13690a2b8",
+        "3.3.2": "6fe8f63585fe37679fadc74ef486defb11c262dd4d85a7347762983021cc6dca",
+        "3.3.3": "1cfe33551c534ed4e041341b2f7b3210d6afb4d862ddc151edee503b350c5698",
+        "3.3.4": "241d1126f3c7ac79bb8350b298258fb7d32585b217cc142e9ab84a555bc699b4"
+      },
+      "behaviorByVersion": {
+        "3.3.0": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "6051fa768795ab852f133a9c69f52780ed18b0503b90c0fc60083ecfdab8da89"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "3.3.1": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "1507daaf6b2e96c508466dca7853f4af0defdf5af0848702ee943fdf6946c918"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "3.3.2": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "18a6e97f53a0092e76696ddd305784d68421aadd459376f23b04b7829106d67e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "3.3.3": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "92560ca35368e35d0ca67afa74aa313650c28eb91f2fa0924bf09f539557f516"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "3.3.4": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "5bb89ca02cd9dd49e8cd32f22ba52c784ef2129d6fdbc24cddb701268d0b3379"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V",
+        "instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+          "sberid.sdk.auth.view.SberIDButton": "fad50c4130475be4e437966f8f2ab4e670ca8ab55c7bd64c6dfc482a752da331"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+              "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.3.5": "a6d03eb150a2a409d2354a1063856eefb8a877dd0e47341282046fd9c215f8f0"
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Z)V",
+        "instance:Lsberid/sdk/init/SberIDInitializer;->initialize(Landroid/app/Application;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "versions": {
+        "3.4.0": "ac4a62eba0425ab9d601561d9fdf13e4c01380be70d54c09c570b6afad4896cd",
+        "3.4.1": "15ef085cf84215c600bd7f8a21473bdca5c1f20f7ea0a97b9905b2554dfb29f5"
+      },
+      "behaviorByVersion": {
+        "3.4.0": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "f536e27f3d5d8066a8d57f0b9a346abc05f927439f74637fe2dc2e0c99fcfdfc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "3.4.1": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "ed2770cf36eb9317ac455890f170b555977b8336fdaacbf1397f3a1c33dc6e33"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Z)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "versions": {
+        "3.5.0": "68814bd87e6c08592b033f895e17575645440d7bd0861a412a032b6201c5ffb6",
+        "3.5.1": "6aba2148f1f21e16f7f5d97ecba7ac12223f2ad1fc0779dabf4ca2b9c70a9a1a",
+        "4.0.0": "8518ca3908f2aded8dad92b8d80a9bc1036a5bc3d94c1b849e9f9f10d2e55a46"
+      },
+      "behaviorByVersion": {
+        "3.5.0": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "2d676b00ba3c0b7b26a4393e81b02d9971a4943083fbe14f39a0df6bfc48902c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "3.5.1": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "9f020f9469f059834d6dc11be2ed648039e70f854a15e2d39a1ab85f2014bd4e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "4.0.0": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "f80b1f1f3a541b50492cec7ff67bd1740d14753bdde3bd121a68f3c91cff74ad"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.sberid:SberIdSDK",
+      "namespace": "sberid.sdk.auth",
+      "declarations": [
+        "class:sberid.sdk.auth.login.SberIDLoginManager",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;)V",
+        "instance:Lsberid/sdk/init/SID$Initializer;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Z)V"
+      ],
+      "components": [
+        "component:activity:sberid.sdk.auth.view.activity.WebViewActivity"
+      ],
+      "versions": {
+        "4.1.0": "25f9a056a3e6a6980150c8d3af85fa720c06e55d81866a59d524065a4a08db6f",
+        "4.2.0": "6c89eea689cdbfb210969b56b2727e6f0b83b0f2c15f0cae7c208d6a94801cf3",
+        "4.2.1": "6a764948da313d77718cf90ef9aaae8eec997b81e2a811afaf8bc6ce76fb9ba7",
+        "4.2.2": "e243600f58d706f811d1796af4a79a3d77f4c63e571b75d9dda03d9fdc9780ad",
+        "4.2.3": "1b1ce5cc96a2c087e5cffe5d7c33e43f19a9011d86190ad2ee24f72e95297a54"
+      },
+      "behaviorByVersion": {
+        "4.1.0": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "c9f7139b70f1dde09429eb7a6b3cfba33f705841abd5b53201eb89bb9077b437"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "ece2504650a0641fc3ee00d42be3711ae0a24c52da3886ac8145be1be49d6c27"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "4.2.1": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "43ba4399d223f5b6883f3efe77d3b500ab8904ab7e998d17683268a7ae8d9686"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "4.2.2": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "1947439b88376e674496b878f981fd91170408eaea6f9921d749915220ca59e1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        },
+        "4.2.3": {
+          "classes": {
+            "sberid.sdk.auth.analytics.SberIDAnalyticsPlugin": null,
+            "sberid.sdk.auth.view.SberIDButton": "a7f6bf476ab517dd35824ba4bfff28a3702f2534dc78adb9892b933283e8a508"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lsberid/sdk/auth/view/SberIDButton;->onDraw(Landroid/graphics/Canvas;)V",
+                "Lsberid/sdk/auth/view/SberIDButton;->sendShowButtonEvents()V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

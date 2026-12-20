@@ -1,0 +1,29 @@
+id: io.gitlab.ssmodules.ads.ironsource
+name: ironSource Ads
+category: advertising
+website: https://gitlab.com/ssmodules/ads/ads-manager
+i18n:
+  en:
+    description: Ironsource ad mediation
+  zh-CN:
+    description: ironSource 广告聚合
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.ironsource.ad.ISBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.ironsource.ad.ISInterstitial
+variants:
+  standard:
+    sources:
+      io.gitlab.ssmodules.ads:ironsource:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+    allOf:
+    - class:com.ss.library.ad.ironsource.initializer.ISInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ss/library/ad/ironsource/initializer/ISInitializer$Companion;->initialize(Landroid/content/Context;Z[Lcom/ss/library/ad/ironsource/initializer/ISInitializer$ISAdUnit;)V

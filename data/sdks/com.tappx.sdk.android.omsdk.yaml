@@ -1,0 +1,31 @@
+id: com.tappx.sdk.android.omsdk
+name: Tappx Open Measurement SDK
+category: advertising
+icon: icon/iab.svg
+website: https://iabtechlab.com/standards/open-measurement-sdk/
+i18n:
+  en:
+    company: IAB Tech Lab
+    description: IAB Tech Lab Open Measurement SDK dependency bundled by Tappx for third-party ad viewability
+      measurement.
+  zh-CN:
+    company: IAB Tech Lab
+    description: 由 Tappx 集成的 IAB Open Measurement SDK 依赖库，用于第三方广告可见度监测。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.tappx.adsession.AdEvents
+  - class:com.iab.omid.library.tappx.adsession.a
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.tappx.adsession.media.MediaEvents
+variants:
+  standard:
+    sources:
+      com.tappx.sdk.android:omsdk:
+      - 1.5.5
+    allOf:
+    - class:com.iab.omid.library.tappx.adsession.JavaScriptSessionService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/tappx/Omid;->activate(Landroid/content/Context;)V

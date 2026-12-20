@@ -1,0 +1,27 @@
+id: com.taurusx.omsdk.core
+name: IAB Open Measurement SDK (TaurusX)
+category: advertising
+icon: icon/iab.svg
+website: https://iabtechlab.com/standards/open-measurement-sdk/
+i18n:
+  en:
+    company: IAB Tech Lab
+    description: IAB Tech Lab Open Measurement SDK core library packaged for TaurusX ad viewability measurement.
+  zh-CN:
+    company: IAB Tech Lab
+    description: 面向 TaurusX 分发的 IAB Open Measurement SDK 核心库，用于广告可见度与验证监测。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.taurusx.adsession.AdEvents
+v2RuleId: 344
+variants:
+  standard:
+    sources:
+      com.taurusx.omsdk:core:
+      - 1.6.9
+    allOf:
+    - class:com.iab.omid.library.taurusx.Omid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/taurusx/Omid;->activate(Landroid/content/Context;)V

@@ -1,0 +1,68 @@
+{
+  "groups": [
+    {
+      "module": "com.navegg.android:navegg-android",
+      "namespace": "api.navegg.mylib",
+      "declarations": [
+        "class:api.navegg.mylib.naveggUtils.main.NaveggAPI",
+        "constructor:Lapi/navegg/mylib/naveggUtils/main/NaveggAPI;-><init>(Landroid/content/Context;I)V"
+      ],
+      "behavior": {
+        "classes": {
+          "api.navegg.mylib.naveggUtils.connection.SendData": "80c13c6ae13beaead829e88aad8f8dbf9e8745b778d424916c6d039462422285"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lapi/navegg/mylib/naveggUtils/connection/SendData;->sendDataTrack(Lapi/navegg/mylib/naveggUtils/bean/Package$Track;)V",
+              "Lretrofit2/Call;->enqueue(Lretrofit2/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "5402aeddf00a768dce468945a74847724488bb9a984acf44bfa1e4c5505ea678"
+      }
+    },
+    {
+      "module": "com.navegg.android:navegg-android",
+      "namespace": "navegg",
+      "declarations": [
+        "class:navegg.main.NaveggAPI",
+        "constructor:Lnavegg/main/NaveggAPI;-><init>(Landroid/content/Context;I)V"
+      ],
+      "behavior": {
+        "classes": {
+          "api.navegg.mylib.naveggUtils.connection.SendData": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.0.1": "71246253246987b2c9e90322fe7a24cc90998616ce249a189f4659c11938f77b"
+      }
+    },
+    {
+      "module": "com.navegg.android:navegg-android",
+      "namespace": "navegg",
+      "declarations": [
+        "class:navegg.main.NaveggAPI",
+        "constructor:Lnavegg/main/NaveggAPI;-><init>(Landroid/content/Context;I)V"
+      ],
+      "components": [
+        "component:receiver:navegg.broadcast.VerifyStateConnection"
+      ],
+      "behavior": {
+        "classes": {
+          "api.navegg.mylib.naveggUtils.connection.SendData": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.0.2": "2edb8a474ff0f92616f2bb6106b844e91c53eeac57b0df5f814f287bb22daeeb",
+        "1.0.3": "bc8fa2caa3f8f5d913a1855d3941cc79f08ae456d9e07edbddd3d9b1009e0a4f",
+        "1.0.4": "8fdadab6a0d247ccffb4b77fbe1597fcb5a434e0a1c33afc08cea223398e2120"
+      }
+    }
+  ]
+}

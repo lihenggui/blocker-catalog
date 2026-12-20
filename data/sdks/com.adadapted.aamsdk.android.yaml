@@ -1,0 +1,23 @@
+id: com.adadapted.aamsdk.android
+name: AdAdapted
+category: advertising
+website: https://github.com/adadaptedinc/AAMultiplatformLib
+i18n:
+  en:
+    description: Kotlin Multiplatform library for AdAdapted
+  zh-CN:
+    description: AdAdapted 的 Kotlin Multiplatform 库
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adadapted.library.view.AndroidWebView
+variants:
+  standard:
+    sources:
+      com.adadapted:aamsdk-android:
+      - 1.2.3
+    allOf:
+    - class:com.adadapted.library.AdAdapted
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adadapted/library/AdAdapted;->start(Landroid/content/Context;)V

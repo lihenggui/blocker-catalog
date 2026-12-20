@@ -1,0 +1,38 @@
+id: is.leap.android.core.sdk
+name: Leap SDK
+category: engagement
+website: https://github.com/Leap-Sample/leap-android
+i18n:
+  en:
+    description: Leap Core Android SDK
+  zh-CN:
+    description: Leap 核心 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:is.leap.android.core.analytics.AnalyticsSender
+- kind: behavior-analytics
+  allOf:
+  - class:is.leap.android.core.analytics.LeapObserverGateway
+variants:
+  standard:
+    sources:
+      is.leap.android.compose:core-sdk:
+      - 2.0.7
+      is.leap.android.core:sdk:
+      - 1.0.0-beta2
+      is.leap.android.flutter:core-sdk:
+      - 2.1.1
+      is.leap.android.test:core-sdk:
+      - 2.0.7
+      is.leap.android:core-sdk:
+      - 2.0.16
+      is.leap.android:debug-core-sdk:
+      - 1.3.3
+      is.leap.android:np-core-sdk:
+      - 1.0.11
+    allOf:
+    - class:is.leap.android.core.LeapCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lis/leap/android/core/LeapCore;->init(Landroid/app/Application;)V

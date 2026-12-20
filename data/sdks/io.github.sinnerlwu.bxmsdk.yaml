@@ -1,0 +1,20 @@
+id: io.github.sinnerlwu.bxmsdk
+name: DHCW Advertising SDK
+category: advertising
+website: https://github.com/Sinnerlwu/BxmSDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.dhcw.sdk.manager.BDManager
+variants:
+  standard:
+    sources:
+      io.github.sinnerlwu:bxmsdk:
+      - 4.2.3
+    allOf:
+    - class:com.dhcw.sdk.manager.BDManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dhcw/sdk/manager/BDManager;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/dhcw/sdk/manager/BDManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/dhcw/sdk/BDInitListener;)V

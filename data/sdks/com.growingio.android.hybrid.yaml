@@ -1,0 +1,16 @@
+id: com.growingio.android.hybrid
+name: GrowingIO Hybrid
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.hybrid.NativeBridge
+  - class:com.growingio.android.hybrid.WebViewBridgeJavascriptInterface
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android:hybrid:
+      - 4.4.3
+    allOf:
+    - class:com.growingio.android.hybrid.HybridTransformer

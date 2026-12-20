@@ -1,0 +1,44 @@
+id: com.my.target.mytarget.sdk
+name: myTarget Native Ads
+category: ads
+v2RuleId: 217
+components:
+  com.my.target.common.MyTargetActivity: null
+  com.my.target.common.MyTargetContentProvider: null
+variants:
+  api-e996d16c6b:
+    sources:
+      com.appodeal.networks:mytarget:
+      - 5.4.7
+    allOf:
+    - class:com.my.target.nativeads.NativeAdLoader
+  standard:
+    sources:
+      com.my.target:mytarget-sdk:
+      - 5.20.0
+      - 5.20.1
+      - 5.21.0
+      - 5.21.1
+      - 5.22.0
+      - 5.22.1
+      - 5.23.0
+      - 5.24.0
+      - 5.25.0
+      - 5.26.0
+      - 5.27.0
+      - 5.27.1
+      - 5.27.2
+      - 5.27.3
+      - 5.27.4
+      - 5.45.2
+      - 5.45.3
+      - 5.47.1
+      - 5.51.2
+      - 5.52.5
+    allOf:
+    - class:com.my.target.common.MyTargetManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.my.target.common.MyTargetContentProvider
+    - route: explicit
+      entryPoint: method:Lcom/my/target/common/MyTargetManager;->initSdk(Landroid/content/Context;)V

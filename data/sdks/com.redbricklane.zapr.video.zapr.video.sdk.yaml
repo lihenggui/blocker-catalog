@@ -1,0 +1,31 @@
+id: com.redbricklane.zapr.video.zapr.video.sdk
+name: Zapr Video SDK
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.redbricklane.zapr.videosdk.ZaprBaseVideoAd
+v2RuleId: 327
+components:
+  com.redbricklane.zapr.videosdk.vastplayer.activity.ZaprVASTActivity: null
+variants:
+  standard:
+    sources:
+      com.redbricklane.zapr.video:zapr-video-sdk:
+      - 6.0.5
+      - 6.2.5
+      - 6.2.7
+      - 6.2.8
+      - 6.3.0
+      - 7.0.2
+      - 7.0.3
+      - 7.2.0
+      - 7.2.1
+      - 8.1.0
+    allOf:
+    - class:com.redbricklane.zapr.videosdk.ZaprVideoAd
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/redbricklane/zapr/videosdk/ZaprRewardedVideoAd;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/redbricklane/zapr/videosdk/ZaprVideoAd;-><init>(Landroid/content/Context;)V

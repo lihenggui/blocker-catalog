@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.amplifyframework:aws-pinpoint-core",
+      "namespace": "com.amplifyframework.pinpoint.core",
+      "declarations": [
+        "class:com.amplifyframework.pinpoint.core.AnalyticsClient",
+        "constructor:Lcom/amplifyframework/pinpoint/core/AnalyticsClient;-><init>(Landroid/content/Context;JZLaws/sdk/kotlin/services/pinpoint/PinpointClient;Lcom/amplifyframework/pinpoint/core/TargetingClient;Lcom/amplifyframework/pinpoint/core/database/PinpointDatabase;Ljava/lang/String;Lcom/amplifyframework/pinpoint/core/data/AndroidAppDetails;Lcom/amplifyframework/pinpoint/core/data/AndroidDeviceDetails;Lcom/amplifyframework/pinpoint/core/SessionClient;Lkotlinx/coroutines/CoroutineDispatcher;Lcom/amplifyframework/pinpoint/core/models/SDKInfo;Lcom/amplifyframework/pinpoint/core/EventRecorder;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amplifyframework.pinpoint.core.SessionClient": "e313aa535d5593b3d6967407205b2e7ed1e04fbf66b3cb9322890657b2d0122d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/amplifyframework/pinpoint/core/SessionClient;->executeStart()V",
+              "Lcom/amplifyframework/pinpoint/core/AnalyticsClient;->recordEvent(Lcom/amplifyframework/pinpoint/core/models/PinpointEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.27.4": "6763fcf73af1b495d3e09245fe105fbe9ae5872768ac00aa25ac7902adc6732e"
+      }
+    }
+  ]
+}

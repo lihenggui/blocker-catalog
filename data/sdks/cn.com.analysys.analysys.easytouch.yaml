@@ -1,0 +1,47 @@
+id: cn.com.analysys.analysys.easytouch
+name: Analysys EasyTouch
+category: analytics
+website: https://github.com/analysys/easdk
+i18n:
+  en:
+    company: Analysys
+    description: Analysys EasyTouch SDK for automated customer engagement, in-app campaigns, and behavior-triggered
+      outreach.
+  zh-CN:
+    company: 易观
+    description: 易观易达（EasyTouch）营销自动化 SDK，用于基于用户行为触发应用内触达与运营活动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analysys.easdk.event.UploadEventManager
+components:
+  com.analysys.easdk.view.tag.TagSettingActivity: null
+variants:
+  standard:
+    sources:
+      cn.com.analysys:analysys-easytouch:
+      - 1.2.0.1
+      - 1.2.0.2
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.2.4
+      - '1.26'
+      - 1.29.0
+      - 1.29.1
+      - 1.29.2
+      - 1.29.3
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      - 2.2.3
+      - 2.2.4
+      - 2.2.5
+      - 2.2.5.1
+      - 2.2.6
+      - 2.2.7
+    allOf:
+    - class:com.analysys.easdk.AnalysysEaManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/easdk/AnalysysEaManager;->init(Landroid/content/Context;Lcom/analysys/easdk/AnalysysEaConfig;)V

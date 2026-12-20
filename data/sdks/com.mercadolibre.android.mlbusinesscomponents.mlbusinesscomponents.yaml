@@ -1,0 +1,23 @@
+id: com.mercadolibre.android.mlbusinesscomponents.mlbusinesscomponents
+name: Mercado Libre Business Components
+category: ui
+website: https://developers.mercadolibre.com
+i18n:
+  en:
+    company: Mercado Libre
+    description: Mercado Libre Business Components UI library for rendering loyalty, discount, and checkout
+      cards with analytics.
+  zh-CN:
+    company: Mercado Libre
+    description: Mercado Libre 商业 UI 组件库，用于渲染会员权益、优惠及结账卡片并采集交互数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mercadolibre.android.mlbusinesscomponents.components.utils.TrackingUtils
+variants:
+  standard:
+    sources:
+      com.mercadolibre.android.mlbusinesscomponents:mlbusinesscomponents:
+      - 3.7.1
+    allOf:
+    - class:com.mercadolibre.android.mlbusinesscomponents.common.MLBusinessSingleItem

@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.zftlive.android.library:feature-android-tencent",
+      "namespace": "com.zftlive.android.library.tencent",
+      "declarations": [
+        "class:com.zftlive.android.library.tencent.bugly.BuglyReport",
+        "class:com.zftlive.android.library.tencent.mta.MTAStatService",
+        "method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;Z)V",
+        "method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/zftlive/android/library/tencent/bugly/BuglyReport;->init(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;J)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.zftlive.android.library.tencent.mta.MTAStatService": "9f5fca9236ac3d3063359297f4745507008699a3f50c1e863b2d9ba24f85d396"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/zftlive/android/library/tencent/mta/MTAStatService;->trackCustomKVEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Properties;)V",
+              "Lcom/tencent/stat/StatService;->trackCustomKVEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Properties;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "d43cd742abbc7fbfc3384543b1babfffdc3ab623838d87d9c4f078fe5f15e356"
+      }
+    }
+  ]
+}

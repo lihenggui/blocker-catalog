@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:chartboost",
+      "namespace": "com.google.ads.mediation.chartboost",
+      "declarations": [
+        "class:com.google.ads.mediation.chartboost.ChartboostMediationAdapter",
+        "instance:Lcom/google/ads/mediation/chartboost/ChartboostInitializer;->initialize(Landroid/content/Context;Lcom/google/ads/mediation/chartboost/ChartboostParams;Lcom/google/ads/mediation/chartboost/ChartboostInitializer$Listener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.chartboost.ChartboostInterstitialAd": "7c9d58c2d90076db7563da5313f3a02f8ae3c2fba0444832e9091ce0413a30dd"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/chartboost/ChartboostInterstitialAd;->createAndLoadInterstitialAd(Ljava/lang/String;)V",
+              "Lcom/chartboost/sdk/ads/Interstitial;->cache()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.14.1.0": "a0a85d7ef8fb42b40457e994cca68fb06ab38478847aa4931f2f711ccae4955d"
+      }
+    }
+  ]
+}

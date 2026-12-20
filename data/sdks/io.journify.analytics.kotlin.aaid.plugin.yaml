@@ -1,0 +1,21 @@
+id: io.journify.analytics.kotlin.aaid.plugin
+name: Journify AAID Plugin
+category: analytics
+website: https://github.com/journifyio/journify-android-sdk
+i18n:
+  en:
+    company: Journify
+    description: Capture & sync customer data to any marketing tool.
+  zh-CN:
+    company: Journify
+    description: 采集客户数据并同步至任意营销工具。
+variants:
+  standard:
+    sources:
+      io.journify.analytics.kotlin:aaid-plugin:
+      - 1.0.8
+    allOf:
+    - class:io.journify.analytics.aaidplugin.AndroidAdvertisingIdPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/journify/analytics/aaidplugin/AndroidAdvertisingIdPlugin;->setup(Lio/journify/analytics/kotlin/core/Journify;)V

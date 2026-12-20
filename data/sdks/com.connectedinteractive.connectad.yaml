@@ -1,0 +1,31 @@
+id: com.connectedinteractive.connectad
+name: ConnectAd
+category: advertising
+website: https://github.com/connectedinteractive/connected-ad-sdk-android
+i18n:
+  en:
+    description: Connected Interactive Android AD SDK
+  zh-CN:
+    description: Connected Interactive Android 广告 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.connectedinteractive.connectadsdk.ConnectAdInterstitial
+- kind: ad-serving
+  allOf:
+  - class:com.connectedinteractive.connectadsdk.ConnectAdInterstitial
+components:
+  com.connectedinteractive.connectadsdk.activity.ConnectAdWebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.connectedinteractive:connectad:
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 1.1.4
+    allOf:
+    - class:com.connectedinteractive.connectadsdk.ConnectAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/connectedinteractive/connectadsdk/ConnectAd;->connectAdInit(Landroid/content/Context;Lcom/connectedinteractive/connectadsdk/ConnectAd$ConnectAdInitListener;)V

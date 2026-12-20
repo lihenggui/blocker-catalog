@@ -1,0 +1,24 @@
+id: com.whatspos.sdk.paxstore.3rd.app.android.cloud.msg.sdk
+name: PAXSTORE Cloud Messaging
+category: push-notifications
+website: https://github.com/PAXSTORE/paxstore-3rd-app-android-cloud-msg-sdk
+i18n:
+  en:
+    description: PAXSTORE 3rd App Android cloud message sdk provides extra functions for cloud message.
+  zh-CN:
+    description: PAXSTORE 第三方应用 Android 云消息 SDK，提供云消息扩展功能。
+components:
+  com.pax.market.android.app.sdk.msg.service.CloudMessageService: null
+variants:
+  standard:
+    sources:
+      com.whatspos.sdk:paxstore-3rd-app-android-cloud-msg-sdk:
+      - 10.0.0
+      - 10.0.2
+      - 9.2.0
+      - 9.5.0
+      - 9.5.1
+      - 9.5.2
+      - 9.5.3
+    allOf:
+    - class:com.pax.market.android.app.sdk.msg.service.CloudMessageService

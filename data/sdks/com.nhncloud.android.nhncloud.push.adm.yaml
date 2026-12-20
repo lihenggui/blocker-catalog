@@ -1,0 +1,41 @@
+id: com.nhncloud.android.nhncloud.push.adm
+name: NHN Cloud Push ADM
+category: push-notifications
+website: https://www.nhncloud.com
+i18n:
+  en:
+    company: NHN Cloud
+    description: NHN Cloud Android Push SDK Amazon Device Messaging (ADM) Module
+  zh-CN:
+    company: NHN Cloud
+    description: NHN Cloud Android 推送 SDK 的 Amazon Device Messaging（ADM）模块
+components:
+  com.nhncloud.android.push.adm.AmazonMessageHandler: null
+  com.nhncloud.android.push.adm.AmazonMessageLegacyHandler: null
+  com.nhncloud.android.push.adm.AmazonMessageReceiver: null
+variants:
+  standard:
+    sources:
+      com.nhncloud.android:nhncloud-push-adm:
+      - 1.10.0
+      - 1.11.0
+      - 1.11.1
+      - 1.12.0
+      - 1.12.1
+      - 1.13.0
+      - 1.14.0
+      - 1.8.0
+      - 1.8.1
+      - 1.8.2
+      - 1.8.3
+      - 1.8.4
+      - 1.8.5
+      - 1.8.6
+      - 1.9.0
+      - 1.9.1
+      - 1.9.2
+      - 1.9.3
+      - 1.9.4
+      - 1.9.5
+    allOf:
+    - class:com.nhncloud.android.push.adm.AmazonPushService

@@ -1,0 +1,25 @@
+id: com.batch.android.hms.plugin
+name: Batch HMS Plugin
+category: push-notifications
+icon: icon/batch.svg
+website: https://batch.com
+i18n:
+  en:
+    company: Batch
+    description: Batch.com's Android Huawei Mobile Services main artifact
+  zh-CN:
+    company: Batch
+    description: Batch.com 的 Android 华为移动服务（HMS）主组件
+components:
+  com.batch.android.plugin.hms.BatchHmsMessageService: null
+variants:
+  standard:
+    sources:
+      com.batch.android:hms-plugin:
+      - 1.0.0
+      - 1.0.0-beta1
+      - 1.0.0-beta2
+      - 1.1.0
+      - 2.0.0
+    allOf:
+    - class:com.batch.android.plugin.hms.BatchHms

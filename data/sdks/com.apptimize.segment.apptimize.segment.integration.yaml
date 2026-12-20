@@ -1,0 +1,26 @@
+id: com.apptimize.segment.apptimize.segment.integration
+name: Apptimize Segment Integration
+category: analytics
+icon: icon/airship.svg
+website: http://github.com/Apptimize/analytics-android-integration-apptimize/
+i18n:
+  en:
+    company: Airship
+    description: Apptimize Integration for Segment Android Analytics
+  zh-CN:
+    company: Airship
+    description: 用于 Segment Android 分析的 Apptimize 集成
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.apptimize.segment.ApptimizeIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.apptimize.segment.ApptimizeIntegration
+variants:
+  standard:
+    sources:
+      com.apptimize.segment:apptimize-segment-integration:
+      - 3.12.2
+    allOf:
+    - class:com.apptimize.segment.ApptimizeIntegration

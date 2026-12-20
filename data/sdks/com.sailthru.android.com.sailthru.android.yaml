@@ -1,0 +1,26 @@
+id: com.sailthru.android.com.sailthru.android
+name: Sailthru
+category: marketing
+website: https://github.com/sailthru/sailthru-mobile-android
+i18n:
+  en:
+    description: Sailthru Android Clent
+  zh-CN:
+    description: Sailthru Android 客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sailthru.android.sdk.impl.api.ApiManager
+components:
+  com.sailthru.android.sdk.impl.event.SailthruAppTrackService: null
+  com.sailthru.android.sdk.impl.receivers.SailthruNetworkReceiver: null
+variants:
+  standard:
+    sources:
+      com.sailthru.android:com.sailthru.android:
+      - 1.0.3
+    allOf:
+    - class:com.sailthru.android.sdk.Sailthru
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/sailthru/android/sdk/Sailthru;-><init>(Landroid/content/Context;)V

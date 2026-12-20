@@ -1,0 +1,27 @@
+id: com.tradplusad.om.sdk
+name: OM SDK
+category: advertising
+icon: icon/iab.svg
+website: https://iabtechlab.com/standards/open-measurement-sdk/
+i18n:
+  en:
+    company: TradPlus
+    description: IAB Tech Lab Open Measurement SDK redistributed by TradPlus for third-party ad viewability
+      and verification.
+  zh-CN:
+    company: TradPlus
+    description: 由 TradPlus 分发的 IAB Open Measurement SDK，用于第三方广告可见度监测与验证。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.tradplus.adsession.AdEvents
+variants:
+  standard:
+    sources:
+      com.tradplusad:om-sdk:
+      - 1.4.10
+    allOf:
+    - class:com.iab.omid.library.tradplus.Omid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/tradplus/Omid;->activate(Landroid/content/Context;)V

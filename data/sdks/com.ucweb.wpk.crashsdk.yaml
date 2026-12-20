@@ -1,0 +1,36 @@
+id: com.ucweb.wpk.crashsdk
+name: UC Crash SDK
+category: crash-reporting
+icon: icon/alibaba.svg
+website: https://github.com/ucweb/crashsdk
+i18n:
+  en:
+    company: UCWeb
+    description: UCWeb crash reporting SDK for capturing and uploading Java and native crash logs on Android.
+  zh-CN:
+    company: UC优视
+    description: UC优视 Android 崩溃上报 SDK，用于捕获并上传 Java 与原生层崩溃日志。
+variants:
+  explicit-create:
+    sources:
+      com.ucweb.wpk:crashsdk:
+      - 3.4.0.0
+    allOf:
+    - class:com.uc.crashsdk.export.CrashApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/uc/crashsdk/export/CrashApi;->createInstance(Landroid/content/Context;Lcom/uc/crashsdk/export/CustomInfo;Lcom/uc/crashsdk/export/VersionInfo;Lcom/uc/crashsdk/export/ICrashClient;ZZZ)Lcom/uc/crashsdk/export/CrashApi;
+    - route: explicit
+      entryPoint: method:Lcom/uc/crashsdk/export/CrashApi;->createInstanceEx(Landroid/content/Context;Ljava/lang/String;Z)Lcom/uc/crashsdk/export/CrashApi;
+    - route: explicit
+      entryPoint: method:Lcom/uc/crashsdk/export/CrashApi;->createInstanceEx(Landroid/content/Context;Ljava/lang/String;ZLandroid/os/Bundle;)Lcom/uc/crashsdk/export/CrashApi;
+    - route: explicit
+      entryPoint: method:Lcom/uc/crashsdk/export/CrashApi;->createInstanceEx(Landroid/content/Context;Ljava/lang/String;ZLandroid/os/Bundle;Lcom/uc/crashsdk/export/ICrashClient;)Lcom/uc/crashsdk/export/CrashApi;
+  standard:
+    sources:
+      com.ucweb.wpk:crashsdk:
+      - 3.4.0.0
+      com.ucweb.wpk:crashsdk-java:
+      - 3.4.0.0
+    allOf:
+    - class:com.uc.crashsdk.export.CrashApi

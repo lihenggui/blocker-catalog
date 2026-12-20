@@ -1,0 +1,19 @@
+id: com.myriadmobile.library.shove
+name: Shove Push Client
+category: push-notifications
+website: https://github.com/myriadmobile/shove
+i18n:
+  en:
+    description: Convenient wrapper for push notifications on top of GCM
+  zh-CN:
+    description: 基于 GCM 的便捷推送通知封装库
+components:
+  com.myriadmobile.library.shove.ShoveBroadcastReceiver: null
+  com.myriadmobile.library.shove.ShoveIntentService: null
+variants:
+  standard:
+    sources:
+      com.myriadmobile.library:shove:
+      - 0.9.0
+    allOf:
+    - class:com.myriadmobile.library.shove.ShoveClient

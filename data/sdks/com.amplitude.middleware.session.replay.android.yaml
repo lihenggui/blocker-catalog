@@ -1,0 +1,18 @@
+id: com.amplitude.middleware.session.replay.android
+name: Amplitude Session Replay Middleware
+category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.amplitude.api.SessionReplayMiddleware
+v2RuleId: 149
+variants:
+  standard:
+    sources:
+      com.amplitude:middleware-session-replay-android:
+      - 0.20.8
+    allOf:
+    - class:com.amplitude.api.MiddlewareSessionReplay
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplitude/api/SessionReplayMiddleware;->start()V

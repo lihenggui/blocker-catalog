@@ -1,0 +1,26 @@
+id: com.yodo1.plugin.honor.honor.reward
+name: Honor Ads Rewarded Adapter
+category: advertising
+icon: icon/honor.svg
+website: https://developer.honor.com
+i18n:
+  en:
+    company: Honor
+    description: Honor Ads rewarded video plugin packaged by Yodo1 MAS for rewarded ad monetization.
+  zh-CN:
+    company: 荣耀
+    description: 由游道易 Yodo1 MAS 封装的荣耀激励视频广告插件，用于激励视频广告变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.hihonor.adsdk.reward.RewardAdLoad
+components:
+  com.hihonor.adsdk.reward.RewardActivity: null
+variants:
+  standard:
+    sources:
+      com.yodo1.plugin.honor:honor-reward:
+      - 1.0.10.314
+      - 1.0.10.315
+    allOf:
+    - class:com.hihonor.adsdk.reward.RewardAdLoad

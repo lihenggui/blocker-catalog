@@ -1,0 +1,62 @@
+{
+  "groups": [
+    {
+      "module": "com.adobe.marketing.mobile:griffon",
+      "namespace": "com.adobe.griffon",
+      "declarations": [
+        "class:com.adobe.griffon.Griffon",
+        "method:Lcom/adobe/griffon/Griffon;->setup(Landroid/app/Application;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.marketing.mobile.GriffonExtension": null,
+          "com.adobe.marketing.mobile.GriffonSession": null,
+          "com.adobe.marketing.mobile.GriffonSession$OutboundEventWorker": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.0.0": "482d0f1aedee1674822c1a78e7eaf95b0208676c41835e3c6897590ccd567d99"
+      }
+    },
+    {
+      "module": "com.adobe.marketing.mobile:griffon",
+      "namespace": "com.adobe.marketing.mobile.griffon",
+      "declarations": [
+        "class:com.adobe.marketing.mobile.Griffon",
+        "method:Lcom/adobe/marketing/mobile/Griffon;->registerExtension()Z"
+      ],
+      "components": [
+        "component:activity:com.adobe.marketing.mobile.GriffonFullScreenTakeoverActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adobe.marketing.mobile.GriffonExtension": "f35f33af413fded24cfca30e7e4ad2ed143b4643e1eeb2969e1fbde543d9b3a5",
+          "com.adobe.marketing.mobile.GriffonSession": "1a542e11f1c35e7d82065d1fbcfb341070b42dfd5fb20c0193aac6f0f3159018",
+          "com.adobe.marketing.mobile.GriffonSession$OutboundEventWorker": "3993ba34d81e2ad4d56ffb863df5778c13d2a8c2155e6c91d1a8255a98324dda"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/marketing/mobile/GriffonExtension;->processWildcardEvent(Lcom/adobe/marketing/mobile/Event;)V",
+              "Lcom/adobe/marketing/mobile/GriffonSession;->queueOutboundEvent(Lcom/adobe/marketing/mobile/GriffonEvent;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adobe/marketing/mobile/GriffonSession$OutboundEventWorker;->run()V",
+              "Lcom/adobe/marketing/mobile/GriffonSession;->access$600(Lcom/adobe/marketing/mobile/GriffonSession;Lcom/adobe/marketing/mobile/GriffonEvent;Z)Z",
+              "Lcom/adobe/marketing/mobile/GriffonSession;->sendEventToSocket(Lcom/adobe/marketing/mobile/GriffonEvent;Z)Z",
+              "Lcom/adobe/marketing/mobile/GriffonWebViewSocket;->sendData([B)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.1": "8ec9039beb314261fca28e70cf8db0c024e93ffc63926f1e6a2213d68499c33e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+id: com.quantcast.android.measurement.quantcastandroidsdk
+name: Quantcast Measure
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.quantcast.measurement.service.QCDataManager
+v2RuleId: 156
+components:
+  com.quantcast.measurement.service.AboutQuantcastScreen: null
+  com.quantcast.measurement.service.QCReferrerReceiver: null
+variants:
+  api-6edc656ee6:
+    sources:
+      com.quantcast.android.measurement:QuantcastAndroidSdk:
+      - 1.3.0
+      com.quantcast.android.measurement:QuantcastAndroidSdk-split:
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+    allOf:
+    - class:com.quantcast.measurement.service.QuantcastClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->startQuantcast(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
+  standard:
+    sources:
+      com.quantcast.android.measurement:QuantcastAndroidSdk:
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.2.4
+      - 1.2.5
+      - 1.2.6
+      - 1.3.0
+      com.quantcast.android.measurement:QuantcastAndroidSdk-split:
+      - 1.2.6
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+    allOf:
+    - class:com.quantcast.measurement.service.QuantcastClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->activityStart(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->activityStart(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
+    - route: explicit
+      entryPoint: method:Lcom/quantcast/measurement/service/QuantcastClient;->activityStart(Landroid/content/Context;[Ljava/lang/String;)V

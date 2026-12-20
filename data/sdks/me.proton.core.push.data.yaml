@@ -1,0 +1,19 @@
+id: me.proton.core.push.data
+name: Proton Push
+category: push-notifications
+icon: icon/proton.svg
+website: https://github.com/ProtonMail/protoncore_android
+i18n:
+  en:
+    company: Proton
+    description: Proton Core libraries for Android
+  zh-CN:
+    company: Proton
+    description: 适用于 Android 的 Proton 核心库
+variants:
+  standard:
+    sources:
+      me.proton.core:push-data:
+      - 33.0.0
+    allOf:
+    - class:me.proton.core.push.data.remote.PushApi

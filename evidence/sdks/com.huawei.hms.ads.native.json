@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.huawei.hms:ads-native",
+      "namespace": "com.huawei.hms.ads.nativead",
+      "declarations": [
+        "class:com.huawei.hms.ads.nativead.NativeAd"
+      ],
+      "components": [
+        "component:activity:com.huawei.openalliance.ad.activity.FeedbackActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.huawei.hms.ads.nativead.NativeAdLoader": "a63c985c93b938036f58725eac74e58f7ba70b3d0a66dc82ec9298e6a0845574"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/huawei/hms/ads/nativead/NativeAdLoader;->loadAds(Lcom/huawei/hms/ads/AdParam;I)V",
+              "Lcom/huawei/hms/ads/p;->Code(Lcom/huawei/hms/ads/AdParam;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "13.4.91.301": "d0fd353b18d1e97d75c2a1ad184bd0b5fa1c6b9cdea761cf09656689b188e39c",
+        "13.4.92.300": "ff38f5aac838f502eca790c70cec46a01fb6d64dae5a362e99b16bac2557dc34"
+      }
+    }
+  ]
+}

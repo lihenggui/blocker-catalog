@@ -1,0 +1,26 @@
+id: io.bidmachine.ads.adapters.ironsource
+name: BidMachine ironSource Mediation Adapter
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine mediation adapter connecting the BidMachine programmatic ad SDK with ironSource.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 广告聚合适配器，用于将 BidMachine 程序化广告 SDK 对接至 ironSource。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bmwf.BMWFCustomBanner
+variants:
+  standard:
+    sources:
+      io.bidmachine:ads.adapters.ironsource:
+      - 3.8.0.15
+    allOf:
+    - class:com.ironsource.adapters.custom.bmwf.BMWFCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/bmwf/BMWFCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

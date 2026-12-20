@@ -1,0 +1,20 @@
+id: com.motiv.i.santa.ads
+name: Motivi Santa Ads
+category: advertising
+website: https://github.com/onnuridmc/ExelBid-Android-SDK
+i18n:
+  en:
+    description: Exelbid Ads support Library.
+  zh-CN:
+    description: Exelbid 广告支持库。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:kr.motivi.santa.ads.InterstitialAd
+variants:
+  standard:
+    sources:
+      com.motiv-i.santa:ads:
+      - 0.0.0.1
+    allOf:
+    - class:kr.motivi.santa.ads.BannerAdView

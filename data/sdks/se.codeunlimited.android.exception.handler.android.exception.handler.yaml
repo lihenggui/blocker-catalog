@@ -1,0 +1,17 @@
+id: se.codeunlimited.android.exception.handler.android.exception.handler
+name: Android Exception Handler
+category: crash-reporting
+website: https://github.com/ptornhult/AndroidExceptionHandler
+i18n:
+  en:
+    description: Tool for overriding the default exception handler in Android and send stacktraces to
+      a backend service
+  zh-CN:
+    description: 用于覆盖 Android 默认异常处理器并将堆栈跟踪信息发送至后端服务的工具。
+variants:
+  standard:
+    sources:
+      se.codeunlimited.android.exception_handler:android-exception-handler:
+      - '0.5'
+    allOf:
+    - class:se.codeunlimited.android.exception_handler.AbstractExceptionClient

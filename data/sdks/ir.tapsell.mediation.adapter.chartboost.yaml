@@ -1,0 +1,39 @@
+id: ir.tapsell.mediation.adapter.chartboost
+name: Chartboost Mediation Adapter
+category: ad-mediation
+website: https://tapsell.ir
+i18n:
+  en:
+    company: Tapsell
+    description: Chartboost adapter module for Tapsell mediation library
+  zh-CN:
+    company: Tapsell
+    description: 适用于 Tapsell 聚合库的 Chartboost 适配器模块
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.chartboost.adaptation.banner.BannerAdapter$c
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.chartboost.adaptation.interstitial.InterstitialAdapter$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.chartboost.adaptation.rewarded.RewardedAdapter$a
+variants:
+  standard:
+    sources:
+      ir.tapsell.mediation.adapter:chartboost:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:chartboost-cordova:
+      - 1.0.0-beta03
+      ir.tapsell.mediation.adapter:chartboost-flutter:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:chartboost-reactnative:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:chartboost-unity:
+      - 1.0.2-beta08
+    allOf:
+    - class:ir.tapsell.mediation.adapter.chartboost.ChartboostInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/chartboost/ChartboostInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

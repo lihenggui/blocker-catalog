@@ -1,0 +1,52 @@
+id: com.refinery89.androidsdk.sharedcore.android
+name: Refinery89 Shared Core
+category: advertising
+website: https://refinery89.com
+i18n:
+  en:
+    company: Refinery 89
+    description: Android SDK for Publishers of Refinery89
+  zh-CN:
+    company: Refinery 89
+    description: 面向 Refinery89 发布商的 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.sharedcore.os_layer.formats_impl.banner.R89BannerAndroidImpl
+- kind: ad-serving
+  allOf:
+  - class:com.refinery89.sharedcore.os_layer.formats_impl.banner_outstream.R89OutstreamAndroidImpl
+components:
+  com.refinery89.sharedcore.os_layer.cheat_screen.CheatScreenViewAndroidImplActivity: null
+  com.refinery89.sharedcore.os_layer.file_provider.R89FileProvider: null
+variants:
+  api-ac0de1f0ee:
+    sources:
+      com.refinery89.androidsdk:sharedCore-android:
+      - 2.3.4
+    allOf:
+    - class:com.refinery89.sharedcore.R89SDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V
+  standard:
+    sources:
+      com.refinery89.androidsdk:sharedCore-android:
+      - 3.0.0
+      - 3.0.0-beta
+      - 3.0.1
+      - 3.0.1-beta
+      - 3.1.0-beta
+      - 3.1.1-beta
+      - 3.2.0
+      - 3.2.1
+      - 3.2.3
+      - 3.2.4-alpha.1
+      - 3.2.4-alpha.2
+    allOf:
+    - class:com.refinery89.sharedcore.R89SDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/refinery89/sharedcore/R89SDK;->initialize(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;ZLcom/refinery89/sharedcore/domain_layer/initialization_state/InitializationEvents;)V

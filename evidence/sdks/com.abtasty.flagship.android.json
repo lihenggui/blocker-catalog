@@ -1,0 +1,82 @@
+{
+  "groups": [
+    {
+      "module": "com.abtasty:flagship-android-compat",
+      "namespace": "com.abtasty.flagship",
+      "declarations": [
+        "class:com.abtasty.flagship.decision.DecisionManager",
+        "method:Lcom/abtasty/flagship/main/Flagship;->start(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/abtasty/flagship/main/FlagshipConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.abtasty.flagship.cache.HitCacheHelper$HitMigrations$a": null,
+          "com.abtasty.flagship.cache.a": "2aead61fde4e8dbd17b44a4170d9947200da83573ad12a48314946aca9509df3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/abtasty/flagship/cache/a;->applyForEvent(Lcom/abtasty/flagship/visitor/VisitorDelegateDTO;Lorg/json/JSONObject;)V",
+              "Lcom/abtasty/flagship/api/TrackingManager;->sendHit(Lcom/abtasty/flagship/visitor/VisitorDelegateDTO;Ljava/lang/String;JLorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.1.0": "fabbc4e99468b737079aeeb0e4c2369183c06e9f9df5df5c38d543002069462e"
+      }
+    },
+    {
+      "module": "com.abtasty:flagship-android",
+      "namespace": "com.abtasty.flagship",
+      "declarations": [
+        "class:com.abtasty.flagship.decision.DecisionManager",
+        "method:Lcom/abtasty/flagship/main/Flagship;->start(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/abtasty/flagship/main/FlagshipConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.abtasty.flagship.cache.HitCacheHelper$HitMigrations$a": null,
+          "com.abtasty.flagship.cache.a": "1e4eac2063007e662c051455d197cffccd21bdae9b1152c76da5a90345b9f4fc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/abtasty/flagship/cache/a;->applyForEvent(Lcom/abtasty/flagship/visitor/VisitorDelegateDTO;Lorg/json/JSONObject;)V",
+              "Lcom/abtasty/flagship/api/TrackingManager;->sendHit(Lcom/abtasty/flagship/visitor/VisitorDelegateDTO;Ljava/lang/String;JLorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.1.0": "7a6cbbedf59e8c93528f0ccaaa685130ccd68f60339adc9a29b012c28f727742"
+      }
+    },
+    {
+      "module": "io.github.flagship-io:flagship-android",
+      "namespace": "com.abtasty.flagship",
+      "declarations": [
+        "class:com.abtasty.flagship.decision.DecisionManager",
+        "method:Lcom/abtasty/flagship/main/Flagship;->start(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Lcom/abtasty/flagship/main/FlagshipConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.abtasty.flagship.cache.HitCacheHelper$HitMigrations$a": "f8c1184388bc68ad47762cad74fdc368d628970caffab331999f8e3ea0d5b810",
+          "com.abtasty.flagship.cache.a": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/abtasty/flagship/cache/HitCacheHelper$HitMigrations$a;->applyForEvent(Lcom/abtasty/flagship/visitor/VisitorDelegateDTO;Lorg/json/JSONObject;)V",
+              "Lcom/abtasty/flagship/api/TrackingManager;->sendHit(Lcom/abtasty/flagship/visitor/VisitorDelegateDTO;Ljava/lang/String;JLorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.5": "08f1792fb56134f7b22aa305d7dac056cc1a7c92891de76ff44069d0a8eec9dd"
+      }
+    }
+  ]
+}

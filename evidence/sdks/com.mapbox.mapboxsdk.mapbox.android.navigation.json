@@ -1,0 +1,611 @@
+{
+  "groups": [
+    {
+      "module": "com.mapbox.mapboxsdk:mapbox-android-navigation",
+      "namespace": "com.mapbox.services.android.navigation",
+      "declarations": [
+        "class:com.mapbox.services.android.navigation.v5.route.RouteFetcher",
+        "constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;)V",
+        "constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;)V",
+        "constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;Lcom/mapbox/android/core/location/LocationEngine;)V"
+      ],
+      "components": [
+        "component:service:com.mapbox.services.android.navigation.v5.navigation.NavigationService"
+      ],
+      "versions": {
+        "0.32.0": "3dde4ccb263b0d8803a848cd9ed678b137ed4358ff29d5973117dc022eb533c6",
+        "0.33.0": "be8cd4408ff62371b0b9d4e2865c497ffe2dfcf35a981a981426867fcc76b507",
+        "0.33.1": "d7c164455b7dc6617406e9090974b8b598d85e49ae0f123d84209cb74339008a",
+        "0.33.2": "1e0e3f6b5ffc43f37e79b88e4b483f910dd9fe0b6e6b26ea605aa00d746d7268",
+        "0.34.0": "3c1581275d0e9bbb6c2065888f68d53e4e97a17e314cb9e2330f6e7875690483",
+        "0.35.0": "4bb56a55b0e89671ae3cdfb6433a50db6c14a16afb108b52cecf9747b81d65fd",
+        "0.36.0": "5fe46399fed9b2c857c3128ffa27173d0b9e02102f7f878bebe0a144a9b7ec57",
+        "0.37.0": "85124e26ec8e8301fec4777dc424b6a45d803e089398d5650854e3e1d9f5778d",
+        "0.38.0": "59e8450cd690b946eac8c3225b403173d3173fdf58f8a778b8dfc4301588c31e",
+        "0.39.0": "353cb4303df8e61a0d6c42f19fd15b0d6cab813cc82cb47c20aa18544c77b57b",
+        "0.40.0": "a958145d0a67064089d63b1c62f410b34689526e7e76dfbeaf5a472dc9a97cea",
+        "0.41.0": "e4ef9c3b313011ffd531baf907019d68e0613c64e4952fd88b86e8026fb3d953",
+        "0.42.0": "c3de44a92fd61869c7cdbb36809e796d462e00c58306e5fbaf2436f16f911e5a",
+        "0.42.1": "1d0bc8b19c442dcd0340c7b87dc3ea7474b02959cc1018da756d0276e787c376",
+        "0.42.2": "49f45e01510d13f6093da2720665a84caa0ced12b459fa1e38eb82f072e43d67",
+        "0.42.3": "198a5261339e1ab28abb69c353e986b4cb96c74af54dc99517be9e82692ffc7f",
+        "0.42.4": "6cd30fd25b8b8f92884a3411b65087cec00f39467c1a4702b148366b0706885b",
+        "0.42.5": "941b66550c244ce645cce7442db6e9f97e05da265e9281babd64a768a3184e86",
+        "0.42.6": "e2476e2ffeefef163c2ec23120c96940e9f174f472e4ab56dd721442fbe05828"
+      },
+      "behaviorByVersion": {
+        "0.32.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "e081002267976df99c16e6f53362d7c8aa19cae7579f1ac1bbbed1bd888ae3f8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.33.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "531759ed9196674d66e0568d9c444305594aa387d7238fc94d2cc0fb0c7db490"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.33.1": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "5095f5dba560ccaa2bdc8ec8b69947c09f3349c131f50f3ae4607caf364fbbd3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.33.2": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "42a23aec6255d1ca45d3b94d953da5195ff453e1d2df453dd4aa5c7e2035ef76"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.34.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "9e8407378227451ce45c1153c2bad2145fd034db055cd927e3f879015fc2af98"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.35.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "3fed353d3c535f5c2c32cd4ab78631b440fbe10edc1f139969b18c5574fd9f85"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.36.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "cc6d914b492af9043d8cedc85724f40d63268d544d97c8b0af5c052103f08f4f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.37.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "e40d3ae4e0636c83c8968e93f816c1ca9d198543daaeaa0fefda63f1ebcd7b4b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.38.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "e4a8867e598acd131afbced38abad9cf89429703a16a02bd7575cb7456865444"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.39.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "b884308ddcf1a0e15b31abb8fa2ed8f517c26cb373b9671f841cbee4fef5a02a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.40.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "ab555d2baebd754a0fec115949b51d632bbb0284ad6b77d6dfe46e530496c7e9"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.41.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "225ad39242ae24bcde482603820be4bc2791fc708f3d9895f9fe5c201044c8b4"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.0": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "fc0a68b98498d8b6676cff23b78264c55c00ec00de401a59c6ba9aa1aef3edfb"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.1": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "0ea3c5b6e1de2d8f057fcb65603ace62c23369988b2782ce9ce06181a0fbe607"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.2": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "83d2790ac9708f6a271741f896bfa7fb8cb9584e59fe8d17538d909a11e867d3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.3": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "cc11eecf930983a77bc6c4f841aca6e7e2b4b55cbde7da28999f25e390b4bb4c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.4": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "b72c6f3810fc7c53bdc51caa000fa8eeb8b32abc0033334b3ac760be4c45a8b1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.5": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "7ae918e8a57cdf573c35e4b5bcf98d5c43ddc60dacb3b4dad927c827022825b3"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.6": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "eeba74173e9e6186b74a29738f11a7cedad06fd1ffc9244309bf6eec377dee26"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.mapbox.mapboxsdk:mapbox-android-navigation",
+      "namespace": "com.mapbox.services.android.navigation",
+      "declarations": [
+        "class:com.mapbox.services.android.navigation.v5.route.RouteFetcher",
+        "instance:Lcom/mapbox/services/android/navigation/v5/internal/navigation/NavigationTelemetry;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;)V"
+      ],
+      "components": [
+        "component:service:com.mapbox.services.android.navigation.v5.internal.navigation.NavigationService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": "f9285d2e0a0b0efde0f6dff3b3f1f6a2bd3b74197e93d6d0c4721d9f69833a52",
+          "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mapbox/services/android/navigation/v5/internal/navigation/NavigationTelemetry;->recordFeedbackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+              "Lcom/mapbox/services/android/navigation/v5/internal/navigation/NavigationTelemetry;->queueFeedbackEvent(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/mapbox/services/android/navigation/v5/internal/navigation/metrics/FeedbackEvent;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.43.0-alpha.1": "2743b47c9ea55224799bc5242d361b3d2b0e67238619b4731d35277eddbfa80e"
+      }
+    },
+    {
+      "module": "io.github.swatmobility:mapbox-android-navigation",
+      "namespace": "com.mapbox.services.android.navigation",
+      "declarations": [
+        "class:com.mapbox.services.android.navigation.v5.navigation.NavigationService",
+        "constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;)V",
+        "constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;)V",
+        "constructor:Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigation;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/mapbox/services/android/navigation/v5/navigation/MapboxNavigationOptions;Lcom/mapbox/android/core/location/LocationEngine;)V"
+      ],
+      "components": [
+        "component:service:com.mapbox.services.android.navigation.v5.navigation.NavigationService"
+      ],
+      "versions": {
+        "0.0.1-alpha.02": "5db654461739db3494e38dc5e1556052442a9c87fcfb7e6988fb004ca6e6c552",
+        "0.0.1-alpha.03": "02272b15ee3ea6921d8e45bd8a8d3cb0cc843d73a6220b5fde832768e17df8ee",
+        "0.0.1-alpha.04": "dbb32e1e6aca24b1d672399726e7fe6e84e085261f229618b2d46288cf243995",
+        "0.0.1-alpha.05": "e73229e514e3539fb15f81d31e976db617fb5a768ecf1574669068de21df095c",
+        "0.0.1-alpha.06": "7a507583378afbebf6bac8a8a58ad24e0a0421449e9bf5fca16e8f48aeb4524b",
+        "0.0.1-alpha.07": "3b5f652fa975584d805aa8f37cbd75344beb8dc7f93f0413703bee7a699b6145",
+        "0.0.1-alpha.08": "8c202dca4f0beafb1f43d5a0dd429fb2d3b80e9b958dcb3c5174b9f924ccf54f",
+        "0.0.1-alpha.09": "ac2dc2fd8a7f0d0eff15150451f0c901b7f63ad46b3f4eef19aea3e4bff1bf11",
+        "0.0.1-alpha.10": "ac2dc2fd8a7f0d0eff15150451f0c901b7f63ad46b3f4eef19aea3e4bff1bf11",
+        "0.0.1-alpha.11": "cdfc4cbbce8338881eeb508507877a30cf24341ce477376c873e55503c1f5683",
+        "0.0.1-alpha.12": "807ab100a26eee09d61104bb85366d72927e106cf01e627fdb4f1f9aa40feeba",
+        "0.0.1-alpha.13": "17ab87ee8ec5b8c1277eb0308bb6e3353881db4cfe0b051c9f57349ec7355d49",
+        "0.0.1-alpha.14": "556412a16ad4d3cf39dbb475ecb87836f98d260164d2d283619ceffd2327f8fa",
+        "0.0.1-alpha.15": "0dfd1e50a129b9a1cdac57d4988a920f390e48927f845c0e7cf43fb0f5409197",
+        "0.42.5": "458d13059452bb06cbc4aba95247c9e918b19367c8507162465c9329eb384dea"
+      },
+      "behaviorByVersion": {
+        "0.0.1-alpha.02": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "49940c3afd6b8f0111ab5055316595ebc27924605893a8abb34eb6b97f5b6065"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.03": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "d391febffefde0d3dde846e2819f81758b4eed01fe88f53b7f8c0a48616d0be8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.04": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "692a2916610bac3dfc8fbdd25799700b84d206794245a6f06862997b3c6d8654"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.05": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "40cf33eb4fbe782bd62b8f9e6d9bc5c8bacc6fca59a4befc484610b26cf62e20"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.06": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "a892da602efe1c947388ac2b09609e95db59ff696ce4680f272db5a697377314"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.07": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "09afa5dd637bb46b1a624bc5c081281589dcfe1de4a0cc036679b845acdd0685"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.08": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "aaa48becc8e61741dd91afebe26b1d6ae7af8bc1381b4e5ac86cbf746b69ffb1"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.09": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "8a03292b3fde0d1995f62c258bf65866019e013ec132eaa7814e85cf6c6dfb7a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.10": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "8a03292b3fde0d1995f62c258bf65866019e013ec132eaa7814e85cf6c6dfb7a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.11": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "52ab29eef01375653c3f6664edc512c7f3fabf2a270cab550c9e19ff1ec7cc12"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.12": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "c5c99e689988e120cb8164ebe2d43c9c0a50aaa3b1c45e02b3042686e59c584c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.13": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "beb3dfd37002c5f400f58fb92e3ec4065d504c3cd4e11709bf64486b949b6d16"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.14": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "0f190cbd6e2a3683ee0bb9ed0b1ceb60cc6b2da72b22f946b571d032cdecad2f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.0.1-alpha.15": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "6a4d252b110225e080a340aa5c34dc5789f928f9eeacd3bc241a9c111f79e163"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        },
+        "0.42.5": {
+          "classes": {
+            "com.mapbox.services.android.navigation.v5.internal.navigation.NavigationTelemetry": null,
+            "com.mapbox.services.android.navigation.v5.navigation.NavigationTelemetry": "b0a93ca13a20d98f84d68b8500326e388aaa557ae0d69d90092d92608d94319e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationTelemetry;->sendRerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;)V",
+                "Lcom/mapbox/services/android/navigation/v5/navigation/NavigationMetricsWrapper;->rerouteEvent(Lcom/mapbox/services/android/navigation/v5/navigation/metrics/RerouteEvent;Lcom/mapbox/services/android/navigation/v5/routeprogress/MetricsRouteProgress;Landroid/location/Location;Landroid/content/Context;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

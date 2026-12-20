@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.yoc.visx.sdk:mediation-adapter-goolgeads",
+      "namespace": "com.yoc.visx.sdk.adapter",
+      "declarations": [
+        "class:com.yoc.visx.sdk.adapter.googleads.VISXBannerGAD"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yoc.visx.sdk.adapter.googleads.VISXBannerGAD": "46cb393f31392e12a1f383d525024eac14aa5da900b69a4d60cf8131fddecdd7",
+          "com.yoc.visx.sdk.adapter.googleads.VISXInterstitialGAD": "ef0c7c41f4987e3cbf2542426fb63ac53cda5a8f1729404a5c1ff6836ef47f30"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yoc/visx/sdk/adapter/googleads/VISXBannerGAD;->loadAd(Ljava/util/Map;Landroid/content/Context;Lcom/yoc/visx/sdk/mediation/VISXMediationEventListener;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yoc/visx/sdk/adapter/googleads/VISXInterstitialGAD;->loadAd(Ljava/util/Map;Landroid/content/Context;Lcom/yoc/visx/sdk/mediation/VISXMediationEventListener;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerInterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;Lcom/google/android/gms/ads/admanager/AdManagerInterstitialAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "22.1.0.4": "9aca8ff906c6c8414032b52d86f0a947d26055a6a9a77e01f5ce5e4c5bdc9213"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+id: ru.mail.libnotify.libnotify
+name: Mail.ru Libnotify
+category: push-notifications
+icon: icon/mail-ru.svg
+website: https://mail.ru
+i18n:
+  en:
+    company: VK
+    description: VK (Mail.ru) libnotify Firebase push client library for delivering mobile notifications
+      and verification prompts.
+  zh-CN:
+    company: VK
+    description: VK（Mail.ru）libnotify Firebase 推送客户端库，用于移动应用通知与验证消息下发。
+additionalPackages:
+- ru.mail.libnotify.api
+- ru.mail.libnotify.gcm
+components:
+  ru.mail.libnotify.api.GcmMessageHandlerService: null
+  ru.mail.libnotify.api.HcmMessageHandlerService: null
+  ru.mail.libnotify.gcm.GcmMessageHandlerService: null
+  ru.mail.libnotify.gcm.HcmMessageHandlerService: null
+  ru.mail.libnotify.ui.activities.NewImageAndTextActivity: null
+  ru.mail.libnotify.ui.activities.NotifyStartActivity: null
+  ru.mail.libnotify.utils.InstallReferrerReceiver: null
+  ru.mail.libnotify.utils.NotifyInitProvider: null
+variants:
+  api-0ffb7ebf06:
+    sources:
+      ru.mail.libnotify:libnotify-platform-firebase:
+      - 0.2.25
+      - 0.2.8
+    allOf:
+    - class:ru.mail.libnotify.api.FirebasePlatformManager
+  api-41b3b40f2b:
+    sources:
+      ru.mail.libnotify:libnotify:
+      - 0.2.25
+      - 0.2.9
+      ru.mail.libnotify:libnotify-firebase:
+      - 0.2.20
+      - 0.2.6
+      ru.mail.libnotify:libnotify-huawei:
+      - 0.2.20
+      - 0.2.6
+      ru.mail.libnotify:libnotify-rustore:
+      - 0.2.20
+    allOf:
+    - class:ru.mail.libnotify.api.NotificationFactory
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:ru.mail.libnotify.utils.NotifyInitProvider
+    - route: explicit
+      entryPoint: method:Lru/mail/libnotify/api/NotificationFactory;->initialize(Landroid/content/Context;)V
+  api-5de1c17d0e:
+    sources:
+      ru.mail.libnotify:libnotify-platform-huawei:
+      - 0.2.25
+      - 0.2.9
+    allOf:
+    - class:ru.mail.libnotify.api.HuaweiPlatformManager

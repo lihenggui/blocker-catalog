@@ -1,0 +1,21 @@
+id: io.bugtags.library.insta
+name: Bugtags Insta
+category: analytics
+website: https://bugtags.io
+i18n:
+  en:
+    company: Bugtags
+    description: Bugtags SDK Plugin, provides realtime tracking
+  zh-CN:
+    company: Bugtags
+    description: Bugtags SDK 插件，提供实时跟踪功能
+variants:
+  standard:
+    sources:
+      io.bugtags.library:insta:
+      - 1.0.5
+    allOf:
+    - class:io.bugtags.insta.BugtagsInsta
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bugtags/insta/BugtagsInsta;->onStart(Landroid/content/Context;Ljava/util/HashMap;)V

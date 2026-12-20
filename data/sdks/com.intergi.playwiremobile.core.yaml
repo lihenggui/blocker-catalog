@@ -1,0 +1,55 @@
+id: com.intergi.playwiremobile.core
+name: Playwire Mobile
+category: advertising
+website: https://github.com/intergi
+i18n:
+  en:
+    company: Playwire
+    description: PlaywireMobile is a set of libraries intended for helping publishers to monetize theirs
+      apps with ads.
+  zh-CN:
+    company: Playwire
+    description: PlaywireMobile 是一套旨在帮助发布商通过广告对其应用进行变现的库。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.intergi.playwiremobile.ads.PMInterstitialAdLoader
+- kind: ad-serving
+  allOf:
+  - class:com.intergi.playwiremobile.rendering.PMAdViewPresenter
+- kind: ad-serving
+  allOf:
+  - class:com.intergi.playwiremobile.rendering.floatingbanner.PMFloatingBannerManager
+components:
+  com.intergi.playwiremobile.rendering.PMFullScreenAdActivity: null
+variants:
+  api-c0a86d279f:
+    sources:
+      com.intergi.playwiremobile:core:
+      - 1.0.0
+      - 1.1.0
+      - 1.2.0
+      - 1.3.0
+      - 3.0.0
+      - 3.1.0
+    allOf:
+    - class:com.intergi.playwiremobile.PlaywireMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/intergi/playwiremobile/PlaywireMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/intergi/playwiremobile/PMAdsConfiguration;Lkotlin/jvm/functions/Function0;)V
+  standard:
+    sources:
+      com.intergi.playwiremobile:core:
+      - 4.0.0
+      - 5.1.0
+      - 5.1.1
+      - 5.1.2
+      - 6.0.0
+      - 6.1.0
+      - 6.1.1
+      - 6.1.2
+    allOf:
+    - class:com.intergi.playwiremobile.PlaywireMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/intergi/playwiremobile/PlaywireMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/intergi/playwiremobile/PMAdsConfiguration;Lkotlin/jvm/functions/Function1;)V

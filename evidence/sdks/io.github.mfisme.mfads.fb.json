@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "io.github.mfisme:mfads-fb",
+      "namespace": "com.mfads.supplier.fb",
+      "declarations": [
+        "class:com.mfads.supplier.fb.FBBannerAdapter"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mfads.supplier.fb.FBBannerAdapter": "3d7eec320c51cab14cd90a493930e8e12048292896004df20b2ca23bd7a94d21",
+          "com.mfads.supplier.fb.FBInterstitialAdapter": "a872c060929b2f787146abc583113f0ac103cc1c9079d2bff9135390e83fde68",
+          "com.mfads.supplier.fb.FBRewardVideoAdapter": "7eeed96eb5284e97dd1ff0900b3bf8d2b2202425c9aecb31400f9bdf3b829fb8"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mfads/supplier/fb/FBBannerAdapter;->doLoadAD()V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mfads/supplier/fb/FBInterstitialAdapter;->doLoadAD()V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mfads/supplier/fb/FBRewardVideoAdapter;->doLoadAD()V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.3": "519692283aeac7bf1ebfe43693fa945bf136a6f40b104eebafbaa11f8aea6a6b"
+      }
+    }
+  ]
+}

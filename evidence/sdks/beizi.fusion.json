@@ -1,0 +1,657 @@
+{
+  "groups": [
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_fusion_sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "class:com.beizi.fusion.NativeAd",
+        "class:com.beizi.fusion.SplashAd",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "versions": {
+        "4.90.2.14": "bdb8e66222ff4d2ffae1c0b2583946af43c7a10526e479065e45597244652867",
+        "4.90.2.49": "f1b4168350839563232e8fc7e64c4659b97ac0f53461cff1a98655e7416d2444",
+        "4.90.2.55": "23789c0400aee75e304ef090b13173f07220b5a95824837fca6c5113ecd63f92",
+        "4.90.4.25": "fb7a32f7997aac0c452f31e1ac5b05a2f5460990b8656bb82ce16cdca6b04a9a",
+        "4.90.4.36": "b7cac5bd847bc9fb0e38bb025f6d8967cd79a2f942179471f0081d16e597c079",
+        "4.90.4.43": "514631199ccf3860556d52551541012142bfed9eec66df5875d6a8efa895696a"
+      },
+      "behaviorByVersion": {
+        "4.90.2.14": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "623a5c30a6bff32dfb4e6ae78c3c44a145028ce8d01153c272ddba13fb87c109"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.2.49": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "2663a2dcb4d957c7e843164cfc77c159c5d44ad008dbb32baaf571b9761d5d3d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.2.55": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "29afa16e8a0852480c352fa1c62f43e01b1ff2644f53af1fbca4dd77963315ce"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.25": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "458ded47b6c8ac5a8140b0dbce29de024956ec6096e82c10991de5724048aebb"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.36": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "98f7d9481213cd9c37ec1c5f8d112beb697fb9a3a5b01ae08b4a8429238e1697"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.43": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "98f7d9481213cd9c37ec1c5f8d112beb697fb9a3a5b01ae08b4a8429238e1697"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_fusion_sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "class:com.beizi.fusion.NativeAd",
+        "class:com.beizi.fusion.SplashAd",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewInterstitialActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity"
+      ],
+      "versions": {
+        "5.2.1.20": "318f909a7d3ce1b24c400a519ff5b17f4f834323622799ba24da82c34853e56c",
+        "5.2.1.21": "b2604881922127b5ff60bbdc117d65911fe9f6f1df2ab062dbab4eb376038253",
+        "5.2.1.3": "6310beb700acdc3ef869658478f6c5a5716a55951f1d85758755090cf5676d49",
+        "5.2.1.6": "7952879453a5683abff8da461649f7c15ee03b16d1da461e555180c400a39e36",
+        "5.2.2.0": "68d5ab5c8e70aae1d98c538c03a912dd79ec62f650a513cc40a67cbafaa569a5"
+      },
+      "behaviorByVersion": {
+        "5.2.1.20": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "cba4502ea356fb35cbedc686e27af1c581271cf4cc28a973160071437b5cdc7c",
+            "com.beizi.fusion.SplashAd": "b19266a1d5c28f4e379d381ca8362370ea15d4d2222b8c80f0e43d6885eaa759"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1.21": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "cba4502ea356fb35cbedc686e27af1c581271cf4cc28a973160071437b5cdc7c",
+            "com.beizi.fusion.SplashAd": "b19266a1d5c28f4e379d381ca8362370ea15d4d2222b8c80f0e43d6885eaa759"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1.3": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "216231f4ccd2b3bc5892dd875bd7ad97b84d1b8eb01b335ea494c3049abcc331",
+            "com.beizi.fusion.SplashAd": "9a1667a340843a97a570b4061e2a4fcc5bcfc489f926fb1a50797bf5de63e1da"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1.6": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "216231f4ccd2b3bc5892dd875bd7ad97b84d1b8eb01b335ea494c3049abcc331",
+            "com.beizi.fusion.SplashAd": "9a1667a340843a97a570b4061e2a4fcc5bcfc489f926fb1a50797bf5de63e1da"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.2.0": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "923cf37369fbef71e31a25b7fa7d7e83ea879d49195d2ee7e7fa1a528e42ee27"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_fusion_sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "class:com.beizi.fusion.NativeAd",
+        "class:com.beizi.fusion.SplashAd",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.v2.activity.BeiZiLandingActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiLandingPageActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewInterstitialActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewLandingPageActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+          "com.beizi.fusion.SplashAd": "e8bc12ed5218eafeaf2e57901bba62315c80dc09c3a77a9bdc959edbdfde9b98"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+              "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.3.0.3": "0935e5dc6c38544248f1e1ac05ec0bee2e6b9ae371500d73676c89d13d994358"
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_fusion_sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "class:com.beizi.fusion.NativeAd",
+        "class:com.beizi.fusion.SplashAd",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.v2.activity.BZDpActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiLandingActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiLandingPageActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewInterstitialActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewLandingPageActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.plugin.pfg.sy.adsdk.adx.dialog.AdxPlgDownloadDetailDialog",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.plugin.pfg.sy.adsdk.ui.dialog.AdComplianceDialog",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPAdActivity",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPDlInfoDetailActivity",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPDownloadPromptActivity",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPLandingPageActivity",
+        "component:activity:com.beizi.fusion.asnp.adn.ad.widget.activity.ASNPRewardVideoActivity",
+        "component:provider:com.beizi.fusion.provider.BZFileProvider",
+        "component:service:com.beizi.fusion.asnp.adn.ad.download.service.DownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+          "com.beizi.fusion.SplashAd": "65c13b18aa22b98c5935c6cf77a889899bd3754ae67a6711ae626a11910b0949"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+              "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.6.1.7": "c4d09c030ac967045cb8bfc49bdd3d1482f8f1df0d649c185554a13e0c0d5772"
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-fusion-sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "versions": {
+        "4.90.1.19": "6d4f11a5a900a34b0976a18761534e9629edb19d9e34ac3ea4bb54d417c6eb96",
+        "4.90.2.27": "a1bde2e574a09c250a21194ab02ef8a5edef040065bce78dabe4e7fff9780abc",
+        "4.90.2.52": "a0871194285abd68167d57498455d63325b258547d90ef59dc9bab4ba197bd91",
+        "4.90.3.1": "2f64745cf36ff2ee289087dee72aea10a740fda57279db114d49f8e1753291a2",
+        "4.90.4.11": "caa96e5f322293b0bc004db999ba37e8ec98f9c4994fd3339812636388d0d537",
+        "4.90.4.31": "94fe62da8adc05d7857e71b212bc798355d2d92baab565da0552294d3a451fb3",
+        "4.90.4.43": "514631199ccf3860556d52551541012142bfed9eec66df5875d6a8efa895696a",
+        "4.90.4.5": "bb8453ff0761330d59c849dc1fcefe140303e55e042cfb7a709f07acf279cf09"
+      },
+      "behaviorByVersion": {
+        "4.90.1.19": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "ff97838520e4808808ca2b712360840017994e3a9ef122e66db93f49be88165f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.2.27": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "2663a2dcb4d957c7e843164cfc77c159c5d44ad008dbb32baaf571b9761d5d3d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.2.52": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "29afa16e8a0852480c352fa1c62f43e01b1ff2644f53af1fbca4dd77963315ce"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.3.1": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "7e0a2e2069cbf714f46d7f20585a2bc919b60efa33dc1e6c5569a62befe1bc58"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.11": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "9757ca6f1b67b14f944bd4bf26200b5f368bf3f64fe2808749ca7a522b2ce6df"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.31": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "b0f7685957af1d4d979e1daf09eda1587d965cfba8872a8a790159400f7ac656"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.43": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "98f7d9481213cd9c37ec1c5f8d112beb697fb9a3a5b01ae08b4a8429238e1697"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "4.90.4.5": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+            "com.beizi.fusion.SplashAd": "c5660fc977fae3fa9b4b17a3b64c16e6d89c9dbc522e8869b0dd26e1dfa78344"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-fusion-sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewInterstitialActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity"
+      ],
+      "versions": {
+        "4.90.5.18": "3a1d43657c2466bcd1755895ebf822469d5ed0e7614825b2d20bcf76c0c60cd0",
+        "5.2.1.18": "657f8ef319b338b8a99fe8b6bd5c536d454e2a59a3ce87ee7af022c7ad5212c7",
+        "5.2.1.3": "6310beb700acdc3ef869658478f6c5a5716a55951f1d85758755090cf5676d49",
+        "5.2.1.6": "7952879453a5683abff8da461649f7c15ee03b16d1da461e555180c400a39e36"
+      },
+      "behaviorByVersion": {
+        "4.90.5.18": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "44272739659d6383588b4e4df314596a5d56fa9c15e87d7236b8dcf65e2cd67f",
+            "com.beizi.fusion.SplashAd": "d557b49a13543075ad9a28a3c10398917b80b14b147715b5384a3cc331e23a6b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1.18": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "cba4502ea356fb35cbedc686e27af1c581271cf4cc28a973160071437b5cdc7c",
+            "com.beizi.fusion.SplashAd": "b19266a1d5c28f4e379d381ca8362370ea15d4d2222b8c80f0e43d6885eaa759"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1.3": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "216231f4ccd2b3bc5892dd875bd7ad97b84d1b8eb01b335ea494c3049abcc331",
+            "com.beizi.fusion.SplashAd": "9a1667a340843a97a570b4061e2a4fcc5bcfc489f926fb1a50797bf5de63e1da"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        },
+        "5.2.1.6": {
+          "classes": {
+            "com.beizi.ad.internal.view.BannerAdViewImpl": "216231f4ccd2b3bc5892dd875bd7ad97b84d1b8eb01b335ea494c3049abcc331",
+            "com.beizi.fusion.SplashAd": "9a1667a340843a97a570b4061e2a4fcc5bcfc489f926fb1a50797bf5de63e1da"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/BannerAdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z",
+                "Lcom/beizi/ad/internal/view/AdViewImpl;->loadAd(Lcom/beizi/ad/internal/f/a$a;)Z"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-fusion-sdk",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.v2.activity.BeiZiLandingPageActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewInterstitialActivity",
+        "component:activity:com.beizi.ad.v2.activity.BeiZiNewRewardVideoActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+          "com.beizi.fusion.SplashAd": "1986053170117eccee68ad43594a63f2263484c3f1864a3ef26ce0f34e9cad42"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+              "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.2.2.4": "6e3d7d6a1f509399394ad6291faade184b99e2fbfce69b7914f043ff8218ca8e"
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-fusion",
+      "namespace": "com.beizi.fusion",
+      "declarations": [
+        "class:com.beizi.fusion.BeiZis",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/fusion/BeiZiCustomController;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/beizi/fusion/BeiZis;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.BannerAdViewImpl": null,
+          "com.beizi.fusion.SplashAd": "ff97838520e4808808ca2b712360840017994e3a9ef122e66db93f49be88165f"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/fusion/SplashAd;->show(Landroid/view/ViewGroup;)V",
+              "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.90.1.19": "6d4f11a5a900a34b0976a18761534e9629edb19d9e34ac3ea4bb54d417c6eb96"
+      }
+    }
+  ]
+}

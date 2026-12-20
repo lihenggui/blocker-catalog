@@ -1,0 +1,280 @@
+{
+  "groups": [
+    {
+      "module": "com.github.matthew123cl:ApexAdvertisingSdk",
+      "namespace": "com.chinapex.android.advertising",
+      "declarations": [
+        "class:com.chinapex.android.advertising.ApexAdvertising",
+        "instance:Lcom/chinapex/android/advertising/ApexAdvertising;->init()V"
+      ],
+      "components": [
+        "component:activity:com.chinapex.android.advertising.activity.ApexWebView"
+      ],
+      "behavior": {
+        "classes": {
+          "com.chinapex.android.advertising.executor.runnable.PopupEvent": "1751f05303a272220d2a1d7afe1b4584e5d1ddcea29b445aef553c8ebcf59e65",
+          "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+          "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+              "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+              "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+              "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "b8bc5daafeed46b22642e48836b751bde305a99c44d002d42005871dd785f312"
+      }
+    },
+    {
+      "module": "com.github.matthew123cl:CQApexAdvertisingSdk",
+      "namespace": "com.chinapex.android.advertising",
+      "declarations": [
+        "class:com.chinapex.android.advertising.ApexAdvertising",
+        "instance:Lcom/chinapex/android/advertising/ApexAdvertising;->init()V"
+      ],
+      "components": [
+        "component:activity:com.chinapex.android.advertising.activity.ApexWebView"
+      ],
+      "versions": {
+        "1.0.0": "b8bc5daafeed46b22642e48836b751bde305a99c44d002d42005871dd785f312",
+        "1.0.1": "2af66185cc1512b4f5a9f5bf061737ef32ca7cfea1f6cfa18ada1b2db5dc0fb0",
+        "1.0.2": "2af66185cc1512b4f5a9f5bf061737ef32ca7cfea1f6cfa18ada1b2db5dc0fb0",
+        "1.0.2.1": "2af66185cc1512b4f5a9f5bf061737ef32ca7cfea1f6cfa18ada1b2db5dc0fb0",
+        "1.0.2.2": "dbf7a94f4cab6eb429013126267f97af3a45bef520e9a5684392a05f8349335f",
+        "1.0.2.4": "dbf7a94f4cab6eb429013126267f97af3a45bef520e9a5684392a05f8349335f",
+        "1.0.3": "d4430fcadf75e437a5e4424487baa23a66762ae103d2022911e4e2e16ecb05ab"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "1751f05303a272220d2a1d7afe1b4584e5d1ddcea29b445aef553c8ebcf59e65",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "1751f05303a272220d2a1d7afe1b4584e5d1ddcea29b445aef553c8ebcf59e65",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "1751f05303a272220d2a1d7afe1b4584e5d1ddcea29b445aef553c8ebcf59e65",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2.1": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "1751f05303a272220d2a1d7afe1b4584e5d1ddcea29b445aef553c8ebcf59e65",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2.2": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "18f277ac56868e2566fbd5cca4553d54abfd3c075ca51668afc6f377932d2140",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2.4": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "18f277ac56868e2566fbd5cca4553d54abfd3c075ca51668afc6f377932d2140",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.3": {
+          "classes": {
+            "com.chinapex.android.advertising.executor.runnable.PopupEvent": "18f277ac56868e2566fbd5cca4553d54abfd3c075ca51668afc6f377932d2140",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage": "1fc82411086bd6dd01447d62b12901cb836882c2d4e727019fc58a6b291f0feb",
+            "com.chinapex.android.advertising.view.ApexPopupViewManage$2": "4792226241a03c7e6e3bd53397645c1b1bc673977d50a1034eb877b82b7c8624"
+          },
+          "paths": [
+            {
+              "kind": "ad-measurement",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage$2;->onClick(Landroid/view/View;)V",
+                "Lcom/chinapex/android/advertising/executor/runnable/GeneratePopupEventData;-><init>(ILjava/lang/String;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/chinapex/android/advertising/view/ApexPopupViewManage;->getView(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;)Landroid/view/View;",
+                "Landroid/view/ViewGroup;->addView(Landroid/view/View;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/chinapex/android/advertising/executor/runnable/PopupEvent;->run()V",
+                "Lcom/chinapex/android/datacollect/external/ApexCollectSDKExternalTools;->postJson(Ljava/lang/String;Ljava/lang/String;Lcom/chinapex/android/datacollect/utils/net/INetCallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

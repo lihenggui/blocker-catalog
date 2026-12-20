@@ -1,0 +1,23 @@
+id: com.f2prateek.segment.segment.android
+name: Segment
+category: analytics
+website: https://github.com/f2prateek/segment-android/
+i18n:
+  en:
+    description: The hassle free way to add analytics to your Android app.
+  zh-CN:
+    description: 为 Android 应用轻松添加埋点统计分析功能。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.f2prateek.segment.android.Transporter$2
+variants:
+  standard:
+    sources:
+      com.f2prateek.segment:segment-android:
+      - 0.1.2
+    allOf:
+    - class:com.f2prateek.segment.android.Segment
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/f2prateek/segment/android/Segment$Builder;->build()Lcom/f2prateek/segment/android/Segment;

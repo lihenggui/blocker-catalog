@@ -1,0 +1,25 @@
+id: com.unflow.shared.android
+name: Unflow
+category: in-app-content
+website: https://github.com/unflowhq/unflow-multiplatform-sdk
+i18n:
+  en:
+    company: Unflow
+    description: Unflow core multiplatform SDK syncing no-code onboarding flows and in-app content screens.
+  zh-CN:
+    company: Unflow
+    description: Unflow 核心跨平台 SDK，用于同步无代码应用内引导流程与动态内容页面。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.unflow.multiplatformsdk.event.usecase.FlushAnalyticsUseCase$invoke$1
+variants:
+  standard:
+    sources:
+      com.unflow:shared-android:
+      - 1.15.1
+    allOf:
+    - class:com.unflow.multiplatformsdk.UnflowSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/unflow/multiplatformsdk/UnflowSdk;->setup(Lcom/unflow/multiplatformsdk/UnflowSdk$Config;Lcom/unflow/multiplatformsdk/db/DatabaseDriverFactory;Lcom/unflow/multiplatformsdk/settings/SettingsFactory;Lcom/unflow/analytics/AnalyticsListener;)V

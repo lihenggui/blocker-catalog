@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin.destinations:comscore",
+      "namespace": "com.segment.analytics.kotlin.destinations.comscore",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.destinations.comscore.ComscoreDestination",
+        "instance:Lcom/segment/analytics/kotlin/destinations/comscore/ComscoreAnalytics$DefaultComscoreAnalytics;->start(Landroid/content/Context;Ljava/lang/String;Lcom/comscore/PublisherConfiguration;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.destinations.comscore.ComscoreDestination": "16bd67cff37dd054fd096f69e6c4ffbaa06d7306c1f084ffe79137c3a331f9de"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/segment/analytics/kotlin/destinations/comscore/ComscoreDestination;->track(Lcom/segment/analytics/kotlin/core/TrackEvent;)Lcom/segment/analytics/kotlin/core/BaseEvent;",
+              "Lcom/segment/analytics/kotlin/destinations/comscore/ComscoreDestination;->trackVideoAd(Lcom/segment/analytics/kotlin/core/TrackEvent;Lkotlinx/serialization/json/JsonObject;Ljava/util/Map;)V",
+              "Lcom/comscore/streaming/StreamingAnalytics;->notifyPlay()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.5.0": "53ac5c6778d86d99cea9eff64beea8d11e8146a6692e859e173ce2ba24fe21dd"
+      }
+    }
+  ]
+}

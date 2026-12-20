@@ -1,0 +1,29 @@
+id: com.syn.ad.sdk
+name: Syn Ad SDK
+category: advertising
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.syn.ad.sdk.adapter.FBirdInterstitialAdapter
+- kind: ad-serving
+  allOf:
+  - class:com.syn.ad.sdk.FBirdAd
+  - class:com.syn.ad.sdk.c
+components:
+  com.syn.ad.sdk.activity.FBirdInterstitialActivity: null
+  com.syn.ad.sdk.activity.FBirdRewardActivity: null
+  com.syn.ad.sdk.provider.FBirdFileProvider: null
+variants:
+  standard:
+    sources:
+      com.syn.ad:sdk:
+      - 1.4.0
+    allOf:
+    - class:com.syn.ad.sdk.FBirdAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/syn/ad/sdk/adapter/FbirdInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Lcom/anythink/core/api/MediationInitCallback;)V
+    - route: explicit
+      entryPoint: instance:Lcom/syn/ad/sdk/custom/FBCustomInit;->initializeADN(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/mediation/custom/MediationCustomInitConfig;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lcom/syn/ad/sdk/FBirdAd;->initSdkConfig(Landroid/content/Context;Ljava/lang/String;Lcom/syn/ad/sdk/model/FBirdSdkConfig;)V

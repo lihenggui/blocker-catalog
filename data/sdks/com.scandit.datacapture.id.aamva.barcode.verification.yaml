@@ -1,0 +1,42 @@
+id: com.scandit.datacapture.id.aamva.barcode.verification
+name: Scandit ID AAMVA Barcode Verification
+category: identity-verification
+v2RuleId: 113
+components:
+  ? com.scandit.datacapture.idaamvabarcodeverification.internal.sdk.init.IdAamvaBarcodeVerificationLibraryLoaderContentProvider
+  : null
+variants:
+  api-996017772c:
+    sources:
+      com.scandit.datacapture:id-aamva-barcode-verification:
+      - 8.7.0-beta.1
+    allOf:
+    - class:com.scandit.datacapture.idaamvabarcodeverification.internal.sdk.AamvaBarcodeVerificationInitializer
+  api-c553108dbf:
+    sources:
+      com.scandit.datacapture:id-aamva-barcode-verification:
+      - 7.4.0
+      - 8.2.0
+      - 8.2.0-beta.1
+      - 8.2.1
+      - 8.3.0
+      - 8.3.0-beta.1
+      - 8.3.1
+      - 8.4.0
+      - 8.4.0-beta.1
+      - 8.4.1
+      - 8.4.2
+      - 8.5.0
+      - 8.5.0-beta.1
+      - 8.5.1
+      - 8.5.2
+      - 8.5.3
+      - 8.5.4
+      - 8.6.0
+      - 8.6.0-beta.1
+      - 8.6.1
+    allOf:
+    - class:com.scandit.datacapture.idaamvabarcodeverification.internal.sdk.AamvaBarcodeVerificationInitializer
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.scandit.datacapture.idaamvabarcodeverification.internal.sdk.init.IdAamvaBarcodeVerificationLibraryLoaderContentProvider

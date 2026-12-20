@@ -1,0 +1,31 @@
+id: io.bidapp.networks.admob
+name: Bidapp AdMob
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Admob adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: 用于 Bidapp 广告聚合的 AdMob 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.admob.BIDAdmobBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.admob.BIDAdmobInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.admob.BIDAdmobRewarded
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:admob:
+      - 2.3.5
+    allOf:
+    - class:io.bidapp.networks.admob.BIDAdmobSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/admob/BIDAdmobSDK;->initializeSDK(Landroid/content/Context;)V

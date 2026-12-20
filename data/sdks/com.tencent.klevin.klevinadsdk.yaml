@@ -1,0 +1,73 @@
+id: com.tencent.klevin.klevinadsdk
+name: Klevin Ad SDK
+category: advertising
+icon: icon/tencent-cloud.svg
+website: https://yky.qq.com
+i18n:
+  en:
+    company: Tencent
+    description: Tencent Klevin (YouKeYing) mobile advertising SDK for game and app monetization across
+      Tencent ad inventory.
+  zh-CN:
+    company: 腾讯
+    description: 腾讯游可赢（Klevin）移动广告 SDK，面向游戏与应用开发者提供腾讯广告变现服务。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tencent.klevin.ads.ad.SplashAd
+additionalPackages:
+- com.tencent.klevin
+- com.tencent.klevin.ads.ad
+- com.tencent.klevin.ads.nativ.view
+- com.tencent.klevin.ads.receiver
+- com.tencent.klevin.ads.view
+components:
+  com.tencent.klevin.ads.nativ.view.NativeAdDetailActivity: null
+  com.tencent.klevin.ads.receiver.DownloadBroadcastReceiver: null
+  com.tencent.klevin.ads.receiver.NotificationBroadcastReceiver: null
+  com.tencent.klevin.ads.view.AlertDialogActivity: null
+  com.tencent.klevin.ads.view.ComplianceDialogActivity: null
+  com.tencent.klevin.ads.view.InteractiveActivity: null
+  com.tencent.klevin.ads.view.InterstitialAdActivity: null
+  com.tencent.klevin.ads.view.InterstitialWebAdActivity: null
+  com.tencent.klevin.ads.view.LandingPageActivity: null
+  com.tencent.klevin.ads.view.NetworkTipActivity: null
+  com.tencent.klevin.ads.view.RewardAdActivity: null
+  com.tencent.klevin.ads.view.SplashAdActivity: null
+  com.tencent.klevin.ads.view.SplashAdDetailActivity: null
+  com.tencent.klevin.download.apkdownloader.view.CancelDownloadActivity: null
+  com.tencent.klevin.download.apkdownloader.view.ComplianceActivity: null
+  com.tencent.klevin.download.apkdownloader.view.InstallTipActivity: null
+  com.tencent.klevin.download.apkdownloader.view.NetworkTipActivity: null
+variants:
+  standard:
+    sources:
+      com.tencent.klevin:KlevinAdSDK:
+      - 2.5.1
+      - 2.5.1.2
+      - 2.6.0.6
+      - 2.6.0.8
+      - 2.6.1.7
+      - 2.6.2.3
+      - 2.6.2.7
+      - 2.7.1.3
+      - 2.7.2.10
+      - 2.7.2.7
+      - 2.7.2.9
+      - 2.8.0.6
+      - 2.8.0.9
+      - 2.9.1.3
+      - 2.9.1.5
+      com.tencent:klevin:
+      - 1.5.028
+      - 2.1.0.36
+      - 2.3.0.17
+      com.tradplusad:klevin-ads:
+      - 2.11.0.3
+    allOf:
+    - class:com.tencent.klevin.KlevinManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/KlevinConfig;Lcom/tencent/klevin/listener/InitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/klevin/KlevinManager;->init(Landroid/content/Context;Lcom/tencent/klevin/listener/InitializationListener;)V

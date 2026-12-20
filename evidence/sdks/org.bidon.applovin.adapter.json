@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:applovin-adapter",
+      "namespace": "org.bidon.applovin",
+      "declarations": [
+        "class:org.bidon.applovin.ApplovinAdapter",
+        "instance:Lorg/bidon/applovin/ApplovinAdapter;->init(Landroid/content/Context;Lorg/bidon/applovin/ApplovinParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.applovin.impl.ApplovinInterstitialImpl": "9574184a282266bb2b61306c692e8a5020c7e6a4f2b943987a9a3d8f07f96697"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/applovin/impl/ApplovinInterstitialImpl;->load(Lorg/bidon/applovin/ApplovinFullscreenAdAuctionParams;)V",
+              "Lcom/applovin/sdk/AppLovinAdService;->loadNextAdForZoneId(Ljava/lang/String;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "13.6.4.0": "d13b4540f17bdf11d0b29bbd8da2d4500edd5063ade093e3da64ee33a96fa393"
+      }
+    }
+  ]
+}

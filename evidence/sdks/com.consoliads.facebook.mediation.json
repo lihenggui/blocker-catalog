@@ -1,0 +1,171 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:facebook-mediation",
+      "namespace": "com.consoliads.mediation.facebook",
+      "declarations": [
+        "class:com.consoliads.mediation.facebook.CAFacebook",
+        "instance:Lcom/consoliads/mediation/facebook/CAFacebook;->initialize(Landroid/app/Activity;Z)V"
+      ],
+      "versions": {
+        "6.11.0_v13_1.0": "217aef0894328a2f812abe65a04a19a7b0f8e3fd0079c627421fab582aeb50d6",
+        "v6.11.0-1.1": "51d52f11c35ed66459f7e28d36e670d228dab16e1cccb9c68a3f10cfb77f0381",
+        "v6.8.0": "189852bc86875a79b21cf7236df4d473b89681b0be8a9cafd50938727fdeb4c8",
+        "v6.8.0-1.0": "0d1fc2acb315e1d6ace6079846f0cb7e1ad1d2112e36392acbcf39e740c70216",
+        "v6.8.0-1.1": "18f5c2829faf43c7085fba258f1dccfecf6880fffdc60e62354a52034564fd7c"
+      },
+      "behaviorByVersion": {
+        "6.11.0_v13_1.0": {
+          "classes": {
+            "com.consoliads.mediation.facebook.CAFacebookBannerAd": "784110e993d3788e5cd3745932c6784656f7eba80ab0764d685f63cf240ee96e",
+            "com.consoliads.mediation.facebook.CAFacebookInterstitial": "a3a754cb006e9256bcbb1b85a07d9efc500f3d62639dcf7d97d77f5c1bffba71",
+            "com.consoliads.mediation.facebook.CAFacebookRewardedVideo": "05e15bc6dd5c358a49e68efcf47972e49569d7d094da1f53d19fb6f2b2e06feb"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "v6.11.0-1.1": {
+          "classes": {
+            "com.consoliads.mediation.facebook.CAFacebookBannerAd": "24ec5849c75e7080aa5bee6cd92a227c134c69f229c1ccf1cc9808c9e63dc309",
+            "com.consoliads.mediation.facebook.CAFacebookInterstitial": "2cf369e7215ab8bb4a1fea62a12dfd3b05b5126ade5d4844efc99ea6b25ae840",
+            "com.consoliads.mediation.facebook.CAFacebookRewardedVideo": "b7a33d475b5937437a71c0882b6fb3ac654fe76335a13002425adfd13c07883a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "v6.8.0": {
+          "classes": {
+            "com.consoliads.mediation.facebook.CAFacebookBannerAd": "c11ffd0730107aba255efb8ec1846e2e0a6a20f9ee98e8b8a8691c1a4775c900",
+            "com.consoliads.mediation.facebook.CAFacebookInterstitial": "4e0251e621a6849bcd34cddfb4632fb4dc2d3e9ea8475f138b6bd3ea3e63e82e",
+            "com.consoliads.mediation.facebook.CAFacebookRewardedVideo": "f617d33b0e524c3e6193084e92518fa7f857bbff7f5adc40425e4f97340c135a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "v6.8.0-1.0": {
+          "classes": {
+            "com.consoliads.mediation.facebook.CAFacebookBannerAd": "c11ffd0730107aba255efb8ec1846e2e0a6a20f9ee98e8b8a8691c1a4775c900",
+            "com.consoliads.mediation.facebook.CAFacebookInterstitial": "4e0251e621a6849bcd34cddfb4632fb4dc2d3e9ea8475f138b6bd3ea3e63e82e",
+            "com.consoliads.mediation.facebook.CAFacebookRewardedVideo": "f617d33b0e524c3e6193084e92518fa7f857bbff7f5adc40425e4f97340c135a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        },
+        "v6.8.0-1.1": {
+          "classes": {
+            "com.consoliads.mediation.facebook.CAFacebookBannerAd": "24ec5849c75e7080aa5bee6cd92a227c134c69f229c1ccf1cc9808c9e63dc309",
+            "com.consoliads.mediation.facebook.CAFacebookInterstitial": "775d037485d547e979ab4552da0f79d932dbb0718c3ffb19e795233a833649cd",
+            "com.consoliads.mediation.facebook.CAFacebookRewardedVideo": "b7a33d475b5937437a71c0882b6fb3ac654fe76335a13002425adfd13c07883a"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+                "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookInterstitial;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/consoliads/mediation/facebook/CAFacebookRewardedVideo;->requestAd(Lcom/consoliads/mediation/constants/PlaceholderName;)V",
+                "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

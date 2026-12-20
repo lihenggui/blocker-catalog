@@ -1,0 +1,48 @@
+id: plus.adaptive.android.sdk
+name: Adaptive Plus SDK
+category: analytics
+website: https://adaptive.plus/
+i18n:
+  en:
+    description: AdaptivePlus Android SDK
+  zh-CN:
+    description: AdaptivePlus 的 Android SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:plus.adaptive.sdk.ui.apview.CampaignAdapter
+components:
+  plus.adaptive.sdk.core.providers.APFileProvider: null
+variants:
+  standard:
+    sources:
+      plus.adaptive:android-sdk:
+      - 2.3.0
+      - 2.3.1
+      - 2.3.10
+      - 2.3.11
+      - 2.3.12
+      - 2.3.13
+      - 2.3.14
+      - 2.3.15
+      - 2.3.16
+      - 2.3.17
+      - 2.3.18
+      - 2.3.19
+      - 2.3.2
+      - 2.3.3
+      - 2.3.4
+      - 2.3.5
+      - 2.3.6
+      - 2.3.7
+      - 2.3.8
+      - 2.3.9
+    allOf:
+    - class:plus.adaptive.sdk.AdaptivePlusSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lplus/adaptive/sdk/AdaptivePlusSDK$Companion;->init(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lplus/adaptive/sdk/AdaptivePlusSDK;->start()Lplus/adaptive/sdk/AdaptivePlusSDK;
+    - route: explicit
+      entryPoint: method:Lplus/adaptive/sdk/AdaptivePlusSDK;->init(Ljava/lang/String;)V

@@ -1,0 +1,29 @@
+id: com.cleveradssolutions.fairbid
+name: FairBid Adapter
+category: advertising
+icon: icon/clever-ads-solutions.svg
+website: https://github.com/cleveradssolutions/CAS-Android
+i18n:
+  en:
+    company: Clever Ads Solutions
+    description: Fyber FairBid adapter for Clever Ads Solutions Android mediation.
+  zh-CN:
+    company: Clever Ads Solutions
+    description: Clever Ads Solutions Android 广告聚合的 Fyber FairBid 适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.cleversolutions.adapters.fyberbid.b
+- kind: ad-mediation
+  allOf:
+  - class:com.cleversolutions.adapters.fyberbid.c
+variants:
+  standard:
+    sources:
+      com.cleveradssolutions:fairbid:
+      - 3.14.1.0
+    allOf:
+    - class:com.cleversolutions.adapters.fyberbid.FairBidAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleversolutions/adapters/fyberbid/FairBidAdapter;->initMain()V

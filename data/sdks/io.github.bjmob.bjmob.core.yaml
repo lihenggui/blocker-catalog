@@ -1,0 +1,26 @@
+id: io.github.bjmob.bjmob.core
+name: BJMob Core
+category: advertising
+website: https://github.com/bjmob/bjmob
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.bjmob.core.BJBaseSupplierAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.core.BJAdBaseAdspot
+  - class:com.bjmob.core.BJBaseSupplierAdapter
+additionalPackages:
+- com.bjmob
+variants:
+  standard:
+    sources:
+      io.github.bjmob:bjmob-core:
+      - 1.0.2
+    allOf:
+    - class:com.bjmob.core.BJAdBaseAdspot
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bjmob/BJAds;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bjmob/BJAds;->init(Landroid/app/Application;Ljava/lang/String;Lcom/bjmob/bjutils/callback/InitCallBack;)V

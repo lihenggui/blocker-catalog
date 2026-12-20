@@ -1,0 +1,29 @@
+id: io.bidmachine.mediation.adapter.max
+name: AppLovin MAX mediation adapter
+category: advertising-mediation
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Mediation adapter connecting BidMachine mediation with AppLovin MAX.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 聚合广告适配器，用于将 BidMachine 聚合平台对接至 AppLovin MAX。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.max.MaxBannerAdObject
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.adapter.max.MaxInterstitialAdObject
+variants:
+  standard:
+    sources:
+      io.bidmachine.mediation:adapter.max:
+      - 11.4.3.0
+    allOf:
+    - class:io.bidmachine.mediation.adapter.max.MaxNetworkAdapter
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lio/bidmachine/mediation/adapter/max/MaxNetworkAdapter;->initializeNetwork(Lio/bidmachine/mediation/core/ContextProvider;Lio/bidmachine/mediation/core/network/NetworkInitializeListener;)V

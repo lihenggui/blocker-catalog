@@ -1,0 +1,43 @@
+id: com.dynatrace.agent.dynatrace
+name: Dynatrace
+category: analytics
+icon: icon/dynatrace.svg
+website: https://dynatrace.com
+i18n:
+  en:
+    company: Dynatrace
+    description: A gradle plugin to add the dynatrace agent to an android project.
+  zh-CN:
+    company: Dynatrace
+    description: 用于向 Android 项目添加 Dynatrace 代理的 Gradle 插件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.dynatrace.android.agent.CommunicationManager
+variants:
+  api-5191151bbd:
+    sources:
+      com.dynatrace.agent:agent-android:
+      - 8.315.1.1005
+    allOf:
+    - class:com.dynatrace.android.agent.Dynatrace
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Activity;Lcom/dynatrace/android/agent/conf/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/app/Application;Lcom/dynatrace/android/agent/conf/Configuration;)V
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)V
+  standard:
+    sources:
+      com.dynatrace.agent:Dynatrace:
+      - 7.1.0.2114
+    allOf:
+    - class:com.dynatrace.android.agent.Dynatrace
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Lcom/dynatrace/android/agent/conf/Configuration;)I
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;)I
+    - route: explicit
+      entryPoint: method:Lcom/dynatrace/android/agent/Dynatrace;->startup(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/security/KeyStore;[Ljavax/net/ssl/KeyManager;)I

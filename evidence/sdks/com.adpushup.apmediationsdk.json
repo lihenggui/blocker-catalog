@@ -1,0 +1,55 @@
+{
+  "groups": [
+    {
+      "module": "com.adpushup:apmediationsdk",
+      "namespace": "com.adpushup.apmediationsdk",
+      "declarations": [
+        "class:com.adpushup.apmediationsdk.ApMediationSdk",
+        "instance:Lcom/adpushup/apmediationsdk/ApMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "components": [
+        "component:activity:com.adpushup.apmediationsdk.activities.ApInterstitialAdActivity",
+        "component:activity:com.adpushup.apmediationsdk.activities.ApRewardedAdActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adpushup.apmediationsdk.banner.b": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.0.0": "a3bf723001c06b02cae4addc513db56579356d66abd05946a622d7cca1084ff0"
+      }
+    },
+    {
+      "module": "com.adpushup:apmediationsdk",
+      "namespace": "com.adpushup.apmediationsdk",
+      "declarations": [
+        "class:com.adpushup.apmediationsdk.ApMediationSdk",
+        "instance:Lcom/adpushup/apmediationsdk/ApMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "components": [
+        "component:activity:com.adpushup.apmediationsdk.activities.ApInterstitialAdActivity",
+        "component:activity:com.adpushup.apmediationsdk.activities.ApNIAdActivity",
+        "component:activity:com.adpushup.apmediationsdk.activities.ApRewardedAdActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adpushup.apmediationsdk.banner.b": "61a9b1501df944bfa907a45fdbbfb239e0e11f30f1eb27f78df3f1445d292029"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/adpushup/apmediationsdk/banner/b;->a(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdSize;Lcom/adpushup/apmediationsdk/common/e;Lcom/adpushup/apmediationsdk/banner/c;)V",
+              "Lcom/google/android/gms/ads/admanager/AdManagerAdView;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.2": "628295f644f295f923e8841aa0469fc5291eaa47e25d93e617ecd513055bdef9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.appsflyer:af-android-sdk-oaid",
+      "namespace": "com.appsflyer",
+      "declarations": [
+        "class:com.appsflyer.AppsFlyerLibCore",
+        "instance:Lcom/appsflyer/AppsFlyerLibCore;->init(Ljava/lang/String;Lcom/appsflyer/AppsFlyerConversionListener;Landroid/content/Context;)Lcom/appsflyer/AppsFlyerLib;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.AppsFlyerLibCore": "16c0a2cf097c0a03f52d31939f2e1cb0d8696d373f257886857ae3a4fdd41af0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appsflyer/AppsFlyerLibCore;->trackEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/appsflyer/AppsFlyerLib;->trackEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/appsflyer/AppsFlyerTrackingRequestListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.11.0-rc7": "7dabe9a94026b26704e8371f7a653943576afcdbeea728a11ff6990a0c88595d"
+      }
+    }
+  ]
+}

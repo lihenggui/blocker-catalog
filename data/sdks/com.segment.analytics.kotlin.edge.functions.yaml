@@ -1,0 +1,28 @@
+id: com.segment.analytics.kotlin.edge.functions
+name: Segment Edge Functions
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment Edge Functions plugin enriching and transforming analytics events on-device
+      before dispatch.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment Edge Functions 插件，用于在端侧上报前对分析事件进行转换与丰富处理。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.edgefn.kotlin.JSAnalytics
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin:edge-functions:
+      - 0.1.0
+    allOf:
+    - class:com.segment.analytics.edgefn.kotlin.EdgeFunctions
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/edgefn/kotlin/EdgeFunctions;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

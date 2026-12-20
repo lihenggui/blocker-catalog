@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "module": "com.tjek.sdk:android-sdk",
+      "namespace": "com.tjek.sdk",
+      "declarations": [
+        "class:com.tjek.sdk.TjekSDK",
+        "class:com.tjek.sdk.TjekSDKInitializer",
+        "initializer:com.tjek.sdk.TjekSDKInitializer",
+        "instance:Lcom/tjek/sdk/TjekSDK;->initialize(Landroid/content/Context;)Lcom/tjek/sdk/TjekSDK;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tjek.sdk.TjekSDK": "ce4c7ee38f90aec170f2d4789c379a9123fae2e3ad57a036c445eef39dcaade1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tjek/sdk/TjekSDK;->trackEvent(Lcom/tjek/sdk/eventstracker/Event;)V",
+              "Lcom/tjek/sdk/eventstracker/TjekEventsTracker;->track(Lcom/tjek/sdk/eventstracker/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.0.0": "59f29203957d5bd7a0160140e31b3c8462d72dee19848a03209dbf9a26cf2b10",
+        "6.0.1": "a05deb744bc05515e1a18e1dfa7507fde6b4262bfdaf59757912bb414891214f",
+        "6.0.2": "46862bc66697d87c83e7154beee2fb9d1a7ad6a920fbfd9b739502f4da3a9b14"
+      }
+    }
+  ]
+}

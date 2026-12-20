@@ -1,0 +1,51 @@
+{
+  "groups": [
+    {
+      "module": "com.tencent.tpns:tpns",
+      "namespace": "com.example.tpns",
+      "declarations": [
+        "class:com.tencent.android.tpush.XGPushManager",
+        "class:com.tencent.android.tpush.XGPushProvider",
+        "class:com.tencent.android.tpush.XGVipPushKAProvider",
+        "component:provider:com.tencent.android.tpush.XGPushProvider",
+        "component:provider:com.tencent.android.tpush.XGVipPushKAProvider",
+        "method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;)V",
+        "method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;JLcom/tencent/android/tpush/XGIOperateCallback;)V",
+        "method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;JLcom/tencent/android/tpush/XGPushManager$AccountInfo;Lcom/tencent/android/tpush/XGIOperateCallback;)V",
+        "method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;Lcom/tencent/android/tpush/XGIOperateCallback;)V",
+        "method:Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/tencent/android/tpush/XGIOperateCallback;)V",
+        "method:Lcom/tencent/android/tpush/XGPushManager;->startPushService(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.tencent.android.tpush.InnerTpnsActivity",
+        "component:activity:com.tencent.android.tpush.TpnsActivity",
+        "component:activity:com.tencent.android.tpush.inappmessage.InAppMessageActivity",
+        "component:provider:com.tencent.android.tpush.SettingsContentProvider",
+        "component:provider:com.tencent.android.tpush.XGPushProvider",
+        "component:provider:com.tencent.android.tpush.XGVipPushKAProvider",
+        "component:provider:com.tencent.tpns.baseapi.base.SettingsContentProvider",
+        "component:receiver:com.tencent.android.tpush.XGPushReceiver",
+        "component:service:com.tencent.android.tpush.rpc.XGRemoteService",
+        "component:service:com.tencent.android.tpush.service.XGVipPushService",
+        "component:service:com.tencent.tpns.mqttchannel.services.MqttService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tencent.android.tpush.XGPushManager": "c5789f05a67452bbba45b5d9a86d447c84812eeb8c1fa66a096668bf4307cec3"
+        },
+        "paths": [
+          {
+            "kind": "push-messaging",
+            "path": [
+              "Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;)V",
+              "Lcom/tencent/android/tpush/XGPushManager;->registerPush(Landroid/content/Context;Lcom/tencent/android/tpush/XGIOperateCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.4.14-release": "cef3869e0499f525d62dc1c2b998096fb286ac7e9332016156b2ee259647ed6b"
+      }
+    }
+  ]
+}

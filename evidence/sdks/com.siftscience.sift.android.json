@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.siftscience:sift-android",
+      "namespace": "siftscience.android",
+      "declarations": [
+        "class:siftscience.android.Sift",
+        "method:Lsiftscience/android/Sift;->open(Landroid/content/Context;)V",
+        "method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Lsiftscience/android/Sift$Config;)V",
+        "method:Lsiftscience/android/Sift;->open(Landroid/content/Context;Lsiftscience/android/Sift$Config;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "siftscience.android.SiftImpl": "4405e1cd0f9d8a4504bbfd3c7daec6a96f8f795dca54c79534645e580574384e",
+          "siftscience.android.SiftImpl$2": "910d193e98bfd6ebf753958db96bab906e064bd2ae3f710d8d136991d71753e9",
+          "siftscience.android.Uploader": "609b5ec2af2bd42d2b62d793abf320d95ec86152da0c32778be7b31c89f27369"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsiftscience/android/SiftImpl$2;->requestUpload(Ljava/util/List;)V",
+              "Lsiftscience/android/SiftImpl;->upload(Ljava/util/List;)V",
+              "Lsiftscience/android/Uploader;->upload(Ljava/util/List;)V",
+              "Lsiftscience/android/Uploader;->makeRequest(Ljava/util/List;)Lsiftscience/android/Uploader$Request;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.3.0": "a24c84e4297d1609b0cdf109fc63242c627a5446c1e3d703f73fd9680a7095ff"
+      }
+    }
+  ]
+}

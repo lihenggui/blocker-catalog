@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.webengage:android-gtm",
+      "namespace": "com.webengage.sdk.android.integrations.gtm",
+      "declarations": [
+        "class:com.webengage.sdk.android.integrations.gtm.DataTag"
+      ],
+      "behavior": {
+        "classes": {
+          "com.webengage.sdk.android.integrations.gtm.EventTag": "a6a6bd080892995af0386dca8911db65e7d82fccd6eb04dfc1900b08283699d3",
+          "com.webengage.sdk.android.integrations.gtm.SetUserAttributeTag": "3780f6e4e8db6108cc78741087a383d08de9c938e3e3dafd17568a613ad7ea13"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/webengage/sdk/android/integrations/gtm/SetUserAttributeTag;->execute(Ljava/util/Map;)V",
+              "Lcom/webengage/sdk/android/User;->setAttributes(Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/webengage/sdk/android/integrations/gtm/EventTag;->execute(Ljava/util/Map;)V",
+              "Lcom/webengage/sdk/android/Analytics;->track(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1": "1bd6d55b660e70fcb720d94229c5f7a5d71a874586089356be31178a435bd6db"
+      }
+    }
+  ]
+}

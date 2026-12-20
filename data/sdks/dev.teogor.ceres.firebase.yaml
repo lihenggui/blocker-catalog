@@ -1,0 +1,26 @@
+id: dev.teogor.ceres.firebase
+name: Ceres Firebase
+category: firebase
+website: https://github.com/teogor/ceres/
+i18n:
+  en:
+    company: Teogor
+    description: Modern Android development with Hilt, Coroutines, Flow, JetPack(ViewModel) based on MVVM
+      architecture.
+  zh-CN:
+    company: Teogor
+    description: 基于 MVVM 架构，结合 Hilt、Coroutines、Flow 与 Jetpack（ViewModel）的现代 Android 开发库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:dev.teogor.ceres.firebase.analytics.AnalyticEvents
+variants:
+  standard:
+    sources:
+      dev.teogor:ceres-firebase:
+      - 1.0.0-beta01
+    allOf:
+    - class:dev.teogor.ceres.firebase.Firebase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Ldev/teogor/ceres/firebase/Firebase;->setupModules(Ldev/teogor/ceres/firebase/FirebaseModuleData;)V

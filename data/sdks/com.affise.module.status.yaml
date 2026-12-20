@@ -1,0 +1,26 @@
+id: com.affise.module.status
+name: Affise Status Attribution Module
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library Status Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库状态模块
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.status.usecase.ReferrerUseCaseImpl
+variants:
+  standard:
+    sources:
+      com.affise:module-status:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.status.usecase.CheckStatusUseCase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/status/StatusModule;->start()V

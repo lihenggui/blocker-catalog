@@ -1,0 +1,69 @@
+id: com.yoc.visx.sdk.visx.sdk
+name: Visx SDK
+category: advertising
+icon: icon/yoc.svg
+website: https://support.yoc.com/android-sdk/
+i18n:
+  en:
+    company: YOC
+    description: VIS.X SDK® enables publishers access to VIS.X’s high-impact programmatic advertising
+      on their in-app inventory.
+  zh-CN:
+    company: YOC
+    description: VIS.X SDK® 使发布商能够为其应用内广告资源接入 VIS.X 的高影响力程序化广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.yoc.visx.sdk.adview.VisxAd
+components:
+  com.yoc.visx.sdk.adview.modal.VisxExpandAdModalActivity: null
+  com.yoc.visx.sdk.adview.modal.VisxInterstitialActivity: null
+  com.yoc.visx.sdk.adview.modal.VisxLandingPageModal: null
+  com.yoc.visx.sdk.view.VisxExpandAdModalActivity: null
+  com.yoc.visx.sdk.view.VisxInterstitialActivity: null
+  com.yoc.visx.sdk.view.VisxLandingPageModal: null
+variants:
+  api-e413a2e6a6:
+    sources:
+      com.yoc.visx.sdk:visx-sdk:
+      - 2.0.0
+      - 2.1.0
+      - 3.0.0
+      - 3.0.1
+    allOf:
+    - class:com.yoc.visx.sdk.VisxAdManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yoc/visx/sdk/VisxSDK;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+  api-ffc781f17e:
+    sources:
+      com.yoc.visx.sdk:visx-sdk:
+      - 3.1.0
+      - 3.1.1
+      - 3.2.0
+      - 4.0.0
+      - 4.1.0
+      - 4.1.1
+      - 4.1.2
+      - 4.1.3
+    allOf:
+    - class:com.yoc.visx.sdk.VisxAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yoc/visx/sdk/VisxSDK;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.yoc.visx.sdk:visx-sdk:
+      - 1.5.1
+      - 1.5.2
+      - 1.5.3
+      - 1.5.4
+      - 1.6.0
+      - 1.6.1
+      - 1.6.2
+      - 1.7.0
+    allOf:
+    - class:com.yoc.visx.sdk.VisxAdManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yoc/visx/sdk/VisxAdManager$Builder;->build()Lcom/yoc/visx/sdk/VisxAdManager;

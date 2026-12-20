@@ -1,0 +1,25 @@
+id: com.consoliads.applovin.mediation
+name: AppLovin Mediation Adapter
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.applovin.CAAppLovinBannerAd
+variants:
+  standard:
+    sources:
+      com.consoliads:applovin-mediation:
+      - 11.4.6_v13_1.0
+    allOf:
+    - class:com.consoliads.mediation.applovin.CAAppLovin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/applovin/CAAppLovin;->initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/Boolean;)V

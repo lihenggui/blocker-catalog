@@ -1,0 +1,18 @@
+id: io.github.gamedevturbo.common.base
+name: Eyu Common Base
+category: utilities
+website: https://github.com/GameDevTurbo/EyuAndroidTool
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.eyu.opensdk.common.event.EventHelper
+variants:
+  standard:
+    sources:
+      io.github.GameDevTurbo:common-base:
+      - 1.8.5
+    allOf:
+    - class:com.eyu.opensdk.common.event.IThinkingAnalyticsAPI
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/eyu/opensdk/common/event/EventHelper;->init(Landroid/content/Context;)V

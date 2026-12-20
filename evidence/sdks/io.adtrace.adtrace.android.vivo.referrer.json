@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "io.adtrace:adtrace-android-vivo-referrer",
+      "namespace": "io.adtrace.sdk.vivo",
+      "declarations": [
+        "class:io.adtrace.sdk.vivo.AdTraceVivoReferrer"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.vivo.Util": "03da37056b310cfbf60c2b0149b18b02ed4ce0019db0797846a85e7f129554a9",
+          "io.adtrace.sdk.vivo.VivoReferrerClient": "b9d4fadbe5154afcb0392920110688f651d88c6719b541b1bb2f313f56446a7a"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/vivo/Util;->getVivoInstallReferrerDetails(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Lio/adtrace/sdk/vivo/VivoReferrerClient;->getReferrer(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Landroid/content/ContentResolver;->call(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.5.0": "1a2647d6d58af370ad3d1c5fb6a518715586dfbe992261cf64e15541fa5011bc"
+      }
+    },
+    {
+      "module": "io.adtrace:android-sdk-plugin-vivo",
+      "namespace": "io.adtrace.sdk.vivo",
+      "declarations": [
+        "class:io.adtrace.sdk.vivo.AdTraceVivoReferrer"
+      ],
+      "behavior": {
+        "classes": {
+          "io.adtrace.sdk.vivo.Util": "03da37056b310cfbf60c2b0149b18b02ed4ce0019db0797846a85e7f129554a9",
+          "io.adtrace.sdk.vivo.VivoReferrerClient": "b9d4fadbe5154afcb0392920110688f651d88c6719b541b1bb2f313f56446a7a"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lio/adtrace/sdk/vivo/Util;->getVivoInstallReferrerDetails(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Lio/adtrace/sdk/vivo/VivoReferrerClient;->getReferrer(Landroid/content/Context;Lio/adtrace/sdk/ILogger;)Lio/adtrace/sdk/ReferrerDetails;",
+              "Landroid/content/ContentResolver;->call(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.1": "1a2647d6d58af370ad3d1c5fb6a518715586dfbe992261cf64e15541fa5011bc"
+      }
+    }
+  ]
+}

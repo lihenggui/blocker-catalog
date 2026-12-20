@@ -1,0 +1,26 @@
+id: com.appmojo.appmojo.sdk
+name: AppMojo
+category: advertising
+website: https://github.com/AppMojo/appmojo-android-sdk
+i18n:
+  en:
+    description: A library for advertisement A/B testing on Android
+  zh-CN:
+    description: 用于在 Android 上进行广告 A/B 测试的库
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appmojo.sdk.AMBannerController
+- kind: ad-mediation
+  allOf:
+  - class:com.appmojo.sdk.AMInterstitialController
+variants:
+  standard:
+    sources:
+      com.appmojo:appmojo-sdk:
+      - 0.0.2
+    allOf:
+    - class:com.appmojo.sdk.AppMojo
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appmojo/sdk/AppMojo;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

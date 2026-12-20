@@ -1,0 +1,26 @@
+id: com.liveperson.android.lp.messaging.sdk
+name: LivePerson Messaging SDK
+category: customer-messaging
+website: https://github.com/LP-Messaging/Android-Messaging-SDK
+i18n:
+  en:
+    company: LivePerson
+    description: LivePerson Android Messaging SDK for embedding in-app customer support chat and conversational
+      analytics.
+  zh-CN:
+    company: LivePerson
+    description: LivePerson Android 客服消息 SDK，用于在应用内嵌入客户支持聊天窗口与会话统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.liveperson.messaging.sdk.api.LivePerson
+variants:
+  standard:
+    sources:
+      com.liveperson.android:lp_messaging_sdk:
+      - 5.25.0
+    allOf:
+    - class:com.liveperson.messaging.sdk.api.LivePerson
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/liveperson/messaging/sdk/api/LivePerson;->initialize(Landroid/content/Context;Lcom/liveperson/infra/InitLivePersonProperties;)V

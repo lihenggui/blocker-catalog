@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-mimo",
+      "namespace": "com.tradplus.ads.mimo",
+      "declarations": [
+        "class:com.tradplus.ads.mimo.MimoInitManager",
+        "instance:Lcom/tradplus/ads/mimo/MimoInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.mimo.MimoBanner": "dbb1a30e52f29292354adae491f887d24df6e84e503c569b378101b4afc858ea",
+          "com.tradplus.ads.mimo.MimoInterstitial": "116e7c34e647a5d305f1adf1ef642fbfebdf0f508fdec96e039cf398955974f0"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mimo/MimoBanner;->requestBanner()V",
+              "Lcom/miui/zeus/mimo/sdk/BannerAd;->loadAd(Ljava/lang/String;Lcom/miui/zeus/mimo/sdk/BannerAd$BannerLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mimo/MimoInterstitial;->requestInterstitial()V",
+              "Lcom/miui/zeus/mimo/sdk/InterstitialAd;->loadAd(Ljava/lang/String;Lcom/miui/zeus/mimo/sdk/InterstitialAd$InterstitialAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "46.14.0.0.1": "718dec85b0f73bab0fb6014800943a301abe8059fe06ae33cdae217c53bdda08"
+      }
+    }
+  ]
+}

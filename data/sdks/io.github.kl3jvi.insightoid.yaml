@@ -1,0 +1,23 @@
+id: io.github.kl3jvi.insightoid
+name: Insightoid
+category: analytics
+website: https://github.com/kl3jvi/Insightoid/
+i18n:
+  en:
+    description: An android crash-reporting library.
+  zh-CN:
+    description: Android 崩溃上报库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kl3jvi.insightoid_api.analytics.EventTracker
+variants:
+  standard:
+    sources:
+      io.github.kl3jvi:insightoid:
+      - 1.0.1
+    allOf:
+    - class:com.kl3jvi.insightoid_api.sdk.Insightoid
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kl3jvi/insightoid_api/sdk/Insightoid$Builder;->initialize()V

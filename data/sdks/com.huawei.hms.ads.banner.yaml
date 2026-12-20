@@ -1,0 +1,24 @@
+id: com.huawei.hms.ads.banner
+name: Huawei Ads Banner
+category: advertising
+icon: icon/huawei.svg
+website: https://developer.huawei.com/consumer/en/hms/huawei-adskit/
+i18n:
+  en:
+    company: Huawei
+    description: Huawei HMS Ads Kit module for loading and displaying banner ads in Android apps.
+  zh-CN:
+    company: 华为
+    description: 华为 HMS 广告服务（Ads Kit）模块，用于在 Android 应用中加载并展示横幅广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.huawei.hms.ads.banner.BannerView
+variants:
+  standard:
+    sources:
+      com.huawei.hms:ads-banner:
+      - 13.4.91.301
+      - 13.4.92.300
+    allOf:
+    - class:com.huawei.hms.ads.banner.BannerView

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:admob-mediation",
+      "namespace": "com.consoliads.mediation.admob",
+      "declarations": [
+        "class:com.consoliads.mediation.admob.CAAdmob",
+        "instance:Lcom/consoliads/mediation/admob/CAAdmob;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.admob.CAAdmobBannerAd": "80647e6f5458bc1fee85d80ffce1b68b7a8997e5f6abe00e575b91cc8ddc3062",
+          "com.consoliads.mediation.admob.CAAdmobNative$AdmobNative": "ab30c3ca7314ed1871625746d95f98b4d37c0c53beddaa297e0d3efb3a6ade4e",
+          "com.consoliads.mediation.admob.CAAdmobNativeBackup$AdmobNative": "c2c81a77a9f69467e6086f45c05f507c8dc19bf82515617ff1c0a939892a987c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/admob/CAAdmobBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/admob/CAAdmobNative$AdmobNative;->loadAd()V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/admob/CAAdmobNativeBackup$AdmobNative;->loadAd()V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "21.3.0_v13_1.0": "f72912cb241df5208308cef5f3f8a32293e5767ccace4e5d7d27bb0e0ed6d7f3"
+      }
+    }
+  ]
+}

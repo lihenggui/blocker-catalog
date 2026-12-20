@@ -1,0 +1,11 @@
+id: io.sentry.sentry.android.timber
+name: Sentry Timber
+category: logging
+v2RuleId: 473
+variants:
+  standard:
+    sources:
+      io.sentry:sentry-android-timber:
+      - 8.16.0
+    allOf:
+    - class:io.sentry.android.timber.SentryTimberTree

@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.esmartwave.analytics.androidsdk:TrackingSystemSDK",
+      "namespace": "com.mdsoftware.trackingsystemsdk",
+      "declarations": [
+        "class:com.mdsoftware.trackingsystemsdk.TSAnalyticsSDK",
+        "method:Lcom/mdsoftware/trackingsystemsdk/TSAnalyticsSDK;->startWithConfigOptions(Lcom/mdsoftware/trackingsystemsdk/TSConfOption;)V"
+      ],
+      "components": [
+        "component:provider:com.mdsoftware.trackingsystemsdk.data.TSContentProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mdsoftware.trackingsystemsdk.SwitchBackgroundCallbacks": "72d06e487222a8dfff47b0863b0512bc1ffe0c9ee2dc43de6d4a078e1e4c286b",
+          "com.mdsoftware.trackingsystemsdk.TSAnalyticsSDK": "ac17709c28151bf37a9a105f37a0106dcba0fad833746dcf16cbe8343933d4d1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mdsoftware/trackingsystemsdk/SwitchBackgroundCallbacks;->onActivityStarted(Landroid/app/Activity;)V",
+              "Lcom/mdsoftware/trackingsystemsdk/TSAnalyticsSDK;->event(Lorg/json/JSONObject;)V",
+              "Lcom/mdsoftware/trackingsystemsdk/utils/AsyncHttpUtils;->Post(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.9": "ba5c6531d42095ed12ec3599cb428525ef940237b35c6f0a7c02fb3ea69d1bb8"
+      }
+    }
+  ]
+}

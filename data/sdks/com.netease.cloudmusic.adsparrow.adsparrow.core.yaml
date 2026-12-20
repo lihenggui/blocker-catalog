@@ -1,0 +1,26 @@
+id: com.netease.cloudmusic.adsparrow.adsparrow.core
+name: AdSparrow
+category: advertising
+icon: icon/netease-cloud-music.svg
+website: https://g.hz.netease.com/cloudmusic-android-music/adsparrow
+i18n:
+  en:
+    company: NetEase
+    description: NetEase Cloud Music AdSparrow core ad mediation SDK coordinating multi-network ad serving.
+  zh-CN:
+    company: 网易
+    description: 网易云音乐 AdSparrow 广告聚合核心 SDK，用于调度多渠道广告投放。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.netease.cloudmusic.adsparrow.core.ad.incentive.AdSparrowIncentiveAdManager
+variants:
+  standard:
+    sources:
+      com.netease.cloudmusic.adsparrow:adsparrow-core:
+      - 0.0.5
+    allOf:
+    - class:com.netease.cloudmusic.adsparrow.core.AdSparrow
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/netease/cloudmusic/adsparrow/core/AdSparrow;->init(Landroid/content/Context;Lcom/netease/cloudmusic/adsparrow/core/config/AdSparrowConfig;)V

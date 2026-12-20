@@ -1,0 +1,22 @@
+id: com.appsflyer.unity.adrevenue.generic.wrapper
+name: AppsFlyer AdRevenue Unity (Generic wrapper)
+category: advertising
+icon: icon/appsflyer.svg
+website: http://bitbucket.org/appsflyer/appsflyer-android-sdk
+i18n:
+  en:
+    company: AppsFlyer
+    description: AppsFlyer Ad Revenue Integration Generic for Unity
+  zh-CN:
+    company: AppsFlyer
+    description: 适用于 Unity 的 AppsFlyer 通用广告收入集成组件
+variants:
+  standard:
+    sources:
+      com.appsflyer:unity-adrevenue-generic-wrapper:
+      - 6.9.1
+    allOf:
+    - class:com.appsflyer.unity.afunityadrevenuegenericplugin.AdRevenueUnityWrapper
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appsflyer/unity/afunityadrevenuegenericplugin/AdRevenueUnityWrapper;->start(Landroid/app/Application;)V

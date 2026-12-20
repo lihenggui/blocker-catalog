@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "io.piano.android:analytics",
+      "namespace": "io.piano.android.analytics",
+      "declarations": [
+        "class:io.piano.android.analytics.PianoAnalytics",
+        "instance:Lio/piano/android/analytics/PianoAnalytics$Companion;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;)Lio/piano/android/analytics/PianoAnalytics;",
+        "instance:Lio/piano/android/analytics/PianoAnalytics$Companion;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;)Lio/piano/android/analytics/PianoAnalytics;",
+        "instance:Lio/piano/android/analytics/PianoAnalytics$Companion;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;Lio/piano/android/analytics/DataEncoder;)Lio/piano/android/analytics/PianoAnalytics;",
+        "instance:Lio/piano/android/analytics/PianoAnalytics$Companion;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;Lio/piano/android/analytics/DataEncoder;Lio/piano/android/analytics/CustomHttpDataProvider;)Lio/piano/android/analytics/PianoAnalytics;",
+        "method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;)Lio/piano/android/analytics/PianoAnalytics;",
+        "method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;)Lio/piano/android/analytics/PianoAnalytics;",
+        "method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;Lio/piano/android/analytics/DataEncoder;)Lio/piano/android/analytics/PianoAnalytics;",
+        "method:Lio/piano/android/analytics/PianoAnalytics;->init(Landroid/content/Context;Lio/piano/android/analytics/Configuration;Lio/piano/android/consents/PianoConsents;Lio/piano/android/analytics/DataEncoder;Lio/piano/android/analytics/CustomHttpDataProvider;)Lio/piano/android/analytics/PianoAnalytics;"
+      ],
+      "behavior": {
+        "classes": {
+          "io.piano.android.analytics.MediaHelper": "bea796a6fb6c7c5e347a4619400dbd9372db4aad42d325d1727f235cceb69d5f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/piano/android/analytics/MediaHelper;->track(Ljava/lang/String;[Lio/piano/android/analytics/model/Property;)V",
+              "Lio/piano/android/analytics/PianoAnalytics;->sendEvents([Lio/piano/android/analytics/model/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.5.0": "2b6b2453c65997822aa74583fccc49a390cda439e2ba778ea77af311732addb3"
+      }
+    }
+  ]
+}

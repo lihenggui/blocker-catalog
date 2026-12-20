@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:maio-ads",
+      "namespace": "jp.maio.sdk.android",
+      "declarations": [
+        "class:jp.maio.sdk.android.MaioAds",
+        "method:Ljp/maio/sdk/android/MaioAds;->init(Landroid/app/Activity;Ljava/lang/String;Ljp/maio/sdk/android/MaioAdsListenerInterface;)V"
+      ],
+      "components": [
+        "component:activity:jp.maio.sdk.android.AdFullscreenActivity",
+        "component:activity:jp.maio.sdk.android.HtmlBasedAdActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "jp.maio.sdk.android.aq$1": "334a201daf9d98fbe997d45c63b886b70192c5b1af256627d69fa1ba608a048d",
+          "jp.maio.sdk.android.bi": "6d6e0185a2e410d2241178f27cf3e969fe0614d0abbbb746f356a09612cd42d0",
+          "jp.maio.sdk.android.bj": "c9b8c4455cf63343a712cec7fc1b7ba2063deb97e73278c739f89bf4ef68bcc1"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Ljp/maio/sdk/android/aq$1;->run()V",
+              "Ljp/maio/sdk/android/bi;->a(Ljava/lang/String;Z)Ljp/maio/sdk/android/av;",
+              "Ljp/maio/sdk/android/bj;->a(Ljava/lang/String;)Ljava/lang/String;",
+              "Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.16": "f7726e96ff7c12f8b63c07f95d426d8393a6e243917eb07cf00a14ee00a22958"
+      }
+    }
+  ]
+}

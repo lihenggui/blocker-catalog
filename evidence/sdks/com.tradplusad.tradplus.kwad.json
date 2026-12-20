@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-kwad",
+      "namespace": "com.tradplus.ads.kwad_ads",
+      "declarations": [
+        "class:com.tradplus.ads.kwad_ads.AdSDKInitUtil",
+        "method:Lcom/tradplus/ads/kwad_ads/AdSDKInitUtil;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.kwad_ads.KwadNative": "91ebfc92f48491d97b7c70f16507ad65fab1913105cea298d234636b42354037"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/kwad_ads/KwadNative;->requestAd(Ljava/lang/String;)V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadNativeAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$NativeAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "20.66.4.42.1.1.100": "07a1061b097577dc5772fce74fe02f41dffe52b495e1fc9fa86899bba0a2c192"
+      }
+    }
+  ]
+}

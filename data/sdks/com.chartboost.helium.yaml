@@ -1,0 +1,43 @@
+id: com.chartboost.helium
+name: Chartboost Helium
+category: advertising
+website: https://www.chartboost.com/helium/
+i18n:
+  en:
+    company: Chartboost
+    description: Better monetization. Powered by bidding
+  zh-CN:
+    company: Chartboost
+    description: 以竞价驱动的更优变现方案
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.chartboost.heliumsdk.HeliumSdk
+- kind: ad-serving
+  allOf:
+  - class:com.chartboost.heliumsdk.ad.HeliumBannerAd
+variants:
+  standard:
+    sources:
+      com.chartboost:helium:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.1.0
+      - 2.2.0
+      - 2.2.1
+      - 2.3.1
+      - 2.3.2
+      - 2.5.0
+      - 2.5.1
+      - 2.6.0
+      - 2.7.0
+      - 2.7.1
+      - 2.8.0
+    allOf:
+    - class:com.chartboost.heliumsdk.HeliumSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/chartboost/heliumsdk/HeliumSdk;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/chartboost/heliumsdk/HeliumSdk$HeliumSdkListener;)V

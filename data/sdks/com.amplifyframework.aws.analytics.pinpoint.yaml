@@ -1,0 +1,20 @@
+id: com.amplifyframework.aws.analytics.pinpoint
+name: Amplify Analytics Pinpoint
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplifyframework.analytics.pinpoint.AWSPinpointAnalyticsPluginBehavior
+v2RuleId: 431
+variants:
+  standard:
+    sources:
+      com.amplifyframework:aws-analytics-pinpoint:
+      - 2.27.4
+    allOf:
+    - class:com.amplifyframework.analytics.pinpoint.AWSPinpointAnalyticsPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplifyframework/analytics/pinpoint/AWSPinpointAnalyticsPlugin;->configure(Lcom/amplifyframework/core/configuration/AmplifyOutputsData;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amplifyframework/analytics/pinpoint/AWSPinpointAnalyticsPlugin;->configure(Lorg/json/JSONObject;Landroid/content/Context;)V

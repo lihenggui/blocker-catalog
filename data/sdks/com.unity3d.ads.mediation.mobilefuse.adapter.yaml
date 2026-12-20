@@ -1,0 +1,26 @@
+id: com.unity3d.ads.mediation.mobilefuse.adapter
+name: IronSource MobileFuse Adapter
+category: ad-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Mobilefuse adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 版 Unity LevelPlay 的 Mobilefuse 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.mobilefuse.banner.MobileFuseBannerAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:mobilefuse-adapter:
+      - 4.3.7
+    allOf:
+    - class:com.ironsource.adapters.mobilefuse.MobileFuseAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/mobilefuse/MobileFuseAdapter;->initSdk(Lorg/json/JSONObject;)V

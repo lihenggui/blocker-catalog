@@ -1,0 +1,62 @@
+id: com.moloco.sdk.moloco.sdk
+name: Moloco SDK
+category: advertising
+icon: icon/moloco.svg
+website: https://www.moloco.com/
+i18n:
+  en:
+    company: Moloco
+    description: Moloco Android SDK
+  zh-CN:
+    company: Moloco
+    description: 适用于 Android 的 Moloco SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.moloco.sdk.internal.services.events.a
+- kind: ad-serving
+  allOf:
+  - class:com.moloco.sdk.publisher.Moloco$createBanner$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.moloco.sdk.internal.services.analytics.b$a
+components:
+  com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.templates.renderer.fullscreen.FullscreenWebviewActivity: null
+sharedComponents:
+- com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.mraid.MraidActivity
+- com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.staticrenderer.StaticAdActivity
+- com.moloco.sdk.xenoss.sdkdevkit.android.adrenderer.internal.vast.VastActivity
+variants:
+  standard:
+    sources:
+      com.moloco.sdk:moloco-sdk:
+      - 3.11.0
+      - 4.0.0
+      - 4.1.0
+      - 4.1.1
+      - 4.10.0
+      - 4.10.1
+      - 4.11.0
+      - 4.11.1
+      - 4.12.0
+      - 4.13.0
+      - 4.2.0
+      - 4.2.1
+      - 4.3.0
+      - 4.3.1
+      - 4.4.0
+      - 4.5.0
+      - 4.6.0
+      - 4.7.0
+      - 4.8.0
+      - 4.8.1
+      - 4.9.0
+    allOf:
+    - class:com.moloco.sdk.publisher.Moloco
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/moloco/sdk/internal/unity_bridge/MolocoUnityPlugin;->initializeSdk(Ljava/lang/String;Ljava/lang/String;Lcom/moloco/sdk/internal/unity_bridge/MolocoUnityInitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/moloco/sdk/publisher/Moloco;->initialize(Lcom/moloco/sdk/publisher/init/MolocoInitParams;)V
+    - route: explicit
+      entryPoint: method:Lcom/moloco/sdk/publisher/Moloco;->initialize(Lcom/moloco/sdk/publisher/init/MolocoInitParams;Lcom/moloco/sdk/publisher/MolocoInitializationListener;)V

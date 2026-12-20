@@ -1,0 +1,27 @@
+id: com.explorestack.amazon.sdk.dtb
+name: Amazon Publisher Services (ExploreStack)
+category: advertising
+icon: icon/amazon.svg
+website: https://aps.amazon.com
+i18n:
+  en:
+    company: Amazon
+    description: Amazon Publisher Services (DTB) SDK packaged under ExploreStack for BidMachine and Appodeal
+      in-app bidding.
+  zh-CN:
+    company: 亚马逊
+    description: 由 ExploreStack 封装的亚马逊发布商服务（APS/DTB）SDK，用于 BidMachine 与 Appodeal 应用内竞价。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.amazon.device.ads.DTBAdView$WebBridge
+variants:
+  standard:
+    sources:
+      com.explorestack.amazon:sdk.dtb:
+      - 8.0.0
+    allOf:
+    - class:com.amazon.device.ads.DTBTimeTrace
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/amazon/device/ads/AdRegistration;->getInstance(Ljava/lang/String;Landroid/content/Context;)Lcom/amazon/device/ads/AdRegistration;

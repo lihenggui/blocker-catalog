@@ -1,0 +1,33 @@
+id: com.appsflyer.appsflyeradobeextension
+name: AppsFlyer Adobe Extension
+category: analytics
+icon: icon/appsflyer.svg
+website: https://github.com/AppsFlyerSDK/AppsFlyerAdobeExtensionAndroid
+i18n:
+  en:
+    company: AppsFlyer
+    description: AppsFlyer Adobe Extension for the Adobe Mobile SDK
+  zh-CN:
+    company: AppsFlyer
+    description: 适用于 Adobe Mobile SDK 的 AppsFlyer Adobe 扩展
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.appsflyer.adobeextension.AppsFlyerAdobeExtension$4
+- kind: behavior-analytics
+  allOf:
+  - class:com.appsflyer.adobeextension.AppsFlyerEventListener
+variants:
+  standard:
+    sources:
+      com.appsflyer:AppsFlyerAdobeExtension:
+      - '1.0'
+      com.appsflyer:appsflyer-adobe-sdk-extension:
+      - 6.13.0
+      com.appsflyer:appsflyer-adobe-sdk-extension-beta:
+      - 6.13.0-rc1
+    allOf:
+    - class:com.appsflyer.adobeextension.AppsFlyerAdobeExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appsflyer/adobeextension/AppsFlyerAdobeExtension;->registerExtension()V

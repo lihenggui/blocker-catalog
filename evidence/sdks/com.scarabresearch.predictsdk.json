@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.scarabresearch:predictsdk",
+      "namespace": "com.emarsys.predict",
+      "declarations": [
+        "class:com.emarsys.predict.RecommendationRequest",
+        "method:Lcom/emarsys/predict/Session;->initialize(Lcom/emarsys/predict/Storage;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.emarsys.predict.Session$1": "20c4a95858a56d5d88f163d728ba337d440a2f9dcb67fac2fbd2dd14e50b0f4b"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/emarsys/predict/Session$1;->run()V",
+              "Lcom/emarsys/predict/Session$TransactionTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.6": "3ee28dcccfe91c2cbf7de226d2213a933c0946d88af08bd18914dc8f8e819b06"
+      }
+    }
+  ]
+}

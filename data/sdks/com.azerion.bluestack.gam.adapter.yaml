@@ -1,0 +1,23 @@
+id: com.azerion.bluestack.gam.adapter
+name: BlueStack Madvertise Google Ads Adapter
+category: advertising
+website: https://www.azerion.com/
+i18n:
+  en:
+    description: BlueStack DFP Adapter is a mediation adapter of Google Mobile Ads SDK.
+  zh-CN:
+    description: BlueStack DFP 适配器是 Google Mobile Ads SDK 的广告聚合适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.madvertise.GADBlueStackMediationAdapter
+variants:
+  standard:
+    sources:
+      com.azerion:bluestack-gam-adapter:
+      - 5.0.2.0
+    allOf:
+    - class:com.madvertise.GADBlueStackMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/madvertise/GADBlueStackMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

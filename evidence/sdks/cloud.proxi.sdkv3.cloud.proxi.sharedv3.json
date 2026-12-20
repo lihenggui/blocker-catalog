@@ -1,0 +1,112 @@
+{
+  "groups": [
+    {
+      "module": "cloud.proxi.sdkv3:cloud.proxi.sharedv3",
+      "namespace": "cloud.proxi.sdkv3",
+      "declarations": [
+        "class:cloud.proxi.sdkv3.SharedEntryPoint"
+      ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdkv3.PCShared": null,
+          "cloud.proxi.sdkv3.targetgroup.ReportTargetGroupEvents": "7e217c98e7faaef28a5d5c4fece3849f90493faf45d6041fd2359277821b9bb5"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdkv3/targetgroup/ReportTargetGroupEvents;->reportEvents(Ljava/lang/String;Ljava/util/List;Lcloud/proxi/sdkv3/model/Location;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcloud/proxi/sdkv3/geofence/AnalyticsRepository;->saveEvent(Lcloud/proxi/sdkv3/model/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.42": "2ca5da4f63bb428d93c79c2ca674f1845310e200595d10c3d75e3bc2fb63f3e8"
+      }
+    },
+    {
+      "module": "cloud.proxi:shared-androidDebug",
+      "namespace": "cloud.proxi.sdkv3",
+      "declarations": [
+        "class:cloud.proxi.sdkv3.api.UserAgent",
+        "instance:Lcloud/proxi/sdkv3/PCShared;->init(Lcloud/proxi/sdkv3/database/DriverFactory;Lcloud/proxi/sdkv3/database/SettingsManager;Lcloud/proxi/sdkv3/api/UserAgent;Lcloud/proxi/sdkv3/logger/Logger;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdkv3.PCShared": "f2aa497cff2fc07b4965fafdd3a8db7fb5eea0c84a45294010988c0e1dff1cd9",
+          "cloud.proxi.sdkv3.targetgroup.ReportTargetGroupEvents": null
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdkv3/PCShared;->sendCustomEvent(Lcloud/proxi/sdkv3/model/CustomEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcloud/proxi/sdkv3/geofence/AnalyticsRepository;->saveCustomEvent(Lcloud/proxi/sdkv3/model/CustomEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.2": "f0089ea54d4b3ae1ec468f2a1c014f57401e11103dd91f1df8a0931bd7d97b1d"
+      }
+    },
+    {
+      "module": "cloud.proxi:shared-androidRelease",
+      "namespace": "cloud.proxi.sdkv3",
+      "declarations": [
+        "class:cloud.proxi.sdkv3.PCShared"
+      ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdkv3.PCShared": "3d94914281af31b1ad612e8051220363547bfa2c1c071a2bef9e93535910285b",
+          "cloud.proxi.sdkv3.targetgroup.ReportTargetGroupEvents": "e9c772aab75dd07f127eae5b50d26be4ea7e134e2047079bce21d68fa67ed6b0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdkv3/PCShared;->sendCustomEvent(Lcloud/proxi/sdkv3/model/CustomEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcloud/proxi/sdkv3/geofence/AnalyticsRepository;->saveCustomEvent(Lcloud/proxi/sdkv3/model/CustomEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdkv3/targetgroup/ReportTargetGroupEvents;->reportEvents(Ljava/lang/String;Ljava/util/List;Lcloud/proxi/sdkv3/model/PCLocation;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcloud/proxi/sdkv3/geofence/AnalyticsRepository;->saveEvent(Lcloud/proxi/sdkv3/model/Event;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.15": "a698c7db9f777f6521a7ac050eb2726aadbf8d6d6790802b32e8a8ceb656ae6c"
+      }
+    },
+    {
+      "module": "cloud.proxi:shared",
+      "namespace": "cloud.proxi.sdkv3",
+      "declarations": [
+        "class:cloud.proxi.sdkv3.SharedEntryPoint"
+      ],
+      "behavior": {
+        "classes": {
+          "cloud.proxi.sdkv3.PCShared": null,
+          "cloud.proxi.sdkv3.targetgroup.ReportTargetGroupEvents": "7e217c98e7faaef28a5d5c4fece3849f90493faf45d6041fd2359277821b9bb5"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcloud/proxi/sdkv3/targetgroup/ReportTargetGroupEvents;->reportEvents(Ljava/lang/String;Ljava/util/List;Lcloud/proxi/sdkv3/model/Location;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcloud/proxi/sdkv3/geofence/AnalyticsRepository;->saveEvent(Lcloud/proxi/sdkv3/model/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.16": "4d7e37e1ccefc9ad36e77a1e31bf4210db8859211ccfed1911c32f327eb5b87e"
+      }
+    }
+  ]
+}

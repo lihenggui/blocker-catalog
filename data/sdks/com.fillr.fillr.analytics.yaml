@@ -1,0 +1,25 @@
+id: com.fillr.fillr.analytics
+name: Fillr Analytics
+category: analytics
+website: https://fillr.com
+i18n:
+  en:
+    company: Fillr
+    description: An autofill product by Fillr, support analytics component.
+  zh-CN:
+    company: Fillr
+    description: Fillr 提供的自动填充产品，统计分析支持组件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.fillr.analytics.FillrAnalyticsService
+variants:
+  standard:
+    sources:
+      com.fillr:fillr-analytics:
+      - 8.9.0
+    allOf:
+    - class:com.fillr.analytics.FillrAnalyticsService
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/fillr/analytics/metrics/FillrAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/fillr/analytics/metrics/FillrAPI;

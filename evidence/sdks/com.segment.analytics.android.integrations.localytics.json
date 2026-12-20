@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.android.integrations:localytics",
+      "namespace": "com.segment.analytics.android.integrations.localytics",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.localytics.LocalyticsIntegration"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.localytics.LocalyticsIntegration": "e4e505360a6667165e3bdd5bf35864a5e0c37aa518c3d253f8d3633b53844811"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/localytics/LocalyticsIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/localytics/android/Localytics;->tagEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.0": "f3e67810b8e55b1a10a1b169c87bb7146c0882b05b71f45f97a01f07bdbcdf74"
+      }
+    }
+  ]
+}

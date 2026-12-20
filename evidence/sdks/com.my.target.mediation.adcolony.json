@@ -1,0 +1,78 @@
+{
+  "groups": [
+    {
+      "module": "com.my.target.mediation:adcolony",
+      "namespace": "com.my.target.mediation.adcolony",
+      "declarations": [
+        "class:com.my.target.mediation.adcolony.AdColonyMediationHelper",
+        "method:Lcom/my/target/mediation/adcolony/AdColonyMediationHelper;->initialize(Lcom/my/target/mediation/MediationAdConfig;Landroid/content/Context;)Lcom/my/target/mediation/adcolony/AdColonyMediationHelper$InitStatus;"
+      ],
+      "versions": {
+        "4.2.4.0": "9414fde7fc15417f56abe52cfb73286a2304a55c011da64abd4eb90b42fd8c63",
+        "4.2.4.1": "c58cc85d74045583a6cce18e4eb275507d78bc1b68c7808e5a5a8b4ac2e9b6db"
+      },
+      "behaviorByVersion": {
+        "4.2.4.0": {
+          "classes": {
+            "com.my.target.mediation.adcolony.AdColonyInterstitialAdAdapter": "b0a88ff5c6bdf2d9241a6091fc9e94c6ea8edf43c1616ae59a6d4b1f4992f232",
+            "com.my.target.mediation.adcolony.AdColonyRewardedAdAdapter": "7fcb6a97d6e17f3c713dd42f89164b91e713635734f091e2ab19f9c3b004b9cb",
+            "com.my.target.mediation.adcolony.AdColonyStandardAdAdapter": "0213adaf76aabdf5506a106b74041e534a712cb4f338686c536492868fe70151"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/my/target/mediation/adcolony/AdColonyInterstitialAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/mediation/MediationInterstitialAdAdapter$MediationInterstitialAdListener;Landroid/content/Context;)V",
+                "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/my/target/mediation/adcolony/AdColonyRewardedAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/mediation/MediationRewardedAdAdapter$MediationRewardedAdListener;Landroid/content/Context;)V",
+                "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/my/target/mediation/adcolony/AdColonyStandardAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/ads/MyTargetView$AdSize;Lcom/my/target/mediation/MediationStandardAdAdapter$MediationStandardAdListener;Landroid/content/Context;)V",
+                "Lcom/adcolony/sdk/AdColony;->requestAdView(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyAdViewListener;Lcom/adcolony/sdk/AdColonyAdSize;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+              ]
+            }
+          ]
+        },
+        "4.2.4.1": {
+          "classes": {
+            "com.my.target.mediation.adcolony.AdColonyInterstitialAdAdapter": "4941d60f505e4d2470b3ba5084a52a654981078d32138a5c5f98258f2a11be3e",
+            "com.my.target.mediation.adcolony.AdColonyRewardedAdAdapter": "c60f5583e8db0c3195e0ea2a4dcc77d960a3ebb7c593a68a6a4bb8436a400e16",
+            "com.my.target.mediation.adcolony.AdColonyStandardAdAdapter": "8ecd0994dc502a92cafc544f3b2f9a1e01c8f6ec4ec63340ab33dfd9aa4f8ec5"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/my/target/mediation/adcolony/AdColonyInterstitialAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/mediation/MediationInterstitialAdAdapter$MediationInterstitialAdListener;Landroid/content/Context;)V",
+                "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/my/target/mediation/adcolony/AdColonyRewardedAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/mediation/MediationRewardedAdAdapter$MediationRewardedAdListener;Landroid/content/Context;)V",
+                "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/my/target/mediation/adcolony/AdColonyStandardAdAdapter;->load(Lcom/my/target/mediation/MediationAdConfig;Lcom/my/target/ads/MyTargetView$AdSize;Lcom/my/target/mediation/MediationStandardAdAdapter$MediationStandardAdListener;Landroid/content/Context;)V",
+                "Lcom/adcolony/sdk/AdColony;->requestAdView(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyAdViewListener;Lcom/adcolony/sdk/AdColonyAdSize;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

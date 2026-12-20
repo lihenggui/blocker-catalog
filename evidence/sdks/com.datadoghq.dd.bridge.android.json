@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.datadoghq:dd-bridge-android",
+      "namespace": "com.datadog.android.bridge",
+      "declarations": [
+        "class:com.datadog.android.bridge.DdBridge",
+        "instance:Lcom/datadog/android/bridge/DdSdk;->initialize(Lcom/datadog/android/bridge/DdSdkConfiguration;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.datadog.android.bridge.internal.BridgeRum": "690d185f5107fef96eda12e87f4dfb42494e12b795f1ebae0faab7ba7cd1efa2"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/datadog/android/bridge/internal/BridgeRum;->addAction(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;J)V",
+              "Lcom/datadog/android/rum/RumMonitor;->addUserAction(Lcom/datadog/android/rum/RumActionType;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.5.4": "4b41c58ed0ff782754defcd417da5edd7ffb5293bebeb85967a04e70e2793513"
+      }
+    }
+  ]
+}

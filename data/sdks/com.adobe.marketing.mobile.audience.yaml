@@ -1,0 +1,30 @@
+id: com.adobe.marketing.mobile.audience
+name: Adobe Audience Manager
+category: analytics
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Audience Manager mobile extension forwarding event signals and syncing audience
+      segments.
+  zh-CN:
+    company: Adobe
+    description: Adobe Audience Manager 移动端扩展，用于同步受众分群并上报行为定向信号。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.adobe.marketing.mobile.audience.AudienceExtension
+v2RuleId: 247
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:audience:
+      - 2.0.0
+      - 3.0.0
+      - 3.0.1
+    allOf:
+    - class:com.adobe.marketing.mobile.audience.AudienceExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/audience/AudienceExtension;->onRegistered()V

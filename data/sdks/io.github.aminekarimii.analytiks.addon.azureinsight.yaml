@@ -1,0 +1,24 @@
+id: io.github.aminekarimii.analytiks.addon.azureinsight
+name: Analytiks Azure Insights Integration
+category: analytics
+website: https://github.com/aminekarimii/analytiks
+i18n:
+  en:
+    description: Azure Application Insights provider add-on for the Analytiks unified Android analytics
+      library.
+  zh-CN:
+    description: Analytiks 统一 Android 分析库的 Azure Application Insights 接入插件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analityks.addon.azureinsight.AzureInsightAnalyticsClient
+variants:
+  standard:
+    sources:
+      io.github.aminekarimii:analytiks-addon-azureinsight:
+      - 1.1.0
+    allOf:
+    - class:com.analityks.addon.azureinsight.AzureInsightAnalyticsClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analityks/addon/azureinsight/AzureInsightAnalyticsClient;->initialize(Landroid/content/Context;)V

@@ -1,0 +1,42 @@
+id: com.google.firebase.firebase.iid
+name: Firebase Instance ID
+category: device-identity
+icon: icon/firebase.svg
+website: https://firebase.google.com/docs/projects/manage-installations
+i18n:
+  en:
+    company: Google
+    description: Legacy Firebase Instance ID SDK for app instance identifiers and push registration tokens,
+      superseded by Firebase Installations.
+  zh-CN:
+    company: 谷歌
+    description: 旧版 Firebase 实例 ID SDK，用于管理应用实例标识与推送令牌，现已由 Firebase Installations 取代。
+sharedComponents:
+- com.google.firebase.iid.FirebaseInstanceIdReceiver
+variants:
+  standard:
+    sources:
+      com.google.firebase:firebase-iid:
+      - 19.0.1
+      - 20.0.0
+      - 20.0.1
+      - 20.0.2
+      - 20.1.0
+      - 20.1.1
+      - 20.1.2
+      - 20.1.4
+      - 20.1.5
+      - 20.1.6
+      - 20.1.7
+      - 20.2.0
+      - 20.2.1
+      - 20.2.2
+      - 20.2.3
+      - 20.2.4
+      - 20.3.0
+      - 21.0.0
+      - 21.0.1
+      - 21.1.0
+    allOf:
+    - class:com.google.firebase.iid.FirebaseInstanceId
+    - class:com.google.firebase.iid.InstanceIdResult

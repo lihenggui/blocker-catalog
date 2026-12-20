@@ -1,0 +1,18 @@
+id: dev.icerock.moko.crash.reporting.napier.android
+name: Moko Crash Reporting Napier
+category: crash-reporting
+website: https://github.com/icerockdev/moko-crash-reporting
+i18n:
+  en:
+    description: Fatal and Non-Fatal reporting to Crashlytics for Kotlin Multiplatform Mobile
+  zh-CN:
+    description: 适用于 Kotlin Multiplatform Mobile 的 Crashlytics 致命与非致命错误上报库
+variants:
+  standard:
+    sources:
+      dev.icerock.moko:crash-reporting-napier-android:
+      - 0.4.0
+      dev.icerock.moko:crash-reporting-napier-android-debug:
+      - 0.2.1
+    allOf:
+    - class:dev.icerock.moko.crashreporting.napier.CrashReportingAntilog

@@ -1,0 +1,28 @@
+id: org.bidon.inmobi.adapter
+name: Bidon InMobi Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with InMobi.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 InMobi。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.inmobi.impl.InmobiBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.inmobi.impl.InmobiBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:inmobi-adapter:
+      - 11.4.1.0
+    allOf:
+    - class:org.bidon.inmobi.InmobiAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/inmobi/InmobiAdapter;->init(Landroid/content/Context;Lorg/bidon/inmobi/InmobiParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

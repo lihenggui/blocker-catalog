@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "com.adikteev:crossdk-android",
+      "namespace": "com.adikteev.crossdk",
+      "declarations": [
+        "class:com.adikteev.crossdk.CrossDKConfig",
+        "instance:Lcom/adikteev/crossdk/CrossDKConfig$Builder;->setup(Landroid/content/Context;Lcom/adikteev/crossdk/network/OnInitCrossDKListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adikteev.crossdk.controller.CrossDKController": "1f076d99b31016a08c7acabfb86b6de73b7dbb996465f4ad2dd050dfac01a288",
+          "com.adikteev.crossdk.network.api.CrossDKApi": "60d5ecd14c6839004ab34f4ddb79f7c0256e9652421c4002a713a21307d24ccb"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adikteev/crossdk/controller/CrossDKController;->getRecommendation(Lcom/adikteev/crossdk/models/CreativeType;Lcom/adikteev/crossdk/models/CreativeOrientation;Lcom/adikteev/crossdk/views/iviews/BannerViewCallback;)V",
+              "Lcom/adikteev/crossdk/network/api/CrossDKApi;->getRecommendation(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/adikteev/crossdk/models/CreativeType;Lcom/adikteev/crossdk/models/CreativeOrientation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/adikteev/crossdk/network/api/RecommendationApiCallback;)V",
+              "Lcom/adikteev/crossdk/network/HttpClient$Request;->execute(Lcom/adikteev/crossdk/network/OnResponseListener;)Lcom/adikteev/crossdk/network/HttpClient$Request;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.3.0": "27f7cc657522d4c01694de54402e7499517eb0df3f8cd82a36c0a4728c441a77"
+      }
+    }
+  ]
+}

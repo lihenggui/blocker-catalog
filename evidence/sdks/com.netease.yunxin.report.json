@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.netease.yunxin:report",
+      "namespace": "com.netease.yunxin.report",
+      "declarations": [
+        "class:com.netease.yunxin.report.sdk.ReportManager",
+        "method:Lcom/netease/yunxin/report/sdk/ReportManager;->createInstance(Ljava/lang/String;Lcom/netease/yunxin/report/sdk/ReportComponent;)Lcom/netease/yunxin/report/sdk/ReportManager;",
+        "method:Lcom/netease/yunxin/report/sdk/ReportManager;->createInstance(Ljava/lang/String;Ljava/lang/String;Lcom/netease/yunxin/report/sdk/ReportComponent;)Lcom/netease/yunxin/report/sdk/ReportManager;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.netease.yunxin.report.extra.ReportHttpStack": "a0444239fadae281819b5ccfa554753d442d4ef046d94450744ce67b61bac845",
+          "com.netease.yunxin.report.sdk.report.AbsEventReport": "9c275eeedb998d7d48702a4749c40503c0883d6051fa304061181aa6a117331d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/netease/yunxin/report/sdk/report/AbsEventReport;->report()V",
+              "Lcom/netease/yunxin/report/sdk/report/AbsEventReport;->httpPost(Ljava/lang/String;)Lcom/netease/yunxin/report/extra/ReportHttpStack$HttpStackResponse;",
+              "Lcom/netease/yunxin/report/extra/ReportHttpStack;->doPost(Ljava/lang/String;Ljava/util/Map;[BI)Lcom/netease/yunxin/report/extra/ReportHttpStack$HttpStackResponse;",
+              "Lcom/netease/yunxin/report/extra/ReportHttpStack;->openConnection(Ljava/net/URL;Ljava/lang/String;Ljava/util/Map;[BI)Ljava/net/HttpURLConnection;",
+              "Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.5.3": "d5d3e41d072a731f115f373de7df14d17cb3c5f1c1f5d4074ea5714ef285f8fd"
+      }
+    }
+  ]
+}

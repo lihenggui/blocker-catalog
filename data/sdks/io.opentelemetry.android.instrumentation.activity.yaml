@@ -1,0 +1,20 @@
+id: io.opentelemetry.android.instrumentation.activity
+name: OpenTelemetry Android Activity Instrumentation
+category: observability
+v2RuleId: 421
+variants:
+  init:
+    sources:
+      io.opentelemetry.android.instrumentation:activity:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.activity.ActivityTracer
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/opentelemetry/android/instrumentation/activity/ActivityLifecycleInstrumentation;->install(Lio/opentelemetry/android/instrumentation/InstallationContext;)V
+  standard:
+    sources:
+      io.opentelemetry.android.instrumentation:activity:
+      - 0.11.0-alpha
+    allOf:
+    - class:io.opentelemetry.android.instrumentation.activity.ActivityTracer

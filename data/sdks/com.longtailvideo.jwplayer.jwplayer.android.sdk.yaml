@@ -1,0 +1,38 @@
+id: com.longtailvideo.jwplayer.jwplayer.android.sdk
+name: JW Player Android SDK
+category: video
+website: https://www.jwplayer.com
+i18n:
+  en:
+    company: JW Player
+    description: JW Player Android SDK for embedding adaptive video playback, streaming controls, and
+      video ad monetization.
+  zh-CN:
+    company: JW Player
+    description: JW Player Android 视频播放器 SDK，支持自适应流媒体播放与视频广告变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.longtailvideo.jwplayer.d.e
+variants:
+  standard:
+    sources:
+      com.longtailvideo.jwplayer:jwplayer-android-sdk:
+      - 2.5.3+164
+    allOf:
+    - class:com.longtailvideo.jwplayer.JWPlayerView
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/longtailvideo/jwplayer/JWPlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/longtailvideo/jwplayer/JWPlayerView;-><init>(Landroid/content/Context;Lcom/longtailvideo/jwplayer/configuration/PlayerConfig;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerFragment;->onActivityCreated(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerFragment;->onCreate(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerSupportFragment;->onActivityCreated(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerSupportFragment;->onCreate(Landroid/os/Bundle;)V
+    - route: explicit
+      entryPoint: instance:Lcom/longtailvideo/jwplayer/JWPlayerView;->setup(Lcom/longtailvideo/jwplayer/configuration/PlayerConfig;)V

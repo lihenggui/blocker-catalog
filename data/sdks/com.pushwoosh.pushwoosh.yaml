@@ -1,0 +1,59 @@
+id: com.pushwoosh.pushwoosh
+name: Pushwoosh
+category: push-notifications
+v2RuleId: 70
+components:
+  com.pushwoosh.FcmRegistrationService: null
+  com.pushwoosh.NotificationOpenReceiver: null
+  com.pushwoosh.NotificationUpdateReceiver: null
+  com.pushwoosh.PushFcmIntentService: null
+  com.pushwoosh.PushwooshService: null
+  com.pushwoosh.PushwooshSharedDataProvider: null
+  com.pushwoosh.inapp.InAppRetrieverService: null
+  com.pushwoosh.inapp.view.RemoteUrlActivity: null
+  com.pushwoosh.internal.fileprovider.PWFileProvider: null
+  com.pushwoosh.internal.utils.LockScreenService: null
+  com.pushwoosh.internal.utils.NotificationPermissionActivity: null
+  com.pushwoosh.notification.NotificationOpenActivity: null
+variants:
+  init:
+    sources:
+      com.pushwoosh:pushwoosh:
+      - 6.17.1
+    allOf:
+    - class:com.pushwoosh.Pushwoosh
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.pushwoosh.PushwooshInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/pushwoosh/PushwooshInitializer;->init(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.pushwoosh.java7:pushwoosh:
+      - 5.5.2
+      - 5.5.3
+      - 5.5.4
+      com.pushwoosh:pushwoosh:
+      - 6.10.0
+      - 6.10.1
+      - 6.10.2
+      - 6.11.0
+      - 6.11.1
+      - 6.12.0
+      - 6.13.0
+      - 6.14.0
+      - 6.15.0
+      - 6.15.1
+      - 6.16.0
+      - 6.17.0
+      - 6.17.1
+      - 6.7.26
+      - 6.9.0
+      - 6.9.1
+      - 6.9.2
+      - 6.9.3
+      - 6.9.4
+      - 6.9.5
+      - 6.9.6
+    allOf:
+    - class:com.pushwoosh.Pushwoosh

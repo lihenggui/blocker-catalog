@@ -1,0 +1,88 @@
+id: cn.jiguang.sdk.ad.adapter.gdt
+name: Jiguang GDT Ads Adapter
+category: advertising
+icon: icon/jiguang.svg
+website: https://gitee.com/jiguang-official/adjg-sdk-android
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) ADJg mediation adapter connecting Jiguang ad aggregation with
+      Tencent Ads (GDT).
+  zh-CN:
+    company: 极光
+    description: 极光广告聚合（ADJg）适配器，用于将极光广告聚合 SDK 对接至 腾讯优量汇广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.BannerAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.InterstitialAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.NativeAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.gdt.loader.InterstitialAdLoader
+components:
+  cn.jiguang.jgssp.adapter.gdt.activity.InterstitialActivity: null
+  cn.jiguang.jgssp.adapter.gdt.widget.DownloadApkConfirmDialogActivity: null
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.adapter:gdt:
+      - 4.611.1481.12261
+      - 4.611.1481.12262
+      - 4.640.1510.05131
+      - 4.642.1512.07151
+      - 4.642.1512.07161
+      - 4.642.1512.07171
+      - 4.642.1512.07241
+      - 4.660.1530.10141
+      - 4.660.1530.10142
+      - 4.670.1540.03231
+      - 4.680.1550.04071
+      - 4.690.1560.05201
+      - 4.690.1560.06021
+      - 4.701.1571.10131
+      - 4.710.1580.10141
+      cn.jiguang.sdk.ad.adapter:gdt-without:
+      - 4.611.1481.12261
+      - 4.611.1481.12262
+      - 4.640.1510.05131
+      - 4.690.1560.06021
+      - 4.701.1571.10131
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.gdt.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/gdt/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V
+  standard-fb76605bde:
+    sources:
+      cn.jiguang.sdk.ad.adapter:gdt:
+      - 4.602.1472.06033
+      - 4.602.1472.06034
+      - 4.602.1472.09061
+      - 4.602.1472.11111
+      - 4.610.1480.12021
+      cn.jiguang.sdk.ad.adapter:gdt-without:
+      - 4.471.1341.06271
+      - 4.482.1352.07281
+      - 4.482.1352.08171
+      - 4.482.1352.08172
+      - 4.482.1352.08173
+      - 4.484.1354.09201
+      - 4.492.1362.10271
+      - 4.500.1370.11281
+      - 4.510.1380.02151
+      - 4.512.1382.03271
+      - 4.520.1390.04131
+      - 4.561.1431.01042
+      - 4.562.1432.01171
+      - 4.562.1432.01261
+      - 4.610.1480.12021
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.gdt.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/gdt/ADSuyiIniter;->init(Lcn/jiguang/jgssp/ad/data/ADSuyiPlatform;Lcn/jiguang/jgssp/ad/adapter/ADSuyiAdapterIniterExtParams;)V

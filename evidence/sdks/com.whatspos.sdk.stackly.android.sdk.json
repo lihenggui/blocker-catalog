@@ -1,0 +1,125 @@
+{
+  "groups": [
+    {
+      "module": "com.whatspos.sdk:stackly-android-sdk",
+      "namespace": "com.pax.vas.stacklytics",
+      "declarations": [
+        "class:com.pax.vas.stacklytics.reporter.Stacklytics",
+        "instance:Lcom/pax/vas/stacklytics/reporter/Stacklytics;->init()V"
+      ],
+      "components": [
+        "component:receiver:com.pax.vas.stacklytics.event.receiver.EventReceiver",
+        "component:service:com.pax.vas.stacklytics.NativeWatchService",
+        "component:service:com.pax.vas.stacklytics.event.service.AlarmService",
+        "component:service:com.pax.vas.stacklytics.event.service.EventService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.pax.vas.stackly.Stackly": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.3": "1734105db01647615f5d0db8bab4fbc44e235ba1d22caf6a02a1dc2c7df153a5"
+      }
+    },
+    {
+      "module": "com.whatspos.sdk:stackly-android-sdk",
+      "namespace": "com.pax.vas.stackly",
+      "declarations": [
+        "class:com.pax.vas.stackly.reporter.Stackly",
+        "instance:Lcom/pax/vas/stackly/reporter/Stackly;->init()V"
+      ],
+      "components": [
+        "component:receiver:com.pax.vas.stackly.event.receiver.EventReceiver",
+        "component:receiver:com.pax.vas.stackly.useranalysis.receiver.UserAnalysisReceiver",
+        "component:service:com.pax.vas.stackly.NativeWatchService",
+        "component:service:com.pax.vas.stackly.event.service.AlarmService",
+        "component:service:com.pax.vas.stackly.event.service.EventService",
+        "component:service:com.pax.vas.stackly.profile.service.ProfileService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.DeviceInfoService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.StartInfoService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.UsageAlarmService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.UsageService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.pax.vas.stackly.Stackly": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.6.0": "4c5e63183df4765e91c9552c5ed0ce766264eba403a49cb52582487df0cbd8f1"
+      }
+    },
+    {
+      "module": "com.whatspos.sdk:stackly-android-sdk",
+      "namespace": "com.pax.vas.stackly",
+      "declarations": [
+        "class:com.pax.vas.stackly.reporter.Stackly",
+        "instance:Lcom/pax/vas/stackly/reporter/Stackly;->init()V"
+      ],
+      "components": [
+        "component:receiver:com.pax.vas.stackly.event.receiver.EventReceiver",
+        "component:receiver:com.pax.vas.stackly.useranalysis.receiver.UserAnalysisReceiver",
+        "component:service:com.pax.vas.stackly.common.service.AlarmJobService",
+        "component:service:com.pax.vas.stackly.common.service.AlarmService",
+        "component:service:com.pax.vas.stackly.event.service.EventJobService",
+        "component:service:com.pax.vas.stackly.event.service.EventService",
+        "component:service:com.pax.vas.stackly.reporter.NativeHideNotificationService",
+        "component:service:com.pax.vas.stackly.reporter.NativeWatchService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.UsageJobService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.UsageService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.pax.vas.stackly.Stackly": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "1.7.0": "c6bc08c7176c6650bf5ec128c838afa9cb4a5407cb06f674cf09aa47515f6154"
+      }
+    },
+    {
+      "module": "com.whatspos.sdk:stackly-android-sdk",
+      "namespace": "com.pax.vas.stackly",
+      "declarations": [
+        "class:com.pax.vas.stackly.Stackly",
+        "instance:Lcom/pax/vas/stackly/Stackly;->init()V"
+      ],
+      "components": [
+        "component:activity:com.pax.vas.stackly.exception.view.CrashReportDialog",
+        "component:receiver:com.pax.vas.stackly.event.receiver.EventReceiver",
+        "component:receiver:com.pax.vas.stackly.useranalysis.receiver.UserAnalysisReceiver",
+        "component:service:com.pax.vas.stackly.common.service.AlarmJobService",
+        "component:service:com.pax.vas.stackly.common.service.AlarmService",
+        "component:service:com.pax.vas.stackly.event.service.EventJobService",
+        "component:service:com.pax.vas.stackly.event.service.EventService",
+        "component:service:com.pax.vas.stackly.exception.service.NativeHideNotificationService",
+        "component:service:com.pax.vas.stackly.exception.service.NativeWatchService",
+        "component:service:com.pax.vas.stackly.exception.service.SenderJobService",
+        "component:service:com.pax.vas.stackly.exception.service.SenderService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.UsageJobService",
+        "component:service:com.pax.vas.stackly.useranalysis.service.UsageService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.pax.vas.stackly.Stackly": "5d820d83f2d8740d5cd7a36cad449f111b77cd3bf260006dd85a1dff83af6eb4"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/pax/vas/stackly/Stackly;->handleEvent(Lcom/pax/vas/stackly/event/bean/EventInfo;)V",
+              "Li1lLLiILI/i1lLLiILI/i1lLLiILI/i1lLLiILI/IlLL11iiiIlLL/IIILLlIi1IilI/i1iL1ILlll1lL;->i1iL1ILlll1lL(Lcom/pax/vas/stackly/event/bean/EventInfo;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.9.0": "e7b35c3b7098175a06c91ec7543b32d5d7dee68934db24ed21cc45b81c0e2548"
+      }
+    }
+  ]
+}

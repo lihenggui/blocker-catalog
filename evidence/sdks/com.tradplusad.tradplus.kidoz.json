@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-kidoz",
+      "namespace": "com.tradplus.ads.kidoz",
+      "declarations": [
+        "class:com.tradplus.ads.kidoz.KidozBanner"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.kidoz.KidozAdsInterstitial": "f9c84ae37d98aa651cf6860c1fdd1387337b488e9f1676420b01b219e5a04458",
+          "com.tradplus.ads.kidoz.KidozAdsInterstitialVideo": "e7121262d8482010b5881e8dbf3342b07b9e34f6db7d8426fff6ffec3cb1d454"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/kidoz/KidozAdsInterstitial;->requestInerstitial(Landroid/app/Activity;)V",
+              "Lcom/kidoz/sdk/api/KidozInterstitial;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/kidoz/KidozAdsInterstitialVideo;->requestInerstitialVideo(Landroid/app/Activity;)V",
+              "Lcom/kidoz/sdk/api/KidozInterstitial;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "37.66.4.42.1.1.100": "826d397eae6b15e9e6ed55174e551afcf8f431ba527b236ee1a4b9c7de95e456"
+      }
+    }
+  ]
+}

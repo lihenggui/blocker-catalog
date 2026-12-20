@@ -1,0 +1,148 @@
+{
+  "groups": [
+    {
+      "module": "com.tune:tune-marketing-console-sdk",
+      "namespace": "com.tune",
+      "declarations": [
+        "class:com.tune.Tune",
+        "method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/Tune;",
+        "method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/tune/Tune;",
+        "method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLcom/tune/ma/configuration/TuneConfiguration;)Lcom/tune/Tune;",
+        "method:Lcom/tune/ma/TuneManager;->init(Landroid/content/Context;Lcom/tune/ma/configuration/TuneConfiguration;)Lcom/tune/ma/TuneManager;"
+      ],
+      "components": [
+        "component:receiver:com.tune.TuneTracker"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tune.TuneInternal": null,
+          "com.tune.ma.analytics.TuneAnalyticsManager": "a6346285fedf062dfd23dc90d5e04069c502dee573b671befafeca2f2d68a819"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/tune/ma/analytics/TuneAnalyticsManager;->storeAndTrackAnalyticsEvent(ZLcom/tune/ma/analytics/model/event/TuneAnalyticsEventBase;)V",
+              "Lcom/tune/ma/analytics/TuneAnalyticsManager;->addSessionVariablesToEvent(Lcom/tune/ma/analytics/model/event/TuneAnalyticsEventBase;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.3.0": "c21a8e186d9f811129dc6ff457a26654c9878daefdabf4578d6bf63db54657e7"
+      }
+    },
+    {
+      "module": "com.tune:tune-marketing-console-sdk",
+      "namespace": "com.tune",
+      "declarations": [
+        "class:com.tune.Tune",
+        "method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/ITune;",
+        "method:Lcom/tune/Tune;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/tune/ITune;"
+      ],
+      "components": [
+        "component:receiver:com.tune.TuneTracker"
+      ],
+      "versions": {
+        "6.0.0": "959ad280143f39f7e633e14a937eeae12010c66150e14d3964f8fea86e79528c",
+        "6.0.1": "a6a13b58268ca6c18a9971d8b292a33958083a03c15531ec9f89c02b1ec9128b",
+        "6.0.2": "4e291f9783bc0686a46f423fd16aefd2f1d3bf6760e1a9d275c5e077ca5985ab",
+        "6.0.3": "008c3868d253615bcae7b2190837a08d78eb87b47a636428875b1a82d6fcd46d",
+        "6.1.0": "ee297302c143cfd202794fdd6325a69360fc471f7cdf47706c9623b1469e3713",
+        "6.1.1": "4b049ed1dc6590f96335a1e1223c10b0b2fa5ef7924fc3618c6c9c7924c2e365"
+      },
+      "behaviorByVersion": {
+        "6.0.0": {
+          "classes": {
+            "com.tune.TuneInternal": "9ebbb4b70cb2eee9b9614ea28c4939d239e75c6eeb43359eef3ecd76f177c9c7",
+            "com.tune.ma.analytics.TuneAnalyticsManager": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/tune/TuneInternal;->measureEvent(Lcom/tune/TuneEvent;)V",
+                "Lcom/tune/TuneInternal;->measure(Lcom/tune/TuneEvent;)V"
+              ]
+            }
+          ]
+        },
+        "6.0.1": {
+          "classes": {
+            "com.tune.TuneInternal": "00e009e595270201ea781482c124220d31f06c042ef152ab9a50533110e1b37b",
+            "com.tune.ma.analytics.TuneAnalyticsManager": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/tune/TuneInternal;->measureEvent(Lcom/tune/TuneEvent;)V",
+                "Lcom/tune/TuneInternal;->measure(Lcom/tune/TuneEvent;)V"
+              ]
+            }
+          ]
+        },
+        "6.0.2": {
+          "classes": {
+            "com.tune.TuneInternal": "00e009e595270201ea781482c124220d31f06c042ef152ab9a50533110e1b37b",
+            "com.tune.ma.analytics.TuneAnalyticsManager": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/tune/TuneInternal;->measureEvent(Lcom/tune/TuneEvent;)V",
+                "Lcom/tune/TuneInternal;->measure(Lcom/tune/TuneEvent;)V"
+              ]
+            }
+          ]
+        },
+        "6.0.3": {
+          "classes": {
+            "com.tune.TuneInternal": "00e009e595270201ea781482c124220d31f06c042ef152ab9a50533110e1b37b",
+            "com.tune.ma.analytics.TuneAnalyticsManager": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/tune/TuneInternal;->measureEvent(Lcom/tune/TuneEvent;)V",
+                "Lcom/tune/TuneInternal;->measure(Lcom/tune/TuneEvent;)V"
+              ]
+            }
+          ]
+        },
+        "6.1.0": {
+          "classes": {
+            "com.tune.TuneInternal": "ef061e750cae35f49dc45d179795df2300a4a6db303c84ce83ecd3e799e54621",
+            "com.tune.ma.analytics.TuneAnalyticsManager": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/tune/TuneInternal;->measureEvent(Lcom/tune/TuneEvent;)V",
+                "Lcom/tune/TuneInternal;->measure(Lcom/tune/TuneEvent;)V"
+              ]
+            }
+          ]
+        },
+        "6.1.1": {
+          "classes": {
+            "com.tune.TuneInternal": "d7b0168f796a6146c699615ed2e5c171cf0b64378175d5cb5b2a8cb4a15acf1b",
+            "com.tune.ma.analytics.TuneAnalyticsManager": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/tune/TuneInternal;->measureEvent(Lcom/tune/TuneEvent;)V",
+                "Lcom/tune/TuneInternal;->measure(Lcom/tune/TuneEvent;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

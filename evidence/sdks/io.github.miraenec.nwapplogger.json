@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "io.github.miraenec:nwapplogger",
+      "namespace": "com.nextweb.nwapplogger",
+      "declarations": [
+        "class:com.nextweb.nwapplogger.NWAppLogger",
+        "instance:Lcom/nextweb/nwapplogger/interface/INWAppLogger;->init(Landroid/app/Activity;ZLjava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.nextweb.nwapplogger.NWAppLogger": "65cc9c5162b907b599e3b6518a8dc611ce764d33fab2dc85367c712647fd3444",
+          "com.nextweb.nwapplogger.utils.DeviceInfoUtil": "e8434e66cd8ba0dd579ef08b41fc87881e37c2edcee62d7c6675d6f6a1c0f32f"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/nextweb/nwapplogger/NWAppLogger;->init(Landroid/app/Activity;ZLjava/lang/String;)V",
+              "Lcom/nextweb/nwapplogger/NWAppLogger;->tryToConnectReferrer(Landroid/app/Activity;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/nextweb/nwapplogger/NWAppLogger;->sendLog(Landroid/app/Activity;Ljava/util/Map;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/nextweb/nwapplogger/repository/SendLogRepository;->sendAppInfo(Landroid/content/Context;Lcom/nextweb/nwapplogger/model/AppInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          },
+          {
+            "kind": "device-fingerprinting",
+            "path": [
+              "Lcom/nextweb/nwapplogger/utils/DeviceInfoUtil;->getUniqueDeviceId(Landroid/app/Activity;)Ljava/lang/String;",
+              "Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.2": "2e766d9d8c0db96e1e4a8ae8299b7692c3a99e72b79bc502e13c42ca7d275e09"
+      }
+    }
+  ]
+}

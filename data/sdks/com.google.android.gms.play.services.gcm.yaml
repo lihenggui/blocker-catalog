@@ -1,0 +1,20 @@
+id: com.google.android.gms.play.services.gcm
+name: Google Cloud Messaging GCM Network Manager
+category: push-messaging
+icon: icon/google.svg
+website: https://developers.google.com/cloud-messaging
+i18n:
+  en:
+    company: Google
+    description: Legacy Google Cloud Messaging (GCM) client and GcmNetworkManager library superseded by
+      FCM and WorkManager.
+  zh-CN:
+    company: 谷歌
+    description: 旧版 Google 云消息传递（GCM）及 GcmNetworkManager 客户端库，现已由 FCM 与 WorkManager 取代。
+variants:
+  standard:
+    sources:
+      com.google.android.gms:play-services-gcm:
+      - 17.0.0
+    allOf:
+    - class:com.google.android.gms.gcm.GcmNetworkManager

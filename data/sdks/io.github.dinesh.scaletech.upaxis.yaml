@@ -1,0 +1,30 @@
+id: io.github.dinesh.scaletech.upaxis
+name: UpAxis Analytics SDK
+category: analytics
+website: https://github.com/dinesh-scaletech/UpAxis-Android
+i18n:
+  en:
+    description: UpAxis sdk to track user install event in background
+  zh-CN:
+    description: 用于在后台跟踪用户安装事件的 UpAxis SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.scaletech.hsanalytic.UpAxis
+  - class:com.scaletech.hsanalytic.UpAxisConfig$setUpReferrerClient$1
+- kind: behavior-analytics
+  allOf:
+  - class:com.scaletech.hsanalytic.UpAxis
+  - class:com.scaletech.hsanalytic.service.TrackingService
+components:
+  com.scaletech.hsanalytic.service.TrackingService: null
+variants:
+  standard:
+    sources:
+      io.github.dinesh-scaletech:UpAxis:
+      - 1.0.3
+    allOf:
+    - class:com.scaletech.hsanalytic.UpAxis
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/scaletech/hsanalytic/UpAxis;->startUserTrackingService()V

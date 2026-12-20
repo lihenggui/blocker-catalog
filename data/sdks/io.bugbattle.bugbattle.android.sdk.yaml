@@ -1,0 +1,51 @@
+id: io.bugbattle.bugbattle.android.sdk
+name: BugBattle
+category: bug-reporting
+website: https://github.com/BugBattle/Android-SDK
+i18n:
+  en:
+    description: With BugBattle we've put the lame task of bug fixing upside down and turned it into a
+      gaming experience for you and the whole development team.
+  zh-CN:
+    description: 借助 BugBattle，我们将枯燥的缺陷修复工作颠覆为您和整个开发团队的游戏化体验。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:bugbattle.io.bugbattle.Replay
+components:
+  bugbattle.io.bugbattle.BBMainActivity: null
+variants:
+  standard:
+    sources:
+      io.bugbattle:bugbattle-android-sdk:
+      - 4.0.10
+      - 4.0.11
+      - 4.0.12
+      - 4.0.13
+      - 4.0.4
+      - 4.0.5
+      - 4.0.6
+      - 4.0.7
+      - 4.0.8
+      - 4.0.9
+      - 4.1.0
+      - 4.1.1
+      - 4.1.2
+      - 4.1.3
+      - 5.0.0
+      - 5.0.1
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+      - 5.0.5
+    allOf:
+    - class:bugbattle.io.bugbattle.BugBattle
+    initialization:
+    - route: explicit
+      entryPoint: method:Lbugbattle/io/bugbattle/BugBattle;->initWithToken(Ljava/lang/String;Lbugbattle/io/bugbattle/BugBattleActivationMethod;Landroid/app/Application;)Lbugbattle/io/bugbattle/BugBattle;
+    - route: explicit
+      entryPoint: method:Lbugbattle/io/bugbattle/BugBattle;->initWithToken(Ljava/lang/String;[Lbugbattle/io/bugbattle/BugBattleActivationMethod;Landroid/app/Application;Landroid/app/Activity;)Lbugbattle/io/bugbattle/BugBattle;
+    - route: explicit
+      entryPoint: method:Lbugbattle/io/bugbattle/BugBattle;->initialise(Ljava/lang/String;Lbugbattle/io/bugbattle/BugBattleActivationMethod;Landroid/app/Application;)Lbugbattle/io/bugbattle/BugBattle;
+    - route: explicit
+      entryPoint: method:Lbugbattle/io/bugbattle/BugBattle;->initialise(Ljava/lang/String;[Lbugbattle/io/bugbattle/BugBattleActivationMethod;Landroid/app/Application;)Lbugbattle/io/bugbattle/BugBattle;

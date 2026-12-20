@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "net.donky:donky-module-analytics",
+      "namespace": "net.donky.core.analytics",
+      "declarations": [
+        "class:net.donky.core.analytics.DonkyAnalytics",
+        "method:Lnet/donky/core/analytics/DonkyAnalytics;->initialiseAnalytics(Landroid/app/Application;Lnet/donky/core/DonkyListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "net.donky.core.analytics.AnalyticsInternalController": "7d570f3ac93252908e26a4836d605b682ae76eb817ff410cd5d43510c2fa0185"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lnet/donky/core/analytics/AnalyticsInternalController;->notifyAppStarted(Lnet/donky/core/events/ApplicationStartEvent;)V",
+              "Lnet/donky/core/network/DonkyNetworkController;->queueClientNotification(Lnet/donky/core/network/ClientNotification;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.8.0.0": "e4a15b33d6951bfa399242743414e0a6feec249a3e65f52414323e1d764033cb"
+      }
+    }
+  ]
+}

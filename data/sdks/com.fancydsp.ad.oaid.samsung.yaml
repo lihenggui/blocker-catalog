@@ -1,0 +1,19 @@
+id: com.fancydsp.ad.oaid.samsung
+name: OAID Samsung
+category: device-identification
+website: https://github.com/KnightOneAdmin/
+i18n:
+  en:
+    company: FancyDSP
+    description: FancyDSP (PTG) OAID adapter module for reading Open Anonymous Device Identifiers on Samsung
+      devices.
+  zh-CN:
+    company: FancyDSP
+    description: 泛为科技（FancyDSP / PTG）三星 OAID 适配模块，用于在三星设备上获取匿名设备标识符。
+variants:
+  standard:
+    sources:
+      com.fancydsp:ad-oaid-samsung:
+      - 1.5.1
+    allOf:
+    - class:com.ptg.support.oaid.OAIDHelper

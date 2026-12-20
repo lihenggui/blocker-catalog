@@ -1,0 +1,29 @@
+id: com.algolia.instantsearch.insights.android
+name: Algolia Insights
+category: analytics
+icon: icon/algolia.svg
+website: https://github.com/algolia/instantsearch-android
+i18n:
+  en:
+    company: Algolia
+    description: InstantSearch Android is a library providing widgets and helpers to help you build the
+      best instant-search experience on Android with Algolia.
+  zh-CN:
+    company: Algolia
+    description: InstantSearch Android 是一个提供组件与辅助工具的库，帮助您使用 Algolia 在 Android 上构建最佳即时搜索体验。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.algolia.instantsearch.insights.internal.InsightsController
+variants:
+  standard:
+    sources:
+      com.algolia:instantsearch-insights-android:
+      - 3.3.1
+    allOf:
+    - class:com.algolia.instantsearch.insights.Insights
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/algolia/instantsearch/insights/InsightsKt;->registerInsights(Landroid/content/Context;Lcom/algolia/search/model/ApplicationID;Lcom/algolia/search/model/APIKey;Lcom/algolia/search/model/IndexName;Lcom/algolia/instantsearch/insights/Insights$Configuration;Lcom/algolia/search/logging/LogLevel;)Lcom/algolia/instantsearch/insights/Insights;
+    - route: explicit
+      entryPoint: method:Lcom/algolia/instantsearch/insights/InsightsKt;->registerInsights(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/algolia/instantsearch/insights/Insights$Configuration;Lcom/algolia/search/logging/LogLevel;)Lcom/algolia/instantsearch/insights/Insights;

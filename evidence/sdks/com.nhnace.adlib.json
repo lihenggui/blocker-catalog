@@ -1,0 +1,322 @@
+{
+  "groups": [
+    {
+      "module": "com.nhnace:adlib",
+      "namespace": "com.nhnace.adlib",
+      "declarations": [
+        "class:com.nhnace.adlib.AdlibConfig",
+        "instance:Lcom/nhnace/adlib/AdlibManagerCore;->onCreate(Landroid/content/Context;)V"
+      ],
+      "versions": {
+        "0.1": "761ed35255727c9c802104005edd29125bacd181500dc1dc7bbfc3e934c9bbcd",
+        "1.0.1": "1dc16f6447ab543fd9c18777a3768ab723c0ef23aad29da547a4afc9791b697b",
+        "1.0.2": "87f237ab9e49bae7e3a7176becda254dbbee258233b30bfbd9cb46a0a307cb40",
+        "SNAPSHOT-0.0.2": "9a0d409e4434974582da937aa98c49de03ee757012ef18c7f5f61c2c3df6e44e",
+        "SNAPSHOT-1.0.1": "e1b0ed1e735041b2fe6cd0ea112152bc8221176f3ed7bc128a8e27f341a78358"
+      },
+      "behaviorByVersion": {
+        "0.1": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": "a159deee9ffcb6202aa3d94468f59d58ffd5e299c199a76dceb5e59908c74fab",
+            "com.nhnace.adlib.AdlibInterstitialAd": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibAdInterstitial;->requestAd()V",
+                "Lcom/nhnace/adlib/a;->requestInterstitial(Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.1": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": "90632ed21ac7dcbd502bb3265a094e8685e5f889f0c55d8deff42cc4dc44ecca",
+            "com.nhnace.adlib.AdlibInterstitialAd": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibAdInterstitial;->requestAd()V",
+                "Lcom/nhnace/adlib/a;->requestInterstitial(Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "1.0.2": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": "505b63f0e5f4c7167575d52393450a08639209dbc030d8e7dd41b03ed2e00203",
+            "com.nhnace.adlib.AdlibInterstitialAd": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibAdInterstitial;->requestAd()V",
+                "Lcom/nhnace/adlib/a;->requestInterstitial(Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "SNAPSHOT-0.0.2": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": "90632ed21ac7dcbd502bb3265a094e8685e5f889f0c55d8deff42cc4dc44ecca",
+            "com.nhnace.adlib.AdlibInterstitialAd": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibAdInterstitial;->requestAd()V",
+                "Lcom/nhnace/adlib/a;->requestInterstitial(Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        },
+        "SNAPSHOT-1.0.1": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": "90632ed21ac7dcbd502bb3265a094e8685e5f889f0c55d8deff42cc4dc44ecca",
+            "com.nhnace.adlib.AdlibInterstitialAd": null
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibAdInterstitial;->requestAd()V",
+                "Lcom/nhnace/adlib/a;->requestInterstitial(Landroid/os/Handler;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.nhnace:adlib",
+      "namespace": "com.nhnace.adlib",
+      "declarations": [
+        "class:com.nhnace.adlib.AdlibConfig",
+        "method:Lcom/nhnace/adlib/AdlibSdk;->initialize(Landroid/content/Context;Lcom/nhnace/adlib/AdlibSdk$SdkInitListener;)V",
+        "method:Lcom/nhnace/adlib/AdlibSdk;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/nhnace/adlib/AdlibSdk$SdkInitListener;)V"
+      ],
+      "components": [
+        "component:activity:com.nhnace.adlib.interstitial.InterstitialAdActivity",
+        "component:activity:com.nhnace.adlib.nativead.NativeInterstitialActivity",
+        "component:activity:com.nhnace.adlib.video.VideoAdsActivity"
+      ],
+      "versions": {
+        "6.0.0": "87c7c7b70ae6e20f6066c964c7893d446c110b4d36b17dc94b662006c5dfd991",
+        "6.0.1": "08c9323b380d48a10239668b62d025d87ea028c186ad2204b1c5e9304d7515a5",
+        "6.0.2": "e9be9e5cee5480b1183f04752622d5d3c955d568b69400642e140b5fa025003d",
+        "6.0.3": "d8a5fc93e35d75e53f08e49a722dd5c65e88e7434c0613b7e560d5245b72ae22",
+        "6.0.4": "00ec125e2a2dc3b7ea4f79bf3ca681017853f52ce2c090fd787bf7aacceee9b5",
+        "6.0.5": "0be288645e2154dde42cd2010c0ad0e5075472201e4ae31c5836e3926955d835",
+        "6.0.6": "4e48cd8038b42872c5c2287cfedd8e7d76931a5d07e442509abf06eeea87ee36",
+        "6.0.7": "5be1029ac12cc0499b20b9029cc2c9423e9962cc0bcf0d9dffddb5f5d820dcb9",
+        "6.0.7.1": "10641584f4876eee95e8bdbbbf3a2ff1749440d58a625ef6dc78760627950426",
+        "SNAPSHOT-1.0.3": "80de84473f29844933b7e3ff178d2b35621af92c000d20408c330629d4b920d3",
+        "SNAPSHOT-6.0.0": "ebd42289153724edf5e7eba3cc0253bbab1f41a97145db562658716de3913919",
+        "SNAPSHOT1-1.0.3": "8a0fb9dd6ddbf78d2af7b4a9730f6ad131a16cc0d2da0109435142494d2301fa",
+        "SNAPSHOT2-1.0.3": "fd23ee20836b4495929252615c711463f33a4b96829fd60e0d6836098a805fd8"
+      },
+      "behaviorByVersion": {
+        "6.0.0": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "564d3bf9e18c4c845e84dab38151a375ac00be1a224cb51bd9bc024fcc2c0346"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lr/a;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.1": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "7458637d57d5227290c9e35eac32aefa94b86a5aa592a65c61f58f8a4021b423"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lr/a;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.2": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "2226c4bea083688d54e513dac60394ceb5de7fe8da6e8b4fa04570fbfcc9577b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/j;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.3": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "2226c4bea083688d54e513dac60394ceb5de7fe8da6e8b4fa04570fbfcc9577b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/j;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.4": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "54184767d11cb49e623433b24199920fa24723158e1d2aba4051e06c2dbe47bb"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/l;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.5": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "73e63d46052313d084eba2b96c98c600d648be850e082183a9b7b07159beefb2"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/k;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.6": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "b17bdcdbb6464faecd275649c71a378fd2a122eb14b48efacc199299081ee45d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/k;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.7": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "4fbbdc261175b5004c768012d84e86494ad13a93d656806e63a842d45b176b6a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/k;->n()V"
+              ]
+            }
+          ]
+        },
+        "6.0.7.1": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "a1c5b0e76351ed1ebb06cf73169394e93b700c84668b21a67a03eaa14dac8d31"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lcom/nhnace/adlib/k;->n()V"
+              ]
+            }
+          ]
+        },
+        "SNAPSHOT-1.0.3": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "8bc34e65e5d159b0408257e8fc59cc3a5554199ae632923c49631382b59f46a5"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lr/b;->n()V"
+              ]
+            }
+          ]
+        },
+        "SNAPSHOT-6.0.0": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "564d3bf9e18c4c845e84dab38151a375ac00be1a224cb51bd9bc024fcc2c0346"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lr/a;->n()V"
+              ]
+            }
+          ]
+        },
+        "SNAPSHOT1-1.0.3": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "8bc34e65e5d159b0408257e8fc59cc3a5554199ae632923c49631382b59f46a5"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lr/b;->n()V"
+              ]
+            }
+          ]
+        },
+        "SNAPSHOT2-1.0.3": {
+          "classes": {
+            "com.nhnace.adlib.AdlibAdInterstitial": null,
+            "com.nhnace.adlib.AdlibInterstitialAd": "ab29e62f6d928eceb43f3a7d860da238132deb7b6a2d1f1d84a230cc118ac579"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/nhnace/adlib/AdlibInterstitialAd;->loadAd(Lcom/nhnace/adlib/AdlibInterstitialAdListener;)V",
+                "Lr/b;->n()V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

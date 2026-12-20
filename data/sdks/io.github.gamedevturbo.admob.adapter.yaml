@@ -1,0 +1,21 @@
+id: io.github.gamedevturbo.admob.adapter
+name: Eyu AdMob Adapter
+category: advertising
+website: https://github.com/GameDevTurbo/EyuAndroidTool
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.admob.EyuBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.eyu.opensdk.ad.mediation.admob.EyuNativeAdAdapter
+variants:
+  standard:
+    sources:
+      io.github.GameDevTurbo:admob-adapter:
+      - 22.4.0.31
+    allOf:
+    - class:com.eyu.opensdk.ad.mediation.admob.EyuSdkInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/eyu/opensdk/ad/mediation/admob/EyuSdkInitializer;->onSdkInit(Landroid/app/Activity;Lcom/eyu/opensdk/ad/base/model/PlatformParameters;)V

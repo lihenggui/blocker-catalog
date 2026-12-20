@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:ironsource-adapter",
+      "namespace": "org.bidon.ironsource",
+      "declarations": [
+        "class:org.bidon.ironsource.IronSourceAdapter",
+        "instance:Lorg/bidon/ironsource/IronSourceAdapter;->init(Landroid/content/Context;Lorg/bidon/ironsource/IronSourceParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.ironsource.impl.IronSourceInterstitialImpl": "8dbc91ddf023e886f6f493f393dff91d9dc829d55f9bd0dc902d8a3415c12720"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/ironsource/impl/IronSourceInterstitialImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.6.0.0": "e93278cd3779aa3b515564c848bed0b75b6ab01be1617045a5516825bd4fad33"
+      }
+    }
+  ]
+}

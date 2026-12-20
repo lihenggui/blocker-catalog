@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.affise:module-status",
+      "namespace": "com.affise.attribution.module.status",
+      "declarations": [
+        "class:com.affise.attribution.module.status.usecase.CheckStatusUseCase",
+        "instance:Lcom/affise/attribution/module/status/StatusModule;->start()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.affise.attribution.module.status.usecase.ReferrerUseCaseImpl": "268f8dccbe952f5eee5d78aaacd3add9c6e0d6e06251295624f861204b9ed8e6"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/affise/attribution/module/status/usecase/ReferrerUseCaseImpl;->getReferrer(Lcom/affise/attribution/referrer/OnReferrerCallback;)V",
+              "Lcom/affise/attribution/module/status/usecase/CheckStatusUseCase;->send(Lcom/affise/attribution/modules/OnKeyValueCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.59": "971d5c32839858d5a645724c42f143c55ced55a86adb489c1ab5bab3dbd9cb5c"
+      }
+    }
+  ]
+}

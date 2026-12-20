@@ -1,0 +1,69 @@
+id: com.webengage.android.sdk
+name: WebEngage
+category: analytics
+icon: icon/webengage.svg
+website: https://www.webengage.com
+i18n:
+  en:
+    company: WebEngage
+    description: WebEngage customer data platform and retention SDK for user behavior analytics, push
+      notifications, and in-app campaigns.
+  zh-CN:
+    company: WebEngage
+    description: WebEngage 客户数据平台与留存营销 SDK，支持用户行为分析、推送通知及应用内营销活动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.sdk.android.bridge.WebEngageMobileBridge
+components:
+  com.webengage.sdk.android.EventLogService: null
+  com.webengage.sdk.android.ExecutorService: null
+  com.webengage.sdk.android.NotificationClickHandlerService: null
+  com.webengage.sdk.android.WETransparentActivity: null
+  com.webengage.sdk.android.WebEngageJobService: null
+  com.webengage.sdk.android.WebEngageReceiver: null
+  com.webengage.sdk.android.actions.render.TimerService: null
+  com.webengage.sdk.android.actions.render.WebEngageActivity: null
+variants:
+  api-9ced825eb8:
+    sources:
+      com.webengage:android-sdk-beta:
+      - 3.18.7
+      - 4.5.0
+    allOf:
+    - class:com.webengage.sdk.android.WebEngage
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;Lcom/webengage/sdk/android/WebEngageConfig;)V
+  standard:
+    sources:
+      com.webengage:android-sdk:
+      - 4.17.0
+      - 4.17.1
+      - 4.17.2
+      - 4.17.3
+      - 4.17.4
+      - 4.18.0
+      - 4.18.1
+      - 4.19.0
+      - 4.19.1
+      - 4.20.0
+      - 4.20.1
+      - 4.21.0
+      - 4.21.1
+      - 4.21.2
+      - 4.22.0
+      - 5.0.0
+      - 5.1.0
+      - 5.1.1
+      - 5.1.2
+      - 5.2.0
+    allOf:
+    - class:com.webengage.sdk.android.WebEngageConfig
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/webengage/sdk/android/WebEngage;->engage(Landroid/content/Context;Lcom/webengage/sdk/android/WebEngageConfig;)V

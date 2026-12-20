@@ -1,0 +1,22 @@
+id: ru.mail.libnotify.cxhub.sdk
+name: CxHub Notify SDK
+category: push-notifications
+icon: icon/mail-ru.svg
+website: https://mail.ru
+i18n:
+  en:
+    description: CxHub SDK for Android
+  zh-CN:
+    description: 适用于 Android 的 CxHub SDK
+components:
+  cxhub.ui.activities.CxHubStartActivity: null
+  cxhub.ui.activities.ImageAndTextActivity: null
+  cxhub.utils.CxHubFileProvider: null
+  cxhub.utils.InstallReferrerReceiver: null
+variants:
+  standard:
+    sources:
+      ru.mail.libnotify:cxhub-sdk:
+      - 0.1.0
+    allOf:
+    - class:cxhub.api.NotificationApi

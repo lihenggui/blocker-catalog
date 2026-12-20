@@ -1,0 +1,96 @@
+id: ir.metrix.core
+name: Metrix
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ir.metrix.messaging.EventsPosterTask
+- kind: behavior-analytics
+  allOf:
+  - class:ir.metrix.messaging.PostOffice
+v2RuleId: 501
+components:
+  ir.metrix.internal.MetrixInitializer: null
+  ir.metrix.internal.init.Initializer: null
+variants:
+  api-119839bfc6:
+    sources:
+      ir.metrix.trusted:cordova:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      ir.metrix.trusted:flutter:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      ir.metrix.trusted:metrix:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      ir.metrix.trusted:reactnative:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      ir.metrix.trusted:unity:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      ir.metrix.trusted:webview:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:ir.metrix.Metrix
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/metrix/internal/MetrixInitializer;->initialize(Landroid/content/Context;)V
+  api-1ac9043023:
+    sources:
+      ir.metrix:core:
+      - 2.2.12
+      - 2.2.13
+      - 2.2.14
+      - 2.3.0
+      - 2.4.0
+      - 2.4.1
+      - 2.5.0
+      - 2.5.1
+      - 2.5.2
+      - 2.6.0
+      - 2.6.2
+      - 2.6.3
+      - 2.6.5
+      - 2.6.6
+      - 2.6.7
+      - 2.7.0
+      - 2.7.1
+      - 2.8.1
+      - 2.8.2
+      - 2.9.0
+    allOf:
+    - class:ir.metrix.Metrix
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/metrix/internal/init/Initializer;->initialize(Landroid/content/Context;)V
+  api-4e9826e16e:
+    sources:
+      ir.metrix:metrix:
+      - 1.6.0
+    allOf:
+    - class:ir.metrix.MetrixApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->postInitialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->preInitialize(Landroid/content/Context;)V
+  standard:
+    sources:
+      ir.metrix:cordova:
+      - 1.2.0-beta3
+    allOf:
+    - class:ir.metrix.Metrix
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->postInitialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lir/metrix/MetrixInitializer;->preInitialize(Landroid/content/Context;)V

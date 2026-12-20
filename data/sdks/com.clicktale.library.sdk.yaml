@@ -1,0 +1,31 @@
+id: com.clicktale.library.sdk
+name: Clicktale
+category: analytics
+website: https://github.com/ContentSquare/cs-android-sdk
+i18n:
+  en:
+    company: Contentsquare
+    description: Legacy Clicktale (now Contentsquare) mobile experience analytics SDK providing session
+      replay and touch heatmaps.
+  zh-CN:
+    company: Contentsquare
+    description: 旧版 Clicktale（现已并入 Contentsquare）移动体验分析 SDK，提供会话回放与触控热力图功能。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.clicktale.clicktalesdk.Clicktale
+components:
+  com.clicktale.clicktalesdk.CTJobService: null
+  com.clicktale.clicktalesdk.CTService: null
+  com.clicktale.clicktalesdk.CTWifiReceiver: null
+  com.clicktale.clicktalesdk.detectors.life_cycle.LifecycleInitializer: null
+variants:
+  standard:
+    sources:
+      com.clicktale.library:sdk:
+      - 3.1.1.95
+    allOf:
+    - class:com.clicktale.clicktalesdk.Clicktale
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/clicktale/clicktalesdk/Clicktale;->start(Lcom/clicktale/clicktalesdk/Region;JJ)V

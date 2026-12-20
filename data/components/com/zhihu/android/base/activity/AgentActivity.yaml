@@ -1,0 +1,9 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Proxy activity that forwards onActivityResult outcomes to subscribers over RxBus before
+      finishing.
+    disableEffect: Breaks callers that rely on this proxy activity to deliver activity results via RxBus.
+  zh-CN:
+    description: 代理中转活动，用于在接收到 onActivityResult 后通过 RxBus 分发结果并立即关闭自身。
+    disableEffect: 导致依赖该代理活动通过 RxBus 获取返回结果的调用流程失效。

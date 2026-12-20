@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.bidapp.networks:yandex",
+      "namespace": "io.bidapp.networks.yandex",
+      "declarations": [
+        "class:io.bidapp.networks.yandex.BIDYandexSDK",
+        "instance:Lio/bidapp/networks/yandex/BIDYandexSDK;->initializeSDK(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidapp.networks.yandex.BIDYandexBanner": "7e49bdc8f4e9a34a832145917dac2c3c3d01ec4e5ebeed42a96f770fa76ed1da",
+          "io.bidapp.networks.yandex.BIDYandexInterstitial": "e2b6ff49f2167fe1a5f26254e69cc55c15520be0b0ec513c06a389e752de69aa",
+          "io.bidapp.networks.yandex.BIDYandexRewarded": "14fa0ba78e1070dd5b6987993eb35c4450d0a0bf2741e2e53e3e43b84ca99ffd"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/yandex/BIDYandexBanner;->load$lambda$0(Lio/bidapp/networks/yandex/BIDYandexBanner;Ljava/lang/Object;)V",
+              "Lcom/yandex/mobile/ads/banner/BannerAdView;->loadAd(Lcom/yandex/mobile/ads/common/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/yandex/BIDYandexInterstitial;->load$lambda$0(Lio/bidapp/networks/yandex/BIDYandexInterstitial;Ljava/lang/Object;)V",
+              "Lcom/yandex/mobile/ads/interstitial/InterstitialAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidapp/networks/yandex/BIDYandexRewarded;->load$lambda$0(Lio/bidapp/networks/yandex/BIDYandexRewarded;Ljava/lang/Object;)V",
+              "Lcom/yandex/mobile/ads/rewarded/RewardedAdLoader;->loadAd(Lcom/yandex/mobile/ads/common/AdRequestConfiguration;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.4.0": "460ac0ff1bf94e5c4187060ffbfd4f2e7eb9606b01d4fde22a4c8b31e9a9bce0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+id: com.leanplum.leanplum.location
+name: Leanplum Location
+category: location
+additionalPackages:
+- com.leanplum
+v2RuleId: 60
+components:
+  com.leanplum.ReceiveTransitionsIntentService: null
+variants:
+  standard:
+    sources:
+      com.leanplum:leanplum-location:
+      - 7.8.0
+    allOf:
+    - class:com.leanplum.LocationManagerImplementation

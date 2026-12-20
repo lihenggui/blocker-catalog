@@ -1,0 +1,53 @@
+id: io.customer.android.messaging.push.fcm
+name: Customer.io Push
+category: push-notifications
+icon: icon/customer-io.svg
+website: https://github.com/customerio/customerio-android
+i18n:
+  en:
+    company: Customer.io
+    description: Customer.io Android SDK
+  zh-CN:
+    company: Customer.io
+    description: Customer.io 的 Android SDK
+components:
+  io.customer.messagingpush.CustomerIOCloudMessagingReceiver: null
+  io.customer.messagingpush.CustomerIOFirebaseMessagingService: null
+  io.customer.messagingpush.activity.NotificationClickReceiverActivity: null
+  io.customer.messagingpush.livenotification.LiveNotificationDismissReceiver: null
+variants:
+  init:
+    sources:
+      io.customer.android:messaging-push-fcm:
+      - 4.6.3
+    allOf:
+    - class:io.customer.messagingpush.ModuleMessagingPushFCM
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lio/customer/messagingpush/ModuleMessagingPushFCM;->initialize()V
+  standard:
+    sources:
+      io.customer.android:messaging-push-fcm:
+      - 4.18.0
+      - 4.18.1
+      - 4.18.2
+      - 4.19.0
+      - 4.20.0
+      - 4.20.1
+      - 4.20.2
+      - 4.20.3
+      - 4.20.4
+      - 4.21.0
+      - 4.21.1
+      - 4.22.0
+      - 4.23.0
+      - 4.23.1
+      - 4.23.2
+      - 4.24.0
+      - 4.25.0
+      - 4.25.1
+      - 4.25.2
+      - 4.26.0
+      - 4.6.3
+    allOf:
+    - class:io.customer.messagingpush.ModuleMessagingPushFCM

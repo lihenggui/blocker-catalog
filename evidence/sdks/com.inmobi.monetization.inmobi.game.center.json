@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.monetization:inmobi-game-center",
+      "namespace": "com.inmobi.gamecenter",
+      "declarations": [
+        "class:com.inmobi.gamecenter.model.IGCConfig",
+        "method:Lcom/inmobi/gamecenter/InMobiGameCenter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/inmobi/gamecenter/SdkInitialisationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.inmobi.gamecenter.view.GameContainerActivity",
+        "component:activity:com.inmobi.gamecenter.view.GamePlayActivity",
+        "component:activity:com.inmobi.gamecenter.view.WebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inmobi.gamecenter.c": "5d1bc7c57d5a16647c35b6b03b4459f3cf623abf7e131e70d61635298fffabfa"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/inmobi/gamecenter/c;->a(Lcom/inmobi/gamecenter/p0;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.8.1": "5a1bfbfdcd1140d5909b7e8490ba00fb620ffc00c9eaca093cf8a968943ce323"
+      }
+    }
+  ]
+}

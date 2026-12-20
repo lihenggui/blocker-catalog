@@ -1,0 +1,62 @@
+id: com.appvirality.appviralityui
+name: Appvirality UI
+category: referral-marketing
+website: https://github.com/appvirality/AppVirality-Android-SDK-2.0
+i18n:
+  en:
+    description: Appvirality is a plug and play growth hacking toolkit for mobile Apps
+  zh-CN:
+    description: Appvirality 是一款面向移动应用的即插即用型增长黑客工具包
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.appvirality.AVLaunchBar
+components:
+  com.appvirality.wom.Settings: null
+  com.appvirality.wom.ShowGrowthHack: null
+  com.appvirality.wom.Terms: null
+  com.appvirality.wom.WelcomeScreenActivity: null
+variants:
+  api-ede9963e71:
+    sources:
+      com.appvirality:AppViralityUI:
+      - 2.0.8
+    allOf:
+    - class:com.appvirality.appviralityui.activities.GrowthHackActivity
+  standard:
+    sources:
+      com.appvirality:AppviralityUI:
+      - 1.1.23
+      - 1.1.24
+    allOf:
+    - class:com.appvirality.AppviralityUI
+  standard-1e237206e7:
+    sources:
+      com.appvirality:AppviralityUI:
+      - 1.1.18
+      - 1.1.19
+      - 1.1.20
+      - 1.1.21
+    allOf:
+    - class:com.appvirality.AppviralityUI
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appvirality/android/AppviralityAPI;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/appvirality/android/AppviralityAPI;->init(Landroid/content/Context;Ljava/lang/String;)V
+  standard-9fb49578fd:
+    sources:
+      com.appvirality:AppviralityUI:
+      - 1.1.22
+      - 1.1.25
+      - 1.1.27
+      - 1.1.28
+    allOf:
+    - class:com.appvirality.AppviralityUI
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appvirality/android/AppviralityAPI;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/appvirality/android/AppviralityAPI;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/appvirality/android/AppviralityAPI;->initWithAppKey(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/appvirality/android/AppviralityAPI$InitListner;)V

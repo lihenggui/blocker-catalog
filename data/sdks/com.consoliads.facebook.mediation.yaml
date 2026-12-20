@@ -1,0 +1,35 @@
+id: com.consoliads.facebook.mediation
+name: ConsoliAds Facebook Mediation
+category: ad-mediation
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.facebook.CAFacebookBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.facebook.CAFacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.facebook.CAFacebookRewardedVideo
+variants:
+  standard:
+    sources:
+      com.consoliads:facebook-mediation:
+      - 6.11.0_v13_1.0
+      - v6.11.0-1.1
+      - v6.8.0
+      - v6.8.0-1.0
+      - v6.8.0-1.1
+    allOf:
+    - class:com.consoliads.mediation.facebook.CAFacebook
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/facebook/CAFacebook;->initialize(Landroid/app/Activity;Z)V

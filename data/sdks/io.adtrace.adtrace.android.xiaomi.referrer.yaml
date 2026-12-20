@@ -1,0 +1,26 @@
+id: io.adtrace.adtrace.android.xiaomi.referrer
+name: AdTrace Xiaomi Referrer Plugin
+category: attribution
+icon: icon/adtrace.svg
+website: https://github.com/adtrace/adtrace_sdk_android
+i18n:
+  en:
+    company: AdTrace
+    description: The Xiaomi Referrer plugin for AdTrace SDK Android
+  zh-CN:
+    company: AdTrace
+    description: AdTrace Android SDK 的 Xiaomi Referrer 插件
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.xiaomi.Util
+  - class:io.adtrace.sdk.xiaomi.XiaomiReferrerClient
+variants:
+  standard:
+    sources:
+      io.adtrace:adtrace-android-xiaomi-referrer:
+      - 2.5.0
+      io.adtrace:android-sdk-plugin-xiaomi:
+      - 2.6.1
+    allOf:
+    - class:io.adtrace.sdk.xiaomi.AdTraceXiaomiReferrer

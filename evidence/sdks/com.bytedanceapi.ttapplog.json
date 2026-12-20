@@ -1,0 +1,52 @@
+{
+  "groups": [
+    {
+      "module": "com.bytedanceapi:ttapplog",
+      "namespace": "com.pandora.applog",
+      "declarations": [
+        "class:com.pandora.applog.AppLogEngineManager"
+      ],
+      "behavior": {
+        "classes": {
+          "com.pandora.applog.AppLogEngine": "fd6fc96f17d1e6d6ab06b3df5f6f2c3ca1e8f913976bf6ff775ac772aec5921d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/pandora/applog/AppLogEngine;->onUpload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lcom/bytedance/applog/AppLog;->onEventV3(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.0.3": "e9c4a588eaced676493e71ebb44962e87049428b388bb17aaaea30d58f616dae"
+      }
+    },
+    {
+      "module": "com.bytedanceapi:ttsdk-ttapplog",
+      "namespace": "com.pandora.applog",
+      "declarations": [
+        "class:com.pandora.applog.AppLogEngineManager"
+      ],
+      "behavior": {
+        "classes": {
+          "com.pandora.applog.AppLogEngine": "ccca20fd7e5546f8f5fe17d64f5c29bfbc7983207169f5170bc6cdb7f5711767"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/pandora/applog/AppLogEngine;->onUpload(Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lcom/bytedance/applog/AppLog;->onEventV3(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.17.100.3": "2a7816e1f21dacf44a26743f9cdee04bafd0f0f09039f6526ec35d045437dd7a"
+      }
+    }
+  ]
+}

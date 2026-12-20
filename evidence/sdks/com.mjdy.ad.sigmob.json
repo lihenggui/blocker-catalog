@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "com.mjdy.ad:sigmob",
+      "namespace": "com.sigmob.windad",
+      "declarations": [
+        "class:com.sigmob.windad.WindAds",
+        "instance:Lcom/sigmob/windad/WindAds;->startWithOptions(Landroid/content/Context;Lcom/sigmob/windad/WindAdOptions;)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sigmob.windad.base.WindAdRequestController$5": "c6888f4bf89cfd22c6a32818ef129ee75f3def5c02691eaacb25f012d5f52796",
+          "com.sigmob.windad.rewardedVideo.WindRewardedVideoAd": "be28a0c2eb104de1b0a33439e8a087dbbefd7df125ad8db1ce3e54960f1ce487"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/sigmob/windad/base/WindAdRequestController$5;->run()V",
+              "Lcom/sigmob/windad/base/WindAdAdapter;->loadAd(Landroid/app/Activity;Landroid/view/ViewGroup;Lcom/sigmob/windad/WindAdRequest;Lcom/sigmob/sdk/common/models/ADStrategy;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/sigmob/windad/rewardedVideo/WindRewardedVideoAd;->loadAd()Z",
+              "Lcom/sigmob/windad/rewardedVideo/WindRewardedVideoAd;->a(Lcom/sigmob/windad/rewardedVideo/WindRewardAdRequest;)Z",
+              "Lcom/sigmob/windad/base/WindAdRequestController;->loadAd(Lcom/sigmob/windad/WindAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.4.0": "ea648fbfd40fdb56a9bf2749e7c0299ea9afcb1b73439563e8a7ad269b40a81b"
+      }
+    }
+  ]
+}

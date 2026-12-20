@@ -1,0 +1,26 @@
+id: com.hyperwallet.android.insight.sdk
+name: Hyperwallet Insight
+category: analytics
+website: https://github.com/hyperwallet/hyperwallet-android-insight
+i18n:
+  en:
+    company: Hyperwallet
+    description: Hyperwallet (PayPal) Insight SDK collecting device and behavioral signals for payout
+      risk and fraud assessment.
+  zh-CN:
+    company: Hyperwallet
+    description: PayPal 旗下 Hyperwallet Insight SDK，用于采集设备与行为信号以支持跨境打款风险评估。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.hyperwallet.android.insight.Insight
+variants:
+  standard:
+    sources:
+      com.hyperwallet.android:insight-sdk:
+      - 1.0.0-beta02
+    allOf:
+    - class:com.hyperwallet.android.insight.Insight
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hyperwallet/android/insight/Insight;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

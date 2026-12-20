@@ -1,0 +1,57 @@
+id: br.com.flowsense.sdk
+name: Flowsense SDK
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.flowsense.flowsensesdk.InAppEvent.InAppEvent
+v2RuleId: 415
+components:
+  com.flowsense.flowsensesdk.DailyJobs.AliveAlarmIntent: null
+  com.flowsense.flowsensesdk.DailyJobs.AliveIntent: null
+  com.flowsense.flowsensesdk.DailyJobs.AliveScheduler: null
+  com.flowsense.flowsensesdk.LocationService.CheckInAlarmIntent: null
+  com.flowsense.flowsensesdk.LocationService.CheckInJobIntent: null
+  com.flowsense.flowsensesdk.LocationService.CheckInScheduler: null
+  com.flowsense.flowsensesdk.LocationService.GeofenceBroadcastReceiver: null
+  com.flowsense.flowsensesdk.LocationService.GeofenceIntent: null
+  com.flowsense.flowsensesdk.LocationService.GetGeofencesJobIntent: null
+  com.flowsense.flowsensesdk.LocationService.GetInstantLocation: null
+  com.flowsense.flowsensesdk.LocationService.JobIntent: null
+  com.flowsense.flowsensesdk.LocationService.JobSchedulerService: null
+  com.flowsense.flowsensesdk.LocationService.LocationIntent: null
+  com.flowsense.flowsensesdk.PushNotification.CarrousselClick: null
+  com.flowsense.flowsensesdk.PushNotification.FCM.FSFirebaseService: null
+  com.flowsense.flowsensesdk.PushNotification.IntermediateActivity: null
+  com.flowsense.flowsensesdk.Receivers.AppUpgradeReceiver: null
+  com.flowsense.flowsensesdk.Receivers.BootCompletedReceiver: null
+  com.flowsense.flowsensesdk.Receivers.ConnectedToWifiReceiver: null
+  com.flowsense.flowsensesdk.Receivers.NotificationDismissed: null
+variants:
+  standard:
+    sources:
+      br.com.flowsense:sdk:
+      - 5.0.0.6
+      - 5.0.1
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+      - 5.0.5
+      - 5.0.6
+      - 5.0.7
+      - 5.0.8
+      - 5.0.9
+      - 5.1.0
+      - 5.1.1
+      - 5.2.0
+    allOf:
+    - class:com.flowsense.flowsensesdk.FlowsenseSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/app/Application;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/flowsense/flowsensesdk/FlowsenseSDK;->init(Ljava/lang/String;ZLandroid/content/Context;)V

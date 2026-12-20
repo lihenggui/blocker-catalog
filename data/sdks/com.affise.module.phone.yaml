@@ -1,0 +1,22 @@
+id: com.affise.module.phone
+name: Affise Phone Attribution Module
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library Phone Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库电话模块
+variants:
+  standard:
+    sources:
+      com.affise:module-phone:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.phone.parameters.IspNameProvider
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/phone/PhoneModule;->start()V

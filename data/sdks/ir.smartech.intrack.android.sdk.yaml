@@ -1,0 +1,57 @@
+id: ir.smartech.intrack.android.sdk
+name: Netcore Smartech InTrack SDK
+category: analytics
+website: https://intrack.ir
+i18n:
+  en:
+    company: Smartech
+    description: InTrack Android SDK
+  zh-CN:
+    company: Smartech
+    description: 适用于 Android 的 InTrack SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ir.intrack.android.sdk.EventQueue
+- kind: behavior-analytics
+  allOf:
+  - class:sdk.main.core.EventQueue
+additionalPackages:
+- sdk.main.core
+- sdk.main.core.pushmessaging
+components:
+  ir.intrack.android.sdk.InTrackPushTrampolineActivity: null
+  sdk.main.core.PushTrampolineActivity: null
+  sdk.main.core.pushmessaging.DismissNotificationReceiver: null
+  sdk.main.core.pushmessaging.TimerNotificationService: null
+variants:
+  api-cf4a680ed4:
+    sources:
+      ir.smartech.intrack:android-sdk:
+      - 1.2.5
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+    allOf:
+    - class:ir.intrack.android.sdk.InTrack
+    initialization:
+    - route: explicit
+      entryPoint: method:Lir/intrack/android/sdk/InTrack;->init(Lir/intrack/android/sdk/InTrackConfig;)V
+  standard:
+    sources:
+      ir.smartech.intrack:android-sdk:
+      - 2.6.3
+      - 2.6.4
+      - 2.6.5
+      - 2.6.6
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+      - 3.0.5
+      - 3.0.6
+      - 3.1.1
+    allOf:
+    - class:ir.intrack.android.sdk.InTrack
+    initialization:
+    - route: explicit
+      entryPoint: method:Lsdk/main/core/CoreProxy;->init(Lsdk/main/core/Config;)V

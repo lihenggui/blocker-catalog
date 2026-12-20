@@ -1,0 +1,129 @@
+{
+  "groups": [
+    {
+      "module": "com.mopub:mopub-sdk-base",
+      "namespace": "com.mopub.mobileads.base",
+      "declarations": [
+        "class:com.mopub.mobileads.MoPubView",
+        "method:Lcom/mopub/common/MoPub;->initializeSdk(Landroid/content/Context;Lcom/mopub/common/SdkConfiguration;Lcom/mopub/common/SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.mopub.common.MoPubBrowser",
+        "component:activity:com.mopub.common.privacy.ConsentDialogActivity",
+        "component:activity:com.mopub.mobileads.MraidVideoPlayerActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.CustomEventBannerAdapter": null,
+          "com.mopub.mobileads.CustomEventInterstitialAdapter": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "5.15.0": "fc2fe849d1cc0b69e8dde0431b16688bb335cc5527667cacddfe60c620f2c675"
+      }
+    },
+    {
+      "module": "com.mopub:mopub-sdk-fullscreen",
+      "namespace": "com.mopub.mobileads.interstitial",
+      "declarations": [
+        "class:com.mopub.mobileads.MoPubInterstitial"
+      ],
+      "components": [
+        "component:activity:com.mopub.mobileads.MoPubFullscreenActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.CustomEventBannerAdapter": null,
+          "com.mopub.mobileads.CustomEventInterstitialAdapter": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "5.18.0": "23b2cb52320bbd055a5c32c2bf0c85196e3cf06e85f42432107d94a62e38903d"
+      }
+    },
+    {
+      "module": "com.mopub:mopub-sdk-interstitial",
+      "namespace": "com.mopub.mobileads.interstitial",
+      "declarations": [
+        "class:com.mopub.mobileads.MoPubInterstitial"
+      ],
+      "components": [
+        "component:activity:com.mopub.mobileads.MoPubActivity",
+        "component:activity:com.mopub.mobileads.MraidActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.CustomEventBannerAdapter": null,
+          "com.mopub.mobileads.CustomEventInterstitialAdapter": "79c1f983c1aba081d6841865c4ff40418f02f1deafac811ec1e250100034daab"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/CustomEventInterstitialAdapter;->loadInterstitial()V",
+              "Lcom/mopub/mobileads/CustomEventInterstitial;->loadInterstitial(Landroid/content/Context;Lcom/mopub/mobileads/CustomEventInterstitial$CustomEventInterstitialListener;Ljava/util/Map;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.12.0": "365840c04e037cd23d186745371f747884a3375dcd7c7459f5d97e8b11209bf6"
+      }
+    },
+    {
+      "module": "com.mopub:mopub-sdk-rewardedvideo",
+      "namespace": "com.mopub.mobileads.rewarded_video",
+      "declarations": [
+        "class:com.mopub.mobileads.MoPubRewardedVideo"
+      ],
+      "components": [
+        "component:activity:com.mopub.mobileads.RewardedMraidActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.CustomEventBannerAdapter": null,
+          "com.mopub.mobileads.CustomEventInterstitialAdapter": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "5.12.0": "58819706dab6d398f345d1437522f774ab3ea3ae306e240004888eb4d40e90f6"
+      }
+    },
+    {
+      "module": "com.robbypond:mopub-android-sdk",
+      "namespace": "com.mopub.mobileads",
+      "declarations": [
+        "class:com.mopub.mobileads.MoPubView",
+        "method:Lcom/mopub/common/MoPub;->initializeRewardedVideo(Landroid/app/Activity;[Lcom/mopub/common/MediationSettings;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mopub.mobileads.CustomEventBannerAdapter": "ddec0c8b6df1a611c8f2a2e730ad976c2fd468988da978d52b2d2c5300df9498",
+          "com.mopub.mobileads.CustomEventInterstitialAdapter": "288444fc2d1fbb60a3a0b589811ff08b81e365ddbb0c3769aa915014e697c711"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/CustomEventBannerAdapter;->loadAd()V",
+              "Lcom/mopub/mobileads/CustomEventBanner;->loadBanner(Landroid/content/Context;Lcom/mopub/mobileads/CustomEventBanner$CustomEventBannerListener;Ljava/util/Map;Ljava/util/Map;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/mopub/mobileads/CustomEventInterstitialAdapter;->loadInterstitial()V",
+              "Lcom/mopub/mobileads/CustomEventInterstitial;->loadInterstitial(Landroid/content/Context;Lcom/mopub/mobileads/CustomEventInterstitial$CustomEventInterstitialListener;Ljava/util/Map;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.9.0": "ca8ff74b35ace14cedb0bbff9c7be5e336532818feec0eee938564d3e9b9591c"
+      }
+    }
+  ]
+}

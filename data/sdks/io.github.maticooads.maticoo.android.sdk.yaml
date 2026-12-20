@@ -1,0 +1,79 @@
+id: io.github.maticooads.maticoo.android.sdk
+name: Maticoo Ads
+category: advertising
+website: https://github.com/maticooads/maticooads-android-sdk
+i18n:
+  en:
+    company: zMaticoo
+    description: zMaticoo programmatic mobile advertising and app monetization SDK for Android.
+  zh-CN:
+    company: zMaticoo
+    description: zMaticoo Android 程序化移动广告与应用变现 SDK。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.maticoo.sdk.ad.banner.BannerAd
+- kind: ad-serving
+  allOf:
+  - class:com.maticoo.sdk.ad.interstitial.InterstitialAd
+- kind: ad-serving
+  allOf:
+  - class:com.maticoo.sdk.ad.nativead.AdLoader
+additionalPackages:
+- com.maticoo.sdk.ad.banner
+- com.maticoo.sdk.ad.interstitial
+- com.maticoo.sdk.core
+components:
+  com.maticoo.sdk.core.MaticooProvider: null
+  com.maticoo.sdk.core.imp.interact.InteractAdActivity: null
+  com.maticoo.sdk.core.imp.interstitial.InterstitialAdActivity: null
+  com.maticoo.sdk.core.imp.interstitial.InterstitialMActivity: null
+  com.maticoo.sdk.core.imp.splash.SplashAdActivity: null
+  com.maticoo.sdk.core.imp.video.VideoAdActivity2: null
+  com.zmaticoo.sdk.base.common.MaticooBrowser: null
+  com.zmaticoo.sdk.base.common.MaticooInnerActivity: null
+  com.zmaticoo.sdk.flow.components.AdActivity: null
+variants:
+  standard:
+    sources:
+      io.github.maticooads:maticoo-android-sdk:
+      - 1.8.5.1
+    allOf:
+    - class:com.maticoo.sdk.core.MaticooManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/maticoo/sdk/core/MaticooManager;->init(Landroid/app/Activity;Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/maticoo/sdk/core/MaticooAds;->init(Landroid/app/Activity;Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/maticoo/sdk/core/MaticooAds;->init(Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V
+  zmaticoo:
+    sources:
+      io.github.maticooads:maticoo-android-sdk:
+      - 2.0.1.3
+      - 2.0.1.4
+      - 2.0.2.0
+      - 2.0.2.1
+      - 2.0.2.2
+      - 2.0.2.3
+      - 2.0.2.4
+      - 2.0.2.5
+      - 2.0.3.0
+      - 2.0.3.1
+      - 2.0.4.0
+      - 2.0.4.1
+      - 2.0.4.2
+      - 2.0.4.3
+      - 2.0.4.5
+      - 2.0.5.0
+      - 2.0.5.1
+      - 2.0.6.0
+      - 2.0.7.0
+      - 2.0.7.1
+    allOf:
+    - class:com.zmaticoo.sdk.base.common.MaticooSDKManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/maticoo/sdk/core/MaticooAds;->init(Landroid/app/Activity;Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/maticoo/sdk/core/MaticooAds;->init(Lcom/maticoo/sdk/InitConfiguration;Lcom/maticoo/sdk/core/InitCallback;)V

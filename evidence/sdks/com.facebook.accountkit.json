@@ -1,0 +1,464 @@
+{
+  "groups": [
+    {
+      "module": "com.facebook.android:account-kit-sdk",
+      "namespace": "com.facebook.accountkit",
+      "declarations": [
+        "class:com.facebook.accountkit.AccountKit",
+        "class:com.facebook.accountkit.LoginModel",
+        "class:com.facebook.accountkit.internal.AccountKitInitProvider",
+        "class:com.facebook.accountkit.ui.LoginFlowManager",
+        "component:provider:com.facebook.accountkit.internal.AccountKitInitProvider",
+        "method:Lcom/facebook/accountkit/AccountKit;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.facebook.accountkit.ui.AccountKitActivity",
+        "component:activity:com.facebook.accountkit.ui.AccountKitEmailRedirectActivity",
+        "component:provider:com.facebook.accountkit.internal.AccountKitInitProvider"
+      ],
+      "versions": {
+        "4.22.1": "fa867468a0c43578147e5d1a4b16fa5d6188b9732efdb0583f223cd71f363b53",
+        "4.23.0": "e760e27b24421290187afe75d11ade92c6ccd951859519f6d2c075f72864cbf3",
+        "4.24.0": "5556cf453aeb9139ee5735412d03dba2813c206bbc5c4539e13f46416e45f360",
+        "4.25.0": "a8c7c2ed5ee5971ca02cea66772b5904a48c44fa61384c9f00dc37e64cbc052d",
+        "4.26.0": "15953afcc57e241fce87015432369ad2c4eda2a509e3a0f26980a444c1722dc8",
+        "4.27.0": "4a2ca77d45b2cdb745d4c3fb9fbd973093692fd1c23e2b7f706642e0a58d1f43",
+        "4.28.0": "87bb31274cb41e53ca1b81285f0a24503c35a2e3dfea39eed1e5f055eeddae0b",
+        "4.29.0": "d3021683c3e80b16cec905a41649ec5f7c0b6122ff849e45362a80bf361a033b",
+        "4.30.0": "74ceb16005ca3014840d9ef5e13e301e05dac865647621fef0b46756335e7c52",
+        "4.31.0": "65ed5ddba6beebec7abcd85d923f893c914a1af0827599add77595bba6e721c5",
+        "4.32.0": "01783f05deb994616858cba2c5a2c7194666edb15e09a89b285dbc068efcffc8",
+        "4.33.0": "1cf7efe357e5da1b929ca4c7305dc4cb599f08428c883407fe49d245eaf56978",
+        "4.34.0": "5e487721963d5be880b97cfa742ab51c40dd04599804df7027e1a57800d51f5e",
+        "4.35.0": "6941a8dc6a5ee862877e49f082568f17d02cad682a64e4bd9e0b49ce2cec9650",
+        "4.36.0": "05d8903cd9411d70b62f6c483ad0d8dd892e2453e23b3a5c773024be41b4f2d5",
+        "4.37.0": "501c7926f89de5971d1e2555559754ba7cd3d6f1c08687e802e88ed45839ada9",
+        "4.39.0": "f973998487b5b6bc1fa877ba40d49893918d140240b817f64c3012c7ac660f2d",
+        "5.0.0": "e4c9b205191ed9c2e43b1b6b72ccaad13a8630e94484813957ef1258967641cb",
+        "5.2.0": "1db09405c7af96ee6bdc1537d808688f49ef046f2654cc8cdd930e6b1afe1679",
+        "5.4.0": "af3aadb8f764d88525e7b4ff24893624111d1286cf7c34e08ec9d949ecfcb343"
+      },
+      "behaviorByVersion": {
+        "4.22.1": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "8c5f8990a98ed5454de08211ba935933fbb05058131cd9440121c1fbd4a87511"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.23.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "8c5f8990a98ed5454de08211ba935933fbb05058131cd9440121c1fbd4a87511"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.24.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "8c5f8990a98ed5454de08211ba935933fbb05058131cd9440121c1fbd4a87511"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.25.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "3ec3cc5408f0f2aaee23a8d178586472f8ab1567224df1c40a4f7d8edc4665ca"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.26.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "3ec3cc5408f0f2aaee23a8d178586472f8ab1567224df1c40a4f7d8edc4665ca"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.27.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "23e9dec8e7054070d0ae913162de4c7f622a77713b1194f68c5e9ab858d531be"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.28.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "209ff12622f8988194e242a5e6f82bda80b11712a622c040c1f8dd5c8e363df6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.29.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "209ff12622f8988194e242a5e6f82bda80b11712a622c040c1f8dd5c8e363df6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.30.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.31.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "81ae3abbb9db17d03b4580e5512d1a45ce0443bf8f6ac46beff00f179444e6c1",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.32.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.33.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.34.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.35.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.36.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.37.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "5b122be6534a606ec5d4642805de118bfa6b06982fe5e3adec24906fc02d0b34"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "4.39.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": "3d74ec60f24977f54b795b512737fae44bcd818a8fca7fdb7c5072b9c8f34b3e",
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "2e787f4481c3176509dcf921ecaf5472058c9531514d68c1bd4f4cbd64e8714c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->persistEvents(Landroid/content/Context;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsState;)V",
+                "Lcom/facebook/accountkit/internal/AppEventsLogger$PersistedEvents;->addEvents(Lcom/facebook/accountkit/internal/AppEventsLogger$SessionEventsStateKey;Ljava/util/List;)V"
+              ]
+            },
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "5.0.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": null,
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "50dabc422e49670100f532133a533890df5546fc7110f9fdf92ab1a4e135a015"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "5.2.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": null,
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "50dabc422e49670100f532133a533890df5546fc7110f9fdf92ab1a4e135a015"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        },
+        "5.4.0": {
+          "classes": {
+            "com.facebook.accountkit.internal.AppEventsLogger$PersistedEvents": null,
+            "com.facebook.accountkit.ui.ConfirmationCodeContentController": "50dabc422e49670100f532133a533890df5546fc7110f9fdf92ab1a4e135a015"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/facebook/accountkit/ui/ConfirmationCodeContentController;->logImpression()V",
+                "Lcom/facebook/accountkit/internal/AccountKitController$Logger;->logUIConfirmationCodeShown(Z)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

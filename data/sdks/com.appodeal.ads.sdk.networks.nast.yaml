@@ -1,0 +1,26 @@
+id: com.appodeal.ads.sdk.networks.nast
+name: Appodeal NAST Adapter
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Nast network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: Appodeal SDK 聚合的 Nast 广告网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.nast.native_ad.b
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:nast:
+      - 3.0.1.0
+    allOf:
+    - class:com.appodeal.ads.adapters.nast.NASTNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/nast/NASTNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

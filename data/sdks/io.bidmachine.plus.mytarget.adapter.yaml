@@ -1,0 +1,32 @@
+id: io.bidmachine.plus.mytarget.adapter
+name: MyTarget adapter
+category: advertising-mediation
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Mediation adapter connecting BidMachine mediation with myTarget.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 聚合广告适配器，用于将 BidMachine 聚合平台对接至 myTarget。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.plus.adapters.mytarget.c
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.plus.adapters.mytarget.e
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.plus.adapters.mytarget.f
+variants:
+  standard:
+    sources:
+      io.bidmachine.plus:mytarget-adapter:
+      - 5.52.5.0
+    allOf:
+    - class:io.bidmachine.plus.adapters.mytarget.MyTargetAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/plus/adapters/mytarget/MyTargetAdapter;->init(Lio/bidmachine/plus/adapters/mytarget/o;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

@@ -1,0 +1,53 @@
+id: cloud.ez.push.sdk
+name: EZPush
+category: push-notifications
+website: https://ez-push.cloud
+i18n:
+  en:
+    company: addmore mobile GmbH
+    description: EZPush Android SDK by addmore mobile GmbH for receiving targeted push notifications.
+  zh-CN:
+    company: addmore mobile GmbH
+    description: addmore mobile GmbH 推出的 EZPush Android SDK，用于接收定向推送通知。
+components:
+  cloud.ezpush.android.EzPushReceivePushService: null
+  cloud.ezpush.android.NotificationsEventReceiver: null
+  cloud.ezpush.android.activity.PairingDeviceActivity: null
+  cloud.ezpush.android.activity.TrampolineActivity: null
+variants:
+  init:
+    sources:
+      cloud.ez-push:sdk:
+      - 4.5.4
+    allOf:
+    - class:cloud.ezpush.android.EZPush
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/ezpush/android/EZPush;->configure(Landroid/app/Application;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcloud/ezpush/android/EZPush;->init(Landroid/app/Application;)V
+  standard:
+    sources:
+      cloud.ez-push:sdk:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+      - 3.1.0
+      - 3.1.1
+      - 4.0.0
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.0.4
+      - 4.0.5
+      - 4.1.0
+      - 4.2.0
+      - 4.3.0
+      - 4.4.0
+      - 4.5.1
+      - 4.5.2
+      - 4.5.3
+      - 4.5.4
+    allOf:
+    - class:cloud.ezpush.android.EZPush

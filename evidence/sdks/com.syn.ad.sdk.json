@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.syn.ad:sdk",
+      "namespace": "com.syn.ad.sdk",
+      "declarations": [
+        "class:com.syn.ad.sdk.FBirdAd",
+        "instance:Lcom/syn/ad/sdk/adapter/FbirdInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Lcom/anythink/core/api/MediationInitCallback;)V",
+        "instance:Lcom/syn/ad/sdk/custom/FBCustomInit;->initializeADN(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/mediation/custom/MediationCustomInitConfig;Ljava/util/Map;)V",
+        "method:Lcom/syn/ad/sdk/FBirdAd;->initSdkConfig(Landroid/content/Context;Ljava/lang/String;Lcom/syn/ad/sdk/model/FBirdSdkConfig;)V"
+      ],
+      "components": [
+        "component:activity:com.syn.ad.sdk.activity.FBirdInterstitialActivity",
+        "component:activity:com.syn.ad.sdk.activity.FBirdRewardActivity",
+        "component:provider:com.syn.ad.sdk.provider.FBirdFileProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.syn.ad.sdk.FBirdAd": "2ec7a62d6bbfc92153dc95b9c0a1e4b4559c8deefd0cf27a619d03043f9df867",
+          "com.syn.ad.sdk.adapter.FBirdInterstitialAdapter": "f8a26a8d0932a9686a9844d3531b6c26f2fa782938654db8425de64e135606d7",
+          "com.syn.ad.sdk.c": "de949d20e5dfec6dacc8a16fe08b0793b0ef16ae8a05a2c3d90d5639f0ad9cf1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/syn/ad/sdk/adapter/FBirdInterstitialAdapter;->loadAd(Landroid/content/Context;Ljava/lang/String;)V",
+              "Lcom/syn/ad/sdk/FBirdAd;->loadAd(Lcom/syn/ad/sdk/model/FBirdAdConfig;Lcom/syn/ad/sdk/listener/FBirdAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/syn/ad/sdk/FBirdAd;->loadAd(Lcom/syn/ad/sdk/model/FBirdAdConfig;Lcom/syn/ad/sdk/listener/FBirdAdLoadListener;)V",
+              "Lcom/syn/ad/sdk/c;->a(Lcom/syn/ad/sdk/model/FBirdAdConfig;Lcom/syn/ad/sdk/listener/FBirdAdLoadListener;)V",
+              "Lcom/syn/ad/sdk/A;->a(Ljava/lang/String;ILjava/util/Map;Lcom/syn/ad/sdk/s;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.0": "e7051c5b68247cea8e0e2a5a29396996fcd437c4f04a9a8de2e7b11e28549154"
+      }
+    }
+  ]
+}

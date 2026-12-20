@@ -1,0 +1,32 @@
+id: cn.com.analysys.analysys.push
+name: Analysys Push
+category: push-notifications
+website: https://github.com/analysys/ans-android-sdk
+i18n:
+  en:
+    company: Analysys
+    description: Analysys Argo push analytics module for tracking push notification impressions, clicks,
+      and conversions.
+  zh-CN:
+    company: 易观
+    description: 易观方舟推送统计模块，用于追踪推送通知的展示、点击与转化数据。
+variants:
+  initialized:
+    sources:
+      cn.com.analysys:analysys-push:
+      - 4.5.18
+    allOf:
+    - class:com.analysys.push.PushAgent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/analysys/push/PushAgent;->enablePush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      cn.com.analysys:analysys-push:
+      - 4.5.18
+      cn.com.analysys:analysys-push-easytouch:
+      - 4.4.4
+      cn.com.analysys:analysys_push:
+      - 4.3.8
+    allOf:
+    - class:com.analysys.push.PushAgent

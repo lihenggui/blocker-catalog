@@ -1,0 +1,11 @@
+id: io.appmetrica.analytics.analytics.ndk.crashes
+name: AppMetrica NDK Crashes
+category: crash-reporting
+v2RuleId: 161
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics-ndk-crashes:
+      - 3.0.0
+    allOf:
+    - class:io.appmetrica.analytics.ndkcrashes.jni.core.AppMetricaCrashpadConfig

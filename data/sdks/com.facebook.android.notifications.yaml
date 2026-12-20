@@ -1,0 +1,13 @@
+id: com.facebook.android.notifications
+name: Facebook Notifications
+category: notifications
+v2RuleId: 97
+components:
+  com.facebook.notifications.internal.activity.CardActivity: null
+variants:
+  standard:
+    sources:
+      com.facebook.android:notifications:
+      - 1.0.2
+    allOf:
+    - class:com.facebook.notifications.NotificationsManager

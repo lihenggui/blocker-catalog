@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "io.github.GameDevTurbo:admob-adapter",
+      "namespace": "com.eyu.opensdk.ad.mediation.admob",
+      "declarations": [
+        "class:com.eyu.opensdk.ad.mediation.admob.EyuSdkInitializer",
+        "instance:Lcom/eyu/opensdk/ad/mediation/admob/EyuSdkInitializer;->onSdkInit(Landroid/app/Activity;Lcom/eyu/opensdk/ad/base/model/PlatformParameters;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.eyu.opensdk.ad.mediation.admob.EyuBannerAdAdapter": "35dfcca45d0678340ca12d6f2c85817f73bde60f9c5d7eb98884b894d31be7a5",
+          "com.eyu.opensdk.ad.mediation.admob.EyuNativeAdAdapter": "f1fb218891c4e5bfe382446f500c2ea69e0a1d0844647b2e5de69205020e4041"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/admob/EyuBannerAdAdapter;->loadAdInternal()V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/admob/EyuNativeAdAdapter;->loadAdInternal()V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "22.4.0.31": "e26528030f6e5ceeb8074015113a2f8f88e029a9ffcaefbff2bbf223ce43eacd"
+      }
+    }
+  ]
+}

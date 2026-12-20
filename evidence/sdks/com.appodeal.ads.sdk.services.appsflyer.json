@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.services:appsflyer",
+      "namespace": "com.appodeal.ads.services.appsflyer",
+      "declarations": [
+        "class:com.appodeal.ads.services.appsflyer.AppsflyerService",
+        "instance:Lcom/appodeal/ads/services/appsflyer/AppsflyerService;->a(Landroid/content/Context;Lcom/appsflyer/AppsFlyerLib;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "versions": {
+        "3.0.1.0": "ff162599188e9118b8fb976e9281e646cdfbba68abccb6dc3c121737925deece",
+        "3.0.1.1": "59c740283a9779531c53ab9f06b3652667a1403235c5d45c7b64f53f3375d718"
+      },
+      "behaviorByVersion": {
+        "3.0.1.0": {
+          "classes": {
+            "com.appodeal.ads.services.appsflyer.AppsflyerService": "e26edc9a6b4b0229e29aef5cd520888ddf44ae91376c17b487f118b8ac388bd2"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/appodeal/ads/services/appsflyer/AppsflyerService;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1.1": {
+          "classes": {
+            "com.appodeal.ads.services.appsflyer.AppsflyerService": "7350ed64d879de1e5bf131e8cc21cc8fe1db94c84d390ef3d7f4730a33d7dd5e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/appodeal/ads/services/appsflyer/AppsflyerService;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/appsflyer/AppsFlyerLib;->logEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

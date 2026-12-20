@@ -1,0 +1,50 @@
+{
+  "groups": [
+    {
+      "module": "com.flurry.android:analytics",
+      "namespace": "com.flurry.android.analytics.sdk",
+      "declarations": [
+        "class:com.flurry.android.FlurryAgent",
+        "class:com.flurry.android.agent.FlurryContentProvider",
+        "component:provider:com.flurry.android.agent.FlurryContentProvider",
+        "instance:Lcom/flurry/android/FlurryAgent$Builder;->build(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:provider:com.flurry.android.agent.FlurryContentProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flurry.android.FlurryAgent": "a4ae008556e3c2eed3cfc61bbd91366c9a04f8ef3c71a75c5b814aadf2102787",
+          "com.flurry.android.FlurryAgent$UserProperties": "d66821151af676344301ab261838137921afbe418f0faf7f8394233411e0d06f",
+          "com.flurry.android.FlurryInstallReceiver": "c995643553fb26c43e5a6ffa721f58ff2047f54a8ed6e9d5bb5324c3b134c103"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/flurry/android/FlurryInstallReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+              "Lcom/flurry/sdk/bt;->a(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/flurry/android/FlurryAgent$UserProperties;->set(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lcom/flurry/sdk/a;->runAsync(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/flurry/android/FlurryAgent;->logEvent(Ljava/lang/String;)Lcom/flurry/android/FlurryEventRecordStatus;",
+              "Lcom/flurry/sdk/a;->a(Ljava/lang/String;Ljava/util/Map;ZZLjava/lang/String;)Lcom/flurry/android/FlurryEventRecordStatus;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "14.4.0": "bd546d0fd6ded82426074de1539038997bd6af317aab97776a9aab9eef76d031"
+      }
+    }
+  ]
+}

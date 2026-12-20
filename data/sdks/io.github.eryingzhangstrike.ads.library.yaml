@@ -1,0 +1,26 @@
+id: io.github.eryingzhangstrike.ads.library
+name: Dudu Ads SDK
+category: advertising
+website: https://github.com/eryingzhangstrike/AdsLibrary
+i18n:
+  en:
+    description: This is Dudu Ads Library
+  zh-CN:
+    description: Dudu 广告库
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.dudu.ads.lib.AdsManager
+  - class:com.dudu.ads.lib.data.DataManager
+components:
+  com.dudu.ads.lib.activity.BaseWebActivity: null
+variants:
+  standard:
+    sources:
+      io.github.eryingzhangstrike:Ads-library:
+      - 0.9.2
+    allOf:
+    - class:com.dudu.ads.lib.AdsManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/dudu/ads/lib/AdsManager;->init(Landroid/content/Context;Ljava/lang/String;)Lcom/dudu/ads/lib/AdsManager;

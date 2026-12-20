@@ -1,0 +1,32 @@
+id: com.unity3d.ads.mediation.mytarget.adapter
+name: IronSource MyTarget Adapter
+category: ad-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Mytarget adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 版 Unity LevelPlay 的 Mytarget 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.mytarget.MyTargetAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:mytarget-adapter:
+      - 4.3.0
+    allOf:
+    - class:com.ironsource.adapters.mytarget.MyTargetAdapter
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

@@ -1,0 +1,81 @@
+id: io.github.gamepubcorp.pubsdk
+name: Gamepub SDK
+category: gaming
+website: https://docs.igamepub.co.kr/gamepub-sdk-guide/unity-sdk
+i18n:
+  en:
+    description: The GamePub SDK for Android provides a modern way of implementing open APIs.
+  zh-CN:
+    description: GamePub Android SDK 提供了一种现代化的开放 API 实现方式。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.github.gamepubcorp.http.PubHttpClient
+components:
+  io.github.gamepubcorp.auth.AppleLoginActivity: null
+  io.github.gamepubcorp.auth.AppleLoginWithCustomTabsActivity: null
+  io.github.gamepubcorp.auth.FacebookLoginActivity: null
+  io.github.gamepubcorp.auth.GoogleLoginActivity: null
+  io.github.gamepubcorp.auth.GuestLoginActivity: null
+  io.github.gamepubcorp.custom_tabs.CustomWebViewActivity: null
+  io.github.gamepubcorp.messaging.PubMessagingService: null
+  io.github.gamepubcorp.ui.CustomWebViewActivity: null
+  io.github.gamepubcorp.webview.CustomWebViewActivity: null
+variants:
+  standard:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 2.1.2
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+  standard-40dbdfddae:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 1.1.25
+      - 1.1.26
+      - 1.1.27
+      - 1.1.28
+      - 1.1.29
+      - 1.1.30
+      - 1.1.31
+      - 1.2.1
+      - 1.2.2
+      - 1.3.1
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5-test
+      - 2.1.6
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Lio/github/gamepubcorp/PubCallback;)V
+  standard-965618fa75:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 2.1.8
+      - 2.1.9
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Landroid/content/Context;Lio/github/gamepubcorp/utils/PubCallback;)V
+  standard-9ee35ebfe4:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 2.1.7
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Lio/github/gamepubcorp/utils/PubCallback;)V
+  standard-fa23493cb8:
+    sources:
+      io.github.gamepubcorp:pubsdk:
+      - 2.1.10
+      - 2.1.11
+    allOf:
+    - class:io.github.gamepubcorp.auth.AppleLoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/gamepubcorp/api/PubApiClientImpl;->setupSDK(Lio/github/gamepubcorp/api/model/PubCallback;)V

@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "cn.thinkingdata.android:ThinkingAnalyticsRuntime",
+      "namespace": "cn.thinkingdata.android.runtime",
+      "declarations": [
+        "class:cn.thinkingdata.android.runtime.TDFragmentAspect"
+      ],
+      "behavior": {
+        "classes": {
+          "cn.thinkingdata.android.runtime.TDTrackEventAspect": "6a530e7612d9912396f85f64353712590d08810af4438fd231d496f26964a4db"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcn/thinkingdata/android/runtime/TDTrackEventAspect;->trackEvent(Lorg/aspectj/lang/JoinPoint;)V",
+              "Lcn/thinkingdata/android/runtime/AopUtils;->sendTrackEventToSDK(Ljava/lang/String;[Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "24b609145a78a802c6976bbb6966cec47adfc58987f18846fa7c6e2dfe15ab7b"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "cn.jiguang.sdk.ad.adapter:tianmu",
+      "namespace": "cn.jiguang.jgssp.adapter.tianmu",
+      "declarations": [
+        "class:cn.jiguang.jgssp.adapter.tianmu.BannerAdLoader",
+        "instance:Lcn/jiguang/jgssp/adapter/tianmu/ADSuyiIniter;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcn/jiguang/jgssp/config/ADJgInitConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "cn.jiguang.jgssp.adapter.tianmu.BannerAdLoader": "26502c165a4eb2974ccdc86b4e5b3d3a2874aacb52f7860cf993fbc709b161d0",
+          "cn.jiguang.jgssp.adapter.tianmu.InterstitialAdLoader": "b7182e7c862f60a833e0035483a135daa124f6676cd223699a2e18c6aa159f90",
+          "cn.jiguang.jgssp.adapter.tianmu.NativeAdLoader": "bed22bde295a59d11ccb04998d9dd0864b5612d830f2456b97dcac3a8ebc94b0"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcn/jiguang/jgssp/adapter/tianmu/BannerAdLoader;->adapterLoadAd(Landroid/content/Context;Ljava/lang/String;Lcn/jiguang/jgssp/ad/adapter/bean/ADExtraData;)V",
+              "Lcom/tianmu/ad/BannerAd;->loadAd(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcn/jiguang/jgssp/adapter/tianmu/InterstitialAdLoader;->adapterLoadAd(Landroid/content/Context;Ljava/lang/String;Lcn/jiguang/jgssp/ad/adapter/bean/ADExtraData;)V",
+              "Lcom/tianmu/ad/InterstitialAd;->loadAd(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcn/jiguang/jgssp/adapter/tianmu/NativeAdLoader;->adapterLoadNativeAd(Landroid/content/Context;Ljava/lang/String;Lcn/jiguang/jgssp/ad/adapter/bean/ADExtraData;)V",
+              "Lcom/tianmu/ad/NativeAd;->loadAd(Ljava/lang/String;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.0.05191": "d6f500074ac3328052812f5a7a468e1202fef0f2dd3423551eaa4bf281d6ada2"
+      }
+    }
+  ]
+}

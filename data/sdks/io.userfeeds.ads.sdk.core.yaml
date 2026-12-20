@@ -1,0 +1,27 @@
+id: io.userfeeds.ads.sdk.core
+name: Userfeeds Ads
+category: advertising
+website: https://github.com/Userfeeds/android-ads-sdk
+i18n:
+  en:
+    description: Userfeeds Android Ads SDK
+  zh-CN:
+    description: Userfeeds Android 广告 SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.userfeeds.ads.sdk.AdView
+variants:
+  standard:
+    sources:
+      io.userfeeds.ads.sdk:core:
+      - 0.0.8
+    allOf:
+    - class:io.userfeeds.ads.sdk.AdView
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lio/userfeeds/ads/sdk/AdView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lio/userfeeds/ads/sdk/AdView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    - route: explicit
+      entryPoint: constructor:Lio/userfeeds/ads/sdk/AdView;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;IZ)V

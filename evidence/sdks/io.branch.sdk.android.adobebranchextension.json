@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "io.branch.sdk.android:adobebranchextension",
+      "namespace": "io.branch.adobe.extension",
+      "declarations": [
+        "class:io.branch.adobe.extension.AdobeBranch",
+        "method:Lio/branch/adobe/extension/AdobeBranch;->initSession(Lio/branch/referral/Branch$BranchReferralInitListener;Landroid/net/Uri;Landroid/app/Activity;)Z",
+        "method:Lio/branch/adobe/extension/AdobeBranch;->initSession(Lio/branch/referral/Branch$BranchReferralInitListener;Landroid/net/Uri;Landroid/app/Activity;I)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "io.branch.adobe.extension.AdobeBranchExtension": "60fc7bf04cb2141541e4ba47b337f5451735675c84ad6d04a94e823862d7473a"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/branch/adobe/extension/AdobeBranchExtension;->handleEvent(Lcom/adobe/marketing/mobile/Event;)V",
+              "Lio/branch/referral/util/BranchEvent;->logEvent(Landroid/content/Context;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.2": "ab3852985361025f6ef608ad664ed2c61b9df37aa5aa428fc9259767598c3567"
+      }
+    }
+  ]
+}

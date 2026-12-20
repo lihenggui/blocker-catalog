@@ -1,0 +1,53 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:applovin",
+      "namespace": "com.appodeal.ads.adapters.applovin",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.applovin.ApplovinNetwork",
+        "instance:Lcom/appodeal/ads/adapters/applovin/ApplovinNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.applovin.banner.a": "ef51fc34d00adef92ac9f464772569b0b9be8722dae4106b1fc4effbbf33cd9b",
+          "com.appodeal.ads.adapters.applovin.interstitial.a": "ea0e7600459bf19cbbd622fcb996634b3a91587f08a6b849da84fe2cb746ee82",
+          "com.appodeal.ads.adapters.applovin.mrec.a": "1fd6abf36a3e3d32e7350c5dd0ccfb62b079039973d36b031080da1c6cc23b2f",
+          "com.appodeal.ads.adapters.applovin.video.a": "213c624cca46dab9fd033a57441532dfb07f791db145a6cb62d5ef942e54911c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/applovin/banner/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/applovin/adview/AppLovinAdView;->loadNextAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/applovin/interstitial/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/applovin/sdk/AppLovinAdService;->loadNextAd(Lcom/applovin/sdk/AppLovinAdSize;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/applovin/mrec/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/applovin/adview/AppLovinAdView;->loadNextAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/applovin/video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/applovin/sdk/AppLovinAdService;->loadNextAd(Lcom/applovin/sdk/AppLovinAdSize;Lcom/applovin/sdk/AppLovinAdLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.1": "ea48e97c2d8f7d7edd5f601b7f6f04ccb542028cb0a5e3130970a95c68360138"
+      }
+    }
+  ]
+}

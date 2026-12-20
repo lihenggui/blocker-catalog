@@ -1,0 +1,23 @@
+id: io.github.nasmedia.tech.admixer.admanager
+name: AdMixer Ad Manager
+category: ads
+website: https://github.com/Nasmedia-Tech/AOS-AdMixerSSP
+i18n:
+  en:
+    description: AdMixer Android Library
+  zh-CN:
+    description: AdMixer Android 库
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.nasmedia.admanager.Admanager
+variants:
+  standard:
+    sources:
+      io.github.nasmedia-tech:admixer-admanager:
+      - 1.0.5
+    allOf:
+    - class:com.nasmedia.admanager.Admanager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/nasmedia/admanager/Admanager;->initAdapter(Landroid/content/Context;Ljava/util/ArrayList;Lcom/nasmedia/admixerssp/ads/AdInfo;)V

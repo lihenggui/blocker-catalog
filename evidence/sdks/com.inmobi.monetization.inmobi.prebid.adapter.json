@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.monetization:inmobi-prebid-adapter",
+      "namespace": "com.inmobi.adapters.prebid",
+      "declarations": [
+        "class:com.inmobi.adapters.prebid.InMobiMediationConfiguration",
+        "instance:Lcom/inmobi/adapters/prebid/InMobiRenderer$Companion;->getInstance(Landroid/content/Context;Lcom/inmobi/adapters/prebid/InMobiMediationConfiguration;)Lcom/inmobi/adapters/prebid/InMobiRenderer;",
+        "method:Lcom/inmobi/adapters/prebid/InMobiRenderer;->getInstance(Landroid/content/Context;Lcom/inmobi/adapters/prebid/InMobiMediationConfiguration;)Lcom/inmobi/adapters/prebid/InMobiRenderer;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inmobi.adapters.prebid.PreBidInterstitialControllerImpl": "617cd414fc271503960aa7058c7de6cfbec0497a4195bbd80e61006e429956ef"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/inmobi/adapters/prebid/PreBidInterstitialControllerImpl;->loadAd(Lorg/prebid/mobile/configuration/AdUnitConfiguration;Lorg/prebid/mobile/rendering/bidding/data/bid/BidResponse;)V",
+              "Lcom/inmobi/ads/InMobiInterstitial;->load([B)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "10.8.2.0": "59001bd514691387fada7dc305ace54cc1e82f79f1a6d7af87d7020f638d63a5"
+      }
+    }
+  ]
+}

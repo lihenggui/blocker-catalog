@@ -1,0 +1,32 @@
+id: com.sensorsdata.analytics.android.visual
+name: Sensors Analytics Visual Tracking
+category: analytics
+icon: icon/sensorsdata.png
+website: https://www.sensorsdata.cn
+i18n:
+  en:
+    company: Sensors Data
+    description: Sensors Analytics Android visual tracking module for configuring and reporting codeless
+      UI analytics events.
+  zh-CN:
+    company: 神策数据
+    description: 神策分析 Android 可视化全埋点模块，用于无代码圈选界面控件并上报行为数据。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot
+v2RuleId: 4
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:visual:
+      - 0.3.5
+      com.sensorsdata.analytics.android:visual-Beta:
+      - 0.2.6
+    allOf:
+    - class:com.sensorsdata.analytics.android.sdk.visual.NodesProcess
+    - class:com.sensorsdata.analytics.android.sdk.visual.VTrack
+    - class:com.sensorsdata.analytics.android.sdk.visual.ViewSnapshot
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/sensorsdata/analytics/android/sdk/visual/impl/SAVisualProtocolAPI;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V

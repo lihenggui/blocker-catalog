@@ -1,0 +1,29 @@
+id: com.rudderstack.integration.kotlin.facebook
+name: RudderStack Facebook Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-sdk-kotlin
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's SDK for android
+  zh-CN:
+    company: RudderStack
+    description: 适用于 Android 的 RudderStack SDK
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration
+variants:
+  standard:
+    sources:
+      com.rudderstack.integration.kotlin:facebook:
+      - 1.0.0
+    allOf:
+    - class:com.rudderstack.integration.kotlin.facebook.FacebookIntegration
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/rudderstack/integration/kotlin/facebook/FacebookIntegration;->create(Lkotlinx/serialization/json/JsonObject;)V

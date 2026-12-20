@@ -1,0 +1,25 @@
+id: io.github.beeadvs.beeadvs.csj
+name: Bytedance Ads
+category: advertising
+website: https://github.com/beeadvs/beeadvs
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.csj.CsjBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.csj.CsjInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.csj.CsjSplashAdapter
+variants:
+  standard:
+    sources:
+      io.github.beeadvs:beeadvs-csj:
+      - 0.0.10
+      - 0.0.9
+    allOf:
+    - class:com.bjmob.supplier.csj.CsjDrawAdapter
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/bjmob/supplier/csj/CsjUtil;->initCsj(Lcom/bjmob/core/EABaseSupplierAdapter;Lcom/bjmob/supplier/csj/CsjUtil$InitListener;)V

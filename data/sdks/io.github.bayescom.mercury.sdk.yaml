@@ -1,0 +1,47 @@
+id: io.github.bayescom.mercury.sdk
+name: Mercury Ads SDK
+category: advertising
+website: https://github.com/bayescom/EasyAds-Android
+i18n:
+  en:
+    company: Bayescom
+    description: Bayescom Mercury (Blink) mobile advertising and monetization SDK for Android.
+  zh-CN:
+    company: 倍业科技
+    description: 倍业科技 Mercury（倍联）Android 移动广告变现 SDK。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bayes.sdk.tpon.MercuryBannerAdapter
+variants:
+  standard:
+    sources:
+      io.github.bayescom:mercury-sdk:
+      - 4.5.2
+      - 4.5.3
+      - 4.5.3t
+      - 4.5.4
+      - 4.5.6
+      - 4.5.7
+      - 4.5.8
+      - 4.6.0
+      - 4.6.1
+      - 4.6.3
+      - 4.6.4
+      - 4.6.5
+      - 4.6.6
+      - 4.6.7
+      - 4.6.8
+      - 4.7.0
+      - 4.7.1
+      - 4.7.2
+      - 4.7.3
+      - 4.7.5
+      - 5.0.0
+    allOf:
+    - class:com.bayes.sdk.basic.BYBasicSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bayes/sdk/cus/MercuryADNUtil;->initMercury(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/bayes/sdk/basic/itf/BYBaseCallBack;)V
+    - route: explicit
+      entryPoint: method:Lcom/bayes/sdk/cus/MercuryADNUtil;->initMercuryOkTopOn(Landroid/content/Context;Ljava/util/Map;Lcom/anythink/core/api/ATCustomLoadListener;Lcom/bayes/sdk/basic/itf/BYAbsCallBack;)V

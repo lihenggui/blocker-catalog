@@ -1,0 +1,25 @@
+id: io.github.flayone.asb.csj
+name: AdServerBid CSJ Adapter
+category: advertising
+website: https://github.com/flayone/OaidProject
+i18n:
+  en:
+    company: Bayescom
+    description: Pangle (CSJ) ad network adapter for the Bayescom AdServerBid Android mediation SDK.
+  zh-CN:
+    company: 倍业科技
+    description: 倍业科技 AdServerBid Android 服务端竞价聚合 SDK 的穿山甲（CSJ）广告适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.asb.supplier.csj.CsjSplashAdapter
+variants:
+  standard:
+    sources:
+      io.github.flayone:ASB-csj:
+      - '1.0_5102'
+    allOf:
+    - class:com.asb.supplier.csj.CsjUtil
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/asb/supplier/csj/CsjUtil;->initCsj(Lcom/bayes/adserverbid/core/ASBBaseSupAdapter;Lcom/asb/supplier/csj/CsjUtil$InitListener;)V

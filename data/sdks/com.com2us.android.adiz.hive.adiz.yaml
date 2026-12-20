@@ -1,0 +1,80 @@
+id: com.com2us.android.adiz.hive.adiz
+name: Adiz
+category: advertising
+website: https://developers.hiveplatform.ai/
+i18n:
+  en:
+    company: Com2uS
+    description: Hive Adiz provides various functions related to advertising in mobile games.
+  zh-CN:
+    company: Com2uS
+    description: Hive Adiz 提供与移动游戏广告相关的多种功能。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.hive.adiz.appopen.AppOpenAdMob
+- kind: ad-mediation
+  allOf:
+  - class:com.hive.adiz.interstitial.InterstitialAdMob
+- kind: ad-mediation
+  allOf:
+  - class:com.hive.adiz.nativead.NativeAdMob
+additionalPackages:
+- com.hive
+- com.hive.adiz
+- com.hive.adiz.appopen
+- com.hive.adiz.interstitial
+- com.hive.adiz.nativead
+- com.hive.adiz.plugin
+variants:
+  api-3336e37253:
+    sources:
+      com.com2us.android.adiz:hive-adiz:
+      - 2.0.0
+      - 2.0.1
+    allOf:
+    - class:com.hive.adiz.base.AdizBase
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hive/Adiz;->initialize(Landroid/app/Activity;Lcom/hive/Adiz$SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/hive/adiz/plugin/AdizUnityPlugin;->initialize(Landroid/app/Activity;)V
+  api-47ad370d0b:
+    sources:
+      com.com2us.android.adiz:hive-adiz:
+      - 1.0.0
+    allOf:
+    - class:com.hive.adiz.base.AdizBase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/hive/adiz/Adiz;->initialize(Lcom/hive/adiz/Adiz$SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/hive/adiz/plugin/AdizUnityPlugin;->initialize(Landroid/app/Activity;)V
+  api-fd32d1f2b5:
+    sources:
+      com.com2us.android.adiz:hive-adiz:
+      - 1.1.0
+    allOf:
+    - class:com.hive.adiz.base.AdizBase
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hive/adiz/Adiz;->initialize(Landroid/app/Activity;Lcom/hive/adiz/Adiz$SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/hive/adiz/plugin/AdizUnityPlugin;->initialize(Landroid/app/Activity;)V
+  standard:
+    sources:
+      com.com2us.android.adiz:hive-adiz:
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 3.0.0
+    allOf:
+    - class:com.hive.adiz.base.AdizBase
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/hive/Adiz;->initialize(Landroid/app/Activity;Lcom/hive/Adiz$SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/hive/Adiz;->initializeForNonGDPR(Landroid/app/Activity;Lcom/hive/Adiz$SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/hive/adiz/plugin/AdizUnityPlugin;->initialize(Landroid/app/Activity;)V

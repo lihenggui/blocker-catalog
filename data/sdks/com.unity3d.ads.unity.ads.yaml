@@ -1,0 +1,134 @@
+id: com.unity3d.ads.unity.ads
+name: Unity Ads SDK
+category: advertising
+icon: icon/unity3d.svg
+website: https://unity.com/products/unity-ads
+i18n:
+  en:
+    company: Unity
+    description: Mobile advertising SDK by Unity for serving banner, interstitial, and rewarded ads in
+      Android apps and games.
+  zh-CN:
+    company: Unity
+    description: Unity 推出的移动广告 SDK，用于在 Android 应用和游戏中展示横幅、插屏与激励视频广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.unity3d.services.ads.gmascar.GMAScarAdapterBridge
+- kind: ad-serving
+  allOf:
+  - class:com.unity3d.services.banners.UnityBanners
+additionalPackages:
+- com.unity3d.services.ads.adunit
+- com.unity3d.services.ads.gmascar
+- com.unity3d.services.banners
+- com.unity3d.services.core.configuration
+v2RuleId: 25
+components:
+  com.unity3d.ads.adplayer.AdTaskRemovalDetectionService: null
+  com.unity3d.ads.adplayer.FullScreenWebViewDisplay: null
+  com.unity3d.services.ads.adunit.AdUnitActivity: null
+  com.unity3d.services.ads.adunit.AdUnitSoftwareActivity: null
+  com.unity3d.services.ads.adunit.AdUnitTransparentActivity: null
+  com.unity3d.services.ads.adunit.AdUnitTransparentSoftwareActivity: null
+variants:
+  api-90901f88be:
+    sources:
+      io.github.dumarsma:unityads-sdk:
+      - 1.0.1
+      - 2.0.0
+      - 2.0.1
+      - 2.0.10
+      - 2.0.11
+      - 2.0.12
+      - 2.0.14
+      - 2.0.15
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+      - 2.0.7
+      - 2.0.8
+      - 2.0.9
+      - 2.1.0
+      - 2.1.2
+    allOf:
+    - class:com.unity3d.ads.UnityAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V
+  api-ec50f97adb:
+    sources:
+      com.unity3d.ads:unity-ads:
+      - 4.17.0
+      - 4.18.0
+      - 4.18.1
+      - 4.19.0
+      - 4.20.0
+      - 4.20.1
+      - 4.21.0
+    allOf:
+    - class:com.unity3d.ads.gatewayclient.GatewayClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Lcom/unity3d/ads/InitializationConfiguration;Lcom/unity3d/ads/InitializationListener;)V
+  standard:
+    sources:
+      com.unity3d.ads:unity-ads:
+      - 4.13.2
+      - 4.14.0
+      - 4.14.1
+      - 4.14.2
+      - 4.15.0
+      - 4.15.1
+      - 4.16.0
+      - 4.16.1
+      - 4.16.2
+      - 4.16.3
+      - 4.16.4
+      - 4.16.5
+      - 4.16.6
+    allOf:
+    - class:com.unity3d.ads.gatewayclient.GatewayClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V
+  startup-v4:
+    sources:
+      com.unity3d.ads:unity-ads:
+      - 4.22.0
+    allOf:
+    - class:com.unity3d.ads.gatewayclient.GatewayClient
+    initialization:
+    - route: automatic
+      entryPoint: initializer:com.unity3d.services.core.configuration.AdsSdkInitializer
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Landroid/content/Context;Ljava/lang/String;ZLcom/unity3d/ads/IUnityAdsInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/unity3d/ads/UnityAds;->initialize(Lcom/unity3d/ads/InitializationConfiguration;Lcom/unity3d/ads/InitializationListener;)V

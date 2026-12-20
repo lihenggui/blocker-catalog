@@ -1,0 +1,37 @@
+id: io.omnisense.omnisense
+name: Omnisense
+category: analytics
+website: https://omnisense.io
+i18n:
+  en:
+    company: Omnisense
+    description: Omnisense Android SDK for omnichannel customer profiling, lifecycle event analytics,
+      and targeted push campaigns.
+  zh-CN:
+    company: Omnisense
+    description: Omnisense Android SDK，用于全渠道客户画像、生命周期行为分析与定向推送营销。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.omnisense.datasource.remote.RemoteRepository
+- kind: audience-profiling
+  allOf:
+  - class:io.omnisense.Omnisense
+  - class:io.omnisense.datasource.remote.RemoteRepository
+- kind: behavior-analytics
+  allOf:
+  - class:io.omnisense.Omnisense
+  - class:io.omnisense.datasource.remote.RemoteRepository
+- kind: device-fingerprinting
+  allOf:
+  - class:io.omnisense.datasource.remote.RemoteRepository
+variants:
+  standard:
+    sources:
+      io.omnisense:omnisense:
+      - 2.0.15
+    allOf:
+    - class:io.omnisense.Omnisense
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/omnisense/Omnisense;->initialize()V

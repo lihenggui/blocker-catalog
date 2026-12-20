@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.yandex.varioqub:appmetrica-adapter",
+      "namespace": "com.yandex.varioqub.appmetricaadapter",
+      "declarations": [
+        "class:com.yandex.varioqub.appmetricaadapter.AppMetricaAdapter",
+        "constructor:Lcom/yandex/varioqub/appmetricaadapter/AppMetricaAdapter;-><init>(Landroid/content/Context;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yandex.varioqub.appmetricaadapter.impl.c": "fa101d0a8d73afa7de4d34d72c77b63237d91f8f8af41d7330f08ab2b17e763c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yandex/varioqub/appmetricaadapter/impl/c;->a(Ljava/util/LinkedHashMap;)V",
+              "Lio/appmetrica/analytics/AppMetrica;->reportEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.7.0": "175dd3a6d49310244ee89c1f650ad15c75484a7f99526898211677c94997d771"
+      }
+    }
+  ]
+}

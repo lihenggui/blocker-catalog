@@ -1,0 +1,25 @@
+id: ir.metrix.attribution.metrix
+name: Metrix Attribution
+category: attribution
+capabilities:
+- kind: attribution
+  allOf:
+  - class:ir.metrix.attribution.q
+v2RuleId: 501
+variants:
+  standard:
+    sources:
+      ir.metrix.attribution:metrix:
+      - 2.6.3
+      ir.metrix.attribution:metrix-cordova:
+      - 2.6.3
+      ir.metrix.attribution:metrix-flutter:
+      - 2.6.3
+      ir.metrix.attribution:metrix-reactnative:
+      - 2.6.3
+      ir.metrix.attribution:metrix-unity:
+      - 2.6.3
+      ir.metrix.attribution:metrix-webview:
+      - 2.0.0.beta8
+    allOf:
+    - class:ir.metrix.attribution.MetrixAttribution

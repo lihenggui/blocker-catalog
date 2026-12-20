@@ -1,0 +1,24 @@
+id: io.github.15198184721.kuaihuodatacount
+name: Kuaihuo Data Count
+category: analytics
+website: https://github.com/15198184721/KuaihuoDataCountApp
+i18n:
+  en:
+    description: Analytics library for collecting usage statistics in the Kuaihuo Android application.
+  zh-CN:
+    description: 用于快活 Android 应用的统计数据采集库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kuaihuo.data.count.KuaihuoCountManager
+  - class:com.kuaihuo.data.count.managers.ActivityUserStayCountManager
+variants:
+  standard:
+    sources:
+      io.github.15198184721:KuaihuoDataCount:
+      - 1.1.8
+    allOf:
+    - class:com.kuaihuo.data.count.KuaihuoCountManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kuaihuo/data/count/KuaihuoCountManager;->initCount(Landroid/app/Application;Z)V

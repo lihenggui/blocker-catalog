@@ -1,0 +1,49 @@
+id: com.optimizely.ab.android.sdk.event.handler
+name: Optimizely Event Handler
+category: analytics
+icon: icon/optimizely.svg
+website: https://www.optimizely.com
+i18n:
+  en:
+    company: Optimizely
+    description: Optimizely Android event handler module queuing and dispatching experiment impression
+      and conversion events.
+  zh-CN:
+    company: Optimizely
+    description: Optimizely Android 事件处理模块，负责本地缓存并上报实验曝光与转化事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.optimizely.ab.android.event_handler.EventDispatcher
+v2RuleId: 192
+components:
+  com.optimizely.ab.android.event_handler.EventRescheduler: null
+variants:
+  standard:
+    sources:
+      com.optimizely.ab:android-sdk-event-handler:
+      - 3.13.2
+      - 3.13.3
+      - 3.13.4
+      - 4.0.0
+      - 4.0.0-beta
+      - 4.0.0-beta2
+      - 4.0.0-beta3
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.0.4
+      - 4.1.0
+      - 5.0.0
+      - 5.0.1
+      - 5.1.0
+      - 5.1.1
+      - 5.2.0
+      - 5.2.1
+      - 5.3.0
+      - 5.4.0
+    allOf:
+    - class:com.optimizely.ab.android.event_handler.EventDispatcher
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/optimizely/ab/android/event_handler/DefaultEventHandler;->getInstance(Landroid/content/Context;)Lcom/optimizely/ab/android/event_handler/DefaultEventHandler;

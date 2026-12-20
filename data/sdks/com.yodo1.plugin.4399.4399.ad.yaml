@@ -1,0 +1,56 @@
+id: com.yodo1.plugin.4399.4399.ad
+name: 4399 Ad SDK
+category: advertising
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: 4399 game channel advertising SDK packaged by Yodo1 MAS for in-game ad serving and mediation.
+  zh-CN:
+    company: 游道易
+    description: 由游道易 Yodo1 MAS 封装的 4399 游戏渠道广告 SDK，用于游戏内广告展示与聚合。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.mob4399.adunion.mads.banner.BannerBiddingAdLoader
+- kind: ad-mediation
+  allOf:
+  - class:com.mob4399.adunion.mads.banner.BannerStrategy
+- kind: ad-mediation
+  allOf:
+  - class:com.mob4399.adunion.mads.banner.BannerWaterFallAdLoader
+- kind: ad-serving
+  allOf:
+  - class:com.mob4399.adunion.AdUnionSplash
+variants:
+  api-3634948242:
+    sources:
+      com.yodo1.plugin.4399:4399-ad:
+      - 1.7.9.2
+    allOf:
+    - class:com.mob4399.adunion.AdUnionSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/mob4399/adunion/listener/OnAuInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;ZLcom/mob4399/adunion/listener/OnAuInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/mads/initialize/SDKInitializeManager;->initSDK(Ljava/util/Map;)V
+  standard:
+    sources:
+      com.yodo1.plugin.4399:4399:
+      - 1.6.0
+      com.yodo1.plugin.4399:4399-ad:
+      - 1.6.0
+      - 1.6.1
+      - 1.7.2.0
+      - 1.7.4.0
+      com.yodo1.plugin.4399:4399ad:
+      - 1.6.0
+    allOf:
+    - class:com.mob4399.adunion.AdUnionSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;Lcom/mob4399/adunion/listener/OnAuInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/mob4399/adunion/AdUnionSDK;->init(Landroid/content/Context;Ljava/lang/String;ZLcom/mob4399/adunion/listener/OnAuInitListener;)V

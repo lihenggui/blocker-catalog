@@ -1,0 +1,15 @@
+id: com.contentsquare.android.compose
+name: Contentsquare Compose
+category: analytics
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.contentsquare.android.compose.sessionreplay.ViewLightProcessorKt
+v2RuleId: 484
+variants:
+  standard:
+    sources:
+      com.contentsquare.android:compose:
+      - 4.38.1
+    allOf:
+    - class:com.contentsquare.android.compose.ComposeUiNode

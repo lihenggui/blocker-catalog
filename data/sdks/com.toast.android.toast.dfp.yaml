@@ -1,0 +1,24 @@
+id: com.toast.android.toast.dfp
+name: Toast DFP Adapter
+category: advertising
+i18n:
+  en:
+    company: NHN Cloud
+    description: TOAST Android SDK DFP Module
+  zh-CN:
+    company: NHN Cloud
+    description: TOAST Android SDK DFP 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.toast.android.dfp.ttdb.ttdb$ttda
+variants:
+  standard:
+    sources:
+      com.toast.android:toast-dfp:
+      - 0.24.4
+    allOf:
+    - class:com.toast.android.dfp.ToastDfp
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/toast/android/dfp/ToastDfp;->startService()Z

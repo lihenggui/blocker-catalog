@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.devcycle:android-client-sdk",
+      "namespace": "com.devcycle",
+      "declarations": [
+        "class:com.devcycle.sdk.android.api.DevCycleClient",
+        "instance:Lcom/devcycle/sdk/android/api/DevCycleClient$DevCycleClientBuilder;->build()Lcom/devcycle/sdk/android/api/DevCycleClient;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.devcycle.sdk.android.api.DevCycleClient": "5015f67072e2465c8ffb4ea16254f6a07083fae446448bce08c43e7566451e21"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/devcycle/sdk/android/api/DevCycleClient;->track(Lcom/devcycle/sdk/android/model/DevCycleEvent;)V",
+              "Lcom/devcycle/sdk/android/api/EventQueue;->queueEvent(Lcom/devcycle/sdk/android/model/Event;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.0": "7e31bfca1962b2e48eddcdf697cbda066be34651bad58dd98e96af7f7ec9cc46"
+      }
+    }
+  ]
+}

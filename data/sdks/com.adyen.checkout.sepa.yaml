@@ -1,0 +1,26 @@
+id: com.adyen.checkout.sepa
+name: Adyen SEPA
+category: payments
+icon: icon/adyen.svg
+website: https://github.com/Adyen/adyen-android
+i18n:
+  en:
+    company: Adyen
+    description: Adyen checkout SEPA component client for Adyen's Checkout API.
+  zh-CN:
+    company: Adyen
+    description: 用于 Adyen Checkout API 的 Adyen Checkout SEPA 组件客户端。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adyen.checkout.sepa.internal.ui.DefaultSepaDelegate$getTrackedSubmitFlow$1
+variants:
+  standard:
+    sources:
+      com.adyen.checkout:sepa:
+      - 5.12.0
+    allOf:
+    - class:com.adyen.checkout.sepa.SepaComponent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adyen/checkout/sepa/internal/ui/DefaultSepaDelegate;->initialize(Lkotlinx/coroutines/CoroutineScope;)V

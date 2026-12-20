@@ -1,0 +1,23 @@
+id: com.partnerize.android.tracking
+name: Partnerize
+category: attribution
+website: https://github.com/performancehorizongroup/partnerize-mobile-sdk-android
+i18n:
+  en:
+    description: Parternerize Mobile SDK - Android
+  zh-CN:
+    description: Parternerize Android 移动 SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.partnerize.tracking.Partnerize
+variants:
+  standard:
+    sources:
+      com.partnerize.android:tracking:
+      - '1.6'
+    allOf:
+    - class:com.partnerize.tracking.Partnerize
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/partnerize/tracking/Partnerize;-><init>(Landroid/content/Context;)V

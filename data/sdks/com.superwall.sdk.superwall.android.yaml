@@ -1,0 +1,23 @@
+id: com.superwall.sdk.superwall.android
+name: Superwall
+category: monetization
+icon: icon/superwall.svg
+website: https://superwall.com
+i18n:
+  en:
+    description: Remotely configure paywalls without shipping app updates
+  zh-CN:
+    description: 无需发布应用更新即可远程配置付费墙
+variants:
+  api-2d92d7e2ee:
+    sources:
+      com.superwall.sdk:superwall-android-agp-7:
+      - 1.4.1
+    allOf:
+    - class:com.superwall.sdk.paywall.manager.PaywallManager
+  standard:
+    sources:
+      com.superwall.sdk:superwall-android:
+      - 2.2.3-debuggable-notifications
+    allOf:
+    - class:com.superwall.sdk.network.SubscriptionService

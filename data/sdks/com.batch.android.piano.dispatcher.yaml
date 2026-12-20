@@ -1,0 +1,30 @@
+id: com.batch.android.piano.dispatcher
+name: Batch Piano Dispatcher
+category: analytics
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.batch.android.dispatcher.piano.LegacyPianoDispatcher
+- kind: ad-measurement
+  allOf:
+  - class:com.batch.android.dispatcher.piano.PianoDispatcher
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.piano.LegacyPianoDispatcher
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.piano.PianoDispatcher
+v2RuleId: 55
+variants:
+  standard:
+    sources:
+      com.batch.android:piano-dispatcher:
+      - 1.0.0
+      - 1.0.0-rc.1
+      - 1.0.1
+      - 2.0.0
+    allOf:
+    - class:com.batch.android.dispatcher.piano.PianoDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.piano.PianoRegistrar

@@ -1,0 +1,29 @@
+id: com.umeng.umsdk.asms
+name: Umeng ZID
+category: device-identification
+icon: icon/umeng.svg
+website: https://github.com/umeng/MultiFunctionAndroidDemo
+i18n:
+  en:
+    company: Alibaba
+    description: Umeng+ ZID (ASMS) device identification library generating persistent anonymous identifiers
+      for Umeng SDKs.
+  zh-CN:
+    company: 阿里巴巴
+    description: 友盟+ ZID（ASMS）设备标识库，为友盟+各业务 SDK 提供稳定的匿名设备标识。
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:asms:
+      - 1.8.7.2
+    allOf:
+    - class:com.umeng.umzid.ZIDManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/umeng/umzid/ZIDManager;->init(Landroid/content/Context;Ljava/lang/String;Lcom/umeng/umzid/IZIDCompletionCallback;)V
+  standard:
+    sources:
+      com.umeng.umsdk:asms:
+      - 1.8.7.2
+    allOf:
+    - class:com.umeng.umzid.ZIDManager

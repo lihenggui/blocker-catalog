@@ -1,0 +1,24 @@
+title = "blocker-catalog gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "wechat-app-id"
+description = "WeChat API App ID"
+regex = '''\bwx[0-9a-f]{16}\b'''
+keywords = ["wx"]
+
+[[rules]]
+id = "qq-sdk-app-id"
+description = "QQ SDK App ID URI scheme"
+regex = '''\btencent\d{8,12}\b'''
+keywords = ["tencent"]
+
+[allowlist]
+description = "Allowlist verified bytecode evidence files, upstream Exodus snapshots, and regex definitions"
+paths = [
+  '''^evidence/sdks/.*\.json$''',
+  '''^upstream/exodus/''',
+  '''^scripts/rules/check_contribution\.py$''',
+]

@@ -1,0 +1,27 @@
+id: com.tradplusad.tradplus.kwad
+name: TradPlus Kwai Ads Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Kuaishou Ads
+      (KwAd).
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 快手联盟广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.kwad_ads.KwadNative
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-kwad:
+      - 20.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.kwad_ads.AdSDKInitUtil
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tradplus/ads/kwad_ads/AdSDKInitUtil;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V

@@ -1,0 +1,48 @@
+id: com.tradplusad.tradplus.mintegral
+name: Mintegral TradPlus Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Mintegral.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Mintegral。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mintegral.MIntegralBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.mintegral.MIntegralInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-mintegral:
+      - 18.12.4.10
+      - 18.12.4.20
+      - 18.12.5.0
+      - 18.12.5.10
+      - 18.12.6.0
+      - 18.12.6.10
+      - 18.12.7.0
+      - 18.12.7.10
+      - 18.12.8.0
+      - 18.12.9.0
+      - 18.13.0.0
+      - 18.13.1.0
+      - 18.13.2.0
+      - 18.13.3.0
+      - 18.13.4.10
+      - 18.13.5.0
+      - 18.13.6.0
+      - 18.13.7.0
+      - 18.13.8.0
+      - 18.13.9.10
+    allOf:
+    - class:com.tradplus.ads.mintegral.MintegralInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/mintegral/MintegralInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

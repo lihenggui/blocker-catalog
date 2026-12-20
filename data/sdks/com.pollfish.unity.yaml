@@ -1,0 +1,14 @@
+id: com.pollfish.unity
+name: Pollfish Unity
+category: advertising
+v2RuleId: 322
+variants:
+  standard:
+    sources:
+      com.pollfish:unity:
+      - 6.0.0
+    allOf:
+    - class:com.pollfish.unity.PollfishPlugin
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/pollfish/unity/PollfishPlugin;->init(Ljava/lang/String;IILjava/lang/String;ZZLjava/util/HashMap;Z)V

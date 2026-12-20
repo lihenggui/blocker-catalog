@@ -1,0 +1,13 @@
+recommendToBlock: false
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Internal ContentProvider (authority tv.danmaku.bili.provider.ColumnMainProcessProvider)
+      that exposes main-process request headers (display_id, buvid, user_agent, device_id) via call('method_head')
+      to Bilibili Column (article) child processes.
+    disableEffect: Article (Column) pages running in secondary processes may fail to fetch request header
+      metadata.
+  zh-CN:
+    description: 内部 ContentProvider（authority 为 tv.danmaku.bili.provider.ColumnMainProcessProvider），通过
+      call('method_head') 向专栏子进程提供主进程的 display_id、buvid、user_agent 与 device_id 请求头信息。
+    disableEffect: 禁用后运行在子进程的专栏页面可能无法获取主进程请求头参数。

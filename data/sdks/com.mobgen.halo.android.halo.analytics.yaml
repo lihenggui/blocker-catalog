@@ -1,0 +1,23 @@
+id: com.mobgen.halo.android.halo.analytics
+name: Halo Analytics
+category: analytics
+website: https://halo.mobgen.com
+i18n:
+  en:
+    description: Analytics library to handle application events.
+  zh-CN:
+    description: 用于处理应用事件的统计分析库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mobgen.halo.android.analytics.AnalyticsInterceptor
+variants:
+  standard:
+    sources:
+      com.mobgen.halo.android:halo-analytics:
+      - 2.9.3
+    allOf:
+    - class:com.mobgen.halo.android.analytics.HaloAnalyticsApi
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/mobgen/halo/android/analytics/HaloAnalyticsApi$Builder;->build()Lcom/mobgen/halo/android/analytics/HaloAnalyticsApi;

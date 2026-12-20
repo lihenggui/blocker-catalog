@@ -1,0 +1,50 @@
+id: com.amplifyframework.aws.push.notifications.pinpoint
+name: AWS Amplify Push Notifications Pinpoint
+category: push-notifications
+icon: icon/amazon.svg
+website: https://github.com/aws-amplify/amplify-android
+i18n:
+  en:
+    description: Amplify Framework for Android - Push Notifications Plugin for Amazon Pinpoint
+  zh-CN:
+    description: Amplify Framework for Android：Amazon Pinpoint 推送通知插件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplifyframework.pushnotifications.pinpoint.AWSPinpointPushNotificationsPlugin
+components:
+  com.amplifyframework.pushnotifications.pinpoint.AWSPinpointPushNotificationsActivity: null
+variants:
+  standard:
+    sources:
+      com.amplifyframework:aws-push-notifications-pinpoint:
+      - 2.27.4
+      - 2.29.2
+      - 2.30.0
+      - 2.30.1
+      - 2.30.2
+      - 2.30.3
+      - 2.30.4
+      - 2.31.0
+      - 2.32.0
+      - 2.33.0
+      - 2.34.0
+      - 2.35.0
+      - 2.36.0
+      - 2.37.0
+      - 2.38.0
+      - 2.38.1
+      - 2.39.0
+      - 2.40.0
+      - 2.41.0
+      - 2.41.1
+      - 2.42.0
+      - 2.43.0
+    allOf:
+    - class:com.amplifyframework.pushnotifications.pinpoint.AWSPinpointPushNotificationsPlugin
+    - class:com.amplifyframework.pushnotifications.pinpoint.FCMPushNotificationService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplifyframework/pushnotifications/pinpoint/AWSPinpointPushNotificationsPlugin;->configure(Lcom/amplifyframework/core/configuration/AmplifyOutputsData;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/amplifyframework/pushnotifications/pinpoint/AWSPinpointPushNotificationsPlugin;->configure(Lorg/json/JSONObject;Landroid/content/Context;)V

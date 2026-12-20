@@ -1,0 +1,26 @@
+id: com.rudderstack.sdk.kotlin.android
+name: RudderStack Kotlin SDK
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-sdk-kotlin
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's SDK for android
+  zh-CN:
+    company: RudderStack
+    description: 适用于 Android 的 RudderStack SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.rudderstack.sdk.kotlin.android.plugins.DeeplinkPlugin
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.sdk.kotlin.android.plugins.AndroidLifecyclePlugin
+variants:
+  standard:
+    sources:
+      com.rudderstack.sdk.kotlin:android:
+      - 1.0.0
+    allOf:
+    - class:com.rudderstack.sdk.kotlin.android.Analytics

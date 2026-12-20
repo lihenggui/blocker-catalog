@@ -1,0 +1,35 @@
+id: com.deepleaper.tblibs8
+name: Alibaba Account SDK
+category: authentication
+icon: icon/alibaba.svg
+website: https://open.taobao.com
+i18n:
+  en:
+    company: Alibaba
+    description: Repackaged Alibaba / Taobao third-party account authentication SDK providing OAuth and
+      web login flows.
+  zh-CN:
+    company: 阿里巴巴
+    description: 第三方封装的阿里巴巴/淘宝账号授权登录 SDK，提供网页及扫码登录认证能力。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ali.auth.third.login.LoginComponent
+additionalPackages:
+- com.ali.auth.third.login
+components:
+  com.ali.auth.third.ui.LoginActivity: null
+  com.ali.auth.third.ui.LoginWebViewActivity: null
+  com.ali.auth.third.ui.QrLoginActivity: null
+  com.ali.auth.third.ui.QrLoginConfirmActivity: null
+  com.ali.auth.third.ui.webview.BaseWebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.deepleaper:tblibs8:
+      - 1.0.1
+    allOf:
+    - class:com.ali.auth.third.ui.LoginActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ali/auth/third/login/LoginLifecycleAdapter;->init()V

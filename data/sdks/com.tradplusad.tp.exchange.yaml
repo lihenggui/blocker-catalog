@@ -1,0 +1,52 @@
+id: com.tradplusad.tp.exchange
+name: TradPlus Exchange
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus Exchange SDK for programmatic ad bidding and direct demand serving within TradPlus
+      mediation.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus Exchange 广告交易平台 SDK，用于在 TradPlus 聚合体系中支持程序化竞价与直投广告展示。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.tp.ads.adx.AdxBannerAdapter
+additionalPackages:
+- com.tp.ads.adx
+components:
+  com.tp.adx.sdk.ui.InnerActivity: null
+  com.tp.adx.sdk.ui.InnerWebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:tp_exchange:
+      - 40.14.0.0.1
+      - 40.15.8.20.1
+      - 40.15.9.0.1
+      - 40.16.0.0.1
+      - 40.16.1.0.1
+      - 40.16.10.0.1
+      - 40.16.2.0.1
+      - 40.16.3.0.1
+      - 40.16.4.0.1
+      - 40.16.5.0.1
+      - 40.16.6.0.1
+      - 40.16.6.10.1
+      - 40.16.7.0.1
+      - 40.16.7.10.1
+      - 40.16.7.20.1
+      - 40.16.8.0.1
+      - 40.16.8.10.1
+      - 40.16.8.20.1
+      - 40.16.8.30.1
+      - 40.16.8.40.1
+      - 40.16.9.0.1
+    allOf:
+    - class:com.tp.adx.open.TPInnerNative
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tp/ads/adx/InnerInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

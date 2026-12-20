@@ -1,0 +1,63 @@
+id: ai.tabby.tabby.android
+name: Tabby
+category: payments
+website: https://github.com/tabby-ai/tabby-android-sdk
+i18n:
+  en:
+    company: Tabby
+    description: Tabby official SDK for Android
+  zh-CN:
+    company: Tabby
+    description: Tabby 官方 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.tabby.android.internal.analytics.impl.EventCollectorAnalyticsImpl
+- kind: behavior-analytics
+  allOf:
+  - class:ai.tabby.android.internal.analytics.impl.SegmentAnalyticsImpl
+components:
+  ai.tabby.android.internal.ui.SimpleWebActivity: null
+  ai.tabby.android.internal.ui.TabbyCheckoutActivity: null
+variants:
+  standard:
+    sources:
+      ai.tabby:tabby-android:
+      - 1.1.10
+      - 1.1.9
+    allOf:
+    - class:ai.tabby.android.internal.ui.TabbyCheckoutActivity
+  standard-bdf34e8051:
+    sources:
+      ai.tabby:tabby-android:
+      - 1.1.1
+      - 1.1.11
+      - 1.1.12
+      - 1.1.13
+      - 1.1.14
+      - 1.1.15
+      - 1.1.16
+      - 1.1.2
+      - 1.1.3
+      - 1.1.4
+      - 1.1.5
+      - 1.1.6
+      - 1.1.7
+      - 1.1.8
+    allOf:
+    - class:ai.tabby.android.internal.ui.TabbyCheckoutActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/tabby/android/factory/TabbyFactory;->setup(Landroid/content/Context;Ljava/lang/String;Lai/tabby/android/internal/network/TabbyEnvironment;)Lai/tabby/android/core/Tabby;
+  standard-c684882030:
+    sources:
+      ai.tabby:tabby-android:
+      - 1.1.17
+      - 2.0.0
+      - 2.0.1
+      - 3.0.0
+    allOf:
+    - class:ai.tabby.android.internal.ui.TabbyCheckoutActivity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/tabby/android/factory/TabbyFactory;->setup(Landroid/content/Context;Ljava/lang/String;Lai/tabby/android/internal/network/TabbyEnvironment;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

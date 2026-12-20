@@ -1,0 +1,28 @@
+id: com.amplitude.session.replay.android
+name: Amplitude Session Replay
+category: analytics
+icon: icon/amplitude.svg
+website: https://amplitude.com
+i18n:
+  en:
+    company: Amplitude
+    description: Amplitude Session Replay Android plugin capturing privacy-masked screen sessions alongside
+      analytics events.
+  zh-CN:
+    company: Amplitude
+    description: Amplitude Android 会话回放插件，用于在产品分析中采集脱敏屏幕操作录制。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.amplitude.android.sessionreplay.SessionReplay
+v2RuleId: 149
+variants:
+  standard:
+    sources:
+      com.amplitude:session-replay-android:
+      - 0.20.8
+    allOf:
+    - class:com.amplitude.android.sessionreplay.SessionReplay
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amplitude/android/sessionreplay/SessionReplay;->start()V

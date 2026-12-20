@@ -1,0 +1,30 @@
+id: com.tds.common
+name: TapTap Common
+category: sdk-infrastructure
+website: https://developer.taptap.cn/docs/sdk
+i18n:
+  en:
+    company: TapTap
+    description: TapTap Developer Services (TDS) common foundation library shared across TapSDK modules
+      for networking and analytics.
+  zh-CN:
+    company: TapTap
+    description: TapTap 开发者服务（TDS）公共基础库，为 TapSDK 各模块提供网络通信与基础统计能力。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.tds.common.tracker.TdsTrackerManager
+components:
+  com.tds.common.provider.CurrentConfigProvider: null
+variants:
+  standard:
+    sources:
+      com.taptap.android:common:
+      - 3.28.3
+    allOf:
+    - class:com.tds.common.TapCommon
+    - class:com.tds.common.TapCommonImpl
+    - class:com.tds.common.bridge.IBridgeService
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tds/common/TapCommon;->init(Lcom/tds/common/entities/TapConfig;)V

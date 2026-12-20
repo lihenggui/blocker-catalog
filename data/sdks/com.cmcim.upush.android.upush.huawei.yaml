@@ -1,0 +1,20 @@
+id: com.cmcim.upush.android.upush.huawei
+name: UPush Huawei
+category: push-notifications
+website: https://upush.com.cn
+i18n:
+  en:
+    company: UPush
+    description: Upush android sdk huawei extension
+  zh-CN:
+    company: UPush
+    description: Upush Android SDK 的华为（Huawei）推送扩展
+components:
+  com.cmcim.upush.android.sdk.huawei.service.UHmsMessageService: null
+variants:
+  standard:
+    sources:
+      com.cmcim.upush.android:upush-huawei:
+      - 2.0.0
+    allOf:
+    - class:com.cmcim.upush.android.sdk.huawei.PushClient

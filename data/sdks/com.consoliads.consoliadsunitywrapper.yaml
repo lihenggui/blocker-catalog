@@ -1,0 +1,25 @@
+id: com.consoliads.consoliadsunitywrapper
+name: ConsoliAds Unity Wrapper
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds sdk for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.consoliadsunitywrapper.ConsoliadsSdkWrapper
+variants:
+  standard:
+    sources:
+      com.consoliads:consoliadsunitywrapper:
+      - 11.0.10
+    allOf:
+    - class:com.consoliads.consoliadsunitywrapper.ConsoliadsSdkWrapper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/consoliadsunitywrapper/ConsoliadsSdkWrapper;->init(Ljava/lang/String;Landroid/app/Activity;Ljava/lang/String;ZZLcom/consoliads/consoliadsunitywrapper/ConsoliadsSdkDelegate;)V

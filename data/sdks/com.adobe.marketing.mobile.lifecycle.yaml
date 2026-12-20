@@ -1,0 +1,45 @@
+id: com.adobe.marketing.mobile.lifecycle
+name: Adobe Experience Platform Lifecycle
+category: analytics
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Experience Platform Lifecycle extension tracking app installs, launches, upgrades,
+      and session durations.
+  zh-CN:
+    company: Adobe
+    description: Adobe Experience Platform 生命周期扩展，用于追踪应用安装、启动、版本升级及会话时长。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.lifecycle.LifecycleV1Extension
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:lifecycle:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+    allOf:
+    - class:com.adobe.marketing.mobile.lifecycle.LifecycleExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/lifecycle/LifecycleExtension;->onRegistered()V
+  standard-c6d8f08f19:
+    sources:
+      com.adobe.marketing.mobile:lifecycle:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+    allOf:
+    - class:com.adobe.marketing.mobile.lifecycle.LifecycleExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Lifecycle;->registerExtension()V

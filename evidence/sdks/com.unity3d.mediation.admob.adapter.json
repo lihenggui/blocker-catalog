@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.mediation:admob-adapter",
+      "namespace": "com.unity3d.mediation.admobadapter",
+      "declarations": [
+        "class:com.unity3d.mediation.admobadapter.AdmobModuleInitializer",
+        "class:com.unity3d.mediation.admobadapter.admob.AdmobMobileAds",
+        "initializer:com.unity3d.mediation.admobadapter.AdmobModuleInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.admobadapter.admob.AdmobBannerAd": "df802e600a22be9d205e3ade5c6ba632dc19dcf04fe6f2e17dd81c724175e000",
+          "com.unity3d.mediation.admobadapter.admob.AdmobInterstitialAd": "52c3c1542b3fc66a7405d40bc7e63d16839ff657e4f7a3f6a83dc1ddc55fdf3a",
+          "com.unity3d.mediation.admobadapter.admob.AdmobRewardedAd": "ab75f659eaab154bbffc52d07c953a4b4593c24e1bba593ce58ca2176bd491d6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/admobadapter/admob/AdmobBannerAd;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/admobadapter/admob/AdmobInterstitialAd;->loadAd(Landroid/content/Context;Lcom/unity3d/mediation/admobadapter/admob/AdRequestData;Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;)V",
+              "Lcom/google/android/gms/ads/interstitial/InterstitialAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/interstitial/InterstitialAdLoadCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/admobadapter/admob/AdmobRewardedAd;->loadAd(Landroid/content/Context;Lcom/unity3d/mediation/admobadapter/admob/AdRequestData;Lcom/unity3d/mediation/mediationadapter/ad/rewarded/IMediationRewardedLoadListener;)V",
+              "Lcom/google/android/gms/ads/rewarded/RewardedAd;->load(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/gms/ads/AdRequest;Lcom/google/android/gms/ads/rewarded/RewardedAdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "11bf031a02109661f22c02dc4b52921af5835e42337c82c2c5902d212d1de983"
+      }
+    }
+  ]
+}

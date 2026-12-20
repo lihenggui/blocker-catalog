@@ -1,0 +1,46 @@
+id: com.umeng.umsdk.xiaomi.umengaccs
+name: Umeng Xiaomi Push Adapter
+category: push-notifications
+icon: icon/umeng.svg
+website: https://github.com/umeng/MultiFunctionAndroidDemo
+i18n:
+  en:
+    company: Alibaba
+    description: Umeng+ U-Push vendor channel adapter routing Umeng push notifications through Xiaomi
+      Mi Push.
+  zh-CN:
+    company: 阿里巴巴
+    description: 友盟+ U-Push 厂商通道适配器，用于通过小米推送通道下发推送消息。
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:xiaomi-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.xiaomi.MiPushRegistar
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/xiaomi/MiPushRegistar;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/xiaomi/MiPushRegistar;->register(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
+  standard:
+    sources:
+      com.umeng.umsdk:xiaomi-umengaccs:
+      - 1.1.0
+      - 1.1.4
+      - 1.2.0
+      - 1.2.1
+      - 1.2.4
+      - 1.2.6
+      - 1.2.7
+      - 1.2.8
+      - 1.2.8-fix
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.xiaomi.MiPushRegistar

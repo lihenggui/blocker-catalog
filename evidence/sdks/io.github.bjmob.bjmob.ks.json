@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.bjmob:bjmob-ks",
+      "namespace": "com.bjmob.supplier.ks",
+      "declarations": [
+        "class:com.bjmob.supplier.ks.EasyKSManager",
+        "method:Lcom/bjmob/supplier/ks/KSUtil;->initAD(Lcom/bjmob/core/EABaseSupplierAdapter;)Z"
+      ],
+      "behavior": {
+        "classes": {
+          "com.bjmob.supplier.ks.KSInterstitialAdapter": "6317dfb4b9825047424df7c1cd261a3dd4b122407778b2396480da156243083c"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bjmob/supplier/ks/KSInterstitialAdapter;->doLoadAD()V",
+              "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.4": "4286d96a42283e9e9a337f61900bdc61a108bff10b4550e548befd497aaf5dd3"
+      }
+    }
+  ]
+}

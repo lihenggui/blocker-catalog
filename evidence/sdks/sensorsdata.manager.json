@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "com.sensorsdata.analytics.android:SensorsDataManager",
+      "namespace": "com.sensorsdata.manager",
+      "declarations": [
+        "class:com.sensorsdata.manager.AnalyticsFlushData",
+        "class:com.sensorsdata.manager.SensorsDataManagerAPI",
+        "method:Lcom/sensorsdata/manager/SensorsDataManagerAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/manager/SMConfigOptions;)V"
+      ],
+      "components": [
+        "component:provider:com.sensorsdata.manager.db.SensorsDataManagerContentProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.sensorsdata.manager.AnalyticsFlushData": "623af55a38bb6e50ad3235c6198ba89f33c1b72a66687e2f2d83d57feba8beca"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/sensorsdata/manager/AnalyticsFlushData;->sendData()V",
+              "Lcom/sensorsdata/manager/AnalyticsFlushData;->sendHttpRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.2": "87863a79f5053c480de40d1c346854aec531c5686ed9c981ecb352977e5608a9",
+        "0.0.3": "fbe3c7889d3226bc2a7ed9c195fc7c0c83ff2e53d57306abfbad915a6225d850"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+id: com.moengage.inapp
+name: MoEngage In-App Helper
+category: marketing
+icon: icon/moengage.svg
+website: https://www.moengage.com
+i18n:
+  en:
+    company: MoEngage
+    description: MoEngage In-App campaign module supporting contextual in-app notifications and engagement
+      tracking.
+  zh-CN:
+    company: MoEngage
+    description: MoEngage 应用内营销活动模块，用于展示场景化应用内通知并追踪用户互动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.inapp.internal.StatsTrackerKt
+v2RuleId: 285
+components:
+  com.moengage.inapp.internal.activity.MoEInAppActivity: null
+variants:
+  standard:
+    sources:
+      com.moengage:inapp:
+      - 10.1.0
+      - 10.2.0
+      - 10.2.1
+      - 10.3.0
+      - 11.0.0
+      - 11.1.0
+      - 11.2.0
+      - 11.2.1
+      - 11.2.2
+      - 11.2.3
+    allOf:
+    - class:com.moengage.inapp.MoEInAppHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+  standard-10ba8e0653:
+    sources:
+      com.moengage:inapp:
+      - 9.4.0
+      - 9.5.0
+      - 9.6.0
+      - 9.6.1
+      - 9.7.0
+    allOf:
+    - class:com.moengage.inapp.MoEInAppHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setupOnAppForeground(Landroid/content/Context;)V
+  standard-9b020b7508:
+    sources:
+      com.moengage:inapp:
+      - 8.7.1
+    allOf:
+    - class:com.moengage.inapp.MoEInAppHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->initialise(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->initialiseModule(Landroid/content/Context;)V
+  standard-d55cc89ddc:
+    sources:
+      com.moengage:inapp:
+      - 10.0.0
+      - 9.8.0
+      - 9.8.1
+      - 9.9.0
+      - 9.9.1
+    allOf:
+    - class:com.moengage.inapp.MoEInAppHelper
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setup(Landroid/content/Context;Lcom/moengage/core/internal/model/SdkInstance;)V
+    - route: deferred
+      entryPoint: instance:Lcom/moengage/inapp/internal/InAppHandlerImpl;->setupOnAppForeground(Landroid/content/Context;)V

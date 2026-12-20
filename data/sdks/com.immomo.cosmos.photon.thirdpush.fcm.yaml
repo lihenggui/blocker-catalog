@@ -1,0 +1,40 @@
+id: com.immomo.cosmos.photon.thirdpush.fcm
+name: Cosmos Photon FCM Push
+category: push-notifications
+website: https://github.com/cosmos33/MMVideoSDK-Android
+i18n:
+  en:
+    company: Momo
+    description: Momo Cosmos Photon vendor push adapter routing notifications through Firebase Cloud Messaging
+      (FCM).
+  zh-CN:
+    company: 陌陌
+    description: 陌陌 Cosmos Photon 厂商推送适配器，用于通过Firebase 云消息传递（FCM）通道下发通知消息。
+components:
+  com.cosmos.photon.push.thirdparty.fcm.FcmPushReceiver: null
+variants:
+  standard:
+    sources:
+      com.immomo.cosmos.photon:thirdpush-fcm:
+      - 2.4.0_061001_tt
+      - 2.4.0_061301_tt
+      - 2.4.0_062001_tt
+      - 2.4.1_062902_tt
+      - 2.4.2_063001_tt
+      - 2.4.2_070101_tt
+      - 2.5.0_070601_tt
+      - 2.5.0_101701_tt
+      - 2.5.0_122001_tt
+      - 2.5.0_122901_tt
+      - 2.5.1_032201_tt
+      - 2.5.1_041901_tt
+      - 2.6_062501_tt
+      - 2.6_070401_tt
+      - 2.6_072401_tt
+      - 2.6_080201_tt
+      - 2.6_091201_tt
+      - 2.6_091202_tt
+      - 2.6_111601_tt
+      - 2.6_112001_tt
+    allOf:
+    - class:com.cosmos.photon.push.thirdparty.fcm.FcmPushEngine

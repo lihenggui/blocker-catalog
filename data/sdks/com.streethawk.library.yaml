@@ -1,0 +1,67 @@
+id: com.streethawk.library
+name: StreetHawk
+category: marketing
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.streethawk.library.StreetHawk
+- kind: audience-profiling
+  allOf:
+  - class:com.streethawk.library.base.StreetHawk
+- kind: behavior-analytics
+  allOf:
+  - class:com.streethawk.library.AppActivityTracking
+v2RuleId: 486
+components:
+  com.streethawk.library.ActivityRecognitionIntentService: null
+  com.streethawk.library.CrashReportingService: null
+  com.streethawk.library.GCMIntentService: null
+  com.streethawk.library.GeofenceService: null
+  com.streethawk.library.Growth: null
+  com.streethawk.library.NewBeaconService: null
+  com.streethawk.library.PushNotificationBroadcastReceiver: null
+  com.streethawk.library.SHFeedbackActivity: null
+  com.streethawk.library.SHMatchGeofence: null
+  com.streethawk.library.SelftestActivity: null
+  com.streethawk.library.SimpleGCMIntentService: null
+  com.streethawk.library.StreethawkBeaconService: null
+  com.streethawk.library.StreethawkBroadcastReceiver: null
+  com.streethawk.library.StreethawkLocationService: null
+  com.streethawk.library.feedback.SHFeedbackActivity: null
+  com.streethawk.library.gcm.SimpleGCMIntentService: null
+  com.streethawk.library.location.LocationService: null
+  com.streethawk.library.location.StreethawkBroadcastReceiver: null
+  com.streethawk.library.location.StreethawkLocationService: null
+  com.streethawk.library.location.StreethawkiBeaconService: null
+variants:
+  api-74229a95e8:
+    sources:
+      com.streethawk:library:
+      - 1.4.2
+      - 1.4.3
+      - 1.5.0
+      - 1.5.2
+      - 1.5.3
+      - 1.6.0
+      - 1.6.1
+      - 1.6.2
+      - 1.6.3
+    allOf:
+    - class:com.streethawk.library.StreetHawk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/StreetHawk;->init(Landroid/app/Application;)V
+  api-9e1d88c1f1:
+    sources:
+      com.streethawk:library:
+      - 1.3.3
+      - 1.3.4
+      - 1.3.5
+      - 1.3.6
+      - 1.4.0
+      - 1.4.1
+    allOf:
+    - class:com.streethawk.library.base.StreetHawk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/streethawk/library/base/StreetHawk;->init(Landroid/app/Application;)V

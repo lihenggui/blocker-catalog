@@ -1,0 +1,28 @@
+id: com.explorestack.geoedge
+name: AppHarbr
+category: ad-quality
+website: https://www.appharbr.com
+i18n:
+  en:
+    company: GeoEdge
+    description: GeoEdge AppHarbr ad-quality protection SDK packaged under ExploreStack to detect and
+      block malicious ads.
+  zh-CN:
+    company: GeoEdge
+    description: 由 ExploreStack 封装的 GeoEdge AppHarbr 广告质量防护 SDK，用于检测并拦截恶意广告。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.appharbr.sdk.adapter.AdQualityAdapterManager
+variants:
+  standard:
+    sources:
+      com.explorestack:geoedge:
+      - 2.11.0
+    allOf:
+    - class:com.appharbr.sdk.engine.AppHarbr
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/appharbr/sdk/engine/AppHarbr;->initialize(Landroid/content/Context;Lcom/appharbr/sdk/configuration/AHSdkConfiguration;Lcom/appharbr/sdk/engine/listeners/OnAppHarbrInitializationCompleteListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/appharbr/sdk/engine/AppHarbr;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/appharbr/sdk/engine/listeners/OnAppHarbrInitializationCompleteListener;)V

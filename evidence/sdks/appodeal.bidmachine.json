@@ -1,0 +1,57 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:bidmachine",
+      "namespace": "com.appodeal.ads.adapters.bidmachine",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.bidmachine.ApdBidMachineContentProvider",
+        "class:com.appodeal.ads.adapters.bidmachine.BidMachineNetwork",
+        "component:provider:com.appodeal.ads.adapters.bidmachine.ApdBidMachineContentProvider"
+      ],
+      "components": [
+        "component:provider:com.appodeal.ads.adapters.bidmachine.ApdBidMachineContentProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.bidmachine.banner.a": "db0f643c67b32fd6b2910103880dc22f3f3b458ffcde46206ce9daad3984448c",
+          "com.appodeal.ads.adapters.bidmachine.interstitial.a": "7f5b900fedae6f520581120a87770cfb9d89fda4335636242daf5bf1a2cd3fc0",
+          "com.appodeal.ads.adapters.bidmachine.native_ad.a": "6b791f9d1adbeb1eec4075ae04bf609af418f32c2f6fa7d4a18e810d4b18a59f",
+          "com.appodeal.ads.adapters.bidmachine.rewarded_video.a": "8023122788925584aa92543e61e5761c32f2233efe6c18375d012a54609cb5d6"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/appodeal/ads/adapters/bidmachine/banner/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lio/bidmachine/banner/BannerView;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/AdView;"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/appodeal/ads/adapters/bidmachine/interstitial/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lio/bidmachine/interstitial/InterstitialAd;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/IAd;"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/appodeal/ads/adapters/bidmachine/native_ad/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lio/bidmachine/nativead/NativeAd;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/IAd;"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/appodeal/ads/adapters/bidmachine/rewarded_video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lio/bidmachine/rewarded/RewardedAd;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/IAd;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "1cb8c5892e4cc133ea43b34546f8214bb5d9e14a5c1655f39bf08b55b27f6007"
+      }
+    }
+  ]
+}

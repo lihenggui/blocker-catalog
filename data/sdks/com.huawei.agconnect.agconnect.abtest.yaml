@@ -1,0 +1,31 @@
+id: com.huawei.agconnect.agconnect.abtest
+name: Huawei AGConnect A/B Testing
+category: ab-testing
+v2RuleId: 345
+variants:
+  standard:
+    sources:
+      com.huawei.agconnect:agconnect-abtest:
+      - 1.7.2.300
+      - 1.7.3.300
+      - 1.7.3.302
+      - 1.8.0.300
+      - 1.8.1.300
+      - 1.9.0.300
+      - 1.9.1.300
+      - 1.9.1.301
+      - 1.9.1.302
+      - 1.9.1.303
+      - 1.9.1.304
+      - 1.9.3.300
+      - 1.9.3.301
+      - 1.9.3.302
+      - 1.9.4.200
+      - 1.9.4.300
+      - 1.9.5.300
+      - 1.9.5.301
+      - 1.9.5.302
+      - 1.9.6.300
+      - 1.9.6.301
+    allOf:
+    - class:com.huawei.agconnect.abtest.AGConnectABTesting

@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "io.github.15198184721:KuaihuoDataCount",
+      "namespace": "com.kuaihuo.data.count",
+      "declarations": [
+        "class:com.kuaihuo.data.count.KuaihuoCountManager",
+        "instance:Lcom/kuaihuo/data/count/KuaihuoCountManager;->initCount(Landroid/app/Application;Z)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kuaihuo.data.count.KuaihuoCountManager": "293ccf064ab78fd16d3b8ab3cf1d8009340de364a7255a087fe6acde681cb8f1",
+          "com.kuaihuo.data.count.managers.ActivityUserStayCountManager": "27ffc67e9cc63969cc9cd9a58b9483ae8fe3a61ab070da556806bdae23b90a9c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/kuaihuo/data/count/managers/ActivityUserStayCountManager;->buildRecordData(Landroid/app/Activity;I)V",
+              "Lcom/kuaihuo/data/count/KuaihuoCountManager;->resetBuildNewTemFile(Lcom/kuaihuo/data/count/enums/CountTagEnum;Ljava/io/File;)Ljava/io/File;",
+              "Lcom/kuaihuo/data/count/utils/HttpHelper;->uploadFinalFiles()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.8": "4982fb80b2c2095816f0496bd44dfffdd6a7e3bdfd7f6426b069dc86552acab7"
+      }
+    }
+  ]
+}

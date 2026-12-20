@@ -1,0 +1,29 @@
+id: org.bidon.zmaticoo.adapter
+name: Bidon Zmaticoo Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Zmaticoo
+      (Maticoo).
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Zmaticoo（Maticoo）。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.zmaticoo.impl.ZmaticooBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.zmaticoo.impl.ZmaticooBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:zmaticoo-adapter:
+      - 2.0.7.1.0
+    allOf:
+    - class:org.bidon.zmaticoo.ZmaticooAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/zmaticoo/ZmaticooAdapter;->init(Landroid/content/Context;Lorg/bidon/zmaticoo/ZmaticooParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

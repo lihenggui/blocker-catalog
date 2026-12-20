@@ -1,0 +1,35 @@
+id: com.raygun.raygun4android
+name: Raygun4Android
+category: crash-reporting
+website: https://github.com/MindscapeHQ/raygun4android
+i18n:
+  en:
+    description: The best Android crash and exception reporter.
+  zh-CN:
+    description: 最佳 Android 崩溃与异常上报工具。
+variants:
+  init:
+    sources:
+      com.raygun:raygun4android:
+      - 5.0.0-alpha3
+    allOf:
+    - class:com.raygun.raygun4android.RaygunClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/raygun/raygun4android/RaygunClient;->init(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: instance:Lcom/raygun/raygun4android/RaygunClient;->init(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/raygun/raygun4android/RaygunClient;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/raygun/raygun4android/RaygunClient;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/raygun/raygun4android/RaygunClient;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/raygun/raygun4android/RaygunClient;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.raygun:raygun4android:
+      - 5.0.0-alpha3
+    allOf:
+    - class:com.raygun.raygun4android.RaygunClient

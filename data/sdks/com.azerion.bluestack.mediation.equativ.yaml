@@ -1,0 +1,27 @@
+id: com.azerion.bluestack.mediation.equativ
+name: BlueStack Equativ Adapter
+category: ad-mediation
+website: https://www.azerion.com/
+i18n:
+  en:
+    company: Azerion
+    description: BlueStack SDK is a library that allow you to handle Ads servers with the easy way.
+  zh-CN:
+    company: Azerion
+    description: BlueStack SDK 是一个用于轻松对接广告服务器的库。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.azerion.bluestack.mediation.BlueStackSASAdapter
+variants:
+  standard:
+    sources:
+      com.azerion:bluestack-mediation-equativ:
+      - 5.1.4.0
+      com.azerion:bluestack-mediation-smartadserver:
+      - 4.4.1.0
+    allOf:
+    - class:com.azerion.bluestack.mediation.BlueStackSASAdapter
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/azerion/bluestack/mediation/BlueStackSASAdapter;-><init>(Ljava/util/HashMap;Landroid/content/Context;Landroid/os/Handler;I)V

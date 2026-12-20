@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "io.github.chenyzh:HeretoBase",
+      "namespace": "com.hereto.library.base",
+      "declarations": [
+        "class:com.hereto.library.base.HeretoUtils",
+        "instance:Lcom/hereto/library/base/ContextProvider;->init(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.hereto.library.base.HeretoWebViewActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.hereto.library.base.EventManager": "ac18221ae9effab5bfbf2506e9afe35392ddbbe6262af4de64b4850e1e6e4dfd"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/hereto/library/base/EventManager;->onEventInfo(Ljava/lang/String;Ljava/util/ArrayList;)V",
+              "Lcom/umeng/analytics/MobclickAgent;->onEvent(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0.2": "3d57e59982f846d0d6a136d25527660384c5acbe1639718f4fb39f902bfd0deb"
+      }
+    }
+  ]
+}

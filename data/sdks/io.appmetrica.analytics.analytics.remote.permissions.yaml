@@ -1,0 +1,14 @@
+id: io.appmetrica.analytics.analytics.remote.permissions
+name: AppMetrica Remote Permissions
+category: analytics
+v2RuleId: 161
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:analytics-remote-permissions:
+      - 7.8.0
+    allOf:
+    - class:io.appmetrica.analytics.remotepermissions.internal.RemotePermissionsModuleEntryPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/appmetrica/analytics/remotepermissions/internal/RemotePermissionsModuleEntryPoint;->initServiceSide(Lio/appmetrica/analytics/modulesapi/internal/service/ServiceContext;Lio/appmetrica/analytics/modulesapi/internal/service/ModuleRemoteConfig;)V

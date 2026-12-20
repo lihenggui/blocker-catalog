@@ -1,0 +1,77 @@
+{
+  "groups": [
+    {
+      "module": "com.batch.android:firebase-dispatcher",
+      "namespace": "com.batch.android.dispatcher.firebase",
+      "declarations": [
+        "class:com.batch.android.dispatcher.firebase.FirebaseDispatcher",
+        "class:com.batch.android.dispatcher.firebase.FirebaseRegistrar",
+        "registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.firebase.FirebaseRegistrar"
+      ],
+      "versions": {
+        "1.0.0": "c1217373c7eda234721ea4773dda5ec2d60adfd6e380b765387afcdb0e427ed1",
+        "2.0.0": "37ab7e3aa11179f6db95ca3db3ebf83f6125e73e46b51ed8eac6daf44f0c1a21",
+        "3.0.0": "9653af87ca1dc00d175158688f2be3053f6beb85f83e61041abe446bc4b4dc17",
+        "3.0.1": "04c6d633777c46409a6dfb69a99b95dcbf2e3bd12fda1c53c14e9960aac86c43"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.firebase.FirebaseDispatcher": "3f9b9da63b65c21325dd01e2505856ccd6ef6e7b6aefe30d4d504ba881355bdf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/firebase/FirebaseDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.firebase.FirebaseDispatcher": "85a09a32617c8166fae8e28c814dc73db85772011342ed7501b015285ecf21ed"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/firebase/FirebaseDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.0": {
+          "classes": {
+            "com.batch.android.dispatcher.firebase.FirebaseDispatcher": "419e5f811568d02599351e748b1b0e0c3641ca9f9ade568dd8ce160fc6137cd7"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/firebase/FirebaseDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "3.0.1": {
+          "classes": {
+            "com.batch.android.dispatcher.firebase.FirebaseDispatcher": "36f72eb40b78cf14cab85333b828e5c672fa7813d75e92d0ad0a8dec6519c8a8"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/batch/android/dispatcher/firebase/FirebaseDispatcher;->dispatchEvent(Lcom/batch/android/Batch$EventDispatcher$Type;Lcom/batch/android/Batch$EventDispatcher$Payload;)V",
+                "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

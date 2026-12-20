@@ -1,0 +1,23 @@
+id: com.coralogix.android.sdk
+name: Coralogix Android SDK
+category: observability
+website: https://github.com/coralogix/android-sdk
+i18n:
+  en:
+    description: RUM Android SDK.
+  zh-CN:
+    description: 适用于 Android 的 RUM 真实用户监控 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.coralogix.android.sdk.internal.features.session_replay.SessionReplay
+variants:
+  standard:
+    sources:
+      com.coralogix:android-sdk:
+      - 2.4.41
+    allOf:
+    - class:com.coralogix.android.sdk.internal.manager.SDKManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/coralogix/android/sdk/CoralogixRum;->initialize(Landroid/app/Application;Lcom/coralogix/android/sdk/model/CoralogixOptions;Lcom/coralogix/android/sdk/model/Framework;)V

@@ -1,0 +1,28 @@
+id: com.surveymonkey.surveymonkey.android.sdk
+name: SurveyMonkey
+category: surveys
+icon: icon/surveymonkey.svg
+website: https://github.com/mntv-mobile/surveymonkey_android_sdk
+i18n:
+  en:
+    description: The SurveyMonkey Mobile Feedback SDK gives you all the tools you need to collect user
+      feedback about your in-app experience.
+  zh-CN:
+    description: SurveyMonkey 移动反馈 SDK 提供了收集应用内体验用户反馈所需的全套工具。
+components:
+  com.surveymonkey.surveymonkeyandroidsdk.SMFeedbackActivity: null
+variants:
+  standard:
+    sources:
+      com.surveymonkey:surveymonkey-android-sdk:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.0.3
+      - 3.0.4
+      - 3.0.5
+      - 3.0.6
+      - 3.0.7
+      - 3.0.8
+    allOf:
+    - class:com.surveymonkey.surveymonkeyandroidsdk.manager.SurveyManager

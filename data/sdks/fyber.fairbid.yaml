@@ -1,0 +1,50 @@
+id: fyber.fairbid
+name: Fyber FairBid
+category: advertising-mediation
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.fairbid.sdk.mediation.adapter.applovin.AppLovinAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.fairbid.sdk.mediation.adapter.ironsource.IronSourceAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.fyber.fairbid.sdk.mediation.adapter.meta.MetaAdapter
+additionalPackages:
+- com.fyber.fairbid.internal
+v2RuleId: 130
+components:
+  com.fyber.fairbid.internal.UncaughtExceptionHandlerContentProvider: null
+  com.fyber.fairbid.sdk.testsuite.views.TestSuiteActivity: null
+variants:
+  standard:
+    sources:
+      com.fyber:fairbid-sdk:
+      - 3.57.0
+      - 3.57.1
+      - 3.58.0
+      - 3.58.1
+      - 3.58.2
+      - 3.59.0
+      - 3.60.0
+      - 3.61.0
+      - 3.62.0
+      - 3.63.0
+      - 3.63.1
+      - 3.63.2
+      - 3.64.0
+      - 3.65.0
+      - 3.65.1
+      - 3.66.0
+      - 3.66.1
+      - 3.66.2
+      - 3.67.0
+      - 3.68.0
+    allOf:
+    - class:com.fyber.fairbid.sdk.mediation.FairBidListenerHandler
+    - class:com.fyber.fairbid.sdk.placements.PlacementsHandler
+    - class:com.fyber.fairbid.sdk.session.UserSessionManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/fyber/fairbid/sdk/extensions/unity3d/UnityHelper;->start(Ljava/lang/String;ILjava/lang/String;)V

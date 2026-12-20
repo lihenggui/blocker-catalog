@@ -1,0 +1,21 @@
+id: io.github.zsmarter.api.hulk.honor
+name: Hulk Honor Push
+category: push-notifications
+website: https://github.com/zsmarter-api/hulk
+i18n:
+  en:
+    company: ZSmarter
+    description: Honor Push channel module for the ZSmarter Hulk Android push SDK.
+  zh-CN:
+    company: ZSmarter
+    description: ZSmarter Hulk Android 推送 SDK 的荣耀推送通道子模块。
+components:
+  com.zsmarter.hulk.honor_push.HulkHonorMsgService: null
+variants:
+  standard:
+    sources:
+      io.github.zsmarter-api:hulk-honor:
+      - 1.0.1
+      - 1.0.2
+    allOf:
+    - class:com.zsmarter.hulk.honor_push.HonorPush

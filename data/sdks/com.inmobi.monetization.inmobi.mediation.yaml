@@ -1,0 +1,33 @@
+id: com.inmobi.monetization.inmobi.mediation
+name: AerServ
+category: ad-mediation
+icon: icon/inmobi.svg
+website: http://www.inmobi.com/sdk/downloads
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Ad Network and Rendering Framework
+  zh-CN:
+    company: InMobi
+    description: InMobi 广告网络与渲染框架
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.aerserv.sdk.adapter.YahooInterstitialAdapter
+variants:
+  standard:
+    sources:
+      com.inmobi.monetization:inmobi-mediation:
+      - 10.1.4
+    allOf:
+    - class:com.aerserv.sdk.AerServAd
+    - class:com.aerserv.sdk.AerServSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lcom/inmobi/sdk/SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;)V
+    - route: explicit
+      entryPoint: method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V

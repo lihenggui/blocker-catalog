@@ -1,0 +1,11 @@
+recommendToBlock: false
+lastUpdateTime: '2026-12-19T03:20:00Z'
+i18n:
+  en:
+    description: Internal ContentProvider (authority tv.danmaku.bili.neuron.storage2) providing cross-process
+      event cache storage (require, release, query_deleted) for Bilibili's Neuron telemetry SDK.
+    disableEffect: Stops Neuron v2 cache IPC calls; kept not-recommended because ContentResolver.call()
+      on a disabled provider can throw if a caller does not catch it.
+  zh-CN:
+    description: 内部 ContentProvider（authority 为 tv.danmaku.bili.neuron.storage2），为哔哩哔哩 Neuron 埋点 SDK 提供跨进程事件缓存读写（require、release、query_deleted）。
+    disableEffect: 禁用后中断 Neuron v2 事件缓存跨进程调用，但未捕获异常的 ContentResolver.call() 调用方可能报错。

@@ -1,0 +1,24 @@
+id: com.redbricklane.zapr.banner.zapr.banner.sdk
+name: Zapr Banner SDK
+category: ads
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.redbricklane.zapr.bannersdk.ZaprInterstitialAd
+v2RuleId: 327
+variants:
+  standard:
+    sources:
+      com.redbricklane.zapr.banner:zapr-banner-sdk:
+      - 8.1.0
+    allOf:
+    - class:com.redbricklane.zapr.bannersdk.ZaprBannerAd
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/redbricklane/zapr/bannersdk/ZaprBannerAd;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/redbricklane/zapr/bannersdk/ZaprBannerAd;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/redbricklane/zapr/bannersdk/ZaprBannerAd;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+    - route: explicit
+      entryPoint: constructor:Lcom/redbricklane/zapr/bannersdk/ZaprInterstitialAd;-><init>(Landroid/content/Context;)V

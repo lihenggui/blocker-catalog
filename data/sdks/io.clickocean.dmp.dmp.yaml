@@ -1,0 +1,28 @@
+id: io.clickocean.dmp.dmp
+name: ClickOcean DMP
+category: advertising
+website: https://github.com/ClickOcean/dmp.android
+i18n:
+  en:
+    company: ClickOcean
+    description: ClickOcean Data Management Platform (DMP) Android SDK for audience data collection and
+      ad targeting.
+  zh-CN:
+    company: ClickOcean
+    description: ClickOcean 数据管理平台（DMP）Android SDK，用于受众数据采集与广告定向投放。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.clickocean.dmp.ClickOceanDmp
+variants:
+  standard:
+    sources:
+      io.clickocean.dmp:dmp:
+      - 0.1.0
+      io.clickocean:dmp:
+      - 1.0.12
+    allOf:
+    - class:io.clickocean.dmp.ClickOceanDmp
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/clickocean/dmp/ClickOceanDmp;->startTracking(Landroid/app/Application;)V

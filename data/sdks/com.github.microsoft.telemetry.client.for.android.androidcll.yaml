@@ -1,0 +1,26 @@
+id: com.github.microsoft.telemetry.client.for.android.androidcll
+name: Microsoft Telemetry Client for Android
+category: analytics
+icon: icon/microsoft.svg
+website: https://github.com/Microsoft/Telemetry-Client-for-Android
+i18n:
+  en:
+    company: Microsoft
+    description: Telemetry Client for Android for use by ApplicationInsights-Android
+  zh-CN:
+    company: 微软
+    description: 供 ApplicationInsights-Android 使用的 Android 遥测客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.microsoft.cll.android.EventQueueWriter
+variants:
+  standard:
+    sources:
+      com.github.microsoft.telemetry-client-for-android:AndroidCll:
+      - 3.0.3
+    allOf:
+    - class:com.microsoft.cll.android.Cll
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/microsoft/cll/android/AndroidCll;->initialize(Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;)Lcom/microsoft/telemetry/IChannel;

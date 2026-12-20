@@ -1,0 +1,87 @@
+{
+  "groups": [
+    {
+      "module": "com.pubscale.sdkone:core",
+      "namespace": "com.greedygame.core",
+      "declarations": [
+        "class:com.greedygame.core.GreedyGameAds",
+        "instance:Lcom/greedygame/core/GreedyGameAds$Companion;->initWith(Lcom/greedygame/core/AppConfig;)V",
+        "instance:Lcom/greedygame/core/GreedyGameAds$Companion;->initWith(Lcom/greedygame/core/AppConfig;Lcom/greedygame/core/interfaces/GreedyGameAdsEventsListener;)V",
+        "method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;)V",
+        "method:Lcom/greedygame/core/GreedyGameAds;->initWith(Lcom/greedygame/core/AppConfig;Lcom/greedygame/core/interfaces/GreedyGameAdsEventsListener;)V"
+      ],
+      "components": [
+        "component:activity:com.greedygame.core.uii.GreedyGameActivity",
+        "component:service:com.greedygame.core.reporting.crash.CrashReporterService",
+        "component:service:com.greedygame.core.reporting.crash.SupportCrashReporterService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.greedygame.core.adview.general.GGAdview": "51f32ce5ec1fe2e0f812d4922b6ba8491e8bf78a4d072f557be08b3563943801",
+          "com.greedygame.core.network.model.responses.Ad": "7b987f2551f6cebb056a464a3f50496eeaf840741b81abd9ea9eaa9b5b5c05b4"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/greedygame/core/network/model/responses/Ad;->fireGGImpressionSignal(Lcom/greedygame/core/ad/models/AdUnitMeasurements;)V",
+              "Lcom/pubscale/sdkone/core/ct;->submit()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/greedygame/core/adview/general/GGAdview;->onVisibilityChanged(Z)V",
+              "Lcom/greedygame/core/adview/general/GGAdview;->loadAd(Lcom/greedygame/core/adview/general/AdLoadCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.01-beta2": "b5eea6def1b74a67952f87a60b2f9a25f4a4232ac707d6aff9219902a6c5d409"
+      }
+    },
+    {
+      "module": "com.pubscale.sdkone:core",
+      "namespace": "com.pubscale.sdkone.core",
+      "declarations": [
+        "class:com.pubscale.sdkone.core.GreedyGameAds",
+        "instance:Lcom/pubscale/sdkone/core/GreedyGameAds$Companion;->initWith(Lcom/pubscale/sdkone/core/AppConfig;)V",
+        "instance:Lcom/pubscale/sdkone/core/GreedyGameAds$Companion;->initWith(Lcom/pubscale/sdkone/core/AppConfig;Lcom/pubscale/sdkone/core/interfaces/GreedyGameAdsEventsListener;)V",
+        "method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;)V",
+        "method:Lcom/pubscale/sdkone/core/GreedyGameAds;->initWith(Lcom/pubscale/sdkone/core/AppConfig;Lcom/pubscale/sdkone/core/interfaces/GreedyGameAdsEventsListener;)V"
+      ],
+      "components": [
+        "component:activity:com.pubscale.sdkone.core.uii.GreedyGameActivity",
+        "component:service:com.pubscale.sdkone.core.reporting.crash.CrashReporterService",
+        "component:service:com.pubscale.sdkone.core.reporting.crash.SupportCrashReporterService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.greedygame.core.adview.general.GGAdview": null,
+          "com.greedygame.core.network.model.responses.Ad": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "0.01-beta4": "42ffed82934b9af8801b54e53a69e9e4ea78495fe4ddf9d4878a972c406223d5",
+        "0.02": "acf287c1d47aea3ec901e1df8ea072f9f7a08c04be8b1cceadfcf4233aa5c41e",
+        "0.03": "0e11df314cbfcf262d4d6bab121c91534b9c1ccf9f01fb39923d26f1d8313393",
+        "0.03-rc1": "6ff055fdbdfef586983de86c1afdb344a087f2ed2417c9799831e7e392a99f24",
+        "0.03-rc10": "40dcaa143e63691c87182245e57b1a3eb08984589044fa8fecca3313aa269d7c",
+        "0.03-rc11": "4a762af118302c47fa230a77052f5d2a3dbf3f250046a33a56cb66acc1893e16",
+        "0.03-rc12": "2ec9f447585f403cb7e36767d385fd5e717d66a4891faa10473f0c0bc8086abf",
+        "0.03-rc2": "297709ae02a419d6e9213dd5d5f99b9ce7968b48a7234699fa54f1321c72bccb",
+        "0.03-rc3": "885941779cdc0a1afa9484f01c06a3a00e9cf831fbc006456e1d20ed10b2bcde",
+        "0.03-rc4": "e2290592fbb5a1d9117cdb54dd7e85af5fac57bbfda15fe7e021b08e48b032ce",
+        "0.03-rc5": "1397ddbf7944711369cc68a0cea9db4781c8995b0190d30843543b9be8dd8dc4",
+        "0.03-rc6": "b2ac0e447e2aeb96fe69f8cc20d68d13757ea572d387d12211d3619d3ea68fc5",
+        "0.03-rc8": "c845656431e9be1c031058cd4e560ec546c1a6096b6297f8ad29b13f90766123",
+        "0.03-rc9": "a75e00848f2ea27e71ae07609851a8e37ee00ce164ee6899af0455cf853ef250",
+        "0.04-rc1": "2a6653fad1d5469b0afbb6eb712d1cd938392412a1a2e24c53a777c3bb9fb04f",
+        "0.04-rc2": "9bd70f76ff88371ad125aee580fe5b8b470f05bfbb6cd6d4d3b1e268b5796c8c",
+        "0.04-rc3": "bb908c68f4ced2350d5a92ac3e688b7b9514b1505a99f2a6f3ad11bd017cd157"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+id: com.github.ajitsing.sherlock
+name: Sherlock
+category: crash-reporting
+website: https://github.com/ajitsing/Sherlock
+i18n:
+  en:
+    description: A library to capture android app crashes and show their details
+  zh-CN:
+    description: 用于捕获 Android 应用崩溃并展示其详情的库
+components:
+  com.singhajit.sherlock.crashes.activity.CrashActivity: null
+variants:
+  standard:
+    sources:
+      com.github.ajitsing:sherlock:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+    allOf:
+    - class:com.singhajit.sherlock.core.Sherlock
+    - class:com.singhajit.sherlock.core.investigation.CrashReporter
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/singhajit/sherlock/core/Sherlock;->init(Landroid/content/Context;)V

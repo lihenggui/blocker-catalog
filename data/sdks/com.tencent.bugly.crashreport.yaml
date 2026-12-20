@@ -1,0 +1,29 @@
+id: com.tencent.bugly.crashreport
+name: Bugly Crash Report
+category: crash-reporting
+v2RuleId: 11
+variants:
+  initialize:
+    sources:
+      com.tencent.bugly:crashreport:
+      - 4.1.9.7
+    allOf:
+    - class:com.tencent.bugly.crashreport.BuglyHintException
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tencent/bugly/crashreport/CrashReport;->initCrashReport(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/bugly/crashreport/CrashReport;->initCrashReport(Landroid/content/Context;Lcom/tencent/bugly/crashreport/CrashReport$UserStrategy;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/bugly/crashreport/CrashReport;->initCrashReport(Landroid/content/Context;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/bugly/crashreport/CrashReport;->initCrashReport(Landroid/content/Context;Ljava/lang/String;ZLcom/tencent/bugly/crashreport/CrashReport$UserStrategy;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/bugly/crashreport/CrashReport;->startCrashReport()V
+  standard:
+    sources:
+      com.tencent.bugly:crashreport:
+      - 4.1.9.3
+      - 4.1.9.7
+    allOf:
+    - class:com.tencent.bugly.crashreport.BuglyHintException

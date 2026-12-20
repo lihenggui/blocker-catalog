@@ -1,0 +1,78 @@
+id: com.adgem.adgem.android
+name: AdGem
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adgem.android.internal.AdGemImpl
+- kind: ad-serving
+  allOf:
+  - class:com.adgem.android.internal.VideoAdActivity
+- kind: behavior-analytics
+  allOf:
+  - class:com.adgem.android.internal.RealGem
+v2RuleId: 445
+components:
+  com.adgem.android.internal.BootstrapContextProvider: null
+  com.adgem.android.internal.EndCardActivity: null
+  com.adgem.android.internal.VideoAdActivity: null
+  com.adgem.android.internal.WebViewAdActivity: null
+  com.adgem.android.internal.offerwall.OfferWallActivity: null
+  com.adgem.android.internal.offerwall.OfferwallActivity: null
+variants:
+  api-86f795f7f4:
+    sources:
+      com.adgem:adgem-android:
+      - 1.0.0
+      - 3.0.0
+      - 3.0.1
+      - 3.2.0
+      - 3.3.0
+      - 3.3.24
+    allOf:
+    - class:com.adgem.android.AdGem
+    - class:com.adgem.android.AdGemCallback
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.adgem.android.internal.BootstrapContextProvider
+  api-95b8d3fb8e:
+    sources:
+      com.adgem:adgem-android:
+      - 5.0.0
+      - 5.4.1
+      - 5.4.2
+      - 5.5.3
+      - 6.0.0
+    allOf:
+    - class:com.adgem.android.AdGem
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adgem/android/AdGem;->initialize(Landroid/content/Context;Lcom/adgem/android/AdGemConfig;)V
+  api-98d049a5e1:
+    sources:
+      com.adgem:adgem-android:
+      - 1.0.0
+      - 3.3.24
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.1.10
+      - 4.1.11
+      - 4.1.9
+      - 4.2.0
+      - 4.2.2
+      - 4.2.3
+    allOf:
+    - class:com.adgem.android.AdGem
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adgem/android/internal/RealGem;->init(Landroid/content/Context;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.adgem:adgem-android:
+      - 3.0.0
+      - 3.0.1
+      - 3.2.0
+      - 3.3.0
+    allOf:
+    - class:com.adgem.android.AdGem

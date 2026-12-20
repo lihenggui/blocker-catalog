@@ -1,0 +1,37 @@
+id: in.payu.payuanalytics
+name: PayU Analytics
+category: analytics
+icon: icon/payu.svg
+website: https://github.com/payu-intrepos/payu-mob-analytics
+i18n:
+  en:
+    company: PayU
+    description: Analytics SDK for PayU Android.
+  zh-CN:
+    company: PayU
+    description: 适用于 PayU Android 的统计分析 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.payu.payuanalytics.analytics.manager.a
+  - class:com.payu.payuanalytics.analytics.network.a
+variants:
+  standard:
+    sources:
+      in.payu:payuanalytics:
+      - 1.5.3
+    allOf:
+    - class:com.payu.payuanalytics.analytics.factory.AnalyticsFactory
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/payu/payuanalytics/analytics/model/PayUAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: instance:Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics;
+    - route: explicit
+      entryPoint: instance:Lcom/payu/payuanalytics/analytics/model/PayUAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/PayUAnalytics;
+    - route: explicit
+      entryPoint: instance:Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics;

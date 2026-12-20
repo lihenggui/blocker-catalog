@@ -1,0 +1,45 @@
+id: ir.tapsell.mediation.adapter.admob
+name: AdMob Mediation Adapter (Tapsell)
+category: ad-mediation
+website: https://tapsell.ir
+i18n:
+  en:
+    company: Tapsell
+    description: Admob adapter module for Tapsell mediation library
+  zh-CN:
+    company: Tapsell
+    description: 用于 Tapsell 广告聚合库的 AdMob 适配器模块
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.admob.e$d
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.admob.g$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.admob.o$d
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.admob.s$d
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.admob.v$d
+variants:
+  standard:
+    sources:
+      ir.tapsell.mediation.adapter:admob:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:admob-cordova:
+      - 1.0.0-beta03
+      ir.tapsell.mediation.adapter:admob-flutter:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:admob-reactnative:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:admob-unity:
+      - 1.0.2-beta08
+    allOf:
+    - class:ir.tapsell.mediation.adapter.admob.AdmobInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/admob/AbstractAdmobInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

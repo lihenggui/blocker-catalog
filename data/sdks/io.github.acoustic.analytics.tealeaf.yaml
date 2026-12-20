@@ -1,0 +1,47 @@
+id: io.github.acoustic.analytics.tealeaf
+name: Tealeaf
+category: analytics
+icon: icon/acoustic.svg
+website: https://github.com/acoustic-analytics/Android_Maven
+i18n:
+  en:
+    company: Acoustic
+    description: Acoustic Tealeaf customer behavioral analytics and session capture SDK for Android.
+  zh-CN:
+    company: Acoustic
+    description: Acoustic Tealeaf Android 客户行为分析与会话捕获 SDK。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.tl.uic.util.kotlin.CustomTouchEventViewGroup
+variants:
+  api-01d10ef877:
+    sources:
+      io.github.go-acoustic:tealeaf:
+      - 10.4.15
+    allOf:
+    - class:com.tl.uic.Tealeaf
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tl/uic/TealeafEOLifecycleObject;->init(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable()V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      io.github.acoustic-analytics:tealeaf:
+      - 10.3.362
+    allOf:
+    - class:com.tl.uic.TLFCache
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tl/uic/TealeafEOLifecycleObject;->init(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable()V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/tl/uic/Tealeaf;->enable(Ljava/lang/String;Ljava/lang/String;)V

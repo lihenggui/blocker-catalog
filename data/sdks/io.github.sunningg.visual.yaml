@@ -1,0 +1,23 @@
+id: io.github.sunningg.visual
+name: Yunxi Visual
+category: analytics
+website: https://github.com/sunningg/fuzzy-tribble
+i18n:
+  en:
+    description: The official Android SDK for Yunxi Analytics.
+  zh-CN:
+    description: Yunxi Analytics 官方 Android SDK。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:cn.yunxi.analytics.android.sdk.visual.ViewSnapshot$RootViewFinder
+variants:
+  standard:
+    sources:
+      io.github.sunningg:visual:
+      - 0.0.3
+    allOf:
+    - class:cn.yunxi.analytics.android.sdk.visual.HeatMapService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/yunxi/analytics/android/sdk/visual/YXVisualProtocolImpl;->install(Landroid/content/Context;Lcn/yunxi/analytics/android/sdk/YXConfigOptions;)V

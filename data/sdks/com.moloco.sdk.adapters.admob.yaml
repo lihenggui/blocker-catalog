@@ -1,0 +1,31 @@
+id: com.moloco.sdk.adapters.admob
+name: Moloco AdMob Adapter
+category: advertising
+icon: icon/moloco.svg
+website: https://www.moloco.com/
+i18n:
+  en:
+    company: Moloco
+    description: Moloco Android SDK
+  zh-CN:
+    company: Moloco
+    description: 适用于 Android 的 Moloco SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.moloco.AdmobBannerAdAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.google.ads.mediation.moloco.FullscreenAdHelperKt
+additionalPackages:
+- com.google.ads.mediation.moloco
+variants:
+  standard:
+    sources:
+      com.moloco.sdk.adapters:admob:
+      - 3.7.2.0
+    allOf:
+    - class:com.moloco.sdk.adapter.admob.Version
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/ads/mediation/moloco/AdmobAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

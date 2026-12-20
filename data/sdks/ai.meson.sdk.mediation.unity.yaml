@@ -1,0 +1,29 @@
+id: ai.meson.sdk.mediation.unity
+name: Unity Ads Mediation Adapter (Meson)
+category: advertising
+website: https://meson.ai/
+i18n:
+  en:
+    company: Meson
+    description: Unity Adapter acts a bridge between Meson SDK and Unity SDK and handles all ad lifecycle
+      within the adapter and communicates back to Meson SDK.
+  zh-CN:
+    company: Meson
+    description: Unity 适配器，作为 Meson SDK 与 Unity SDK 之间的桥梁，在适配器内处理全部广告生命周期并与 Meson SDK 通信。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.unity.UnityBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:ai.meson.mediation.adapters.unity.UnityInterstitialAdapter
+variants:
+  standard:
+    sources:
+      ai.meson.sdk.mediation:unity:
+      - 4.9.2.0-beta1
+    allOf:
+    - class:ai.meson.mediation.adapters.unity.UnitySDKAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/meson/mediation/adapters/unity/UnitySDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V

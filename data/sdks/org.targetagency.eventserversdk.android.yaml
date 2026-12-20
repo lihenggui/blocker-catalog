@@ -1,0 +1,24 @@
+id: org.targetagency.eventserversdk.android
+name: EventServer SDK
+category: analytics
+i18n:
+  en:
+    description: Android SDK Client for TargetAgency EventServer
+  zh-CN:
+    description: TargetAgency EventServer 的 Android SDK 客户端
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:org.targetagency.es.handlers.PushToServerEventHandler
+variants:
+  standard:
+    sources:
+      org.targetagency:eventserversdk-android:
+      - 1.0.1
+    allOf:
+    - class:org.targetagency.es.EsEngine
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lorg/targetagency/es/DefaultEsEngine;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: constructor:Lorg/targetagency/es/DefaultEsEngine;-><init>(Landroid/content/Context;Ljava/lang/String;Lorg/targetagency/es/EsEngineConfig;)V

@@ -1,0 +1,29 @@
+id: io.adtrace.adtrace.android.webbridge
+name: AdTrace Web Bridge
+category: attribution
+icon: icon/adtrace.svg
+website: https://github.com/adtrace/adtrace_sdk_android
+i18n:
+  en:
+    company: AdTrace
+    description: The WebBridge plugin for AdTrace SDK Android
+  zh-CN:
+    company: AdTrace
+    description: AdTrace Android SDK 的 WebBridge 插件
+capabilities:
+- kind: attribution
+  allOf:
+  - class:io.adtrace.sdk.webbridge.AdTraceBridgeInstance
+  - class:io.adtrace.sdk.webbridge.AdTraceBridgeUtil
+variants:
+  standard:
+    sources:
+      io.adtrace:adtrace-android-webbridge:
+      - 2.5.0
+      io.adtrace:android-sdk-plugin-webbridge:
+      - 2.6.1
+    allOf:
+    - class:io.adtrace.sdk.webbridge.AdTraceBridge
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/adtrace/sdk/webbridge/AdTraceBridgeInstance;->onCreate(Ljava/lang/String;)V

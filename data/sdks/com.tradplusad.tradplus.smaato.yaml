@@ -1,0 +1,26 @@
+id: com.tradplusad.tradplus.smaato
+name: TradPlus Smaato Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Smaato.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Smaato。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.smaato.SmaatoBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.smaato.SmaatoInterstitial
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-smaato:
+      - 38.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.smaato.SmaatoBanner

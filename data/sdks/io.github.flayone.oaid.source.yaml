@@ -1,0 +1,17 @@
+id: io.github.flayone.oaid.source
+name: OAID Source
+category: device-identification
+website: https://github.com/flayone/OaidProject
+i18n:
+  en:
+    description: Open-source Android library for retrieving device OAID identifiers without the closed-source
+      MSA SDK.
+  zh-CN:
+    description: 开源 Android OAID 设备标识获取库，用于替代闭源 MSA SDK 获取各厂商设备 OAID。
+variants:
+  standard:
+    sources:
+      io.github.flayone:oaid-source:
+      - 1.1.0
+    allOf:
+    - class:com.flayone.oaid.OAIDManager

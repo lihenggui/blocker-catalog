@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "software.aws.solution:clickstream",
+      "namespace": "software.aws.solution.clickstream",
+      "declarations": [
+        "class:software.aws.solution.clickstream.client.ClickstreamManager",
+        "method:Lsoftware/aws/solution/clickstream/ClickstreamAnalytics;->init(Landroid/content/Context;)V",
+        "method:Lsoftware/aws/solution/clickstream/ClickstreamAnalytics;->init(Landroid/content/Context;Lsoftware/aws/solution/clickstream/ClickstreamConfiguration;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "software.aws.solution.clickstream.client.AutoRecordEventClient": "80c5af9f67d9544ec05b79335aad595ae5feee9b3f4170d2b2151fb0c8c55ca8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lsoftware/aws/solution/clickstream/client/AutoRecordEventClient;->recordUserEngagement()V",
+              "Lsoftware/aws/solution/clickstream/client/AnalyticsClient;->recordEvent(Lsoftware/aws/solution/clickstream/client/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "1992d18ca90fd093484ceb2345a7a6d724f70d99f722053a1bd732be722b0665"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+id: com.myunidays.segmenkt.android
+name: Segmenkt
+category: analytics
+website: https://github.com/MyUNiDAYS/Segmenkt
+i18n:
+  en:
+    description: Kotlin Multiplatform Wrapper for Segment
+  zh-CN:
+    description: Segment 的 Kotlin Multiplatform 封装库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.myunidays.segmenkt.AndroidFirebaseIntegration
+variants:
+  standard:
+    sources:
+      com.myunidays:Segmenkt-android:
+      - 0.3.4
+    allOf:
+    - class:com.myunidays.segmenkt.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/myunidays/segmenkt/Analytics$Companion;->setup(Lcom/myunidays/segmenkt/Configuration;)Lcom/myunidays/segmenkt/Analytics;

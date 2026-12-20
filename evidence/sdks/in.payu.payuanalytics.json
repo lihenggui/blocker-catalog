@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "in.payu:payuanalytics",
+      "namespace": "com.payu.payuanalytics",
+      "declarations": [
+        "class:com.payu.payuanalytics.analytics.factory.AnalyticsFactory",
+        "constructor:Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V",
+        "constructor:Lcom/payu/payuanalytics/analytics/model/PayUAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V",
+        "constructor:Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)V",
+        "instance:Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/ClevertapAnalytics;",
+        "instance:Lcom/payu/payuanalytics/analytics/model/PayUAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/PayUAnalytics;",
+        "instance:Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics$Companion;->getInstance(Landroid/content/Context;Ljava/lang/String;Lcom/payu/payuanalytics/analytics/model/AnalyticsConfig;Ljava/util/HashMap;)Lcom/payu/payuanalytics/analytics/model/PayUDeviceAnalytics;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.payu.payuanalytics.analytics.manager.a": "a86ae342c7892a33fed2412b2125ed83fe04f31fa23487a85ea1c2f0ed609074",
+          "com.payu.payuanalytics.analytics.network.a": "66e2b58c0b23452c5199431c97bb0538b1cb397a9ca98a2d6e545239e69186a5"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/payu/payuanalytics/analytics/manager/a;->d()V",
+              "Lcom/payu/payuanalytics/analytics/network/a;->a()V",
+              "Lokhttp3/Call;->enqueue(Lokhttp3/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.5.3": "efd660407a65471538c03c1cee40385dc2cbd758808b3a8df6ef829783eef389"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: com.conviva.sdk.conviva.instrumentation.tracker
+name: Conviva Instrumentation Tracker
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.conviva.instrumentation.tracker.EventBroadcaster
+  - class:com.conviva.instrumentation.tracker.ViewInstrumentation$Companion
+v2RuleId: 221
+variants:
+  standard:
+    sources:
+      com.conviva.sdk:conviva-instrumentation-tracker:
+      - 0.2.9
+    allOf:
+    - class:com.conviva.instrumentation.tracker.ViewInstrumentation

@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "ai.meson.sdk.mediation:vungle",
+      "namespace": "ai.meson.mediation.adapters.vungle",
+      "declarations": [
+        "class:ai.meson.mediation.adapters.vungle.VungleSDKAdapter",
+        "instance:Lai/meson/mediation/adapters/vungle/VungleSDKAdapter;->initOnSDKInit(Lai/meson/sdk/adapters/AdapterSdkConfiguration;Lai/meson/sdk/MesonSdkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "ai.meson.mediation.adapters.vungle.VungleBannerAdapter": "41c77aa68d19bbc81dafa08adae66df4e54be5cd8164ba8e574502a84711c547",
+          "ai.meson.mediation.adapters.vungle.VungleInterstitialAdapter": "781167986caa37a15118bb58a7406e7252016e96f079175ee33cdb0eadc17da8",
+          "ai.meson.mediation.adapters.vungle.VungleRewardedAdapter": "30bb602e8db087eb492f26c7cbb8b5b91e2881ecff5cda7afa736ccc744deb87"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/vungle/VungleBannerAdapter;->createAndLoadBanner(Lai/meson/sdk/adapters/AdapterAdConfiguration;)V",
+              "Lcom/vungle/warren/Banners;->loadBanner(Ljava/lang/String;Ljava/lang/String;Lcom/vungle/warren/BannerAdConfig;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/vungle/VungleInterstitialAdapter;->createInterstitial()V",
+              "Lcom/vungle/warren/Vungle;->loadAd(Ljava/lang/String;Ljava/lang/String;Lcom/vungle/warren/AdConfig;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lai/meson/mediation/adapters/vungle/VungleRewardedAdapter;->createRewarded()V",
+              "Lcom/vungle/warren/Vungle;->loadAd(Ljava/lang/String;Ljava/lang/String;Lcom/vungle/warren/AdConfig;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.12.1.0-beta4": "2311e2d541bf64110d54fc3abcbe540250d991566e3c867e9c33b12491cb304c"
+      }
+    }
+  ]
+}

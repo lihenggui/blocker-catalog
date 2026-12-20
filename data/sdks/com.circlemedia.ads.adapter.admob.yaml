@@ -1,0 +1,23 @@
+id: com.circlemedia.ads.adapter.admob
+name: CircleMedia AdMob Adapter
+category: ads
+website: https://circle-media.gitbook.io/documentation/
+i18n:
+  en:
+    description: Circle media ads android sdk
+  zh-CN:
+    description: Circle 媒体广告 Android SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ccmedia.ads.mediation.admob.AdmobAdapter
+variants:
+  standard:
+    sources:
+      com.circlemedia.ads:adapter-admob:
+      - 1.0.0
+    allOf:
+    - class:com.ccmedia.ads.mediation.admob.AdmobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ccmedia/ads/mediation/admob/AdmobAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

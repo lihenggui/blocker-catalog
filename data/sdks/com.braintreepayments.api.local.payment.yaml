@@ -1,0 +1,23 @@
+id: com.braintreepayments.api.local.payment
+name: Braintree Local Payments
+category: payments
+icon: icon/braintree.svg
+website: https://github.com/braintree/braintree_android
+i18n:
+  en:
+    company: Braintree
+    description: Local Payment dependencies for Braintree Android.
+  zh-CN:
+    company: Braintree
+    description: Braintree Android 本地支付依赖库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braintreepayments.api.localpayment.LocalPaymentClient
+variants:
+  standard:
+    sources:
+      com.braintreepayments.api:local-payment:
+      - 5.13.0
+    allOf:
+    - class:com.braintreepayments.api.localpayment.LocalPaymentClient

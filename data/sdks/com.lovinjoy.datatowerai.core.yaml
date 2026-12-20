@@ -1,0 +1,47 @@
+id: com.lovinjoy.datatowerai.core
+name: DataTower Analytics
+category: analytics
+website: https://github.com/datatower-ai/sdk-core-android
+i18n:
+  en:
+    description: DataTower.ai Android SDK
+  zh-CN:
+    description: DataTower.ai 的 Android SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:ai.datatower.ad.DTAdReport
+additionalPackages:
+- ai.datatower.ad
+variants:
+  standard:
+    sources:
+      com.lovinjoy:datatowerai-core:
+      - 3.0.3
+    allOf:
+    - class:ai.datatower.analytics.DTAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lai/datatower/analytics/DT$Companion;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lai/datatower/analytics/DT$Companion;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lai/datatower/analytics/DT$Companion;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: instance:Lai/datatower/analytics/DT$Companion;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZI)V
+    - route: explicit
+      entryPoint: instance:Lai/datatower/analytics/DT$Companion;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIZ)V
+    - route: explicit
+      entryPoint: instance:Lai/datatower/analytics/DT$Companion;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIZLorg/json/JSONObject;)V
+    - route: explicit
+      entryPoint: method:Lai/datatower/analytics/DT;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lai/datatower/analytics/DT;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lai/datatower/analytics/DT;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+    - route: explicit
+      entryPoint: method:Lai/datatower/analytics/DT;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZI)V
+    - route: explicit
+      entryPoint: method:Lai/datatower/analytics/DT;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIZ)V
+    - route: explicit
+      entryPoint: method:Lai/datatower/analytics/DT;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIZLorg/json/JSONObject;)V

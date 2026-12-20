@@ -1,0 +1,25 @@
+id: io.bidapp.networks.mintegral
+name: Mintegral
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Mintegral adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: Bidapp 聚合的 Mintegral 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.mintegral.BIDMintegralBanner
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:mintegral:
+      - 2.4.5
+    allOf:
+    - class:io.bidapp.networks.mintegral.BIDMintegralSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/mintegral/BIDMintegralSDK;->initializeSDK(Landroid/content/Context;)V

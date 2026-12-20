@@ -1,0 +1,23 @@
+id: io.refiner.shared
+name: Refiner Shared Library
+category: utilities
+website: https://github.com/refiner-io/mobile-sdk-internal/
+i18n:
+  en:
+    description: Refiner Android SDK
+  zh-CN:
+    description: 适用于 Android 的 Refiner SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.refiner.shared.api.RefinerApiImpl
+variants:
+  standard:
+    sources:
+      io.refiner:shared:
+      - 1.5.3-alpha01
+    allOf:
+    - class:io.refiner.shared.api.RefinerApi
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/refiner/shared/KoinKt;->initShared(Lorg/koin/core/module/Module;Lkotlin/jvm/functions/Function0;)Lorg/koin/core/KoinApplication;

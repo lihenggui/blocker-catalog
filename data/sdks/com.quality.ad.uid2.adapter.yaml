@@ -1,0 +1,20 @@
+id: com.quality.ad.uid2.adapter
+name: The Trade Desk UID2 Adapter
+category: advertising
+website: https://github.com/AdTechService
+i18n:
+  en:
+    description: Unified ID 2.0 (UID2) adapter module enabling identity token resolution for programmatic
+      mobile advertising.
+  zh-CN:
+    description: Unified ID 2.0（UID2）适配器模块，用于程序化移动广告的身份令牌解析与投放对接。
+variants:
+  standard:
+    sources:
+      com.quality-ad:uid2-adapter:
+      - 1.0.1
+    allOf:
+    - class:com.data.uid2.adapter.TTDUID2Manager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/data/uid2/adapter/TTDUID2Manager;->startUID2(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/data/uid2/adapter/TTDUID2Manager$ResultCallback;)V

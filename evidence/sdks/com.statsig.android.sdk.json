@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.statsig:android-sdk",
+      "namespace": "com.statsig.androidsdk",
+      "declarations": [
+        "class:com.statsig.androidsdk.Statsig",
+        "instance:Lcom/statsig/androidsdk/StatsigClient;->initialize(Landroid/app/Application;Ljava/lang/String;Lcom/statsig/androidsdk/StatsigUser;Lcom/statsig/androidsdk/StatsigOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.statsig.androidsdk.Statsig": "b3604c6435e0a245e7b1655b17dfc3608d1561c86a28a9590810f803e9ce8902"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/statsig/androidsdk/Statsig;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/statsig/androidsdk/StatsigClient;->logEvent(Ljava/lang/String;Ljava/lang/Double;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.41.0": "fdf288f6429c209d2054db401878bdf9c4696f7a53d3e2545ee3f52408e3fc36"
+      }
+    }
+  ]
+}

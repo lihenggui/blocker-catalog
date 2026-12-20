@@ -1,0 +1,115 @@
+{
+  "groups": [
+    {
+      "module": "com.vwo:insights-flutter",
+      "namespace": "com.vwo.insights",
+      "declarations": [
+        "class:com.vwo.insights.VWOInsights",
+        "method:Lcom/vwo/insights/VWOInsights;->init(Landroid/app/Application;Lcom/vwo/insights/exposed/IVwoInitCallback;Lcom/vwo/insights/exposed/models/ClientConfiguration;)V",
+        "method:Lcom/vwo/insights/VWOInsights;->startSessionRecording()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vwo.insights.VWOInsights": "8ab67b8cd45f235aed581ea03058e18bd9869b73807d874210e191ba9ed2bcec",
+          "com.vwo.insights.screenshot.ScreenShotController": "e0786f14c58943e1bcb8bfa9811a24f55d0fa2c06317eab0a6f6756e2418639f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/vwo/insights/VWOInsights;->sendCustomEvent(Ljava/lang/String;Ljava/util/Map;)Z",
+              "Lsecret/h1;->a(Ljava/lang/String;Ljava/util/Map;)Z"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/vwo/insights/VWOInsights;->initSDKModules()V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->setScreenShotOnAppStart$VWOInsights_release(Z)V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->startScreenCaptureOnAppStart()V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->enableScreenCapture()V",
+              "Lsecret/u4;->a()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "1bc57e8a3818083e242079ff20c7da93453bea563704848a1dc66210f00828a9"
+      }
+    },
+    {
+      "module": "com.vwo:insights-reactnative",
+      "namespace": "com.vwo.insights",
+      "declarations": [
+        "class:com.vwo.insights.VWOInsights",
+        "method:Lcom/vwo/insights/VWOInsights;->init(Landroid/app/Application;Lcom/vwo/insights/exposed/IVwoInitCallback;Lcom/vwo/insights/exposed/models/ClientConfiguration;)V",
+        "method:Lcom/vwo/insights/VWOInsights;->startSessionRecording()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vwo.insights.VWOInsights": "8ab67b8cd45f235aed581ea03058e18bd9869b73807d874210e191ba9ed2bcec",
+          "com.vwo.insights.screenshot.ScreenShotController": "e0786f14c58943e1bcb8bfa9811a24f55d0fa2c06317eab0a6f6756e2418639f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/vwo/insights/VWOInsights;->sendCustomEvent(Ljava/lang/String;Ljava/util/Map;)Z",
+              "Lsecret/h1;->a(Ljava/lang/String;Ljava/util/Map;)Z"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/vwo/insights/VWOInsights;->initSDKModules()V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->setScreenShotOnAppStart$VWOInsights_release(Z)V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->startScreenCaptureOnAppStart()V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->enableScreenCapture()V",
+              "Lsecret/u4;->a()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "279337158c15f6186cfaf1ad79b32c4618f6422e787d555c5d07715a9fd275bb"
+      }
+    },
+    {
+      "module": "com.vwo:insights",
+      "namespace": "com.vwo.insights",
+      "declarations": [
+        "class:com.vwo.insights.VWOInsights",
+        "method:Lcom/vwo/insights/VWOInsights;->init(Landroid/app/Application;Lcom/vwo/insights/exposed/IVwoInitCallback;Lcom/vwo/insights/exposed/models/ClientConfiguration;)V",
+        "method:Lcom/vwo/insights/VWOInsights;->startSessionRecording()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vwo.insights.VWOInsights": "e44a807c7e53f2a6d862318aaaf2823fa2f967211480a18c5d7e8f976753bc73",
+          "com.vwo.insights.screenshot.ScreenShotController": "c9a2d496e8b04a0fe2b2782180ef0213c842d827ff16d5c404c79fe76936c484"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/vwo/insights/VWOInsights;->sendCustomEvent(Ljava/lang/String;Ljava/util/Map;)Z",
+              "Lsecret/g1;->a(Ljava/lang/String;Ljava/util/Map;)Z"
+            ]
+          },
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/vwo/insights/VWOInsights;->initSDKModules()V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->setScreenShotOnAppStart$VWOInsights_release(Z)V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->startScreenCaptureOnAppStart()V",
+              "Lcom/vwo/insights/screenshot/ScreenShotController;->enableScreenCapture()V",
+              "Lsecret/b4;->a()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "e59c9e7a5bd27583e19e9aecb55dfd5d017af4261e44f9a02413fd94ffd82395"
+      }
+    }
+  ]
+}

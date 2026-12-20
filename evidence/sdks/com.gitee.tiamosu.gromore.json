@@ -1,0 +1,326 @@
+{
+  "groups": [
+    {
+      "module": "com.gitee.tiamosu:gromore",
+      "namespace": "com.beemans.gromore",
+      "declarations": [
+        "class:com.beemans.gromore.GroMore",
+        "instance:Lcom/beemans/gromore/GroMore;->init(Lcom/beemans/gromore/data/GmConfig;)V"
+      ],
+      "versions": {
+        "1.3.0": "0867bd90a6033c19877b1501f2e0f937f96c5b867aa2da27578aecdd2030e9c2",
+        "1.3.1": "e0d466c690c6ef6190b2be3c39129964d877d144024c15a801c331bcf74b9e9a",
+        "1.3.2": "2c23e73fd50d4716185564863bfe227584f58a355746a881219b9e92e61933c1",
+        "1.3.3": "5f1815f27dde7cdef4986d9f5b5322f0dd9eb4377a150176b7d9ba905007d530",
+        "1.3.4": "e0827a1390931e9ebd45b04108caac8998f923626bf448675c08d6eec8e0e927",
+        "1.3.5": "f8ccd02e71ee878407a8d0450de71530894454e796bd3f92e9fd3d1213a08a62",
+        "1.3.6": "37ed377f43282ea8cfdaced6f0587733a30626a72bc0e5f224eba9c66df05de1",
+        "1.3.7": "cd39251f2d773dc03bcdb67e74c192a302dfb678a3b522c73000117d78972165",
+        "1.3.8": "cf94366a3a3c84942d6e5a58975f5ff91bcfcd76a90754077f8cccce9dd0e185",
+        "1.3.9": "78e2240269494864f8191cc6acb21106120a5c850f829c2b9e69ab8fc88cfece"
+      },
+      "behaviorByVersion": {
+        "1.3.0": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.1": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.2": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.3": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.4": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.5": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.6": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8048cab1f2f7a8320075bc4580534a6db362d144d742cc93742615db68ee4d21",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.7": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "f68b8c2b7892a06f5a572f4017d8f0da45ef94b7d82cca971700e262211da5eb",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "3e6e8086c48c10bafedc9e52c7b52f0a346e0d39e039e5fa3bc1c3ad3442b3d4",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "46975607b69916f227fee7028ea796fc50cf5cf998326102f565deae8473be00"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.8": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8d6148e972652a0b179a76f86d97968a8336a7616bd6f4a5a2294f2dada43e99",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "077e04a368ac6ccc6ade552fb4cc390f1618f1b2bb19677fbb60327f96dd17e2",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "014c0dc3ae16a796a7293ca6e65e1160347fb24166965025abc6601a0f7c1ae3"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        },
+        "1.3.9": {
+          "classes": {
+            "com.beemans.gromore.banner.BannerAdLoader": "8d6148e972652a0b179a76f86d97968a8336a7616bd6f4a5a2294f2dada43e99",
+            "com.beemans.gromore.insert.full.InsertFullAdLoader": "b902f4e474e5cc838849f138476ec774afe96f3e72479e5c4a6387d6f5896938",
+            "com.beemans.gromore.insert.normal.InsertAdLoader": "188f11336ae76399594c76efc75beca191b767e32d74da1607c96dedae3b9e7f"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/banner/BannerAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotBanner;Lcom/bytedance/msdk/api/v2/ad/banner/GMBannerAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/full/InsertFullAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotFullVideo;Lcom/bytedance/msdk/api/v2/ad/fullvideo/GMFullVideoAdLoadCallback;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/beemans/gromore/insert/normal/InsertAdLoader;->makeAdRequest(Z)Z",
+                "Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAd;->loadAd(Lcom/bytedance/msdk/api/v2/slot/GMAdSlotInterstitial;Lcom/bytedance/msdk/api/v2/ad/interstitial/GMInterstitialAdLoadCallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "groups": [
+    {
+      "module": "com.mparticle:android-media",
+      "namespace": "com.mparticle.media",
+      "declarations": [
+        "class:com.mparticle.media.MediaSession"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mparticle.media.MediaSession": "38eb4b54a9be973b9e7ffb331fb94965c81277ca8a1a3fdaa6c75b19172a8861"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mparticle/media/MediaSession;->logEvent(Lcom/mparticle/media/events/MediaEvent;)V",
+              "Lcom/mparticle/MParticle;->logEvent(Lcom/mparticle/BaseEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.6.0": "dc319a49497d740fe766c803a2b427209a862e032975acbd77a2f85c25e422d4"
+      }
+    },
+    {
+      "module": "com.mparticle:media",
+      "namespace": "com.mparticle.media",
+      "declarations": [
+        "class:com.mparticle.media.MediaSession"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mparticle.media.MediaSession": "9caf25eadc78c0869ef7fb6c7d743429eb9cab32b840040b0f22ce3af2e515a1"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mparticle/media/MediaSession;->logEvent(Lcom/mparticle/media/events/MediaEvent;)V",
+              "Lcom/mparticle/MParticle;->logEvent(Lcom/mparticle/BaseEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.0": "19d9172d7f88b6c6c02dafa2f597b329b7798e0c01aafb067977a0d4638e2061"
+      }
+    }
+  ]
+}

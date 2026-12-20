@@ -1,0 +1,30 @@
+id: com.mux.stats.sdk.muxstats.library.v7
+name: Mux THEOplayer
+category: video-analytics
+icon: icon/mux.svg
+website: https://www.mux.com/data
+i18n:
+  en:
+    company: Mux
+    description: Mux Data video quality-of-experience (QoE) analytics SDK monitoring playback metrics
+      on THEOplayer.
+  zh-CN:
+    company: Mux
+    description: Mux Data 视频播放质量（QoE）分析 SDK，用于监控 THEOplayer 播放器 的播放性能与体验指标。
+variants:
+  standard:
+    sources:
+      com.mux.stats.sdk.muxstats:library_v7:
+      - 0.4.1
+      com.mux.stats.sdk.muxstats:muxstatssdktheoplayer:
+      - 0.9.0
+      com.mux.stats.sdk.muxstats:muxstatssdktheoplayer_minapi16:
+      - 0.1.3
+      com.mux.stats.sdk.muxstats:muxstatssdktheoplayer_minapi21:
+      - 0.1.3
+      com.mux.stats.sdk.muxstats:muxstatssdktheoplayer_v5:
+      - 0.3.0
+      com.mux.stats.sdk.muxstats:muxstatssdktheoplayer_v7:
+      - 0.3.0
+    allOf:
+    - class:com.mux.stats.sdk.muxstats.theoplayer.MuxStatsSDKTHEOPlayer

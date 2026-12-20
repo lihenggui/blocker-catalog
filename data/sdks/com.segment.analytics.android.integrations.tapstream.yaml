@@ -1,0 +1,23 @@
+id: com.segment.analytics.android.integrations.tapstream
+name: Segment Tapstream Integration
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-android-integration-tapstream
+i18n:
+  en:
+    company: Twilio
+    description: Tapstream Integration for Segment Android Analytics
+  zh-CN:
+    company: Twilio
+    description: Segment Android 分析的 Tapstream 集成组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.tapstream.TapstreamIntegration
+variants:
+  standard:
+    sources:
+      com.segment.analytics.android.integrations:tapstream:
+      - 1.0.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.tapstream.TapstreamIntegration

@@ -1,0 +1,21 @@
+id: com.parse.parse.fcm.android
+name: Parse FCM
+category: push-notifications
+website: https://github.com/parse-community/Parse-SDK-Android
+i18n:
+  en:
+    description: Parse Android FCM support.
+  zh-CN:
+    description: Parse Android 的 FCM 推送支持。
+components:
+  com.parse.fcm.ParseFirebaseJobService: null
+variants:
+  standard:
+    sources:
+      com.parse:parse-fcm-android:
+      - 1.17.0
+      - 1.17.1
+      - 1.17.2
+      - 1.17.3
+    allOf:
+    - class:com.parse.fcm.ParseFCM

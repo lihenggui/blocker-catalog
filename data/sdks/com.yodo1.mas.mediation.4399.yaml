@@ -1,0 +1,26 @@
+id: com.yodo1.mas.mediation.4399
+name: Yodo1 MAS 4399 Adapter
+category: ads-mediation
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-MAS-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 MAS mediation adapter connecting Yodo1 MAS ad mediation with 4399 Ads.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 MAS 广告聚合适配器，用于将 Yodo1 MAS 对接至 4399 广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.yodo1.mas.mediation.m4399.Yodo1Mas4399InterstitialAdapter
+variants:
+  standard:
+    sources:
+      com.yodo1.mas.mediation:4399:
+      - 4.15.0
+    allOf:
+    - class:com.yodo1.mas.mediation.m4399.Yodo1Mas4399Adapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/mas/mediation/m4399/Yodo1Mas4399Adapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V

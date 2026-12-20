@@ -1,0 +1,20 @@
+id: com.flagsense.android
+name: Flagsense
+category: feature-flags
+website: https://github.com/flagsense/flagsense-android-sdk
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.flagsense.android.services.impl.DeviceEventServiceImpl$EventSender
+components:
+  com.flagsense.android.listener.FSConnectivityReceiver: null
+variants:
+  standard:
+    sources:
+      com.flagsense:android:
+      - 1.0.0
+    allOf:
+    - class:com.flagsense.android.Flagsense
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/flagsense/android/builder/FlagsenseServiceBuilder;->build()Lcom/flagsense/android/services/FlagsenseService;

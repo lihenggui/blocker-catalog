@@ -1,0 +1,32 @@
+id: io.bidmachine.analytics
+name: BidMachine Analytics
+category: analytics
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Analytics module collecting ad performance telemetry, session metrics, and
+      impression events.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 分析模块，用于采集广告展示事件、会话指标与投放性能遥测数据。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.bidmachine.analytics.internal.z.b$f
+v2RuleId: 379
+variants:
+  standard:
+    sources:
+      io.bidmachine:analytics:
+      - 3.8.0
+    allOf:
+    - class:io.bidmachine.analytics.BidMachineAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/analytics/BidMachineAnalytics;->configure(Landroid/content/Context;Lio/bidmachine/analytics/AnalyticsConfig;)V
+    - route: explicit
+      entryPoint: instance:Lio/bidmachine/analytics/BidMachineAnalytics;->configure(Landroid/content/Context;Lio/bidmachine/analytics/AnalyticsConfig;Lio/bidmachine/analytics/ConfigureListener;)V
+    - route: explicit
+      entryPoint: method:Lio/bidmachine/analytics/BidMachineAnalytics;->initialize(Landroid/content/Context;)V

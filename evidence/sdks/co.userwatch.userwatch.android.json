@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "co.userwatch:userwatch-android",
+      "namespace": "co.userwatch.android",
+      "declarations": [
+        "class:co.userwatch.android.UserwatchClient",
+        "constructor:Lco/userwatch/android/UserwatchClient;-><init>(Landroid/content/Context;Ljava/lang/String;)V",
+        "constructor:Lco/userwatch/android/UserwatchClient;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "co.userwatch.android.UserwatchClient": "75273c7b291acbcf06bad224f8311cac4fd0b8311b8e6cd1cac4328d589e7620"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lco/userwatch/android/UserwatchClient;->track(Lco/userwatch/proto/UserInfo;Lco/userwatch/proto/EventType;)Ljava8/util/concurrent/CompletableFuture;",
+              "Lio/grpc/Channel;->newCall(Lio/grpc/MethodDescriptor;Lio/grpc/CallOptions;)Lio/grpc/ClientCall;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.1.2": "a28a1e426af8142eb26ec4ff072ef7cecfc89f78b0ac12ecb50fcc179ac89fed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+id: com.firework.feature.player.pager
+name: Firework Player Pager
+category: video-playback
+icon: icon/firework.svg
+website: https://firework.com
+i18n:
+  en:
+    company: Firework
+    description: Firework vertical swipe player pager module for full-screen short video browsing and
+      engagement tracking.
+  zh-CN:
+    company: Firework
+    description: Firework 竖屏滑动播放分页模块，用于全屏短视频浏览与互动行为追踪。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.firework.player.pager.internal.PlayerActivityViewModel
+components:
+  com.firework.player.pager.PlayerActivity: null
+  com.firework.player.pager.SeparateSingleTaskPlayerActivity: null
+  com.firework.player.pager.SingleInstancePlayerActivity: null
+variants:
+  standard:
+    sources:
+      com.firework.feature.player:pager:
+      - 6.21.0
+      - 6.32.7
+      - 6.32.8
+      - 6.33.0
+      - 6.33.1
+      - 6.33.2
+      - 6.33.3
+      - 6.34.0
+      - 6.34.1
+      - 6.34.2
+      - 6.34.3
+      - 6.34.4
+      - 6.34.5
+      - 6.34.6
+      - 6.35.0
+      - 6.35.1
+      - 6.35.2
+      - 6.35.3
+      - 6.36.0
+      - 6.36.1
+      - 6.36.2
+    allOf:
+    - class:com.firework.player.pager.PlayerPagerView

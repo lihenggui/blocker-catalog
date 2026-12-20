@@ -1,0 +1,23 @@
+id: mobi.alphapush.push.library
+name: Appspress Push Library
+category: push-notifications
+website: https://alphapush.mobi/
+i18n:
+  en:
+    description: Global push library.
+  zh-CN:
+    description: 全球推送库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.appspress.push.library.events.EventsPushClickReceiverLogger
+variants:
+  standard:
+    sources:
+      mobi.alphapush:push-library:
+      - 0.0.2
+    allOf:
+    - class:com.appspress.push.library.PushLibrary
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appspress/push/library/PushLibrary;->init(Landroid/app/Application;Ljava/lang/String;Ljava/util/Map;)V

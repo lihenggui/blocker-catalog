@@ -1,0 +1,25 @@
+id: com.kochava.tracker.events
+name: Kochava Events
+category: analytics
+website: https://www.kochava.com
+i18n:
+  en:
+    company: Kochava
+    description: Kochava Tracker optional events feature
+  zh-CN:
+    company: Kochava
+    description: Kochava Tracker 可选事件功能模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kochava.tracker.events.Event
+variants:
+  standard:
+    sources:
+      com.kochava.tracker:events:
+      - 5.7.0
+    allOf:
+    - class:com.kochava.tracker.events.EventsApi
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/kochava/tracker/events/Events;->startModule(Landroid/content/Context;)V

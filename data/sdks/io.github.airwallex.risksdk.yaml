@@ -1,0 +1,26 @@
+id: io.github.airwallex.risksdk
+name: Airwallex Risk SDK
+category: fraud-prevention
+icon: icon/airwallex.svg
+website: https://github.com/airwallex/airwallex-risk-android
+i18n:
+  en:
+    company: Airwallex
+    description: Airwallex Risk Android SDK
+  zh-CN:
+    company: Airwallex
+    description: Airwallex 风控 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.airwallex.risk.AutomaticEventProvider
+variants:
+  standard:
+    sources:
+      io.github.airwallex:RiskSdk:
+      - 1.0.10
+    allOf:
+    - class:com.airwallex.risk.EventDetails
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/airwallex/risk/AirwallexRisk$Companion;->start(Landroid/content/Context;Ljava/lang/String;Lcom/airwallex/risk/RiskConfiguration;)V

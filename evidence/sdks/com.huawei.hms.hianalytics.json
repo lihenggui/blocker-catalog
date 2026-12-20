@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.huawei.hms:hianalytics",
+      "namespace": "com.huawei.hms.analytics",
+      "declarations": [
+        "class:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider",
+        "class:com.huawei.hms.analytics.type.HALogConfig",
+        "component:provider:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider",
+        "method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/app/Activity;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;",
+        "method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;",
+        "method:Lcom/huawei/hms/analytics/HiAnalytics;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/huawei/hms/analytics/HiAnalyticsInstance;"
+      ],
+      "components": [
+        "component:provider:com.huawei.hms.analytics.provider.AnalyticsInitializeProvider",
+        "component:receiver:com.huawei.hms.analytics.receiver.HiAnalyticsSvcEvtReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.huawei.hms.analytics.bg": "9d413d33aff505a5f99c473f792710d402f651bf65b53ce3758ce29b65ecd98d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/huawei/hms/analytics/bg;->lmn(Lcom/huawei/hms/analytics/core/storage/Event;)J",
+              "Lcom/huawei/hms/analytics/database/EventDao;->insert(Ljava/lang/Object;)J"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.12.0.301": "7a06c535d7ad938f87302d760ff7419d3acf5d187bc114ce5ea7b700e7d8ca72"
+      }
+    }
+  ]
+}

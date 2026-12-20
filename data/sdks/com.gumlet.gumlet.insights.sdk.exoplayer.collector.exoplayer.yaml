@@ -1,0 +1,24 @@
+id: com.gumlet.gumlet.insights.sdk.exoplayer.collector.exoplayer
+name: Gumlet Insights ExoPlayer
+category: analytics
+website: https://github.com/gumlet/gumlet-insights-sdk-exoplayer
+i18n:
+  en:
+    description: Gumlet Exoplayer Collector is the library that listens to the call backs from the Android
+      Exoplayer and passes this data to the Gumlet Collector.
+  zh-CN:
+    description: Gumlet Exoplayer Collector 用于监听 Android ExoPlayer 的回调并将数据传递给 Gumlet Collector。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.gumlet.insights.exoplayer.ExoPlayerAdapter
+variants:
+  standard:
+    sources:
+      com.gumlet.gumlet-insights-sdk-exoplayer:collector-exoplayer:
+      - 1.0.3
+    allOf:
+    - class:com.gumlet.insights.exoplayer.ExoPlayerCollector
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/gumlet/insights/exoplayer/ExoPlayerCollector;-><init>(Lcom/gumlet/insights/GumletInsightsConfig;Landroid/content/Context;)V

@@ -1,0 +1,23 @@
+id: com.connectedinteractive.connecttracker
+name: ConnectTracker
+category: attribution
+website: https://github.com/connectedinteractive/connectsdk-android
+i18n:
+  en:
+    description: Connected Interactive Android SDK
+  zh-CN:
+    description: Connected Interactive 的 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.connectedinteractive.connectsdk.ConnectTracker
+variants:
+  standard:
+    sources:
+      com.connectedinteractive:connecttracker:
+      - 2.1.0
+    allOf:
+    - class:com.connectedinteractive.connectsdk.ConnectTracker
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/connectedinteractive/connectsdk/ConnectTracker;->init(Lcom/connectedinteractive/connectsdk/ConnectTrackerOptions;)V

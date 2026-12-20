@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.kochava.tracker:tracker",
+      "namespace": "com.kochava.tracker",
+      "declarations": [
+        "class:com.kochava.tracker.TrackerApi",
+        "instance:Lcom/kochava/tracker/Tracker;->startWithAppGuid(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/kochava/tracker/Tracker;->startWithPartnerName(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/kochava/tracker/TrackerApi;->startWithAppGuid(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/kochava/tracker/TrackerApi;->startWithPartnerName(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kochava.tracker.profile.internal.Profile": "4b9debb8aab5aa52efbb70fb193261b47e3edc29e1a84ab3b98f9ebcfce96f89"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/kochava/tracker/profile/internal/Profile;->sessionQueue()Lcom/kochava/tracker/payload/internal/PayloadQueueApi;",
+              "Lcom/kochava/core/profile/internal/Profile;->waitUntilLoaded(J)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.7.0": "fa6279ca17219c9a7c3a2da6593bf65bc7160cff9126656748aa9f5c34318dfd"
+      }
+    }
+  ]
+}

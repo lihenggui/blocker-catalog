@@ -1,0 +1,30 @@
+id: com.sensorsdata.analytics.android.push
+name: Sensors Analytics Push
+category: push-notifications
+icon: icon/sensorsdata.png
+website: https://www.sensorsdata.cn
+i18n:
+  en:
+    company: Sensors Data
+    description: Sensors Analytics Android push tracking module attributing push notification deliveries
+      and clicks.
+  zh-CN:
+    company: 神策数据
+    description: 神策分析 Android 推送点击采集模块，用于归因统计通知消息的触达与点击行为。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.analytics.android.sdk.push.core.PushProcess
+v2RuleId: 4
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:push:
+      - 0.3.5
+      com.sensorsdata.analytics.android:push-Beta:
+      - 0.2.6
+    allOf:
+    - class:com.sensorsdata.analytics.android.sdk.push.core.PushProcess
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/sensorsdata/analytics/android/sdk/push/core/PushProtocolImp;->install(Lcom/sensorsdata/analytics/android/sdk/core/SAContextManager;)V

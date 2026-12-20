@@ -1,0 +1,29 @@
+id: com.google.android.tv.tv.ads
+name: Google TV Ads
+category: advertising
+icon: icon/google-ads.svg
+website: https://developer.android.com/training/tv
+i18n:
+  en:
+    company: Google
+    description: Google TV Ads SDK for displaying interactive ad overlays and calls to action on Android
+      TV.
+  zh-CN:
+    company: 谷歌
+    description: Google TV 广告 SDK，用于在 Android TV 应用中展示交互式广告浮层与行动号召。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.google.android.tv.ads.AdsControlsManager
+components:
+  com.google.android.tv.ads.controls.FallbackImageActivity: null
+variants:
+  standard:
+    sources:
+      com.google.android.tv:tv-ads:
+      - 1.0.0
+      - 1.0.0-alpha01
+      - 1.0.0-alpha02
+      - 1.0.1
+    allOf:
+    - class:com.google.android.tv.ads.AdsControlsManager

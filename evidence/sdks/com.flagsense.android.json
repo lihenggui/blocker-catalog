@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.flagsense:android",
+      "namespace": "com.flagsense.android",
+      "declarations": [
+        "class:com.flagsense.android.Flagsense",
+        "instance:Lcom/flagsense/android/builder/FlagsenseServiceBuilder;->build()Lcom/flagsense/android/services/FlagsenseService;"
+      ],
+      "components": [
+        "component:receiver:com.flagsense.android.listener.FSConnectivityReceiver"
+      ],
+      "behavior": {
+        "classes": {
+          "com.flagsense.android.services.impl.DeviceEventServiceImpl$EventSender": "0e19906d62da3359b814f7fe661bd14e93e28b4571b45e27873e4eca9fe192e9"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/flagsense/android/services/impl/DeviceEventServiceImpl$EventSender;->sendEvents(Ljava/lang/String;Ljava/lang/String;)V",
+              "Lokhttp3/Call;->execute()Lokhttp3/Response;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "bb915de4f1f1366f6bd524183243875f90f8a6970ac0cc752f19ffb8cd38f187"
+      }
+    }
+  ]
+}

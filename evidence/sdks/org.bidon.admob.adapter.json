@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:admob-adapter",
+      "namespace": "org.bidon.admob",
+      "declarations": [
+        "class:org.bidon.admob.AdmobAdapter",
+        "instance:Lorg/bidon/admob/AdmobAdapter;->init(Landroid/content/Context;Lorg/bidon/admob/AdmobInitParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.admob.impl.AdmobBannerImpl": "28a9d9a9cb2d6060790223550422aa97d8cb09a6af53378533a6b6cd3d4cc054"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/admob/impl/AdmobBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/admob/impl/AdmobBannerImpl;->load$lambda$1(Lorg/bidon/admob/AdmobBannerAuctionParams;Lorg/bidon/admob/impl/AdmobBannerImpl;Ljava/lang/String;)V",
+              "Lcom/google/android/gms/ads/AdView;->loadAd(Lcom/google/android/gms/ads/AdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "25.5.0.0": "4beed2797f7ee2c13a312bf505efa4c27c55994a852e564904e958ebd4abcf9a"
+      }
+    }
+  ]
+}

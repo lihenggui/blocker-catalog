@@ -1,0 +1,81 @@
+id: com.bugsee.bugsee.android
+name: Bugsee
+category: analytics
+website: https://www.bugsee.com
+i18n:
+  en:
+    company: Bugsee
+    description: Bug reporting for mobile apps
+  zh-CN:
+    company: Bugsee
+    description: 面向移动应用的缺陷上报工具
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.bugsee.library.capture.providers.screen.o
+  - class:com.bugsee.library.capture.providers.screen.o$c
+components:
+  com.bugsee.library.BugseeInitProvider: null
+  com.bugsee.library.activity.EditScreenshotActivity: null
+  com.bugsee.library.activity.FeedbackActivity: null
+  com.bugsee.library.capture.providers.screen.ScreenCaptureMediaProjectionService: null
+  com.bugsee.library.capture.providers.screen.ScreenCaptureRequestPermissionsActivity: null
+  com.bugsee.library.screencapture.ScreenCaptureMediaProjectionService: null
+  com.bugsee.library.screencapture.ScreenCaptureRequestPermissionsActivity: null
+  com.bugsee.library.send.SendBundleActivity: null
+  com.bugsee.library.shared.jobs.BugseeBackgroundJobService: null
+  com.bugsee.library.ui.BugReportingActivity: null
+  com.bugsee.library.ui.EditScreenshotActivity: null
+  com.bugsee.library.ui.NotificationBugReportProxyActivity: null
+variants:
+  api-04463de4ee:
+    sources:
+      com.bugsee:bugsee-android:
+      - 5.7.6
+    allOf:
+    - class:com.bugsee.library.a0
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Activity;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Activity;Ljava/lang/String;Ljava/util/HashMap;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Application;Ljava/lang/String;Lcom/bugsee/library/LaunchOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/app/Application;Ljava/lang/String;Ljava/util/HashMap;)V
+  standard:
+    sources:
+      com.bugsee:bugsee-android:
+      - 7.0.0
+      - 7.0.0-beta12
+      - 7.0.0-beta13
+      - 7.0.0-beta14
+      - 7.0.0-beta15
+      - 7.0.1
+      - 7.0.2
+      - 7.0.3
+      - 7.0.4
+      - 7.1.0
+      - 7.1.1
+      - 7.1.2
+      - 7.1.3
+      - 7.1.4
+      - 7.2.0
+      - 7.3.0
+      - 7.3.1
+      - 7.4.0
+      - 7.4.1
+      - 7.4.2
+    allOf:
+    - class:com.bugsee.library.a0
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lcom/bugsee/library/contracts/common/Callback1;)V
+    - route: explicit
+      entryPoint: method:Lcom/bugsee/library/Bugsee;->launch(Ljava/lang/String;)V

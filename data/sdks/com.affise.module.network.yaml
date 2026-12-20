@@ -1,0 +1,22 @@
+id: com.affise.module.network
+name: Affise Network Attribution Module
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library Network Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库网络模块
+variants:
+  standard:
+    sources:
+      com.affise:module-network:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.network.parameters.MacProvider
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/network/NetworkModule;->start()V

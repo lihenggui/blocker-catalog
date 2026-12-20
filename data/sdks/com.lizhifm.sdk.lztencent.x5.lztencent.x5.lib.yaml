@@ -1,0 +1,26 @@
+id: com.lizhifm.sdk.lztencent.x5.lztencent.x5.lib
+name: Tencent X5
+category: webview
+v2RuleId: 13
+variants:
+  initialized:
+    sources:
+      com.lizhifm.sdk.lztencent.x5:lztencent-x5-lib:
+      - 1.0.0
+    allOf:
+    - class:com.tencent.smtt.sdk.QbSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tencent/smtt/sdk/QbSdk;->initX5Environment(Landroid/content/Context;Lcom/tencent/smtt/sdk/QbSdk$PreInitCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/smtt/sdk/QbSdk;->preInit(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/tencent/smtt/sdk/QbSdk;->preInit(Landroid/content/Context;Lcom/tencent/smtt/sdk/QbSdk$PreInitCallback;)V
+  standard:
+    sources:
+      com.lizhifm.sdk.lztencent.x5:lztencent-x5-lib:
+      - 1.0.0
+      com.tencent.tbs.tbssdk:sdk:
+      - '43993'
+    allOf:
+    - class:com.tencent.smtt.sdk.QbSdk

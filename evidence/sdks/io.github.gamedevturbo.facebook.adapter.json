@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.github.GameDevTurbo:facebook-adapter",
+      "namespace": "com.eyu.opensdk.ad.mediation.facebook",
+      "declarations": [
+        "class:com.eyu.opensdk.ad.mediation.facebook.FacebookExtras",
+        "instance:Lcom/eyu/opensdk/ad/mediation/facebook/EyuSdkInitializer;->onSdkInit(Landroid/app/Activity;Lcom/eyu/opensdk/ad/base/model/PlatformParameters;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.eyu.opensdk.ad.mediation.facebook.EyuBannerAdAdapter": "c2c4fa8d5f556a9437ded83dabc566c1eef59398255735dd44c848abd29fafba",
+          "com.eyu.opensdk.ad.mediation.facebook.EyuInterRewardAdAdapter": "2168652db002aaaf17caefe688f44d3e2809b68af586229b6fd25d076cafaf05",
+          "com.eyu.opensdk.ad.mediation.facebook.EyuInterstitialAdAdapter": "e3f73b75decbc2eea58e079317d0f04e4b08eaba4474965e399e1c97521228f1"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/facebook/EyuBannerAdAdapter;->loadAdInternal()V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/facebook/EyuInterRewardAdAdapter;->loadAdInternal()V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/eyu/opensdk/ad/mediation/facebook/EyuInterstitialAdAdapter;->loadAdInternal()V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.5.0.30": "371d16a8ba8cd7a7c6f945e8001b5adf775dc118eb187421a60a8b0f9ad501b2"
+      }
+    }
+  ]
+}

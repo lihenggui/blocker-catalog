@@ -1,0 +1,25 @@
+id: com.github.sigmasolution.deepbisdk
+name: DeepBi SDK
+category: analytics
+website: https://github.com/sigmasolution/deepbisdk
+i18n:
+  en:
+    description: A library that collecting basic device information
+  zh-CN:
+    description: 用于采集基础设备信息的库
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.pl.deepbisdk.MonitorService
+variants:
+  standard:
+    sources:
+      com.github.sigmasolution:DeepBiSdk:
+      - 0.0.1
+    allOf:
+    - class:com.pl.deepbisdk.DeepBiManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/pl/deepbisdk/DeepBiManager;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/pl/deepbisdk/DeepBiManager;->startCollecting(Landroid/app/Activity;)V

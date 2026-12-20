@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.firework.service:analyticsEvents",
+      "namespace": "com.firework.analyticsevents",
+      "declarations": [
+        "class:com.firework.analyticsevents.AnalyticsEvent"
+      ],
+      "behavior": {
+        "classes": {
+          "com.firework.analyticsevents.internal.a": "60fc6798005db143a3c90635eb2932f8b2a337b4cc8545ca2334c76826685df0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/firework/analyticsevents/internal/a;->report(Lcom/firework/analyticsevents/AnalyticsEvent;)V",
+              "Lcom/firework/bus/FwBus;->send(Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.21.0": "568474d2ceeea18971f570441963ce8a8a1bde58ea2bd1ce413e217e1f5df5ff"
+      }
+    }
+  ]
+}

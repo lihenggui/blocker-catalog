@@ -1,0 +1,28 @@
+id: com.startapp.admob.mediation
+name: Start.io AdMob Mediation
+category: ad-mediation
+icon: icon/start-io.svg
+website: https://support.start.io/hc/en-us/articles/360005100893-AdMob-Adapter
+i18n:
+  en:
+    company: Start.io
+    description: AdMob to Start.io mediation android adapter
+  zh-CN:
+    company: Start.io
+    description: AdMob 至 Start.io 广告聚合的 Android 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.startapp.mediation.admob.StartappAdapter
+variants:
+  standard:
+    sources:
+      com.startapp:admob-mediation:
+      - 3.0.2
+      io.start:admob-mediation:
+      - 3.0.2
+    allOf:
+    - class:com.startapp.mediation.admob.StartappAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/startapp/mediation/admob/StartappAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

@@ -1,0 +1,55 @@
+id: com.vungle.vungle.ads
+name: Vungle
+category: advertising
+icon: icon/liftoff.svg
+website: https://liftoff.io
+i18n:
+  en:
+    company: Liftoff
+    description: Liftoff Monetize (formerly Vungle) Android advertising SDK for banner, interstitial,
+      native, and rewarded video ads.
+  zh-CN:
+    company: Liftoff
+    description: Liftoff Monetize（原 Vungle）Android 移动广告 SDK，提供横幅、插屏、原生与激励视频广告变现能力。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.vungle.ads.BaseFullscreenAd
+- kind: ad-serving
+  allOf:
+  - class:com.vungle.ads.internal.AdInternal
+v2RuleId: 189
+components:
+  com.vungle.ads.VungleProvider: null
+  com.vungle.ads.internal.ui.VungleActivity: null
+variants:
+  standard:
+    sources:
+      com.vungle:vungle-ads:
+      - 7.4.0
+      - 7.4.1
+      - 7.4.2
+      - 7.4.3
+      - 7.5.0
+      - 7.5.1
+      - 7.6.0
+      - 7.6.1
+      - 7.6.2
+      - 7.6.3
+      - 7.7.0
+      - 7.7.1
+      - 7.7.2
+      - 7.7.3
+      - 7.7.4
+      - 7.7.5
+      - 7.7.6
+      - 7.7.7
+      - 7.7.8
+      - 7.7.9
+    allOf:
+    - class:com.vungle.ads.VungleAds
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/vungle/ads/VungleAds$Companion;->init(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/InitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/vungle/ads/VungleAds;->init(Landroid/content/Context;Ljava/lang/String;Lcom/vungle/ads/InitializationListener;)V

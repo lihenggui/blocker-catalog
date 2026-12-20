@@ -1,0 +1,26 @@
+id: io.appmetrica.analytics.push
+name: Yandex AppMetrica Push
+category: push-notifications
+v2RuleId: 161
+components:
+  io.appmetrica.analytics.push.internal.activity.AppMetricaPushDummyActivity: null
+  io.appmetrica.analytics.push.internal.receiver.AppMetricaPushBroadcastReceiver: null
+  io.appmetrica.analytics.push.internal.receiver.AppMetricaPushNotificationStatusChangeHandler: null
+  io.appmetrica.analytics.push.internal.receiver.TtlBroadcastReceiver: null
+  io.appmetrica.analytics.push.internal.service.PushJobService: null
+  io.appmetrica.analytics.push.internal.service.PushService: null
+variants:
+  standard:
+    sources:
+      io.appmetrica.analytics:push:
+      - 3.0.0
+      - 3.1.0
+      - 3.1.1
+      - 3.2.0
+      - 3.3.0
+      - 4.0.0
+      - 4.1.1
+      - 4.2.1
+      - 4.3.0
+    allOf:
+    - class:io.appmetrica.analytics.push.AppMetricaPush

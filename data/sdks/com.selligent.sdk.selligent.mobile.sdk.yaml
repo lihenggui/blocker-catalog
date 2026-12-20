@@ -1,0 +1,59 @@
+id: com.selligent.sdk.selligent.mobile.sdk
+name: Selligent Mobile SDK
+category: marketing-automation
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.selligent.sdk.WebServiceManager
+v2RuleId: 504
+components:
+  com.selligent.sdk.SMBackgroundGcmBroadcastReceiver: null
+  com.selligent.sdk.SMHuaweiMessagingService: null
+  com.selligent.sdk.SMMapActivity: null
+  com.selligent.sdk.SMMediaPlayerService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: A Selligent background service associated with media playback.
+        disableEffect: Disabling it may affect media playback flows that rely on this service.
+      zh-CN:
+        description: Selligent SDK 中与媒体播放相关的后台服务。
+        disableEffect: 禁用后，依赖此服务的媒体播放流程可能受到影响。
+  com.selligent.sdk.SMMessagingService: null
+  com.selligent.sdk.SMNotificationActivity: null
+  com.selligent.sdk.SMNotificationButtonActionReceiver: null
+  com.selligent.sdk.SMPlotNotificationEventReceiver: null
+  com.selligent.sdk.SMPlotNotificationFilter: null
+  com.selligent.sdk.SMUserEventService: null
+  com.selligent.sdk.SMViewActivity: null
+variants:
+  standard:
+    sources:
+      com.selligent.sdk:selligent_mobile_sdk:
+      - 3.10.0
+      - 3.10.1
+      - 3.10.2
+      - 4.0.0
+      - 4.0.1
+      - 4.0.2
+      - 4.0.3
+      - 4.1.0
+      - 4.2.0
+      - 4.2.1
+      - 4.3.0
+      - 4.4.0
+      - 4.4.1
+      - 4.5.0
+      - 4.6.0
+      - 4.6.1
+      - 4.7.0
+      - 4.7.1
+      - 4.8.0
+      - 4.8.1
+    allOf:
+    - class:com.selligent.sdk.SMManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/selligent/sdk/SMManager;->start(Lcom/selligent/sdk/SMSettings;)V
+    - route: explicit
+      entryPoint: instance:Lcom/selligent/sdk/SMManager;->start(Lcom/selligent/sdk/SMSettings;Landroid/app/Application;)V

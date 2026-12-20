@@ -1,0 +1,38 @@
+id: com.mytiki.tiki.sdk.android
+name: Tiki SDK
+category: privacy
+website: https://mytiki.com/docs
+i18n:
+  en:
+    company: TIKI
+    description: A package for adding TIKI's decentralized infrastructure to Android projects. Add tokenized
+      data ownership, consent, and rewards to your app in minutes.
+  zh-CN:
+    company: TIKI
+    description: 用于向 Android 项目添加 TIKI 去中心化基础设施的软件包，可在几分钟内为应用集成通证化数据所有权、隐私同意与激励功能。
+components:
+  com.mytiki.tiki_sdk_android.ui.activities.LearnMoreActivity: null
+  com.mytiki.tiki_sdk_android.ui.activities.OfferFlowActivity: null
+  com.mytiki.tiki_sdk_android.ui.activities.SettingsActivity: null
+  com.mytiki.tiki_sdk_android.ui.activities.TermsActivity: null
+variants:
+  standard:
+    sources:
+      com.mytiki:tiki-sdk-android:
+      - 0.0.3
+      - 0.0.4
+      - 0.0.6
+      - 0.0.7
+      - 1.0.0
+      - 2.1.0
+      - 2.1.1
+      - 2.1.2
+      - 2.1.3
+      - 2.1.4
+      - 2.1.5
+      - 2.2.0
+      - 2.2.1
+      com.mytiki:tiki_sdk_android:
+      - 0.0.2
+    allOf:
+    - class:com.mytiki.tiki_sdk_android.TikiSdk

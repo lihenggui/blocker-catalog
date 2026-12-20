@@ -1,0 +1,26 @@
+id: com.yodo1.suit.analytics.firbase
+name: Firebase Analytics
+category: analytics
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-Suit-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 Suit analytics adapter integrating Google Firebase Analytics event tracking.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 Suit 分析适配器，用于集成 Google Firebase Analytics 事件统计。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yodo1.plugin.dmp.firebase.Yodo1AnalyticsForFireBase
+variants:
+  standard:
+    sources:
+      com.yodo1.suit.analytics:firbase:
+      - 20.0.3
+    allOf:
+    - class:com.yodo1.plugin.dmp.firebase.Yodo1AnalyticsForFireBase
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/firebase/Yodo1AnalyticsForFireBase;->onActivityCreate(Landroid/app/Activity;)V

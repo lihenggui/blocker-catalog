@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.monetization:inmobi-AB-plugin-mopub",
+      "namespace": "com.inmobi.plugin.mopub",
+      "declarations": [
+        "class:com.inmobi.plugin.mopub.IMAudienceBidder"
+      ],
+      "behavior": {
+        "classes": {
+          "com.inmobi.plugin.mopub.IMABCustomEventBanner": "aac72698286958c9ef7793e05340fcf3a3ced7177ace7c4cfe77560a6e35bd06",
+          "com.inmobi.plugin.mopub.IMABCustomEventInterstitial": "d9208a90796c8089bb6ced02f6d3e1ef7f354008d0953af0021f6ccf2738a62a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/inmobi/plugin/mopub/IMABCustomEventBanner;->loadBanner(Landroid/content/Context;Lcom/mopub/mobileads/CustomEventBanner$CustomEventBannerListener;Ljava/util/Map;Ljava/util/Map;)V",
+              "Lcom/aerserv/sdk/AerServBanner;->show()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/inmobi/plugin/mopub/IMABCustomEventInterstitial;->showInterstitial()V",
+              "Lcom/aerserv/sdk/AerServInterstitial;->show()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.9": "f6ab7343bf53820cf3693089366460c81fe17496ce19338c78aad95c221cdcfd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.azerion:bluestack-mediation-gma",
+      "namespace": "com.azerion.bluestack.mediation",
+      "declarations": [
+        "class:com.azerion.bluestack.mediation.BlueStackAdMobAdapter",
+        "instance:Lcom/azerion/bluestack/mediation/AdMobAdapterInitializer;->initialize(Landroid/content/Context;Lcom/mngads/config/AdapterInitConfig;)Lkotlinx/coroutines/flow/Flow;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.azerion.bluestack.mediation.google.AdManagerMediationNativeAd": "1d8e56fe22187743b723b3f693e2c8de601da9d77e746f0804f7f3ccc56437f4",
+          "com.azerion.bluestack.mediation.google.GoogleMediationNativeAd": "4cbac8f9a63161a9a7096ba71913c5cdac887320755149df80de6c75b4a3c170"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/mediation/google/AdManagerMediationNativeAd;->load(Lcom/google/android/gms/ads/AdLoader;Lcom/mngads/mediation/NativeAdMediationConfiguration;)V",
+              "Lcom/google/android/gms/ads/AdLoader;->loadAd(Lcom/google/android/gms/ads/admanager/AdManagerAdRequest;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/bluestack/mediation/google/GoogleMediationNativeAd;->load(Lcom/mngads/mediation/NativeAdMediationConfiguration;Lcom/mngads/mediation/MediationAdLoadListener;)V",
+              "Lcom/azerion/bluestack/mediation/google/GoogleMediationNativeAd;->load(Lcom/google/android/gms/ads/AdLoader;Lcom/mngads/mediation/NativeAdMediationConfiguration;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.4.0.0": "f2aadaff3299937ff36810bdcb9792f5e4bd1c9331e3f349e230c6fbcacf202e"
+      }
+    }
+  ]
+}

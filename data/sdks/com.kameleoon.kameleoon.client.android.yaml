@@ -1,0 +1,29 @@
+id: com.kameleoon.kameleoon.client.android
+name: Kameleoon Android Client
+category: feature-management
+website: https://developers.kameleoon.com/android-sdk.html
+i18n:
+  en:
+    description: The Android SDK for Kameleoon
+  zh-CN:
+    description: Kameleoon 的 Android SDK
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.kameleoon.KameleoonClientImpl
+variants:
+  standard:
+    sources:
+      com.kameleoon:kameleoon-client-android:
+      - 4.14.0
+    allOf:
+    - class:com.kameleoon.KameleoonClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Lcom/kameleoon/KameleoonClientConfig;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;
+    - route: explicit
+      entryPoint: method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Ljava/lang/String;Lcom/kameleoon/KameleoonClientConfig;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;

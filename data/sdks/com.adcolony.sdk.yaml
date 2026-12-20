@@ -1,0 +1,46 @@
+id: com.adcolony.sdk
+name: AdColony SDK
+category: advertising
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.adcolony.sdk.p0
+- kind: ad-serving
+  allOf:
+  - class:com.adcolony.sdk.AdColony
+- kind: audience-profiling
+  allOf:
+  - class:com.adcolony.sdk.AdColonyUserMetadata
+- kind: behavior-analytics
+  allOf:
+  - class:com.adcolony.sdk.AdColonyEventTracker
+additionalPackages:
+- com.adcolony.sdk
+v2RuleId: 119
+components:
+  com.adcolony.sdk.AdColonyAdViewActivity: null
+  com.adcolony.sdk.AdColonyInterstitialActivity: null
+variants:
+  standard:
+    sources:
+      com.adcolony:sdk:
+      - 4.8.2
+    allOf:
+    - class:com.adcolony.sdk.AdColony
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;[Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;[Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Ljava/lang/String;)Z
+    - route: explicit
+      entryPoint: method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Ljava/lang/String;[Ljava/lang/String;)Z

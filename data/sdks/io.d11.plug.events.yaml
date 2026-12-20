@@ -1,0 +1,23 @@
+id: io.d11.plug.events
+name: Dream Sports Events
+category: analytics
+website: https://github.com/dream11/plugger-android
+i18n:
+  en:
+    description: Plugger Android SDK Events
+  zh-CN:
+    description: Plugger Android SDK 事件模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.dream.sports.events.EventService
+variants:
+  standard:
+    sources:
+      io.d11:plug-events:
+      - 1.5.2
+    allOf:
+    - class:com.dream.sports.events.EventService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dream/sports/events/EventsPlugin;->init(Landroid/content/Context;Lcom/dream/sports/pluggermodule/base/IConfigProvider;)V

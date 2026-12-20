@@ -1,0 +1,28 @@
+id: com.amplitude.analytics.android
+name: Amplitude Analytics Kotlin
+category: analytics
+icon: icon/amplitude.svg
+website: https://amplitude.com
+i18n:
+  en:
+    company: Amplitude
+    description: Amplitude Analytics Kotlin Android SDK for tracking user behavior events, sessions, and
+      product metrics.
+  zh-CN:
+    company: Amplitude
+    description: Amplitude Android Kotlin 产品分析 SDK，用于追踪用户行为事件、会话与核心产品指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.amplitude.android.utilities.DefaultEventUtils
+v2RuleId: 149
+variants:
+  standard:
+    sources:
+      com.amplitude:analytics-android:
+      - 1.21.3
+    allOf:
+    - class:com.amplitude.android.migration.MigrationManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/amplitude/android/AmplitudeKt;->Amplitude(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/amplitude/android/Amplitude;

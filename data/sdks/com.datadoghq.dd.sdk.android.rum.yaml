@@ -1,0 +1,28 @@
+id: com.datadoghq.dd.sdk.android.rum
+name: Datadog Android RUM
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: The RUM feature to use with the Datadog monitoring library for Android applications.
+  zh-CN:
+    company: Datadog
+    description: 配合 Android 应用 Datadog 监控库使用的 RUM 功能模块。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datadog.android.rum.internal.domain.scope.RumActionScope
+components:
+  com.datadog.android.rum.DdRumContentProvider: null
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android-rum:
+      - 2.23.0
+    allOf:
+    - class:com.datadog.android.rum.Rum
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.datadog.android.rum.DdRumContentProvider

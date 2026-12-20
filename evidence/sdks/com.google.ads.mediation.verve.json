@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:verve",
+      "namespace": "com.google.ads.mediation.verve",
+      "declarations": [
+        "class:com.google.ads.mediation.verve.VerveMediationAdapter",
+        "instance:Lcom/google/ads/mediation/verve/VerveMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.google.ads.mediation.verve.VerveRewardedAd": "f4a63b0277dd5818bc786176d576aaaea238d8a742a7ec859ff1b092e6298604"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/google/ads/mediation/verve/VerveRewardedAd;->loadAd(Landroid/content/Context;)V",
+              "Lnet/pubnative/lite/sdk/rewarded/HyBidRewardedAd;->prepareAd(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.10.0.0": "790e01d2cecbf9aa885b0e3b297d1f56983e66bd991fcdbb4f3a5093f3dfaa71",
+        "3.9.3.0": "4df2d306b0d5457f49450f86e2a1ef24801e29e60b914aeb754e83a8efe27756"
+      }
+    }
+  ]
+}

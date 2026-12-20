@@ -1,0 +1,50 @@
+id: ironsource.yandex
+name: Yandex Mobile Ads IronSource Adapter
+category: advertising-mediation
+icon: icon/yandex.svg
+website: https://ads.yandex.com/monetization/
+i18n:
+  en:
+    company: Yandex
+    description: Yandex Mobile Ads Adapter for IronSource Mediation is adapter for apps monetization by
+      IronSource Mediation.
+  zh-CN:
+    company: Yandex
+    description: 面向 IronSource 广告聚合的 Yandex Mobile Ads 适配器，用于通过 IronSource 聚合实现应用变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.yandex.YandexCustomBanner
+components:
+  com.ironsource.adapters.custom.yandex.IronsourceIntegrityCheckProvider: null
+variants:
+  standard:
+    sources:
+      com.yandex.ads.adapter:ironsource-mobileads:
+      - 5.10.0.0
+      - 6.0.0.0
+      - 6.0.1.0
+      - 6.1.0.0
+      - 6.2.0.0
+      - 6.3.0.0
+      - 6.4.0.0
+      - 6.4.1.0
+      - 7.0.0.0
+      - 7.0.1.0
+      - 7.1.0.0
+      - 7.2.0.0
+      - 7.3.0.0
+      - 7.4.0.0
+      - 7.5.0.0
+      - 7.6.0.0
+      - 7.7.0.0
+      - 7.8.0.0
+      - 7.8.1.0
+      - 7.9.0.0
+    allOf:
+    - class:com.ironsource.adapters.custom.yandex.YandexCustomAdapter
+    - class:com.ironsource.adapters.custom.yandex.YandexCustomBanner
+    - class:com.ironsource.adapters.custom.yandex.YandexCustomInterstitial
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/yandex/YandexCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

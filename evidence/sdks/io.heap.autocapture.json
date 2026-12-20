@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "io.heap.autocapture:heap-autocapture-view",
+      "namespace": "io.heap.autocapture",
+      "declarations": [
+        "class:io.heap.autocapture.HeapViewAutocaptureContentProvider",
+        "class:io.heap.autocapture.ViewAutocaptureSDK",
+        "class:io.heap.autocapture.capture.HeapInstrumentation",
+        "class:io.heap.autocapture.capture.SimpleInteractionEventHandler",
+        "component:provider:io.heap.autocapture.HeapViewAutocaptureContentProvider",
+        "method:Lio/heap/autocapture/ViewAutocaptureSDK;->register()V",
+        "method:Lio/heap/autocapture/ViewAutocaptureSDK;->register(Z)V"
+      ],
+      "components": [
+        "component:provider:io.heap.autocapture.HeapViewAutocaptureContentProvider"
+      ],
+      "behavior": {
+        "classes": {
+          "io.heap.autocapture.capture.util.CaptureUtil$emitComponentTransitionEvent$1": "7795f2c0cf23c6dd8c0459816124fa7c0f9d105d6e55ae29590cda38f771792e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/heap/autocapture/capture/util/CaptureUtil$emitComponentTransitionEvent$1;->invoke(Lio/heap/autocapture/capture/util/ComponentTransitionEvent;)V",
+              "Lio/heap/core/Heap;->trackComponentTransition$default(Ljava/util/List;Ljava/util/List;Ljava/util/Date;Lio/heap/core/api/plugin/model/SourceInfo;Lio/heap/core/api/plugin/model/Pageview;Ljava/util/List;ILjava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.8.1": "fad94a5448c40c42caf223836f89bb35f619f10bf2e8c52b407a39ba5901d051",
+        "0.8.10": "a1e1d632e3aedcf72b233cea228239be9e408814bc6715698334d8e1751f077a",
+        "0.8.11": "e3a7c9634b29784c4f3388cacba601533479168d73fa3c6ba065f902032aa3b9",
+        "0.8.12": "89e36d12faa1b462f0013a11141e077e60378dd13946e61e9784a6ae31a19f85",
+        "0.8.13": "60255678a19e5fad5b322c560be4eb46a7c7a5106d2b099fa0153470374d1817",
+        "0.8.2": "ca80ce9ca23ca156cc2d8085bf23d552332a05ad0978fb177b93c856e961f52d",
+        "0.8.3": "aa3c14878a45d6cb43519cf617fda7a4bcc940ec755b19af23e3c0d0a9ff1c77",
+        "0.8.4": "405f1215ecfb645d50cc5cbe61e71c8d5223644d235227d34e04def8d69b8862",
+        "0.8.5": "1bb669a4b17ae1a1fffcd7b35f896dbc382d40cbcf12b08e64720b1e6a0475af",
+        "0.8.6": "3b553bcd0367061a511d3c26b94b72f20a240161b3c98afde9a513a644cdc100",
+        "0.8.7": "53fcd481b51b7e64c96ea74d5f6fe11010ac84dfd9112546a3f8fcba353a1df5",
+        "0.8.8": "ed45ca9526ad5f628ce3b73001c83fce9d73a8224e22f144bd2113d205b92c92",
+        "0.8.9": "f1e205e65b0a7626941138de6c8a03fcbec63347641c1cc0844d21f7c7922c67",
+        "0.9.0": "6144f11574ea98397daf8813d9b4d3e76bf26108977b7a1e6ae44d02fed841ee",
+        "0.9.1": "9e86cd717197b7a106152980956d886cafc4bb749f16ecd3e99269c188396bad",
+        "0.9.2": "b99de54b976458a3dbf8fe39d4952a8e5b1dd9c30b35b93dc425ebd2d247e6ee",
+        "0.9.3": "11c625d2f27db8ae3c4dbd3f7d00474d5b3e171d5c6ebf1f0fb0a849282f8d2a",
+        "0.9.4": "78637a0f5d305a572c58991f2c260c3dc62fe64a2454a02d845434b50d0aee5b",
+        "0.9.5": "8bc2a8f11d7b5d26812c90e9ad78a32ba59b1d269a5336fb47f0812392192c89",
+        "0.9.6": "182dac64f75471d4442b7e8560d59c72a6ef48fc192352b75bc964dce67afd7a"
+      }
+    }
+  ]
+}

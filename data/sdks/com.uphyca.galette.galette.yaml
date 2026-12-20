@@ -1,0 +1,22 @@
+id: com.uphyca.galette.galette
+name: GAlette
+category: analytics
+website: https://github.com/uPhyca/GAlette
+i18n:
+  en:
+    company: uPhyca
+    description: Annotation-triggered tracking along with Google Analytics.
+  zh-CN:
+    company: uPhyca
+    description: 结合 Google Analytics 使用的注解触发式埋点追踪工具。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.uphyca.galette.GAlette
+variants:
+  standard:
+    sources:
+      com.uphyca.galette:galette:
+      - 0.9.16
+    allOf:
+    - class:com.uphyca.galette.GAlette

@@ -1,0 +1,20 @@
+id: io.github.lanace.arbiter.android.sdk
+name: Kakao Enterprise Arbiter SDK
+category: analytics
+website: https://github.com/Lanace/arbiter-android-sdk
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.kakaoenterprise.arbiter_sdk.KepArbiter
+variants:
+  standard:
+    sources:
+      io.github.lanace:arbiter-android-sdk:
+      - 0.0.2
+    allOf:
+    - class:com.kakaoenterprise.arbiter_sdk.KepArbiter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/kakaoenterprise/arbiter_sdk/KepArbiter$Companion;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;
+    - route: explicit
+      entryPoint: method:Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)Lcom/kakaoenterprise/arbiter_sdk/KepArbiter;

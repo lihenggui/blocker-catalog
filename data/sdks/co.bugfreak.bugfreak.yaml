@@ -1,0 +1,21 @@
+id: co.bugfreak.bugfreak
+name: BugFreak
+category: crash-reporting
+website: https://bugfreak.co
+i18n:
+  en:
+    description: Easily track your applications errors
+  zh-CN:
+    description: 轻松跟踪应用错误
+variants:
+  standard:
+    sources:
+      co.bugfreak:BugFreak:
+      - 1.1.7
+    allOf:
+    - class:co.bugfreak.BugFreak
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/bugfreak/BugFreak;->init()V
+    - route: explicit
+      entryPoint: method:Lco/bugfreak/Initializer;->initialize()V

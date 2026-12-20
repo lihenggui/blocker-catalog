@@ -1,0 +1,35 @@
+id: io.replay.replay.android
+name: Replay
+category: session-replay
+website: https://github.com/Originate/replay-android
+i18n:
+  en:
+    description: Replay.io Android client library.
+  zh-CN:
+    description: Replay.io Android 客户端库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.replay.framework.ReplayIO
+components:
+  io.replay.framework.ReplayWatchdogService: null
+variants:
+  standard:
+    sources:
+      io.replay:replay-android:
+      - 0.9.1
+      - 0.9.2
+      - 0.9.4
+      - 0.9.5
+      - 0.9.6
+    allOf:
+    - class:io.replay.framework.ReplayActivity
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Lio/replay/framework/Config;)V
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lio/replay/framework/ReplayIO;->start()V

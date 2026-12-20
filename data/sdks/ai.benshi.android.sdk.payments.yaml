@@ -1,0 +1,20 @@
+id: ai.benshi.android.sdk.payments
+name: Benshi Payments Analytics
+category: analytics
+website: https://github.com/benshi-ai/androidSDK
+i18n:
+  en:
+    description: Android SDK for tracking user and content events
+  zh-CN:
+    description: 用于追踪用户与内容事件的 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:ai.benshi.android.sdk.payments.builders.BsLogDeferredPaymentEvent$Builder
+variants:
+  standard:
+    sources:
+      ai.benshi.android.sdk:payments:
+      - 1.2.0-rc01
+    allOf:
+    - class:ai.benshi.android.sdk.payments.builders.BsLogPaymentMethodEvent

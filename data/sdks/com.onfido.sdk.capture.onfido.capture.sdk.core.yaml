@@ -1,0 +1,58 @@
+id: com.onfido.sdk.capture.onfido.capture.sdk.core
+name: Onfido SDK
+category: identity
+website: https://github.com/onfido/onfido-android-sdk
+i18n:
+  en:
+    description: Android SDK containing the core functionality of the Onfido Android SDK. This is an internal
+      Onfido dependency and therefore should be used as a replacement for the Onfido Android SDK.
+  zh-CN:
+    description: 包含 Onfido Android SDK 核心功能的 Android SDK。这是 Onfido 内部依赖项，因此应用于替代 Onfido Android SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.onfido.android.sdk.capture.component.active.video.capture.presentation.capture.viewmodel.MotionCaptureViewModelImpl
+components:
+  com.onfido.android.sdk.capture.core.CoreActivity: null
+  com.onfido.android.sdk.capture.ui.CrashHandlerService: null
+  com.onfido.android.sdk.capture.ui.MainProcessStarterService: null
+  com.onfido.android.sdk.capture.ui.OnfidoActivity: null
+  com.onfido.android.sdk.capture.ui.OnfidoSplashActivity: null
+  com.onfido.android.sdk.capture.ui.OnfidoStarterService: null
+  com.onfido.android.sdk.capture.ui.camera.CaptureActivity: null
+  com.onfido.android.sdk.capture.utils.OnfidoProcessMlKitProvider: null
+  com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider: null
+  com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal: null
+variants:
+  standard:
+    sources:
+      com.onfido.sdk.capture:onfido-capture-sdk-core:
+      - 22.10.0
+      - 22.6.0
+      - 22.7.0
+      - 22.8.0
+      - 22.9.0
+      - 22.9.1
+      - 22.9.2
+      - 23.0.0
+      - 23.1.0
+      - 23.10.0
+      - 23.11.0
+      - 23.12.0
+      - 23.2.0
+      - 23.3.0
+      - 23.4.0
+      - 23.5.0
+      - 23.6.0
+      - 23.7.0
+      - 23.8.0
+      - 23.9.0
+    allOf:
+    - class:com.onfido.android.sdk.capture.document.DocumentConfigurationManager
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.onfido.android.sdk.capture.utils.WebViewDirectoryProvider
+    - route: automatic
+      entryPoint: component:provider:com.onfido.android.sdk.capture.utils.mlmodel.OnfidoMlModelDownloaderInternal
+    - route: deferred
+      entryPoint: protected:Lcom/onfido/android/sdk/capture/ui/OnfidoActivity;->onCreate(Landroid/os/Bundle;)V

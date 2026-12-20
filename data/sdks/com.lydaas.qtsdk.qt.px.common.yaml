@@ -1,0 +1,45 @@
+id: com.lydaas.qtsdk.qt.px.common
+name: QuickTracking Common SDK
+category: analytics
+icon: icon/umeng.svg
+website: https://github.com/QuickTrackingSDK/android-analytics-demo
+i18n:
+  en:
+    description: Quick tracking sdk
+  zh-CN:
+    description: Quick tracking 追踪 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.quick.qt.analytics.autotrack.ClickTracker
+additionalPackages:
+- com.quick.qt.analytics.autotrack
+variants:
+  api-d6a720f419:
+    sources:
+      com.umeng.umsdk:quick-qt-common:
+      - 1.0.1.beta
+    allOf:
+    - class:com.quick.qt.commonsdk.QtConfigure
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      com.lydaas.qtsdk:qt-px-common:
+      - 1.8.4.PX
+    allOf:
+    - class:com.quick.qt.commonsdk.QtConfigure
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/QtConfigure;->preInit(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/quick/qt/commonsdk/UMConfigure;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V

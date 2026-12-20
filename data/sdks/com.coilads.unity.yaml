@@ -1,0 +1,25 @@
+id: com.coilads.unity
+name: CoilAds Unity
+category: advertising
+website: https://coilads.com
+i18n:
+  en:
+    company: Coil Ads
+    description: Mobile advertising platform
+  zh-CN:
+    company: Coil Ads
+    description: 移动广告平台
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.coilads.unity.UnityAdBanner
+variants:
+  standard:
+    sources:
+      com.coilads:unity:
+      - 0.1.8
+    allOf:
+    - class:com.coilads.unity.UnityCoilAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/coilads/unity/UnityCoilAds;->init(ZZLjava/lang/String;I)V

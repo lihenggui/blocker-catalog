@@ -1,0 +1,19 @@
+id: com.sumup.core.analytics
+name: SumUp Analytics
+category: analytics
+icon: icon/sumup.svg
+website: https://developer.sumup.com
+i18n:
+  en:
+    company: SumUp
+    description: SumUp Core Analytics module capturing app usage and checkout telemetry across SumUp libraries.
+  zh-CN:
+    company: SumUp
+    description: SumUp 核心分析模块，用于采集 SumUp 各组件的应用使用与收款遥测指标。
+variants:
+  standard:
+    sources:
+      com.sumup.core:analytics:
+      - 7.2.0
+    allOf:
+    - class:com.sumup.core.analytics.model.AppConfiguration

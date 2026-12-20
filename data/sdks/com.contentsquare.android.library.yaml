@@ -1,0 +1,47 @@
+id: com.contentsquare.android.library
+name: Contentsquare
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.contentsquare.android.api.csq.PaWebViewEventProcessor
+v2RuleId: 484
+components:
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.deactivationdialog.DeactivationActivity: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.developer.DeveloperActivationActivity: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.overlay.OverlayService: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.DebugLogProvider: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.settings.SettingsActivity: null
+  com.contentsquare.android.analytics.internal.features.clientmode.ui.tutorial.ClientModeTutorialActivity: null
+  com.contentsquare.android.analytics.internal.features.deeplink.DeepLinkActivity: null
+  com.contentsquare.android.internal.features.initialize.AutoStart: null
+variants:
+  standard:
+    sources:
+      com.contentsquare.android:library:
+      - 4.38.1
+      - 4.43.3
+      - 4.43.4
+      - 4.43.5
+      - 4.43.6
+      - 4.43.7
+      - 4.43.8
+      - 4.44.0
+      - 4.44.1
+      - 4.44.2
+      - 4.50.0
+      - 4.51.0
+      - 4.51.1
+      - 4.51.2
+      - 4.52.0
+      - 4.52.1
+      - 4.52.2
+      - 4.52.3
+      - 4.52.4
+      - 4.52.5
+      - 4.53.0
+    allOf:
+    - class:com.contentsquare.android.Contentsquare
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/contentsquare/android/Contentsquare;->start(Landroid/content/Context;)V

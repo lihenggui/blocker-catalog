@@ -1,0 +1,25 @@
+id: com.chartboost.helium.fyber
+name: Chartboost Helium Fyber Adapter
+category: advertising
+website: https://www.chartboost.com/helium/
+i18n:
+  en:
+    company: Chartboost
+    description: Better monetization. Powered by bidding
+  zh-CN:
+    company: Chartboost
+    description: 以竞价驱动的更优变现方案
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.chartboost.heliumsdk.fyberadapter.FyberAdapter
+variants:
+  standard:
+    sources:
+      com.chartboost:helium-fyber:
+      - 2.8.0.0
+    allOf:
+    - class:com.chartboost.heliumsdk.fyberadapter.FyberAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chartboost/heliumsdk/fyberadapter/FyberAdapter;->setUp(Landroid/content/Context;Ljava/util/HashMap;Lcom/chartboost/heliumsdk/proxies/BasePartnerProxy$PartnerAdapterInitListener;)V

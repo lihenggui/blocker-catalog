@@ -1,0 +1,85 @@
+id: com.fillr.fillrcore.fillrembedded
+name: Fillr Embedded
+category: autofill
+website: https://fillr.com
+i18n:
+  en:
+    company: Fillr
+    description: An autofill product by Fillr
+  zh-CN:
+    company: Fillr
+    description: Fillr 提供的自动填充产品
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.fillr.core.analytics.sdk.FillrFormApproveScreenAnalytics
+additionalPackages:
+- com.fillr
+- com.fillr.embedded.browsersdk.activity
+- com.fillr.embedded.profile
+- com.fillr.service
+components:
+  com.fillr.embedded.browsersdk.activity.FESDKMainActivity: null
+  com.fillr.embedded.profile.FEMainActivity: null
+  com.fillr.service.AddressImportService: null
+  com.fillr.service.AddressMappingService: null
+  com.fillr.service.AffiliateLinkService: null
+  com.fillr.service.CaptureFieldsMappingService: null
+  com.fillr.service.DownloadSchemaService: null
+  com.fillr.service.FeatureFlagsService: null
+  com.fillr.service.HeadlessFillMappingService: null
+  com.fillr.service.PageEventService: null
+  com.fillr.service.PerformanceStatsService: null
+  com.fillr.service.UserRegistrationService: null
+variants:
+  standard:
+    sources:
+      com.fillr:fillrcore-fillrembedded:
+      - 8.7.0
+      - 8.7.1
+      - 8.7.10
+      - 8.7.12
+      - 8.7.14-QA
+      - 8.7.16
+      - 8.7.17
+      - 8.7.3
+      - 8.7.4
+      - 8.7.5
+      - 8.7.6
+      - 8.7.8
+      - 8.7.9
+      - 8.8.11
+      - 8.8.12
+      - 8.8.12-alpha
+      - 8.8.4
+      - 8.8.5-rakuten-rewards
+      - 8.8.7-alpha
+      - 8.9.0
+      com.fillr:fillrcore-fillrembeddedrakuten:
+      - 8.7.0
+      - 8.7.1
+      - 8.7.10
+      - 8.7.12
+      - 8.7.14-QA
+      - 8.7.16
+      - 8.7.17
+      - 8.7.3
+      - 8.7.4
+      - 8.7.5
+      - 8.7.6
+      - 8.7.8
+      - 8.7.9
+      - 8.8.11
+      - 8.8.12
+      - 8.8.12-alpha
+      - 8.8.4
+      - 8.8.5-rakuten-rewards
+      - 8.8.7-alpha
+      - 8.9.0
+    allOf:
+    - class:com.fillr.core.FEFlow
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/fillr/FillrApplication;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/fillr/FillrApplication;->init(Landroid/content/Context;Z)V

@@ -1,0 +1,15 @@
+id: com.dastanapps.dastanlib.common
+name: Dastanlib Common
+category: push-notifications
+website: https://github.com/DastanIqbal/DastanLib
+additionalPackages:
+- com.dastanapps.dastanlib.push
+components:
+  com.dastanapps.dastanlib.push.MyFCMListenerService: null
+variants:
+  standard:
+    sources:
+      com.dastanapps.dastanlib:common:
+      - 1.0.2
+    allOf:
+    - class:com.dastanapps.dastanlib.utils.AppUtils

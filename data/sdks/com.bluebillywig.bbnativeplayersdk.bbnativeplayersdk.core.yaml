@@ -1,0 +1,56 @@
+id: com.bluebillywig.bbnativeplayersdk.bbnativeplayersdk.core
+name: Blue Billywig Native Player
+category: media
+website: https://github.com/bluebillywig/bbnativeplayersdk-kotlin
+i18n:
+  en:
+    company: Blue Billywig
+    description: Blue Billywig Native Player core SDK for embedding interactive online video playback
+      and VAST video ads.
+  zh-CN:
+    company: Blue Billywig
+    description: Blue Billywig 原生视频播放器核心 SDK，支持在 Android 应用内嵌入交互式视频播放与视频广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.bluebillywig.bbnativeplayersdk.AdController
+components:
+  com.bluebillywig.bbnativeplayersdk.ModalActivity: null
+variants:
+  api-2fe4f01e66:
+    sources:
+      com.bluebillywig.bbnativeplayersdk:core:
+      - 0.0.6
+      com.github.bluebillywig.bbnativeplayersdk:core:
+      - 0.0.1
+    allOf:
+    - class:com.bluebillywig.bbnativeplayersdk.BBNativePlayer
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  standard:
+    sources:
+      com.bluebillywig.bbnativeplayersdk:bbnativeplayersdk-core:
+      - 8.28.1
+      - 8.40.0
+      - 8.42.1
+      - 8.43.0
+      - 8.45.0
+      - 8.46.0
+      - 8.47.0
+      - 8.48.0
+      - 8.49.0
+      - 8.50.0
+    allOf:
+    - class:com.bluebillywig.bbnativeplayersdk.AdController
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/bluebillywig/bbnativeplayersdk/BBNativePlayerView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V

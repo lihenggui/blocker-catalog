@@ -1,0 +1,27 @@
+id: com.segment.analytics.kotlin.destinations.flurry
+name: Segment Flurry Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android analytics events to Flurry Analytics.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 分析事件转发至 Flurry Analytics。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.flurry.FlurryDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:flurry:
+      - 1.0.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.flurry.FlurryDestination
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/segment/analytics/kotlin/destinations/flurry/FlurryDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V

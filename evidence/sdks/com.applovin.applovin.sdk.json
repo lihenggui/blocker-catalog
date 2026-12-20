@@ -1,0 +1,554 @@
+{
+  "groups": [
+    {
+      "module": "com.applovin:applovin-sdk",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V",
+        "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V",
+        "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinFullscreenActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerMultiAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfStringActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerWaterfallKeywordsActivity",
+        "component:activity:com.applovin.mediation.hybridAds.MaxHybridMRecAdActivity",
+        "component:activity:com.applovin.mediation.hybridAds.MaxHybridNativeAdActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider",
+        "component:service:com.applovin.impl.adview.activity.FullscreenAdService"
+      ],
+      "versions": {
+        "12.4.2": "edea091216d93143ef2e949bd67ac64e96e5379fdc98af71e6ca51ff014ea96f",
+        "12.4.3": "c358ca01d094e839843c16d1c45029e5a75e60afd32a37b13106650fcf370a46",
+        "12.5.0": "0acc35f6f7e70dc42e8e4bc4e9c14cdff338ee986b1c98e48a0c86521b949f21"
+      },
+      "behaviorByVersion": {
+        "12.4.2": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "ce905bfe084b8aed9fbf02ad093f3aa71292519273a35525dfb8bd4b5f61075b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "12.4.3": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "458ea80e4ec82a9cad55d7786a0f596e77583d5ff243dd0f4dd03ee7cf9f8f05"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "12.5.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "3eed1444a9a3e07deb0e334e3ee6aca259b43871340ac56235f902710e0bdbad"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.applovin:applovin-sdk",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V",
+        "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V",
+        "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinFullscreenActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerMultiAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfStringActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity",
+        "component:activity:com.applovin.mediation.hybridAds.MaxHybridMRecAdActivity",
+        "component:activity:com.applovin.mediation.hybridAds.MaxHybridNativeAdActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider",
+        "component:service:com.applovin.impl.adview.activity.FullscreenAdService"
+      ],
+      "versions": {
+        "12.6.0": "6c925ce5f39f6eb300ab81b8ebb6b43dff3e3fccd95e043e5826bed2b3800ec0",
+        "12.6.1": "81cedba280bfea1ba14c53dd984e95e9b59a77d127389c77bce3ca6288c96775",
+        "13.0.0": "7f3000c98691ecf5780e198d44d2fe174f6a270cbfbae0e9bd6208b73675fbbf",
+        "13.0.1": "cf9723d6601415f8f95fbff832c2262e36d17f2026b954cc5053e76b6422044c",
+        "13.1.0": "733434c6a962f70477251e6f3688b419b7c6a50ea3254a33f275f7dce72b3dfc"
+      },
+      "behaviorByVersion": {
+        "12.6.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "0341a980d945de65ac1a9f4c83216afec17068043a1b8b0087cb2d58852e94b2"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "12.6.1": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "d2d83018e0b591a9d4b7bd7df9ba626b0e180dd0d53385fb5964e4dd7e239a9b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.0.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "2c7b0fe3cc0ab66b662395452f94461a15491731810c9c92f22e93b37e20b545"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.0.1": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "02e4f84173ebef7fb8e065084b41199721b2ac14cdadcd80f768e55421404853"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.1.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "9c962c7840996885cd179d506d3ab83b45ffd2a65f58d9d043da5eb85a990f9f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.applovin:applovin-sdk",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinFullscreenActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerMultiAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfStringActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider",
+        "component:service:com.applovin.impl.adview.activity.FullscreenAdService"
+      ],
+      "versions": {
+        "13.2.0": "1846d9261dc893faccda8c5089863de3f460fd69afc58128c2464efad898ca98",
+        "13.3.0": "d05f6c5a2bc05db18dcd7972fa569acba7e18ef32f9196c0e5536e7a5b4a3e17",
+        "13.3.1": "ce34810afff4e1f9ccc5686b52daf21fa48c80772ff610763be90dacc5484a03"
+      },
+      "behaviorByVersion": {
+        "13.2.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "422e80977c766763f33e60336f02a6b1b4dfd172fd36e6c17496e7e9687d7098"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.3.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "007302e9bd8d60f355bab8e422640d86dfb143b04545a3901652762a9e8ebce7"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.3.1": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "58ec11f302fec800f883a472fb1c9adec901be2b34d493b04d7e0e0a5afa53ac"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.applovin:applovin-sdk",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinFullscreenActivity",
+        "component:activity:com.applovin.adview.AppLovinFullscreenImmersiveActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerMultiAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfStringActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider",
+        "component:service:com.applovin.impl.adview.activity.FullscreenAdService"
+      ],
+      "versions": {
+        "13.4.0": "9e2ca4b0b8ef46295193d5da01dd91474609e70ec59862e19ea29162ba1d755d",
+        "13.5.0": "4316d709296c8f4d342dd91390324426d3c45dc484693d555548542bc0a219e3",
+        "13.5.1": "6db01794985f6244f4df9401fb29e6b6bfe6818edd16d318a5009badf1e82684"
+      },
+      "behaviorByVersion": {
+        "13.4.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "ae95763b643d538abcf3265bcaa4588848700a1bf3854c47e7812fcb8b7b4a47"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.5.0": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "ecd06fd0a4fd68e5443b4aea20ff1fdadffae3cc532099a67d41f7b36e79662b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.5.1": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "8c7ed206c2f0ed7c9ce83a0f4546bc07a7c32a6bf15e84d37e7ec0ee90d0507c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.applovin:applovin-sdk",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinFullscreenActivity",
+        "component:activity:com.applovin.adview.AppLovinFullscreenImmersiveActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAxonEventsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerMultiAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfStringActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider",
+        "component:service:com.applovin.impl.adview.activity.FullscreenAdService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.applovin.mediation.ads.MaxInterstitialAd": "61d327362ffcbaed3534e09a1c07df7146030e1d3adeaec43ee3a04108709e9f"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+              "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "13.6.0": "db1d108223e9a140505ea5ce8823c4125063bfecc3953ca9c4602dbb69ac5c63"
+      }
+    },
+    {
+      "module": "com.applovin:applovin-sdk",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinFullscreenActivity",
+        "component:activity:com.applovin.adview.AppLovinFullscreenImmersiveActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerActivity",
+        "component:activity:com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAdUnitsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerAxonEventsListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerCmpNetworksListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerMultiAdActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfInfoListActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTcfStringActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerTestModeNetworkActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerUnifiedFlowActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity",
+        "component:provider:com.applovin.sdk.AppLovinInitProvider",
+        "component:service:com.applovin.impl.adview.activity.AppRestartDuringAdDetectionService",
+        "component:service:com.applovin.impl.adview.activity.FullscreenAdService"
+      ],
+      "versions": {
+        "13.6.1": "f9b1c08c537f849e5134c455eae304c45c7defaf98b44c8ee201bb14b1cb7718",
+        "13.6.2": "4ae8267a14304b19ff6f13dd2aa8a29079962f5c69f96e93cd1c77879c8d6738",
+        "13.6.3": "384745ba1952f0f516feeeca67d64edf346d2ccc577fa2c1bcd3f0cf3ea30b33",
+        "13.6.4": "35c893f8f02e1bbdb2eb05bf728745b431a1854f17d65b0c7bc60eead018ee52"
+      },
+      "behaviorByVersion": {
+        "13.6.1": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "ac6469ed00c3a8de6495ecd62b62aab3a7a7e9c5b9e3db1da3733e8bdc3e1b2a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.6.2": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "14b9b2bd479364cd7cd06f87a8a6da859ec4613eec3e832ce8fcb919822c6197"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.6.3": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "b1fe8ee85e8f6cd42ca90007d217921d1c8be81335d7bdfd2fba1582ac6a6c4f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        },
+        "13.6.4": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "44af00f6bcf62c6738c49d194cac629e1ddba6d5c9409be0cb15679921b68032"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd()V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.appodeal.networks:applovin",
+      "namespace": "com.applovin.sdk",
+      "declarations": [
+        "class:com.applovin.sdk.AppLovinSdk",
+        "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V",
+        "method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.applovin.adview.AppLovinInterstitialActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerActivity",
+        "component:activity:com.applovin.mediation.MaxDebuggerDetailActivity",
+        "component:activity:com.applovin.sdk.AppLovinWebViewActivity"
+      ],
+      "versions": {
+        "9.9.1": "3020e956f75285404183ee23f4f902507335e9c2d03ec09b3b03ef04b197d222",
+        "9.9.2": "3f008b77b91f31b57542de88d835401e0722464b499af338777c8e2a9f7b182d"
+      },
+      "behaviorByVersion": {
+        "9.9.1": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "acfabb652a39ed62c8dd95b84a01a0a6af6b8f22cd8865b9b61132c62ad7cca8"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "9.9.2": {
+          "classes": {
+            "com.applovin.mediation.ads.MaxInterstitialAd": "60c42cc25361c74dcdcd175d04259f9029ac8c670f0aa1a014c8790b860ce88c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V",
+                "Lcom/applovin/impl/mediation/ads/MaxFullscreenAdImpl;->loadAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

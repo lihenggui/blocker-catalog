@@ -1,0 +1,44 @@
+id: com.adobe.marketing.mobile.analytics
+name: Adobe Analytics
+category: analytics
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Analytics mobile extension collecting screen views, user actions, and custom telemetry
+      metrics.
+  zh-CN:
+    company: Adobe
+    description: Adobe Analytics 移动端扩展，用于采集页面访问、用户交互行为与自定义分析指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.analytics.internal.AnalyticsDatabase
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+variants:
+  standard:
+    sources:
+      com.adobe.marketing.mobile:analytics:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+    allOf:
+    - class:com.adobe.marketing.mobile.analytics.internal.AnalyticsExtension
+    initialization:
+    - route: deferred
+      entryPoint: protected:Lcom/adobe/marketing/mobile/analytics/internal/AnalyticsExtension;->onRegistered()V
+  standard-register-extension:
+    sources:
+      com.adobe.marketing.mobile:analytics:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+    allOf:
+    - class:com.adobe.marketing.mobile.analytics.internal.AnalyticsExtension
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/Analytics;->registerExtension()V

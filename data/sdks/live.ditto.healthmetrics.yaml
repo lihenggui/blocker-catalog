@@ -1,0 +1,19 @@
+id: live.ditto.healthmetrics
+name: Ditto Health Metrics
+category: analytics
+website: https://ditto.live
+i18n:
+  en:
+    company: Ditto
+    description: Ditto Health Metrics module collecting device connectivity and sync health telemetry
+      for Ditto edge databases.
+  zh-CN:
+    company: Ditto
+    description: Ditto 健康指标模块，用于采集 Ditto 边缘数据库的设备连接与同步健康度指标。
+variants:
+  standard:
+    sources:
+      live.ditto:healthmetrics:
+      - 3.0.1
+    allOf:
+    - class:live.ditto.healthmetrics.HealthMetric

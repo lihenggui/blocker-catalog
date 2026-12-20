@@ -1,0 +1,33 @@
+id: com.adpushup.apmobilesdk
+name: AP Mobile SDK
+category: advertising
+website: https://github.com/ankushkumar5/AdPushupLicenses/
+i18n:
+  en:
+    company: AdPushup
+    description: The official Ap Mobile Sdk by AdPushup
+  zh-CN:
+    company: AdPushup
+    description: AdPushup 官方 Ap Mobile SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.apmobilesdk.ads.ApBanner
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.apmobilesdk.ads.ApNative
+- kind: ad-serving
+  allOf:
+  - class:com.adpushup.apmobilesdk.ads.ApStory
+variants:
+  standard:
+    sources:
+      com.adpushup:apmobilesdk:
+      - 2.0.2
+    allOf:
+    - class:com.adpushup.apmobilesdk.ApMobileSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adpushup/apmobilesdk/ApMobileSdk;->init(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/adpushup/apmobilesdk/ApMobileSdk;->init(Landroid/content/Context;Ljava/lang/String;Lcom/adpushup/apmobilesdk/interfaces/ApInitListener;)V

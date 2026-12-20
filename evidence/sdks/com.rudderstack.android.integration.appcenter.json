@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.android.integration:appcenter",
+      "namespace": "com.rudderstack.android.integrations.appcenter",
+      "declarations": [
+        "class:com.rudderstack.android.integrations.appcenter.AppcenterIntegrationFactory"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integrations.appcenter.AppcenterIntegrationFactory": "b720e32429f1f8be7921e61966a74f10581b9a22fae1f984cc241909afbba12e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integrations/appcenter/AppcenterIntegrationFactory;->processRudderEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/microsoft/appcenter/analytics/Analytics;->trackEvent(Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "1dc34bdbb64dda08472d6c7c4ed2f3d3298183a40e8611f50db72e4d3a544689"
+      }
+    }
+  ]
+}

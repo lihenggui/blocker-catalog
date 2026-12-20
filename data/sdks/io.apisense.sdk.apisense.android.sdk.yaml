@@ -1,0 +1,49 @@
+id: io.apisense.sdk.apisense.android.sdk
+name: ApiSense SDK
+category: analytics
+website: https://apisense.io
+i18n:
+  en:
+    description: This project enables you to add APISENSE crops into your application.
+  zh-CN:
+    description: 用于在应用中添加 APISENSE 数据采集组件（crops）的项目。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.apisense.sdk.core.record.RecordManager
+components:
+  com.apisense.sdk.core.sting.FormSting$FormResultReceiver: null
+  com.apisense.sdk.core.sting.form.APSFormActivity: null
+  com.apisense.sdk.push.RegistrationIntentService: null
+  io.apisense.sdk.core.script.service.ExecutionService: null
+  io.apisense.sdk.core.sting.form.APSFormActivity: null
+variants:
+  api-2b21f4ccf6:
+    sources:
+      io.apisense.sdk:apisense-android-sdk:
+      - 1.10.0
+      - 1.10.1
+      - 1.10.2
+      - 1.11.0
+      - 1.11.1
+      - 1.11.2
+      - 1.11.3
+      - 1.11.4
+      - 1.11.6
+      - 1.11.7
+      - 1.12.0.beta1
+      - 1.12.0.beta2
+      - 1.9.0
+      - 1.9.1
+      - 1.9.2
+      - 1.9.3
+      - 1.9.4
+    allOf:
+    - class:io.apisense.sdk.core.script.APSLibrary
+  api-47994fc482:
+    sources:
+      io.apisense.sdk:apisense-android-sdk:
+      - 1.8.0
+      - 1.8.1
+    allOf:
+    - class:com.apisense.sdk.core.script.APSLibrary

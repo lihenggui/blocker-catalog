@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "com.fillr:fillr-browser-sdk-fillrcartscraper",
+      "namespace": "com.fillr.browsersdk",
+      "declarations": [
+        "class:com.fillr.browsersdk.Fillr",
+        "instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;)V",
+        "instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;Lcom/fillr/browsersdk/model/FillrBrowserProperties;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.fillr.browsersdk.analytics.FillrAnalyticsManager": "4b7d848c7c5ec5a4def0a535505d8c41ebb2c354369be88f7600282b7debc8b3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/fillr/browsersdk/analytics/FillrAnalyticsManager;->dispatchTrackedEvent(Lcom/fillr/browsersdk/analytics/FillrAnalyticsEvents;[Ljava/lang/String;)V",
+              "Lcom/fillr/analytics/FillrAnalyticsService;->sendEvent(Landroid/content/Context;Lcom/fillr/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.9.0": "377c6c5982026cc72fe1c9643a1d368fc69a7495ffcab7689010753647b4736a"
+      }
+    },
+    {
+      "module": "com.fillr:fillr-browser-sdk-fillrdefault",
+      "namespace": "com.fillr.browsersdk",
+      "declarations": [
+        "class:com.fillr.browsersdk.Fillr",
+        "instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;)V",
+        "instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;Lcom/fillr/browsersdk/model/FillrBrowserProperties;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.fillr.browsersdk.analytics.FillrAnalyticsManager": "4b7d848c7c5ec5a4def0a535505d8c41ebb2c354369be88f7600282b7debc8b3"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/fillr/browsersdk/analytics/FillrAnalyticsManager;->dispatchTrackedEvent(Lcom/fillr/browsersdk/analytics/FillrAnalyticsEvents;[Ljava/lang/String;)V",
+              "Lcom/fillr/analytics/FillrAnalyticsService;->sendEvent(Landroid/content/Context;Lcom/fillr/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.9.0": "07bc4c99d9af26589648f0b0557d4576edc949c426dea9c33e71affda7672d02"
+      }
+    }
+  ]
+}

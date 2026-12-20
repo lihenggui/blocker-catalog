@@ -1,0 +1,27 @@
+id: ai.meson.sdk.meson.omsdk
+name: OM SDK Meson
+category: advertising-measurement
+icon: icon/iab.svg
+website: https://iabtechlab.com/standards/open-measurement-sdk/
+i18n:
+  en:
+    company: IAB Tech Lab
+    description: IAB Tech Lab Open Measurement SDK module bundled by Meson for ad viewability and verification
+      tracking.
+  zh-CN:
+    company: IAB Tech Lab
+    description: 供 Meson SDK 使用的 IAB Open Measurement SDK 模块，用于测量广告可见度与验证信号。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.mesonai.adsession.AdEvents
+variants:
+  standard:
+    sources:
+      ai.meson.sdk:meson-omsdk:
+      - 1.4.4.0
+    allOf:
+    - class:com.iab.omid.library.mesonai.Omid
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/mesonai/Omid;->activate(Landroid/content/Context;)V

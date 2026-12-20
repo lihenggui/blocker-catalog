@@ -1,0 +1,26 @@
+id: com.cleveradssolutions.amazonad
+name: CleverAdsSolutions Amazon Ads Adapter
+category: advertising
+icon: icon/clever-ads-solutions.svg
+website: https://github.com/cleveradssolutions/CAS-Android
+i18n:
+  en:
+    company: Clever Ads Solutions
+    description: AmazonAd adapter for Clever Ads Solutions Android mediation.
+  zh-CN:
+    company: Clever Ads Solutions
+    description: 适用于 Clever Ads Solutions Android 广告聚合的 AmazonAd 适配器。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.cleversolutions.adapters.amazonad.AZBannerAgent
+variants:
+  standard:
+    sources:
+      com.cleveradssolutions:amazonad:
+      - 6.0.0.0
+    allOf:
+    - class:com.cleversolutions.adapters.amazonad.AmazonAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/cleversolutions/adapters/amazonad/AmazonAdapter;->initMain()V

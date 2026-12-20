@@ -1,0 +1,20 @@
+id: org.librarysimplified.org.librarysimplified.viewer.epub.readium2
+name: Readium 2 EPUB Viewer
+category: media
+website: http://github.com/NYPL-Simplified/Simplified-Android-Core
+i18n:
+  en:
+    description: Library Simplified (Readium 2 EPUB reader)
+  zh-CN:
+    description: Library Simplified（Readium 2 EPUB 阅读器模块）
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:org.nypl.simplified.viewer.epub.readium2.Reader2Activity
+variants:
+  standard:
+    sources:
+      org.librarysimplified:org.librarysimplified.viewer.epub.readium2:
+      - 7.0.2
+    allOf:
+    - class:org.nypl.simplified.viewer.epub.readium2.ReaderViewerR2

@@ -1,0 +1,15 @@
+id: com.growingio.android.analytics.fa
+name: GrowingIO Firebase Analytics
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.analytics.firebase.FirebaseAnalyticsProvider
+v2RuleId: 483
+variants:
+  standard:
+    sources:
+      com.growingio.android:analytics-fa:
+      - 4.0.0
+    allOf:
+    - class:com.growingio.android.analytics.firebase.FirebaseAnalyticsInjector

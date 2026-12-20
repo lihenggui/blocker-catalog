@@ -1,0 +1,20 @@
+id: com.ferhatozcelik.ads
+name: UMP Ads
+category: advertising
+website: https://github.com/ferhatozcelik/ferhatozcelik-core
+i18n:
+  en:
+    description: Easy ads integration for Android
+  zh-CN:
+    description: 适用于 Android 的便捷广告集成
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.ferhatozcelik.ads.compose.BannerAdViewKt$BannerAdView$1$1
+variants:
+  standard:
+    sources:
+      com.ferhatozcelik:ads:
+      - 1.5.4
+    allOf:
+    - class:com.ferhatozcelik.ads.UmpManagerKt

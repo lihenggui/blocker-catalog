@@ -1,0 +1,21 @@
+id: com.batch.android.firebase.dispatcher
+name: Batch Firebase Dispatcher
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.batch.android.dispatcher.firebase.FirebaseDispatcher
+v2RuleId: 55
+variants:
+  standard:
+    sources:
+      com.batch.android:firebase-dispatcher:
+      - 1.0.0
+      - 2.0.0
+      - 3.0.0
+      - 3.0.1
+    allOf:
+    - class:com.batch.android.dispatcher.firebase.FirebaseDispatcher
+    initialization:
+    - route: automatic
+      entryPoint: registrar:com.batch.android.eventdispatcher.DispatcherDiscoveryService:com.batch.android.eventdispatcher.DispatcherRegistrar:com.batch.android.eventdispatcher:com.batch.android.dispatcher.firebase.FirebaseRegistrar

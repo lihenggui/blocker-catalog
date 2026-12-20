@@ -1,0 +1,32 @@
+id: eventflit.pushnotifications
+name: Eventflit Push Notifications
+category: push-notifications
+website: https://github.com/eventflit/push-notifications-android
+i18n:
+  en:
+    company: Eventflit
+    description: Eventflit Push Notifications Android SDK for subscribing to interest channels and receiving
+      real-time push alerts.
+  zh-CN:
+    company: Eventflit
+    description: Eventflit 推送通知 Android SDK，支持订阅主题频道并接收实时推送消息。
+components:
+  com.eventflit.pushnotifications.fcm.FCMInstanceIDService: null
+  com.eventflit.pushnotifications.fcm.FCMMessagingService: null
+  com.eventflit.pushnotifications.internal.PushNotificationsInitProvider: null
+  com.eventflit.pushnotifications.reporting.FCMMessageReceiver: null
+  com.eventflit.pushnotifications.reporting.OpenNotificationActivity: null
+  com.eventflit.pushnotifications.reporting.ReportingJobService: null
+variants:
+  standard:
+    sources:
+      com.eventflit:pushnotifications:
+      - 0.1.0
+      - 0.1.1
+    allOf:
+    - class:com.eventflit.pushnotifications.PushNotifications
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.eventflit.pushnotifications.internal.PushNotificationsInitProvider
+    - route: explicit
+      entryPoint: method:Lcom/eventflit/pushnotifications/PushNotifications;->start(Landroid/content/Context;Ljava/lang/String;)Lcom/eventflit/pushnotifications/PushNotificationsInstance;

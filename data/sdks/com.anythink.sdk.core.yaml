@@ -1,0 +1,100 @@
+id: com.anythink.sdk.core
+name: TopOn
+category: advertising
+icon: icon/topon.svg
+website: https://www.toponad.com
+i18n:
+  en:
+    company: TopOn
+    description: TopOn (AnyThink) mobile ad mediation SDK for Android managing multi-network ad bidding
+      and delivery.
+  zh-CN:
+    company: TopOn
+    description: TopOn（AnyThink）Android 移动广告聚合 SDK，用于管理多广告平台竞价与投放。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.anythink.core.api.ATSDK
+additionalPackages:
+- com.anythink.core.activity
+- com.anythink.core.api
+- com.anythink.core.basead.ui.web
+- com.anythink.core.common.inner.ui
+- com.anythink.core.common.inner.ui.activity
+v2RuleId: 460
+components:
+  com.anythink.core.activity.AnyThinkGdprAuthActivity: null
+  com.anythink.core.api.ATInitializationProvider:
+    recommendToBlock: true
+    i18n:
+      en:
+        description: TopOn (AnyThink) auto-initialization ContentProvider that bootstraps the ad mediation
+          SDK at app startup.
+        disableEffect: Prevents TopOn SDK automatic startup initialization.
+      zh-CN:
+        description: TopOn（AnyThink）自动初始化内容提供器，用于在应用启动时初始化广告聚合 SDK。
+        disableEffect: 禁用后将阻止 TopOn SDK 在应用启动时自动初始化。
+  com.anythink.core.basead.ui.web.WebLandPageActivity: null
+  com.anythink.core.common.inner.ui.ATLandscapeActivity:
+    recommendToBlock: true
+    i18n:
+      en:
+        description: TopOn (AnyThink) landscape full-screen ad display activity.
+        disableEffect: Prevents TopOn landscape full-screen ads from displaying.
+      zh-CN:
+        description: TopOn（AnyThink）横屏全屏广告展示界面。
+        disableEffect: 禁用后将阻止 TopOn 横屏全屏广告展示。
+  com.anythink.core.common.inner.ui.ATLandscapeTranslucentActivity:
+    recommendToBlock: true
+    i18n:
+      en:
+        description: TopOn (AnyThink) landscape translucent ad overlay activity.
+        disableEffect: Prevents TopOn landscape translucent ads from displaying.
+      zh-CN:
+        description: TopOn（AnyThink）横屏半透明广告展示界面。
+        disableEffect: 禁用后将阻止 TopOn 横屏半透明广告展示。
+  com.anythink.core.common.inner.ui.ATPortraitActivity:
+    recommendToBlock: true
+    i18n:
+      en:
+        description: TopOn (AnyThink) portrait full-screen ad display activity.
+        disableEffect: Prevents TopOn portrait full-screen ads from displaying.
+      zh-CN:
+        description: TopOn（AnyThink）竖屏全屏广告展示界面。
+        disableEffect: 禁用后将阻止 TopOn 竖屏全屏广告展示。
+  com.anythink.core.common.inner.ui.ATPortraitTranslucentActivity:
+    recommendToBlock: true
+    i18n:
+      en:
+        description: TopOn (AnyThink) portrait translucent ad overlay activity.
+        disableEffect: Prevents TopOn portrait translucent ads from displaying.
+      zh-CN:
+        description: TopOn（AnyThink）竖屏半透明广告展示界面。
+        disableEffect: 禁用后将阻止 TopOn 竖屏半透明广告展示。
+  com.anythink.core.common.inner.ui.activity.ATMixSplashActivity:
+    recommendToBlock: true
+    i18n:
+      en:
+        description: TopOn (AnyThink) splash screen ad activity.
+        disableEffect: Prevents TopOn splash ads from displaying.
+      zh-CN:
+        description: TopOn（AnyThink）开屏广告展示界面。
+        disableEffect: 禁用后将阻止 TopOn 开屏广告展示。
+variants:
+  standard:
+    sources:
+      com.anythink.sdk:core:
+      - 6.6.22.1
+    allOf:
+    - class:com.anythink.core.api.ATSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.anythink.core.api.ATInitializationProvider
+    - route: explicit
+      entryPoint: method:Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/anythink/core/api/ATNetworkConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/anythink/core/api/ATSDK;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/anythink/core/api/ATNetworkConfig;Lcom/anythink/core/api/ATSDKInitListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/anythink/core/api/ATSDK;->start()V

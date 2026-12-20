@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "module": "com.firework.feature.player:common",
+      "namespace": "com.firework.player.common",
+      "declarations": [
+        "class:com.firework.player.common.ShareContentHelper"
+      ],
+      "behavior": {
+        "classes": {
+          "com.firework.player.common.widget.playpause.PlayInteractionTrackingViewModel": "ffa9f0eb77520bd8346b1be3db7d6bb781d8ad4c110a7e32bcb87d6709178a07"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/firework/player/common/widget/playpause/PlayInteractionTrackingViewModel;->makeAnalyticsEventAndCallback(Lcom/firework/player/player/controller/PlayerPlaybackController;Lcom/firework/player/common/Playable;Ljava/lang/String;)V",
+              "Lcom/firework/datatracking/EventTracker;->track(Lcom/firework/datatracking/TrackingEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.21.0": "f0bc34d68f145d38336ed97862d38616c169137d6dd56a9644b50fa5c1a16350"
+      }
+    }
+  ]
+}

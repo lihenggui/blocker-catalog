@@ -1,0 +1,104 @@
+{
+  "groups": [
+    {
+      "module": "is.leap.android.compose:observer-sdk",
+      "namespace": "is.leap.android.observer",
+      "declarations": [
+        "class:is.leap.android.observer.LeapObserver",
+        "method:Lis/leap/android/observer/LeapObserver;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "is.leap.android.observer.data.ObserverSender": "106623211e1cc5ba70784bba7eb28a3707923365276cfac4d7296db84a9f8f4e"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lis/leap/android/observer/data/ObserverSender;->sendEvent(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lis/leap/android/observer/api/http/HttpClient;->execute()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.3": "3593c96ca54f8914bb086fefeca31fe73df5fc986ead122f9f6fe0e7e033dd82"
+      }
+    },
+    {
+      "module": "is.leap.android.flutter:observer-sdk",
+      "namespace": "is.leap.android.observer",
+      "declarations": [
+        "class:is.leap.android.observer.LeapObserver",
+        "method:Lis/leap/android/observer/LeapObserver;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "is.leap.android.observer.data.ObserverSender": "02b8aa086060f9d5915cfcd5eeba5b42692082f171dd6ef3a5410cbce428c857"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lis/leap/android/observer/data/ObserverSender;->sendEvent(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lis/leap/android/observer/api/http/HttpClient;->execute()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "be27f669feea39f4aac59d31ed1595c4f44c4dde40c62bd5f6a9a6c702cf8b8d"
+      }
+    },
+    {
+      "module": "is.leap.android.test:observer-sdk",
+      "namespace": "is.leap.android.observer",
+      "declarations": [
+        "class:is.leap.android.observer.LeapObserver",
+        "method:Lis/leap/android/observer/LeapObserver;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "is.leap.android.observer.data.ObserverSender": "02b8aa086060f9d5915cfcd5eeba5b42692082f171dd6ef3a5410cbce428c857"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lis/leap/android/observer/data/ObserverSender;->sendEvent(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lis/leap/android/observer/api/http/HttpClient;->execute()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.4": "a74bdb97eacbc6f65510302ff99c5dd68420236dbc61ba8852ebcbd4f0993655"
+      }
+    },
+    {
+      "module": "is.leap.android:observer-sdk",
+      "namespace": "is.leap.android.observer",
+      "declarations": [
+        "class:is.leap.android.observer.LeapObserver",
+        "method:Lis/leap/android/observer/LeapObserver;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;ILjava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "is.leap.android.observer.data.ObserverSender": "02b8aa086060f9d5915cfcd5eeba5b42692082f171dd6ef3a5410cbce428c857"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lis/leap/android/observer/data/ObserverSender;->sendEvent(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V",
+              "Lis/leap/android/observer/api/http/HttpClient;->execute()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.5": "74dc9959d8cd9f0920e868a9d3adab2fed2600e61e7c710817c1387144f6804f"
+      }
+    }
+  ]
+}

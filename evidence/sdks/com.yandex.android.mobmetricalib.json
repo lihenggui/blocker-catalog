@@ -1,0 +1,432 @@
+{
+  "groups": [
+    {
+      "module": "com.yandex.android:mobmetricalib",
+      "namespace": "com.yandex.metrica",
+      "declarations": [
+        "class:com.yandex.metrica.YandexMetrica",
+        "method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V"
+      ],
+      "components": [
+        "component:receiver:com.yandex.metrica.ConfigurationServiceReceiver",
+        "component:receiver:com.yandex.metrica.MetricaEventHandler",
+        "component:receiver:com.yandex.metrica.PreloadInfoReceiver",
+        "component:service:com.yandex.metrica.ConfigurationJobService",
+        "component:service:com.yandex.metrica.ConfigurationService",
+        "component:service:com.yandex.metrica.MetricaService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yandex.metrica.ecommerce.ECommerceEvent": null,
+          "com.yandex.metrica.impl.ob.adt": "bd6551cda0f58b3741beabf921f8c5642b33657354e1f6de786ae60eead2ed81"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yandex/metrica/impl/ob/adt;->b()V",
+              "Lcom/yandex/metrica/impl/ob/bg;->reportEvent(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.14.3": "815e7f09feda9d4e11450bbb5dcefd2435ed1293bd029f12e819b8777e8178b2"
+      }
+    },
+    {
+      "module": "com.yandex.android:mobmetricalib",
+      "namespace": "com.yandex.metrica",
+      "declarations": [
+        "class:com.yandex.metrica.YandexMetrica",
+        "method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V"
+      ],
+      "components": [
+        "component:provider:com.yandex.metrica.PreloadInfoContentProvider",
+        "component:receiver:com.yandex.metrica.ConfigurationServiceReceiver",
+        "component:receiver:com.yandex.metrica.MetricaEventHandler",
+        "component:service:com.yandex.metrica.ConfigurationJobService",
+        "component:service:com.yandex.metrica.ConfigurationService",
+        "component:service:com.yandex.metrica.MetricaService"
+      ],
+      "versions": {
+        "3.15.0": "fed9bb9138ca449a4b0d38a10a279494dd7f572cc411422b4656afa65181ea4f",
+        "3.16.1": "c191ca36dd861f2f71fc2009c8e987bc95efb31e0b555bd2db9970e9ecb6b612",
+        "3.16.2": "61f2bc9e8a40dc478dec136c4848a23efd73b7c96750d3f6002f0e57f32aa1cb",
+        "3.18.0": "7db3ac06ef91aa9583b4fbec8490416d59870faf7dd35ff449d40bd926a554fc",
+        "3.20.1": "e170b8aa9cb89ff1e65792efb3495f6a783f9b006039c8e935c3e37b93b7c677"
+      },
+      "behaviorByVersion": {
+        "3.15.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": null,
+            "com.yandex.metrica.impl.ob.adt": "bd6551cda0f58b3741beabf921f8c5642b33657354e1f6de786ae60eead2ed81"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/impl/ob/adt;->b()V",
+                "Lcom/yandex/metrica/impl/ob/bg;->reportEvent(Ljava/lang/String;Ljava/lang/String;)V"
+              ]
+            }
+          ]
+        },
+        "3.16.1": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "e4419abcb9dc17360ac41e64a0935fcaa617631787c7e379ee2b19b142969bef",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "3.16.2": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "e4419abcb9dc17360ac41e64a0935fcaa617631787c7e379ee2b19b142969bef",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "3.18.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "f4b375785cf5a909898a6391e3e94829d79e8a0e4aa6f8071f4a670e74c683ca",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "3.20.1": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "e308a783a1b7efe5664941d15fddc9a62a63f535ea61a31ddb19b0cdb81e2a0f",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.yandex.android:mobmetricalib",
+      "namespace": "com.yandex.metrica",
+      "declarations": [
+        "class:com.yandex.metrica.YandexMetrica",
+        "method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V"
+      ],
+      "components": [
+        "component:receiver:com.yandex.metrica.ConfigurationServiceReceiver",
+        "component:receiver:com.yandex.metrica.MetricaEventHandler",
+        "component:service:com.yandex.metrica.ConfigurationJobService",
+        "component:service:com.yandex.metrica.ConfigurationService",
+        "component:service:com.yandex.metrica.MetricaService"
+      ],
+      "versions": {
+        "3.20.2": "dc46d2e8b6faaf8aa8b334507f8b94fc537d97bca9cbde436408b5fcb0ea62d6",
+        "3.21.0": "1c53a9068945388f30ebaa7299d7c28b08a2c9eba3aaa9a6e6419d7c55065ddb",
+        "3.21.1": "29b8932f5d86b9dc56f7b7d4d8b9cc58f9fe8774d95407f0b873fcad02f50ac4"
+      },
+      "behaviorByVersion": {
+        "3.20.2": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "e308a783a1b7efe5664941d15fddc9a62a63f535ea61a31ddb19b0cdb81e2a0f",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "3.21.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "45bb4f77d3cc06f5d983ad772e17e2b5c4881874b263d903ada988d983a09abd",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "3.21.1": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "45bb4f77d3cc06f5d983ad772e17e2b5c4881874b263d903ada988d983a09abd",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.yandex.android:mobmetricalib",
+      "namespace": "com.yandex.metrica",
+      "declarations": [
+        "class:com.yandex.metrica.YandexMetrica",
+        "method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V"
+      ],
+      "components": [
+        "component:service:com.yandex.metrica.ConfigurationJobService",
+        "component:service:com.yandex.metrica.ConfigurationService",
+        "component:service:com.yandex.metrica.MetricaService"
+      ],
+      "versions": {
+        "4.0.0": "4aceb27fad190ff4c8303dd507a9cfb2f13b50baba74af26ffb0250991cbdd8e",
+        "4.1.0": "a535629ddf8dc1dc98c28726d22cf46366f0ba3d71ef7cd394f92b4a976ef4d0",
+        "4.1.1": "fe2ca1b01335ae103ebe3ea1fd02304aa6a505ab6481d1c45bb5d3aacb02c753",
+        "4.2.0": "60ddf87a9eaac3ca8e83e0e4371fb907f5cc147c6f82db55a5a55d66a97ec313"
+      },
+      "behaviorByVersion": {
+        "4.0.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "d5cb596f9e30d7c9ce053afd7142c2f4da5b885bf0728f9c7c91e5879a163926",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "4.1.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "b96279dcb6f39f569f71ea1cb5ea079b774aaab0bad471ee46103824ca8f6666",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "4.1.1": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "912227826191c545c0686e31cd349aebd8e476f73adb7ee6b1568d9ab915b2df",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "4.2.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "d3ecdb305092accac7f971b87ea0971f97e21330b1c9471854810a68bc7712db",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.yandex.android:mobmetricalib",
+      "namespace": "com.yandex.metrica",
+      "declarations": [
+        "class:com.yandex.metrica.YandexMetrica",
+        "method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V"
+      ],
+      "components": [
+        "component:provider:com.yandex.metrica.PreloadInfoContentProvider",
+        "component:service:com.yandex.metrica.ConfigurationJobService",
+        "component:service:com.yandex.metrica.ConfigurationService",
+        "component:service:com.yandex.metrica.MetricaService"
+      ],
+      "versions": {
+        "5.0.0": "289c02c58a9ff7ef5045c7953075bd84162a44bfeb5b9d9a8865b2a1a27c4326",
+        "5.0.1": "79851f822473d028b10db6db0eca3b2d0acd3b90649922f04c497bf482721a48"
+      },
+      "behaviorByVersion": {
+        "5.0.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "3085345cf26aff4ac8572b0d1cd03c46386acc9a5f935ed65948b77a7b4dd77d",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "5.0.1": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "fc0072f1eb47b2c840545e12af6e6dc39b86fb2d5e184c218c081fbb58eb8f8e",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.yandex.android:mobmetricalib",
+      "namespace": "com.yandex.metrica",
+      "declarations": [
+        "class:com.yandex.metrica.YandexMetrica",
+        "method:Lcom/yandex/metrica/YandexMetrica;->activate(Landroid/content/Context;Lcom/yandex/metrica/YandexMetricaConfig;)V"
+      ],
+      "components": [
+        "component:provider:com.yandex.metrica.PreloadInfoContentProvider",
+        "component:service:com.yandex.metrica.MetricaService"
+      ],
+      "versions": {
+        "5.2.0": "60ab9709a8270de2fecba778067179df7498cedfcab2ce36d81e6339a4eeafc4",
+        "5.2.3": "5d331836674fdd178a14d8d29a06b62571cf9a9acd3396932209fd565270d271",
+        "5.3.0": "95d99ee4774bb25dbe8a04e6cf65518ab97187ed6d011d072f3deaeb14798914",
+        "5.3.7": "2806e9865564eb230202da38dae9f516d7d590c74ec11d421ba11b78c2855c57",
+        "5.3.8": "181608199150ef02776fb1e4047711a0381bce69269b9cfe9dd434f2cee64185"
+      },
+      "behaviorByVersion": {
+        "5.2.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "cde16923f579a32341fbef83369c01b1236fb98171d01efe7b42217bb59e5481",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "5.2.3": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "b9ea9e8e4b32cc65018672eba87aa4436f9019fba0ac33c2d0ce80006bac6203",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "5.3.0": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "1d06276059c83b9f631b354cd3b00aee9dadfc302fbcf54ecb7d01c349d82b06",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "5.3.7": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "e9abaf5b1f4e8a83206bfae32f057a35254eb015e8edbda88ed3733d255832e2",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        },
+        "5.3.8": {
+          "classes": {
+            "com.yandex.metrica.ecommerce.ECommerceEvent": "e9abaf5b1f4e8a83206bfae32f057a35254eb015e8edbda88ed3733d255832e2",
+            "com.yandex.metrica.impl.ob.adt": null
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/yandex/metrica/ecommerce/ECommerceEvent;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;",
+                "Lcom/yandex/metrica/ecommerce/ECommerceEventProvider;->addCartItemEvent(Lcom/yandex/metrica/ecommerce/ECommerceCartItem;)Lcom/yandex/metrica/ecommerce/ECommerceEvent;"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

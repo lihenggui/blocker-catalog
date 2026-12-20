@@ -1,0 +1,25 @@
+id: com.segment.analytics.kotlin.destinations.nielsen.dcr
+name: Segment Nielsen DCR Destination
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment destination plugin forwarding Android media events to Nielsen Digital
+      Content Ratings.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment 目标端插件，用于将 Android 媒体事件转发至 Nielsen 数字内容收视率监测平台。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.segment.analytics.kotlin.destinations.nielsendcr.NielsenDCRDestination
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.destinations:nielsen-dcr:
+      - 1.0.0
+    allOf:
+    - class:com.segment.analytics.kotlin.destinations.nielsendcr.NielsenDCRDestination

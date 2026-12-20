@@ -1,0 +1,46 @@
+id: com.umeng.umsdk.huawei.umengaccs
+name: Umeng Huawei Push Adapter
+category: push-notifications
+icon: icon/umeng.svg
+website: https://github.com/umeng/MultiFunctionAndroidDemo
+i18n:
+  en:
+    company: Alibaba
+    description: Umeng+ U-Push vendor channel adapter routing Umeng push notifications through Huawei
+      HMS Push.
+  zh-CN:
+    company: 阿里巴巴
+    description: 友盟+ U-Push 厂商通道适配器，用于通过华为 HMS 推送通道下发推送消息。
+components:
+  org.android.agoo.huawei.HuaweiPushMessageService: null
+  org.android.agoo.huawei.HuaweiPushReceiver: null
+  org.android.agoo.huawei.HuaweiRcvService: null
+variants:
+  initialize:
+    sources:
+      com.umeng.umsdk:huawei-umengaccs:
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.huawei.HuaWeiRegister
+    initialization:
+    - route: explicit
+      entryPoint: method:Lorg/android/agoo/huawei/HuaWeiRegister;->register(Landroid/content/Context;)V
+  standard:
+    sources:
+      com.umeng.umsdk:huawei-umengaccs:
+      - 1.2.1
+      - 1.2.4
+      - 1.3.1
+      - 1.3.4
+      - 1.3.5
+      - 1.3.6
+      - 1.3.7
+      - 1.3.8
+      - 1.4.0
+      - 1.4.1
+      - 2.0.0
+      - 2.1.0
+      - 2.2.0
+      - 2.3.0
+    allOf:
+    - class:org.android.agoo.huawei.HuaWeiRegister

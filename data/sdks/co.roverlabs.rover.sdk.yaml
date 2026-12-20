@@ -1,0 +1,63 @@
+id: co.roverlabs.rover.sdk
+name: Rover SDK
+category: customer-engagement
+website: https://github.com/RoverPlatform/rover-android
+i18n:
+  en:
+    description: Android SDK for beacon detection and notifications
+  zh-CN:
+    description: 用于信标检测与通知的 Android SDK
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:co.roverlabs.sdk.model.RVCustomer
+- kind: behavior-analytics
+  allOf:
+  - class:co.roverlabs.sdk.events.RoverEvent
+components:
+  co.roverlabs.sdk.RoverReceiver: null
+  co.roverlabs.sdk.RoverService: null
+  co.roverlabs.sdk.network.EventTracker: null
+  co.roverlabs.sdk.ui.CardActivity: null
+  co.roverlabs.sdk.ui.CardListActivity: null
+  co.roverlabs.sdk.ui.activity.CardDetailActivity: null
+  co.roverlabs.sdk.ui.activity.CardListActivity: null
+variants:
+  standard:
+    sources:
+      co.roverlabs:rover-sdk:
+      - 0.1.1
+    allOf:
+    - class:co.roverlabs.sdk.Rover
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lco/roverlabs/sdk/Rover;->startMonitoring()V
+  standard-084a0aaf08:
+    sources:
+      co.roverlabs:rover-sdk:
+      - 0.2.3
+      - 0.2.4
+    allOf:
+    - class:co.roverlabs.sdk.Rover
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/roverlabs/sdk/Rover;->setup(Landroid/content/Context;Lco/roverlabs/sdk/RoverConfig;)Lco/roverlabs/sdk/Rover;
+  standard-0cc38341a3:
+    sources:
+      co.roverlabs:rover-sdk:
+      - 0.1.0
+    allOf:
+    - class:co.roverlabs.sdk.Rover
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lco/roverlabs/sdk/Rover;->completeSetUp()V
+  standard-setup:
+    sources:
+      co.roverlabs:rover-sdk:
+      - 0.2.0
+      - 0.2.2
+    allOf:
+    - class:co.roverlabs.sdk.Rover
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/roverlabs/sdk/Rover;->setup(Landroid/content/Context;Lco/roverlabs/sdk/Config;)Lco/roverlabs/sdk/Rover;

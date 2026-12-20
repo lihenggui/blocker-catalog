@@ -1,0 +1,26 @@
+id: com.braintreepayments.api.paypal
+name: Braintree PayPal
+category: payments
+icon: icon/braintree.svg
+website: https://github.com/braintree/braintree_android
+i18n:
+  en:
+    company: Braintree
+    description: PayPal dependencies for Braintree Android.
+  zh-CN:
+    company: Braintree
+    description: Braintree Android 的 PayPal 依赖库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braintreepayments.api.paypal.PayPalLauncher
+variants:
+  standard:
+    sources:
+      com.braintreepayments.api:paypal:
+      - 5.13.0
+    allOf:
+    - class:com.braintreepayments.api.paypal.PayPalClient
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/braintreepayments/api/paypal/PayPalClient;-><init>(Landroid/content/Context;Ljava/lang/String;Landroid/net/Uri;Ljava/lang/String;)V

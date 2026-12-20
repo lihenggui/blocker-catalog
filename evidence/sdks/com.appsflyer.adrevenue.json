@@ -1,0 +1,71 @@
+{
+  "groups": [
+    {
+      "module": "com.appsflyer:adrevenue-beta",
+      "namespace": "com.appsflyer.adrevenue",
+      "declarations": [
+        "class:com.appsflyer.adrevenue.AppsFlyerAdRevenue",
+        "instance:Lcom/appsflyer/adrevenue/AppsFlyerAdRevenue$Builder;->build()Lcom/appsflyer/adrevenue/AppsFlyerAdRevenue;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.adrevenue.adnetworks.mopub.AppsFlyerMoPubWrapper": "d7a2e7b19de89cb43a675bd3edecf3bae24c3e65c8a770786adb5354d0cb1781"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/appsflyer/adrevenue/adnetworks/mopub/AppsFlyerMoPubWrapper;->trackImpressionLevelData(Ljava/lang/String;Lcom/mopub/network/ImpressionData;)V",
+              "Lcom/appsflyer/adrevenue/adnetworks/mopub/AppsFlyerMoPubWrapper;->trackEvent(Lcom/appsflyer/adrevenue/adnetworks/AppsFlyerAdNetworkEventType;Lcom/appsflyer/adrevenue/adnetworks/mopub/AppsFlyerMoPubEventActionNames;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.4.3-rc1": "81cd59b80def13067c631dc72994e2649c4b3efa84daae58cded4b9aa7efe27d"
+      }
+    },
+    {
+      "module": "com.appsflyer:adrevenue",
+      "namespace": "com.appsflyer.adrevenue",
+      "declarations": [
+        "class:com.appsflyer.adrevenue.AppsFlyerAdRevenue",
+        "instance:Lcom/appsflyer/adrevenue/AppsFlyerAdRevenue$Builder;->build()Lcom/appsflyer/adrevenue/AppsFlyerAdRevenue;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.adrevenue.adnetworks.mopub.AppsFlyerMoPubWrapper": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "6.9.1": "2985ec2b84a9a954954820e472d2c27c62b464838e643a1efca880cfbae0d6aa"
+      }
+    },
+    {
+      "module": "com.appsflyer:af-android-adrevenue-beta",
+      "namespace": "com.appsflyer.adrevenue",
+      "declarations": [
+        "class:com.appsflyer.adrevenue.AppsFlyerAdRevenue",
+        "instance:Lcom/appsflyer/adrevenue/AppsFlyerAdRevenue$Builder;->build()Lcom/appsflyer/adrevenue/AppsFlyerAdRevenue;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appsflyer.adrevenue.adnetworks.mopub.AppsFlyerMoPubWrapper": "138000e0160fd81d864ccf6df62d545cc155c3aa457538aab6557494ab918710"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/appsflyer/adrevenue/adnetworks/mopub/AppsFlyerMoPubWrapper;->trackImpressionLevelData(Ljava/lang/String;Lcom/mopub/network/ImpressionData;)V",
+              "Lcom/appsflyer/adrevenue/adnetworks/mopub/AppsFlyerMoPubWrapper;->trackEvent(Lcom/appsflyer/adrevenue/adnetworks/AppsFlyerAdNetworkEventType;Lcom/appsflyer/adrevenue/adnetworks/mopub/AppsFlyerMoPubEventActionNames;Ljava/util/Map;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0-rc2": "c61d288b767e17d41f6d7faca676f30e5423a9606c16e3d114e855cd6afef4d5"
+      }
+    }
+  ]
+}

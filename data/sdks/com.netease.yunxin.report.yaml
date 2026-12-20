@@ -1,0 +1,34 @@
+id: com.netease.yunxin.report
+name: 网易云信数据上报
+category: analytics
+website: https://yunxin.163.com/
+i18n:
+  en:
+    company: NetEase
+    description: NetEase YunXin telemetry and event reporting SDK for Android applications.
+  zh-CN:
+    company: 网易
+    description: 网易云信 Android 数据上报与事件统计 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.netease.yunxin.report.extra.ReportHttpStack
+  - class:com.netease.yunxin.report.sdk.report.AbsEventReport
+variants:
+  explicit-create:
+    sources:
+      com.netease.yunxin:report:
+      - 2.5.3
+    allOf:
+    - class:com.netease.yunxin.report.sdk.ReportManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/netease/yunxin/report/sdk/ReportManager;->createInstance(Ljava/lang/String;Lcom/netease/yunxin/report/sdk/ReportComponent;)Lcom/netease/yunxin/report/sdk/ReportManager;
+    - route: explicit
+      entryPoint: method:Lcom/netease/yunxin/report/sdk/ReportManager;->createInstance(Ljava/lang/String;Ljava/lang/String;Lcom/netease/yunxin/report/sdk/ReportComponent;)Lcom/netease/yunxin/report/sdk/ReportManager;
+  standard:
+    sources:
+      com.netease.yunxin:report:
+      - 2.5.3
+    allOf:
+    - class:com.netease.yunxin.report.sdk.ReportManager

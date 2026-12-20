@@ -1,0 +1,26 @@
+id: com.fyber.offerwall.sdk
+name: Fyber
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.fyber.ads.ofw.OfferWallActivity
+- kind: audience-profiling
+  allOf:
+  - class:com.fyber.user.User
+v2RuleId: 130
+components:
+  com.fyber.ads.ofw.OfferWallActivity: null
+variants:
+  standard:
+    sources:
+      com.fyber:offerwall-sdk:
+      - 9.2.1
+      - 9.2.2
+      - 9.2.3
+      - 9.2.4
+    allOf:
+    - class:com.fyber.Fyber
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/fyber/Fyber;->start()Lcom/fyber/Fyber$Settings;

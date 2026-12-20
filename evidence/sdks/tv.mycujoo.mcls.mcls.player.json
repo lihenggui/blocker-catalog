@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "tv.mycujoo.mcls:mcls-player",
+      "namespace": "tv.mycujoo.mclsplayer",
+      "declarations": [
+        "class:tv.mycujoo.mclsplayer.player.MCLSPlayer",
+        "instance:Ltv/mycujoo/mclsplayer/player/analytics/YouboraAnalyticsClient;->initialize()V"
+      ],
+      "behavior": {
+        "classes": {
+          "tv.mycujoo.mclsplayer.player.mediator.VideoPlayerMediatorImpl": "d94edfef5fe2055a0d53ec1641a990fff87c9d6e5ef0686c25bbf2bcedfe00db"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Ltv/mycujoo/mclsplayer/player/mediator/VideoPlayerMediatorImpl;->playVideoOrDisplayEventInfo(Ltv/mycujoo/mclscore/model/MCLSEvent;Ljava/lang/String;)V",
+              "Ltv/mycujoo/mclsplayer/player/analytics/YouboraAnalyticsClient;->logEvent(Ltv/mycujoo/mclscore/model/MCLSEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.15": "14ff11baa3775340ffa414d8c75411e3cd675a2438b0eede80050dd22f8e2a18"
+      }
+    }
+  ]
+}

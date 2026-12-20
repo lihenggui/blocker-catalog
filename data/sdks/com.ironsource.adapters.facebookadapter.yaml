@@ -1,0 +1,29 @@
+id: com.ironsource.adapters.facebookadapter
+name: Meta Audience Network Adapter IronSource
+category: ads-mediation
+icon: icon/unity3d.svg
+website: https://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Unity LevelPlay (ironSource) mediation adapter connecting LevelPlay ad mediation with
+      Meta Audience Network.
+  zh-CN:
+    company: Unity
+    description: Unity LevelPlay（ironSource）广告聚合适配器，用于将 LevelPlay 聚合平台对接至 Meta Audience Network。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.facebook.interstitial.FacebookInterstitialAdapter$1
+variants:
+  standard:
+    sources:
+      com.ironsource.adapters:facebookadapter:
+      - 5.0.0
+      com.unity3d.ads-mediation:facebook-adapter:
+      - 4.3.50
+    allOf:
+    - class:com.ironsource.adapters.facebook.FacebookAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/facebook/FacebookAdapter;->initSDK(Ljava/lang/String;)V

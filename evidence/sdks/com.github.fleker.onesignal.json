@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "module": "com.github.fleker:onesignal",
+      "namespace": "com.onesignal",
+      "declarations": [
+        "class:com.onesignal.OneSignal",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;)V"
+      ],
+      "components": [
+        "component:activity:com.onesignal.PermissionsActivity",
+        "component:receiver:com.onesignal.GcmBroadcastReceiver",
+        "component:receiver:com.onesignal.NotificationOpenedReceiver",
+        "component:service:com.onesignal.GcmIntentService",
+        "component:service:com.onesignal.SyncService"
+      ],
+      "versions": {
+        "1.0.0": "68f8273b110fb7a8a77b9612750ae16c4c974ed3775f507e81d91aea78f8b261"
+      }
+    },
+    {
+      "module": "com.github.onesignaliran:OneSignalIran",
+      "namespace": "com.onesignal",
+      "declarations": [
+        "class:com.onesignal.OneSignal",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;)V",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;Lcom/onesignal/OneSignal$NotificationReceivedHandler;)V"
+      ],
+      "components": [
+        "component:activity:com.onesignal.PermissionsActivity",
+        "component:receiver:com.onesignal.BootUpReceiver",
+        "component:receiver:com.onesignal.GcmBroadcastReceiver",
+        "component:receiver:com.onesignal.NotificationOpenedReceiver",
+        "component:receiver:com.onesignal.UpgradeReceiver",
+        "component:service:com.onesignal.GcmIntentJobService",
+        "component:service:com.onesignal.GcmIntentService",
+        "component:service:com.onesignal.NotificationRestoreService",
+        "component:service:com.onesignal.RestoreJobService",
+        "component:service:com.onesignal.RestoreKickoffJobService",
+        "component:service:com.onesignal.SyncJobService",
+        "component:service:com.onesignal.SyncService"
+      ],
+      "versions": {
+        "3.10.1": "0186df0d28cb2579d9478fe0d934cf9eec12d7a6e7ad3496efd7f58839f95cd4"
+      }
+    },
+    {
+      "module": "com.github.yeksignal:YekSignal",
+      "namespace": "com.onesignal",
+      "declarations": [
+        "class:com.onesignal.OneSignal",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;)V",
+        "method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;Lcom/onesignal/OneSignal$NotificationReceivedHandler;)V"
+      ],
+      "components": [
+        "component:activity:com.onesignal.PermissionsActivity",
+        "component:receiver:com.onesignal.BootUpReceiver",
+        "component:receiver:com.onesignal.GcmBroadcastReceiver",
+        "component:receiver:com.onesignal.NotificationOpenedReceiver",
+        "component:receiver:com.onesignal.UpgradeReceiver",
+        "component:service:com.onesignal.GcmIntentJobService",
+        "component:service:com.onesignal.GcmIntentService",
+        "component:service:com.onesignal.NotificationRestoreService",
+        "component:service:com.onesignal.RestoreJobService",
+        "component:service:com.onesignal.RestoreKickoffJobService",
+        "component:service:com.onesignal.SyncService"
+      ],
+      "versions": {
+        "3.10.5": "a7f0670ae02eb08717f947ecc617986f992eb4ee66999e61dabe599687c99aaa"
+      }
+    }
+  ]
+}

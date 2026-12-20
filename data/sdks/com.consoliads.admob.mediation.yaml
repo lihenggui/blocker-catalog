@@ -1,0 +1,31 @@
+id: com.consoliads.admob.mediation
+name: AdMob Mediation Adapter
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.admob.CAAdmobBannerAd
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.admob.CAAdmobNative$AdmobNative
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.admob.CAAdmobNativeBackup$AdmobNative
+variants:
+  standard:
+    sources:
+      com.consoliads:admob-mediation:
+      - 21.3.0_v13_1.0
+    allOf:
+    - class:com.consoliads.mediation.admob.CAAdmob
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/admob/CAAdmob;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V

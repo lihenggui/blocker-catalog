@@ -1,0 +1,18 @@
+id: com.plutolib.plugins.exceptions
+name: Pluto Exceptions
+category: crash-reporting
+website: https://androidpluto.com
+i18n:
+  en:
+    description: Pluto is a on-device debugger for Android applications, which helps in inspection of
+      HTTP requests/responses, capture Crashes and ANRs and manipulating application data on-the-go.
+  zh-CN:
+    description: Pluto 是一款面向 Android 应用的端上调试工具，可帮助检查 HTTP 请求与响应、捕获崩溃和 ANR，并实时操作应用数据。
+variants:
+  standard:
+    sources:
+      com.plutolib.plugins:exceptions:
+      - 2.2.2
+    allOf:
+    - class:com.pluto.plugins.exceptions.UncaughtANRHandler
+    - class:com.pluto.plugins.exceptions.internal.ExceptionData

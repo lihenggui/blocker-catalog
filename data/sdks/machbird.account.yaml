@@ -1,0 +1,57 @@
+id: machbird.account
+name: MachBird Account SDK
+category: account
+website: https://github.com/apusapps/Machbird-SDK
+i18n:
+  en:
+    description: APUS Group Android Game SDK
+  zh-CN:
+    description: APUS Group 的 Android 游戏 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.machbird.library.MachbirdSDKJSAPI
+components:
+  com.machbird.library.MachBirdInitProvider: null
+  com.machbird.library.MachBirdWebActivity: null
+variants:
+  api-46c5c14953:
+    sources:
+      com.apusapps:machbird:
+      - 2.0.0-beta01
+      - 2.0.0-beta02
+      - 2.0.0-beta04
+      - 2.0.0-beta05
+      - 2.0.0-beta07
+    allOf:
+    - class:com.machbird.library.MachBirdSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.machbird.library.MachBirdInitProvider
+  standard:
+    sources:
+      com.machbird:machbird-account:
+      - 1.0.0-beta01
+      - 1.0.0-rc01
+      - 1.0.0-rc02
+      - 1.1.0-rc01
+      - 1.1.0-rc03
+      - 1.1.0-rc04
+      - 1.2.0-rc01
+      - 1.2.0-rc02
+      - 1.2.0-rc04
+      - 1.2.0-rc05
+      - 1.2.0-rc06
+      - 1.2.0-rc07
+      - 1.2.0-rc08
+      - 1.2.0-rc09
+      - 1.2.0-rc10
+      - 1.2.0-rc11
+      - 1.2.0-rc12
+    allOf:
+    - class:com.machbird.library.BaseMachBirdSDK
+    - class:com.machbird.library.MachBirdSDK
+    - class:com.machbird.library.MachbirdSDKJSAPI
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.machbird.library.MachBirdInitProvider

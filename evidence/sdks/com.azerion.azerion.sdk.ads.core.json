@@ -1,0 +1,64 @@
+{
+  "groups": [
+    {
+      "module": "com.azerion:azerion-sdk-ads-core",
+      "namespace": "com.azerion.sdk.ads",
+      "declarations": [
+        "class:com.azerion.sdk.ads.AzerionAds",
+        "method:Lcom/azerion/sdk/ads/AzerionAds;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/utils/settings/Settings;Lcom/azerion/sdk/ads/initialization/OnAzerionAdsInitializationCompleted;)V",
+        "method:Lcom/azerion/sdk/ads/internal/InternalAzerionAds;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/utils/settings/Settings;Lcom/azerion/sdk/ads/initialization/OnAzerionAdsInitializationCompleted;)V"
+      ],
+      "components": [
+        "component:activity:com.azerion.sdk.ads.core.ui.AzerionAdsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.azerion.sdk.ads.mediation.adapter.AzerionMediationBannerAd": "0b0720e1446b54add3f965cc20f70c6580a688dc46f17c8b8306292a569e1686"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/mediation/adapter/AzerionMediationBannerAd;->requestBannerAd(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/banner/MediationBannerAdRequest;)V",
+              "Lcom/azerion/sdk/ads/core/api/AzerionAdsApiClient;->loadAd(Lcom/azerion/sdk/ads/core/request/BaseRequest;)Lio/reactivex/Observable;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "403bf3a9286e0022e33c8e8f03de5f1d28c1a361f5d39a91dd8117cca505b8ae"
+      }
+    },
+    {
+      "module": "com.azerion:azerion-sdk-ads-core",
+      "namespace": "com.azerion.sdk.ads",
+      "declarations": [
+        "class:com.azerion.sdk.ads.AzerionAds",
+        "method:Lcom/azerion/sdk/ads/AzerionAds;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/utils/settings/Settings;Lcom/azerion/sdk/ads/initialization/OnAzerionAdsInitializationCompleted;)V",
+        "method:Lcom/azerion/sdk/ads/internal/InternalAzerionAds;->initialize(Landroid/content/Context;Lcom/azerion/sdk/ads/utils/settings/Settings;Lcom/azerion/sdk/ads/initialization/OnAzerionAdsInitializationCompleted;)V"
+      ],
+      "components": [
+        "component:activity:com.azerion.sdk.ads.fullscreenad.AzerionAdsActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.azerion.sdk.ads.mediation.adapter.AzerionMediationBannerAd": "5ff66e2d73bd6314b1308febb4776cb1e29916dc4d9bd0220cea18be466aba31"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/azerion/sdk/ads/mediation/adapter/AzerionMediationBannerAd;->requestBannerAd(Landroid/content/Context;Lcom/azerion/sdk/ads/mediation/banner/MediationBannerAdRequest;)V",
+              "Lcom/azerion/sdk/ads/core/api/AzerionAdsApiClient;->loadAd(Lcom/azerion/sdk/ads/core/request/BaseRequest;)Lio/reactivex/Observable;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.0.0": "81cc3d5d198721b73767503039708a08afb5ae45002be1a88e6711402696f190",
+        "2.0.1": "5109b2fc8853d3aaef3416727538f239102d53ed2e45aae36630c1edf66a63ad",
+        "2.0.2": "75160060b9e2e5509b97631e71aa6c452dcdedf7da6aba8e4ff261216f5c774c"
+      }
+    }
+  ]
+}

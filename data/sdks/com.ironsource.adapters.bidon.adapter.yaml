@@ -1,0 +1,28 @@
+id: com.ironsource.adapters.bidon.adapter
+name: IronSource Bidon Adapter
+category: ads-mediation
+icon: icon/unity3d.svg
+website: https://bidon.org/
+i18n:
+  en:
+    company: Unity
+    description: Bidon mediation adapter connecting Unity LevelPlay (ironSource) with the Bidon open-source
+      ad mediation SDK.
+  zh-CN:
+    company: Unity
+    description: Bidon 广告聚合适配器，用于将 Unity LevelPlay（ironSource）对接至 Bidon 开源广告聚合 SDK。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.bidon.BidonCustomInterstitial
+  - class:com.ironsource.adapters.custom.bidon.interstitial.InterstitialAdInstance
+variants:
+  standard:
+    sources:
+      com.ironsource.adapters:bidon-adapter:
+      - 0.16.0.0
+    allOf:
+    - class:com.ironsource.adapters.custom.bidon.BidonCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/bidon/BidonCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

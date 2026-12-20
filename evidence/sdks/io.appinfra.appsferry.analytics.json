@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {
+      "module": "io.appinfra:appsferry-analytics",
+      "namespace": "com.appsferry.analytics",
+      "declarations": [
+        "class:com.appsferry.analytics.AfAnalytics",
+        "instance:Lcom/appsferry/analytics/auto/BasicAnalytics;->init()V",
+        "method:Lcom/appsferry/analytics/AfAnalytics;->init()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appsferry.analytics.AfAnalytics": "0f16b5ee0f390bde815d6ea28e207a9ced59d2ccaa77dc6468094f55130abd37",
+          "com.appsferry.analytics.reporter.Reporter": "b8d37c923229c61fdc4e1ac7f2b1448117c345f3b39743992ef9f5b293846b1f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/appsferry/analytics/AfAnalytics;->report(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;I)V",
+              "Lcom/appsferry/analytics/reporter/Reporter;->report(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;I)V",
+              "Lcom/appsferry/analytics/reporter/Reporter;->sendData(Lcom/appsferry/analytics/reporter/model/ReportModel;I)V",
+              "Lcom/appsferry/analytics/reporter/Reporter;->sendData(Ljava/util/List;I)V",
+              "Lio/reactivex/rxjava3/core/Observable;->subscribe(Lio/reactivex/rxjava3/core/Observer;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1-beta01": "7a3087f930c9c7848aef927bcdedc563bd3478510fc98768c13b82dcad00b18e"
+      }
+    }
+  ]
+}

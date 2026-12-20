@@ -1,0 +1,29 @@
+id: com.tradplusad.tradplus.appic.cn
+name: TradPlus Appic CN Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with AppicAd China.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 AppicAd 中国区。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.appic.cn.AppicNative
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.appic.cn.AppicSplash
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-appic-cn:
+      - 61.9.4.50.1
+    allOf:
+    - class:com.tradplus.ads.appic.cn.AppicInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/appic/cn/AppicInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

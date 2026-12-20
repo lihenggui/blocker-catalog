@@ -1,0 +1,25 @@
+id: org.bidon.vkads.adapter
+name: Bidon VK Ads Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with VK Ads.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 VK 广告。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.vkads.impl.VkAdsBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:vkads-adapter:
+      - 5.51.2.0
+    allOf:
+    - class:org.bidon.vkads.VkAdsAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/vkads/VkAdsAdapter;->init(Landroid/content/Context;Lorg/bidon/vkads/VkAdsParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

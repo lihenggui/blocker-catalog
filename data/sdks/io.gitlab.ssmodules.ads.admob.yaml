@@ -1,0 +1,26 @@
+id: io.gitlab.ssmodules.ads.admob
+name: Google Mobile Ads Adapter
+category: advertising
+website: https://gitlab.com/ssmodules/ads/ads-manager
+i18n:
+  en:
+    description: Admob ad mediation
+  zh-CN:
+    description: AdMob 广告聚合
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.admob.ad.AdmobBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.ss.library.ad.admob.ad.AdmobNative
+variants:
+  standard:
+    sources:
+      io.gitlab.ssmodules.ads:admob:
+      - 1.0.3
+    allOf:
+    - class:com.ss.library.ad.admob.initializer.AdmobInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ss/library/ad/admob/initializer/AdmobInitializer$Companion;->initialize(Landroid/content/Context;Z)V

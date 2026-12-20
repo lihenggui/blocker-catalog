@@ -1,0 +1,33 @@
+id: com.inmobi.glance.gamecenter.gamecenter
+name: Glance Game Center
+category: games
+icon: icon/inmobi.svg
+website: https://www.inmobi.com
+i18n:
+  en:
+    company: InMobi
+    description: InMobi Glance Game Center SDK for embedding instant games and ad monetization inside
+      partner apps.
+  zh-CN:
+    company: InMobi
+    description: InMobi Glance 游戏中心 SDK，用于在合作应用中嵌入即玩小游戏与广告变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.glance.gamecentersdk.f3
+components:
+  com.glance.gamecentersdk.view.GameContainerActivity: null
+  com.glance.gamecentersdk.view.GamePlayActivity: null
+  com.glance.gamecentersdk.view.WebViewActivity: null
+variants:
+  standard:
+    sources:
+      com.inmobi.glance.gamecenter:gamecenter:
+      - 0.7.1
+    allOf:
+    - class:com.glance.gamecentersdk.GameCenterSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/glance/gamecentersdk/GameCenterSDK$Companion;->init(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/glance/gamecentersdk/utils/StaticAsset;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/glance/gamecentersdk/GameCenterSDK$Companion;->initForIGC(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/glance/gamecentersdk/utils/StaticAsset;Z)V

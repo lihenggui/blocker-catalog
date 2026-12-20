@@ -1,0 +1,27 @@
+id: it.appspice.android
+name: AppSpice
+category: analytics
+website: https://github.com/naughtyspirit/appspice
+i18n:
+  en:
+    company: AppSpice
+    description: AppSpice Android SDK for in-app cross-promotion, user engagement, and app analytics.
+  zh-CN:
+    company: AppSpice
+    description: AppSpice Android SDK，用于应用内交叉推广、用户互动提升与使用数据分析。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:it.appspice.android.api.models.Event
+variants:
+  standard:
+    sources:
+      it.appspice:android:
+      - 0.1.8
+    allOf:
+    - class:it.appspice.android.AppSpice
+    initialization:
+    - route: explicit
+      entryPoint: method:Lit/appspice/android/AppSpice;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lit/appspice/android/AppSpice;->init(Landroid/content/Context;Ljava/lang/String;)V

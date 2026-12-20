@@ -1,0 +1,18 @@
+id: com.blueconic.blueconic.android.lib
+name: BlueConic
+category: analytics
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.blueconic.impl.BlueConicClientImpl
+v2RuleId: 174
+variants:
+  standard:
+    sources:
+      com.blueconic:blueconic-android-lib:
+      - 6.0.4
+    allOf:
+    - class:com.blueconic.BlueConicClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/blueconic/BlueConicClient;->initialize(Lcom/blueconic/impl/configuration/BlueConicConfiguration;Lcom/blueconic/Callback;)V

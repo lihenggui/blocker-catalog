@@ -1,0 +1,39 @@
+id: com.scandit.datacapture.parser
+name: Scandit Data Capture Parser
+category: barcode-scanning
+v2RuleId: 113
+variants:
+  api-c6bdbf8d88:
+    sources:
+      com.scandit.datacapture:parser:
+      - 8.7.0-beta.1
+    allOf:
+    - class:com.scandit.datacapture.parser.Parser
+  api-dc001b349f:
+    sources:
+      com.scandit.datacapture:parser:
+      - 7.4.0
+      - 8.2.0
+      - 8.2.0-beta.1
+      - 8.2.1
+      - 8.3.0
+      - 8.3.0-beta.1
+      - 8.3.1
+      - 8.4.0
+      - 8.4.0-beta.1
+      - 8.4.1
+      - 8.4.2
+      - 8.5.0
+      - 8.5.0-beta.1
+      - 8.5.1
+      - 8.5.2
+      - 8.5.3
+      - 8.5.4
+      - 8.6.0
+      - 8.6.0-beta.1
+      - 8.6.1
+    allOf:
+    - class:com.scandit.datacapture.parser.Parser
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.scandit.datacapture.parser.internal.sdk.init.ParserLibraryLoaderContentProvider

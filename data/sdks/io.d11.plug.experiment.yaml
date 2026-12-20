@@ -1,0 +1,19 @@
+id: io.d11.plug.experiment
+name: Dream Sports Experimentation
+category: analytics
+website: https://github.com/dream11/plugger-android
+i18n:
+  en:
+    description: Plugger Android SDK Experiment
+  zh-CN:
+    description: Plugger Android SDK 实验模块
+variants:
+  standard:
+    sources:
+      io.d11:plug-experiment:
+      - 1.7.0
+    allOf:
+    - class:com.dream.sports.experiment.DRSExperimentService
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/dream/sports/experiment/DRSPlugin;->init(Landroid/content/Context;Lcom/dream/sports/pluggermodule/base/IConfigProvider;)V

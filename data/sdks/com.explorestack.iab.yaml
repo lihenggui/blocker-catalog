@@ -1,0 +1,47 @@
+id: com.explorestack.iab
+name: ExploreStack In-App Bidding SDK
+category: advertising
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: ExploreStack (BidMachine) IAB rendering SDK supporting MRAID, VAST, and Open Measurement
+      ad formats.
+  zh-CN:
+    company: BidMachine
+    description: ExploreStack（BidMachine）IAB 广告渲染 SDK，支持 MRAID、VAST 及 Open Measurement 广告标准。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.explorestack.iab.mraid.MraidInterstitial
+components:
+  com.explorestack.iab.mraid.MraidActivity: null
+  com.explorestack.iab.mraid.MraidDialogActivity: null
+  com.explorestack.iab.vast.activity.VastActivity: null
+variants:
+  standard:
+    sources:
+      com.explorestack:iab:
+      - 1.10.0
+      - 1.11.0
+      - 1.11.1
+      - 1.12.0
+      - 1.6.10
+      - 1.6.11
+      - 1.6.12
+      - 1.6.2
+      - 1.6.3
+      - 1.6.4
+      - 1.6.5
+      - 1.6.6
+      - 1.6.7
+      - 1.6.8
+      - 1.6.9
+      - 1.7.0
+      - 1.8.0
+      - 1.8.1
+      - 1.9.0
+      - 1.9.1
+    allOf:
+    - class:com.explorestack.iab.mraid.MraidView

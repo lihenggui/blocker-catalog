@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "module": "io.heap.autocapture:heap-autocapture-notification",
+      "namespace": "io.heap.autocapture.notification",
+      "declarations": [
+        "class:io.heap.autocapture.notification.NotificationAutocaptureSDK",
+        "method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register()V",
+        "method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register(Z)V",
+        "method:Lio/heap/autocapture/notification/NotificationAutocaptureSDK;->register(ZZ)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.heap.autocapture.notification.NotificationAutocaptureSource": "89cfd1a67738d3c149ffa9d0ecf87be1d81bb3473a86df81d3ba7520e0d0ece7"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/heap/autocapture/notification/NotificationAutocaptureSource;->trackNotificationInteraction(Lio/heap/core/api/model/NotificationInteractionProperties;Ljava/util/Date;)V",
+              "Lio/heap/core/Heap;->trackNotificationInteraction(Lio/heap/core/api/model/NotificationInteractionProperties;Ljava/util/Date;Lio/heap/core/api/plugin/model/SourceInfo;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.8.3": "d1ea24ae4fae6054dfff8e7170b088e7154c31f64ad50e43eed9e944b68c6147"
+      }
+    }
+  ]
+}

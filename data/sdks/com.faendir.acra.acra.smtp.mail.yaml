@@ -1,0 +1,11 @@
+id: com.faendir.acra.acra.smtp.mail
+name: ACRA SMTP Mail
+category: crash-reporting
+v2RuleId: 471
+variants:
+  standard:
+    sources:
+      com.faendir.acra:acra-smtp-mail:
+      - 5.0.0-alpha13
+    allOf:
+    - class:org.acra.smtp_mail.sender.SmtpEmailSender

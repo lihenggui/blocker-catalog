@@ -1,0 +1,23 @@
+id: net.gini.android.gini.bank.api.lib
+name: Gini Bank API
+category: payments
+website: http://developer.gini.net/gini-mobile-android/bank-api-library/library/html/
+i18n:
+  en:
+    description: A library for communicating with the Gini Bank API.
+  zh-CN:
+    description: 用于与 Gini Bank API 通信的库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:net.gini.android.bank.api.BankApiDocumentRepository
+variants:
+  standard:
+    sources:
+      net.gini.android:gini-bank-api-lib:
+      - 3.7.0
+    allOf:
+    - class:net.gini.android.bank.api.GiniBankAPI
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lnet/gini/android/bank/api/GiniBankAPIBuilder;->build()Lnet/gini/android/bank/api/GiniBankAPI;

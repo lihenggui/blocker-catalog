@@ -1,0 +1,60 @@
+id: com.clevertap.android.clevertap.android.sdk
+name: CleverTap
+category: analytics
+icon: icon/clevertap.svg
+website: https://clevertap.com
+i18n:
+  en:
+    company: CleverTap
+    description: CleverTap Android customer engagement and analytics SDK supporting user tracking, push
+      notifications, and in-app messaging.
+  zh-CN:
+    company: CleverTap
+    description: CleverTap Android 用户增长与分析 SDK，支持行为埋点、消息推送及应用内营销触达。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.clevertap.android.sdk.usereventlogs.UserEventLogDAOImpl
+v2RuleId: 194
+components:
+  com.clevertap.android.sdk.CleverTapFileProvider: null
+  com.clevertap.android.sdk.InAppNotificationActivity: null
+  com.clevertap.android.sdk.inbox.CTInboxActivity: null
+  com.clevertap.android.sdk.pushnotification.CTLiveUpdateDismissReceiver: null
+  com.clevertap.android.sdk.pushnotification.CTPushNotificationReceiver: null
+  com.clevertap.android.sdk.pushnotification.fcm.CTFirebaseMessagingReceiver: null
+variants:
+  standard:
+    sources:
+      com.clevertap.android:clevertap-android-sdk:
+      - 7.2.1
+      - 7.2.2
+      - 7.3.0
+      - 7.3.1
+      - 7.4.0
+      - 7.4.1
+      - 7.5.0
+      - 7.5.1
+      - 7.5.2
+      - 7.6.0
+      - 7.7.0
+      - 7.7.1
+      - 7.8.0
+      - 8.0.0
+      - 8.1.0
+      - 8.2.0
+      - 8.3.0
+      - 8.4.0
+      - 8.4.1
+      - 8.5.0
+    allOf:
+    - class:com.clevertap.android.sdk.AnalyticsManager
+    initialization:
+    - route: deferred
+      entryPoint: method:Lcom/clevertap/android/sdk/CleverTapAPI;->getDefaultInstance(Landroid/content/Context;)Lcom/clevertap/android/sdk/CleverTapAPI;
+    - route: deferred
+      entryPoint: method:Lcom/clevertap/android/sdk/CleverTapAPI;->getDefaultInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/clevertap/android/sdk/CleverTapAPI;
+    - route: explicit
+      entryPoint: method:Lcom/clevertap/android/sdk/CleverTapAPI;->instanceWithConfig(Landroid/content/Context;Lcom/clevertap/android/sdk/CleverTapInstanceConfig;)Lcom/clevertap/android/sdk/CleverTapAPI;
+    - route: explicit
+      entryPoint: method:Lcom/clevertap/android/sdk/CleverTapAPI;->instanceWithConfig(Landroid/content/Context;Lcom/clevertap/android/sdk/CleverTapInstanceConfig;Ljava/lang/String;)Lcom/clevertap/android/sdk/CleverTapAPI;

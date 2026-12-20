@@ -1,0 +1,15 @@
+id: com.emarsys.predict
+name: Emarsys Predict
+category: marketing
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.emarsys.predict.DefaultPredictInternal
+v2RuleId: 281
+variants:
+  standard:
+    sources:
+      com.emarsys:predict:
+      - 3.10.0
+    allOf:
+    - class:com.emarsys.predict.PredictInternal

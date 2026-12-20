@@ -1,0 +1,30 @@
+id: com.yodo1.suit.analytics.umeng
+name: Umeng Analytics
+category: analytics
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-Suit-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 Suit analytics adapter integrating Umeng+ mobile app analytics.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 Suit 分析适配器，用于集成友盟+移动应用统计分析。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng
+variants:
+  standard:
+    sources:
+      com.yodo1.suit.analytics:umeng:
+      - 9.5.2.1
+      com.yodo1.suit.analytics:umeng-google:
+      - 9.5.0.0
+    allOf:
+    - class:com.yodo1.plugin.dmp.umeng.Yodo1AnalyticsForUMeng
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onActivityCreate(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/umeng/Yodo1AnalyticsForUMeng;->onApplicationCreate(Landroid/app/Application;)V

@@ -1,0 +1,21 @@
+id: io.gitlab.motrack.org.io.gitlab.motrack.org
+name: MoTrack
+category: analytics
+website: https://github.com/yunjaena/SlackWebhookAndroid
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.motrack.sdk.AttributionHandler
+- kind: behavior-analytics
+  allOf:
+  - class:com.motrack.sdk.ActivityHandler
+variants:
+  standard:
+    sources:
+      io.gitlab.motrack-org:io.gitlab.motrack-org:
+      - 1.0.0
+    allOf:
+    - class:com.motrack.sdk.GooglePlayServicesClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/motrack/sdk/MotrackInstance;->onCreate(Lcom/motrack/sdk/MotrackConfig;)V

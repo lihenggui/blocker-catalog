@@ -1,0 +1,28 @@
+id: org.bidon.mobilefuse.adapter
+name: Bidon MobileFuse Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with MobileFuse.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 MobileFuse。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.mobilefuse.impl.MobileFuseBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.mobilefuse.impl.MobileFuseBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:mobilefuse-adapter:
+      - 1.12.0.0
+    allOf:
+    - class:org.bidon.mobilefuse.MobileFuseAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/mobilefuse/MobileFuseAdapter;->init(Landroid/content/Context;Lorg/bidon/mobilefuse/MobileFuseParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

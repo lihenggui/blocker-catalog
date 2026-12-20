@@ -1,0 +1,29 @@
+id: io.getstream.stream.android.push.huawei.android
+name: Stream Android Huawei Push
+category: push-notifications
+icon: icon/stream.svg
+website: https://github.com/getstream/stream-android-push/
+i18n:
+  en:
+    company: Stream
+    description: The Stream Push Registration Library offers a pluggable and flexible approach to managing
+      push notifications.
+  zh-CN:
+    company: Stream
+    description: Stream 推送注册库为管理推送通知提供了可插拔且灵活的方案。
+components:
+  io.getstream.android.push.huawei.ChatHuaweiMessagingService: null
+variants:
+  standard:
+    sources:
+      io.getstream:stream-android-push-huawei-android:
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+      - 1.3.3
+      - 1.3.4
+    allOf:
+    - class:io.getstream.android.push.huawei.HuaweiMessagingDelegate

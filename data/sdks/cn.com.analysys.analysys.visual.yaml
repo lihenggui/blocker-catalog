@@ -1,0 +1,36 @@
+id: cn.com.analysys.analysys.visual
+name: Analysys Visual
+category: analytics
+website: https://github.com/analysys/ans-android-sdk
+i18n:
+  en:
+    company: Analysys
+    description: Analysys Argo visual tracking module supporting codeless UI event tracking and heatmap
+      analysis.
+  zh-CN:
+    company: 易观
+    description: 易观方舟可视化埋点模块，支持无代码页面元素圈选埋点与热力图分析。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.analysys.visual.bind.VisualBindManager
+  - class:com.analysys.visual.utils.VisualIpc
+- kind: session-replay
+  allOf:
+  - class:com.analysys.visual.ab$c
+variants:
+  api-e7e237cd34:
+    sources:
+      cn.com.analysys:analysys-visual:
+      - 4.5.18
+    allOf:
+    - class:com.analysys.visual.VisualAgent
+  standard:
+    sources:
+      cn.com.analysys:analysys_visual:
+      - 4.3.8
+    allOf:
+    - class:com.analysys.visual.VisualAgent
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/analysys/visual/VisualAgent;->init(Landroid/content/Context;)V

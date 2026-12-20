@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:bidmachine-adapter",
+      "namespace": "com.ironsource.adapters.bidmachine",
+      "declarations": [
+        "class:com.ironsource.adapters.bidmachine.BidMachineAdapter",
+        "instance:Lcom/ironsource/adapters/bidmachine/BidMachineAdapter;->initSdk(Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.bidmachine.interstitial.BidMachineInterstitialAdapter": "021b1b6eed4dacd45225c3ef60dfc24a46873b04215d15d611b83ce9ced30ebb"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/bidmachine/interstitial/BidMachineInterstitialAdapter;->loadInterstitialForBidding(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lio/bidmachine/interstitial/InterstitialAd;->load(Lio/bidmachine/AdRequest;)Lio/bidmachine/IAd;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.13": "1ecd34911073831fce021a132716e608563df3990d55cbe4c1a261067b2fe193"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "groups": [
+    {
+      "module": "com.adcolony:sdk",
+      "namespace": "com.adcolony.adcolonysdk",
+      "declarations": [
+        "class:com.adcolony.sdk.AdColony",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;[Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Lcom/adcolony/sdk/AdColonyAppOptions;Ljava/lang/String;[Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Ljava/lang/String;)Z",
+        "method:Lcom/adcolony/sdk/AdColony;->configure(Landroid/app/Application;Ljava/lang/String;[Ljava/lang/String;)Z"
+      ],
+      "components": [
+        "component:activity:com.adcolony.sdk.AdColonyAdViewActivity",
+        "component:activity:com.adcolony.sdk.AdColonyInterstitialActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adcolony.sdk.AdColony": "bbc75f81ed3491cefdb9aee59439f8f2c604f44ddc61cb2bbc108d17b4fa684b",
+          "com.adcolony.sdk.AdColonyEventTracker": "726502c99b6b2028d058a69cdf26f94f6b162aa30dccc0e743fa20be6c43f498",
+          "com.adcolony.sdk.AdColonyUserMetadata": "8ccf78302450c56f82f367e791d39f4d4f717e9896ceb52e2bea8c10578d8ac2",
+          "com.adcolony.sdk.p0": "176e61b4c4e985dce1b0601df23b6739a001f333996163591b860f82ab201157"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lcom/adcolony/sdk/p0;->a(Ljava/lang/String;F)V",
+              "Lcom/iab/omid/library/adcolony/adsession/AdEvents;->impressionOccurred()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;)Z",
+              "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+            ]
+          },
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/adcolony/sdk/AdColonyUserMetadata;->setUserAge(I)Lcom/adcolony/sdk/AdColonyUserMetadata;",
+              "Lcom/adcolony/sdk/AdColonyUserMetadata;->setMetadata(Ljava/lang/String;D)Lcom/adcolony/sdk/AdColonyUserMetadata;",
+              "Lcom/adcolony/sdk/c0;->a(Lcom/adcolony/sdk/f1;Ljava/lang/String;D)Z"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adcolony/sdk/AdColonyEventTracker;->logEvent(Ljava/lang/String;Ljava/util/HashMap;)V",
+              "Lcom/adcolony/sdk/AdColonyEventTracker;->b(Lcom/adcolony/sdk/f1;)V",
+              "Lcom/adcolony/sdk/h0;->c()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.8.2": "d79949d8450071c93a0ca68b0973f08dd48b6cc35a172acc132613f00b866b33"
+      }
+    }
+  ]
+}

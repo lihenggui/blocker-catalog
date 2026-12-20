@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.ironsource.adapters:bidon-adapter",
+      "namespace": "com.ironsource.adapters.custom.bidon",
+      "declarations": [
+        "class:com.ironsource.adapters.custom.bidon.BidonCustomAdapter",
+        "instance:Lcom/ironsource/adapters/custom/bidon/BidonCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.custom.bidon.BidonCustomInterstitial": "736b62de227d945ebe01e0e543f38e0eccda9776419643d49573b4a24bb89900",
+          "com.ironsource.adapters.custom.bidon.interstitial.InterstitialAdInstance": "afcaf2b9d0979cacd34db4a260f6e49172f6c640222c9012a554026fc366061d"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/custom/bidon/BidonCustomInterstitial;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/internal/listener/AdapterAdListener;)V",
+              "Lcom/ironsource/adapters/custom/bidon/BidonCustomInterstitial;->loadAd(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/InterstitialAdListener;)V",
+              "Lcom/ironsource/adapters/custom/bidon/interstitial/InterstitialAdInstance;->load(Landroid/app/Activity;)V",
+              "Lorg/bidon/sdk/ads/interstitial/InterstitialAd;->loadAd(Landroid/app/Activity;D)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.16.0.0": "b9728b3b7fbfe295d06c5683cce3c62bd589cbefff1dc691c8868d5176cb7f7c"
+      }
+    }
+  ]
+}

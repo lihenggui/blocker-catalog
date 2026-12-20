@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Listens for UBER_NEW_TOKEN broadcasts and registers the refreshed device push token via
+      NotifierClient when authenticated.
+    disableEffect: Disabling this receiver prevents refreshed push tokens from being uploaded to the backend,
+      which can stop push delivery after token rotation.
+  zh-CN:
+    description: 监听 UBER_NEW_TOKEN 广播，并在已登录状态下通过 NotifierClient 向服务端注册刷新后的设备推送令牌。
+    disableEffect: 禁用此广播接收器会阻止将刷新的推送令牌上传至服务端，令牌轮换后可能导致无法接收推送。

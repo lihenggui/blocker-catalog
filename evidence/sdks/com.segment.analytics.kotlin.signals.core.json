@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin.signals:core",
+      "namespace": "com.segment.analytics.kotlin.signals",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.signals.RawSignal",
+        "class:com.segment.analytics.kotlin.signals.Signals",
+        "instance:Lcom/segment/analytics/kotlin/signals/Signals;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.signals.broadcasters.SegmentBroadcaster": "538fd9dfd7a0efc92e8262f9b43470c45f4a29f420ec7ad43eff14556184a45d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/kotlin/signals/broadcasters/SegmentBroadcaster;->relay()V",
+              "Lcom/segment/analytics/kotlin/core/platform/EventPipeline;->flush()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.7.0": "b96bfc489d7f4def0ecceec5b7a3f4e5fa81bd6fd1636629bebcc2d482cdb821"
+      }
+    }
+  ]
+}

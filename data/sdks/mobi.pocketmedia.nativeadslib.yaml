@@ -1,0 +1,31 @@
+id: mobi.pocketmedia.nativeadslib
+name: PocketMedia Native Ads SDK
+category: advertising
+website: https://bitbucket.org/pocketbrain/androidnativeadslib
+i18n:
+  en:
+    company: Pocket Media
+    description: Library to ease the integration with Pocket Media Native Ads platform
+  zh-CN:
+    company: Pocket Media
+    description: 用于简化 Pocket Media 原生广告平台集成的依赖库
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:mobi.pocketmedia.nativeadslib.core.networking.NativeAdAsyncRequestTask
+components:
+  mobi.pocketmedia.nativeadslib.WebViewActivity: null
+  mobi.pocketmedia.nativeadslib.core.openers.webview.NativeAdWebViewActivity: null
+variants:
+  api-2e6ff7c387:
+    sources:
+      mobi.pocketmedia:nativeadslib:
+      - 1.2.3
+    allOf:
+    - class:mobi.pocketmedia.nativeadslib.NativeAdsAdapter
+  api-f0473e5ac4:
+    sources:
+      mobi.pocketmedia:nativeadslib:
+      - 1.3.1
+    allOf:
+    - class:mobi.pocketmedia.nativeadslib.adapters.NativeAdsAdapter

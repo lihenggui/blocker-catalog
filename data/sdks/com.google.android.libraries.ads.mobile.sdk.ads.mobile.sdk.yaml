@@ -1,0 +1,67 @@
+id: com.google.android.libraries.ads.mobile.sdk.ads.mobile.sdk
+name: Google Mobile Ads SDK
+category: advertising
+icon: icon/google-ads.svg
+website: https://developers.google.com/admob/android/quick-start
+i18n:
+  en:
+    company: Google
+    description: Google Mobile Ads next-generation Android SDK for loading and displaying AdMob and Ad
+      Manager ads.
+  zh-CN:
+    company: 谷歌
+    description: 新一代 Google 移动广告 Android SDK，用于加载并展示 AdMob 与 Google Ad Manager 广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.google.android.libraries.ads.mobile.sdk.banner.AdView
+components:
+  com.google.android.libraries.ads.mobile.sdk.common.AdActivity: null
+variants:
+  api-1561bbc7a4:
+    sources:
+      com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:
+      - 0.24.0-beta03
+      - 0.25.0-beta01
+      - 1.0.0
+      - 1.0.1
+      - 1.1.0
+      - 1.1.1
+      - 1.2.0
+      - 1.2.1
+      - 1.3.0
+      - 1.3.1
+      - 1.4.0
+      - 1.5.0
+      - 1.6.0
+      - 1.7.0
+    allOf:
+    - class:com.google.android.libraries.ads.mobile.sdk.MobileAds
+    - class:com.google.android.libraries.ads.mobile.sdk.banner.AdView
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds$Companion;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;)V
+    - route: explicit
+      entryPoint: instance:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds$Companion;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;Lcom/google/android/libraries/ads/mobile/sdk/initialization/OnAdapterInitializationCompleteListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;Lcom/google/android/libraries/ads/mobile/sdk/initialization/OnAdapterInitializationCompleteListener;)V
+  api-b3b13d887f:
+    sources:
+      com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:
+      - 0.22.0-beta01
+      - 0.22.0-beta02
+      - 0.22.0-beta03
+      - 0.22.0-beta04
+      - 0.23.0-beta01
+      - 0.24.0-beta01
+      - 0.24.0-beta02
+    allOf:
+    - class:com.google.android.libraries.ads.mobile.sdk.MobileAds
+    - class:com.google.android.libraries.ads.mobile.sdk.banner.AdView
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds$Companion;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;Lcom/google/android/libraries/ads/mobile/sdk/initialization/OnAdapterInitializationCompleteListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/google/android/libraries/ads/mobile/sdk/MobileAds;->initialize(Landroid/content/Context;Lcom/google/android/libraries/ads/mobile/sdk/initialization/InitializationConfig;Lcom/google/android/libraries/ads/mobile/sdk/initialization/OnAdapterInitializationCompleteListener;)V

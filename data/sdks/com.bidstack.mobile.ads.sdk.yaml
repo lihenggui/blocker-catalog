@@ -1,0 +1,96 @@
+id: com.bidstack.mobile.ads.sdk
+name: Bidstack Mobile Ads
+category: advertising
+website: https://www.bidstack.com/
+i18n:
+  en:
+    company: Bidstack
+    description: Bidstack Mobile Ads SDK for integrating intrinsic in-game advertising and monetization
+      in Android apps.
+  zh-CN:
+    company: Bidstack
+    description: Bidstack 移动广告 SDK，用于在 Android 应用和游戏中集成原生游戏内广告变现。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.bidstack.mobileAdsSdk.BidstackMobileAds$b
+- kind: ad-serving
+  allOf:
+  - class:com.bidstack.mobileadssdk.BidstackInterstitialAd
+components:
+  com.bidstack.mobileAdsSdk.BidstackFullscreenActivity: null
+  com.bidstack.mobileAdsSdk.DataDogProvider: null
+  com.bidstack.mobileAdsSdk.player.BidstackDownloadService: null
+  com.bidstack.mobileadssdk.DataDogProvider: null
+  com.bidstack.mobileadssdk.adviews.FullscreenAdActivity: null
+  com.bidstack.mobileadssdk.player.BidstackDownloadService: null
+variants:
+  api-245d0b74c6:
+    sources:
+      com.bidstack:mobile-ads-sdk:
+      - 2.2.0
+      - 2.3.0
+      - 2.3.1
+      - 2.4.0
+      - 2.5.0
+    allOf:
+    - class:com.bidstack.mobileadssdk.BidstackMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileadssdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lkotlin/Unit;
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileadssdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/bidstack/mobileadssdk/BidstackMobileAds$OnCompletionListener;)Lkotlin/Unit;
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileadssdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lkotlin/Unit;
+  api-4a254e20c3:
+    sources:
+      com.bidstack:mobile-ads-sdk:
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.3.0
+      - 1.3.1
+      - 1.3.2
+      - 1.3.3
+      - 1.5.0
+      - 1.5.1
+      - 1.7.0
+      - 1.8.0
+      - 1.8.1
+    allOf:
+    - class:com.bidstack.mobileAdsSdk.BidstackAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileAdsSdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileAdsSdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/bidstack/mobileAdsSdk/BidstackMobileAds$OnCompletionListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileAdsSdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+  api-f85c65ff6f:
+    sources:
+      com.bidstack:mobile-ads-sdk:
+      - 2.0.0
+      - 2.1.0
+      - 2.1.1
+    allOf:
+    - class:com.bidstack.mobileadssdk.BidstackMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileadssdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileadssdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/bidstack/mobileadssdk/BidstackMobileAds$OnCompletionListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileadssdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+  standard:
+    sources:
+      com.bidstack:bidstack-mobile-ads-sdk:
+      - 1.8.0
+    allOf:
+    - class:com.bidstack.mobileAdsSdk.BidstackMobileAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileAdsSdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileAdsSdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/bidstack/mobileAdsSdk/BidstackMobileAds$OnCompletionListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/bidstack/mobileAdsSdk/BidstackMobileAds;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V

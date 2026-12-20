@@ -1,0 +1,72 @@
+id: mbridge
+name: MBridge
+category: advertising
+website: https://www.mintegral.com
+i18n:
+  en:
+    company: Mintegral
+    description: Mintegral (MBridge) programmatic mobile advertising SDK supporting bidding, rewarded
+      video, native, and banner ads.
+  zh-CN:
+    company: Mintegral
+    description: Mintegral（MBridge）程序化移动广告 SDK，支持应用内竞价、激励视频、原生及横幅广告投放。
+v2RuleId: 219
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.mbridge.msdk.foundation.same.net.wrapper.CommonAsyncHttpRequest
+  - class:com.mbridge.msdk.internal.d5.i
+  - class:com.mbridge.msdk.mbnative.service.NativeProvider
+  - class:com.mbridge.msdk.out.MBNativeHandler
+components:
+  com.mbridge.msdk.activity.MBCommonActivity: null
+  com.mbridge.msdk.config.activity.MBAdTaskWatchService:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles MBridge task-removal processing when the app task is removed.
+        disableEffect: MBridge task-removal handling may not run when the app task is removed.
+      zh-CN:
+        description: 在应用任务被移除时处理 MBridge 的任务移除流程。
+        disableEffect: 应用任务被移除时，MBridge 的相关处理可能无法执行。
+  com.mbridge.msdk.config.activity.MBRewardVideoActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Hosts an MBridge reward video ad screen.
+        disableEffect: Reward video flows that launch this activity may fail.
+      zh-CN:
+        description: 承载 MBridge 激励视频广告界面。
+        disableEffect: 启动此 Activity 的激励视频广告流程可能会失败。
+  com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Registers activity lifecycle callbacks for MBridge.
+        disableEffect: MBridge may not receive activity lifecycle changes or update the current activity.
+      zh-CN:
+        description: 为 MBridge 注册 Activity 生命周期回调。
+        disableEffect: MBridge 可能无法接收 Activity 生命周期变化或更新当前 Activity。
+  com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Handles MBridge broadcasts that can trigger a network request.
+        disableEffect: MBridge may not perform work triggered by those broadcasts.
+      zh-CN:
+        description: 处理可能触发 MBridge 网络请求的广播。
+        disableEffect: MBridge 可能无法执行这些广播触发的处理。
+  com.mbridge.msdk.out.LoadingActivity: null
+  com.mbridge.msdk.reward.player.MBRewardVideoActivity: null
+variants:
+  standard:
+    sources:
+      com.mbridge.msdk.oversea:mbridge_android_sdk:
+      - 17.2.31
+    allOf:
+    - class:com.mbridge.msdk.MBridgeSDK
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider
+    - route: explicit
+      entryPoint: instance:Lcom/mbridge/msdk/system/BaseMBridgeSDK;->init(Ljava/util/Map;Landroid/app/Application;)V

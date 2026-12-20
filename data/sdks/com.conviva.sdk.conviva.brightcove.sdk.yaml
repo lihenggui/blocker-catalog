@@ -1,0 +1,14 @@
+id: com.conviva.sdk.conviva.brightcove.sdk
+name: Conviva Brightcove SDK
+category: analytics
+v2RuleId: 221
+variants:
+  standard:
+    sources:
+      com.conviva.sdk:conviva-brightcove-sdk:
+      - 4.0.12
+    allOf:
+    - class:com.conviva.playerinterface.brightcove.ConvivaSDKBrightcove
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/conviva/playerinterface/brightcove/ConvivaSDKBrightcove;->initializeModule()V

@@ -1,0 +1,42 @@
+id: ir.tapsell.mediation.adapter.mintegral
+name: Mintegral Adapter
+category: ad-mediation
+website: https://tapsell.ir
+i18n:
+  en:
+    company: Tapsell
+    description: Mintegral adapter module for Tapsell mediation library
+  zh-CN:
+    company: Tapsell
+    description: Tapsell 聚合库的 Mintegral 适配器模块
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.b$e
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.j$a
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.p$d
+- kind: ad-mediation
+  allOf:
+  - class:ir.tapsell.mediation.adapter.mintegral.v$a
+variants:
+  standard:
+    sources:
+      ir.tapsell.mediation.adapter:mintegral:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:mintegral-cordova:
+      - 1.0.0-beta03
+      ir.tapsell.mediation.adapter:mintegral-flutter:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:mintegral-reactnative:
+      - 1.0.2-beta08
+      ir.tapsell.mediation.adapter:mintegral-unity:
+      - 1.0.2-beta08
+    allOf:
+    - class:ir.tapsell.mediation.adapter.mintegral.MintegralInitializer
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lir/tapsell/mediation/adapter/mintegral/AbstractMintegralInitializer;->initialize(Landroid/content/Context;Lir/tapsell/mediation/adnetwork/config/AdNetworkConfig;Lir/tapsell/mediation/adnetwork/adapter/init/AdNetworkInitializationListener;)V

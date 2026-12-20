@@ -1,0 +1,32 @@
+id: com.unity3d.ads.mediation.yandex.adapter
+name: Yandex IronSource Adapter
+category: advertising
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Yandex adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: Android 端 Unity LevelPlay 的 Yandex 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.yandex.banner.YandexBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.yandex.interstitial.YandexInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.yandex.rewardedvideo.YandexRewardedVideoAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:yandex-adapter:
+      - 4.3.10
+    allOf:
+    - class:com.ironsource.adapters.yandex.YandexAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/yandex/YandexAdapter;->initSdk(Ljava/lang/String;)V

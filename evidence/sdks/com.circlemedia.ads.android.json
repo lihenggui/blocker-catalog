@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.circlemedia.ads:android",
+      "namespace": "com.ccmedia.ads",
+      "declarations": [
+        "class:com.ccmedia.ads.CircleMediaAds",
+        "method:Lcom/ccmedia/ads/CircleMediaAds;->initialize(Landroid/content/Context;Lcom/ccmedia/ads/callback/InitializationCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ccmedia.ads.CircleMediaAds": "401c0b1e35bbc10b0bdf382f7c53dd1af9060e4e3aed519dedc73e10c32eb69f",
+          "com.ccmedia.ads.media.CircleMediaVideo": "e1714aae503a456b9448515619bd00297334f2703825efa7b93a3ae3717f1459"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/ccmedia/ads/CircleMediaAds;->loadSplashAd(Landroid/content/Context;Ljava/lang/String;Lcom/ccmedia/ads/callback/SplashAdCallback;)V",
+              "Lcom/wgt/ads/core/AdsSdk;->loadSplashAd(Landroid/content/Context;Ljava/lang/String;Lcom/wgt/ads/core/ad/listener/OnSplashAdLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/ccmedia/ads/media/CircleMediaVideo;->loadAd(Landroid/view/ViewGroup;Ljava/lang/Object;)V",
+              "Lcom/wgt/ads/core/ad/media/MediaVideo;->loadAd(Landroid/view/ViewGroup;Ljava/lang/Object;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "7284c1bc3387b29429d58cd730ba9096b4eab770eaffe68e1ec4319c1279d278"
+      }
+    }
+  ]
+}

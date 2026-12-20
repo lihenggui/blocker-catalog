@@ -1,0 +1,30 @@
+id: sensorsdata.manager
+name: Sensors Analytics Data Manager
+category: analytics
+icon: icon/sensorsdata.png
+website: https://github.com/sensorsdata/sa-sdk-data-manager
+i18n:
+  en:
+    company: Sensors Data
+    description: The official Android SDK for Sensors Analytics.
+  zh-CN:
+    company: 神策数据
+    description: Sensors Analytics 官方 Android SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.sensorsdata.manager.AnalyticsFlushData
+components:
+  com.sensorsdata.manager.db.SensorsDataManagerContentProvider: null
+variants:
+  standard:
+    sources:
+      com.sensorsdata.analytics.android:SensorsDataManager:
+      - 0.0.2
+      - 0.0.3
+    allOf:
+    - class:com.sensorsdata.manager.AnalyticsFlushData
+    - class:com.sensorsdata.manager.SensorsDataManagerAPI
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/sensorsdata/manager/SensorsDataManagerAPI;->startWithConfigOptions(Landroid/content/Context;Lcom/sensorsdata/manager/SMConfigOptions;)V

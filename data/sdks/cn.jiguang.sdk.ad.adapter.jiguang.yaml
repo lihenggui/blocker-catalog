@@ -1,0 +1,31 @@
+id: cn.jiguang.sdk.ad.adapter.jiguang
+name: Jiguang Ads Adapter
+category: advertising
+icon: icon/jiguang.svg
+website: https://gitee.com/jiguang-official/adjg-sdk-android
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) ADJg mediation adapter connecting Jiguang ad aggregation with
+      Jiguang Ads.
+  zh-CN:
+    company: 极光
+    description: 极光广告聚合（ADJg）适配器，用于将极光广告聚合 SDK 对接至 极光广告。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.jiguang.data.InterstitialAdInfo
+components:
+  cn.jiguang.jgssp.adapter.jiguang.service.UserService: null
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.adapter:jiguang:
+      - 5.0.4.06201
+      - 5.0.4.08181
+      - 5.0.6.03011
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.jiguang.widget.BannerAdView
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/jiguang/ADSuyiIniter;->init(Lcn/jiguang/jgssp/ad/data/ADSuyiPlatform;Lcn/jiguang/jgssp/ad/adapter/ADSuyiAdapterIniterExtParams;)V

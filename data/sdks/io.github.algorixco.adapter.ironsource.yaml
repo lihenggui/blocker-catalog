@@ -1,0 +1,26 @@
+id: io.github.algorixco.adapter.ironsource
+name: Algorix IronSource Adapter
+category: advertising
+website: https://www.algorix.co
+i18n:
+  en:
+    company: AlgoriX
+    description: AlgoriX mediation adapter connecting ironSource LevelPlay with AlgoriX programmatic mobile
+      ad demand.
+  zh-CN:
+    company: AlgoriX
+    description: AlgoriX 广告聚合适配器，用于将 ironSource LevelPlay 对接至 AlgoriX 程序化移动广告平台。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.algorix.AlgoriXCustomBanner
+variants:
+  standard:
+    sources:
+      io.github.algorixco:adapter-ironsource:
+      - 3.8.5
+    allOf:
+    - class:com.ironsource.adapters.custom.algorix.AlgoriXCustomAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/algorix/AlgoriXCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

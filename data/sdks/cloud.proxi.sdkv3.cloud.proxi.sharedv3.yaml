@@ -1,0 +1,35 @@
+id: cloud.proxi.sdkv3.cloud.proxi.sharedv3
+name: Proxi SDK
+category: location
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.proxi.sdkv3.PCShared
+- kind: behavior-analytics
+  allOf:
+  - class:cloud.proxi.sdkv3.targetgroup.ReportTargetGroupEvents
+v2RuleId: 488
+variants:
+  api-1df80c8fac:
+    sources:
+      cloud.proxi:shared-androidRelease:
+      - 3.0.15
+    allOf:
+    - class:cloud.proxi.sdkv3.PCShared
+  api-e84d8bebc9:
+    sources:
+      cloud.proxi:shared-androidDebug:
+      - 3.0.2
+    allOf:
+    - class:cloud.proxi.sdkv3.api.UserAgent
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcloud/proxi/sdkv3/PCShared;->init(Lcloud/proxi/sdkv3/database/DriverFactory;Lcloud/proxi/sdkv3/database/SettingsManager;Lcloud/proxi/sdkv3/api/UserAgent;Lcloud/proxi/sdkv3/logger/Logger;)V
+  standard:
+    sources:
+      cloud.proxi.sdkv3:cloud.proxi.sharedv3:
+      - 0.0.42
+      cloud.proxi:shared:
+      - 3.0.16
+    allOf:
+    - class:cloud.proxi.sdkv3.SharedEntryPoint

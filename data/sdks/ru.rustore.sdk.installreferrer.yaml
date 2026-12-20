@@ -1,0 +1,50 @@
+id: ru.rustore.sdk.installreferrer
+name: RuStore Install Referrer
+category: attribution
+icon: icon/vk.svg
+website: https://www.rustore.ru/help/en/sdk
+i18n:
+  en:
+    company: VK
+    description: RuStore Install Referrer SDK for retrieving app installation referral and campaign attribution
+      metadata.
+  zh-CN:
+    company: VK
+    description: RuStore 安装引荐来源 SDK，用于获取应用安装来源与推广归因信息。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:ru.rustore.sdk.install.referrer.internal.h1
+components:
+  ru.rustore.sdk.install.referrer.InstallReferrerContentProvider: null
+  ru.rustore.sdk.install.referrer.internal.presentation.FsaEventSenderJobService: null
+  ru.rustore.sdk.install.referrer.internal.presentation.VkrEventSenderJobService: null
+variants:
+  standard:
+    sources:
+      ru.rustore.sdk:installreferrer:
+      - 10.0.0
+      - 10.1.0
+      - 10.2.0
+      - 10.3.0
+      - 10.3.1
+      - 10.4.0
+      - 10.5.0
+      - 10.6.0
+      - 10.6.1
+      - 10.6.2
+      - 8.0.0
+      - 8.0.0-alpha02
+      - 8.0.0-alpha03
+      - 8.0.1-alpha01
+      - 8.0.1-alpha02
+      - 8.0.1-alpha03
+      - 9.0.0
+      - 9.0.1
+      - 9.0.2
+      - 9.1.0
+    allOf:
+    - class:ru.rustore.sdk.install.referrer.InstallReferrerClient
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lru/rustore/sdk/install/referrer/InstallReferrerClient;-><init>(Landroid/content/Context;)V

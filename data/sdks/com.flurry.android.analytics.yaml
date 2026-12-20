@@ -1,0 +1,31 @@
+id: com.flurry.android.analytics
+name: Flurry Analytics SDK
+category: analytics
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.flurry.android.FlurryInstallReceiver
+- kind: audience-profiling
+  allOf:
+  - class:com.flurry.android.FlurryAgent$UserProperties
+- kind: behavior-analytics
+  allOf:
+  - class:com.flurry.android.FlurryAgent
+additionalPackages:
+- com.flurry.android
+- com.flurry.android.agent
+v2RuleId: 57
+components:
+  com.flurry.android.agent.FlurryContentProvider: null
+variants:
+  standard:
+    sources:
+      com.flurry.android:analytics:
+      - 14.4.0
+    allOf:
+    - class:com.flurry.android.FlurryAgent
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.flurry.android.agent.FlurryContentProvider
+    - route: explicit
+      entryPoint: instance:Lcom/flurry/android/FlurryAgent$Builder;->build(Landroid/content/Context;Ljava/lang/String;)V

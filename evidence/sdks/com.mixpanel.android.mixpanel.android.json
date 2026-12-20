@@ -1,0 +1,87 @@
+{
+  "groups": [
+    {
+      "module": "com.github.aloomaio:alooma-mixpanel-android",
+      "namespace": "com.mixpanel.android",
+      "declarations": [
+        "class:com.mixpanel.android.mpmetrics.MixpanelAPI",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mixpanel.android.mpmetrics.MixpanelAPI": "915e0379e86916505834eebdf6319b024fc3323b76bf2365d6854887686e03b8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lcom/mixpanel/android/mpmetrics/AnalyticsMessages;->eventsMessage(Lcom/mixpanel/android/mpmetrics/AnalyticsMessages$EventDescription;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.5.3": "aea53166a7b194013cd148869e2d0490a7c164cffee7ec6c353bf8f72faa42c1"
+      }
+    },
+    {
+      "module": "com.mixpanel.android:mixpanel-android-experimental",
+      "namespace": "com.mixpanel.android",
+      "declarations": [
+        "class:com.mixpanel.android.mpmetrics.MixpanelAPI",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mixpanel.android.mpmetrics.MixpanelAPI": "d4a6619eee641de5c58d0e1062c0b76b80328cfd0cc78317eec3a23126a3ebec"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lcom/mixpanel/android/mpmetrics/AnalyticsMessages;->eventsMessage(Lcom/mixpanel/android/mpmetrics/AnalyticsMessages$EventDescription;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.6.1-EXPERIMENTAL": "6e105a9da84e2ba8828161cb39177f8ee121fa0eee093358696abc655c34ae47"
+      }
+    },
+    {
+      "module": "com.mixpanel.android:mixpanel-android",
+      "namespace": "com.mixpanel.android",
+      "declarations": [
+        "class:com.mixpanel.android.mpmetrics.MixpanelAPI",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZLcom/mixpanel/android/mpmetrics/MixpanelOptions;)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZLjava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZLorg/json/JSONObject;Ljava/lang/String;Z)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;",
+        "method:Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->getInstance(Landroid/content/Context;Ljava/lang/String;ZZ)Lcom/mixpanel/android/mpmetrics/MixpanelAPI;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.mixpanel.android.mpmetrics.MixpanelAPI": "a1024c6b37afa875bfc3ac3c36ac4a1b7623b925d5579a0fd627be2afc22b5eb"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;)V",
+              "Lcom/mixpanel/android/mpmetrics/MixpanelAPI;->track(Ljava/lang/String;Lorg/json/JSONObject;Z)V",
+              "Lcom/mixpanel/android/mpmetrics/AnalyticsMessages;->eventsMessage(Lcom/mixpanel/android/mpmetrics/AnalyticsMessages$EventDescription;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.2.0": "900821b3fc28af66e4c7055f68e98787b8ee2b46fbd1b7f178d621e43828c7dd"
+      }
+    }
+  ]
+}

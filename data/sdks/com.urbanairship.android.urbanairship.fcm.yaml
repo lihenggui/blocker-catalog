@@ -1,0 +1,41 @@
+id: com.urbanairship.android.urbanairship.fcm
+name: Airship FCM
+category: push-notifications
+icon: icon/airship.svg
+website: https://github.com/urbanairship/android-library
+i18n:
+  en:
+    company: Airship
+    description: Airship Android SDK FCM plugin
+  zh-CN:
+    company: Airship
+    description: Airship Android SDK 的 FCM 插件
+components:
+  com.urbanairship.push.fcm.AirshipFirebaseMessagingService: null
+variants:
+  standard:
+    sources:
+      com.urbanairship.android:urbanairship-fcm:
+      - 19.9.1
+      - 20.10.0
+      - 20.10.1
+      - 20.11.0
+      - 20.11.1
+      - 20.12.0
+      - 20.12.1
+      - 20.12.2
+      - 20.7.1
+      - 20.7.2
+      - 20.7.3
+      - 20.7.4
+      - 20.8.0
+      - 20.8.1
+      - 20.8.2
+      - 20.9.0
+      - 21.0.0
+      - 21.0.1
+      - 21.0.2
+      - 21.0.3
+      - 21.1.0
+    allOf:
+    - class:com.urbanairship.push.fcm.FcmPushProvider

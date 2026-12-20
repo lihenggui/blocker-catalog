@@ -1,0 +1,42 @@
+id: co.pushalert.android.sdk
+name: PushAlert
+category: push-notifications
+website: https://github.com/InkWired/pushalert-android-sdk
+i18n:
+  en:
+    company: PushAlert
+    description: PushAlert Android SDK for real-time push notifications, user retention campaigns, and
+      attribution tracking.
+  zh-CN:
+    company: PushAlert
+    description: PushAlert Android SDK，用于实时推送通知、用户留存营销活动及转化归因追踪。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:co.pushalert.PushAlert
+components:
+  co.pushalert.MessagingService: null
+  co.pushalert.NotificationHandler: null
+  co.pushalert.PermissionRequestActivity: null
+variants:
+  standard:
+    sources:
+      co.pushalert:android-sdk:
+      - 0.0.9
+      - 0.0.91
+      - 0.0.92
+      - 0.0.93
+      - 0.0.94
+      - 0.0.95
+      - 0.0.96
+      - 0.0.97
+      - 0.0.975
+      - 0.0.98
+      - 0.0.99
+      - 0.0.995
+      - 1.0.0
+    allOf:
+    - class:co.pushalert.PASubscribe
+    initialization:
+    - route: explicit
+      entryPoint: method:Lco/pushalert/PushAlert;->init(Ljava/lang/String;Landroid/content/Context;)Lco/pushalert/PushAlert$InkWired;

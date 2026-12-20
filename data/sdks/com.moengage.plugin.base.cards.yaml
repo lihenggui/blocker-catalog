@@ -1,0 +1,28 @@
+id: com.moengage.plugin.base.cards
+name: MoEngage Cards Plugin
+category: analytics
+icon: icon/moengage.svg
+website: https://github.com/moengage/android-plugin-base
+i18n:
+  en:
+    company: MoEngage
+    description: Base module for MoEngage Cards Plugin
+  zh-CN:
+    company: MoEngage
+    description: MoEngage Cards 插件的基础模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.moengage.plugin.base.cards.internal.CardsEventHandler
+variants:
+  standard:
+    sources:
+      com.moengage:plugin-base-cards:
+      - 3.0.1
+    allOf:
+    - class:com.moengage.plugin.base.cards.CardsPluginHelper
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/plugin/base/cards/CardsPluginHelper;->initialise(Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/moengage/plugin/base/cards/CardsPluginHelper;->initialise(Lorg/json/JSONObject;)V

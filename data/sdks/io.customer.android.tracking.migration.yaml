@@ -1,0 +1,22 @@
+id: io.customer.android.tracking.migration
+name: Customer.io Tracking Migration
+category: analytics
+icon: icon/customer-io.svg
+website: https://github.com/customerio/customerio-android
+i18n:
+  en:
+    company: Customer.io
+    description: Customer.io Android SDK
+  zh-CN:
+    company: Customer.io
+    description: Customer.io 的 Android SDK
+variants:
+  standard:
+    sources:
+      io.customer.android:tracking-migration:
+      - 4.6.3
+    allOf:
+    - class:io.customer.tracking.migration.MigrationAssistant
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/customer/tracking/migration/MigrationAssistant$Companion;->start(Lio/customer/tracking/migration/MigrationProcessor;Ljava/lang/String;)Lio/customer/tracking/migration/MigrationAssistant;

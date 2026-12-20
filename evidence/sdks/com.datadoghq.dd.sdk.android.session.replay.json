@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.datadoghq:dd-sdk-android-session-replay",
+      "namespace": "com.datadog.android.sessionreplay",
+      "declarations": [
+        "class:com.datadog.android.sessionreplay.SessionReplay",
+        "method:Lcom/datadog/android/sessionreplay/SessionReplay;->enable(Lcom/datadog/android/sessionreplay/SessionReplayConfiguration;)V",
+        "method:Lcom/datadog/android/sessionreplay/SessionReplay;->enable(Lcom/datadog/android/sessionreplay/SessionReplayConfiguration;Lcom/datadog/android/api/SdkCore;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.datadog.android.sessionreplay.internal.recorder.callback.RecorderWindowCallback": "832580a74f2ce0f70d91a7a06859819c569bfa7e6be9628e793d26f79e27ee37"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/datadog/android/sessionreplay/internal/recorder/callback/RecorderWindowCallback;->flushPositions()V",
+              "Lcom/datadog/android/sessionreplay/internal/async/RecordedDataQueueHandler;->addTouchEventItem(Ljava/util/List;)Lcom/datadog/android/sessionreplay/internal/async/TouchEventRecordedDataQueueItem;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.23.0": "56f539b8d3f96e69b0a58babd2a7c48604f3359b833083bb7037812d0cf62888"
+      }
+    }
+  ]
+}

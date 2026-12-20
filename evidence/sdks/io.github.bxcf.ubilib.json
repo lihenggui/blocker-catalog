@@ -1,0 +1,78 @@
+{
+  "groups": [
+    {
+      "module": "io.github.bxcf:UbiLib",
+      "namespace": "com.haochezhu.ubm",
+      "declarations": [
+        "class:com.haochezhu.ubm.api.UBITracking",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto()V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip()V"
+      ],
+      "components": [
+        "component:activity:com.haochezhu.ubm.ui.permission.PermissionWizardActivity",
+        "component:activity:com.haochezhu.ubm.ui.tripdetails.TripResultDetailsActivity",
+        "component:activity:com.haochezhu.ubm.ui.triphistory.UbmTripHistorySumActivity",
+        "component:activity:com.haochezhu.ubm.ui.web.UbmWebActivity",
+        "component:provider:com.haochezhu.ubm.api.UBMContextProvider",
+        "component:receiver:com.haochezhu.ubm.service.UbmAlarmReceiver",
+        "component:service:com.haochezhu.ubm.service.CollectDataService"
+      ],
+      "versions": {
+        "0.0.1": "bc8ff2f943eb3cfade3a9771e9e57c9e999148f89706ac7eec2ca1ac6fa2a5a2"
+      }
+    },
+    {
+      "module": "io.github.yaoina:UbmLib",
+      "namespace": "com.haochezhu.ubm",
+      "declarations": [
+        "class:com.haochezhu.ubm.api.UBITracking",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto()V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto(Lkotlin/jvm/functions/Function0;)V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip()V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip(Lkotlin/jvm/functions/Function0;)V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V"
+      ],
+      "components": [
+        "component:activity:com.haochezhu.ubm.ui.permission.PermissionWizardActivity",
+        "component:activity:com.haochezhu.ubm.ui.permission.RequestPermissionsActivity",
+        "component:activity:com.haochezhu.ubm.ui.tripdetails.TripResultDetailsActivity",
+        "component:activity:com.haochezhu.ubm.ui.triphistory.UbmTripHistorySumActivity",
+        "component:activity:com.haochezhu.ubm.ui.web.UbmWebActivity",
+        "component:provider:com.haochezhu.ubm.api.UBMContextProvider",
+        "component:receiver:com.haochezhu.ubm.service.UbmAlarmReceiver",
+        "component:service:com.haochezhu.ubm.service.CollectDataService"
+      ],
+      "versions": {
+        "3.3.1": "6aaad066bc653923c18df91c3f0708de515738d2d28ff1078a25aa5ce8dbf3b4"
+      }
+    },
+    {
+      "module": "io.github.yaoina:UbmLib",
+      "namespace": "com.haochezhu.ubm",
+      "declarations": [
+        "class:com.haochezhu.ubm.api.UBITracking",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto()V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto(Lkotlin/jvm/functions/Function0;)V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startAuto(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip()V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip(Lkotlin/jvm/functions/Function0;)V",
+        "method:Lcom/haochezhu/ubm/api/UBITracking;->startTrip(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V"
+      ],
+      "components": [
+        "component:activity:com.haochezhu.ubm.ui.permission.PermissionWizardActivity",
+        "component:activity:com.haochezhu.ubm.ui.permission.RequestPermissionsActivity",
+        "component:activity:com.haochezhu.ubm.ui.web.UbmWebActivity",
+        "component:provider:com.haochezhu.ubm.api.UBMContextProvider",
+        "component:receiver:com.haochezhu.ubm.detectors.gms.BootReceiver",
+        "component:receiver:com.haochezhu.ubm.detectors.gms.activity.DetectedActivityReceiver",
+        "component:receiver:com.haochezhu.ubm.detectors.gms.geofence.GeofenceBroadcastReceiver",
+        "component:receiver:com.haochezhu.ubm.service.UbmAlarmReceiver",
+        "component:service:com.haochezhu.ubm.service.CollectDataService"
+      ],
+      "versions": {
+        "7.0.6": "c1cd0f17a6a3a64502dc8d89660089770795e50cc97be5ec2293327cf2a4e797"
+      }
+    }
+  ]
+}

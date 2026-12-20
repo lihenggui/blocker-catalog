@@ -1,0 +1,26 @@
+id: com.ironsource.sdk.mediationsdk
+name: ironSource Mediation SDK
+category: advertising
+additionalPackages:
+- com.ironsource.lifecycle
+- com.ironsource.sdk
+- com.ironsource.sdk.controller
+- com.unity3d.ironsourceads.internal.services
+v2RuleId: 166
+components:
+  com.ironsource.lifecycle.IronsourceLifecycleProvider: null
+  com.ironsource.lifecycle.LevelPlayActivityLifecycleProvider: null
+  com.ironsource.sdk.controller.ControllerActivity: null
+  com.ironsource.sdk.controller.InterstitialActivity: null
+  com.ironsource.sdk.controller.OpenUrlActivity: null
+  com.unity3d.ironsourceads.internal.services.InlineStoreActivity: null
+variants:
+  standard:
+    sources:
+      com.ironsource.sdk:mediationsdk:
+      - 9.2.0
+    allOf:
+    - class:com.ironsource.sdk.IronSourceNetwork
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/ironsource/sdk/IronSourceNetwork;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V

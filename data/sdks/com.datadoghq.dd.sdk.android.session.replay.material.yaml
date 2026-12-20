@@ -1,0 +1,23 @@
+id: com.datadoghq.dd.sdk.android.session.replay.material
+name: Datadog Session Replay Material
+category: analytics
+icon: icon/datadog.svg
+website: https://github.com/DataDog/dd-sdk-android/
+i18n:
+  en:
+    company: Datadog
+    description: Session Replay Extension Support for Material UI components.
+  zh-CN:
+    company: Datadog
+    description: 适用于 Material UI 组件的会话回放扩展支持。
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.datadog.android.sessionreplay.material.internal.CardWireframeMapper
+variants:
+  standard:
+    sources:
+      com.datadoghq:dd-sdk-android-session-replay-material:
+      - 2.23.0
+    allOf:
+    - class:com.datadog.android.sessionreplay.material.MaterialExtensionSupport

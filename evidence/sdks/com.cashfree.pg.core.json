@@ -1,0 +1,269 @@
+{
+  "groups": [
+    {
+      "module": "com.cashfree.pg:core",
+      "namespace": "com.cashfree.pg.core",
+      "declarations": [
+        "class:com.cashfree.pg.core.api.CFCorePaymentGatewayService",
+        "method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeCoreNativeVerificationActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+              "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.23": "db090c3df8f342666064fc70c9de82f32272cd7a31869d9dc4a8c699272cc0af",
+        "2.1.24": "36a81baea02416818fa7657f6d37d6b86d82af826882c60a076cfed9c7e117da",
+        "2.1.25": "53bf752361b392149e4e1f0bbfcd1d353c61f7ddf20f769b0ba423b750241b32"
+      }
+    },
+    {
+      "module": "com.cashfree.pg:core",
+      "namespace": "com.cashfree.pg.core",
+      "declarations": [
+        "class:com.cashfree.pg.core.api.CFCorePaymentGatewayService",
+        "method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeCoreNativeVerificationActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeSubscriptionCheckoutActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+              "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.26": "d784aceac131d71ad2154d742e66db33295ca9a059606cf942815015a2de40e1",
+        "2.1.27": "09fb40b568874ce3b187d33bb557fd74239b48670d1f62d008b8434018611527"
+      }
+    },
+    {
+      "module": "com.cashfree.pg:core",
+      "namespace": "com.cashfree.pg.core",
+      "declarations": [
+        "class:com.cashfree.pg.core.api.CFCorePaymentGatewayService",
+        "method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeCoreNativeVerificationActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeSubscriptionCheckoutActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeWebCheckoutActivity"
+      ],
+      "versions": {
+        "2.2.0": "d1c89880526e5c266efd1cf31f2116838484041d46623643910bc7614467ae5d",
+        "2.2.2": "777beddc7e47503a4a8ff603b6c77eaf73dc3f7290977bd65ad407ad15e9ae37",
+        "2.2.3": "d97c247ffac72fb75fe9b70eee0361c83e7355a3061b7f496ca9b0519430fb36",
+        "2.2.4": "f0f98a47a965f6febee9e2e97fa33b4dccf409536db624ab9ef66e601ddc590c",
+        "2.2.6": "bd0882ef8985cc68add6bbbc668ece60390f1eff21881a2acc31ac7c7f84aad5",
+        "2.2.7": "10ccdc56db22820739877160ffde559dd30e4182c17a625e4ed399670edc557b",
+        "2.2.8": "aa05ba94caf0b39a19437c7d7fe7d27ad857fcf8195ccea72ad4905d70194709"
+      },
+      "behaviorByVersion": {
+        "2.2.0": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.2": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.3": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.4": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.6": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "ceb3042fcafd8cb633b26832ecd653e0121d57829e5c3edc32c097ec0e0e9cbc"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.7": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "593ba01c78f94b3b92ea61f94195b40e6cc4fdf8d9d263114bcd69b9c2d4ff8c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        },
+        "2.2.8": {
+          "classes": {
+            "com.cashfree.pg.core.api.utils.AnalyticsUtil": "593ba01c78f94b3b92ea61f94195b40e6cc4fdf8d9d263114bcd69b9c2d4ff8c"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+                "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.cashfree.pg:core",
+      "namespace": "com.cashfree.pg.core",
+      "declarations": [
+        "class:com.cashfree.pg.core.api.CFCorePaymentGatewayService",
+        "method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFSubsCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFSubsCoreUpiPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeCoreNativeVerificationActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeSubscriptionCheckoutActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeSubscriptionVerificationActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeWebCheckoutActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cashfree.pg.core.api.utils.AnalyticsUtil": "593ba01c78f94b3b92ea61f94195b40e6cc4fdf8d9d263114bcd69b9c2d4ff8c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+              "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.2.9": "d27eb2a97bb786edc1bc9e423bf8c72c1fdf18f6f1ca482c97363a24c5405d92",
+        "2.3.0": "056590f7a47133da1c14eb2c3a9e4418f3accd490cc9f8187658b495d767f3b0",
+        "2.3.2": "5aae4ddbc7062961d789bdbac16bc38414eaaa6252c33ec947cc0b664507f41d",
+        "2.3.3": "9d5c5cdd01f5607a2b0492f080bff54a13e47715d3f4d4945869eaf340d49fa3",
+        "2.4.0": "2cd646081be33e84d16e6e173a0a95512ff2df11f1290f98dfacd9081204f8ae",
+        "2.5.0": "b40adc1592241a97548562460a36329c8ab781e7008efa765643a5b9d73441fb"
+      }
+    },
+    {
+      "module": "com.cashfree.pg:core",
+      "namespace": "com.cashfree.pg.core",
+      "declarations": [
+        "class:com.cashfree.pg.core.api.CFCorePaymentGatewayService",
+        "method:Lcom/cashfree/pg/core/api/CFCorePaymentGatewayService;->initialize(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFCoreUPIPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFSubsCoreModalActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CFSubsCoreUpiPaymentActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeCoreNativeVerificationActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeSubscriptionCheckoutActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeSubscriptionVerificationActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeWebCheckoutActivity",
+        "component:activity:com.cashfree.pg.core.api.ui.CashfreeWorkflowActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cashfree.pg.core.api.utils.AnalyticsUtil": "593ba01c78f94b3b92ea61f94195b40e6cc4fdf8d9d263114bcd69b9c2d4ff8c"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cashfree/pg/core/api/utils/AnalyticsUtil;->addEvent(Lcom/cashfree/pg/core/hidden/analytics/UserEvents;Ljava/util/Map;)V",
+              "Lcom/cashfree/pg/cf_analytics/CFAnalyticsService;->addEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.0": "89435d88e46f9af8595ee4c651b6497c58f4215269a1804a3a8dbc8503729530",
+        "2.6.1": "50e718d006aef2707bdb4490c3f022bd4e5299b4b3e6d121807a9993da86a05b"
+      }
+    }
+  ]
+}

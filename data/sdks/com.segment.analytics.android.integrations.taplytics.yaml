@@ -1,0 +1,23 @@
+id: com.segment.analytics.android.integrations.taplytics
+name: Segment Taplytics Integration
+category: analytics
+icon: icon/twilio.svg
+website: http://github.com/segment-integrations/analytics-android-integration-taplytics
+i18n:
+  en:
+    company: Twilio
+    description: Taplytics Integration for Segment Android Analytics
+  zh-CN:
+    company: Twilio
+    description: Segment Android 分析的 Taplytics 集成组件
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.taplytics.TaplyticsIntegration
+variants:
+  standard:
+    sources:
+      com.segment.analytics.android.integrations:taplytics:
+      - 1.3.0
+    allOf:
+    - class:com.segment.analytics.android.integrations.taplytics.TaplyticsIntegration

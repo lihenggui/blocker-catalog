@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.truelayer.payments:analytics",
+      "namespace": "com.truelayer.payments.analytics",
+      "declarations": [
+        "class:com.truelayer.payments.analytics.TrueLayerAnalytics",
+        "instance:Lcom/truelayer/payments/analytics/TrueLayerAnalytics$Companion;->shared(Landroid/content/Context;Lcom/truelayer/payments/analytics/TrueLayerAnalytics$Configuration;Lkotlin/jvm/functions/Function0;Landroidx/work/WorkManager;Lkotlinx/coroutines/CoroutineScope;)Lcom/truelayer/payments/analytics/TrueLayerAnalytics;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.truelayer.payments.analytics.sender.EventSenderWorker": "5cf51eaa00c9d370504e4ccf2f682c58958bd45d240aabe6c5ac801db97902f0"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/truelayer/payments/analytics/sender/EventSenderWorker;->sendEvent(Lcom/truelayer/payments/analytics/events/AnalyticsEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/truelayer/payments/analytics/network/AnalyticsApi;->track(Lcom/truelayer/payments/analytics/events/AnalyticsEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.9.1": "88bd02e60c0682f460b9b5901da51f56c5cf6b08625f16d061ddf06fa7c12c9d"
+      }
+    }
+  ]
+}

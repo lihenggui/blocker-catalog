@@ -1,0 +1,28 @@
+id: cn.cusky.ad.sdk
+name: Cusky Ads
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:cn.cusky.ad.sdk.SynAd
+components:
+  cn.cusky.ad.sdk.provider.SynFileProvider: null
+variants:
+  standard:
+    sources:
+      cn.cusky.ad:sdk:
+      - 1.0.7.bd
+      - 1.0.8.bd
+      - 1.0.9.bd
+      - 1.1.0
+      - 1.1.1
+      - 1.1.2
+      - 1.1.3
+      - 1.1.4
+      - 1.1.5
+      - 1.1.6
+    allOf:
+    - class:cn.cusky.ad.sdk.SynAd
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcn/cusky/ad/sdk/SynAd;->init(Landroid/app/Application;Ljava/lang/String;Lcn/cusky/ad/sdk/model/SynSdkConfig;)V

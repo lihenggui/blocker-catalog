@@ -1,0 +1,25 @@
+id: com.feedad.android.feedad.gam
+name: FeedAd GAM
+category: advertising
+website: https://feedad.com
+i18n:
+  en:
+    company: FeedAd
+    description: Plugin that integrates the FeedAd SDK with Google Ads
+  zh-CN:
+    company: FeedAd
+    description: 将 FeedAd SDK 与 Google Ads 集成的插件
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.feedad.android.gam.FeedAdMediationAdapter
+variants:
+  standard:
+    sources:
+      com.feedad.android:feedad-gam:
+      - 1.1.0
+    allOf:
+    - class:com.feedad.android.gam.FeedAdMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/feedad/android/gam/FeedAdMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V

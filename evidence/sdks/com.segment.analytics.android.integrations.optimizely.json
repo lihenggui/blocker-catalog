@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.android.integrations:optimizely",
+      "namespace": "com.segment.analytics.android.integrations.optimizely",
+      "declarations": [
+        "class:com.segment.analytics.android.integrations.optimizely.OptimizelyIntegration",
+        "method:Lcom/segment/analytics/android/integrations/optimizely/OptimizelyIntegration;->createFactory(Landroid/app/Application;Ljava/lang/String;)Lcom/segment/analytics/integrations/Integration$Factory;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.android.integrations.optimizely.OptimizelyIntegration": "132617ec6bcc589642a619382cbaad86a4eaeee2e241939d8e0ee761636b397f"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/android/integrations/optimizely/OptimizelyIntegration;->track(Lcom/segment/analytics/integrations/TrackPayload;)V",
+              "Lcom/optimizely/Optimizely;->trackEvent(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.1": "6bf90f37110af159b2f910f9c889669fece2899418d744d22292eb89daf751e2"
+      }
+    }
+  ]
+}

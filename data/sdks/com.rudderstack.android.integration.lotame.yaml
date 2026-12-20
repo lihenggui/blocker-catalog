@@ -1,0 +1,23 @@
+id: com.rudderstack.android.integration.lotame
+name: RudderStack Lotame Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-lotame-android
+i18n:
+  en:
+    company: RudderStack
+    description: Android Device Mode for Lotame which would help you to send data to Lotame directly from
+      client
+  zh-CN:
+    company: RudderStack
+    description: 适用于 Lotame 的 Android 设备模式组件，支持直接从客户端向 Lotame 发送数据
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:lotame:
+      - 1.0.4
+    allOf:
+    - class:com.rudderstack.android.integrations.lotame.sdk.LotameIntegration
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/rudderstack/android/integrations/lotame/sdk/LotameIntegration;->getInstance(Landroid/app/Application;Ljava/util/Map;ILjava/lang/String;)Lcom/rudderstack/android/integrations/lotame/sdk/LotameIntegration;

@@ -1,0 +1,106 @@
+id: com.applovin.applovin.sdk
+name: AppLovin
+category: advertising
+icon: icon/applovin.svg
+website: https://www.applovin.com
+i18n:
+  en:
+    company: AppLovin
+    description: AppLovin MAX core Android SDK providing multi-network ad mediation, in-app bidding, and
+      ad serving.
+  zh-CN:
+    company: AppLovin
+    description: AppLovin MAX 核心 Android SDK，提供多广告平台聚合、应用内竞价与广告投放能力。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.applovin.mediation.ads.MaxInterstitialAd
+additionalPackages:
+- com.applovin.adview
+- com.applovin.creative
+- com.applovin.impl.adview.activity
+- com.applovin.mediation
+- com.applovin.mediation.ads
+- com.applovin.mediation.hybridAds
+components:
+  com.applovin.adview.AppLovinFullscreenActivity: null
+  com.applovin.adview.AppLovinFullscreenImmersiveActivity: null
+  com.applovin.adview.AppLovinInterstitialActivity: null
+  com.applovin.creative.MaxCreativeDebuggerActivity: null
+  com.applovin.creative.MaxCreativeDebuggerDisplayedAdActivity: null
+  com.applovin.impl.adview.activity.AppRestartDuringAdDetectionService: null
+  com.applovin.impl.adview.activity.FullscreenAdService: null
+  com.applovin.mediation.MaxDebuggerActivity: null
+  com.applovin.mediation.MaxDebuggerAdUnitDetailActivity: null
+  com.applovin.mediation.MaxDebuggerAdUnitWaterfallsListActivity: null
+  com.applovin.mediation.MaxDebuggerAdUnitsListActivity: null
+  com.applovin.mediation.MaxDebuggerAxonEventsListActivity: null
+  com.applovin.mediation.MaxDebuggerCmpNetworksListActivity: null
+  com.applovin.mediation.MaxDebuggerDetailActivity: null
+  com.applovin.mediation.MaxDebuggerMultiAdActivity: null
+  com.applovin.mediation.MaxDebuggerTcfConsentStatusesListActivity: null
+  com.applovin.mediation.MaxDebuggerTcfInfoListActivity: null
+  com.applovin.mediation.MaxDebuggerTcfStringActivity: null
+  com.applovin.mediation.MaxDebuggerTestLiveNetworkActivity: null
+  com.applovin.mediation.MaxDebuggerTestModeNetworkActivity: null
+  com.applovin.mediation.MaxDebuggerUnifiedFlowActivity: null
+  com.applovin.mediation.MaxDebuggerWaterfallKeywordsActivity: null
+  com.applovin.mediation.MaxDebuggerWaterfallSegmentsActivity: null
+  com.applovin.mediation.hybridAds.MaxHybridMRecAdActivity: null
+  com.applovin.mediation.hybridAds.MaxHybridNativeAdActivity: null
+  com.applovin.sdk.AppLovinWebViewActivity: null
+v2RuleId: 101
+sharedComponents:
+- com.applovin.sdk.AppLovinInitProvider
+variants:
+  api-08e331fa6f:
+    sources:
+      com.applovin:applovin-sdk:
+      - 13.2.0
+      - 13.3.0
+      - 13.3.1
+      - 13.4.0
+      - 13.5.0
+      - 13.5.1
+      - 13.6.0
+      - 13.6.1
+      - 13.6.2
+      - 13.6.3
+      - 13.6.4
+    allOf:
+    - class:com.applovin.sdk.AppLovinSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V
+  api-b5fcc24c27:
+    sources:
+      com.appodeal.networks:applovin:
+      - 9.9.1
+      - 9.9.2
+    allOf:
+    - class:com.applovin.sdk.AppLovinSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V
+  api-e970d3ce72:
+    sources:
+      com.applovin:applovin-sdk:
+      - 12.4.2
+      - 12.4.3
+      - 12.5.0
+      - 12.6.0
+      - 12.6.1
+      - 13.0.0
+      - 13.0.1
+      - 13.1.0
+    allOf:
+    - class:com.applovin.sdk.AppLovinSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/applovin/sdk/AppLovinSdk;->initialize(Lcom/applovin/sdk/AppLovinSdkInitializationConfiguration;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V
+    - route: explicit
+      entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/applovin/sdk/AppLovinSdk;->initializeSdk(Landroid/content/Context;Lcom/applovin/sdk/AppLovinSdk$SdkInitializationListener;)V

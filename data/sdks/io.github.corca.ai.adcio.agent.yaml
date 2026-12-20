@@ -1,0 +1,16 @@
+id: io.github.corca.ai.adcio.agent
+name: Adcio Agent
+category: advertising
+website: https://github.com/corca-ai/adcio_android_plugins
+i18n:
+  en:
+    description: Agent is adcio chatbot based on LLM(GPT)
+  zh-CN:
+    description: Agent 是基于大语言模型（GPT）的 Adcio 聊天机器人
+variants:
+  standard:
+    sources:
+      io.github.corca-ai:adcio_agent:
+      - 1.0.0
+    allOf:
+    - class:ai.corca.adcio_agent.agent.AgentClient

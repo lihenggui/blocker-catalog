@@ -1,0 +1,19 @@
+id: io.github.luojilab.datareporter
+name: DataReporter
+category: analytics
+website: https://github.com/luojilab/DataReporter
+i18n:
+  en:
+    description: Platform data reporte component
+  zh-CN:
+    description: 平台数据上报组件
+variants:
+  standard:
+    sources:
+      io.github.luojilab:datareporter:
+      - 1.5.3
+    allOf:
+    - class:com.iget.datareporter.DataReporter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/iget/datareporter/DataReporter;->start()V

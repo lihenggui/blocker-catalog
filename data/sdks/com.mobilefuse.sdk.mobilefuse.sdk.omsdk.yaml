@@ -1,0 +1,28 @@
+id: com.mobilefuse.sdk.mobilefuse.sdk.omsdk
+name: MobileFuse Open Measurement SDK
+category: advertising-measurement
+icon: icon/iab.svg
+website: https://iabtechlab.com/standards/open-measurement-sdk/
+i18n:
+  en:
+    company: MobileFuse
+    description: IAB Tech Lab Open Measurement SDK module bundled with the MobileFuse Android SDK for
+      ad viewability measurement.
+  zh-CN:
+    company: MobileFuse
+    description: 随 MobileFuse Android SDK 分发的 IAB Open Measurement 模块，用于广告可见度监测。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.iab.omid.library.mobilefuse.adsession.AdEvents
+variants:
+  standard:
+    sources:
+      com.mobilefuse.sdk:mobilefuse-sdk-omsdk:
+      - 1.4.13
+    allOf:
+    - class:com.iab.omid.library.mobilefuse.Omid
+    - class:com.iab.omid.library.mobilefuse.adsession.AdSession
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/iab/omid/library/mobilefuse/Omid;->activate(Landroid/content/Context;)V

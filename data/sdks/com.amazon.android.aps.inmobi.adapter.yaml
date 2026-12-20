@@ -1,0 +1,27 @@
+id: com.amazon.android.aps.inmobi.adapter
+name: Amazon Publisher Services InMobi Adapter
+category: advertising
+icon: icon/amazon.svg
+website: https://aps.amazon.com/aps/solutions-for-mobile-app-developers
+i18n:
+  en:
+    company: Amazon
+    description: The Amazon Publisher Services SDK helps publishers increase revenue by enabling incremental
+      bidding alongside your waterfall
+  zh-CN:
+    company: 亚马逊
+    description: Amazon Publisher Services SDK 通过在瀑布流模式之外启用增量竞价，帮助发布商提升收益。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.amazon.aps_inmobi_adapter.ApsInMobiAdapter
+variants:
+  standard:
+    sources:
+      com.amazon.android:aps-inmobi-adapter:
+      - 1.0.0
+    allOf:
+    - class:com.amazon.aps_inmobi_adapter.ApsInMobiAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/amazon/aps_inmobi_adapter/ApsInMobiAdapter;->initialize(Landroid/content/Context;Lcom/amazon/aps/bidder/listeners/ApsBidderSDKInitializationListener;)V

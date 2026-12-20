@@ -1,0 +1,25 @@
+id: com.permutive.android.core
+name: Permutive Core
+category: analytics
+website: https://developer.permutive.com/docs/android
+i18n:
+  en:
+    company: Permutive
+    description: Debug Permutive SDK for the Android platform
+  zh-CN:
+    company: Permutive
+    description: 适用于 Android 平台的 Permutive 调试版 SDK
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.permutive.android.internal.appnexusadimpression.AppNexusAdImpressionTracker
+variants:
+  standard:
+    sources:
+      com.permutive.android:core:
+      - 1.9.8-DEBUG
+    allOf:
+    - class:com.permutive.android.PermutiveApi
+    initialization:
+    - route: deferred
+      entryPoint: constructor:Lcom/permutive/android/Permutive;-><init>(Landroid/content/Context;Ljava/util/UUID;Ljava/util/UUID;Ljava/util/List;Ljava/lang/String;Ljava/util/List;)V

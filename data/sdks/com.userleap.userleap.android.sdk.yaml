@@ -1,0 +1,34 @@
+id: com.userleap.userleap.android.sdk
+name: Sprig
+category: analytics
+icon: icon/sprig.svg
+website: https://docs.sprig.com/installation/android-sdk
+i18n:
+  en:
+    company: Sprig
+    description: UserLeap official Android SDK
+  zh-CN:
+    company: Sprig
+    description: UserLeap 官方 Android SDK
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.userleap.UserLeap
+- kind: behavior-analytics
+  allOf:
+  - class:com.userleap.UserLeap
+- kind: session-replay
+  allOf:
+  - class:com.userleap.internal.sessionreplay.ReplayEncoderWorker
+variants:
+  standard:
+    sources:
+      com.userleap:userleap-android-sdk:
+      - 2.18.1
+    allOf:
+    - class:com.userleap.Sprig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/userleap/Sprig;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/userleap/Sprig;->configure(Landroid/content/Context;Ljava/lang/String;Ljava/util/Map;Landroidx/fragment/app/FragmentActivity;)V

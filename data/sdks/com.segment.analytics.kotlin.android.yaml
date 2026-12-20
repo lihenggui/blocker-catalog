@@ -1,0 +1,30 @@
+id: com.segment.analytics.kotlin.android
+name: Segment Analytics Kotlin Android
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment Analytics Kotlin SDK for Android collecting user behavior events and routing
+      customer data.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment Android Kotlin 数据分析 SDK，用于采集用户行为事件并分发至下游数据平台。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.android.plugins.AndroidLifecyclePlugin
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin:android:
+      - 1.20.0
+    allOf:
+    - class:com.segment.analytics.kotlin.android.plugins.AndroidContextPlugin
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/kotlin/android/AndroidAnalyticsKt;->Analytics(Ljava/lang/String;Landroid/content/Context;)Lcom/segment/analytics/kotlin/core/Analytics;
+    - route: explicit
+      entryPoint: method:Lcom/segment/analytics/kotlin/android/AndroidAnalyticsKt;->Analytics(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lcom/segment/analytics/kotlin/core/Analytics;

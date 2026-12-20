@@ -1,0 +1,20 @@
+id: com.seantone.xsdk.vivo.push
+name: Vivo Push (xSDK)
+category: push-notifications
+website: https://github.com/yuangu/xsdk
+i18n:
+  en:
+    description: Vivo_push library for xsdk
+  zh-CN:
+    description: 适用于 xsdk 的 vivo 推送库
+components:
+  com.seantone.xsdk.vivo_push.PushMessageReceiverImpl: null
+  com.seantone.xsdk.vivo_push.VivoPushActivity: null
+variants:
+  standard:
+    sources:
+      com.seantone.xsdk:vivo_push:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.seantone.xsdk.vivo_push.PushMessageReceiverImpl

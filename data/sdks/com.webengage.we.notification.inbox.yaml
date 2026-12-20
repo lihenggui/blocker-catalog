@@ -1,0 +1,24 @@
+id: com.webengage.we.notification.inbox
+name: WebEngage Notification Inbox
+category: messaging
+icon: icon/webengage.svg
+website: https://www.webengage.com
+i18n:
+  en:
+    company: WebEngage
+    description: WebEngage Notification Inbox SDK adding a persistent in-app message center with engagement
+      tracking.
+  zh-CN:
+    company: WebEngage
+    description: WebEngage 通知收件箱 SDK，用于在应用内构建持久化消息中心并追踪阅读互动。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.webengage.notification.inbox.data.models.WEInboxMessage
+variants:
+  standard:
+    sources:
+      com.webengage:we-notification-inbox:
+      - 1.1.0
+    allOf:
+    - class:com.webengage.notification.inbox.WENotificationInbox

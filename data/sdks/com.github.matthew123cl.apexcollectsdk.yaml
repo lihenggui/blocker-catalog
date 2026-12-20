@@ -1,0 +1,29 @@
+id: com.github.matthew123cl.apexcollectsdk
+name: Apex Collect SDK
+category: analytics
+website: https://github.com/Matthew123cl/ApexDataCollect-Android
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.chinapex.android.datacollect.ApexAnalytics
+variants:
+  api-450b2b5d0f:
+    sources:
+      com.github.matthew123cl:CQApexCollectSdk:
+      - 1.0.3
+    allOf:
+    - class:com.chinapex.android.datacollect.ApexAnalytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chinapex/android/datacollect/ApexAnalytics;->init(Lcom/chinapex/android/datacollect/model/bean/AnalyticsSettings;)V
+  standard:
+    sources:
+      com.github.matthew123cl:ApexCollectSdk:
+      - 1.0.0.1
+    allOf:
+    - class:com.chinapex.android.datacollect.ApexCollectSdk
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chinapex/android/datacollect/ApexAnalytics;->init(Lcom/chinapex/android/datacollect/model/bean/AnalyticsSettings;)V
+    - route: explicit
+      entryPoint: instance:Lcom/chinapex/android/datacollect/ApexCollectSdk;->initSdk(Landroid/content/Context;Lcom/chinapex/android/core/api/mode/Config;Ljava/lang/String;)V

@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.mediation:adcolony-adapter",
+      "namespace": "com.unity3d.mediation.adcolonyadapter",
+      "declarations": [
+        "class:com.unity3d.mediation.adcolonyadapter.AdColonyModuleInitializer",
+        "class:com.unity3d.mediation.adcolonyadapter.adcolony.AdColonyAds",
+        "initializer:com.unity3d.mediation.adcolonyadapter.AdColonyModuleInitializer"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unity3d.mediation.adcolonyadapter.adcolony.AdColonyInterstitialAd": "523924cb47ee9b5785d1f8c7e6c4ec94d2c68d4409052dcce34f47f26c85ad23"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/unity3d/mediation/adcolonyadapter/adcolony/AdColonyInterstitialAd;->loadAd(Ljava/lang/String;Lcom/unity3d/mediation/mediationadapter/ad/interstitial/IMediationInterstitialLoadListener;Lcom/unity3d/mediation/adcolonyadapter/adcolony/RequestData;)V",
+              "Lcom/adcolony/sdk/AdColony;->requestInterstitial(Ljava/lang/String;Lcom/adcolony/sdk/AdColonyInterstitialListener;Lcom/adcolony/sdk/AdColonyAdOptions;)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.1.0": "18acc6f377202934d9ffcfc385bad3ea315e1a4e11cb02b5c4495f39937027bc"
+      }
+    }
+  ]
+}

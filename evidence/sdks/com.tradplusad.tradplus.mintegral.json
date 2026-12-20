@@ -1,0 +1,56 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-mintegral",
+      "namespace": "com.tradplus.ads.mintegral",
+      "declarations": [
+        "class:com.tradplus.ads.mintegral.MintegralInitManager",
+        "instance:Lcom/tradplus/ads/mintegral/MintegralInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.mintegral.MIntegralBanner": "e32563cbd959a5236e8f29b00688b0eb5104a08173530fc4fadf14d022d84705",
+          "com.tradplus.ads.mintegral.MIntegralInterstitialVideo": "beb758c34cc028aa50112f7f30ebb727c3106ca6cc46cc61046d3280a29694ac"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mintegral/MIntegralBanner;->requestBanner(Landroid/content/Context;)V",
+              "Lcom/mbridge/msdk/out/MBBannerView;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/mintegral/MIntegralInterstitialVideo;->requestInterstitalVideo(Landroid/content/Context;)V",
+              "Lcom/tradplus/ads/mintegral/MIntegralInterstitialVideo;->loadNewBidInterstitial(Landroid/content/Context;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "18.12.4.10": "84b38eb59a07d656c333faff769fdb47eca3ba9f1aff7d60eb70c1da1d15d6a0",
+        "18.12.4.20": "24f4057ee1b32d3174531c7fc812efc5aa5270db74d992fc603e0dd044b4c66d",
+        "18.12.5.0": "d5dd90d02eac72d24fa057a0498af3a851500246f3f3627f4ebf36b25892b5ff",
+        "18.12.5.10": "dfe6f01bd161cbcf1d445c23e869970647eafab66bae0f85eda1c235e05cffad",
+        "18.12.6.0": "ee8e98b0a0225930b2ba143b28525e4852f1f2c0154117864b411ab4fd8839a3",
+        "18.12.6.10": "925f4502dcaa2037da34d394ef0da07b4d0a02a9418703cf2da2e47cd6773013",
+        "18.12.7.0": "d2aac631ea3777c4e3c2ae18e2ff2085b55272b176fb1651c890f6ef5a8ff998",
+        "18.12.7.10": "2cfff3dc99cf64d64a6b40a97328275a64f9d6ae96e0596c9e90aeac11de3dc9",
+        "18.12.8.0": "4c0cf98adf9a88626e8ff198f32059c1c7dd504cc7c9ceda9a2306ce7fd75e5c",
+        "18.12.9.0": "0c50810b2ab6ef7acbdc33cd7c30f828491dd00e6e133c4f39a9e3b2199465df",
+        "18.13.0.0": "8ceeec5e9b2921eee395b2f7786ecf54c89b927ddc5e4f11dadc0930db513b06",
+        "18.13.1.0": "6f52904184ca0f25c89f2bdfd8cee75891f7c6549a8f6b1ac63a31e1b974d760",
+        "18.13.2.0": "fd61e3ba5085636399ad87896d3b06435bcdeb608b639dbb01bd165fcf35496e",
+        "18.13.3.0": "d2fa6776788a14cf17e2596a0a97889af09ea8736f677d0d3ace7b5861b09ea5",
+        "18.13.4.10": "2ad64803e28f3aa6814814fcb6df694c71e3721f9ab0528f1c12a066898f9834",
+        "18.13.5.0": "04f40f6acad7aa216c7556504873081d071e2cd5322a4c596c00c83a7b33f7ea",
+        "18.13.6.0": "cb97caeaa677ef48b59fa2fbfe18ae952910152b7238e58294c40665ca84cee9",
+        "18.13.7.0": "302dd99f4d3b07352e4a2539f5fe730baebefe69125064c228e4b8c413549c4f",
+        "18.13.8.0": "070aa63ef978b5abc71f08aa0f61c1b5d33ef9dcc6df70bcc3ec25143c0f5b8c",
+        "18.13.9.10": "5651a234fb45c01387ba6bbb9a4e8e0dda2b227852d0b7c740267fd26a306e79"
+      }
+    }
+  ]
+}

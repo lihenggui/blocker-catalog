@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.azerion:bluestack-gam-adapter",
+      "namespace": "com.madvertise",
+      "declarations": [
+        "class:com.madvertise.GADBlueStackMediationAdapter",
+        "instance:Lcom/madvertise/GADBlueStackMediationAdapter;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.madvertise.GADBlueStackMediationAdapter": "74ed7ec2a7a7f3f2ff31532c3ef7c0e218a64200f385d38ded88853d7dc189c9"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/madvertise/GADBlueStackMediationAdapter;->loadRewardedAd(Lcom/google/android/gms/ads/mediation/MediationRewardedAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/madvertise/BlueStackRewardedAdRender;->render()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.0.2.0": "7552cb619938ec294cede1b931624f60cdb1762f560b9ba904eb0a7a7d8ea20c"
+      }
+    }
+  ]
+}

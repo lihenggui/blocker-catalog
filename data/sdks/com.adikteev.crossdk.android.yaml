@@ -1,0 +1,24 @@
+id: com.adikteev.crossdk.android
+name: CrossDK
+category: advertising
+website: https://github.com/Adikteev/crossdk-android
+i18n:
+  en:
+    description: Adikteev cross promotion SDK for android
+  zh-CN:
+    description: 面向 Android 的 Adikteev 交叉推广 SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.adikteev.crossdk.controller.CrossDKController
+  - class:com.adikteev.crossdk.network.api.CrossDKApi
+variants:
+  standard:
+    sources:
+      com.adikteev:crossdk-android:
+      - 2.3.0
+    allOf:
+    - class:com.adikteev.crossdk.CrossDKConfig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adikteev/crossdk/CrossDKConfig$Builder;->setup(Landroid/content/Context;Lcom/adikteev/crossdk/network/OnInitCrossDKListener;)V

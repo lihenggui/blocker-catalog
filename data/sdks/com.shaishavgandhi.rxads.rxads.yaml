@@ -1,0 +1,23 @@
+id: com.shaishavgandhi.rxads.rxads
+name: RxAds
+category: ads
+website: https://github.com/shaishavgandhi05/RxAds
+i18n:
+  en:
+    description: RxJava wrapper for Play Services Ads
+  zh-CN:
+    description: Play Services Ads 的 RxJava 封装库
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.shaishavgandhi.rxads.RxAdLoader$loadInstallAd$1
+- kind: ad-serving
+  allOf:
+  - class:com.shaishavgandhi.rxads.RxAdLoader$loadInstallAds$1
+variants:
+  standard:
+    sources:
+      com.shaishavgandhi.rxads:rxads:
+      - 1.0.2
+    allOf:
+    - class:com.shaishavgandhi.rxads.RxAdLoader

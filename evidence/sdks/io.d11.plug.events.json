@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.d11:plug-events",
+      "namespace": "com.dream.sports.events",
+      "declarations": [
+        "class:com.dream.sports.events.EventService",
+        "instance:Lcom/dream/sports/events/EventsPlugin;->init(Landroid/content/Context;Lcom/dream/sports/pluggermodule/base/IConfigProvider;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.dream.sports.events.EventService": "26017265e9f2de26db5f98daba24ff11af73c1e3e13561054af9accd5b583c4d"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/dream/sports/events/EventService;->fireEventsToDestinations(Ljava/util/List;Lcom/dream/sports/events/IEventCallback;)V",
+              "Lcom/dream/sports/events/EventsMediator;->handleEvents(Ljava/util/List;Lcom/dream/sports/events/IEventCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.5.2": "6a2cda8f5253adb881569589885c7ddc8da6825e4ab99a12d38709e30a60d24c"
+      }
+    }
+  ]
+}

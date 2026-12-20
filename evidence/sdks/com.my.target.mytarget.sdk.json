@@ -1,0 +1,53 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.networks:mytarget",
+      "namespace": "com.my.target",
+      "declarations": [
+        "class:com.my.target.nativeads.NativeAdLoader"
+      ],
+      "components": [
+        "component:activity:com.my.target.common.MyTargetActivity"
+      ],
+      "versions": {
+        "5.4.7": "84e52f9526eb0d0477005c9aad1ffe24f217bf7e5554539de8e765b350af5c19"
+      }
+    },
+    {
+      "module": "com.my.target:mytarget-sdk",
+      "namespace": "com.my.target",
+      "declarations": [
+        "class:com.my.target.common.MyTargetContentProvider",
+        "class:com.my.target.common.MyTargetManager",
+        "component:provider:com.my.target.common.MyTargetContentProvider",
+        "method:Lcom/my/target/common/MyTargetManager;->initSdk(Landroid/content/Context;)V"
+      ],
+      "components": [
+        "component:activity:com.my.target.common.MyTargetActivity",
+        "component:provider:com.my.target.common.MyTargetContentProvider"
+      ],
+      "versions": {
+        "5.20.0": "7a4a842d88848b42fb7455e65b232ddd91f0fc0a2876a60c22394fdf69a8b01c",
+        "5.20.1": "c899dcf7bceb663788b1ebbb398c0630518687eec1e64b72cf35ccb6be07e405",
+        "5.21.0": "c69e6c46d419232a80f421fa80b3f43d0c705b1f87cb6282d862b8b832da7e01",
+        "5.21.1": "bdf033e4a0b273279e2ed70632ed2228d55603c485d55d17d2312148d5b3f45f",
+        "5.22.0": "1c02416c6ddf35c526ac208f6a6593959f369fcdfaf32fc1b1a47ee16f89d3ca",
+        "5.22.1": "890c19df9f4d4ec8bded04f4827d5f27d319f601f67ee1eb0b7a682fb869b222",
+        "5.23.0": "2b67af42564605b6b25082dff9ce7e903a15f38fdbe7c16ac8033f82f8500bfb",
+        "5.24.0": "404ca77f2f2e6b2abe175eb97bc9da8853f3eebaa77623959393cbe1b1ff56eb",
+        "5.25.0": "7b0da0e5b7dd9f8c6262a04efd851b2fb504a2034125cc9b0322ba3e183c67bb",
+        "5.26.0": "5df113b6511fedb2a457234c67e1e006b61e3bddcee16f5c89d771e45d89773a",
+        "5.27.0": "bff3175e353e8f3b2f174ea891a18ffab4d77b5c173d82b60964b6e5a83d0485",
+        "5.27.1": "199d3fc5d9a2e53acbf0f9e3eade41bebef4ff4e628a72d0b1263b08052a6cd7",
+        "5.27.2": "829d6745e23f49c35f578302309be78dc8c29fe993840ced5fbcb0f6facf52a7",
+        "5.27.3": "7adf8d91b75287f0dbaa157d7520fdc51b01a0b51ba5cbe61b0613e3bfb5b5d3",
+        "5.27.4": "5047541c8aa33f8350ba972c813348bfa17d4d502a4d72802123b448e25b237e",
+        "5.45.2": "2c88aa3ca7eb079ef8abca6551ffa98e9dc546b1698a0b64cdc3258d2b331245",
+        "5.45.3": "e49cf487973c1045a4ebe89cd1799d0a6ad5393a19210261ba560a124d414e98",
+        "5.47.1": "248071a4ef9b17625493f05a8550a297f3a94c6cfebce34de3daa253af4dae9d",
+        "5.51.2": "bf7d46daeeefcf0d2352da0482c582b545b457c9967f8e9cdc8230796d05639e",
+        "5.52.5": "c51a7f2a409a95485c0eb25386544ad8f85bf77c9101b45ddacec99808fe015a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+id: com.mapmyindia.sdk.mapmyindia.tracking.sdk
+name: MapmyIndia Tracking SDK
+category: location-tracking
+website: https://www.mappls.com
+i18n:
+  en:
+    company: MapmyIndia
+    description: MapmyIndia (Mappls) Tracking SDK for live asset, delivery, and fleet location tracking
+      on Android.
+  zh-CN:
+    company: MapmyIndia
+    description: MapmyIndia（Mappls）实时追踪 SDK，用于 Android 应用中的物流、车队与资产位置追踪。
+components:
+  com.mmi.beacon.NetworkChangeReceiver: null
+  com.mmi.beacon.permission.LocationPermissionActivity: null
+variants:
+  standard:
+    sources:
+      com.mapmyindia.sdk:mapmyindia-tracking-sdk:
+      - 0.1.0
+      - 0.2.0
+      - 0.3.0
+      - 0.3.1
+      - 0.4.0
+      - 0.5.0
+      - 0.6.0
+      - 0.7.0
+    allOf:
+    - class:com.mmi.beacon.Config

@@ -1,0 +1,110 @@
+id: com.cashfree.pg.android.sdk
+name: Cashfree PG SDK
+category: payments
+icon: icon/cashfree.svg
+website: https://www.cashfree.com
+i18n:
+  en:
+    company: Cashfree Payments
+    description: Cashfree Payment Gateway (PG) Android SDK for accepting UPI, card, wallet, and net-banking
+      payments in Indian apps.
+  zh-CN:
+    company: Cashfree Payments
+    description: Cashfree 支付网关（PG）Android SDK，支持在印度市场应用中受理 UPI、银行卡、电子钱包与网银支付。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.cashfree.pg.ui.CFBasePaymentActivity
+components:
+  com.cashfree.pg.CashfreeAndroidSdkContentProvider:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Sets up storage and upload for Cashfree payment events when the app starts.
+        disableEffect: Cashfree payment events may not be stored or uploaded.
+      zh-CN:
+        description: 应用启动时，初始化 Cashfree 支付事件的存储和上传。
+        disableEffect: Cashfree 支付事件可能无法保存或上传。
+  com.cashfree.pg.ui.CFResponseHandlerActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Receives Cashfree payment callback data and returns the result to the app.
+        disableEffect: The app may not receive the payment result.
+      zh-CN:
+        description: 接收 Cashfree 支付回调数据，并将结果返回应用。
+        disableEffect: 应用可能无法收到支付结果。
+  com.cashfree.pg.ui.amazonpay.AmazonPayActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Opens Amazon Pay from Cashfree checkout and handles the payment result.
+        disableEffect: Users may not be able to pay with Amazon Pay through Cashfree.
+      zh-CN:
+        description: 在 Cashfree 支付页面中打开 Amazon Pay，并处理支付结果。
+        disableEffect: 用户可能无法通过 Cashfree 使用 Amazon Pay 付款。
+  com.cashfree.pg.ui.gpay.GooglePayActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Opens Google Pay from Cashfree checkout and handles the payment result.
+        disableEffect: Users may not be able to pay with Google Pay through Cashfree.
+      zh-CN:
+        description: 在 Cashfree 支付页面中打开 Google Pay，并处理支付结果。
+        disableEffect: 用户可能无法通过 Cashfree 使用 Google Pay 付款。
+  com.cashfree.pg.ui.phonepe.CFPhonePayActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Starts a Cashfree PhonePe payment and returns the payment result to the app.
+        disableEffect: The PhonePe payment may fail, or the app may not receive its result.
+      zh-CN:
+        description: 发起 Cashfree PhonePe 付款，并将支付结果返回应用。
+        disableEffect: PhonePe 付款可能失败，或应用可能收不到支付结果。
+  com.cashfree.pg.ui.upi.CFUPIPaymentActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Starts a Cashfree UPI payment and handles the result returned by the UPI app.
+        disableEffect: The payment may fail, or the app may not receive the result.
+      zh-CN:
+        description: 发起 Cashfree UPI 付款，并处理 UPI 应用返回的结果。
+        disableEffect: 用户可能无法完成 UPI 付款，或应用可能收不到支付结果。
+  com.cashfree.pg.ui.web_checkout.CFPaymentActivity:
+    recommendToBlock: false
+    i18n:
+      en:
+        description: Opens Cashfree's web payment page and returns the payment result to the app.
+        disableEffect: Users may not be able to pay through Cashfree's web payment page.
+      zh-CN:
+        description: 打开 Cashfree 网页支付页面，并将支付结果返回应用。
+        disableEffect: 用户可能无法通过 Cashfree 网页支付页面完成付款。
+variants:
+  standard:
+    sources:
+      com.cashfree.pg:android-sdk:
+      - 1.7.14
+      - 1.7.15
+      - 1.7.17
+      - 1.7.19
+      - 1.7.20
+      - 1.7.21
+      - 1.7.22
+    allOf:
+    - class:com.cashfree.pg.CFPaymentService
+  standard-provider:
+    sources:
+      com.cashfree.pg:android-sdk:
+      - 1.7.23
+      - 1.7.24
+      - 1.7.25
+      - 1.7.26
+      - 1.7.27
+      - 1.7.28
+      - 1.7.29
+      - 1.7.30
+    allOf:
+    - class:com.cashfree.pg.CFPaymentService
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.cashfree.pg.CashfreeAndroidSdkContentProvider

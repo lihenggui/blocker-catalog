@@ -1,0 +1,37 @@
+id: appodeal.bidmachine
+name: BidMachine
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Bidmachine network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: 适用于 Appodeal SDK 聚合的 Bidmachine 广告网络适配器
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.banner.a
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.interstitial.a
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.native_ad.a
+- kind: ad-serving
+  allOf:
+  - class:com.appodeal.ads.adapters.bidmachine.rewarded_video.a
+components:
+  com.appodeal.ads.adapters.bidmachine.ApdBidMachineContentProvider: null
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:bidmachine:
+      - 3.0.1.0
+    allOf:
+    - class:com.appodeal.ads.adapters.bidmachine.BidMachineNetwork
+    initialization:
+    - route: automatic
+      entryPoint: component:provider:com.appodeal.ads.adapters.bidmachine.ApdBidMachineContentProvider

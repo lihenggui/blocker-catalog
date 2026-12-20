@@ -1,0 +1,25 @@
+id: io.gamedock.sdk.gamedock.sdk.ads
+name: GameDock Ads
+category: advertising
+website: http://gamedock.io/
+i18n:
+  en:
+    description: The Android Gamedock SDK
+  zh-CN:
+    description: Android 端 Gamedock SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:io.gamedock.sdk.ads.core.banner.BannerAdView
+components:
+  io.gamedock.sdk.ads.core.ui.GamedockAdsActivity: null
+variants:
+  standard:
+    sources:
+      io.gamedock.sdk:gamedock-sdk-ads:
+      - 4.2.0
+    allOf:
+    - class:io.gamedock.sdk.ads.GamedockAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/gamedock/sdk/ads/GamedockAds;->initialize(Landroid/content/Context;Ljava/util/ArrayList;Lio/gamedock/sdk/ads/utils/settings/Settings;Lio/gamedock/sdk/ads/providers/init/OnGamedockAdsInitializationCompleted;)V

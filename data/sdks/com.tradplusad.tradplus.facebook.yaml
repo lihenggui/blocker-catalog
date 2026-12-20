@@ -1,0 +1,57 @@
+id: com.tradplusad.tradplus.facebook
+name: TradPlus Facebook Audience Network Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Meta Audience
+      Network.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Meta Audience Network。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.facebook.FacebookBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.facebook.FacebookInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.facebook.FacebookInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-facebook:
+      - 1.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.facebook.FacebookNativeAd
+  standard-6bc2164d14:
+    sources:
+      com.tradplusad:tradplus-facebook:
+      - 1.16.0.0.1
+      - 1.16.1.0.1
+      - 1.16.10.0.1
+      - 1.16.2.0.1
+      - 1.16.3.0.1
+      - 1.16.4.0.1
+      - 1.16.5.0.1
+      - 1.16.6.0.1
+      - 1.16.6.10.1
+      - 1.16.7.0.1
+      - 1.16.7.10.1
+      - 1.16.7.20.1
+      - 1.16.8.0.1
+      - 1.16.8.10.1
+      - 1.16.8.20.1
+      - 1.16.8.30.1
+      - 1.16.8.40.1
+      - 1.16.8.50.1
+      - 1.16.9.0.1
+    allOf:
+    - class:com.tradplus.ads.facebook.FacebookNativeAd
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/facebook/FacebookInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

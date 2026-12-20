@@ -1,0 +1,27 @@
+id: io.branch.sdk.android.branch
+name: Segment Branch Integration
+category: analytics
+icon: icon/branch.svg
+website: https://github.com/BranchMetrics/Segment-Branch-Android
+i18n:
+  en:
+    company: Branch
+    description: Branch Integration for Segment Android Analytics
+  zh-CN:
+    company: Branch
+    description: 用于 Segment Android 分析的 Branch 集成
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.android.integrations.branch.BranchIntegration
+variants:
+  standard:
+    sources:
+      io.branch.sdk.android:branch:
+      - 1.0.1-RELEASE
+      io.branch.segment.analytics.android.integrations:branch:
+      - 1.0.2-RELEASE
+      io.branch.segment.analytics.android.integrations:library:
+      - 1.2.0-RELEASE
+    allOf:
+    - class:com.segment.analytics.android.integrations.branch.BranchIntegration

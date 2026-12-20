@@ -1,0 +1,25 @@
+id: io.github.zsmarter.api.hulk.fcm
+name: Hulk FCM Push
+category: push-notifications
+website: https://github.com/zsmarter-api/hulk
+i18n:
+  en:
+    company: ZSmarter
+    description: Firebase Cloud Messaging (FCM) push channel module for the ZSmarter Hulk Android push
+      SDK.
+  zh-CN:
+    company: ZSmarter
+    description: ZSmarter Hulk Android 推送 SDK 的 FCM 推送通道子模块。
+components:
+  com.zsmarter.hulk.fcm_push.FCMService: null
+variants:
+  standard:
+    sources:
+      io.github.zsmarter-api:hulk-fcm:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+    allOf:
+    - class:com.zsmarter.hulk.fcm_push.FCMPush

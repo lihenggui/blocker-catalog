@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-taptap",
+      "namespace": "com.tradplus.ads.taptap",
+      "declarations": [
+        "class:com.tradplus.ads.taptap.TapTapInitManager",
+        "instance:Lcom/tradplus/ads/taptap/TapTapInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.taptap.TapTapBanner": "5f94600e351e7606bf04b7cf22157fd325503281be1188438378a5ea7c57ed7c",
+          "com.tradplus.ads.taptap.TapTapInterstitial": "28e8cd81f174f91f9db6c051c87a8e91578e01a26cbdd4cc15c6a3781fe66fd5",
+          "com.tradplus.ads.taptap.TapTapSplash": "d8764c49c5bf0985eb0db02c151361a74355b2db0c96fb727e21eb888f292a2e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/taptap/TapTapBanner;->request()V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadBannerAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$BannerAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/taptap/TapTapInterstitial;->request()V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadInterstitialAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$InterstitialAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/taptap/TapTapSplash;->request()V",
+              "Lcom/tapsdk/tapad/TapAdNative;->loadSplashAd(Lcom/tapsdk/tapad/AdRequest;Lcom/tapsdk/tapad/TapAdNative$SplashAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "63.14.0.0.1": "b55e31bfb9532c58e3c1e3a72d4d4938ba11e62246affb16f7e6cae8eb38cd9c"
+      }
+    }
+  ]
+}

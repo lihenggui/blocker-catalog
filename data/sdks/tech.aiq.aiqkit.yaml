@@ -1,0 +1,50 @@
+id: tech.aiq.aiqkit
+name: AIQ Kit
+category: analytics
+website: https://github.com/aiqtech/aiqkit-android
+i18n:
+  en:
+    company: AIQ Pte. Ltd.
+    description: The AIQKIT Android SDK gives you access to the powerful AIQ Vision Search platform to
+      integrate into your Android app.
+  zh-CN:
+    company: AIQ Pte. Ltd.
+    description: AIQKIT Android SDK 可让您接入强大的 AIQ Vision Search 平台并集成到 Android 应用中。
+components:
+  tech.aiq.kit.ui.app.SearchResultActivity: null
+  tech.aiq.kit.ui.camera.IqKitScannerActivity: null
+  tech.aiq.kit.ui.web.WebActivity: null
+variants:
+  api-38a66fa3d4:
+    sources:
+      tech.aiq:aiqkit:
+      - 0.9.10
+      - 0.9.4
+      - 0.9.6
+      - 0.9.7
+      - 0.9.8
+      - 0.9.9
+    allOf:
+    - class:tech.aiq.kit.AIQKit
+    initialization:
+    - route: explicit
+      entryPoint: method:Ltech/aiq/kit/AIQKit;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  standard:
+    sources:
+      tech.aiq:aiqkit:
+      - '2.0'
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+      - 2.0.5
+      - 2.0.6
+      - 2.0.7
+      - 2.0.8
+      - 2.0.9
+      - '3.0'
+    allOf:
+    - class:tech.aiq.kit.AIQKit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Ltech/aiq/kit/AIQKit$Companion;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V

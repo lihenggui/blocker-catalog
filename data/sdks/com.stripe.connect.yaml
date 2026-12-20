@@ -1,0 +1,48 @@
+id: com.stripe.connect
+name: Stripe Connect
+category: payments
+icon: icon/stripe.svg
+website: https://github.com/stripe/stripe-android
+i18n:
+  en:
+    company: Stripe
+    description: The Connect Embedded Components SDK module of the Stripe Android SDK
+  zh-CN:
+    company: Stripe
+    description: Stripe Android SDK 的 Connect 嵌入式组件 SDK 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stripe.android.connect.analytics.DefaultConnectAnalyticsService$track$1
+components:
+  com.stripe.android.connect.StripeConnectRedirectActivity: null
+variants:
+  standard:
+    sources:
+      com.stripe:connect:
+      - 21.19.0
+      - 23.10.0
+      - 23.10.1
+      - 23.11.0
+      - 23.11.1
+      - 23.12.0
+      - 23.13.0
+      - 23.13.1
+      - 23.14.0
+      - 23.15.0
+      - 23.16.0
+      - 23.17.0
+      - 23.17.1
+      - 23.18.0
+      - 23.19.0
+      - 23.20.0
+      - 23.21.0
+      - 23.22.0
+      - 23.23.0
+      - 23.24.0
+      - 23.25.0
+    allOf:
+    - class:com.stripe.android.connect.EmbeddedComponentManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/stripe/android/connect/EmbeddedComponentManager;->onActivityCreate(Landroidx/activity/ComponentActivity;)V

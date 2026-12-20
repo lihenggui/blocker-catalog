@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:mytarget-adapter",
+      "namespace": "com.ironsource.adapters.mytarget",
+      "declarations": [
+        "class:com.ironsource.adapters.mytarget.MyTargetAdapter",
+        "instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initBannerForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/BannerSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initInterstitialForBidding(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+        "instance:Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.mytarget.MyTargetAdapter": "32bf108b30555df883fd6aa1a8c8507f49583ddc6eef28052c92f443ba4509b9"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/mytarget/MyTargetAdapter;->loadRewardedVideoInternal(Ljava/lang/String;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;Ljava/lang/String;)V",
+              "Lcom/my/target/ads/RewardedAd;->loadFromBid(Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.0": "ff9f30b42f1cb39790463676e180ec0473b10697949d0045c16043db2dc2d597"
+      }
+    }
+  ]
+}

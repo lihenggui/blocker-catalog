@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.vilynx:recommendations",
+      "namespace": "com.vilynx.recommendations",
+      "declarations": [
+        "class:com.vilynx.recommendations.Recommendations",
+        "instance:Lcom/vilynx/recommendations/VilynxRecommendations$Companion;->getInstance()Lcom/vilynx/recommendations/VilynxRecommendations;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.vilynx.recommendations.Recommendations": "63c6b21b6d24c62c2f866bff1f71b665bd3fd21f5cd7087760dad63d766164d7"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/vilynx/recommendations/Recommendations;->registerRecommendationLiked(Ljava/lang/String;)V",
+              "Lcom/vilynx/recommendations/storage/UserProfileStorage;->storeUserProfile(Lcom/vilynx/recommendations/model/userprofile/UserProfile;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.2": "352c1b3db6b51cec8f986eebb7d72406346f894e78673fbf26397be29b1df3e7"
+      }
+    }
+  ]
+}

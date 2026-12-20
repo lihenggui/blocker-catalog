@@ -1,0 +1,27 @@
+id: io.github.mixpush.mixpush.mi
+name: MixPush Xiaomi Adapter
+category: push-notifications
+website: https://github.com/taoweiji/MixPush
+i18n:
+  en:
+    description: MixPush for Android
+  zh-CN:
+    description: 适用于 Android 的 MixPush 混合推送库
+components:
+  com.mixpush.mi.MiPushMessageReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.mixpush:mixpush-mi:
+      - 2.1.1
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+      - 2.3.4
+      - 2.3.6
+      - 2.3.7
+      - 2.3.8
+      - 2.3.9
+      - 2.4.0
+    allOf:
+    - class:com.mixpush.mi.MiPushProvider

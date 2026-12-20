@@ -1,0 +1,20 @@
+id: com.baidu.lbsyun.baidumapsdk.location
+name: Baidu Location SDK
+category: location
+v2RuleId: 125
+variants:
+  initialize:
+    sources:
+      com.baidu.lbsyun:BaiduMapSDK_Location:
+      - 9.6.4
+    allOf:
+    - class:com.baidu.location.LocationClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/baidu/location/LocationClient;->start()V
+  standard:
+    sources:
+      com.baidu.lbsyun:BaiduMapSDK_Location:
+      - 9.6.4
+    allOf:
+    - class:com.baidu.location.LocationClient

@@ -1,0 +1,321 @@
+{
+  "groups": [
+    {
+      "module": "com.amazon.android:aps-sdk",
+      "namespace": "com.amazon.aps.ads",
+      "declarations": [
+        "class:com.amazon.aps.ads.Aps",
+        "method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V",
+        "method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.amazon.aps.ads.activity.ApsInterstitialActivity",
+        "component:activity:com.amazon.device.ads.DTBInterstitialActivity"
+      ],
+      "versions": {
+        "10.0.0": "752201703f47dd5a51b6d180acc5aeaad6a71c43c16107b87c4aff6c8742171f",
+        "10.1.0": "fdbe5bd3d5004300a84f53cc5ce766f660693e4cbd2cd2d6ad87101b2b2646fe",
+        "10.1.1": "5ed58de3ebfdcf9254b1db5ffa6134d2291bb109f7a3c57db099254e5778236b",
+        "11.0.0": "db1570d701db80a676f94e258bd0cbda2430343e929d1cfdeae831594ada470a",
+        "11.0.1": "a0dca31e2b424af6b7429df1a38a5d7e50b95525896696bdacb4376e1b6a2bac",
+        "11.0.2": "921078a7cbb37a6340323383ba0596e738de6ad3161c44eecce0ba49564d7db6",
+        "11.0.4": "862fe736190c61458a563fb061fe70e368636369f39cf4dce5da128288921c20",
+        "11.1.0": "525067abe41bc174f1db6e1fb9e551a0fc015537c27cce088396da7cba93a208",
+        "11.1.1": "e2a0c14028940ba79aac1dce6fe335a96d74ebe0bfc68c39635839c3c0a90ba8",
+        "11.1.2": "b0db3c6c6c3b1388eb4987e97de35fa0e0995e8e7b7c0c8cbae1a72ef2171150",
+        "11.2.0": "5de7f4bd7387e306460cc575f25a75c1e23aa65692e3bd0f31c85ac7447ab342",
+        "11.2.1": "502501c823dd3bd66f0cb5a9564546514b80d0a07e90cfe455d4b90fef04392a",
+        "11.3.0": "5f5d587e8be22dd3956f2df8ae7fb43d2ad1c4629eb63f58dddef5f8b818467c",
+        "11.3.1": "9a1c34adc7cf04e58d6ac185fe304ae4a6aabc534d2eb12a30e4a11e057accf5",
+        "12.0.0": "b3a2ae59dd555ddd1d381e86ddb6da70d92951492663a533c687bf0b818d9b56",
+        "12.0.1": "c8c8d3f7ac0772b534f61e5b96e2148aa5ea214093fb9078eb50192c98e8dc09",
+        "12.0.2": "728ab43d6961f0e3ce5501a636a57bf0c2312a3dff9513e6884b6703033193ac",
+        "12.0.3": "9057a1503dff043da93875c32420217a388418447f14cfa7e6d4fbb057c68d0d"
+      },
+      "behaviorByVersion": {
+        "10.0.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "d427e011559c2c196bf6350664e1002e565bcf9167e45de58ca31cd2ff32c0d8"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "10.1.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "54fe98e2691f4c478757560b8736770367b296c6005c47e1c3760f1dd4c3b79a"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "10.1.1": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "bcd7226e8e11358ac9e5957def810f646e154a3025b13780c6ee39fc2a58f055"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.0.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "8b6d481badf718a3d711e110e3ccb7fb26ba7057dc3aff83250890b9f963229d"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.0.1": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "bcaff922e8f0457ed39508f25231e42035220dee15dcaaea0f33cd92e7e14635"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.0.2": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "95bcc35a191f0b532d85445047dfa3b5e262a748f305d5fa654971ccac19e747"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.0.4": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "51cc3bb06e6748ee355756abb06edd9b1a153ce918239dec9cd3ee6957689c02"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.1.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "016cfaccfc27f80e9efe7dc9c6a144e2d038e6bc42f3e7c513aa28d8dd20a8e3"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.1.1": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "4090c24476aec3cab727aa1f3f203fdb985e3b27b45b9af714c4c098d80c5507"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.1.2": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "ae03f52e6ff8c0d532081dafde771258be940f5fb0400178950e5de72b3f8664"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.2.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "6549392e169a11a98b295dea0278e6dbbaa344add2f5aae301986cd79d998379"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.2.1": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "2398024823297a6aee13a3503f4e9f62934306f9f5902b9befbc62b75b833157"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.3.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "b0aacc31f91072331df544f67a16fd3a52f0692005cab310a30c2f7f890d744c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "11.3.1": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "a61404f39636f7f914fc5839893aa776f1ab23bab62bbeb984ad2b3e4935bad9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "12.0.0": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "c7c45b829e49eb8f8692e00ceaaa8cc2f4fb0d1af408f69b43898d69014732a1"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "12.0.1": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "df9ac16918493ef502c538b9683543f87e29ef91a588af1a06023292e74fee44"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "12.0.2": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "054dc10542756d9e07efff617d0c11d8de93ddc65be1bb3ab783d2100a5e8ff0"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        },
+        "12.0.3": {
+          "classes": {
+            "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "4f17a7337bcc4950e7714d83e3311e72f16c96eb2bd6dbe976a245355a3f2d24"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+                "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.amazon.android:aps-sdk",
+      "namespace": "com.amazon.aps.ads",
+      "declarations": [
+        "class:com.amazon.aps.ads.Aps",
+        "method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V",
+        "method:Lcom/amazon/aps/ads/Aps;->initialize(Landroid/content/Context;Ljava/lang/String;Lcom/amazon/aps/ads/model/ApsAdNetwork;Lcom/amazon/aps/ads/model/ApsInitConfig;Lcom/amazon/aps/ads/listeners/ApsInitializationListener;)V"
+      ],
+      "components": [
+        "component:activity:com.amazon.aps.ads.activity.ApsInterstitialActivity",
+        "component:activity:com.amazon.device.ads.DTBInterstitialActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amazon.aps.ads.util.adview.ApsAdViewFetchUtils$Companion": "57b572aa82a2f6a7b998e69c6d61b52c429ae2605c86685dc1cb24f3e8ef984b"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/amazon/aps/ads/util/adview/ApsAdViewFetchUtils$Companion;->fetchAd(Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/amazon/aps/ads/util/adview/ApsAdViewImpl;->fetchAd(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.10.4": "64751003714bd464e5628efbaab68549d24ed29dd4d863d7e8b15d1a671e8791"
+      }
+    }
+  ]
+}

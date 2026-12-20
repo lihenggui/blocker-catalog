@@ -1,0 +1,39 @@
+id: com.consoliads.adcolony.mediation
+name: AdColony Mediation
+category: advertising-mediation
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.adcolony.CAAdColonyBanner
+variants:
+  standard:
+    sources:
+      com.consoliads:adcolony-mediation:
+      - v4.7.1-1.0
+      - v4.8.0-1.0
+    allOf:
+    - class:com.consoliads.mediation.adcolony.CAAdColonyManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/adcolony/CAAdColonyManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Z)V
+  standard-initialize:
+    sources:
+      com.consoliads:adcolony-mediation:
+      - 13.1.0
+      - 4.8.0_v13_1.0
+      - v4.6.5
+      - v4.6.5-1.0
+      - v4.6.5-1.2
+    allOf:
+    - class:com.consoliads.mediation.adcolony.CAAdColonyManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/consoliads/mediation/adcolony/CAAdColonyManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Z[Ljava/lang/String;)V

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.amplitude:middleware-session-replay-android",
+      "namespace": "com.amplitude.api",
+      "declarations": [
+        "class:com.amplitude.api.MiddlewareSessionReplay",
+        "instance:Lcom/amplitude/api/SessionReplayMiddleware;->start()V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.amplitude.api.SessionReplayMiddleware": "e552bd7d38a4b31961bd08e507ce38f2b5818ddd5b4840c9669c915b12ce8ff3"
+        },
+        "paths": [
+          {
+            "kind": "session-replay",
+            "path": [
+              "Lcom/amplitude/api/SessionReplayMiddleware;->start()V",
+              "Lcom/amplitude/api/MiddlewareSessionReplay;->start()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.20.8": "8af6305688b1ffc009ae72c5bb56baa396d264e21626c59a102953d1bcbc6e01"
+      }
+    }
+  ]
+}

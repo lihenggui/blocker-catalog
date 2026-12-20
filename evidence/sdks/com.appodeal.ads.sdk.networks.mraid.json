@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:mraid",
+      "namespace": "com.appodeal.ads.adapters.mraid",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.mraid.MraidNetwork",
+        "instance:Lcom/appodeal/ads/adapters/mraid/MraidNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.mraid.banner.b": "4d6fdb04e77ab0c3c29c912476cb95964cde1d1106cbcfbf5f5cb11ad51bf352"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/mraid/banner/b;->requestMraid(Landroid/content/Context;Lcom/appodeal/ads/unified/UnifiedAdParams;Lcom/appodeal/ads/unified/mraid/UnifiedMraidNetworkParams;Lcom/appodeal/ads/unified/UnifiedAdCallback;Ljava/lang/String;)V",
+              "Lcom/appodeal/ads/unified/tasks/S2SAdTask;->requestMraid(Landroid/content/Context;Ljava/lang/String;Lcom/appodeal/ads/unified/mraid/UnifiedMraidNetworkParams;Lcom/appodeal/ads/unified/UnifiedAdCallback;Lcom/appodeal/ads/unified/tasks/S2SAdTask$Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "95333517ba414f4315fdd09ba575d2b2043c384210f8c0aaf5efd34721dece36"
+      }
+    }
+  ]
+}

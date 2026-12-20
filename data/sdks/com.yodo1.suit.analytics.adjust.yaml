@@ -1,0 +1,35 @@
+id: com.yodo1.suit.analytics.adjust
+name: Yodo1 Adjust Analytics Adapter
+category: analytics
+icon: icon/yodo1.svg
+website: https://github.com/Yodo1Games/Yodo1-Suit-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 Suit analytics adapter integrating Adjust attribution and event tracking.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 Suit 分析适配器，用于集成 Adjust 归因与事件追踪。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.yodo1.plugin.dmp.adjust.Yodo1AnalyticsForAdjust
+- kind: behavior-analytics
+  allOf:
+  - class:com.yodo1.plugin.dmp.adjust.Yodo1AnalyticsForAdjust
+variants:
+  standard:
+    sources:
+      com.yodo1.suit.analytics:adjust:
+      - 4.33.4.15
+      - 4.33.4.16
+      - 4.33.4.17
+      - 4.33.4.18
+      - 4.33.4.19
+      - 4.33.4.20
+      - 4.33.5.0
+    allOf:
+    - class:com.yodo1.plugin.dmp.adjust.Yodo1AnalyticsForAdjust
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/yodo1/plugin/dmp/adjust/Yodo1AnalyticsForAdjust;->onApplicationCreate(Landroid/app/Application;)V

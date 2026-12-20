@@ -1,0 +1,33 @@
+id: com.moengage.rich.notification
+name: MoEngage Rich Notification
+category: push-notifications
+v2RuleId: 285
+components:
+  com.moengage.richnotification.internal.MoERichPushIntentService: null
+  com.moengage.richnotification.internal.MoERichPushReceiver: null
+variants:
+  standard:
+    sources:
+      com.moengage:rich-notification:
+      - 5.0.0
+      - 5.0.1
+      - 5.1.0
+      - 5.1.1
+      - 5.1.2
+      - 5.2.0
+      - 6.0.0
+      - 6.1.0
+      - 6.2.0
+      - 6.2.1
+      - 6.3.0
+      - 6.4.0
+      - 6.4.1
+      - 6.5.0
+      - 6.6.0
+      - 6.6.1
+      - 7.0.0
+      - 7.1.0
+      - 7.1.1
+      - 7.2.0
+    allOf:
+    - class:com.moengage.richnotification.internal.RichNotificationController

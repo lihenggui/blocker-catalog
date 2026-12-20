@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.my.target.mediation:inmobi",
+      "namespace": "com.my.target.mediation.inmobi",
+      "declarations": [
+        "class:com.my.target.mediation.inmobi.InMobiNativeAdAdapter",
+        "method:Lcom/my/target/mediation/inmobi/InMobiAdsHelper;->init(Landroid/content/Context;Lcom/my/target/mediation/MediationAdConfig;Lcom/inmobi/sdk/SdkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.my.target.mediation.inmobi.InMobiInterstitialAdAdapter": "9b559252bbc9e2083f044b5e3a2b0181a0f81bfcc06639b89fbf58fdc470b465",
+          "com.my.target.mediation.inmobi.InMobiRewardedAdAdapter": "fb6a6bb19c89c026f4ea178c4490a87f1c384083cdf52ec6d2d2ba1bd2b155a5",
+          "com.my.target.mediation.inmobi.InMobiStandardAdAdapter": "ed8e5d9e448745a36ce7d26507e903b2dec19b94804d9a46aa76e2fdc14a266e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/inmobi/InMobiInterstitialAdAdapter;->load(Landroid/content/Context;Ljava/lang/String;Lcom/my/target/mediation/MediationInterstitialAdAdapter$MediationInterstitialAdListener;)V",
+              "Lcom/inmobi/ads/InMobiInterstitial;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/inmobi/InMobiRewardedAdAdapter;->load(Landroid/content/Context;Ljava/lang/String;Lcom/my/target/mediation/MediationRewardedAdAdapter$MediationRewardedAdListener;)V",
+              "Lcom/inmobi/ads/InMobiInterstitial;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/my/target/mediation/inmobi/InMobiStandardAdAdapter;->load(Landroid/content/Context;Ljava/lang/String;Lcom/my/target/ads/MyTargetView$AdSize;Lcom/my/target/mediation/MediationStandardAdAdapter$MediationStandardAdListener;)V",
+              "Lcom/inmobi/ads/InMobiBanner;->load()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "9.1.9.1": "690ca858842addc2af2f4ede78c6d95b1b4f129a246470333abd94abf7019a0b"
+      }
+    }
+  ]
+}

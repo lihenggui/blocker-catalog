@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "module": "com.inmobi.monetization:inmobi-mediation",
+      "namespace": "com.aerserv.sdk",
+      "declarations": [
+        "class:com.aerserv.sdk.AerServAd",
+        "class:com.aerserv.sdk.AerServSdk",
+        "method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lcom/inmobi/sdk/SdkInitializationListener;)V",
+        "method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;)V",
+        "method:Lcom/aerserv/sdk/AerServSdk;->init(Landroid/content/Context;Ljava/lang/String;Lorg/json/JSONObject;Lcom/inmobi/sdk/SdkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.aerserv.sdk.adapter.YahooInterstitialAdapter": "5327089ddc73043454351cf1dcbcf8f9e0e0454c090c29eff1225a20904e8ad4"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/aerserv/sdk/adapter/YahooInterstitialAdapter;->loadPartnerAd(Landroid/content/Context;Lorg/json/JSONObject;ZZ)V",
+              "Lcom/flurry/android/ads/FlurryAdInterstitial;->fetchAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "10.1.4": "4cfbf56e8edd08270efdc0d43ff1995fd65c0532fe9610b1e7ba92e590180442"
+      }
+    }
+  ]
+}

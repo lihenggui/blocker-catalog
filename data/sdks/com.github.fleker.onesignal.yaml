@@ -1,0 +1,43 @@
+id: com.github.fleker.onesignal
+name: OneSignal Android SDK
+category: push-notifications
+v2RuleId: 212
+sharedComponents:
+- com.onesignal.SyncJobService
+components:
+  com.onesignal.BootUpReceiver: null
+  com.onesignal.GcmBroadcastReceiver: null
+  com.onesignal.GcmIntentJobService: null
+  com.onesignal.GcmIntentService: null
+  com.onesignal.NotificationOpenedReceiver: null
+  com.onesignal.NotificationRestoreService: null
+  com.onesignal.PermissionsActivity: null
+  com.onesignal.RestoreJobService: null
+  com.onesignal.RestoreKickoffJobService: null
+  com.onesignal.SyncService: null
+  com.onesignal.UpgradeReceiver: null
+variants:
+  api-f178acd524:
+    sources:
+      com.github.onesignaliran:OneSignalIran:
+      - 3.10.1
+      com.github.yeksignal:YekSignal:
+      - 3.10.5
+    allOf:
+    - class:com.onesignal.OneSignal
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;)V
+    - route: explicit
+      entryPoint: method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;Lcom/onesignal/OneSignal$NotificationReceivedHandler;)V
+  standard:
+    sources:
+      com.github.fleker:onesignal:
+      - 1.0.0
+    allOf:
+    - class:com.onesignal.OneSignal
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/onesignal/OneSignal;->init(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/onesignal/OneSignal$NotificationOpenedHandler;)V

@@ -1,0 +1,26 @@
+id: com.scvngr.levelup.sdk.android.beacon
+name: LevelUp Beacon
+category: beacon
+website: http://developer.thelevelup.com
+i18n:
+  en:
+    description: Android SDK for LevelUp Beacon Scanning
+  zh-CN:
+    description: 用于 LevelUp 信标扫描的 Android SDK
+components:
+  com.scvngr.levelup.beacon.receiver.AppInitializeReceiver: null
+  com.scvngr.levelup.beacon.receiver.BatteryReceiver: null
+  com.scvngr.levelup.beacon.receiver.BluetoothReceiver: null
+  com.scvngr.levelup.beacon.receiver.BootReceiver: null
+  com.scvngr.levelup.beacon.service.BatteryService: null
+  com.scvngr.levelup.beacon.service.BeaconScanService: null
+variants:
+  standard:
+    sources:
+      com.scvngr:levelup-sdk-android-beacon:
+      - 2.11.4
+      - 2.11.5
+      - 2.6.0
+      - 2.8.1
+    allOf:
+    - class:com.scvngr.levelup.beacon.BeaconScanner

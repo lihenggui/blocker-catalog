@@ -1,0 +1,71 @@
+id: com.adobe.marketing.mobile.core
+name: Adobe Experience Platform Mobile SDK
+category: analytics
+icon: icon/adobe.svg
+website: https://developer.adobe.com/client-sdks/
+i18n:
+  en:
+    company: Adobe
+    description: Adobe Experience Platform Mobile Core SDK managing configuration, event hub dispatch,
+      and extension lifecycle.
+  zh-CN:
+    company: Adobe
+    description: Adobe Experience Platform 移动核心 SDK，负责统一管理配置拉取、事件总线分发与扩展生命周期。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.adobe.marketing.mobile.MobileCore
+additionalPackages:
+- com.adobe.marketing.mobile
+v2RuleId: 247
+components:
+  com.adobe.marketing.mobile.ExtensionDiscoveryService: null
+variants:
+  initialize:
+    sources:
+      com.adobe.marketing.mobile:core:
+      - 3.10.0
+      - 3.11.0
+      - 3.3.0
+      - 3.3.1
+      - 3.4.0
+      - 3.4.1
+      - 3.5.0
+      - 3.6.0
+      - 3.7.0
+      - 3.7.1
+      - 3.8.0
+      - 3.9.0
+    allOf:
+    - class:com.adobe.marketing.mobile.MobileCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/MobileCore;->initialize(Landroid/app/Application;Lcom/adobe/marketing/mobile/InitOptions;Lcom/adobe/marketing/mobile/AdobeCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/MobileCore;->initialize(Landroid/app/Application;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/MobileCore;->initialize(Landroid/app/Application;Ljava/lang/String;Lcom/adobe/marketing/mobile/AdobeCallback;)V
+  register-extensions:
+    sources:
+      com.adobe.marketing.mobile:core:
+      - 3.0.0
+      - 3.0.1
+      - 3.0.2
+      - 3.1.0
+      - 3.1.1
+      - 3.1.2
+      - 3.2.0
+    allOf:
+    - class:com.adobe.marketing.mobile.MobileCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/MobileCore;->registerExtensions(Ljava/util/List;Lcom/adobe/marketing/mobile/AdobeCallback;)V
+  standard:
+    sources:
+      com.adobe.marketing.mobile:core:
+      - 2.6.4
+    allOf:
+    - class:com.adobe.marketing.mobile.MobileCore
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/adobe/marketing/mobile/MobileCore;->start(Lcom/adobe/marketing/mobile/AdobeCallback;)V

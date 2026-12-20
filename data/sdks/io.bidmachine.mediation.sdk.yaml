@@ -1,0 +1,29 @@
+id: io.bidmachine.mediation.sdk
+name: BidMachine Mediation SDK
+category: advertising-mediation
+icon: icon/bidmachine.svg
+website: https://bidmachine.io
+i18n:
+  en:
+    company: BidMachine
+    description: BidMachine Mediation SDK for orchestrating in-app bidding and waterfall ad auctions on
+      Android.
+  zh-CN:
+    company: BidMachine
+    description: BidMachine 聚合广告 SDK，用于在 Android 应用中调度应用内竞价与瀑布流广告竞拍。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidmachine.mediation.core.mediationad.BannerMediationAdView
+variants:
+  standard:
+    sources:
+      io.bidmachine.mediation:sdk:
+      - 1.0.0
+    allOf:
+    - class:io.bidmachine.mediation.core.MediationManager
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/bidmachine/mediation/core/MediationManager;->initialize(Landroid/app/Activity;)V
+    - route: explicit
+      entryPoint: method:Lio/bidmachine/mediation/core/MediationManager;->initialize(Landroid/app/Activity;Lio/bidmachine/mediation/core/InitializeListener;)V

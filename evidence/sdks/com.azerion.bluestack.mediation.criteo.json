@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.azerion:bluestack-mediation-criteo",
+      "namespace": "com.madvertise.mediation.criteo",
+      "declarations": [
+        "class:com.madvertise.mediation.criteo.BluestackCriteoInit",
+        "constructor:Lcom/madvertise/mediation/criteo/BluestackCriteoInit;-><init>(Ljava/lang/String;Landroid/content/Context;Lorg/json/JSONArray;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.madvertise.mediation.criteo.BluestackBiddingHBCriteo": "991b6e880e88bf0014faba6268f96c189e549ec1e9f8bf1f45a4594e817678b2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/madvertise/mediation/criteo/BluestackBiddingHBCriteo;->interstitialBuildCriteo(Lcom/criteo/publisher/Bid;Lcom/mngads/listener/CriteoInterstitialListener;)V",
+              "Lcom/criteo/publisher/CriteoInterstitial;->loadAd(Lcom/criteo/publisher/Bid;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.6.4": "2e952829be9ebd74f506979049da2075d87e33fcf35200f58ea1b6c8288ffe26"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:pangle-mediation",
+      "namespace": "com.consoliads.mediation.pangle",
+      "declarations": [
+        "class:com.consoliads.mediation.pangle.CAPangle",
+        "instance:Lcom/consoliads/mediation/pangle/CAPangle;->initialize(Landroid/app/Activity;Ljava/lang/String;ZLcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.pangle.CAPangleBannerAd": "71d804a8529fb4235b8a9d4dcbfcbc6e9ad45fb2fbba73734d280ac7593c1af2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/pangle/CAPangleBannerAd;->loadBanner(Landroid/app/Activity;Lcom/consoliads/mediation/bannerads/CAMediatedBannerView;Lcom/consoliads/mediation/constants/BannerSize;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadBannerExpressAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$NativeExpressAdListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.6.0.4_v13_1.1": "30b3479b7fc416742acc8f5cf88da3f2097ba5b22276016bddec9fee2324c179"
+      }
+    }
+  ]
+}

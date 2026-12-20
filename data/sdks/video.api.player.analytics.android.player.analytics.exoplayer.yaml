@@ -1,0 +1,20 @@
+id: video.api.player.analytics.android.player.analytics.exoplayer
+name: api.video ExoPlayer Analytics
+category: analytics
+website: https://api.video
+i18n:
+  en:
+    description: Android ExoPlayer analytics library for api.video service.
+  zh-CN:
+    description: 面向 api.video 服务的 Android ExoPlayer 统计分析库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:video.api.player.analytics.exoplayer.ApiVideoExoPlayerAnalyticsListener
+variants:
+  standard:
+    sources:
+      video.api.player.analytics:android-player-analytics-exoplayer:
+      - 3.0.0
+    allOf:
+    - class:video.api.player.analytics.exoplayer.ApiVideoExoPlayerAnalyticsListener

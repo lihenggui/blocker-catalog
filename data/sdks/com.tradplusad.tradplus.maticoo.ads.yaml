@@ -1,0 +1,31 @@
+id: com.tradplusad.tradplus.maticoo.ads
+name: TradPlus Maticoo Ads Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with Maticoo.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 Maticoo。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.maticoo.MaticooBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.maticoo.MaticooInterstitialVideo
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-maticoo_ads:
+      - 55.8.6.10.1
+      com.tradplusad:tradplus-zmaticoo:
+      - 55.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.maticoo.MaticooInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/maticoo/MaticooInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

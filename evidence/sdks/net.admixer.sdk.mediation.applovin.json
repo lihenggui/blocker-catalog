@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "net.admixer.sdk.mediation:applovin",
+      "namespace": "net.admixer.sdk.mediatedviews",
+      "declarations": [
+        "class:net.admixer.sdk.mediatedviews.AppLovinRewardedAd"
+      ],
+      "behavior": {
+        "classes": {
+          "net.admixer.sdk.mediatedviews.AppLovinBannerAdView": "8f6d94090511c7b5b789fdc1d1afc2e2dfe283183b450ee3f09c14c112f526a8",
+          "net.admixer.sdk.mediatedviews.AppLovinInterstitialAd": "037e6f1d8d329fa30c8d382be27d32935df53c6f9206577d09910e67147771c2",
+          "net.admixer.sdk.mediatedviews.AppLovinRewardedAd": "27607cac5b190e9e2306b6b04a2ee4dcb01a7909c12a7bfe0b5a26225770c7f2"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lnet/admixer/sdk/mediatedviews/AppLovinBannerAdView;->requestAd(Lnet/admixer/sdk/MediatedBannerAdViewController;Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;IILnet/admixer/sdk/TargetingParameters;Ljava/util/HashMap;)Landroid/view/View;",
+              "Lcom/applovin/mediation/ads/MaxAdView;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lnet/admixer/sdk/mediatedviews/AppLovinInterstitialAd;->requestAd(Lnet/admixer/sdk/MediatedInterstitialAdViewController;Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lnet/admixer/sdk/TargetingParameters;Ljava/util/HashMap;)V",
+              "Lcom/applovin/mediation/ads/MaxInterstitialAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lnet/admixer/sdk/mediatedviews/AppLovinRewardedAd;->requestAd(Lnet/admixer/sdk/MediatedRewardedAdViewController;Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lnet/admixer/sdk/TargetingParameters;Ljava/util/HashMap;)V",
+              "Lcom/applovin/mediation/ads/MaxRewardedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.4.6.3": "52128789653cad4d8c4f740853199d859ceae5dc07f185b1c81d98884ab17592"
+      }
+    }
+  ]
+}

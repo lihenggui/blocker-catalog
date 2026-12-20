@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.chartboost:helium-vungle",
+      "namespace": "com.chartboost.heliumsdk.vungleadapter",
+      "declarations": [
+        "class:com.chartboost.heliumsdk.vungleadapter.VungleAdapter",
+        "instance:Lcom/chartboost/heliumsdk/vungleadapter/VungleAdapter;->setUp(Landroid/content/Context;Ljava/util/HashMap;Lcom/chartboost/heliumsdk/proxies/BasePartnerProxy$PartnerAdapterInitListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.chartboost.heliumsdk.vungleadapter.VungleAdapter": "0ffd0cba921ed7c3dedf25e9f692ac7081af1fd3900077e358b27bd39a79b7ef"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/chartboost/heliumsdk/vungleadapter/VungleAdapter;->load(Landroid/content/Context;ILcom/chartboost/heliumsdk/domain/Bid;Lcom/chartboost/heliumsdk/proxies/BasePartnerProxy$PartnerAdapterAdListener;)V",
+              "Lcom/vungle/warren/Vungle;->loadAd(Ljava/lang/String;Ljava/lang/String;Lcom/vungle/warren/AdConfig;Lcom/vungle/warren/LoadAdCallback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.8.0.0": "55040a4078ea0e7ee7df34995107c73fb3d55b0974eae172d40002501dd2d617"
+      }
+    }
+  ]
+}

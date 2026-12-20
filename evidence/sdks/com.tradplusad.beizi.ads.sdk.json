@@ -1,0 +1,363 @@
+{
+  "groups": [
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_ad_sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
+        "3.4.20.20": "f3397284e510ccdcc13fbd480d86d7fdabcd7890826e33ea37a0a903f90d9f2d",
+        "3.4.20.32": "349825ffa4e05cd6e4ac01bebcfd91194aeab512f9f76bf54e2a7a583daf16cf",
+        "3.4.20.35": "f71de42f4925d08205bfcd9fe26edebd078f65a8a6138aa1de16e9e0878e28fb"
+      },
+      "behaviorByVersion": {
+        "3.4.20.20": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "d0f0c753c5dd99ad39b50045762aee21dd4ae43d7fef44a522d0e9f54b142468"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.4.20.32": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "669f8f8cf50fa08fe6c5c120560cc997067ef69540c8c7f1915d8cb9bd334fa9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.4.20.35": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "1afedb0912ef807d1f14b3ab537bf03b3067ef305b0bf8169e73093a5b01c732"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_ad_sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
+        "3.5.0.22": "6372535ca946ef57ee8201bdbab739f48ba7bb2745c81390e2594e7ea950a961",
+        "3.5.0.33": "e2fc7270c8d7422505b94b487ee6600bfaf9d171a9e39e40eb9b49045615f05b"
+      },
+      "behaviorByVersion": {
+        "3.5.0.22": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "0234eb7ea62cd5a77d238b0622e014215188caa282f682259d58b1982358a840"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.5.0.33": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "7dc761a4725321747419499f7c708059826c7ceef6bffde8b0ac600a3ffec3ab"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "cn.jiguang.sdk.ad.third:beizi_ad_sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiRewardVideoActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.AdWebView": "6c6a31dbe8de3e64e9353ae1f0feef7dce1384e0bfa2f1bb0ae18f32b351e347"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+              "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.5.0.43": "f6f3da6b827544e07e96c1812e743802a8f107582e364eab8b94a1ffa8a40f2c"
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-ads-sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
+        "3.4.20.15": "7ddf22c608d575d14bc594e8916526f98f8b1d101a63ea3e71127656b1fc9c5b",
+        "3.4.20.23": "1d932e377af8c0c3625f8f55257178aa58b21b59b508defe84a6a56261d0c735",
+        "3.4.20.34": "82ecf00629d0f0b20eb66521ad3899e5d64165d7729b428c42df1c48439d13e6",
+        "3.4.20.37": "fd077453738255e917f442cc17f1f399599d70f30484d353ea9c702d932882ff"
+      },
+      "behaviorByVersion": {
+        "3.4.20.15": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "2a811db5b271107ccd115db770de81607b0cb73c3e422eddab9e340c08ed7cd0"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.4.20.23": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "86a92873f2548cf04aee06498afc52c628ef8d5eb59f46dd6c7c45cd36a761fc"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.4.20.34": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "1afedb0912ef807d1f14b3ab537bf03b3067ef305b0bf8169e73093a5b01c732"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.4.20.37": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "1afedb0912ef807d1f14b3ab537bf03b3067ef305b0bf8169e73093a5b01c732"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-ads-sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "versions": {
+        "3.5.0.31": "7c0a88d8a1229cffc972789220c5af035eabdb189c5ed55c01012aa6bc859408",
+        "3.5.0.5": "163fc6d4b0646c79ae256f3d9b01c60fcd93525588da17efec93eea6f3db89bf",
+        "3.5.0.9": "bc9a363e40493324703d553ff3c631a86f9f0dfbe8b7eaff6237d2356bf88231"
+      },
+      "behaviorByVersion": {
+        "3.5.0.31": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "7dc761a4725321747419499f7c708059826c7ceef6bffde8b0ac600a3ffec3ab"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.5.0.5": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "423fb5350b354d60b68af4d237b977734246c8e45c01fc29606df1f5cdd9d932"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        },
+        "3.5.0.9": {
+          "classes": {
+            "com.beizi.ad.internal.view.AdWebView": "a7a67c2b622f8d54ab257f771436c027da47703d51ad729d5d1c4d1c78901db6"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+                "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-ads-sdk",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiDownloadDialogActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiInterstitialActivity",
+        "component:activity:com.beizi.ad.internal.activity.BeiZiRewardVideoActivity",
+        "component:activity:com.beizi.ad.internal.activity.DownloadAppInfoActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.AdWebView": "6c6a31dbe8de3e64e9353ae1f0feef7dce1384e0bfa2f1bb0ae18f32b351e347"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+              "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.5.0.43": "f6f3da6b827544e07e96c1812e743802a8f107582e364eab8b94a1ffa8a40f2c"
+      }
+    },
+    {
+      "module": "com.tradplusad:beizi-ads",
+      "namespace": "com.beizi.ad",
+      "declarations": [
+        "class:com.beizi.ad.BeiZi",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;)V",
+        "method:Lcom/beizi/ad/BeiZi;->init(Landroid/content/Context;Ljava/lang/String;Lcom/beizi/ad/BeiZiAdSdkController;)V",
+        "method:Lcom/beizi/ad/BeiZi;->initWithDomain(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:activity:com.beizi.ad.AdActivity",
+        "component:service:com.beizi.ad.DownloadService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.beizi.ad.internal.view.AdWebView": "2a811db5b271107ccd115db770de81607b0cb73c3e422eddab9e340c08ed7cd0"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/beizi/ad/internal/view/AdWebView;->loadAdBy(I)Z",
+              "Lcom/beizi/ad/internal/view/AdWebView;->loadAdAt(I)Z"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.4.20.15": "7ddf22c608d575d14bc594e8916526f98f8b1d101a63ea3e71127656b1fc9c5b"
+      }
+    }
+  ]
+}

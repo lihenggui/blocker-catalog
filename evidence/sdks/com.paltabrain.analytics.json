@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "com.paltabrain:analytics",
+      "namespace": "com.paltabrain",
+      "declarations": [
+        "class:com.paltabrain.PaltaAnalytics",
+        "instance:Lcom/paltabrain/PaltaAnalytics;->initialize(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.paltabrain.PaltaAnalytics": "38bce591e1dbf1dfa603ece50bad92626f8a1ab0169769964155ce370683c7eb"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/paltabrain/PaltaAnalytics;->setUserProperties(Lorg/json/JSONObject;Z)V",
+              "Lcom/amplitude/api/AmplitudeClient;->setUserProperties(Lorg/json/JSONObject;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/paltabrain/PaltaAnalytics;->logRevenueV2(Lcom/amplitude/api/Revenue;)V",
+              "Lcom/amplitude/api/AmplitudeClient;->logRevenueV2(Lcom/amplitude/api/Revenue;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.2": "e196265f505f6dc594df082d55bd5037bac031973aa3b3071c45b1e809b4f1ba"
+      }
+    }
+  ]
+}

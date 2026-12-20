@@ -1,0 +1,24 @@
+id: com.rudderstack.android.integration.intercom
+name: RudderStack Intercom Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-intercom-android
+i18n:
+  en:
+    description: RudderStack's Native SDK Integration support for Intercom.
+  zh-CN:
+    description: RudderStack 对 Intercom 原生 SDK 的集成支持。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.rudderlabs.android.integration.intercom.IntercomIntegrationFactory
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderlabs.android.integration.intercom.IntercomIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:intercom:
+      - 0.1.1
+    allOf:
+    - class:com.rudderlabs.android.integration.intercom.IntercomIntegrationFactory

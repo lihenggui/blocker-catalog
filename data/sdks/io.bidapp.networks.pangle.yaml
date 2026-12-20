@@ -1,0 +1,31 @@
+id: io.bidapp.networks.pangle
+name: Pangle
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Pangle adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: 用于 Bidapp 聚合的 Pangle 广告适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.pangle.BIDPangleBanner$Companion
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.pangle.BIDPangleInterstitial$Companion
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.pangle.BIDPangleRewarded$Companion
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:pangle:
+      - 2.3.5
+    allOf:
+    - class:io.bidapp.networks.pangle.BIDPangleSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/pangle/BIDPangleSDK;->initializeSDK(Landroid/content/Context;)V

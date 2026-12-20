@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin.destinations:adjust",
+      "namespace": "com.segment.analytics.kotlin.destinations.adjust",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.destinations.adjust.AdjustDestination",
+        "instance:Lcom/segment/analytics/kotlin/destinations/adjust/AdjustDestination;->update(Lcom/segment/analytics/kotlin/core/Settings;Lcom/segment/analytics/kotlin/core/platform/Plugin$UpdateType;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.destinations.adjust.AdjustDestination": "e9305b1ddc54e2cbbef7f59281246e43e64a48d8115373853b000d0ec930f4e4"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/segment/analytics/kotlin/destinations/adjust/AdjustDestination;->track(Lcom/segment/analytics/kotlin/core/TrackEvent;)Lcom/segment/analytics/kotlin/core/BaseEvent;",
+              "Lcom/adjust/sdk/Adjust;->trackEvent(Lcom/adjust/sdk/AdjustEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.4": "ba4fc6126c6e1faa8b0312dbe6b846fa05309ef6dad1757e911b1d5073e43515"
+      }
+    }
+  ]
+}

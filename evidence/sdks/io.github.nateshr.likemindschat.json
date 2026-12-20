@@ -1,0 +1,241 @@
+{
+  "groups": [
+    {
+      "module": "io.github.NateshR:likeminds-chat-v1-android",
+      "namespace": "com.likeminds.likemindschat",
+      "declarations": [
+        "class:com.likeminds.likemindschat.LikeMinds",
+        "instance:Lcom/likeminds/likemindschat/LikeMinds;->initiateLikeMinds(Lcom/likeminds/likemindschat/InitiateLikeMindsExtra;)V"
+      ],
+      "components": [
+        "component:activity:com.likeminds.likemindschat.chatroom.detail.view.CollabcardDetailActivity",
+        "component:activity:com.likeminds.likemindschat.chatroom.detail.view.PollResultsActivity",
+        "component:activity:com.likeminds.likemindschat.chatroom.detail.view.ViewParticipantsActivity",
+        "component:activity:com.likeminds.likemindschat.chatroom.explore.view.CollabcardExploreActivity",
+        "component:activity:com.likeminds.likemindschat.editprofile.view.EditMemberProfileActivity",
+        "component:activity:com.likeminds.likemindschat.editprofile.view.SelectOptionsActivity",
+        "component:activity:com.likeminds.likemindschat.media.view.MediaActivity",
+        "component:activity:com.likeminds.likemindschat.media.view.MediaPickerActivity",
+        "component:activity:com.likeminds.likemindschat.moderation.view.MembersModerationActivity",
+        "component:activity:com.likeminds.likemindschat.moderation.view.ReportActivity",
+        "component:activity:com.likeminds.likemindschat.onboardingflow.view.OnBoardingActivity",
+        "component:activity:com.likeminds.likemindschat.profile.view.ProfileActivity",
+        "component:activity:com.likeminds.likemindschat.search.view.SearchActivity",
+        "component:receiver:com.likeminds.likemindschat.utils.notification.NotificationActionBroadcastReceiver",
+        "component:service:com.likeminds.likemindschat.media.util.MediaAudioForegroundService"
+      ],
+      "behavior": {
+        "classes": {
+          "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+              "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.12.4": "076064945e07499b0265e1d8daa7ebf3c9c3171894a0fe71d73f62ec251f5db0",
+        "1.12.5": "f260c14ed367453c6e867f80f07d4313189eabfc0c7d5a41bd0d64e0d94f937f"
+      }
+    },
+    {
+      "module": "io.github.NateshR:likemindschat",
+      "namespace": "com.likeminds.likemindschat",
+      "declarations": [
+        "class:com.likeminds.likemindschat.LikeMinds",
+        "instance:Lcom/likeminds/likemindschat/LikeMinds;->initiateLikeMinds(Lcom/likeminds/likemindschat/InitiateLikeMindsExtra;)V"
+      ],
+      "components": [
+        "component:activity:com.likeminds.likemindschat.chatroom.detail.view.CollabcardDetailActivity",
+        "component:activity:com.likeminds.likemindschat.chatroom.detail.view.PollResultsActivity",
+        "component:activity:com.likeminds.likemindschat.chatroom.detail.view.ViewParticipantsActivity",
+        "component:activity:com.likeminds.likemindschat.chatroom.explore.view.CollabcardExploreActivity",
+        "component:activity:com.likeminds.likemindschat.editprofile.view.EditMemberProfileActivity",
+        "component:activity:com.likeminds.likemindschat.editprofile.view.SelectOptionsActivity",
+        "component:activity:com.likeminds.likemindschat.media.view.MediaActivity",
+        "component:activity:com.likeminds.likemindschat.media.view.MediaPickerActivity",
+        "component:activity:com.likeminds.likemindschat.moderation.view.MembersModerationActivity",
+        "component:activity:com.likeminds.likemindschat.moderation.view.ReportActivity",
+        "component:activity:com.likeminds.likemindschat.onboardingflow.view.OnBoardingActivity",
+        "component:activity:com.likeminds.likemindschat.profile.view.ProfileActivity",
+        "component:activity:com.likeminds.likemindschat.search.view.SearchActivity",
+        "component:receiver:com.likeminds.likemindschat.utils.notification.NotificationActionBroadcastReceiver",
+        "component:service:com.likeminds.likemindschat.media.util.MediaAudioForegroundService"
+      ],
+      "versions": {
+        "0.0.5": "5e4b505f56b019d65e63a68e56aae9fd2e168f234da6a2693fedcf8a7798fca5",
+        "1.12.4": "f0f00c0d804248d54c8df769a68210d11da5f54c9187156434aa2bc06a69d743",
+        "1.12.5": "0b129ffd43a6d69e7c64361891da51774935ac2f99ce13189b13e9b0ede110fa",
+        "1.13.0": "3d82b544565bc00f4fb6528d4b1037fce63a9e720264620bb5d59f39b8207db0",
+        "1.13.1": "51f060760d41f9745b198cb5d4fb6803f7d5202bdb3a687197b6e3192baf1ae2",
+        "1.14.0": "5e4b505f56b019d65e63a68e56aae9fd2e168f234da6a2693fedcf8a7798fca5",
+        "1.15.0": "2d83c41ffdb1bd2fd380333a590a9c55bb5b58fbb2a17fd95e6cfa99bdeac901",
+        "1.16.0": "67b3cb033c037493e37d6ffeb3793a83f683c16e54901e7b7a29b668fbb624d5",
+        "1.17.0": "e598688ec44d61e436ef77fd2847552428a9a6e31efe1c700db6e5e49351b120",
+        "1.17.1": "c295b58840c4b6ca87a13019d83a0edba8aec8b266964240e44ee67d89f52f1d",
+        "1.17.2": "3a8f3fc9a68ea799c06eefc6ad9fe350a12986835a7004e19f49a2c2f38e26f0"
+      },
+      "behaviorByVersion": {
+        "0.0.5": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.12.4": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.12.5": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.13.0": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.13.1": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.14.0": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.15.0": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.16.0": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "c68f662418a6245fc7c790ae25b9d665ebf7833a2de1c77e23abc2cfc317c8cf"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.17.0": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "2584b4883060a319569a2331eb58786f347940ec0f6932b71016faff1a235213"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.17.1": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "2584b4883060a319569a2331eb58786f347940ec0f6932b71016faff1a235213"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "1.17.2": {
+          "classes": {
+            "com.likeminds.likemindschat.editprofile.viewmodel.EditMemberProfileViewModel": "2584b4883060a319569a2331eb58786f347940ec0f6932b71016faff1a235213"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/likeminds/likemindschat/editprofile/viewmodel/EditMemberProfileViewModel;->sendEditProfileEvent(Lcom/likeminds/likemindschat/editprofile/model/EditMemberProfileExtras;)V",
+                "Lcom/collabmates/sdk/LMAnalytics$Companion;->track(Ljava/lang/String;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

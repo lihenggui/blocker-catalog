@@ -1,0 +1,28 @@
+id: com.startapp.ironsource.mediation
+name: Start.io IronSource Mediation
+category: ad-mediation
+icon: icon/start-io.svg
+website: https://support.start.io
+i18n:
+  en:
+    company: Start.io
+    description: Start.io Custom Adapter for IronSource
+  zh-CN:
+    company: Start.io
+    description: 用于 IronSource 的 Start.io 自定义适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.custom.startapp.StartAppCustomInterstitial
+variants:
+  standard:
+    sources:
+      com.startapp:ironsource-mediation:
+      - 2.0.4
+      com.startapp:unity-ads-mediation:
+      - 2.0.4
+    allOf:
+    - class:com.ironsource.adapters.custom.startapp.StartAppCustomBanner
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/custom/startapp/StartAppCustomAdapter;->init(Lcom/ironsource/mediationsdk/adunit/adapter/utility/AdData;Landroid/content/Context;Lcom/ironsource/mediationsdk/adunit/adapter/listener/NetworkInitializationListener;)V

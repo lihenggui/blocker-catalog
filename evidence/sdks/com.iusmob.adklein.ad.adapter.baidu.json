@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "module": "com.iusmob.adklein.ad.adapter:baidu",
+      "namespace": "com.iusmob.adklein.baidu.adapter",
+      "declarations": [
+        "class:com.iusmob.adklein.baidu.adapter.AggrBdSdk",
+        "method:Lcom/iusmob/adklein/baidu/adapter/AggrBdSdk;->init(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.iusmob.adklein.baidu.adapter.feed.BdAggrNativeAd": "9eb0625460ac315033c5ad6de75bf85ffc28fa57968c1d3c8711f1a81b36aabe",
+          "com.iusmob.adklein.baidu.adapter.interstitial.BdAggrInterstitial": "26d7f1daf7cb9203a45f67c90d0c00584cc89a8698ff696e9338ee2fb0cb4b13"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/baidu/adapter/feed/BdAggrNativeAd;->load()V",
+              "Lcom/baidu/mobad/feeds/BaiduNativeManager;->loadFeedAd(Lcom/baidu/mobad/feeds/RequestParameters;Lcom/baidu/mobad/feeds/BaiduNativeManager$FeedAdListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/iusmob/adklein/baidu/adapter/interstitial/BdAggrInterstitial;->load()V",
+              "Lcom/baidu/mobads/InterstitialAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.1.0": "4f809671239159427a055c9e5465d91f374387e84a04ea80fa8c6b18e0e6d3af",
+        "2.1.1": "8387c57e6cfd6e728af92e618b40edda1a7f4944739d6d4a2130ca0f7e66aea4"
+      }
+    }
+  ]
+}

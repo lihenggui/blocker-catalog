@@ -1,0 +1,61 @@
+id: io.channel.plugin.android
+name: Channel Android Plugin
+category: messaging
+website: https://channel.io
+i18n:
+  en:
+    description: Official Channel.io Android SDK for integrating chat, customer support, and push notifications
+      into your app easily and quickly.
+  zh-CN:
+    description: 官方 Channel.io Android SDK，用于在应用中快速便捷地集成聊天、客服支持与推送通知功能
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.zoyi.channel.plugin.android.action.EventAction
+components:
+  com.zoyi.channel.plugin.android.activity.chat.ChatActivity: null
+  com.zoyi.channel.plugin.android.activity.download.DownloadActivity: null
+  com.zoyi.channel.plugin.android.activity.language_selector.LanguageSelectorActivity: null
+  com.zoyi.channel.plugin.android.activity.photo_picker.PhotoPickerActivity: null
+  com.zoyi.channel.plugin.android.activity.video.VideoViewerActivity: null
+  com.zoyi.channel.plugin.android.activity.video.YouTubeFullscreenActivity: null
+  com.zoyi.channel.plugin.android.activity.webview.ChWebViewActivity: null
+  com.zoyi.channel.plugin.android.global.ChannelFileProvider: null
+  com.zoyi.channel.plugin.android.push.ChannelBroadcastReceiver: null
+  com.zoyi.channel.plugin.android.push.TransparentNotificationTrampolineActivity31: null
+variants:
+  standard:
+    sources:
+      io.channel:plugin-android:
+      - 12.11.0
+      - 13.1.1
+      - 13.1.2
+      - 13.1.3
+      - 13.2.0
+      - 13.2.1
+      - 13.2.2
+      - 13.2.3
+      - 13.3.0
+      - 13.3.1
+      - 13.3.2
+      - 13.3.3
+      - 13.3.4
+      - 13.4.0
+      - 13.4.1
+      - 13.5.0
+      - 13.5.1
+      - 13.5.2
+      - 13.5.3
+      - 13.5.4
+      - 13.5.5
+    allOf:
+    - class:com.zoyi.channel.plugin.android.ChannelIO
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->boot(Lcom/zoyi/channel/plugin/android/open/config/BootConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->boot(Lcom/zoyi/channel/plugin/android/open/config/BootConfig;Lcom/zoyi/channel/plugin/android/open/callback/BootCallback;)V
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->initialize(Landroid/app/Application;)V
+    - route: explicit
+      entryPoint: method:Lcom/zoyi/channel/plugin/android/ChannelIO;->initialize(Landroid/app/Application;Z)V

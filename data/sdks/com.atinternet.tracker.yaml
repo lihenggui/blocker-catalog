@@ -1,0 +1,25 @@
+id: com.atinternet.tracker
+name: AT Internet Tracker
+category: analytics
+website: https://github.com/at-internet/atinternet-android-sdk
+i18n:
+  en:
+    description: ATInternet Mobile Analytics Solutions for Android.
+  zh-CN:
+    description: 面向 Android 的 ATInternet 移动分析解决方案。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.atinternet.tracker.avinsights.Media
+variants:
+  standard:
+    sources:
+      com.atinternet:Tracker:
+      - 2.21.3
+    allOf:
+    - class:com.atinternet.tracker.Hit
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/atinternet/tracker/ATInternet;->getTracker(Landroid/content/Context;Ljava/lang/String;)Lcom/atinternet/tracker/Tracker;
+    - route: explicit
+      entryPoint: instance:Lcom/atinternet/tracker/ATInternet;->getTracker(Landroid/content/Context;Ljava/lang/String;Ljava/util/HashMap;)Lcom/atinternet/tracker/Tracker;

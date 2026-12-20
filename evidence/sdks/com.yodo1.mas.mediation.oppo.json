@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:oppo",
+      "namespace": "com.yodo1.mas.mediation.oppo",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.oppo.Yodo1MasOppoAdapter",
+        "instance:Lcom/yodo1/mas/mediation/oppo/Yodo1MasOppoAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.oppo.Yodo1MasOppoInterstitialAdapter": "6b8f760697930b8d2a9e3de67e81ee568670feb72145b9a1861d8c31a22826ca",
+          "com.yodo1.mas.mediation.oppo.Yodo1MasOppoRewardAdapter": "6a82b6957496e4ade5182d7b5fdef5d6cf58c089bce323f436af2ea7e35e1e22"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/oppo/Yodo1MasOppoInterstitialAdapter;->showInterstitialAdvertFromActivity(Landroid/app/Activity;)V",
+              "Lcom/heytap/msp/mobad/api/ad/InterstitialAd;->showAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/oppo/Yodo1MasOppoRewardAdapter;->showRewardAdvertFromActivity(Landroid/app/Activity;)V",
+              "Lcom/heytap/msp/mobad/api/ad/RewardVideoAd;->showAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "d3e77a282511c9d5b01dbd07d07db94551c86ca349bf36bffd48942d922ed9c9"
+      }
+    }
+  ]
+}

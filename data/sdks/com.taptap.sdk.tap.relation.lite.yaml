@@ -1,0 +1,45 @@
+id: com.taptap.sdk.tap.relation.lite
+name: TapTap Relation Lite
+category: social
+website: https://developer.taptap.cn/docs/sdk
+i18n:
+  en:
+    company: TapTap
+    description: TapTap SDK for Android - tap-relation-lite
+  zh-CN:
+    company: TapTap
+    description: TapTap Android SDK - tap-relation-lite 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.taptap.sdk.relation.lite.internal.track.InviteMessageSendSuccessEvent
+components:
+  com.taptap.sdk.relation.lite.internal.RelationDialogActivity: null
+  com.taptap.sdk.relation.lite.internal.ui.portrait.PortraitMessengerActivity: null
+variants:
+  standard:
+    sources:
+      com.taptap.sdk:tap-relation-lite:
+      - 4.10.1
+      - 4.10.2
+      - 4.10.3
+      - 4.10.3-beta.1
+      - 4.10.3-beta.2
+      - 4.10.3-beta.3
+      - 4.10.4
+      - 4.10.4-beta.2
+      - 4.10.5
+      - 4.10.6
+      - 4.10.7
+      - 4.10.7-alpha.1
+      - 4.10.7-beta.1
+      - 4.10.8
+      - 4.10.8-beta.1
+      - 4.10.9
+      - 4.11.0
+      - 4.11.0-beta.1
+      - 4.11.0-beta.2
+      - 4.11.0-beta.3
+      - 4.6.3
+    allOf:
+    - class:com.taptap.sdk.relation.lite.TapTapRelationLite

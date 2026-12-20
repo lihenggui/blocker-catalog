@@ -1,0 +1,26 @@
+id: com.growingio.android.gtouch
+name: GrowingIO Touch
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.growingio.android.sdk.gtouch.GTouchManager
+v2RuleId: 483
+components:
+  com.growingio.android.sdk.gtouch.PreviewDetailsActivity: null
+variants:
+  standard:
+    sources:
+      com.growingio.android:gtouch:
+      - 1.5.0
+      - 1.5.1
+      - 1.5.2
+      - 1.5.3
+      - 1.5.4
+      - 1.5.5
+      - 1.5.6
+    allOf:
+    - class:com.growingio.android.sdk.gtouch.GrowingTouch
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/growingio/android/sdk/gtouch/GrowingTouch;->startWithConfig(Landroid/content/Context;Lcom/growingio/android/sdk/gtouch/config/GTouchConfig;)V

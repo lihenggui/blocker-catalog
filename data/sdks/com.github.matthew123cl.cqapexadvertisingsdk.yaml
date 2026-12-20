@@ -1,0 +1,34 @@
+id: com.github.matthew123cl.cqapexadvertisingsdk
+name: Chinapex Apex Advertising SDK
+category: advertising
+website: https://github.com/Matthew123cl/ApexDataCollect-Android
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:com.chinapex.android.advertising.view.ApexPopupViewManage$2
+- kind: ad-serving
+  allOf:
+  - class:com.chinapex.android.advertising.view.ApexPopupViewManage
+- kind: behavior-analytics
+  allOf:
+  - class:com.chinapex.android.advertising.executor.runnable.PopupEvent
+components:
+  com.chinapex.android.advertising.activity.ApexWebView: null
+variants:
+  standard:
+    sources:
+      com.github.matthew123cl:ApexAdvertisingSdk:
+      - 1.0.0
+      com.github.matthew123cl:CQApexAdvertisingSdk:
+      - 1.0.0
+      - 1.0.1
+      - 1.0.2
+      - 1.0.2.1
+      - 1.0.2.2
+      - 1.0.2.4
+      - 1.0.3
+    allOf:
+    - class:com.chinapex.android.advertising.ApexAdvertising
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chinapex/android/advertising/ApexAdvertising;->init()V

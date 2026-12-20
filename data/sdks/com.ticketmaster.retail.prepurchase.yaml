@@ -1,0 +1,25 @@
+id: com.ticketmaster.retail.prepurchase
+name: Ticketmaster PrePurchase
+category: ticketing
+website: https://ignite.ticketmaster.com/docs/
+i18n:
+  en:
+    description: PrePurchaseAPI for Android
+  zh-CN:
+    description: 适用于 Android 的 PrePurchaseAPI
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.ticketmaster.prepurchase.unified.UnifiedJsInterface
+variants:
+  standard:
+    sources:
+      com.ticketmaster.retail:prepurchase:
+      - 3.3.14
+    allOf:
+    - class:com.ticketmaster.prepurchase.TMPrePurchase
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/ticketmaster/prepurchase/base/PrePurchaseBaseFragment;->onCreate(Landroid/os/Bundle;)V
+    - route: deferred
+      entryPoint: instance:Lcom/ticketmaster/prepurchase/base/PrePurchaseDeepLinkFragment;->onCreate(Landroid/os/Bundle;)V

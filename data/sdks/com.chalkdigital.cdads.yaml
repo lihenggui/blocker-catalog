@@ -1,0 +1,109 @@
+id: com.chalkdigital.cdads
+name: Chalk Digital Ads
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.chalkdigital.cdads.CDADBannerView
+- kind: ad-serving
+  allOf:
+  - class:com.chalkdigital.nativeads.CDAdAdAdapter
+additionalPackages:
+- com.chalkdigital.common
+- com.chalkdigital.interstitial.ads
+- com.chalkdigital.nativeads
+v2RuleId: 505
+components:
+  com.chalkdigital.ads.CDAdVideoPlayerActivity: null
+  com.chalkdigital.cdads.CDBootReceiver: null
+  com.chalkdigital.cdads.CDConnectivityChangeReceiver: null
+  com.chalkdigital.cdads.CDConnectivityService: null
+  com.chalkdigital.cdads.CDIPGeolocationService: null
+  com.chalkdigital.cdads.CDLocationManagerService: null
+  com.chalkdigital.cdads.CDPermissionActivity: null
+  com.chalkdigital.cdads.CDTrackingService: null
+  com.chalkdigital.common.CDAdBootReceiver: null
+  com.chalkdigital.common.CDAdBrowser: null
+  com.chalkdigital.common.CDAdConnectivityChangeReceiver: null
+  com.chalkdigital.common.CDAdConnectivityService: null
+  com.chalkdigital.common.CDAdIPGeolocationJobService: null
+  com.chalkdigital.common.CDAdIPGeolocationService: null
+  com.chalkdigital.common.CDAdLocationManagerJobService: null
+  com.chalkdigital.common.CDAdLocationManagerService: null
+  com.chalkdigital.common.CDAdPermissionActivity: null
+  com.chalkdigital.common.CDAdTrackingJobService: null
+  com.chalkdigital.common.CDTrackingService: null
+  com.chalkdigital.interstitial.ads.CDAdActivity: null
+  com.chalkdigital.interstitial.ads.MraidActivity: null
+  com.chalkdigital.interstitial.ads.SparkActivity: null
+variants:
+  api-04e29b7ca7:
+    sources:
+      com.chalkdigital:cdads:
+      - 2.1.8
+      - 2.1.9
+      - 2.2.0
+      - 2.2.1
+    allOf:
+    - class:com.chalkdigital.common.CDTrackingManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/ads/CDAds;->start()V
+    - route: explicit
+      entryPoint: method:Lcom/chalkdigital/ads/CDAds;->initialiseWithParams(Lcom/chalkdigital/ads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/ads/CDAds;
+    - route: explicit
+      entryPoint: method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;
+  api-44b792c2a4:
+    sources:
+      com.chalkdigital:cdads:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+    allOf:
+    - class:com.chalkdigital.cdads.CDDefines
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/cdads/CDAds;->start()V
+    - route: explicit
+      entryPoint: method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Activity;)Lcom/chalkdigital/cdads/CDAds;
+  api-d17035566d:
+    sources:
+      com.chalkdigital:cdads:
+      - 1.1.6
+      - 1.1.7
+    allOf:
+    - class:com.chalkdigital.cdads.CDDefines
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/cdads/CDAds;->start()V
+    - route: explicit
+      entryPoint: method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/app/Application;)Lcom/chalkdigital/cdads/CDAds;
+  api-f62c7e6d19:
+    sources:
+      com.chalkdigital:cdads:
+      - 2.1.0
+      - 2.1.2
+      - 2.1.3
+    allOf:
+    - class:com.chalkdigital.ads.CDAdView
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/chalkdigital/common/CDAdsUtils;->initialize(Landroid/content/Context;)Lcom/chalkdigital/ads/CDAdErrorCode;
+  api-f8fd58acfb:
+    sources:
+      com.chalkdigital:cdads:
+      - 1.0.6
+      - 1.0.7
+      - 1.0.8
+      - 1.0.9
+      - 1.1.0
+      - 1.1.1
+      - 1.1.3
+      - 1.1.4
+    allOf:
+    - class:com.chalkdigital.cdads.CDDefines
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/chalkdigital/cdads/CDAds;->start()V
+    - route: explicit
+      entryPoint: method:Lcom/chalkdigital/cdads/CDAds;->initialiseWithParams(Lcom/chalkdigital/cdads/CDAdsInitialisationParams;Landroid/content/Context;)Lcom/chalkdigital/cdads/CDAds;

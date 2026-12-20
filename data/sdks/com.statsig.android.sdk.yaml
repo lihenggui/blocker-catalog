@@ -1,0 +1,26 @@
+id: com.statsig.android.sdk
+name: Statsig
+category: feature-flags
+icon: icon/statsig.svg
+website: https://github.com/statsig-io/android-sdk
+i18n:
+  en:
+    company: Statsig
+    description: A SDK for integrating Statsig with Android Apps
+  zh-CN:
+    company: Statsig
+    description: 用于将 Statsig 集成到 Android 应用的 SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.statsig.androidsdk.Statsig
+variants:
+  standard:
+    sources:
+      com.statsig:android-sdk:
+      - 4.41.0
+    allOf:
+    - class:com.statsig.androidsdk.Statsig
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/statsig/androidsdk/StatsigClient;->initialize(Landroid/app/Application;Ljava/lang/String;Lcom/statsig/androidsdk/StatsigUser;Lcom/statsig/androidsdk/StatsigOptions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

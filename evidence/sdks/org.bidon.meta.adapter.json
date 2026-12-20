@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:meta-adapter",
+      "namespace": "org.bidon.meta",
+      "declarations": [
+        "class:org.bidon.meta.MetaAudienceAdapter",
+        "instance:Lorg/bidon/meta/MetaAudienceAdapter;->init(Landroid/content/Context;Lorg/bidon/meta/impl/MetaParams;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.meta.impl.MetaBannerImpl": "f8324e41a93ccb24a97bd15711e14c2fad2706941902fabd1b4568d4c9b6d910"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/meta/impl/MetaBannerImpl;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/meta/impl/MetaBannerImpl;->load$lambda$2(Lorg/bidon/meta/impl/MetaBannerAuctionParams;Lorg/bidon/meta/impl/MetaBannerImpl;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "6.22.0.0": "f511778b1171060c0261e0621a4b5889f2ec1626bec147822a89b2e222abadf7"
+      }
+    }
+  ]
+}

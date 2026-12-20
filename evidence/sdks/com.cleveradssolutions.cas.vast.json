@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "module": "com.cleveradssolutions:cas-vast",
+      "namespace": "com.cleversolutions.ads.android.vastplayer",
+      "declarations": [
+        "class:com.cleversolutions.ads.android.vastplayer.VASTPlayerView",
+        "instance:Lcom/cleversolutions/ads/android/vastplayer/VASTProvider;->initMain()V"
+      ],
+      "components": [
+        "component:activity:com.cleversolutions.ads.android.vastplayer.AdPlayerActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cleversolutions.ads.android.vastplayer.InterstitialBridge": "4823edaed96b7f6cd24e7bcbef7d69d01e4ee885751244bb13f2f222919924d7",
+          "com.cleversolutions.ads.android.vastplayer.OwnFactoryAgent": "a540be03e86b3c8e6e33786e0fb7a7d745db9db72aa662d9143ccd7b9562f43b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/cleversolutions/ads/android/vastplayer/OwnFactoryAgent;->showAd()V",
+              "Lcom/cleversolutions/ads/mediation/MediationBridge;->showAd()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/cleversolutions/ads/android/vastplayer/InterstitialBridge;->invoke()V",
+              "Lcom/google/ads/interactivemedia/v3/api/AdsLoader;->requestAds(Lcom/google/ads/interactivemedia/v3/api/AdsRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.3.0": "8785ed516ec61b4d6683ef3c1a11384cc45912539b5a7b9647c894c7f5a6dab1"
+      }
+    }
+  ]
+}

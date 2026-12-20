@@ -1,0 +1,21 @@
+id: io.github.wsapm.apm
+name: WS APM
+category: analytics
+website: https://apm.wangsu.com
+i18n:
+  en:
+    company: Wangsu
+    description: Wangsu Technology Application Performance Monitoring (APM) SDK for Android.
+  zh-CN:
+    company: 网宿科技
+    description: 网宿科技 Android 应用性能监控（APM）SDK。
+variants:
+  standard:
+    sources:
+      io.github.wsapm:apm:
+      - 2.4.1
+    allOf:
+    - class:com.wangsu.apm.core.WsApm
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/wangsu/apm/core/WsCub;->start(Landroid/content/Context;Lcom/wangsu/apm/core/Cubable;)V

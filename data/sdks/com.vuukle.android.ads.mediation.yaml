@@ -1,0 +1,31 @@
+id: com.vuukle.android.ads.mediation
+name: Vuukle Ads Mediation
+category: advertising
+icon: icon/vuukle.svg
+website: https://vuukle.com
+i18n:
+  en:
+    company: Vuukle
+    description: Vuukle mobile ad mediation SDK orchestrating in-app publisher monetization across ad
+      networks.
+  zh-CN:
+    company: Vuukle
+    description: Vuukle 移动广告聚合 SDK，用于跨广告网络调度应用内广告变现。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.vuukle.ads.mediation.AdMediationSDK
+variants:
+  standard:
+    sources:
+      com.vuukle.android:ads-mediation:
+      - 2.1.5
+    allOf:
+    - class:com.vuukle.ads.mediation.AdMediationSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/vuukle/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;I)V
+    - route: explicit
+      entryPoint: method:Lcom/vuukle/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;IZ)V
+    - route: explicit
+      entryPoint: method:Lcom/vuukle/ads/mediation/AdMediationSDK;->initializeSDK(Landroid/app/Activity;Ljava/lang/String;[Ljava/lang/String;)V

@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-sdk",
+      "namespace": "com.tradplus.ads",
+      "declarations": [
+        "class:com.tradplus.ads.common.CacheService",
+        "instance:Lcom/tradplus/ads/base/GlobalTradPlus;->initTradPlusSdk(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V",
+        "instance:Lcom/tradplus/ads/base/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/base/TradPlus$OnTradPlusInitSuccessListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.mobileads.TradPlusInterstitial": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "14.0.0.1": "75287d715a5cb3e01b016c7826fb9c94901d3fc19f52502299618031394f0794"
+      }
+    },
+    {
+      "module": "io.github.tradplus:tradplus-sdk",
+      "namespace": "com.tradplus.ads",
+      "declarations": [
+        "class:com.tradplus.ads.mobileads.api.TPMessageManager",
+        "instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;)V",
+        "instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V",
+        "instance:Lcom/tradplus/ads/mobileads/TradPlus;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/tradplus/ads/mobileads/TradPlus$OnTradPlusInitSuccessListener;)V"
+      ],
+      "components": [
+        "component:activity:com.tradplus.ads.mobileads.gdpr.TradplusGDPRAuthActivity"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.mobileads.TradPlusInterstitial": "164c9cc43d4c10f63be849d5d4f5244db1027fcddd47e89871d5d578508f917b"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/tradplus/ads/mobileads/TradPlusInterstitial;->a(Lcom/tradplus/ads/mobileads/TradPlusInterstitial$a;Z)Z",
+              "Lcom/tradplus/ads/mobileads/TradPlusInterstitial$b;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.8.0.1.0222": "06875e09c057f9d5940de4884595328f98fb899b700b41d6729a6c0038511126"
+      }
+    }
+  ]
+}

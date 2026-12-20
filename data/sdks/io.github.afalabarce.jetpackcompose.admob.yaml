@@ -1,0 +1,23 @@
+id: io.github.afalabarce.jetpackcompose.admob
+name: Jetpack Compose AdMob
+category: advertising
+website: https://github.com/afalabarce/jetpackcompose-admob
+i18n:
+  en:
+    description: Another Project for Jetpack Compose Composable Library (for admob publishers)
+  zh-CN:
+    description: 面向 AdMob 发布商的 Jetpack Compose 可组合组件库项目
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.github.afalabarce.jetpackcompose.ads.admob.AdsComposablesKt$AdmobInterstitialAdvertView$2
+- kind: ad-mediation
+  allOf:
+  - class:io.github.afalabarce.jetpackcompose.ads.admob.AdsComposablesKt$AdmobRewardInterstitialAdvertView$2
+variants:
+  standard:
+    sources:
+      io.github.afalabarce:jetpackcompose-admob:
+      - 1.7.4
+    allOf:
+    - class:io.github.afalabarce.jetpackcompose.ads.admob.AdsComposablesKt

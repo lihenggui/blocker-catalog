@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "module": "io.github.the-best-is-best:kfirebase-analytics-android",
+      "namespace": "io.github.kfirebase_analytics",
+      "declarations": [
+        "class:io.github.kfirebase_analytics.KFirebaseAnalytics"
+      ],
+      "behavior": {
+        "classes": {
+          "io.github.kfirebase_analytics.KFirebaseAnalytics": "e4d71e304d3c31cc8ebbce4b8026dd0eba83e6befebecd8ee14125c1a4e97108"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lio/github/kfirebase_analytics/KFirebaseAnalytics;->setUserProperties(Ljava/util/Map;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->setUserProperty(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/github/kfirebase_analytics/KFirebaseAnalytics;->logEvent(Ljava/lang/String;Ljava/util/Map;)V",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->logEvent(Ljava/lang/String;Landroid/os/Bundle;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.2.1": "3f5c9e34f7b3e0664595b44e399f13284cf4fab6a7233bb8a38ee9130a7112db"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+id: com.tradplusad.maio.ads
+name: Maio Ads
+category: advertising
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:jp.maio.sdk.android.aq$1
+  - class:jp.maio.sdk.android.bi
+  - class:jp.maio.sdk.android.bj
+v2RuleId: 338
+components:
+  jp.maio.sdk.android.AdFullscreenActivity: null
+  jp.maio.sdk.android.HtmlBasedAdActivity: null
+variants:
+  standard:
+    sources:
+      com.tradplusad:maio-ads:
+      - 1.1.16
+    allOf:
+    - class:jp.maio.sdk.android.MaioAds
+    initialization:
+    - route: explicit
+      entryPoint: method:Ljp/maio/sdk/android/MaioAds;->init(Landroid/app/Activity;Ljava/lang/String;Ljp/maio/sdk/android/MaioAdsListenerInterface;)V

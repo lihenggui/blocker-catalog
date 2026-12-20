@@ -1,0 +1,27 @@
+id: io.karte.android.inappframe
+name: Karte In-App Frame
+category: in-app-messaging
+website: https://github.com/plaidev/karte-android-sdk
+i18n:
+  en:
+    company: PLAID
+    description: Inappframe module for KARTE Android SDK
+  zh-CN:
+    company: PLAID
+    description: KARTE Android SDK 的 Inappframe 模块
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.karte.android.inappframe.components.SimpleBannerView
+variants:
+  standard:
+    sources:
+      io.karte.android:inappframe:
+      - 0.4.0
+    allOf:
+    - class:io.karte.android.inappframe.InAppFrame
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lio/karte/android/inappframe/InAppFrame;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    - route: explicit
+      entryPoint: constructor:Lio/karte/android/inappframe/InAppFrame;-><init>(Landroid/content/Context;Ljava/lang/String;)V

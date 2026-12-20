@@ -1,0 +1,26 @@
+id: io.upnext.beaconcontrol.beaconcontrol
+name: BeaconControl
+category: beacons
+website: https://github.com/upnext/BeaconControl_Android_SDK/
+i18n:
+  en:
+    company: Upnext
+    description: Upnext BeaconControl Android SDK for detecting BLE beacons and triggering proximity-based
+      actions.
+  zh-CN:
+    company: Upnext
+    description: Upnext BeaconControl Android SDK，用于扫描低功耗蓝牙信标（BLE Beacon）并触发近场交互动作。
+components:
+  io.upnext.beaconcontrol.sdk.backend.events.WebViewActivity: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconActionProcessor: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconConfigurationChangeProcessor: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconProximityChangeProcessor: null
+  io.upnext.beaconcontrol.sdk.backend.service.BeaconService: null
+variants:
+  standard:
+    sources:
+      io.upnext.beaconcontrol:beaconcontrol:
+      - 1.0.0
+      - 1.0.2
+    allOf:
+    - class:io.upnext.beaconcontrol.sdk.BeaconControl

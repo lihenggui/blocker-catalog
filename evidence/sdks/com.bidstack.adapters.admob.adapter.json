@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.bidstack.adapters:admob-adapter",
+      "namespace": "com.bidstack.adapter",
+      "declarations": [
+        "class:com.bidstack.adapter.BidstackAdapterImpl",
+        "instance:Lcom/bidstack/adapter/BidstackAdapterImpl;->initialize(Landroid/content/Context;Lcom/google/android/gms/ads/mediation/InitializationCompleteCallback;Ljava/util/List;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.bidstack.adapter.BidstackMediationInterstitial": "e406e4096d2c0b94df4ae043520542ad8625d9f7d61181e3e458566aee4044f2",
+          "com.bidstack.adapter.BidstackMediationRewarded": "7e845b7e124b7a4f1ff82ea66084c7c50d5af1785cdbdc6f93aebe9442bd101e"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bidstack/adapter/BidstackMediationInterstitial;->loadInterstitialAd(Lcom/google/android/gms/ads/mediation/MediationInterstitialAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/bidstack/mobileadssdk/BidstackInterstitialAd;->loadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/bidstack/adapter/BidstackMediationRewarded;->loadRewardedAd(Lcom/google/android/gms/ads/mediation/MediationRewardedAdConfiguration;Lcom/google/android/gms/ads/mediation/MediationAdLoadCallback;)V",
+              "Lcom/bidstack/mobileadssdk/BidstackRewardedAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.5.0": "c72e0d223f0115eb52ffd0ff93c206641461539224a25c8e1cf93e0f162f304a"
+      }
+    }
+  ]
+}

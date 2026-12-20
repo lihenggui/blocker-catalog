@@ -1,0 +1,90 @@
+id: com.mux.stats.sdk.muxstats.muxexoplayer.amznport
+name: Mux Stats for ExoPlayer
+category: video-analytics
+icon: icon/mux.svg
+website: https://www.mux.com/data
+i18n:
+  en:
+    company: Mux
+    description: Mux Data video quality-of-experience (QoE) analytics SDK monitoring playback metrics
+      on Amazon ExoPlayer.
+  zh-CN:
+    company: Mux
+    description: Mux Data 视频播放质量（QoE）分析 SDK，用于监控 Amazon ExoPlayer 播放器 的播放性能与体验指标。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.mux.stats.sdk.muxstats.MuxStatsExoPlayer
+variants:
+  standard:
+    sources:
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_amznPort:
+      - 3.5.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_10_6:
+      - 3.4.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_11_1:
+      - 3.4.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_12_1:
+      - 3.4.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_13_1:
+      - 3.4.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_14_1:
+      - 3.5.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_15_1:
+      - 3.5.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_16_1:
+      - 3.5.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_17_1:
+      - 3.5.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_18_1:
+      - 3.5.2
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_19_1:
+      - 3.5.2
+    allOf:
+    - class:com.mux.stats.sdk.muxstats.MuxStatsExoPlayer
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Landroid/view/View;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Landroid/view/View;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Landroid/view/View;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;Lcom/mux/stats/sdk/muxstats/INetworkRequest;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/exoplayer2/ExoPlayer;Landroid/view/View;Lcom/mux/stats/sdk/core/model/CustomerData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/exoplayer2/ExoPlayer;Landroid/view/View;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/exoplayer2/ExoPlayer;Landroid/view/View;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;Lcom/mux/stats/sdk/muxstats/INetworkRequest;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/exoplayer2/ExoPlayer;Lcom/mux/stats/sdk/core/model/CustomerData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/google/android/exoplayer2/ExoPlayer;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;Lcom/mux/stats/sdk/muxstats/INetworkRequest;)V
+    - route: explicit
+      entryPoint: method:Lcom/mux/stats/sdk/muxstats/ExoPlayerExtensionsKt;->monitorWithMuxData(Lcom/google/android/exoplayer2/ExoPlayer;Landroid/content/Context;Landroid/view/View;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;)Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;
+    - route: explicit
+      entryPoint: method:Lcom/mux/stats/sdk/muxstats/ExoPlayerExtensionsKt;->monitorWithMuxData(Lcom/google/android/exoplayer2/ExoPlayer;Landroid/content/Context;Ljava/lang/String;Landroid/view/View;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;)Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;
+  standard-554ac7899a:
+    sources:
+      com.mux.stats.sdk.muxstats:MuxExoPlayer_r2_9_6:
+      - 2.10.0
+    allOf:
+    - class:com.mux.stats.sdk.muxstats.MuxStatsExoPlayer
+    initialization:
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;Lcom/mux/stats/sdk/core/CustomOptions;Lcom/mux/stats/sdk/muxstats/INetworkRequest;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerData;ZLcom/mux/stats/sdk/muxstats/INetworkRequest;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerPlayerData;Lcom/mux/stats/sdk/core/model/CustomerVideoData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerPlayerData;Lcom/mux/stats/sdk/core/model/CustomerVideoData;Lcom/mux/stats/sdk/core/model/CustomerViewData;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerPlayerData;Lcom/mux/stats/sdk/core/model/CustomerVideoData;Lcom/mux/stats/sdk/core/model/CustomerViewData;Z)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerPlayerData;Lcom/mux/stats/sdk/core/model/CustomerVideoData;Lcom/mux/stats/sdk/core/model/CustomerViewData;ZLcom/mux/stats/sdk/muxstats/INetworkRequest;)V
+    - route: explicit
+      entryPoint: constructor:Lcom/mux/stats/sdk/muxstats/MuxStatsExoPlayer;-><init>(Landroid/content/Context;Lcom/google/android/exoplayer2/ExoPlayer;Ljava/lang/String;Lcom/mux/stats/sdk/core/model/CustomerPlayerData;Lcom/mux/stats/sdk/core/model/CustomerVideoData;Z)V

@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.jisheyu675:ad_sdk",
+      "namespace": "com.adaric.sdk",
+      "declarations": [
+        "class:com.adaric.sdk.AmSDK",
+        "method:Lcom/adaric/sdk/AmSDK;->initAd(Landroid/content/Context;Lcom/adaric/sdk/listener/AmSdkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adaric.sdk.unity.MsBannerAd": "a5d0084a84ab136416440783f5a4d592a8313564e21db928647730dac8151ef9"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/adaric/sdk/unity/MsBannerAd;->loadBannerList()V",
+              "Lcom/adaric/sdk/unity/MsBannerAd;->loadBanner(ILcom/adaric/sdk/adater/banner/adapter/BannerAdapter;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0.1": "7891c73f21b935549a8acaacd7d899cfacf199eea26dcac13bf3c88dece85163"
+      }
+    }
+  ]
+}

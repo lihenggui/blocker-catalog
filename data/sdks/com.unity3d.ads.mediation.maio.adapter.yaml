@@ -1,0 +1,30 @@
+id: com.unity3d.ads.mediation.maio.adapter
+name: IronSource Maio Adapter
+category: ad-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Maio adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 版 Unity LevelPlay 的 Maio 广告聚合适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.maio.MaioAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:maio-adapter:
+      - 4.1.11
+    allOf:
+    - class:com.ironsource.adapters.maio.MaioAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/maio/MaioAdapter;->initAndLoadRewardedVideo(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/maio/MaioAdapter;->initInterstitial(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/maio/MaioAdapter;->initRewardedVideoWithCallback(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V

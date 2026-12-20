@@ -1,0 +1,27 @@
+id: com.miui.referrer.homereferrer
+name: GetApps Referrer
+category: attribution
+icon: icon/xiaomi.svg
+website: https://gerrit.pt.mioffice.cn/plugins/gitiles/platform/packages/apps/GetAppsReReferrer
+i18n:
+  en:
+    company: Xiaomi
+    description: GetApps provides the install referrer of app, you can use the GetApps's Install Referrer
+      API to securely retrieve referral content from GetApps and then track promotion channels and attribute…
+  zh-CN:
+    company: 小米
+    description: GetApps 提供应用的安装来源信息，可通过 GetApps 的 Install Referrer API 安全获取来自 GetApps 的引荐内容，从而追踪推广渠道并进行归因…
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.miui.referrer.api.GetAppsReferrerClientImpl
+variants:
+  standard:
+    sources:
+      com.miui.referrer:homereferrer:
+      - 1.0.0.7
+    allOf:
+    - class:com.miui.referrer.api.GetAppsReferrerDetails
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/miui/referrer/api/GetAppsReferrerClientImpl;->startConnection(Lcom/miui/referrer/api/GetAppsReferrerStateListener;)V

@@ -1,0 +1,33 @@
+id: io.github.bayescom.admore
+name: AdMore SDK
+category: advertising
+website: https://github.com/bayescom/EasyAds-Android
+i18n:
+  en:
+    company: Bayescom
+    description: Bayescom AdMore Android ad mediation SDK for aggregating and managing mobile ad networks.
+  zh-CN:
+    company: 倍业科技
+    description: 倍业科技 AdMore Android 广告聚合 SDK，用于接入与管理多渠道移动广告。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bayescom.admore.interstitial.AdMoreInterstitial
+- kind: ad-mediation
+  allOf:
+  - class:com.bayescom.admore.nativ.AdMoreNativeExpress
+- kind: ad-mediation
+  allOf:
+  - class:com.bayescom.admore.reward.AdMoreReward
+variants:
+  standard:
+    sources:
+      io.github.bayescom:admore:
+      - 4.3.3_11_core
+      io.github.flayone:admore:
+      - 4.2.3_11_core
+    allOf:
+    - class:com.bayescom.admore.core.AdMoreSDK
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bayescom/admore/gm/GMUtil;->init(Landroid/content/Context;Lcom/advance/model/SdkSupplier;Lcom/bayescom/admore/gm/GMUtil$InitCallBack;)V

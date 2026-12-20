@@ -1,0 +1,44 @@
+{
+  "groups": [
+    {
+      "module": "com.adyen.checkout:card-base",
+      "namespace": "com.adyen.checkout.card",
+      "declarations": [
+        "class:com.adyen.checkout.card.CardComponent"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adyen.checkout.card.internal.ui.DefaultCardDelegate$subscribeToDualBrandedAnalyticsEvents$$inlined$map$3$2": null
+        },
+        "paths": []
+      },
+      "versions": {
+        "4.0.0-alpha02": "d9d339d6a4e6f30bf0841cd573fe2119b8369577784053c783d662d6368dac39"
+      }
+    },
+    {
+      "module": "com.adyen.checkout:card",
+      "namespace": "com.adyen.checkout.card",
+      "declarations": [
+        "class:com.adyen.checkout.card.CardComponent"
+      ],
+      "behavior": {
+        "classes": {
+          "com.adyen.checkout.card.internal.ui.DefaultCardDelegate$subscribeToDualBrandedAnalyticsEvents$$inlined$map$3$2": "101264a7983950ca4166b76307950ac5daf73131925899112395f205b6fab0a8"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/adyen/checkout/card/internal/ui/DefaultCardDelegate$subscribeToDualBrandedAnalyticsEvents$$inlined$map$3$2;->emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+              "Lcom/adyen/checkout/components/core/internal/analytics/AnalyticsManager;->trackEvent(Lcom/adyen/checkout/components/core/internal/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "5.12.0": "27ba4a44d3584c4e14014e9fbb8da325f4e1305d8b31e20fcdb8075fd3084fcb"
+      }
+    }
+  ]
+}

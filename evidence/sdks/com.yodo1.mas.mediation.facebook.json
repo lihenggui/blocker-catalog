@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:facebook",
+      "namespace": "com.yodo1.mas.mediation.facebook",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.facebook.Yodo1MasFacebookAdapter",
+        "instance:Lcom/yodo1/mas/mediation/facebook/Yodo1MasFacebookAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.facebook.Yodo1MasFacebookBannerAdapter": "8b6dbe26aededdafb9274a56456f53f186dea6cb472fbca5870e8b7b70ac3e51",
+          "com.yodo1.mas.mediation.facebook.Yodo1MasFacebookInterstitialAdapter": "a111a1264fc26da15e4573e8135402a2bda7d4eec370f598e928a688ca1b80c9",
+          "com.yodo1.mas.mediation.facebook.Yodo1MasFacebookRewardAdapter": "36a8bb25a7a4a8c9f9ce936f2ead541e81c18cae1773421e80c47f817b30a8f6"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/facebook/Yodo1MasFacebookBannerAdapter;->loadBannerAdvert(Landroid/app/Activity;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/facebook/Yodo1MasFacebookInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/facebook/Yodo1MasFacebookRewardAdapter;->loadRewardAdvert(Landroid/app/Activity;)V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "312df1d69dff0449427892208745b8cbfe610bcef4dbc8b6ea3534143a4ac778"
+      }
+    }
+  ]
+}

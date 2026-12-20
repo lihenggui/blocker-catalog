@@ -1,0 +1,29 @@
+id: com.tradplusad.tradplus.adfly
+name: TradPlus AdFly Adapter
+category: advertising
+icon: icon/tradplus.png
+website: https://github.com/tradplus/tradplussdk
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter connecting the TradPlus ad mediation SDK with AdFly.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 聚合广告适配器，用于将 TradPlus 广告聚合 SDK 对接至 AdFly。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adfly.AdFlyBanner
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.adfly.AdFlyInterstitial
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-adfly:
+      - 52.14.0.0.1
+    allOf:
+    - class:com.tradplus.ads.adfly.AdFlyInitManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/adfly/AdFlyInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

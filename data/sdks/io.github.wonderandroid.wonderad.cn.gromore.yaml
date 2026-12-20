@@ -1,0 +1,23 @@
+id: io.github.wonderandroid.wonderad.cn.gromore
+name: WonderAd CN Gromore
+category: advertising
+website: https://github.com/wonderAndroid/UnionSdkPublish
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.wonder.cn.ad.gromore.manager.GMSplashManager
+- kind: ad-mediation
+  allOf:
+  - class:com.wonder.gromore.custom.ks.KsCustomerBanner
+additionalPackages:
+- com.wonder.gromore.custom.ks
+variants:
+  standard:
+    sources:
+      io.github.wonderandroid:wonderad-cn-gromore:
+      - 1.0.2-beta1
+    allOf:
+    - class:com.wonder.cn.ad.sdk.WonderAdSdk
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/wonder/gromore/custom/ks/KsCustomInit;->initializeADN(Landroid/content/Context;Lcom/bytedance/sdk/openadsdk/mediation/custom/MediationCustomInitConfig;Ljava/util/Map;)V

@@ -1,0 +1,23 @@
+{
+  "groups": [
+    {
+      "module": "com.ironsource.sdk:mediationsdk",
+      "namespace": "com.ironsource.sdk.mediation",
+      "declarations": [
+        "class:com.ironsource.sdk.IronSourceNetwork",
+        "method:Lcom/ironsource/sdk/IronSourceNetwork;->initSDK(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+      ],
+      "components": [
+        "component:activity:com.ironsource.sdk.controller.ControllerActivity",
+        "component:activity:com.ironsource.sdk.controller.InterstitialActivity",
+        "component:activity:com.ironsource.sdk.controller.OpenUrlActivity",
+        "component:activity:com.unity3d.ironsourceads.internal.services.InlineStoreActivity",
+        "component:provider:com.ironsource.lifecycle.IronsourceLifecycleProvider",
+        "component:provider:com.ironsource.lifecycle.LevelPlayActivityLifecycleProvider"
+      ],
+      "versions": {
+        "9.2.0": "a46e8dd51c8397f5c73179d960fc5bcfc48c19942c0d857f45f4ffe667a2e95e"
+      }
+    }
+  ]
+}

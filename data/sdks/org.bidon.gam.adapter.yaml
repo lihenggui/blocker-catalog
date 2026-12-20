@@ -1,0 +1,29 @@
+id: org.bidon.gam.adapter
+name: Bidon Google Ad Manager Adapter
+category: advertising
+website: https://bidon.org/
+i18n:
+  en:
+    company: Bidon
+    description: Bidon mediation adapter connecting the Bidon open-source ad mediation SDK with Google
+      Ad Manager.
+  zh-CN:
+    company: Bidon
+    description: Bidon 开源广告聚合适配器，用于将 Bidon 聚合 SDK 对接至 Google Ad Manager。
+capabilities:
+- kind: ad-measurement
+  allOf:
+  - class:org.bidon.gam.impl.GamBannerImpl
+- kind: ad-mediation
+  allOf:
+  - class:org.bidon.gam.impl.GamBannerImpl
+variants:
+  standard:
+    sources:
+      org.bidon:gam-adapter:
+      - 25.5.0.0
+    allOf:
+    - class:org.bidon.gam.GamAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lorg/bidon/gam/GamAdapter;->init(Landroid/content/Context;Lorg/bidon/gam/GamInitParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "org.bidon:dtexchange-adapter",
+      "namespace": "org.bidon.dtexchange",
+      "declarations": [
+        "class:org.bidon.dtexchange.DTExchangeAdapter",
+        "instance:Lorg/bidon/dtexchange/DTExchangeAdapter;->init(Landroid/content/Context;Lorg/bidon/dtexchange/DTExchangeParameters;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;"
+      ],
+      "behavior": {
+        "classes": {
+          "org.bidon.dtexchange.impl.DTExchangeBanner": "efe3ff16dd1d75ed74e25e05145a1d92b7b6a8069c814c8151b786a0120fa226",
+          "org.bidon.dtexchange.impl.DTExchangeInterstitial": "7265448c00b9b0d32e3ab5f0a18819ef7619d9f034ef92cee0f097227e8bbe2c"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lorg/bidon/dtexchange/impl/DTExchangeBanner;->sendShowImpression()V",
+              "Lorg/bidon/sdk/stats/impl/StatisticsCollectorImpl;->sendShowImpression()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lorg/bidon/dtexchange/impl/DTExchangeInterstitial;->load(Lorg/bidon/dtexchange/impl/DTExchangeAdAuctionParams;)V",
+              "Lcom/fyber/inneractive/sdk/external/InneractiveAdSpot;->requestAd(Lcom/fyber/inneractive/sdk/external/InneractiveAdRequest;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "8.4.7.0": "8e208ec600fc6a75356f3a476388448ce746f611d37cd375fea2977f4c0e1e39"
+      }
+    }
+  ]
+}

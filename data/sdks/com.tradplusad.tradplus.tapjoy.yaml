@@ -1,0 +1,51 @@
+id: com.tradplusad.tradplus.tapjoy
+name: TradPlus Tapjoy
+category: advertising
+icon: icon/tradplus.png
+website: https://www.tradplusad.com
+i18n:
+  en:
+    company: TradPlus
+    description: TradPlus mediation adapter integrating Tapjoy offerwall and rewarded ad demand.
+  zh-CN:
+    company: TradPlus
+    description: TradPlus 广告聚合适配器，用于接入 Tapjoy 积分墙与激励广告源。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.tradplus.ads.tapjoy.TapJoyOfferWall
+v2RuleId: 500
+variants:
+  standard:
+    sources:
+      com.tradplusad:tradplus-tapjoy:
+      - 6.66.4.42.1.1.100
+    allOf:
+    - class:com.tradplus.ads.tapjoy.TapJoyOfferWall
+  standard-3afd8c67a1:
+    sources:
+      com.tradplusad:tradplus-tapjoy:
+      - 6.15.9.0.1
+      - 6.16.0.0.1
+      - 6.16.1.0.1
+      - 6.16.10.0.1
+      - 6.16.2.0.1
+      - 6.16.3.0.1
+      - 6.16.4.0.1
+      - 6.16.5.0.1
+      - 6.16.6.0.1
+      - 6.16.6.10.1
+      - 6.16.7.0.1
+      - 6.16.7.10.1
+      - 6.16.7.20.1
+      - 6.16.8.0.1
+      - 6.16.8.10.1
+      - 6.16.8.20.1
+      - 6.16.8.30.1
+      - 6.16.8.40.1
+      - 6.16.9.0.1
+    allOf:
+    - class:com.tradplus.ads.tapjoy.TapJoyOfferWall
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tradplus/ads/tapjoy/TapjoyInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V

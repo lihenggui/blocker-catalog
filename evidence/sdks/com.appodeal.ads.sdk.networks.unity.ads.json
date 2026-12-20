@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "com.appodeal.ads.sdk.networks:unity_ads",
+      "namespace": "com.appodeal.ads.adapters.unityads",
+      "declarations": [
+        "class:com.appodeal.ads.adapters.unityads.UnityadsNetwork",
+        "instance:Lcom/appodeal/ads/adapters/unityads/UnityadsNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.appodeal.ads.adapters.unityads.banner.a": "e0529eb0af84045d76935b29622c7b128b41daade85635e72c84522753eb505c",
+          "com.appodeal.ads.adapters.unityads.rewarded_video.a": "058261c71fb0711f97b42a0dcda96d9d4a47101338f292cb7e40f42ac251bcca",
+          "com.appodeal.ads.adapters.unityads.video.a": "02b39015b06c62b7a930257b1ae9a0dd738e566c099bec57f62f14be82e62c8a"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/unityads/banner/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/unity3d/services/banners/BannerView;->load()V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/unityads/rewarded_video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/appodeal/ads/adapters/unityads/video/a;->load(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/unified/UnifiedAdParams;Ljava/lang/Object;Lcom/appodeal/ads/unified/UnifiedAdCallback;)V",
+              "Lcom/unity3d/ads/UnityAds;->load(Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsLoadListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.0.1.0": "00f8265c780a1191a519384b6bb31a475264a27fc141f6b484b14e858c2fa5b0"
+      }
+    }
+  ]
+}

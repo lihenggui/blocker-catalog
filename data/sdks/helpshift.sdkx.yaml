@@ -1,0 +1,53 @@
+id: helpshift.sdkx
+name: Helpshift Android SDK
+category: customer-support
+v2RuleId: 88
+components:
+  com.helpshift.HSConversation: null
+  com.helpshift.HSFaqs: null
+  com.helpshift.HSQuestion: null
+  com.helpshift.HSQuestionsList: null
+  com.helpshift.HSRetryService: null
+  com.helpshift.HSReview: null
+  com.helpshift.HSSection: null
+  com.helpshift.HSService: null
+  com.helpshift.ScreenshotPreviewActivity: null
+  com.helpshift.SearchResultActivity: null
+  com.helpshift.activities.HSDebugActivity: null
+  com.helpshift.activities.HSMainActivity: null
+  com.helpshift.chat.ui.HSChatViewActivity: null
+  com.helpshift.proactive.HSProactiveNotificationActivity: null
+variants:
+  api-4d6725c49f:
+    sources:
+      com.helpshift:android-aar:
+      - 3.8.0
+      com.helpshift:android-en-aar:
+      - 3.8.0
+    allOf:
+    - class:com.helpshift.Helpshift
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Helpshift;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/helpshift/Helpshift;->install(Landroid/app/Application;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/HashMap;)V
+  standard:
+    sources:
+      com.helpshift:helpshift-sdkx:
+      - 1.0.0-beta
+      - 10.0.0
+      - 10.0.1
+      - 10.0.2
+      - 10.1.0
+      - 10.2.0
+      - 10.2.1
+      - 10.2.2
+      - 10.3.0
+      - 10.4.0
+      - 10.5.0
+      - 10.5.1
+      - 10.6.0-beta-kotlin
+    allOf:
+    - class:com.helpshift.Helpshift
+    - class:com.helpshift.HelpshiftEvent
+    - class:com.helpshift.HelpshiftInstallException

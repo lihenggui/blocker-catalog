@@ -1,0 +1,26 @@
+id: com.linkedin.android.audiencenetwork.core
+name: LinkedIn Audience Network Core
+category: advertising
+icon: icon/linkedin.svg
+website: https://github.com/linkedin/audience-network-android
+i18n:
+  en:
+    company: LinkedIn
+    description: Privacy and brand-safe advertising solutions on LinkedIn's Audience Network for Android
+  zh-CN:
+    company: LinkedIn
+    description: 适用于 Android 的 LinkedIn Audience Network 隐私保护与品牌安全广告解决方案
+additionalPackages:
+- com.linkedin.audiencenetwork.core
+variants:
+  standard:
+    sources:
+      com.linkedin.android.audiencenetwork:core:
+      - 0.0.6
+    allOf:
+    - class:com.linkedin.audiencenetwork.core.internal.CoreServiceImpl
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/linkedin/audiencenetwork/core/CoreServiceProvider;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/linkedin/audiencenetwork/core/networking/NetworkService;Lkotlin/coroutines/CoroutineContext;Lkotlin/coroutines/CoroutineContext;Lkotlin/coroutines/CoroutineContext;Lcom/linkedin/audiencenetwork/core/logging/LogcatLoggingLevel;ZLjava/lang/String;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: instance:Lcom/linkedin/audiencenetwork/core/CoreServiceProvider;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V

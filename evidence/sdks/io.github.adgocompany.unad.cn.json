@@ -1,0 +1,477 @@
+{
+  "groups": [
+    {
+      "module": "io.github.adgocompany:unad_cn",
+      "namespace": "com.unad.sdk",
+      "declarations": [
+        "class:com.unad.sdk.UNAD",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;)V",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;Lcom/unad/sdk/UNAD$Builder;)V"
+      ],
+      "versions": {
+        "1.0.0": "d85b10d600ef83cfa2f3843a876030518075bcca826a3511d48b289d57557b99",
+        "1.6.9.3": "2faf63b9d068fa573ed5ed60186466a1428fcfe0d05239bdd661d8df28764dd9",
+        "2.6.8": "8980fcd1e121cccecf0e7659df3e7ff9f264f6dd4c039149ccc5e41048a55ff1",
+        "2.6.9": "78545daa03fe41d1331cbf0b2113234b2a0e6d1a89b3624c11463ea488390651",
+        "2.6.9.1": "00c7dc5706f2f9a29bb4884a79871f669e413d922cd15553f6f3864bf409fe6a",
+        "2.6.9.2": "7fd25c861a2467fd85b820b32acadcf1b8eff04856cc1968ec3c1b724075f4bd",
+        "2.6.9.3": "823a56882a31dc1611629e300755264d40bef5fea5a2ab264d87224e5b17ac6a",
+        "2.6.9.4": "8dc05adb9e588f7718c1f10b1575b618308716e15295f5a342abe3aa334693fd",
+        "2.6.9.5": "180de974337a5a7c47a5a3b01cf400556d804606994eafa0950b422ec3f1d7bf",
+        "2.6.9.6": "a84004fb5cba0b6abdac8fbd5e14c5dc567d81faafd89cdd0d12872de7836e1b",
+        "2.6.9.7": "695c557b365d9480a3eff41ef666a6736413136ed0bba3e99fbf2460b45286d3",
+        "2.6.9.8": "f950ae4def087af90225e57a9f32c918800f72e4b6df25046d3cb0968fb84072",
+        "2.7.0": "22b6bf4b6313aa0ed0ad8510b4f028bfd56b068d38397877023e483bea8cab35",
+        "2.7.0-alpha1": "5b947078211446ce8c6c08e6c03667a5b70ef05ed633ce8f28aa41d1057634cf",
+        "2.7.1": "045613dc14f826f440900adab86c9da860754544e7d31a9e1163076304eb93c1",
+        "2.7.2": "be980871ce6630e77426a85adf6fe4de8515c261966d04b18151426b09236979",
+        "unad_cn": "8980fcd1e121cccecf0e7659df3e7ff9f264f6dd4c039149ccc5e41048a55ff1"
+      },
+      "behaviorByVersion": {
+        "1.0.0": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "7a5a46f453d9c832e4c04fe7562b43629f0bdaefef1c57d92ca0c4cb1257a5a3",
+            "com.unad.sdk.UNADRewarded": "92be7e6acb1dd6570a93d4867c993d63b4537c9c9eb31ed358e5b2bbcc907dd4"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "1.6.9.3": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "86fc04804a0a1cfe8578d23426d538bd0be9d31942299119c562ba49cd1a277b",
+            "com.unad.sdk.UNADRewarded": "96504ed0895895574cb3769d52439d1a95fb429c3b03817e6a4dc2afb4111c7e"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.8": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "c4b876420aa4a1aee2536980aba34ff55d76d8224af7843ef30f26e3f42cab59",
+            "com.unad.sdk.UNADRewarded": "df05a98cfd80562fcff2666004859138653c82022eb336cf6c6300da6f731000"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "e0bf366d480ed67eff88c6897ebc0448918af6b67ad74d2aad2b946d7f34d61e",
+            "com.unad.sdk.UNADRewarded": "128fd4f599cc7f870b78c7c4ba7dddfeee6930fafa46735010a548079cd193da"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.1": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "321979736f0485d213e01692490006d42ac199923fd0ae288e4b8334d63b4a11",
+            "com.unad.sdk.UNADRewarded": "37f43154310a2fbc0c85ebfa4e43b70be006e937b6767a98b77a223dde55a758"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.2": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "dbe9ac5923160571d93a1d3aff9ffca013f6ec901a4494b6b2d1e68323a2c066",
+            "com.unad.sdk.UNADRewarded": "c1168d1f8654786c1c3981af49a11cd519f89b5033eb11618dc1bdecf5ee1b7c"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.3": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "1cac5679e43a4f5bcfd768ba808b89b2062ca04e79140436d5245a9a0cf51d26",
+            "com.unad.sdk.UNADRewarded": "632760160b72277b08cc115a7bda993489e0fa40b27747796530fc4b3f926afe"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.4": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "cd9d9d77f40416af888aaf6a3fe4d6d97811df6fc71095447e5311497e1054b5",
+            "com.unad.sdk.UNADRewarded": "a1ae4b33da90ca14bf8ab015a6a1581268e5513b1d03c1ef6f9901aa9511903b"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.5": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "7c8b8944dc342ca563e476f1d9d77ad4070c17659716f427480dd6df49d7cfe5",
+            "com.unad.sdk.UNADRewarded": "ad3f60f3075ba2886da118a65243ab2cac644b1c9f330ac70584b549926ef8dd"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.6": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "daacc1b203fc6496186c2e5b0746af7667ba4d9a2c0cf871da75998cabe1e4f3",
+            "com.unad.sdk.UNADRewarded": "4fdcbce1ac023456a818a1338980e042cfea3cbef9a510722bec843e676af7c3"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.7": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "14e39e3d4a5bd836286954e699dc48495d234ac44160d5620e086a1eca39292a",
+            "com.unad.sdk.UNADRewarded": "06d65ca6942f8f930adfaf05e63eb6eb1da5520b57a4b4217d5014bfdd4ee76f"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.6.9.8": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "94712767f3c3e750be0d3bfbf4b5d9db956e36aab0e71112aece1b4f2c74cfa3",
+            "com.unad.sdk.UNADRewarded": "e24dc6de671b2557e15ca47a1055c0d1d3cd2219a65fe5960c8cf67cab274ee7"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.7.0": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "42d9e4a8e0b0a8f1ad3569d08e99c365fd2721becde0528a05f5999c1680398a",
+            "com.unad.sdk.UNADRewarded": "fc2223f9332ba79f7d99528818b188d274811074869e0181cc23273e657476a9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.7.0-alpha1": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "42d9e4a8e0b0a8f1ad3569d08e99c365fd2721becde0528a05f5999c1680398a",
+            "com.unad.sdk.UNADRewarded": "fc2223f9332ba79f7d99528818b188d274811074869e0181cc23273e657476a9"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.7.1": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "257efdce985e846d56f1d8f4ca3a3d827bf6c01feed51b25f89013330b259b90",
+            "com.unad.sdk.UNADRewarded": "78a6f2fa99e56857a721846fe2ef049053968c75fe056685cc210ede227f9a95"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "2.7.2": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "dc3e3bf1848d81323784fb1d25f3270ab3ce33f8446ed9459c880d2e500897b4",
+            "com.unad.sdk.UNADRewarded": "d4ba7b41e8922dd00d5a9a9bcca32dd1adfca665d16b712c2ee383ef4170e0fe"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        },
+        "unad_cn": {
+          "classes": {
+            "com.unad.sdk.UNADInterstitial": "c4b876420aa4a1aee2536980aba34ff55d76d8224af7843ef30f26e3f42cab59",
+            "com.unad.sdk.UNADRewarded": "df05a98cfd80562fcff2666004859138653c82022eb336cf6c6300da6f731000"
+          },
+          "paths": [
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADInterstitial;->show()V",
+                "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+              ]
+            },
+            {
+              "kind": "ad-serving",
+              "path": [
+                "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+                "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "io.github.adgocompany:unad_global",
+      "namespace": "com.unad.sdk",
+      "declarations": [
+        "class:com.unad.sdk.UNAD",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;)V",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;I)V",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Ljava/lang/String;Landroid/content/Context;Lcom/unad/sdk/UNAD$InitCallback;IIII)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unad.sdk.UNADInterstitial": "8fc7c874a41941e309815b425dfba74af8b27cd7ecc2419c2c44afe07bd865a4",
+          "com.unad.sdk.UNADRewarded": "81ee2483f79f8cc753bd72fa5e77d8af2bd0d2eda68ab6ac4f606a10084233f7"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/unad/sdk/UNADInterstitial;->loadAdGoAd()V",
+              "Lcom/unad/sdk/UNADInterstitial;->sdkLoadAd()V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/unad/sdk/UNADRewarded;->sdkLoadAd()V",
+              "Lcom/unad/sdk/UNADRewarded;->reLoadAD()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.9.3": "3cd65ff1ec8d47c480ed11deea92d51c77cae49569bfe859679b879ce6fafc2d"
+      }
+    },
+    {
+      "module": "io.github.adgocompany:unadsdk",
+      "namespace": "com.unad.sdk",
+      "declarations": [
+        "class:com.unad.sdk.UNADGameAdLoader",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;)V",
+        "method:Lcom/unad/sdk/UNAD;->initialize(Lcom/unad/sdk/dto/UNADConfig;Ljava/lang/String;Landroid/app/Application;Lcom/unad/sdk/UNAD$InitCallback;Lcom/unad/sdk/UNAD$Builder;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.unad.sdk.UNADInterstitial": "e9e0cceecdfe735a5f90f0ebd59ac67239bad2c4bc5550884f6ed090a6e68776",
+          "com.unad.sdk.UNADRewarded": "8e8741b3a3ad961d02221d4a30ad7506814aba1e8fc34faab3a7c6ff241f48ef"
+        },
+        "paths": [
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/unad/sdk/UNADInterstitial;->show()V",
+              "Lcom/qq/e/ads/interstitial2/UnifiedInterstitialAD;->showFullScreenAD(Landroid/app/Activity;)V"
+            ]
+          },
+          {
+            "kind": "ad-serving",
+            "path": [
+              "Lcom/unad/sdk/UNADRewarded;->show(Landroid/app/Activity;)V",
+              "Lcom/bytedance/sdk/openadsdk/TTRewardVideoAd;->showRewardVideoAd(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.6.7.1": "6ea48601f3fbae014f4e3da2347150f13601d0dd60efe9aa2c207dc1b87e72cc"
+      }
+    }
+  ]
+}

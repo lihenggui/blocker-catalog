@@ -1,0 +1,26 @@
+id: io.datasnap.datasnap.android.sdk
+name: DataSnap
+category: analytics
+website: https://github.com/datasnap-io/datasnap-android-sdk
+i18n:
+  en:
+    description: SDK for sending location-based events to the Datasnap server.
+  zh-CN:
+    description: 用于向 Datasnap 服务器发送基于位置事件的 SDK。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.datasnap.android.DataSnap
+components:
+  com.datasnap.android.services.GimbalService: null
+variants:
+  standard:
+    sources:
+      io.datasnap:datasnap-android-sdk:
+      - 2.0.0
+      - 2.0.1
+    allOf:
+    - class:com.datasnap.android.DataSnap
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/datasnap/android/DataSnap;->initialize(Landroid/content/Context;Lcom/datasnap/android/Config;)V

@@ -1,0 +1,23 @@
+id: com.rudderstack.android.integration.branch
+name: RudderStack Branch Integration
+category: analytics
+icon: icon/rudderstack.svg
+website: https://github.com/rudderlabs/rudder-integration-branch-android
+i18n:
+  en:
+    company: RudderStack
+    description: RudderStack's Native SDK Integration support for Branch.
+  zh-CN:
+    company: RudderStack
+    description: RudderStack 对 Branch 原生 SDK 的集成支持。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.rudderstack.android.integration.branch.BranchIntegrationFactory
+variants:
+  standard:
+    sources:
+      com.rudderstack.android.integration:branch:
+      - 2.0.0
+    allOf:
+    - class:com.rudderstack.android.integration.branch.BranchIntegrationFactory

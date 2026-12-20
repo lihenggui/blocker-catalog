@@ -1,0 +1,23 @@
+id: tv.brid.sdk.bridsdk
+name: Brid
+category: video
+website: https://github.com/grajzer/brid-android-sdk
+i18n:
+  en:
+    description: Brid.tv Android SDK
+  zh-CN:
+    description: Brid.tv 的 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:tv.brid.sdk.player.adPlayer.ima.ImaPlayer
+variants:
+  standard:
+    sources:
+      tv.brid.sdk:bridsdk:
+      - 1.4.3
+    allOf:
+    - class:tv.brid.sdk.Analytics
+    initialization:
+    - route: explicit
+      entryPoint: instance:Ltv/brid/sdk/api/BridPlayerBuilder;->build()Ltv/brid/sdk/api/BridPlayer;

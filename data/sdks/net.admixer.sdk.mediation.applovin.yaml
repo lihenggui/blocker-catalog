@@ -1,0 +1,28 @@
+id: net.admixer.sdk.mediation.applovin
+name: AppLovin Mediation Adapter (Admixer)
+category: advertising
+website: https://admixer.visualstudio.com/_git/AdmixerSDKExamples
+i18n:
+  en:
+    company: Admixer
+    description: Admixer Android SDK
+  zh-CN:
+    company: Admixer
+    description: Admixer 的 Android SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:net.admixer.sdk.mediatedviews.AppLovinBannerAdView
+- kind: ad-mediation
+  allOf:
+  - class:net.admixer.sdk.mediatedviews.AppLovinInterstitialAd
+- kind: ad-mediation
+  allOf:
+  - class:net.admixer.sdk.mediatedviews.AppLovinRewardedAd
+variants:
+  standard:
+    sources:
+      net.admixer.sdk.mediation:applovin:
+      - 1.4.6.3
+    allOf:
+    - class:net.admixer.sdk.mediatedviews.AppLovinRewardedAd

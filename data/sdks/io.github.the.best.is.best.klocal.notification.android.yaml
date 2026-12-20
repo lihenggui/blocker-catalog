@@ -1,0 +1,39 @@
+id: io.github.the.best.is.best.klocal.notification.android
+name: KLocalNotification
+category: push-notifications
+website: https://github.com/the-best-is-best/KLocalNotification
+i18n:
+  en:
+    description: KLocalNotification package provides a streamlined way to create and schedule local notifications
+      for both Android and iOS platforms within Kotlin Multiplatform projects.
+  zh-CN:
+    description: KLocalNotification 库为 Kotlin Multiplatform 项目提供了一种在 Android 和 iOS 平台上创建和调度本地通知的简洁方式。
+components:
+  io.tbib.klocal_notification.NotificationReceiver: null
+  io.tbib.klocal_notification.NotificationScheduleReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.the-best-is-best:klocal-notification-android:
+      - 1.0.0
+      - 1.0.0-1-rc
+      - 1.0.0-2-rc
+      - 1.0.0-3-rc
+      - 1.0.0-4-rc
+      - 1.0.0-5-rc
+      - 1.0.0-6-rc
+      - 1.0.1
+      - 1.0.2
+      - 1.1.0
+      - 1.2.0
+      - 1.2.1
+      - 1.2.2
+      - 1.2.3
+      - 1.3.0
+      - 1.4.0
+      - 1.4.1
+      - 1.4.2
+      - 2.0.0
+    allOf:
+    - class:io.tbib.klocal_notification.LocalNotification
+    - class:io.tbib.klocal_notification.NotificationReceiver

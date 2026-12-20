@@ -1,0 +1,23 @@
+id: com.crobox.sdk.crobox.sdk.android
+name: Crobox Personalization SDK
+category: analytics
+website: https://github.com/crobox/crobox-sdk-android/
+i18n:
+  en:
+    description: An Android SDK for Crobox integration
+  zh-CN:
+    description: 用于集成 Crobox 的 Android SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.crobox.sdk.core.Crobox
+variants:
+  standard:
+    sources:
+      com.crobox.sdk:crobox-sdk-android:
+      - 1.0.10
+    allOf:
+    - class:com.crobox.sdk.core.Crobox
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/crobox/sdk/core/Crobox$Companion;->getInstance(Lcom/crobox/sdk/config/CroboxConfig;)Lcom/crobox/sdk/core/Crobox;

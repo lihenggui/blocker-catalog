@@ -1,0 +1,10 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: JobService that retrieves messages when Signal is in the background and reschedules itself
+      with backoff on failure.
+    disableEffect: Scheduled background message retrieval jobs when Signal is not foregrounded will not
+      run.
+  zh-CN:
+    description: 在 Signal 处于后台时拉取消息并在失败时按退避策略重新调度的 JobService。
+    disableEffect: Signal 处于后台时通过 JobScheduler 调度的消息拉取任务将无法执行。

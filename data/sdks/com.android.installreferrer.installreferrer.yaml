@@ -1,0 +1,27 @@
+id: com.android.installreferrer.installreferrer
+name: Google Play Install Referrer
+category: attribution
+icon: icon/google-play.svg
+website: https://developer.android.com/google/play/installreferrer
+i18n:
+  en:
+    company: Google
+    description: Google Play Install Referrer library for securely retrieving app install referral and
+      campaign attribution details from Google Play.
+  zh-CN:
+    company: 谷歌
+    description: Google Play 安装引荐来源库，用于从 Google Play 安全获取应用安装来源与推广归因信息。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.android.installreferrer.api.InstallReferrerClientImpl
+variants:
+  standard:
+    sources:
+      com.android.installreferrer:installreferrer:
+      - '2.2'
+    allOf:
+    - class:com.android.installreferrer.api.InstallReferrerClient
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/android/installreferrer/api/InstallReferrerClient;->startConnection(Lcom/android/installreferrer/api/InstallReferrerStateListener;)V

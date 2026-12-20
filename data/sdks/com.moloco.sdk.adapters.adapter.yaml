@@ -1,0 +1,23 @@
+id: com.moloco.sdk.adapters.adapter
+name: Moloco SDK Adapter
+category: advertising
+icon: icon/moloco.svg
+website: https://www.moloco.com/
+i18n:
+  en:
+    company: Moloco
+    description: Moloco Android SDK
+  zh-CN:
+    company: Moloco
+    description: 适用于 Android 的 Moloco SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.moloco.sdk.adapter.AdLoadExtensionsKt$loadAd$bidRequestCoroutine$1
+variants:
+  standard:
+    sources:
+      com.moloco.sdk.adapters:adapter:
+      - 3.11.0
+    allOf:
+    - class:com.moloco.sdk.adapter.AppInfoServiceImpl

@@ -1,0 +1,29 @@
+id: id.unify.sdk.sdk.behaviorprint
+name: UnifyID BehaviorPrint
+category: analytics
+website: https://github.com/UnifyID/unifyid-android-sdk
+i18n:
+  en:
+    description: UnifyID Android BehaviorPrint SDK
+  zh-CN:
+    description: UnifyID Android 行为特征识别（BehaviorPrint）SDK
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:id.unify.sdk.behaviorprint.BehaviorPrint
+  - class:id.unify.sdk.behaviorprint.Collector
+  - class:id.unify.sdk.behaviorprint.buffer.DataFramesBuffer
+- kind: behavior-analytics
+  allOf:
+  - class:id.unify.sdk.behaviorprint.Networking
+  - class:id.unify.sdk.behaviorprint.UploadWorker
+variants:
+  standard:
+    sources:
+      id.unify.sdk:sdk-behaviorprint:
+      - 1.1.4
+    allOf:
+    - class:id.unify.sdk.behaviorprint.BehaviorPrintCollectionService
+    initialization:
+    - route: deferred
+      entryPoint: method:Lid/unify/sdk/behaviorprint/BehaviorPrint;->getInstance(Landroid/content/Context;Ljava/lang/String;)Lid/unify/sdk/behaviorprint/BehaviorPrint;

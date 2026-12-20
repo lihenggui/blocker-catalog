@@ -1,0 +1,32 @@
+id: io.github.acoustic.analytics.da
+name: Acoustic Digital Analytics
+category: analytics
+icon: icon/acoustic.svg
+website: https://github.com/acoustic-analytics/Android_Maven
+i18n:
+  en:
+    company: Acoustic
+    description: Digital Analytics Module
+  zh-CN:
+    company: Acoustic
+    description: 数字分析模块
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.da.DigitalAnalyticsModule
+additionalPackages:
+- com.digitalanalytics.api
+variants:
+  standard:
+    sources:
+      io.github.acoustic-analytics:da:
+      - 1.1.229
+      io.github.go-acoustic:da:
+      - 1.1.239
+    allOf:
+    - class:com.da.DigitalAnalyticsModule
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/da/DigitalAnalyticsModule;->startup(Landroid/app/Application;)Lcom/da/DigitalAnalyticsModule;
+    - route: explicit
+      entryPoint: method:Lcom/digitalanalytics/api/DigitalAnalytics;->startup(Landroid/app/Application;)Ljava/lang/Boolean;

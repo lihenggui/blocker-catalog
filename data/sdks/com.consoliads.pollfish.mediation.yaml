@@ -1,0 +1,22 @@
+id: com.consoliads.pollfish.mediation
+name: Pollfish Mediation Adapter
+category: advertising
+website: http://consoliads.com
+i18n:
+  en:
+    company: ConsoliAds
+    description: ConsoliAds Mediation SDK for Android
+  zh-CN:
+    company: ConsoliAds
+    description: 适用于 Android 的 ConsoliAds 聚合 SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.consoliads.mediation.pollfish.CAPollfishRewarded
+variants:
+  standard:
+    sources:
+      com.consoliads:pollfish-mediation:
+      - v6.2.2-1.0
+    allOf:
+    - class:com.consoliads.mediation.pollfish.CAPollfishManager

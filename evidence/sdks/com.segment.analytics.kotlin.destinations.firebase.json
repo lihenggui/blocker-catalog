@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.segment.analytics.kotlin.destinations:firebase",
+      "namespace": "com.segment.analytics.kotlin.destinations.firebase",
+      "declarations": [
+        "class:com.segment.analytics.kotlin.destinations.firebase.FirebaseDestination",
+        "instance:Lcom/segment/analytics/kotlin/destinations/firebase/FirebaseDestination;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.segment.analytics.kotlin.destinations.firebase.FirebaseDestination": "b88cca5e2faae0af3e1fa798223cac32b8217c13560c8482948d114b66e6223e"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/segment/analytics/kotlin/destinations/firebase/FirebaseDestination;->identify(Lcom/segment/analytics/kotlin/core/IdentifyEvent;)Lcom/segment/analytics/kotlin/core/BaseEvent;",
+              "Lcom/google/firebase/analytics/FirebaseAnalytics;->setUserProperty(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.5.6": "9e251765330f902c27d36b6a5eff60ba569c9034cb365ce590016bc5c352e630"
+      }
+    }
+  ]
+}

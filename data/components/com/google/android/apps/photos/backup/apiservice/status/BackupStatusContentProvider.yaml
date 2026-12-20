@@ -1,0 +1,11 @@
+recommendToBlock: false
+i18n:
+  en:
+    description: Provides an exported ContentProvider that verifies caller SHA-256 package signatures
+      and returns the is_backup_enabled boolean state from backupSettingsManager.
+    disableEffect: Disabling prevents authorized external packages from querying whether backup is enabled
+      through this provider.
+  zh-CN:
+    description: 提供导出的 ContentProvider，校验调用方包名与 SHA-256 签名后返回 backupSettingsManager 中的 is_backup_enabled
+      备份状态。
+    disableEffect: 禁用后已授权的外部应用将无法通过此提供器查询是否已启用备份。

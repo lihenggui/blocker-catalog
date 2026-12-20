@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.unity3d.ads-mediation:verve-adapter",
+      "namespace": "com.ironsource.adapters.verve",
+      "declarations": [
+        "class:com.ironsource.adapters.verve.VerveAdapter",
+        "instance:Lcom/ironsource/adapters/verve/VerveAdapter;->initSdk(Lorg/json/JSONObject;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ironsource.adapters.verve.interstitial.VerveInterstitialAdapter": "9d612a0bc027bf1e1e638df31b41eab64360b13b9ad62a01f8bc39f48e1c4479",
+          "com.ironsource.adapters.verve.rewardedvideo.VerveRewardedVideoAdapter": "3ddc5a8cbf0156701c89e1bfaff7babe5a0d51c3de80644383932ec4cc2d8261"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/verve/interstitial/VerveInterstitialAdapter;->showInterstitial(Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/InterstitialSmashListener;)V",
+              "Lnet/pubnative/lite/sdk/interstitial/HyBidInterstitialAd;->show()Z"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ironsource/adapters/verve/rewardedvideo/VerveRewardedVideoAdapter;->showRewardedVideo(Lorg/json/JSONObject;Lcom/ironsource/mediationsdk/sdk/RewardedVideoSmashListener;)V",
+              "Lnet/pubnative/lite/sdk/rewarded/HyBidRewardedAd;->show()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.5": "a9f914525493b6e4845b8589ddd746caa177efb5856062006ea0eefc25ff68ce"
+      }
+    }
+  ]
+}

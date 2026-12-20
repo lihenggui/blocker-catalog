@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.appmetrica.analytics:analytics-ad-revenue-applovin-v12",
+      "namespace": "io.appmetrica.analytics.adrevenue.applovin.v12",
+      "declarations": [
+        "class:io.appmetrica.analytics.adrevenue.applovin.v12.internal.AppLovinClientModuleEntryPoint",
+        "instance:Lio/appmetrica/analytics/adrevenue/applovin/v12/internal/AppLovinClientModuleEntryPoint;->initClientSide(Lio/appmetrica/analytics/modulesapi/internal/client/ClientContext;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.appmetrica.analytics.adrevenue.applovin.v12.impl.b": "743b59f3124192f58b51394c95361e341db4eaba024e31100ce5f3deae659c2f"
+        },
+        "paths": [
+          {
+            "kind": "ad-measurement",
+            "path": [
+              "Lio/appmetrica/analytics/adrevenue/applovin/v12/impl/b;->process([Ljava/lang/Object;)Z",
+              "Lio/appmetrica/analytics/modulesapi/internal/common/InternalClientModuleFacade;->reportAdRevenue(Lio/appmetrica/analytics/modulesapi/internal/client/adrevenue/ModuleAdRevenue;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "7.8.0": "05bda8b772eb2f088846b50a5115abaf82f039ea8c1263cbb9aea494adeed728"
+      }
+    }
+  ]
+}

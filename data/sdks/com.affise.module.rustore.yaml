@@ -1,0 +1,26 @@
+id: com.affise.module.rustore
+name: RuStore Referrer
+category: attribution
+icon: icon/affise.svg
+website: https://affise.com/
+i18n:
+  en:
+    company: Affise
+    description: Affise Attribution Library RuStore Module
+  zh-CN:
+    company: Affise
+    description: Affise 归因库 RuStore 模块
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.affise.attribution.module.rustore.referrer.RuStoreReferrerUseCase
+variants:
+  standard:
+    sources:
+      com.affise:module-rustore:
+      - 1.6.59
+    allOf:
+    - class:com.affise.attribution.module.rustore.referrer.RuStoreReferrerUseCase
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/affise/attribution/module/rustore/RuStoreModule;->start()V

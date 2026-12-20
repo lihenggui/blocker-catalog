@@ -1,0 +1,23 @@
+id: io.github.beesads.adapter.tradplus
+name: BeesAds TradPlus Adapter
+category: advertising-mediation
+website: https://beesads.gitbook.io/documentation/shi-yong-zhi-nan/deng-lu-bing-jin-ru-beesads
+i18n:
+  en:
+    description: Bees android sdk
+  zh-CN:
+    description: Bees 的 Android SDK
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.tradplus.InterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.beesads.mediation.adapters.tradplus.RewardAdapter
+variants:
+  standard:
+    sources:
+      io.github.beesads:adapter-tradplus:
+      - 1.0.3
+    allOf:
+    - class:com.beesads.mediation.adapters.tradplus.BannerAdapter

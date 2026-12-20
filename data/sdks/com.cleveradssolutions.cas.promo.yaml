@@ -1,0 +1,46 @@
+id: com.cleveradssolutions.cas.promo
+name: CAS Cross Promo
+category: advertising
+icon: icon/clever-ads-solutions.svg
+website: https://cas.ai
+i18n:
+  en:
+    company: Clever Ads Solutions
+    description: The Cross Promo mediation adapter is a library that handles communication between the
+      CAS.AI SDK and the Cross Promo SDK.
+  zh-CN:
+    company: Clever Ads Solutions
+    description: Cross Promo 广告聚合适配器库，用于处理 CAS.AI SDK 与 Cross Promo SDK 之间的通信。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.cleveradssolutions.adapters.promo.zj
+components:
+  com.cleveradssolutions.adapters.promo.views.CrossPromo: null
+  com.cleveradssolutions.adapters.promo.views.InterstitialAdActivity: null
+variants:
+  standard:
+    sources:
+      com.cleveradssolutions:cas-promo:
+      - 3.6.0
+      - 3.6.1
+      - 3.7.0
+      - 3.7.2
+      - 3.7.3
+      - 3.8.0
+      - 3.8.1
+      - 3.9.0
+      - 3.9.1
+      - 3.9.10
+      - 3.9.2
+      - 3.9.3
+      - 3.9.4
+      - 3.9.5
+      - 3.9.6
+      - 3.9.7
+      - 3.9.8
+      - 3.9.9
+      - 4.0.2
+      - 4.7.1
+    allOf:
+    - class:com.cleveradssolutions.adapters.promo.views.CrossPromo

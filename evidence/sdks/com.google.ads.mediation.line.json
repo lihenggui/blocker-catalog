@@ -1,0 +1,61 @@
+{
+  "groups": [
+    {
+      "module": "com.google.ads.mediation:line",
+      "namespace": "com.google.ads.mediation.line",
+      "declarations": [
+        "class:com.google.ads.mediation.line.LineMediationAdapter",
+        "instance:Lcom/google/ads/mediation/line/LineInitializer;->initialize(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "versions": {
+        "3.1.1.2": "741dad2932a5afc9f6d35b5ce968d3a8caa82632aed5315046c4dd133cba3ecb",
+        "3.2.0.0": "b69c578d1897a12d3563a35f0294e22b095e3f302f9e6757c7dd18912643accd",
+        "3.2.0.1": "60d5aad919a79d9dde87ebd5a72cc8b76f7c3deca7ef5cbfafd665dc4832ede6"
+      },
+      "behaviorByVersion": {
+        "3.1.1.2": {
+          "classes": {
+            "com.google.ads.mediation.line.LineInterstitialAd": "e99bda33e69b03354f5ad27b3c396dc8c4842fc59a7da8d67e15255653e2c17f"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/line/LineInterstitialAd;->loadRtbAd(Landroid/content/Context;)V",
+                "Lcom/five_corp/ad/AdLoader;->loadInterstitialAd(Lcom/five_corp/ad/BidData;Lcom/five_corp/ad/AdLoader$LoadInterstitialAdCallback;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.0.0": {
+          "classes": {
+            "com.google.ads.mediation.line.LineInterstitialAd": "dfa056220ff82b607d58a44ea1e68ec413ceaec67d6369fc1b2f8861fab966fe"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/line/LineInterstitialAd;->loadRtbAd(Landroid/content/Context;)V",
+                "Lcom/five_corp/ad/AdLoader;->loadInterstitialAd(Lcom/five_corp/ad/BidData;Lcom/five_corp/ad/AdLoader$LoadInterstitialAdCallback;)V"
+              ]
+            }
+          ]
+        },
+        "3.2.0.1": {
+          "classes": {
+            "com.google.ads.mediation.line.LineInterstitialAd": "300ce5b11953146017b7d7c888aa47eafe0ebf4641cc4b981dce4b167369a733"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/google/ads/mediation/line/LineInterstitialAd;->loadRtbAd(Landroid/content/Context;)V",
+                "Lcom/five_corp/ad/AdLoader;->loadInterstitialAd(Lcom/five_corp/ad/BidData;Lcom/five_corp/ad/AdLoader$LoadInterstitialAdCallback;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

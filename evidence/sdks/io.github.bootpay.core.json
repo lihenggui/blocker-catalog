@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "io.github.bootpay:core",
+      "namespace": "kr.co.bootpay.core",
+      "declarations": [
+        "class:kr.co.bootpay.core.Bootpay",
+        "method:Lkr/co/bootpay/core/BootpayAnalytics;->init(Landroid/content/Context;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "kr.co.bootpay.core.analytics.AnalyticsPresenter": "1a9c003f9266b628d63271f8a690bb5dd63c4f0b1fcf827b8a4d442376618eec"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lkr/co/bootpay/core/analytics/AnalyticsPresenter;->pageTrace(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V",
+              "Lretrofit2/Call;->enqueue(Lretrofit2/Callback;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "8e33095d94c6477e3104b0cc70b74c53d8ab797c226497fb8436898f5f22c468"
+      }
+    }
+  ]
+}

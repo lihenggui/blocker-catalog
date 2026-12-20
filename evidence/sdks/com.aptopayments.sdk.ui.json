@@ -1,0 +1,290 @@
+{
+  "groups": [
+    {
+      "module": "com.aptopayments.sdk:ui",
+      "namespace": "com.aptopayments.sdk",
+      "declarations": [
+        "class:com.aptopayments.sdk.core.platform.AptoUiSdk",
+        "instance:Lcom/aptopayments/sdk/core/platform/AptoUiSdk;->initialize(Landroid/app/Application;Ljava/util/List;)V",
+        "instance:Lcom/aptopayments/sdk/core/platform/AptoUiSdk;->initializeWithApiKey(Landroid/app/Application;Ljava/lang/String;Lcom/aptopayments/mobile/platform/AptoSdkEnvironment;Ljava/util/List;)V"
+      ],
+      "components": [
+        "component:activity:com.aptopayments.sdk.features.card.CardActivity"
+      ],
+      "versions": {
+        "3.10.0": "d54dc0fd181d6bb35c1386fdaf60fcf96d1165772d0bb430f37aad7636d98da5",
+        "3.11.0": "c52e63d9c02dd952ee16cad54c7ff402d42b8da2be782705d8fdb869882d1cb9",
+        "3.11.1": "72975807150fb58d41c5b3f691885b387d346a17ff250c94dfb49af8689d519f",
+        "3.12.0": "6f075ada4fc222b6f78abcd74595ba7e749a22dc9ee4c33f8aec29425a8cdb9a",
+        "3.12.1": "ebbffa1190742703e85003f5973751fa12368d3dbef3c0cf0bf61d39a3f83013",
+        "3.13.0": "7d7d030ab2ef021e3b458390e51cbee66edde4a57940ebbb90063f849b9ec315",
+        "3.14.0": "d411faac3f0692ff762059701de49ed8259eed14e5b7a7ab5e87aa1debd07fb5",
+        "3.14.1": "26aac56ea0c38a665922b9b4e509db99bf3864da0734fa177ec419b3d1548341",
+        "3.15.0": "e9893c0ab9fd697d8e14c2fd216dafc4c3d039fd0fbf64c40913b0dc5d468193",
+        "3.16.0": "12afa12888e3559b36469199d09805b4f6120d50e05bd15bdf8563df2d7b60f2",
+        "3.17.0": "1c9915c0f1e6c2189f93da6f9d8aac9c5e88f6e6b45bf138bedcc957b3a405e8",
+        "3.17.1": "5c1267116792a0374ab3e810d873f59db6b3971e4beca308b99cfcabe69d3004",
+        "3.17.2": "458a686bbeda2b4829bf62178d8c454b31fc8c19fbf90fc78e8a96c8cb8048b0",
+        "3.20.0": "39079a4b7bd631e0be4d260519d188b0d7259b24a602256be17b870f457affd1",
+        "3.20.1": "8b871186f5a727a0c4a5abf149c449f9ce90d36434fb8f433d1e2ef3de833cb2",
+        "3.20.2": "1e7b14606a3c7bdba7a34e3aa71e87e625a9295a7a5223c20276c3efe94d5af0",
+        "3.9.0": "00ee37e9e57703c5da46b66c6f85052e47814ee75e5a7448e147502db7674ecf",
+        "3.9.1": "f47d6102d61b53778d7d5149f0ff7d799f743d7c696f99f89426bc937c1b3699"
+      },
+      "behaviorByVersion": {
+        "3.10.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "72b3c446df445e061093342fe61141f83e5af35990165c790022c6e0f9fbd66b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.11.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "72b3c446df445e061093342fe61141f83e5af35990165c790022c6e0f9fbd66b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.11.1": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "72b3c446df445e061093342fe61141f83e5af35990165c790022c6e0f9fbd66b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.12.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "03447ad038fa135b2e8af773b683aedb33b836dd83fbc27508d92408dd5fbd4e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.12.1": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "03447ad038fa135b2e8af773b683aedb33b836dd83fbc27508d92408dd5fbd4e"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.13.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "57de69b467b7eb162ac1e0efaf1ba29754b16bbf2b643e9da89ed72cfc0c2976"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.14.1": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.15.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.16.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.17.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.17.1": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.17.2": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.20.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.20.1": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.20.2": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "69623ad19a90b816f925c8cf836486cedaea9c65d0bf3e976dd6677a29e9556a"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/sdk/features/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.9.0": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "72b3c446df445e061093342fe61141f83e5af35990165c790022c6e0f9fbd66b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        },
+        "3.9.1": {
+          "classes": {
+            "com.aptopayments.sdk.features.analytics.AnalyticsManager": "72b3c446df445e061093342fe61141f83e5af35990165c790022c6e0f9fbd66b"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/aptopayments/sdk/features/analytics/AnalyticsManager;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V",
+                "Lcom/aptopayments/sdk/features/analytics/MixpanelAnalyticsService;->track(Lcom/aptopayments/mobile/analytics/Event;Lorg/json/JSONObject;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

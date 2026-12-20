@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-vivo",
+      "namespace": "com.tradplus.ads.vivo",
+      "declarations": [
+        "class:com.tradplus.ads.vivo.VivoInitManager",
+        "instance:Lcom/tradplus/ads/vivo/VivoInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.tradplus.ads.vivo.VivoBanner": "cd02e03fe398f22005be1ea4e6ebdd83d87baf61f907847ccd8e9f0c35a9df3f"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/tradplus/ads/vivo/VivoBanner;->request(Landroid/content/Context;)V",
+              "Lcom/vivo/mobilead/unified/banner/UnifiedVivoBannerAd;->loadAd()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "78.14.0.0.1": "7d8ccfc8c508120235bc6d8bee3256284661d0128200253fdcedb79c7d6b82b5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+id: com.fillr.fillr.browser.sdk.fillrcartscraper
+name: Fillr Browser SDK Cart Scraper
+category: autofill
+website: https://fillr.com
+i18n:
+  en:
+    company: Fillr
+    description: An autofill product by Fillr, browser component.
+  zh-CN:
+    company: Fillr
+    description: Fillr 提供的自动填充产品，浏览器组件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.fillr.browsersdk.analytics.FillrAnalyticsManager
+variants:
+  standard:
+    sources:
+      com.fillr:fillr-browser-sdk-fillrcartscraper:
+      - 8.9.0
+      com.fillr:fillr-browser-sdk-fillrdefault:
+      - 8.9.0
+    allOf:
+    - class:com.fillr.browsersdk.Fillr
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;)V
+    - route: explicit
+      entryPoint: instance:Lcom/fillr/browsersdk/Fillr;->initialise(Lcom/fillr/browsersdk/FillrConfig;Landroid/app/Activity;Lcom/fillr/browsersdk/Fillr$BROWSER_TYPE;Lcom/fillr/browsersdk/model/FillrBrowserProperties;)V

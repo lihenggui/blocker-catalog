@@ -1,0 +1,27 @@
+id: com.adpushup.apmobilesdk.apclarity
+name: AP Clarity
+category: analytics
+website: https://github.com/ankushkumar5/AdPushupLicenses/
+i18n:
+  en:
+    company: AdPushup
+    description: Ap Clarity Plugin by AdPushup
+  zh-CN:
+    company: AdPushup
+    description: AdPushup 提供的 Ap Clarity 插件
+capabilities:
+- kind: session-replay
+  allOf:
+  - class:com.adpushup.apmobilesdk.clarity.a
+variants:
+  standard:
+    sources:
+      com.adpushup.apmobilesdk:apclarity:
+      - 1.9.3
+      com.adpushup.apmobilesdk:clarity:
+      - 1.8.8
+    allOf:
+    - class:com.adpushup.apmobilesdk.clarity.ApClarity
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adpushup/apmobilesdk/clarity/ApClarity;->init(Landroid/content/Context;)V

@@ -1,0 +1,23 @@
+id: com.redbricklane.zapr.admob.zapr.admob.adapter
+name: Zapr AdMob Adapter
+category: ads
+website: https://bitbucket.org/zapr
+i18n:
+  en:
+    description: Zapr SDK Adapter for AdMob SDK
+  zh-CN:
+    description: AdMob SDK 的 Zapr SDK 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.redbricklane.zapr.mediation.admob.BannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.redbricklane.zapr.mediation.admob.InterstitialAdAdapter
+variants:
+  standard:
+    sources:
+      com.redbricklane.zapr.admob:zapr-admob-adapter:
+      - 8.1.0
+    allOf:
+    - class:com.redbricklane.zapr.mediation.admob.VideoAdapter

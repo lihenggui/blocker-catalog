@@ -1,0 +1,37 @@
+id: net.consentmanager.sdk.android
+name: ConsentManager
+category: consent-management
+website: https://github.com/iubenda/cm-sdk-android/
+i18n:
+  en:
+    description: CMP SDK for integrating our consent management solution.
+  zh-CN:
+    description: 用于集成隐私同意管理（CMP）解决方案的 SDK。
+components:
+  net.consentmanager.sdk.consentlayer.ui.consentLayer.CmpConsentLayerActivity: null
+variants:
+  standard:
+    sources:
+      net.consentmanager.sdk:android:
+      - 2.2.0
+      - 2.3.0
+      - 2.3.0-beta
+      - 2.3.0-beta-2
+      - 2.3.0-beta-3
+      - 2.3.1
+      - 2.3.2
+      - 2.3.2-dev
+      - 2.3.3
+      - 2.3.3-ktx-1.7
+      - 2.3.4-ktx-1.7
+      - 2.3.5-ktx-1.7
+      - 2.4.0
+      - 2.4.1
+      - 2.5.0
+      - 2.5.1
+      - 2.5.2
+      - 2.5.2-nzz
+      - 2.5.3
+      - 2.5.4
+    allOf:
+    - class:net.consentmanager.sdk.CmpManager

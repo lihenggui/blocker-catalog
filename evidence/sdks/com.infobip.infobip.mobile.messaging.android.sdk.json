@@ -1,0 +1,676 @@
+{
+  "groups": [
+    {
+      "module": "com.infobip:infobip-mobile-messaging-android-sdk",
+      "namespace": "org.infobip.mobile.messaging",
+      "declarations": [
+        "class:org.infobip.mobile.messaging.MobileMessagingCore",
+        "instance:Lorg/infobip/mobile/messaging/MobileMessaging$Builder;->build()Lorg/infobip/mobile/messaging/MobileMessaging;",
+        "instance:Lorg/infobip/mobile/messaging/MobileMessaging$Builder;->build(Lorg/infobip/mobile/messaging/MobileMessaging$InitListener;)Lorg/infobip/mobile/messaging/MobileMessaging;"
+      ],
+      "components": [
+        "component:activity:org.infobip.mobile.messaging.NotificationTapReceiverActivity",
+        "component:activity:org.infobip.mobile.messaging.view.WebViewActivity",
+        "component:receiver:org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver",
+        "component:receiver:org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver",
+        "component:service:org.infobip.mobile.messaging.cloud.firebase.MobileMessagingFirebaseService",
+        "component:service:org.infobip.mobile.messaging.platform.MobileMessagingJobService"
+      ],
+      "versions": {
+        "13.22.0": "dcfc0a06513721f9e324a3d1bf55268cc8399345d921492cae2089a009c0b3a0",
+        "14.11.0": "9e2cc527c137357ac45bfb144e045881afc8d9d1804ad7185f2515c40d9835fd",
+        "14.12.0": "9b2d3170035fb9ae866e45d26a6e261c9e301d6e4666226663b967fda81dd4c2",
+        "14.13.0": "ace8bf4cd0e7ad5bd6e0b9dff233fbe158628f0bf95c01ccbd44711cf132ce5e",
+        "14.14.0": "0acce85919b6f7df15b355d10cd47c13807893eda9a913fa573d8b8b6782c711",
+        "14.14.1": "db66fbf1974e9a1f8965b0ab6842bad992b2ccb1bb98569f24736138606c8420",
+        "14.14.2": "9d7d29ac2a15905a28bdb7d7535ca18b5ffb852c9dbc90987d2d8e3fcb364fe9",
+        "14.14.3": "f614deb2dc59b9509f3fdbd90e7fb555092754fbc8e4a029d6438f29eefc0e88",
+        "14.14.4": "4557b47f21799eb87b9018bbc6292f1dd56a0c94b3de521f8664136d784d569b",
+        "14.14.5": "425b263b1cb16ed9929ddb82dadfde422aa7fe7ee459618a4d151a533dafa42b",
+        "14.15.0": "c261d986d66be053b17a062d28529171fee6aba94020b7c4c6cf1294dcd38dab",
+        "14.15.1": "63a20be18e8466723918c4230407054402bb01db19476f3341a14db46039ffc9",
+        "14.16.0": "ff860a21203d29918a829104dcd58dac3d264d88481513f8b78c33322f4f2d89",
+        "14.16.0.": "3c38cafb6fb305521cf87407f877477cf97527d804fb7cbd134d16c2f0086f81",
+        "15.0.0": "9b105e74bdd445b438272e43ee41adf7ee79432d8c85b4d25ebe45c035939521",
+        "15.0.1": "d6ded35367570eac6acdf44b996be7b16a2fb0648fa1015b01d322d335eb3c49",
+        "15.1.0": "4b76e6609b9bb210ca3d6d87f61cdf08de9472935210062b26773de3ddfe5010",
+        "16.0.0": "06edbceb1bfb996c48e70981aee813974e495b5b9c43cd26ec008a71c4cf3097",
+        "16.1.0": "8cd860edd02ba84b2bb9e0cf1428396f573c2ed04a9a3fe50872b0c070e2ab78",
+        "16.2.0": "e2d1d46b97456bc5a319f79ff9a33116e314b83a422c0960f88525d07d57ce4e",
+        "16.3.0": "9189efbfeff4f7ed652a228693005e75cc20d1e783f7adea4369effb524d2c54"
+      },
+      "behaviorByVersion": {
+        "13.22.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "dad93992439120d009c225ae47eda5b214faac59abf4322ddb6291ddcfb0844f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.11.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.12.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.13.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.14.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.14.1": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.14.2": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.14.3": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.14.4": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.14.5": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.15.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.15.1": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.16.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "14.16.0.": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "15.0.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "15.0.1": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "15.1.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "16.0.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "16.1.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "31ee2161f816adede8c4359f8170ff2551acd5faf7cea23160748fe37c499490"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "16.2.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "31ee2161f816adede8c4359f8170ff2551acd5faf7cea23160748fe37c499490"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "16.3.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "31ee2161f816adede8c4359f8170ff2551acd5faf7cea23160748fe37c499490"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "module": "com.infobip:infobip-mobile-messaging-huawei-sdk",
+      "namespace": "org.infobip.mobile.messaging",
+      "declarations": [
+        "class:org.infobip.mobile.messaging.MobileMessagingCore",
+        "instance:Lorg/infobip/mobile/messaging/MobileMessaging$Builder;->build()Lorg/infobip/mobile/messaging/MobileMessaging;",
+        "instance:Lorg/infobip/mobile/messaging/MobileMessaging$Builder;->build(Lorg/infobip/mobile/messaging/MobileMessaging$InitListener;)Lorg/infobip/mobile/messaging/MobileMessaging;"
+      ],
+      "components": [
+        "component:activity:org.infobip.mobile.messaging.NotificationTapReceiverActivity",
+        "component:activity:org.infobip.mobile.messaging.view.WebViewActivity",
+        "component:receiver:org.infobip.mobile.messaging.MobileMessagingConnectivityReceiver",
+        "component:receiver:org.infobip.mobile.messaging.interactive.notification.NotificationActionTapReceiver",
+        "component:service:org.infobip.mobile.messaging.cloud.hms.MobileMessagingHmsService",
+        "component:service:org.infobip.mobile.messaging.platform.MobileMessagingJobService"
+      ],
+      "versions": {
+        "7.11.0": "f1f34b941d7bdb00cd76346250998b217ab93c103e98cdb0a4404d280929109c",
+        "8.10.0": "6ed7a8d97fd5cecc8d7bbf1991accc958c3cf23e920d250f733c013221f6c701",
+        "8.11.0": "52f87d014f111c00ce8d15828ff1c0b4792c9129ff36befc36c6c7b72eaba560",
+        "8.11.1": "52f87d014f111c00ce8d15828ff1c0b4792c9129ff36befc36c6c7b72eaba560",
+        "8.11.2": "52f87d014f111c00ce8d15828ff1c0b4792c9129ff36befc36c6c7b72eaba560",
+        "8.12.0": "52f87d014f111c00ce8d15828ff1c0b4792c9129ff36befc36c6c7b72eaba560",
+        "8.13.0": "65c21c6fedb83efae658209104c5da4e04a3128fde90116037853d33182638dc",
+        "8.13.1": "65c21c6fedb83efae658209104c5da4e04a3128fde90116037853d33182638dc",
+        "8.14.0": "65c21c6fedb83efae658209104c5da4e04a3128fde90116037853d33182638dc",
+        "8.6.5": "b5d29662f69820d4e8027c2fc7e8987f66a77853acb711489b9e7e0cd4454e4a",
+        "8.6.6": "b5d29662f69820d4e8027c2fc7e8987f66a77853acb711489b9e7e0cd4454e4a",
+        "8.6.7": "f41dfb80a97027f13593168cd32d487c0b885fbeacdc80ec056e4e10ccaff054",
+        "8.7.0": "f41dfb80a97027f13593168cd32d487c0b885fbeacdc80ec056e4e10ccaff054",
+        "8.7.1": "f41dfb80a97027f13593168cd32d487c0b885fbeacdc80ec056e4e10ccaff054",
+        "8.7.2": "6ed7a8d97fd5cecc8d7bbf1991accc958c3cf23e920d250f733c013221f6c701",
+        "8.7.3": "6ed7a8d97fd5cecc8d7bbf1991accc958c3cf23e920d250f733c013221f6c701",
+        "8.7.3.": "6ed7a8d97fd5cecc8d7bbf1991accc958c3cf23e920d250f733c013221f6c701",
+        "8.8.0": "6ed7a8d97fd5cecc8d7bbf1991accc958c3cf23e920d250f733c013221f6c701",
+        "8.9.0": "6ed7a8d97fd5cecc8d7bbf1991accc958c3cf23e920d250f733c013221f6c701",
+        "9.0.0": "cfd606035ea549580a16bfd45dfbb13079962c3713874768a12c901d36eb114b",
+        "9.1.0": "cfd606035ea549580a16bfd45dfbb13079962c3713874768a12c901d36eb114b"
+      },
+      "behaviorByVersion": {
+        "7.11.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "dad93992439120d009c225ae47eda5b214faac59abf4322ddb6291ddcfb0844f"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.10.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.11.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.11.1": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.11.2": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.12.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.13.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.13.1": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.14.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "eebf4e133f5f767edd8e8de97dc6a2949a48974886d9dac6c06932e102eaba63"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.6.5": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.6.6": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.6.7": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.7.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.7.1": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.7.2": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.7.3": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.7.3.": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.8.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "8.9.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "c069911e43097b5e119ad684790f0764f5ff01b1b7c4b7c1bbd9839959ffaf46"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "9.0.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "31ee2161f816adede8c4359f8170ff2551acd5faf7cea23160748fe37c499490"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        },
+        "9.1.0": {
+          "classes": {
+            "org.infobip.mobile.messaging.mobileapi.events.UserEventsSynchronizer": "31ee2161f816adede8c4359f8170ff2551acd5faf7cea23160748fe37c499490"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer;->reportCustomEvent(Lorg/infobip/mobile/messaging/CustomEvent;Lorg/infobip/mobile/messaging/MobileMessaging$ResultListener;)V",
+                "Lorg/infobip/mobile/messaging/mobileapi/events/UserEventsSynchronizer$2;->execute(Ljava/util/concurrent/Executor;[Ljava/lang/Object;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

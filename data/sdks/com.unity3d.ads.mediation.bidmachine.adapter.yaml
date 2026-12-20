@@ -1,0 +1,26 @@
+id: com.unity3d.ads.mediation.bidmachine.adapter
+name: IronSource BidMachine Adapter
+category: ad-mediation
+icon: icon/unity3d.svg
+website: http://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Bidmachine adapter for Unity LevelPlay for Android
+  zh-CN:
+    company: Unity
+    description: 适用于 Android 版 Unity LevelPlay 的 Bidmachine 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.bidmachine.interstitial.BidMachineInterstitialAdapter
+variants:
+  standard:
+    sources:
+      com.unity3d.ads-mediation:bidmachine-adapter:
+      - 4.3.13
+    allOf:
+    - class:com.ironsource.adapters.bidmachine.BidMachineAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/bidmachine/BidMachineAdapter;->initSdk(Ljava/lang/String;)V

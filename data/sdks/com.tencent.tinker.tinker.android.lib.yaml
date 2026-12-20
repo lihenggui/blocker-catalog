@@ -1,0 +1,54 @@
+id: com.tencent.tinker.tinker.android.lib
+name: Tinker
+category: hot-patching
+v2RuleId: 12
+variants:
+  api-380ded7e91:
+    sources:
+      com.tencent.tcr:tinker-android-lib:
+      - 2.0.0
+      - 2.0.1
+      - 2.0.2
+      - 2.0.3
+      - 2.0.4
+    allOf:
+    - class:com.tencent.tinker.lib.patch.BasePatchInternal
+    - class:com.tencent.tinker.lib.tinker.TinkerInstaller
+  initialize:
+    sources:
+      com.tencent.tinker:tinker-android-lib:
+      - 1.9.15.2
+    allOf:
+    - class:com.tencent.tinker.lib.patch.BasePatchInternal
+    - class:com.tencent.tinker.lib.tinker.Tinker
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/tinker/lib/tinker/Tinker;->install(Landroid/content/Intent;)V
+    - route: explicit
+      entryPoint: instance:Lcom/tencent/tinker/lib/tinker/Tinker;->install(Landroid/content/Intent;Ljava/lang/Class;Lcom/tencent/tinker/lib/patch/AbstractPatch;)V
+  standard:
+    sources:
+      com.tencent.tinker:tinker-android-lib:
+      - 1.9.14.16
+      - 1.9.14.17
+      - 1.9.14.18
+      - 1.9.14.19
+      - 1.9.14.20
+      - 1.9.14.21
+      - 1.9.14.22
+      - 1.9.14.23
+      - 1.9.14.23.1
+      - 1.9.14.24
+      - 1.9.14.25
+      - 1.9.14.25.1
+      - 1.9.14.25.2
+      - 1.9.14.25.3
+      - 1.9.14.26
+      - 1.9.14.26.3
+      - 1.9.14.27
+      - 1.9.15
+      - 1.9.15.1
+      - 1.9.15.2
+    allOf:
+    - class:com.tencent.tinker.lib.patch.BasePatchInternal
+    - class:com.tencent.tinker.lib.tinker.Tinker

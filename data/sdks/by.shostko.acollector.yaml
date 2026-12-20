@@ -1,0 +1,19 @@
+id: by.shostko.acollector
+name: ACollector
+category: analytics
+website: https://github.com/shostko/aCollector
+i18n:
+  en:
+    description: Analytics Collector library for android
+  zh-CN:
+    description: 适用于 Android 的统计分析采集库
+variants:
+  standard:
+    sources:
+      by.shostko:aCollector:
+      - 0.2.2
+    allOf:
+    - class:by.shostko.acollector.ACollector
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lby/shostko/acollector/ACollector;->init(Lkotlin/jvm/functions/Function1;)V

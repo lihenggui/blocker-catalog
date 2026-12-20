@@ -1,0 +1,28 @@
+id: io.bidapp.networks.unity
+name: Unity Ads (Bidapp)
+category: advertising
+website: https://github.com/bidapphub/bidapp-ads-android
+i18n:
+  en:
+    company: bidapp
+    description: Unity adapter for Bidapp mediation
+  zh-CN:
+    company: bidapp
+    description: Bidapp 广告聚合的 Unity 适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.unity.BIDUnityBanner
+- kind: ad-mediation
+  allOf:
+  - class:io.bidapp.networks.unity.BIDUnityFullscreen
+variants:
+  standard:
+    sources:
+      io.bidapp.networks:unity:
+      - 2.4.0
+    allOf:
+    - class:io.bidapp.networks.unity.BIDUnitySDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/bidapp/networks/unity/BIDUnitySDK;->initializeSDK(Landroid/content/Context;)V

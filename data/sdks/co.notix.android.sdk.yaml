@@ -1,0 +1,53 @@
+id: co.notix.android.sdk
+name: Notix Ads SDK
+category: advertising
+website: https://github.com/propellerads/notix-inapp-android
+i18n:
+  en:
+    description: Notix InApp Android SDK
+  zh-CN:
+    description: Notix 应用内消息 Android SDK
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:co.notix.interstitial.NotixInterstitial$Companion
+- kind: ad-serving
+  allOf:
+  - class:co.notix.lsi.LockScreenInterstitialWorker
+components:
+  co.notix.appopen.AppOpenActivity: null
+  co.notix.interstitial.InterstitialActivity: null
+  co.notix.interstitial.WebViewInterstitialActivity: null
+  co.notix.lsi.LockScreenInterstitialActivity: null
+  co.notix.push.NotificationClickHandlerActivity: null
+  co.notix.push.firebase.NotixFirebaseMessagingService: null
+  co.notix.push.permissions.NotificationsPermissionActivity: null
+variants:
+  standard:
+    sources:
+      co.notix:android-sdk:
+      - 0.1.67
+      - 0.1.68
+      - 0.1.69
+      - 0.1.70
+      - 0.1.71
+      - 0.1.72
+      - 0.1.73
+      - 0.1.74
+      - 0.1.75
+      - 0.1.76
+      - 0.1.77
+      - 0.1.78
+      - 0.1.79
+      - 0.1.80
+      - 0.1.81
+      - 0.1.82
+      - 0.1.83
+      - 0.1.84
+      - 0.1.85
+      - 0.1.86
+    allOf:
+    - class:co.notix.startup.NotixInitializer
+    initialization:
+    - route: automatic
+      entryPoint: initializer:co.notix.startup.NotixInitializer

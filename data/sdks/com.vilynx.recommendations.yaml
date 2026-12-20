@@ -1,0 +1,26 @@
+id: com.vilynx.recommendations
+name: Vilynx Recommendations
+category: recommendations
+website: https://vilynx.com
+i18n:
+  en:
+    company: Vilynx
+    description: Legacy Vilynx Android SDK providing AI-powered video content recommendations and audience
+      profiling.
+  zh-CN:
+    company: Vilynx
+    description: 旧版 Vilynx Android SDK，提供基于 AI 的视频内容推荐与受众兴趣画像能力。
+capabilities:
+- kind: audience-profiling
+  allOf:
+  - class:com.vilynx.recommendations.Recommendations
+variants:
+  standard:
+    sources:
+      com.vilynx:recommendations:
+      - 1.2.2
+    allOf:
+    - class:com.vilynx.recommendations.Recommendations
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/vilynx/recommendations/VilynxRecommendations$Companion;->getInstance()Lcom/vilynx/recommendations/VilynxRecommendations;

@@ -1,0 +1,321 @@
+{
+  "groups": [
+    {
+      "module": "com.liveperson.android:infra",
+      "namespace": "com.liveperson.infra",
+      "declarations": [
+        "class:com.liveperson.infra.ForegroundService",
+        "class:com.liveperson.infra.Infra",
+        "class:com.liveperson.infra.otel.LPTelemetryManager",
+        "instance:Lcom/liveperson/infra/Infra;->init(Landroid/content/Context;Lcom/liveperson/infra/sdkstatemachine/init/InfraInitData;Lcom/liveperson/infra/statemachine/InitProcess;)V"
+      ],
+      "components": [
+        "component:provider:com.liveperson.infra.utils.LPInitProvider"
+      ],
+      "versions": {
+        "5.22.0": "c27a857329c03c9674b7133f9c646cd27e3e1d7d88fdc7db96ccbd11d705cdc9",
+        "5.22.0-beta01": "f2d966ca37c03a3a3a08e8e27f821c859e371e8a86d9321f102e8d31cd5dcfc2",
+        "5.23.0": "d49cb156849f2b5c97be0d377725ae5a4f4fd12b84cb5071d640629fbe144c60",
+        "5.23.0-beta01": "410988f9b63cae1e587c3c31f54df70befdd6c983dbdff5dbd329b619c52cd2a",
+        "5.23.1": "813c8b2ac33ec54250c3433c9b8912f51d7e113add032624c12be9dc58266ce3",
+        "5.24.0": "d7888e3a626c558ee61d07cf916ed8b7236d34f4f0c7fe105e40237e63b59f09",
+        "5.24.1": "9a2939819e38609d128ed2ad2a631bb2b2e6a68ec14d4730bd0884d9c8e1850a",
+        "5.24.1-beta.1": "827482802fc71143123b8f2fc2f09177ae5e0c4697767df68608fe8bbda1d8c3",
+        "5.24.1-beta.2": "834dad7dca2b728187897b8a18341e86eada061b2f0766493d84915dfc1769ae",
+        "5.25.0": "ace33bc736d8bd83c550b5777a2424b7444cb5e23620536f321e30f5e58ce971",
+        "5.25.1": "e5bdb43ace2997706c00076f9cbf605f442abf382901e171a8a46355a2b03414",
+        "5.25.1-beta.1": "ee266255e03eba8fdddb92e3310a045010d87107f6ef5bcf8d10825b493e714f",
+        "5.25.1-beta.2": "79513eb13afab6d13cccc8b3bb7a7e6d8936d97d2117ac0fbbb99c96f7680f99",
+        "5.26.0": "97f2236755986544e57695ffb0553862484a161ae4ecad383dfd2883cd755fc0",
+        "5.26.0-beta.1": "4835b80ef03ce06b1890af08a59971d53303e0040d36cf54bc9c4719c759e8ac",
+        "5.26.1": "1bf78feb5b7dba85594482e5fd42ccf19162839531fc5fd599ff0fbce96908ee",
+        "5.27.0": "2d98b47573a24f0019f5ec852c87d8c52d9f3d9ec61e0cffbf3c46aef770b20f",
+        "5.27.1": "cdcf54d8221a9eab28a75e7679b6619b4b3f057bd8c82597cacae20be12751ae",
+        "5.27.2": "0364fdf581a18e8bd142a2092d3405adff1ea84b72560a7bc7823d4a1b57e238",
+        "5.28.0": "2922f5adb11a7cbaa96226c7a70dea32d90b4c8c6f640d881b0f01044eadbf2a"
+      },
+      "behaviorByVersion": {
+        "5.22.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "91479d74200203b06fff653aab2813afeea9fb3984e637834a58196531ad6a93"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.22.0-beta01": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "91479d74200203b06fff653aab2813afeea9fb3984e637834a58196531ad6a93"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.23.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "91479d74200203b06fff653aab2813afeea9fb3984e637834a58196531ad6a93"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.23.0-beta01": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "91479d74200203b06fff653aab2813afeea9fb3984e637834a58196531ad6a93"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.23.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "91479d74200203b06fff653aab2813afeea9fb3984e637834a58196531ad6a93"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.24.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "91479d74200203b06fff653aab2813afeea9fb3984e637834a58196531ad6a93"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.24.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.24.1-beta.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.24.1-beta.2": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.25.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.25.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.25.1-beta.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.25.1-beta.2": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.26.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.26.0-beta.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.26.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.27.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.27.1": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.27.2": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "e7ad71c0c0a69a586fc026824684ddcff29baf703f30699f651fad1f71fec3f6"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        },
+        "5.28.0": {
+          "classes": {
+            "com.liveperson.infra.analytics.events.LPAnalyticsConsumerActions": "4c3b8a11418c34ca4970d2a16b67cf3a5527b3ef34fe6468d4e97de9a1b2ff70"
+          },
+          "paths": [
+            {
+              "kind": "behavior-analytics",
+              "path": [
+                "Lcom/liveperson/infra/analytics/events/LPAnalyticsConsumerActions;->trackStartNewConversation(Lcom/liveperson/infra/auth/LPAuthenticationType;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+                "Lcom/liveperson/infra/analytics/AnalyticsService;->logUserEvent(Lcom/liveperson/infra/analytics/AnalyticsEvent;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+id: io.github.bjmob.bjmob.bd
+name: Baidu Ads Adapter
+category: advertising
+website: https://github.com/bjmob/bjmob
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.bjmob.supplier.baidu.BDNativeExpressAdapter
+variants:
+  standard:
+    sources:
+      io.github.bjmob:bjmob-bd:
+      - 0.0.4
+      - 0.0.6
+    allOf:
+    - class:com.bjmob.supplier.baidu.BDUtil
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/bjmob/supplier/baidu/BDUtil;->initBDAccount(Lcom/bjmob/core/EABaseSupplierAdapter;)V

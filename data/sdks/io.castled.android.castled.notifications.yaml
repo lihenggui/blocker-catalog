@@ -1,0 +1,50 @@
+id: io.castled.android.castled.notifications
+name: Castled Notifications
+category: push-notifications
+website: https://github.com/castledio/castled-notifications-android
+i18n:
+  en:
+    company: Castled
+    description: Castled Android SDK for delivering personalized push notifications, in-app messages,
+      and user event tracking.
+  zh-CN:
+    company: Castled
+    description: Castled 客户互动 Android SDK，支持个性化推送通知、应用内消息与用户行为事件追踪。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.castled.android.notifications.tracking.events.service.TrackEventRepository
+components:
+  io.castled.android.notifications.inbox.views.CastledInboxActivity: null
+  io.castled.android.notifications.push.CastledFcmMessagingService: null
+  io.castled.android.notifications.push.CastledNotificationReceiver: null
+  io.castled.android.notifications.push.CastledNotificationReceiverAct: null
+variants:
+  standard:
+    sources:
+      io.castled.android:castled-notifications:
+      - 2.4.5
+      - 2.4.6
+      - 2.4.7
+      - 2.4.8
+      - 2.4.9
+      - 2.5.0
+      - 2.5.1
+      - 2.5.2
+      - 2.5.4
+      - 2.5.5
+      - 2.5.6
+      - 2.5.7
+      - 2.5.8
+      - 2.5.9
+      - 2.6.0
+      - 2.6.1
+      - 2.6.2
+      - 2.6.3
+      - 2.6.5
+      - 2.6.6
+    allOf:
+    - class:io.castled.android.notifications.CastledNotifications
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/castled/android/notifications/CastledNotifications;->initialize(Landroid/app/Application;Lio/castled/android/notifications/CastledConfigs;)V

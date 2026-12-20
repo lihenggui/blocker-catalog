@@ -1,0 +1,23 @@
+id: com.market.exposebox.android
+name: ExposeBox
+category: marketing
+website: https://exposebox.com/
+i18n:
+  en:
+    description: Library for integrating ExposeBox with Android apps
+  zh-CN:
+    description: 用于将 ExposeBox 集成至 Android 应用的依赖库
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.exposebox.sdk.sdk.ExposeBoxSDK
+variants:
+  standard:
+    sources:
+      com.market:exposebox-android:
+      - 1.2.0
+    allOf:
+    - class:com.exposebox.sdk.sdk.ExposeBoxSDK
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/exposebox/sdk/sdk/ExposeBoxSDK$Companion$Builder;->build()V

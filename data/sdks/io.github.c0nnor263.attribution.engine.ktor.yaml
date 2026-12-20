@@ -1,0 +1,19 @@
+id: io.github.c0nnor263.attribution.engine.ktor
+name: Attribution Engine Ktor
+category: attribution
+website: https://github.com/c0nnor263/AttributionManager
+i18n:
+  en:
+    description: HTTP Engine for AttributionManager
+  zh-CN:
+    description: AttributionManager 的 HTTP 引擎
+variants:
+  standard:
+    sources:
+      io.github.c0nnor263:attribution-engine-ktor:
+      - 1.0.0
+    allOf:
+    - class:io.github.c0nnor263.attribution_engine_ktor.KtorEngine
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lio/github/c0nnor263/attribution_engine_ktor/data/KtorEngineBuilder;->build()Lio/github/c0nnor263/attribution_engine_ktor/KtorEngine;

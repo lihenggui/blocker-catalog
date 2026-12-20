@@ -1,0 +1,23 @@
+id: pub.adfly.adapter.max
+name: AdFly MAX Adapter
+category: ad-mediation
+website: https://adfly.co/
+i18n:
+  en:
+    description: Mediation Network adapter for Max
+  zh-CN:
+    description: Max 聚合网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.adfly.mediation.max.AdFlyMediationAdapter
+variants:
+  standard:
+    sources:
+      pub.adfly:adapter-max:
+      - 0.20.0.0
+    allOf:
+    - class:com.adfly.mediation.max.AdFlyMediationAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/adfly/mediation/max/AdFlyMediationAdapter;->initialize(Lcom/applovin/mediation/adapter/parameters/MaxAdapterInitializationParameters;Landroid/app/Activity;Lcom/applovin/mediation/adapter/MaxAdapter$OnCompletionListener;)V

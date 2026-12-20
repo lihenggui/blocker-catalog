@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "module": "com.rudderstack.android.integration:sprig",
+      "namespace": "com.rudderstack.android.integration.sprig",
+      "declarations": [
+        "class:com.rudderstack.android.integration.sprig.SprigIntegrationFactory"
+      ],
+      "behavior": {
+        "classes": {
+          "com.rudderstack.android.integration.sprig.SprigIntegrationFactory": "d8eeaaeca906d79172f1b29175a2617a8dc5985dad5d5964f66ffd1297fe9241"
+        },
+        "paths": [
+          {
+            "kind": "audience-profiling",
+            "path": [
+              "Lcom/rudderstack/android/integration/sprig/SprigIntegrationFactory;->processSprigAttributes(Ljava/util/Map;)V",
+              "Lcom/userleap/Sprig;->setVisitorAttribute(Ljava/lang/String;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/rudderstack/android/integration/sprig/SprigIntegrationFactory;->processTrackEvent(Lcom/rudderstack/android/sdk/core/RudderMessage;)V",
+              "Lcom/userleap/Sprig;->track(Lcom/userleap/EventPayload;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "501f1c53417c0cea09f0e846c6bbe53a5b851869ef664821f9974d40696d8c7c"
+      }
+    }
+  ]
+}

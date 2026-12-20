@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "module": "com.liveshopper.sdk:sdk",
+      "namespace": "com.liveshopper.sdk",
+      "declarations": [
+        "class:com.liveshopper.sdk.LiveShopperSDK",
+        "class:com.liveshopper.sdk.internal.services.TrackingService",
+        "instance:Lcom/liveshopper/sdk/LiveShopper;->initialize(Ljava/lang/String;)V",
+        "instance:Lcom/liveshopper/sdk/LiveShopperSDK;->initialize(Ljava/lang/String;)V"
+      ],
+      "components": [
+        "component:provider:com.liveshopper.sdk.internal.app.LSInitProvider",
+        "component:receiver:com.liveshopper.sdk.internal.location.LSLocationReceiver",
+        "component:service:com.liveshopper.sdk.internal.app.LSJobScheduler"
+      ],
+      "behavior": {
+        "classes": {
+          "com.liveshopper.sdk.LiveShopperSDK$TrackingImpl": "9864e5d325c77e4dd41acc518f44c9eebd68f1d73897e6328920b821c047de92"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/liveshopper/sdk/LiveShopperSDK$TrackingImpl;->once(Landroid/location/Location;Lkotlin/jvm/functions/Function4;)V",
+              "Lcom/liveshopper/sdk/internal/services/TrackingService;->track$sdk_release(Landroid/location/Location;ZLcom/liveshopper/sdk/LiveShopper$LSLocationSource;ZLkotlin/jvm/functions/Function4;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "0.0.1": "8f2824d2a214136078e3ccb567ff444782c87980419ca28a998da3b1602d74d2",
+        "0.0.2": "1733d45846e88b09cd99ab4dfb671da7a932eab40efd0fb23eb0c971b6a58603"
+      }
+    }
+  ]
+}

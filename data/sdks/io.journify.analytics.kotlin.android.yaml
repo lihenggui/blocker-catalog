@@ -1,0 +1,27 @@
+id: io.journify.analytics.kotlin.android
+name: Journify Analytics Android
+category: analytics
+website: https://github.com/journifyio/journify-android-sdk
+i18n:
+  en:
+    company: Journify
+    description: Capture & sync customer data to any marketing tool.
+  zh-CN:
+    company: Journify
+    description: 采集客户数据并同步至任意营销工具。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:io.journify.analytics.kotlin.android.utilities.DeepLinkUtils
+variants:
+  standard:
+    sources:
+      io.journify.analytics.kotlin:android:
+      - 1.0.8
+    allOf:
+    - class:io.journify.analytics.kotlin.android.plugins.AndroidLifecycle
+    initialization:
+    - route: explicit
+      entryPoint: method:Lio/journify/analytics/kotlin/android/AndroidAnalyticsKt;->Journify(Ljava/lang/String;Landroid/content/Context;)Lio/journify/analytics/kotlin/core/Journify;
+    - route: explicit
+      entryPoint: method:Lio/journify/analytics/kotlin/android/AndroidAnalyticsKt;->Journify(Ljava/lang/String;Landroid/content/Context;Lkotlin/jvm/functions/Function1;)Lio/journify/analytics/kotlin/core/Journify;

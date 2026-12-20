@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.yandex.pay:widget-badge",
+      "namespace": "com.yandex.pay.widgets.badge",
+      "declarations": [
+        "class:com.yandex.pay.widgets.badge.api.YPayBadges",
+        "instance:Lcom/yandex/pay/widgets/badge/api/YPayBadges;->init(Landroid/content/Context;Lcom/yandex/pay/widgets/badge/api/model/config/BadgesConfig;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yandex.pay.widgets.badge.internal.metrica.BadgesMetricaAggregator$EventsAggregator": "5ab196c346ba4836cbc811babd7f86932fd93ab6603c9284b7f84c7cd0775509"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/yandex/pay/widgets/badge/internal/metrica/BadgesMetricaAggregator$EventsAggregator;->sendRenderedEvent()V",
+              "Lcom/yandex/pay/widgets/badge/internal/metrica/BadgesMetrica;->sendEvent(Lcom/yandex/pay/widgets/badge/internal/metrica/events/BadgeEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "2.9.0": "06a8b1c9b2d2ef519d4a9e49948e23574cc8690eae1f02f55db36c12db1484de"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+id: com.notifyvisitors.twa.notifyvisitors
+name: NotifyVisitors TWA
+category: marketing
+v2RuleId: 496
+components:
+  com.notifyvisitors.twa.NVAppUpdateReceiver: null
+  com.notifyvisitors.twa.NVCheckUpdateService: null
+variants:
+  standard:
+    sources:
+      com.notifyvisitors.twa:notifyvisitors:
+      - 1.0.10
+      - 1.0.3
+      - 1.0.4
+      - 1.0.5
+      - 1.0.6
+      - 1.0.8
+      - 1.0.9
+    allOf:
+    - class:com.notifyvisitors.twa.NotifyVisitorsApi

@@ -1,0 +1,35 @@
+id: com.ironsource.adapters.admobadapter
+name: IronSource AdMob Adapter
+category: advertising-mediation
+icon: icon/unity3d.svg
+website: https://developers.is.com/ironsource-mobile/android/
+i18n:
+  en:
+    company: Unity
+    description: Unity LevelPlay (ironSource) mediation adapter connecting LevelPlay ad mediation with
+      Google AdMob.
+  zh-CN:
+    company: Unity
+    description: Unity LevelPlay（ironSource）广告聚合适配器，用于将 LevelPlay 聚合平台对接至 Google AdMob。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.admob.banner.AdMobBannerAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.admob.interstitial.AdMobInterstitialAdapter
+- kind: ad-mediation
+  allOf:
+  - class:com.ironsource.adapters.admob.nativead.AdMobNativeAdAdapter
+variants:
+  standard:
+    sources:
+      com.ironsource.adapters:admobadapter:
+      - 5.2.0
+      com.unity3d.ads-mediation:admob-adapter:
+      - 4.3.51
+    allOf:
+    - class:com.ironsource.adapters.admob.AdMobAdapter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/ironsource/adapters/admob/AdMobAdapter;->initSDK(Lorg/json/JSONObject;)V

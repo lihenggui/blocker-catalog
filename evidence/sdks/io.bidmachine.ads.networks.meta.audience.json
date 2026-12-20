@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "module": "io.bidmachine:ads-networks-meta_audience",
+      "namespace": "io.bidmachine.ads.networks.meta_audience",
+      "declarations": [
+        "class:io.bidmachine.ads.networks.meta_audience.MetaAudienceConfig",
+        "protected:Lio/bidmachine/ads/networks/meta_audience/MetaAudienceAdapter;->onNetworkInitialize(Lio/bidmachine/ContextProvider;Lio/bidmachine/InitializationParams;Lio/bidmachine/NetworkConfigParams;Lio/bidmachine/NetworkInitializationCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "io.bidmachine.ads.networks.meta_audience.MetaAudienceBanner": "99787c5a8f18050b1b06c9a2fabb03c32ff74f534a9ff37168fe425a1243c397",
+          "io.bidmachine.ads.networks.meta_audience.MetaAudienceInterstitial": "c26341a150bd6d685c914db19ed2c514d1a1c726e6909f90041ada5f0a7e5357",
+          "io.bidmachine.ads.networks.meta_audience.MetaAudienceRewarded": "3491bfd88d8c37a73e51b82022b661ec81454b9747d4d56d97ead267d77d1e46"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/meta_audience/MetaAudienceBanner;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedBannerAdCallback;Lio/bidmachine/unified/UnifiedBannerAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/facebook/ads/AdView;->loadAd(Lcom/facebook/ads/AdView$AdViewLoadConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/meta_audience/MetaAudienceInterstitial;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/facebook/ads/InterstitialAd;->loadAd(Lcom/facebook/ads/InterstitialAd$InterstitialLoadAdConfig;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lio/bidmachine/ads/networks/meta_audience/MetaAudienceRewarded;->load(Lio/bidmachine/ContextProvider;Lio/bidmachine/unified/UnifiedFullscreenAdCallback;Lio/bidmachine/unified/UnifiedFullscreenAdRequestParams;Lio/bidmachine/unified/UnifiedMediationParams;Lio/bidmachine/NetworkAdUnit;)V",
+              "Lcom/facebook/ads/RewardedVideoAd;->loadAd(Lcom/facebook/ads/RewardedVideoAd$RewardedVideoLoadAdConfig;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "3.5.0.17": "fbe1d748e0414d136fd25970c05403dd9595f086895f64e5c160d4f2b1dff8bd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+id: cn.jiguang.sdk.ad.adapter.mintegral
+name: Jiguang Mintegral Ads Adapter
+category: advertising
+icon: icon/jiguang.svg
+website: https://gitee.com/jiguang-official/adjg-sdk-android
+i18n:
+  en:
+    company: Aurora Mobile
+    description: Aurora Mobile (Jiguang) ADJg mediation adapter connecting Jiguang ad aggregation with
+      Mintegral.
+  zh-CN:
+    company: 极光
+    description: 极光广告聚合（ADJg）适配器，用于将极光广告聚合 SDK 对接至 Mintegral。
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:cn.jiguang.jgssp.adapter.mintegral.loader.BannerAdLoader
+variants:
+  standard:
+    sources:
+      cn.jiguang.sdk.ad.adapter:mintegral:
+      - 16.1.17.04131
+      - 16.1.57.06232
+      - 16.1.87.07273
+      - 16.2.27.08241
+      - 16.2.27.08242
+      - 16.2.37.09201
+      - 16.2.67.10281
+      - 16.3.27.12271
+      - 16.3.27.12272
+      - 16.3.57.02151
+      - 16.3.77.03271
+      - 16.3.97.04141
+      - 16.5.41.11221
+    allOf:
+    - class:cn.jiguang.jgssp.adapter.mintegral.ADSuyiIniter
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcn/jiguang/jgssp/adapter/mintegral/ADSuyiIniter;->init(Lcn/jiguang/jgssp/ad/data/ADSuyiPlatform;Lcn/jiguang/jgssp/ad/adapter/ADSuyiAdapterIniterExtParams;)V

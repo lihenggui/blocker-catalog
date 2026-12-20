@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.cheil-tech.retail:pinpoint",
+      "namespace": "com.cheil.tech.retail.pinpoint",
+      "declarations": [
+        "class:com.cheil.tech.retail.pinpoint.PinPoint",
+        "instance:Lcom/cheil/tech/retail/pinpoint/PinPoint;->initialize(Landroid/app/Activity;Ljava/lang/String;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cheil.tech.retail.pinpoint.PinPoint$sendEvent$1": "ffdba630bf0782aaf8dad4126efa8900e6f379fc1c3ad6fca3fe76a8f894cb06"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lcom/cheil/tech/retail/pinpoint/PinPoint$sendEvent$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+              "Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsClient;->recordEvent(Lcom/amazonaws/mobileconnectors/pinpoint/analytics/AnalyticsEvent;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.2": "8e77f324d13e726e6b08b6b1bcc37f377e7da8ef37a15f06fecd9e51edbaa5b8"
+      }
+    }
+  ]
+}

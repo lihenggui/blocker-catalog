@@ -1,0 +1,28 @@
+id: com.segment.analytics.kotlin.signals.navigation
+name: Segment Signals Navigation
+category: analytics
+icon: icon/twilio.svg
+website: https://segment.com
+i18n:
+  en:
+    company: Twilio
+    description: Twilio Segment Signals Navigation plugin automatically tracking screen navigation transitions
+      on Android.
+  zh-CN:
+    company: Twilio
+    description: Twilio Segment Signals 导航插件，用于自动追踪 Android 应用内的页面跳转与导航事件。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.segment.analytics.kotlin.signals.navigation.SignalsComposeNavTrackingKt
+v2RuleId: 92
+variants:
+  standard:
+    sources:
+      com.segment.analytics.kotlin.signals:navigation:
+      - 0.7.0
+    allOf:
+    - class:com.segment.analytics.kotlin.signals.navigation.SignalsActivityTrackingPlugin
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/segment/analytics/kotlin/signals/navigation/SignalsActivityTrackingPlugin;->setup(Lcom/segment/analytics/kotlin/core/Analytics;)V

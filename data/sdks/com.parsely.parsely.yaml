@@ -1,0 +1,28 @@
+id: com.parsely.parsely
+name: Parse.ly
+category: analytics
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.parsely.parselyandroid.ParselyTrackerInternal
+v2RuleId: 321
+variants:
+  standard:
+    sources:
+      com.parsely:parsely:
+      - 4.1.1
+    allOf:
+    - class:com.parsely.parselyandroid.ParselyMetadata
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/parsely/parselyandroid/ParselyTracker$Companion;->init(Ljava/lang/String;ILandroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/parsely/parselyandroid/ParselyTracker$Companion;->init(Ljava/lang/String;ILandroid/content/Context;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/parsely/parselyandroid/ParselyTracker$Companion;->init(Ljava/lang/String;Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/parsely/parselyandroid/ParselyTracker;->init(Ljava/lang/String;ILandroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/parsely/parselyandroid/ParselyTracker;->init(Ljava/lang/String;ILandroid/content/Context;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/parsely/parselyandroid/ParselyTracker;->init(Ljava/lang/String;Landroid/content/Context;)V

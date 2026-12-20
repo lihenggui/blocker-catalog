@@ -1,0 +1,30 @@
+id: com.pangle.global.tiktok.business.android.sdk.comp
+name: TikTok Business SDK
+category: analytics
+icon: icon/bytedance.svg
+website: https://ads.tiktok.com
+i18n:
+  en:
+    company: ByteDance
+    description: TikTok Business SDK component for measuring in-app events and campaign attribution for
+      TikTok ads.
+  zh-CN:
+    company: 字节跳动
+    description: TikTok Business SDK 组件，用于追踪应用内事件与 TikTok 广告投放归因。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.tiktok.appevents.TTAutoEventsManager
+variants:
+  standard:
+    sources:
+      com.pangle.global:tiktok-business-android-sdk-comp:
+      - 1.7.0
+      - 1.7.2
+    allOf:
+    - class:com.tiktok.TikTokBusinessSdk
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/tiktok/TikTokBusinessSdk;->initializeSdk(Lcom/tiktok/TikTokBusinessSdk$TTConfig;)V
+    - route: explicit
+      entryPoint: method:Lcom/tiktok/TikTokBusinessSdk;->initializeSdk(Lcom/tiktok/TikTokBusinessSdk$TTConfig;Lcom/tiktok/TikTokBusinessSdk$TTInitCallback;)V

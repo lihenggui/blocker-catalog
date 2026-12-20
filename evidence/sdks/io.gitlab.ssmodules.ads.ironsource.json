@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "module": "io.gitlab.ssmodules.ads:ironsource",
+      "namespace": "com.ss.library.ad.ironsource",
+      "declarations": [
+        "class:com.ss.library.ad.ironsource.initializer.ISInitializer",
+        "instance:Lcom/ss/library/ad/ironsource/initializer/ISInitializer$Companion;->initialize(Landroid/content/Context;Z[Lcom/ss/library/ad/ironsource/initializer/ISInitializer$ISAdUnit;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.ss.library.ad.ironsource.ad.ISBanner": "9939a9774fbfdf5ad7bb3d0b97f532908243fbc9147fec3a09463db7cb350348",
+          "com.ss.library.ad.ironsource.ad.ISInterstitial": "3646c812f385d23d75d2d7d542f9baffc4a2596ba80ad8db2b9e0ad12fe06566"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ss/library/ad/ironsource/ad/ISBanner;->load(Landroid/content/Context;Lcom/ss/library/ad/core/ad/listener/AdLoadListener;)V",
+              "Lcom/ironsource/mediationsdk/IronSource;->loadBanner(Lcom/ironsource/mediationsdk/IronSourceBannerLayout;Ljava/lang/String;)V"
+            ]
+          },
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/ss/library/ad/ironsource/ad/ISInterstitial;->load(Landroid/content/Context;Lcom/ss/library/ad/core/ad/listener/AdLoadListener;)V",
+              "Lcom/ironsource/mediationsdk/IronSource;->loadInterstitial()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.0": "df13adb05822f0d886c280238203d3143688875085917c83598d1bb16624fc27",
+        "1.0.1": "df13adb05822f0d886c280238203d3143688875085917c83598d1bb16624fc27",
+        "1.0.2": "484a7b02fc982416f9b7547b93f0d62833e7f344e44cdeab2fdf29a7c2cd87d0",
+        "1.0.3": "b39b958192978b4d04cce09b5fe2acb67a959de0018ec9628715c988ec2c8465"
+      }
+    }
+  ]
+}

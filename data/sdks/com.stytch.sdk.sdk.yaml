@@ -1,0 +1,81 @@
+id: com.stytch.sdk.sdk
+name: Stytch
+category: authentication
+website: https://github.com/stytchauth/stytch-android
+i18n:
+  en:
+    company: Stytch
+    description: Stytch Android authentication SDK supporting passkeys, biometrics, OTPs, OAuth, and session
+      security telemetry.
+  zh-CN:
+    company: Stytch
+    description: Stytch Android 身份认证 SDK，支持通行密钥、生物识别、验证码、OAuth 登录及安全遥测。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.stytch.sdk.b2b.StytchB2BClient$StytchB2BClientCommonConfiguration
+components:
+  com.stytch.sdk.common.sso.SSOManagerActivity: null
+  com.stytch.sdk.common.sso.SSOReceiverActivity: null
+  com.stytch.sdk.ui.b2b.B2BAuthenticationActivity: null
+  com.stytch.sdk.ui.b2c.AuthenticationActivity: null
+variants:
+  standard:
+    sources:
+      com.stytch.sdk:sdk:
+      - 0.52.0
+      - 0.58.2
+      - 0.59.0
+      - 0.59.1
+      - 0.59.2
+      - 0.59.3
+      - 0.59.4
+      - 0.60.0
+      - 0.60.1
+      - 0.61.0
+      - 0.61.1
+      - 0.62.0
+      - 0.62.1
+      - 0.62.2
+      - 0.62.3
+      - 0.62.4
+      - 0.63.0
+      - 0.64.0
+      - 0.65.0
+      - 0.65.1
+      - 0.66.0
+    allOf:
+    - class:com.stytch.sdk.b2b.StytchB2BClient
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Lcom/stytch/sdk/common/StytchClientOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Lcom/stytch/sdk/common/StytchClientOptions;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/stytch/sdk/common/StytchClientOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/stytch/sdk/common/StytchClientOptions;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/b2b/StytchB2BClient;->configure(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Lcom/stytch/sdk/common/StytchClientOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Lcom/stytch/sdk/common/StytchClientOptions;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/stytch/sdk/common/StytchClientOptions;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Ljava/lang/String;Lcom/stytch/sdk/common/StytchClientOptions;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+    - route: explicit
+      entryPoint: method:Lcom/stytch/sdk/consumer/StytchClient;->configure(Landroid/content/Context;Lkotlin/jvm/functions/Function1;)V

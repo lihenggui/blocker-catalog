@@ -1,0 +1,27 @@
+id: th.co.rabbit.rdc.sdk
+name: Rabbit Data Collection SDK
+category: analytics
+website: https://rabbit.co.th/
+i18n:
+  en:
+    description: A library that allows the client application to track users activity. Tracking requires
+      the client app to request consent and permissions from users. No tracking without any permissions
+  zh-CN:
+    description: 允许客户端应用跟踪用户活动的库。跟踪前客户端应用须先向用户请求同意与授权，未获授权不进行任何跟踪。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:th.co.rabbit.RabbitData$addEvent$1
+  - class:th.co.rabbit.connector.RDCClient
+components:
+  th.co.rabbit.service.ClosingService: null
+variants:
+  standard:
+    sources:
+      th.co.rabbit:RDC_SDK:
+      - 0.0.9
+    allOf:
+    - class:th.co.rabbit.RabbitData
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lth/co/rabbit/RabbitData$Companion;->initializeInstance(Landroid/content/Context;)Lth/co/rabbit/RabbitData;

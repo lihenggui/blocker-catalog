@@ -1,0 +1,89 @@
+id: io.github.spotim.rn.spotim.core
+name: Spot.IM
+category: community
+website: https://github.com/SpotIM/spotim-android-sdk
+i18n:
+  en:
+    description: Spotim-android-sdk enables you to create a fluent conversation experience in your Android
+      app that fuels quality interactions with community and content and allows users to create valuable
+      and…
+  zh-CN:
+    description: Spotim-android-sdk 可帮助您在 Android 应用中打造流畅的对话体验，促进社区与内容的优质互动，并让用户创造有价值的……
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:spotIm.core.presentation.flow.ads.AdvertisementManager
+- kind: behavior-analytics
+  allOf:
+  - class:spotIm.core.analytics.AnalyticsUploadWorker
+  - class:spotIm.core.data.repository.AnalyticsRepository
+- kind: behavior-analytics
+  allOf:
+  - class:spotIm.core.domain.usecase.SendEventUseCase
+components:
+  spotIm.core.OWFileProvider: null
+  spotIm.core.android.OWInitializationProvider: null
+  spotIm.core.presentation.flow.comment.CommentCreationActivity: null
+  spotIm.core.presentation.flow.login.LoginActivity: null
+  spotIm.core.presentation.flow.profile.ProfileActivity: null
+  spotIm.core.presentation.flow.reportreasons.ReportReasonsActivity: null
+  spotIm.core.presentation.flow.zoom.FullScreenImageActivity: null
+  spotIm.core.presentation.navigation.NavigationActivity: null
+variants:
+  standard:
+    sources:
+      io.github.spotim.rn:spotim-core:
+      - 2.4.0
+      - 2.4.1
+      - 2.4.2
+      - 2.4.3
+      - 2.4.4
+      - 2.4.5
+      - 2.4.6
+      - 2.6.0
+      - 3.1.0
+      - 3.2.0
+      - 3.2.1
+      - 3.2.2-alpha
+      - 3.3.0
+      io.github.spotim:spotim-core:
+      - 2.1.1
+      - 2.1.2
+      - 2.2.0
+      - 2.2.1
+      - 2.2.2
+      - 2.2.3
+      - 2.3.0
+      - 2.3.1
+      - 2.3.2
+      - 2.3.3
+      - 2.4.0
+      - 2.4.1
+      - 2.4.2
+      - 2.4.3
+      - 2.5.0
+      - 3.0.0
+      - 3.1.0
+      - 3.2.0
+      - 3.2.1
+      - 3.3.0
+    allOf:
+    - class:spotIm.core.SpotImSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:LspotIm/core/SpotImSdkManager;->initSDK(Ljava/lang/String;)V
+  standard-init:
+    sources:
+      io.github.spotim.rn:spotim-core:
+      - 1.22.2
+      - 1.22.3
+      - 1.22.4
+      - 1.22.5
+      - 1.22.6
+      - 1.22.7
+      - 1.22.8
+    allOf:
+    - class:spotIm.core.SpotImSdkManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:LspotIm/core/SpotImSdkManager;->init(Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V

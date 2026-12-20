@@ -1,0 +1,23 @@
+id: io.github.zsmarter.api.hulk.vivo
+name: Hulk Vivo Push Adapter
+category: push-notifications
+website: https://github.com/zsmarter-api/hulk
+i18n:
+  en:
+    company: ZSmarter
+    description: vivo Push channel module for the ZSmarter Hulk Android push SDK.
+  zh-CN:
+    company: ZSmarter
+    description: ZSmarter Hulk Android 推送 SDK 的 vivo 推送通道子模块。
+components:
+  com.zsmarter.hulk.vivo_push.VivoReceiver: null
+variants:
+  standard:
+    sources:
+      io.github.zsmarter-api:hulk-vivo:
+      - 1.0.1
+      - 1.0.2
+      - 1.0.3
+      - 1.0.4
+    allOf:
+    - class:com.zsmarter.hulk.vivo_push.VivoPush

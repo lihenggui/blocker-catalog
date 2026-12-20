@@ -1,0 +1,51 @@
+id: com.uid2.uid2.android.sdk
+name: UID2 Android SDK
+category: advertising-identity
+website: https://github.com/IABTechLab/uid2-android-sdk
+i18n:
+  en:
+    company: IAB Tech Lab
+    description: An SDK for integrating UID2 into Android applications.
+  zh-CN:
+    company: IAB Tech Lab
+    description: 用于在 Android 应用中集成 UID2 的 SDK。
+variants:
+  standard:
+    sources:
+      com.uid2:uid2-android-sdk:
+      - 1.6.2
+    allOf:
+    - class:com.uid2.UID2Client
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;Lcom/uid2/network/NetworkSession;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;Lcom/uid2/network/NetworkSession;Z)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;Lcom/uid2/network/NetworkSession;)V
+    - route: explicit
+      entryPoint: instance:Lcom/uid2/UID2Manager$Companion;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;Lcom/uid2/network/NetworkSession;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->init(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;Lcom/uid2/network/NetworkSession;)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->init(Landroid/content/Context;Lcom/uid2/UID2Manager$Environment;Lcom/uid2/network/NetworkSession;Z)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->initWithEnvironment(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;Lcom/uid2/network/NetworkSession;)V
+    - route: explicit
+      entryPoint: method:Lcom/uid2/UID2Manager;->initWithEnvironment(Landroid/content/Context;Ljava/lang/String;Lcom/uid2/network/NetworkSession;Z)V

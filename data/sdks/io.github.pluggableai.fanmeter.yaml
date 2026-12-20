@@ -1,0 +1,51 @@
+id: io.github.pluggableai.fanmeter
+name: Fanmeter
+category: analytics
+website: https://pluggableai.xyz/
+i18n:
+  en:
+    description: A native Fanmeter plugin for Android apps.
+  zh-CN:
+    description: 面向 Android 应用的原生 Fanmeter 插件。
+components:
+  com.pluggableai.fanmeter.activity.FanmeterActivity: null
+  com.pluggableai.fanmeter.controller.activities.FanmeterPromptActivity: null
+  com.pluggableai.fanmeter.controller.services.EventForegroundService: null
+  com.pluggableai.fanmeter.fotm.FotmActivity: null
+variants:
+  api-771387c4cf:
+    sources:
+      io.github.pluggableai:fanmeter:
+      - 5.0.0
+      - 5.0.0-beta.1
+      - 5.0.0-beta.2
+      - 5.0.1
+      - 5.0.2
+      - 5.0.3
+      - 5.0.4
+    allOf:
+    - class:com.pluggableai.fanmeter.EntryPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pluggableai/fanmeter/EntryPoint;->initialize(Landroid/content/Context;Ljava/util/Map;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function1;)V
+  standard:
+    sources:
+      io.github.pluggableai:fanmeter:
+      - 4.1.10
+      - 4.1.11
+      - 4.1.12
+      - 4.1.7
+      - 4.1.8
+      - 4.1.9
+      - 4.2.0
+      - 4.3.0
+      - 4.3.0-beta.1
+      - 4.3.0-beta.2
+      - 4.3.0-beta.3
+      - 4.3.1
+      - 4.3.2
+    allOf:
+    - class:com.pluggableai.fanmeter.EntryPoint
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/pluggableai/fanmeter/EntryPoint;->initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)I

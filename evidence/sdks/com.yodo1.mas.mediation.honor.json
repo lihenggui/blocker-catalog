@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.yodo1.mas.mediation:honor",
+      "namespace": "com.yodo1.mas.mediation.honor",
+      "declarations": [
+        "class:com.yodo1.mas.mediation.honor.Yodo1MasHonorAdapter",
+        "instance:Lcom/yodo1/mas/mediation/honor/Yodo1MasHonorAdapter;->initSDK(Landroid/app/Activity;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$Config;Lcom/yodo1/mas/mediation/Yodo1MasAdapterBase$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.yodo1.mas.mediation.honor.Yodo1MasHonorInterstitialAdapter": "6c40c4fc9be5cacf49da1cbb429333df260b70981e9b3bf458cc2a7d34525f71"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/yodo1/mas/mediation/honor/Yodo1MasHonorInterstitialAdapter;->loadInterstitialAdvert(Landroid/app/Activity;)V",
+              "Lcom/yodo1/mas/interstitial/Yodo1MasInterstitialAdapterBase;->loadInterstitialAdvert(Landroid/app/Activity;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.15.0": "a23f93139cd65d38c5e4cc8a1584c22e8f3860c077099d5a6e00a912273ae519"
+      }
+    }
+  ]
+}

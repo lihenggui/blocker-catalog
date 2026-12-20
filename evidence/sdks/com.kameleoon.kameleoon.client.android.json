@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "module": "com.kameleoon:kameleoon-client-android",
+      "namespace": "com.kameleoon",
+      "declarations": [
+        "class:com.kameleoon.KameleoonClient",
+        "method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;",
+        "method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Lcom/kameleoon/KameleoonClientConfig;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;",
+        "method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Ljava/lang/String;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;",
+        "method:Lcom/kameleoon/KameleoonClientFactory;->create(Ljava/lang/String;Ljava/lang/String;Lcom/kameleoon/KameleoonClientConfig;Landroid/content/Context;)Lcom/kameleoon/KameleoonClient;"
+      ],
+      "behavior": {
+        "classes": {
+          "com.kameleoon.KameleoonClientImpl": "e6c93810f9dca6f486af8dd3b2ed73a2dd2168d16ba8998445ae64316e004737"
+        },
+        "paths": [
+          {
+            "kind": "attribution",
+            "path": [
+              "Lcom/kameleoon/KameleoonClientImpl;->trackConversion(IFZ[Lcom/kameleoon/data/CustomData;)V",
+              "Lcom/kameleoon/KameleoonClientImpl;->flush()V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.14.0": "8db55b7b82f4860a632123ddb47682dc42f01448ba6b5eaa013da66d06bc74aa"
+      }
+    }
+  ]
+}

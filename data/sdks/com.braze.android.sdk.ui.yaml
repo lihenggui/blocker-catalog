@@ -1,0 +1,52 @@
+id: com.braze.android.sdk.ui
+name: Braze UI
+category: engagement
+icon: icon/braze.svg
+website: https://www.braze.com
+i18n:
+  en:
+    company: Braze
+    description: Braze SDK (android-sdk-ui)
+  zh-CN:
+    company: Braze
+    description: Braze SDK（android-sdk-ui 模块）
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.braze.ui.widget.BaseCardView
+additionalPackages:
+- com.braze
+components:
+  com.braze.ui.BrazeWebViewActivity: null
+  com.braze.ui.activities.BrazeFeedActivity: null
+  com.braze.ui.activities.ContentCardsActivity: null
+variants:
+  standard:
+    sources:
+      com.braze:android-sdk-ui:
+      - 36.0.0
+      - 39.0.0
+      - 40.0.0
+      - 40.0.1
+      - 40.0.2
+      - 40.1.0
+      - 40.1.1
+      - 40.2.0
+      - 41.0.0
+      - 41.1.0
+      - 41.1.1
+      - 42.0.0
+      - 42.1.0
+      - 42.2.0
+      - 42.3.0
+      - 42.3.1
+      - 43.0.0
+      - 43.1.0
+      - 43.1.1
+      - 43.2.0
+      - 44.0.0
+    allOf:
+    - class:com.braze.ui.inappmessage.BrazeInAppMessageManager
+    initialization:
+    - route: deferred
+      entryPoint: instance:Lcom/braze/BrazeActivityLifecycleCallbackListener;->registerOnApplication(Landroid/content/Context;)V

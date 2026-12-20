@@ -1,0 +1,28 @@
+id: com.yodo1.ua.core
+name: Yodo1 User Acquisition
+category: attribution
+website: https://github.com/Yodo1Games/Yodo1-Suit-SDK-Android
+i18n:
+  en:
+    company: Yodo1
+    description: Yodo1 User Acquisition core SDK for mobile game install attribution and campaign analytics.
+  zh-CN:
+    company: 游道易
+    description: 游道易 Yodo1 用户获取核心 SDK，用于移动游戏安装归因与投放分析。
+capabilities:
+- kind: attribution
+  allOf:
+  - class:com.yodo1.ua.appsflyer.Yodo1UAAdapterAppsflyer
+variants:
+  standard:
+    sources:
+      com.yodo1.ua:core:
+      - 1.0.0
+      - 1.0.1
+    allOf:
+    - class:com.yodo1.ua.Yodo1UA
+    initialization:
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/ua/Yodo1UA;->initialize(Landroid/content/Context;)V
+    - route: explicit
+      entryPoint: method:Lcom/yodo1/ua/Yodo1UA;->initialize(Landroid/content/Context;Lcom/yodo1/ua/Yodo1UA$UAInitConfig;)V

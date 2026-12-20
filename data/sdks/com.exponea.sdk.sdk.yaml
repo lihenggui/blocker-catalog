@@ -1,0 +1,46 @@
+id: com.exponea.sdk.sdk
+name: Exponea
+category: customer-engagement
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:com.exponea.sdk.manager.EventManagerImpl
+v2RuleId: 360
+components:
+  com.exponea.sdk.receiver.AppUpdateReceiver: null
+  com.exponea.sdk.services.ExponeaContextProvider: null
+  com.exponea.sdk.services.ExponeaPushTrackingActivity: null
+  com.exponea.sdk.services.ExponeaPushTrackingActivityOlderApi: null
+  com.exponea.sdk.view.AppInboxDetailActivity: null
+  com.exponea.sdk.view.AppInboxListActivity: null
+  com.exponea.sdk.view.InAppMessageActivity: null
+  com.exponea.sdk.view.NotificationsPermissionActivity: null
+variants:
+  standard:
+    sources:
+      com.exponea.sdk:sdk:
+      - 4.0.1
+      - 4.1.0
+      - 4.10.0
+      - 4.2.0
+      - 4.3.0
+      - 4.4.0
+      - 4.5.0
+      - 4.6.0
+      - 4.6.1
+      - 4.7.0
+      - 4.8.0
+      - 4.8.1
+      - 4.9.0
+      - 5.0.0
+      - 5.1.0
+      - 5.2.0
+      - 5.2.1
+      - 5.3.0
+      - 5.3.1
+      - 5.4.0
+    allOf:
+    - class:com.exponea.sdk.manager.InAppMessageManager
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/exponea/sdk/Exponea;->init(Landroid/content/Context;Lcom/exponea/sdk/models/ExponeaConfiguration;)V

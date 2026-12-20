@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.consoliads:unityads-mediation",
+      "namespace": "com.consoliads.mediation.unityads",
+      "declarations": [
+        "class:com.consoliads.mediation.unityads.CAUnityAdsManager",
+        "instance:Lcom/consoliads/mediation/unityads/CAUnityAdsManager;->initialize(Landroid/app/Activity;Ljava/lang/String;Lcom/consoliads/mediation/listeners/AdNetworkInitializeListener;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.consoliads.mediation.unityads.CAUnityAdsRewardedVideo": "2cfee3d5c81b38e2bcd0b3bfbec57ef9af0f7a9a2d4aa8054f0137f06d5b410b"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/consoliads/mediation/unityads/CAUnityAdsRewardedVideo;->showAd(Landroid/app/Activity;)Z",
+              "Lcom/unity3d/ads/UnityAds;->show(Landroid/app/Activity;Ljava/lang/String;Lcom/unity3d/ads/IUnityAdsShowListener;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "4.3.0_v13_1.0": "ba816b01e926b751f46f31ce8cb30f1a59d7a5902abddf7fc6e91db4ba7ed94b"
+      }
+    }
+  ]
+}

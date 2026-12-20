@@ -1,0 +1,20 @@
+id: io.github.dumarsma.onewayads
+name: OneWay Ads
+category: advertising
+website: https://github.com/DumarsMa
+i18n:
+  en:
+    description: OneWay ad network adapter module for the OneKeyAds multi-network Android ad SDK.
+  zh-CN:
+    description: OneKeyAds 多渠道聚合广告 Android SDK 的 OneWay 广告渠道适配模块。
+capabilities:
+- kind: ad-serving
+  allOf:
+  - class:com.onekeyads.oneway.OnewaySplashAds
+variants:
+  standard:
+    sources:
+      io.github.dumarsma:onewayads:
+      - 2.1.2
+    allOf:
+    - class:com.onekeyads.oneway.OnewaySplashAds

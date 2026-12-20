@@ -1,0 +1,85 @@
+{
+  "groups": [
+    {
+      "module": "io.onebrick.sdk:bricksdk",
+      "namespace": "io.onebrick.sdk",
+      "declarations": [
+        "class:io.onebrick.sdk.CoreBrickSDK",
+        "instance:Lio/onebrick/sdk/CoreBrickSDK$Companion;->initializedSDK(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/onebrick/sdk/util/Environment;)V"
+      ],
+      "components": [
+        "component:activity:io.onebrick.sdk.ui.bank.BankCommonActivity",
+        "component:activity:io.onebrick.sdk.ui.common.BaseActivity",
+        "component:activity:io.onebrick.sdk.ui.common.CommonPINActivity",
+        "component:activity:io.onebrick.sdk.ui.common.EndActivity",
+        "component:activity:io.onebrick.sdk.ui.common.LandingActivity",
+        "component:activity:io.onebrick.sdk.ui.common.SubmitInstituionSuccessActivity",
+        "component:activity:io.onebrick.sdk.ui.common.SubmitInstitutionActivity",
+        "component:activity:io.onebrick.sdk.ui.common.ThankYouPageActivity",
+        "component:activity:io.onebrick.sdk.ui.ewallet.EWalletPINActivity",
+        "component:activity:io.onebrick.sdk.ui.ewallet.EwalletActivity",
+        "component:activity:io.onebrick.sdk.ui.ewallet.EwalletOTPOnlyActivity",
+        "component:activity:io.onebrick.sdk.ui.institutions.ListInstitution"
+      ],
+      "behavior": {
+        "classes": {
+          "io.onebrick.sdk.util.TrackingManager$Companion": "8f7dfe4cb207caf7abc51dd27f40c14342d9c05170fe0ddd12259418e31ca314"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/onebrick/sdk/util/TrackingManager$Companion;->trackEvent(Ljava/lang/String;Landroid/content/Context;Landroid/app/Application;Lorg/json/JSONObject;Lorg/json/JSONObject;)V",
+              "Lcom/amplitude/api/AmplitudeClient;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.55": "d4ba8099222a3d269c9cbcabf59d2bc3eb77ac24cb7dfdbc0f988e4ae5b23a31"
+      }
+    },
+    {
+      "module": "io.onebrick.sdk:bricksdk",
+      "namespace": "io.onebrick.sdk",
+      "declarations": [
+        "class:io.onebrick.sdk.CoreBrickSDK",
+        "instance:Lio/onebrick/sdk/CoreBrickSDK$Companion;->initializedSDK(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/onebrick/sdk/util/Environment;)V"
+      ],
+      "components": [
+        "component:activity:io.onebrick.sdk.ui.WebviewActivity",
+        "component:activity:io.onebrick.sdk.ui.bank.BankCommonActivity",
+        "component:activity:io.onebrick.sdk.ui.bank.BankCoorporateActivity",
+        "component:activity:io.onebrick.sdk.ui.common.BaseActivity",
+        "component:activity:io.onebrick.sdk.ui.common.CommonPINActivity",
+        "component:activity:io.onebrick.sdk.ui.common.EndActivity",
+        "component:activity:io.onebrick.sdk.ui.common.LandingActivity",
+        "component:activity:io.onebrick.sdk.ui.common.ShopeeConfirmation",
+        "component:activity:io.onebrick.sdk.ui.common.SubmitInstituionSuccessActivity",
+        "component:activity:io.onebrick.sdk.ui.common.SubmitInstitutionActivity",
+        "component:activity:io.onebrick.sdk.ui.common.ThankYouPageActivity",
+        "component:activity:io.onebrick.sdk.ui.ewallet.EWalletPINActivity",
+        "component:activity:io.onebrick.sdk.ui.ewallet.EwalletActivity",
+        "component:activity:io.onebrick.sdk.ui.ewallet.EwalletOTPOnlyActivity",
+        "component:activity:io.onebrick.sdk.ui.institutions.ListInstitution"
+      ],
+      "behavior": {
+        "classes": {
+          "io.onebrick.sdk.util.TrackingManager$Companion": "8f7dfe4cb207caf7abc51dd27f40c14342d9c05170fe0ddd12259418e31ca314"
+        },
+        "paths": [
+          {
+            "kind": "behavior-analytics",
+            "path": [
+              "Lio/onebrick/sdk/util/TrackingManager$Companion;->trackEvent(Ljava/lang/String;Landroid/content/Context;Landroid/app/Application;Lorg/json/JSONObject;Lorg/json/JSONObject;)V",
+              "Lcom/amplitude/api/AmplitudeClient;->logEvent(Ljava/lang/String;Lorg/json/JSONObject;)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "1.0.56": "faef223a75d5b21212a7b3460e6b393734a239fc2e03fb51f755eff49c293e7b"
+      }
+    }
+  ]
+}

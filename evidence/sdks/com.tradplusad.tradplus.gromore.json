@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "module": "com.tradplusad:tradplus-gromore",
+      "namespace": "com.cntt.ads.adapter",
+      "declarations": [
+        "class:com.cntt.ads.adapter.GMInitManager",
+        "instance:Lcom/cntt/ads/adapter/GMInitManager;->initSDK(Landroid/content/Context;Ljava/util/Map;Ljava/util/Map;Lcom/tradplus/ads/base/adapter/TPInitMediation$InitCallback;)V"
+      ],
+      "behavior": {
+        "classes": {
+          "com.cntt.ads.adapter.GMSplash": "4822718174558faa4d282e531e825a213e0d404d12dd189ee052e6ff3161ba54"
+        },
+        "paths": [
+          {
+            "kind": "ad-mediation",
+            "path": [
+              "Lcom/cntt/ads/adapter/GMSplash;->requestSplash()V",
+              "Lcom/bytedance/sdk/openadsdk/TTAdNative;->loadSplashAd(Lcom/bytedance/sdk/openadsdk/AdSlot;Lcom/bytedance/sdk/openadsdk/TTAdNative$CSJSplashAdListener;I)V"
+            ]
+          }
+        ]
+      },
+      "versions": {
+        "49.14.0.0.1": "fc465b3ddc701b5ab85bb6c07b871db6814027add19e89a3a4af67f253fda5c5"
+      }
+    }
+  ]
+}

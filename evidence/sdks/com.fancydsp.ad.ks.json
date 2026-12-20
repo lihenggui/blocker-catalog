@@ -1,0 +1,357 @@
+{
+  "groups": [
+    {
+      "module": "com.fancydsp:ad-ks",
+      "namespace": "com.ptg.ks",
+      "declarations": [
+        "class:com.ptg.ks.provider.KsProvider",
+        "instance:Lcom/ptg/ks/provider/KsProvider;->init(Landroid/content/Context;)V"
+      ],
+      "versions": {
+        "1.5.3-r": "2970b89f7e50d8351977f65b788818920319000492b7bf04bec460bc3fc601e2",
+        "1.5.3-support": "d3cb13bae6711c14d33b3684fc6860a4f6b88b42a15044524c8533b406fc25fb",
+        "1.5.4-r": "a5259117a1576f709d0ab043d1e8a96c06724ca43c0c3fd6f837d6dae94b41f6",
+        "1.5.4-support": "2be9150d4a20dedc857fe9f126a950f26267b08d43bcf5c869bf4dc61df8913a",
+        "1.5.5-r": "7741e593db835b0d30904747449cefb018fb8376223e86346024b290b108873e",
+        "1.5.5-support": "6a281a1798bfe3c20ab3e7f84a5a79be0125e46721f39e72c7cbdfbdff875c41",
+        "1.5.9-support": "2a8a04e922d0af0486a35666646091ba940e645047094bbb4a2ebe92bff76097",
+        "1.6.2-r": "586736b02f9dfcec5b8f228e88e7ef884ec8668d523957405be2f2fc1854cd33",
+        "1.6.3-r": "62861ddf14daac26522f50833dc0ca80131534429433aeff8a14aa74b9ffb551",
+        "1.6.6-r": "29e4c0a1fb2a0e42b1e35d50484014e4170bc87ab925b2a58fbca9318beaa1c8",
+        "2.0.2-r": "235539136e0da650be893d48249f33e05a559b6ac4b32e00a2680434ef2f36df"
+      },
+      "behaviorByVersion": {
+        "1.5.3-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "ddf95bab8c903ca6a94873969bb6e989d1d00b1911cff68a201ef83b7a9b3d04",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "8ff670336b2d771818632249fb5d47aabe06e34dc8b5b5fd91fb49b7a8a0c489",
+            "com.ptg.ks.provider.KsProvider": "c7388d997edaea1ac47628828aff26c7b3fdfbd442b7c5011fbcc37ee6531b5f"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.5.3-support": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "ddf95bab8c903ca6a94873969bb6e989d1d00b1911cff68a201ef83b7a9b3d04",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "c4c9c53e72415454c41aca5cb0d82a8495d4a14b4706376693d0aff6c60bbed4",
+            "com.ptg.ks.provider.KsProvider": "c7388d997edaea1ac47628828aff26c7b3fdfbd442b7c5011fbcc37ee6531b5f"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.5.4-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "5b7e65e2bf9bfccef6fb343887959730ae48ee585fa8f2d2b9c9da1eb09a2980",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.5.4-support": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "920153999bd71342a2ed867f73c7368a83ac8d823f10b0f8e6b0e2a76d390ad6",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.5.5-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "5b7e65e2bf9bfccef6fb343887959730ae48ee585fa8f2d2b9c9da1eb09a2980",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.5.5-support": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "920153999bd71342a2ed867f73c7368a83ac8d823f10b0f8e6b0e2a76d390ad6",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.5.9-support": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "920153999bd71342a2ed867f73c7368a83ac8d823f10b0f8e6b0e2a76d390ad6",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.6.2-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "eb786d1bf58d381e52b10241246e00a24523438546a7e73f1e4330a65dec3623",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.6.3-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "eb786d1bf58d381e52b10241246e00a24523438546a7e73f1e4330a65dec3623",
+            "com.ptg.ks.provider.KsProvider": "e166d67efbddb456532bf3a4b73dc411118cc0891c41e824a879e67c76ecce4d"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "1.6.6-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "866e3b1b4d45929009f94f513375fe348c41d62cf19b6bc116f066405207a783",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "eb786d1bf58d381e52b10241246e00a24523438546a7e73f1e4330a65dec3623",
+            "com.ptg.ks.provider.KsProvider": "290b20b1c576abffb1600e9caea631363827f7647cbd28002142bf85dba45f7c"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        },
+        "2.0.2-r": {
+          "classes": {
+            "com.ptg.ks.loader.KsInteractionExpressLoader": "77155d3422d10bee3b778e705adf012c3c5583576557a7750fe21954cfbe6293",
+            "com.ptg.ks.loader.KsRewardVideoAdLoader": "56e40657c8fa0886d8d1d30f025e42e4ebe43dbf3ca1e3d6efb5dbda79f938ab",
+            "com.ptg.ks.provider.KsProvider": "54cb61f294f3a31757d25bbf1e78c3e03d963462554ada0e0b0095bad06ea507"
+          },
+          "paths": [
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsInteractionExpressLoader;->loadInteractionExpressAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$InteractionExpressAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadInterstitialAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$InterstitialAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/kwad/sdk/api/KsLoadManager;->loadRewardVideoAd(Lcom/kwad/sdk/api/KsScene;Lcom/kwad/sdk/api/KsLoadManager$RewardVideoAdListener;)V"
+              ]
+            },
+            {
+              "kind": "ad-mediation",
+              "path": [
+                "Lcom/ptg/ks/provider/KsProvider;->loadRewardVideoAd(Landroid/content/Context;Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V",
+                "Lcom/ptg/ks/loader/KsRewardVideoAdLoader;->loadRewardVideoAd(Lcom/ptg/adsdk/lib/model/AdSlot;Lcom/ptg/adsdk/lib/provider/PtgAdNative$RewardVideoAdListener;)V"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

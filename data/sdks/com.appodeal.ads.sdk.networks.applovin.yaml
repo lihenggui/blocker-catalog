@@ -1,0 +1,35 @@
+id: com.appodeal.ads.sdk.networks.applovin
+name: AppLovin Adapter
+category: advertising
+icon: icon/appodeal.svg
+website: http://appodeal.com/
+i18n:
+  en:
+    company: Appodeal
+    description: Applovin network adapter for Appodeal SDK mediation
+  zh-CN:
+    company: Appodeal
+    description: 适用于 Appodeal SDK 广告聚合的 AppLovin 广告网络适配器
+capabilities:
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.banner.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.interstitial.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.mrec.a
+- kind: ad-mediation
+  allOf:
+  - class:com.appodeal.ads.adapters.applovin.video.a
+variants:
+  standard:
+    sources:
+      com.appodeal.ads.sdk.networks:applovin:
+      - 3.0.1.1
+    allOf:
+    - class:com.appodeal.ads.adapters.applovin.ApplovinNetwork
+    initialization:
+    - route: explicit
+      entryPoint: instance:Lcom/appodeal/ads/adapters/applovin/ApplovinNetwork;->initialize(Lcom/appodeal/ads/modules/common/internal/context/ContextProvider;Lcom/appodeal/ads/AdUnit;Lcom/appodeal/ads/AdNetworkMediationParams;Lcom/appodeal/ads/NetworkInitializationListener;)V

@@ -1,0 +1,20 @@
+id: video.api.android.player.analytics
+name: api.video Player Analytics
+category: analytics
+website: https://github.com/apivideo/api.video-android-player-analytics
+i18n:
+  en:
+    description: Android player analytics library for api.video service.
+  zh-CN:
+    description: 面向 api.video 服务的 Android 播放器统计分析库。
+capabilities:
+- kind: behavior-analytics
+  allOf:
+  - class:video.api.player.analytics.ApiVideoPlayerAnalytics
+variants:
+  standard:
+    sources:
+      video.api:android-player-analytics:
+      - 2.0.2
+    allOf:
+    - class:video.api.player.analytics.ApiVideoPlayerAnalytics
